@@ -1,0 +1,64 @@
+{
+  "project": "SPAR (manyuan97/spar) - SPAR-9B-RL-LIBERO-Fast",
+  "date": "2026-12-15",
+  "server": "10.19.138.148 (WSL ssh), workdir /dev/shm/tangzh_spar",
+  "model": {
+    "path": "/dev/shm/tangzh_spar/models/SPAR-9B-RL-LIBERO-Fast",
+    "weights_bytes": 18819729424,
+    "dtype": "bfloat16",
+    "architecture": "Qwen3_5ForConditionalGeneration",
+    "loader": "transformers 5.9.0 AutoModelForImageTextToText (tf_server.py OpenAI-compatible shim)",
+    "load_time_s": 8.4,
+    "cuda_memory_allocated_gb": 18.82,
+    "gpu": "NVIDIA GeForce RTX 5090 (GPU3, 32607 MiB total)",
+    "served_name": "spar-9b",
+    "endpoint": "http://127.0.0.1:18080/v1"
+  },
+  "protocol_smoke_test": {
+    "client": "spar.examples.eval.eval_libero.OpenAIVLLMActionClient (MODE=fast, prefill JSON header, temperature=0.0, max_tokens=160)",
+    "synthetic_state_frames": true,
+    "latency_s": 4.25,
+    "prompt_tokens": 1014,
+    "completion_tokens": 61,
+    "valid_action_json": true,
+    "raw": "```json\n{\"arm\": {\"x\": 4.1, \"y\": 0.7, \"z\": -0.4, \"roll\": 0.01, \"pitch\": -0.03, \"yaw\": 0.01}, \"gripper\": {\"width\": 0}}               ```"
+  },
+  "libero_eval": {
+    "protocol": "official examples/eval/eval_libero.py, backend=http, mode=fast, temperature=0.0, max_turns=35, trials_per_task=3, camera_size=512, --no-uuid-image-cache (shim lacks uuid cache)",
+    "suite": "libero_spatial",
+    "task_id": 0,
+    "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "episodes": 3,
+    "successes": 3,
+    "success_rate_pct": 100.0,
+    "turns_per_episode": [14, 14, 14],
+    "parse_ok_turns": 42,
+    "total_action_turns": 42,
+    "executed_steps": [107, 118, 116],
+    "warm_p50_latency_ms": 4954.19,
+    "overall_mean_latency_ms": 4763.5,
+    "wall_clock_s": 221.9,
+    "per_episode": [
+      {"trial": 0, "success": true, "turns": 14, "executed_steps": 107, "mean_latency_ms": 4707.42},
+      {"trial": 1, "success": true, "turns": 14, "executed_steps": 118, "mean_latency_ms": 4673.57},
+      {"trial": 2, "success": true, "turns": 14, "executed_steps": 116, "mean_latency_ms": 4909.5}
+    ]
+  },
+  "environment": {
+    "ldriver": "libero_venv (Python 3.12.3): numpy 1.26.4 upgraded to 2.5.5 by matplotlib install, mujoco 3.2.3, robosuite 1.4.0, bddl 1.0.1, torch 2.5.1+cpu",
+    "libero_repo": "/dev/shm/tangzh_spar/LIBERO",
+    "rendering": "MUJOCO_GL=egl, PYOPENGL_PLATFORM=egl, camera_size=512",
+    "patches": [
+      "copied system /usr/lib/python3/dist-packages/termcolor.py into libero_venv site-packages",
+      "copied robosuite/macros.py to macros_private.py",
+      "redirected hardcoded /tmp/robosuite.log to /dev/shm/tangzh_spar/robosuite.log (permission conflict)"
+    ]
+  },
+  "blockers_and_notes": [
+    "Official serving stack is vLLM + RTX 5090D megakernel; replaced with transformers BF16 shim (tf_server.py) for feasibility. No suffix spec / FP8 / compaction.",
+    "Shim does not implement uuid image cache; eval used --no-uuid-image-cache, so full image history is resent each turn and prompt tokens grow (~1k to ~10k).",
+    "Only a minimal subset (1 task x 3 trials) evaluated, not full LIBERO-2000. Numbers are real but not benchmark-comparable.",
+    "torch 2.5.1+cpu manually downloaded (pytorch CPU index) into libero_venv; matplotlib install bumped numpy to 2.5.5.",
+    "Server process left running on 148 GPU3 port 18080 (pid ~369780) for follow-up."
+  ]
+}

@@ -48,9 +48,16 @@ PYTHON=/home/tangzh/venv314/bin/python bash run.sh /dev/shm/tangzh_agentic_mini/
 python experiments.py --out_dir results_quick --quick --epochs 30 --device cpu
 ```
 
-## Reproduction 2 — SPAR official eval
+## Reproduction 2 — SPAR official eval (5090, real run)
 
-See `results/SPAR/report.md` (written after running official code / weights on the 5090 server) and `docs/spar_repro.md` if present.
+Official `manyuan97/spar` code + `SPAR-9B-RL-LIBERO-Fast` BF16 weights (18.82 GB) loaded on RTX 5090 GPU3 (8.4 s) with a transformers OpenAI-compatible shim; official `examples/eval/eval_libero.py` was run in closed loop with the LIBERO simulator:
+
+- Task: `libero_spatial` task 0, 3 trials, max 35 turns, `temperature=0`, `MODE=fast`
+- Result: **3/3 trials succeeded (100%)**, 14 turns / ~107-118 physics steps per trial
+- **42/42** turns produced valid action JSON; latency P50 **4.95 s**, mean 4.76 s per turn; wall clock 221.9 s
+- Scope: minimal real subset (1 task x 3 trials), not full LIBERO-2000; transformers BF16 shim instead of official vLLM + 5090D megakernel, so latency is not comparable to the paper's 92 ms/step
+
+Details and logs: `results/SPAR/report.md`, `results/SPAR/metrics.json`, `results/SPAR/eval_libero_spatial_t0_3tr.json`.
 
 ## Docs
 

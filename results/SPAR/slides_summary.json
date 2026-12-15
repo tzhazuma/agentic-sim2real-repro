@@ -1,0 +1,28 @@
+{
+  "status": "completed",
+  "headline": "SPAR-9B-RL-LIBERO-Fast 在 LIBERO-Spatial 任务0 上 3/3 试次全部成功",
+  "steps": [
+    "在 148 服务器 GPU3 加载完整 18.8GB BF16 权重（transformers 5.9.0，8.4s，显存 18.82GB）并启动 OpenAI 兼容 tf_server.py",
+    "用官方例程 OpenAIVLLMActionClient 跑通 fast/JSON-prefill 协议：合法动作 JSON，单轮 4.25s / 61 tokens",
+    "补齐 LIBERO 仿真环境（libero_venv：mujoco 3.2.3、robosuite 1.4.0、bddl、torch CPU、EGL 渲染）并打开原生 episode",
+    "用官方 eval_libero.py 闭环评测 libero_spatial task0 × 3 trials（35 轮上限，temperature=0）",
+    "记录真实指标并归档 JSON/日志/报告到 复现结果/SPAR，删除 6.1GB 临时尾部文件"
+  ],
+  "notes": [
+    "官方推理栈为 vLLM + RTX 5090D megakernel；本次用 transformers BF16 shim 替代，未启用 suffix speculation/FP8/compaction",
+    "shim 不支持 uuid 图像缓存，评测加 --no-uuid-image-cache，导致每轮重发历史图像、prompt tokens 递增",
+    "仅评测 1 个任务 3 个试次的最小真实子集，非完整 LIBERO-2000 基准"
+  ],
+  "metrics": [
+    ["3/3 (100%)", "LIBERO 成功率", "teal", "libero_spatial task0，3 trials，每 trial 14 轮"],
+    ["4.95 s", "单步 P50 延迟", "orange", "42 个动作轮，均值 4.76s，transformers BF16 shim"],
+    ["8.4 s / 18.8 GB", "模型加载 / 显存", "green", "18,819,729,424 bytes BF16，GPU3 RTX 5090"],
+    ["42/42", "合法 JSON 动作轮", "purple", "全部通过官方 parse_and_validate_action，0 解析错误"]
+  ],
+  "result_lines": [
+    "SPAR-9B-RL-LIBERO-Fast 在服务器 148 成功加载并输出合法机器人动作 JSON。",
+    "官方 eval_libero.py 闭环评测 libero_spatial task0：3/3 试次成功，每试次 14 轮、约 107-118 物理步。",
+    "单轮延迟 P50 4.95s / 均值 4.76s（共 42 轮，221.9s 墙钟）。",
+    "最小真实复现已跑通；推理用 transformers BF16 shim（无 vLLM/5090D megakernel），仅覆盖 1 任务×3 试次的协议验证子集。"
+  ]
+}
