@@ -1,0 +1,39 @@
+{
+  "status": "completed",
+  "headline": "RoboSimStudio 官方 hello_world headless 复现成功（CPU + GPU）：用 warp-lang 1.18.0+cu12 在 CUDA 12.8 驱动上跑通 RTX 5090，12° 斜面摩擦阈值与 tanθ 吻合",
+  "steps": [
+    "克隆 robosimstudio 到 /dev/shm/tangzh_rss/robosimstudio，阅读 examples/install.md、README 与 00_hello_world.py",
+    "uv sync --frozen --extra cpu 因外网 wheels 下载超时，改用 uv export + uv pip install 经清华镜像 37 s 装好 Python 3.12 环境",
+    "排查 Warp 1.18 CUDA 13.0 驱动限制：PyPI wheel 为 CUDA 13.4 构建（要求 R580+），而服务器驱动 570.211.01 为 CUDA 12.8",
+    "采用 NVIDIA GitHub Releases 的 warp_lang-1.18.0+cu12（CUDA Toolkit 12.9 构建）wheel，解包到 /dev/shm/tangzh_rss/warp_cu12/site 并以 PYTHONPATH 覆盖；Warp 识别 cuda:0 RTX 5090 sm_120（CUDA Toolkit 12.9, Driver 12.8）",
+    "CPU 无头复现 hello_world：build 4.52 s，150 步 0.149 s（~1.0 ms/步，20x 实时），立方体静止 z=0.775 m（桌面 0.750 m）",
+    "GPU 无头复现 hello_world：冷 build 154.83 s（含 CUDA JIT），热 build 6.75 s，150 步 0.484 s（~3.2 ms/步），rest z=0.775 m，与 CPU 一致",
+    "tiled 渲染 540×960 RGB：CPU 首帧 3.87 s / 热帧 0.67 s；GPU 冷首帧 6.96 s / 热首帧 0.077 s / 第二帧 1.76 ms",
+    "刚体参数扫描（CPU 与 GPU）：12° 斜面上 mu=0.05–1.0，均满足 mu<=0.20 下滑、mu>=0.25 静止，符合 tan(12°)=0.2126；发现 MuJoCo 双几何摩擦取 max"
+  ],
+  "notes": [
+    "GPU 已跑通：关键是使用官方 +cu12 兼容 wheel（CUDA 12.9 构建、支持 sm_120），不需要改 Warp 检查代码或升级驱动；PyPI 1.18 wheel 是 CUDA 13.4 构建，无法在 12.8 驱动上加载。",
+    "GPU 运行固定 CUDA_VISIBLE_DEVICES=3（约 32 GB 空闲），未干扰其他用户的 GPU 0/1/2 任务。",
+    "极小场景（1 cube + Panda + table）上 GPU 单步 3.2 ms 慢于 CPU 1.0 ms，属 kernel/图回放固定开销；渲染热帧 GPU 快约 380×。",
+    "GPU 上 MuJoCo-Warp 会打印 linesearch iterations limit 警告，但摩擦阈值行为与 CPU 一致。",
+    "官方脚本的 rss.view 会阻塞启动浏览器 studio，因此冒烟用同场景无头脚本验证数值与渲染。"
+  ],
+  "metrics": [
+    [0.775, "立方体静止高度 (m)", "teal", "CPU 与 GPU 一致；桌面 0.750 m + 半边长 0.025 m"],
+    [4.52, "CPU 场景编译 build (s)", "orange", "含首次 Kernel 加载"],
+    [6.75, "GPU 热缓存 build (s)", "orange", "冷启动含 CUDA JIT 154.83 s"],
+    [1.0, "CPU 150 步耗时/步 (ms)", "green", "总 0.149 s，约 20x 实时"],
+    [3.2, "GPU 150 步耗时/步 (ms)", "green", "热缓存总 0.484 s；极小场景固定开销占主导"],
+    [1.76, "GPU tiled 渲染热帧 (ms)", "purple", "CPU 热帧 0.67 s；GPU 冷首帧 6.96 s"],
+    [0.213, "静态摩擦阈值 tan(12°)", "teal", "CPU 与 GPU 均 mu<=0.20 滑 / >=0.25 停"],
+    [37.2, "镜像安装耗时 (s)", "green", "uv pip + 清华源"]
+  ],
+  "result_lines": [
+    "GPU fixed with warp-lang 1.18.0+cu12 wheel: CUDA Toolkit 12.9 / Driver 12.8, cuda:0 RTX 5090 sm_120",
+    "hello_world: CPU and GPU both succeed, cube rest z=0.775 m (bench 0.750 m)",
+    "CPU build 4.52 s, 150 steps 0.149 s (1.0 ms/step); GPU warm build 6.75 s, 150 steps 0.484 s (3.2 ms/step), cold build 154.8 s incl JIT",
+    "render tiled 960x540 RGB: CPU warm 0.67 s; GPU warm 1.76 ms (warm first render 0.077 s, cold 6.96 s)",
+    "friction sweep 12 deg ramp: CPU and GPU both match threshold mu ~0.2126 (mu<=0.20 slide, mu>=0.25 static)",
+    "official 00_hello_world.py opened viser studio at :8081 and blocked until 40 s timeout"
+  ]
+}

@@ -1,0 +1,55 @@
+=== --help ===
+usage: gap [-h]
+           {run,check,skills,tools,registry,generate,viz,trace-diff,benchmark,policy}
+           ...
+
+gap — graph as policy: typed, verified robot skill graphs
+
+positional arguments:
+  {run,check,skills,tools,registry,generate,viz,trace-diff,benchmark,policy}
+    run                 Execute a gap workflow graph
+    check               Capability report: which tool bundles are operational
+                        here, and which skills are therefore runnable
+    skills              Inspect, verify, scaffold, and test skill bundles
+    tools               Inspect the merged tool catalog (connector + registry
+                        bundles)
+    registry            Manage skill registries (local bundle checkouts,
+                        layered by precedence)
+    generate            Generate a workflow graph from a natural-language
+                        instruction
+    viz                 Interactive web-based workflow visualizer
+    trace-diff          Align two dag_trace.json files by node name and report
+                        per-node and aggregate agreement.
+    benchmark           Run a benchmark sweep (families x variations x modes)
+                        or an acceptance gate
+    policy              Manage learned-policy servers (serve a bundle, list
+                        known bundles)
+
+options:
+  -h, --help            show this help message and exit
+[rc=0]
+=== registry list ===
+PRIORITY  NAME               PATH                                              SOURCE  DIST               TOOLS  SKILLS  STATUS
+1         open-robot-skills  /dev/shm/tangzh_other_official/open-robot-skills  env     open-robot-skills  8      33      ok    
+
+note: $GAP_SKILLS_PATH/--skills override is in force — project/user-configured registries are suppressed
+[rc=0]
+=== run examples/libero_quickstart/graph --sim libero_object_all_variance/0 --validate-only ===
+OK: 0 errors, 0 warning(s)
+[rc=0]
+=== run examples/libero_quickstart/graph_planner --validate-only ===
+[warning] subgraphs.grasp_sg.nodes.plan: could not introspect schema: union type hint for 'grasp_poses' must be T | None, got list[gap_core.types.Se3Pose] | gap_core.types.Se3Pose
+OK: 0 errors, 1 warning(s)
+[rc=0]
+=== skills check --help ===
+usage: gap skills check [-h] [--skills PATH] [--registry NAME] [--download]
+
+options:
+  -h, --help       show this help message and exit
+  --skills PATH    Registry checkout root(s); repeatable. Overrides
+                   $GAP_SKILLS_PATH and configured registries (default: the
+                   resolved registry set — see `gap registry list`)
+  --registry NAME  Restrict to one active registry by name
+  --download       After the checks, run each bundle's optional prefetch() to
+                   download model weights
+[rc=0]

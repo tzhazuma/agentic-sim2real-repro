@@ -6,7 +6,11 @@ from ppt_helpers import (COL, add_base, add_text, add_rect, add_card, add_metric
                          add_table, add_bullets, add_pill)
 
 MINI_DIR = r'C:\Users\tzh03\Downloads\复现结果\RoMA_RoboExpand_mini'
+MINI_V2_DIR = r'C:\Users\tzh03\Downloads\复现结果\RoMA_RoboExpand_mini_v2'
 SPAR_DIR = r'C:\Users\tzh03\Downloads\复现结果\SPAR'
+RSS_DIR = r'C:\Users\tzh03\Downloads\复现结果\RoboSimStudio'
+OTHERS_DIR = r'C:\Users\tzh03\Downloads\复现结果\Official_Others'
+ROMA27_DIR = r'C:\Users\tzh03\Downloads\复现结果\RoMA_27B'
 
 
 def _pct(x, nd=1):
@@ -173,6 +177,123 @@ def slide_mini_conclusion(prs, next_page, m):
     return s
 
 
+def slide_mini_v2(prs, next_page):
+    m2 = _load(os.path.join(MINI_V2_DIR, 'metrics.json'))
+    if not m2:
+        return None
+    s = add_base(prs, '深入改进｜mini v2：多尺度反例验证器 + 扩展到 N=800',
+                 '在 v1 基础上修复验证器假阴性，并继续拉长环境 Scaling 曲线（3 seeds，RTX 5090）', next_page())
+    vfix = m2['verification']['fixed']
+    vmul = m2['verification']['multiscale']
+    sc = m2['scaling_multiscale']
+    add_card(s, 0.55, 1.42, 4.35, 5.35, '改进方法：多尺度 + 随机反例搜索', [
+        'v1 只检查 3 个固定 near-miss（1.5×tol），漏掉还差 1.2×tol 的 loose_mild 坏 check（通过者标签错误率 31.9%）。',
+        'v2 新增 multiscale_false：位置径向扫描 9 个尺度（1.02–2.8×tol）×8 方向 + yaw 扫描 + 12 个随机目标扰动，共 84+ 探针。',
+        '所有探针半径 ≥1.02×true tol，正确 checker 必然拒绝 → 零误杀。',
+        '验证器仍只运行环境自带 check()，不接触真实 spec。',
+        '额外增加 N=800 的 Scaling 点，检查趋势是否饱和。',
+    ], accent=COL['teal'], fill=COL['teal_l'], title_size=13.5, body_size=9.5)
+
+    add_metric(s, 5.15, 1.42, 1.88, 1.20, '100%', '坏 check 捕获率', COL['green'], f"v1 {_pct(vfix['buggy_caught_rate'])} → v2 100%")
+    add_metric(s, 7.13, 1.42, 1.88, 1.20, '0 → 100%', 'loose_mild 捕获', COL['orange'], '119 个假阴性全部捕获')
+    add_metric(s, 9.11, 1.42, 1.88, 1.20, '100%', '干净环境通过率', COL['teal'], '零误杀')
+    add_metric(s, 11.09, 1.42, 1.70, 1.20, '0.0%', '训练标签错误率', COL['purple'], 'v1 1.7–4.7%')
+
+    headers = ['验证器', 'N', '默认', 'OOD', 'anchor', '标签错']
+    rows = [
+        ['v1 fixed', '100', '17.7% ± 1.2%', '18.3% ± 1.2%', '38.0%', '1.7%'],
+        ['v2 multi', '100', '17.7% ± 1.2%', '17.3% ± 0.5%', '36.7%', '0.0%'],
+        ['v1 fixed', '400', '45.0% ± 1.6%', '40.7% ± 2.6%', '84.0%', '4.7%'],
+        ['v2 multi', '400', '45.3% ± 5.4%', '41.0% ± 3.3%', '88.0%', '0.0%'],
+        ['v1 fixed', '800', '—', '—', '—', '—'],
+        ['v2 multi', '800', '56.0% ± 4.1%', '51.7% ± 4.9%', '94.3%', '0.0%'],
+    ]
+    add_text(s, 5.15, 2.80, 7.6, 0.3, 'Scaling 结果对比（v1 fixed vs v2 multi-scale）', size=12.5, bold=True, color=COL['navy'])
+    add_table(s, 5.15, 3.18, 7.64, 2.55, headers, rows, col_widths=[1.25, 0.65, 1.45, 1.45, 0.9, 0.95],
+              font_size=9.3, row_height=0.36)
+
+    add_card(s, 5.15, 5.88, 3.75, 0.95, None, [
+        {'text': '结论：验证器性质大幅提升（坏 check 71.2%→100%、标签错→0%），但 N=100/400 成功率差异在 seed 方差内 → 负结果；N=400→800 仍持续上升到 56.0%/51.7%。', 'size': 9.2},
+    ], accent=COL['orange'], fill=COL['orange_l'], title_size=10, body_size=9.2)
+    add_card(s, 9.04, 5.88, 3.75, 0.95, None, [
+        {'text': '下一步：补充更细粒度语义 bug 的定向探针；把多尺度验证器用于真实生成环境；将 mini 基准迁到 MuJoCo/LIBERO。', 'size': 9.2},
+    ], accent=COL['purple'], fill=COL['purple_l'], title_size=10, body_size=9.2)
+    return s
+
+
+def _slide_from_summary(prs, next_page, title, kicker, summary_path, accent_key='teal'):
+    data = _load(summary_path)
+    if not data:
+        return None
+    s = add_base(prs, title, kicker, next_page())
+    add_card(s, 0.55, 1.42, 5.65, 5.35, '实际执行步骤与说明',
+             (data.get('steps') or [])[:6] + (data.get('notes') or [])[:3],
+             accent=COL[accent_key], fill=COL[accent_key + '_l'] if (accent_key + '_l') in COL else COL['teal_l'],
+             title_size=14, body_size=9.2)
+    metrics = data.get('metrics') or []
+    for i, item in enumerate(metrics[:4]):
+        val, label, color, sub = (item + [''] * 4)[:4]
+        col = COL.get(color, COL[accent_key]) if isinstance(color, str) else color
+        add_metric(s, 6.42 + (i % 2) * 3.12, 1.42 + (i // 2) * 1.34, 2.98, 1.18,
+                   val, label, col, sub)
+    lines = data.get('result_lines') or []
+    add_card(s, 6.42, 4.24, 6.10, 2.53, '结果与结论', lines,
+             accent=COL['orange' if accent_key != 'orange' else 'purple'],
+             fill=COL['orange_l' if accent_key != 'orange' else 'purple_l'],
+             title_size=14, body_size=10.2)
+    return s
+
+
+def slide_rss(prs, next_page):
+    return _slide_from_summary(
+        prs, next_page,
+        '复现 3｜RoboSimStudio 官方冒烟（CPU + GPU）',
+        '官方仓库 RoboSimStudio · 用 warp-lang 1.18.0+cu12 修复 CUDA 12.8 驱动兼容 · 148 服务器 RTX 5090',
+        os.path.join(RSS_DIR, 'slides_summary.json'), 'teal')
+
+
+def slide_others(prs, next_page):
+    data = _load(os.path.join(OTHERS_DIR, 'slides_summary.json'))
+    if not data:
+        return None
+    s = add_base(prs, '复现 4｜其余官方仓库：GaP / RoboExpand / Real2Worlds2Real 核查',
+                 '真实 clone + 能跑的命令都跑过；缺代码/凭据/Blender/Isaac 的部分明确记录阻塞', next_page())
+    headers = ['仓库', '状态', '真实运行结果', '主要阻塞']
+    rows = []
+    for r in data.get('repos', []):
+        name = r.get('name', '').replace(' (graph-as-policy)', '')
+        status = r.get('status', '')
+        facts = '；'.join((r.get('key_facts') or [])[:3])
+        blockers = '；'.join((r.get('blockers') or [])[:2])
+        rows.append([name, status, facts, blockers])
+    add_table(s, 0.45, 1.42, 12.45, 4.75, headers, rows, col_widths=[1.45, 1.35, 5.15, 4.5],
+              font_size=8.6, row_height=1.15)
+    add_card(s, 0.45, 6.25, 12.45, 0.72, None, [
+        {'text': data.get('summary', ''), 'size': 9.8, 'bold': True},
+    ], accent=COL['orange'], fill=COL['orange_l'], title_size=10, body_size=9.8)
+    return s
+
+
+def slide_roma27b(prs, next_page):
+    data = _load(os.path.join(ROMA27_DIR, 'slides_summary.json'))
+    if not data:
+        return None
+    s = add_base(prs, '复现 5｜RoMA-27B：量化加载成功，生成退化（部分完成）',
+                 '官方仓库 + 56GB 权重 + 4/8-bit bitsandbytes serving 已跑通；官方 client HTTP 200 但输出乱码/重复，功能 smoke 未通过', next_page())
+    add_card(s, 0.55, 1.42, 5.9, 5.35, '已完成 / 为何暂停',
+             data.get('steps', []) + data.get('notes', []),
+             accent=COL['teal'], fill=COL['teal_l'], title_size=14, body_size=10.1)
+    metrics = data.get('metrics') or []
+    for i, item in enumerate(metrics[:4]):
+        val, label, color, sub = (item + [''] * 4)[:4]
+        col = COL.get(color, COL['teal']) if isinstance(color, str) else color
+        add_metric(s, 6.68 + (i % 2) * 3.0, 1.42 + (i // 2) * 1.34, 2.86, 1.18,
+                   val, label, col, sub)
+    add_card(s, 6.68, 4.24, 5.86, 2.53, '结论与下一步', data.get('result_lines', []),
+             accent=COL['purple'], fill=COL['purple_l'], title_size=14, body_size=10.2)
+    return s
+
+
 def build_repro_slides(prs, next_page):
     m = _load(os.path.join(MINI_DIR, 'metrics.json'))
     if not m:
@@ -181,3 +302,7 @@ def build_repro_slides(prs, next_page):
     slide_mini_setup(prs, next_page, m)
     slide_mini_ablation(prs, next_page, m)
     slide_mini_conclusion(prs, next_page, m)
+    slide_mini_v2(prs, next_page)
+    slide_rss(prs, next_page)
+    slide_others(prs, next_page)
+    slide_roma27b(prs, next_page)

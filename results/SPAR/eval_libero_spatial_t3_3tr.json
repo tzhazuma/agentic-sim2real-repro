@@ -1,0 +1,112 @@
+{
+  "benchmark": "libero",
+  "backend": "http",
+  "mode": "fast",
+  "served_name": "spar-9b",
+  "total_episodes": 3,
+  "total_success": 3,
+  "overall_sr_pct": 100.0,
+  "by_suite": {
+    "libero_spatial": {
+      "success": 3,
+      "total": 3,
+      "sr_pct": 100.0
+    }
+  },
+  "total_action_turns": 42,
+  "warm_p50_ms": 4859.88,
+  "overall_mean_ms": 4768.29,
+  "wall_clock_s": 223.7,
+  "episodes": [
+    {
+      "suite": "libero_spatial",
+      "task_id": 3,
+      "trial_id": 0,
+      "instruction": "",
+      "success": true,
+      "done": true,
+      "end_reason": "success",
+      "num_turns": 14,
+      "parse_ok_turns": 14,
+      "executed_steps": 110,
+      "mean_latency_ms": 4833.52,
+      "p50_latency_ms": 4843.63,
+      "turn_latencies_ms": [
+        4009.85,
+        3009.46,
+        3060.3,
+        4449.99,
+        4238.19,
+        4806.49,
+        4699.74,
+        4880.77,
+        5361.26,
+        5835.44,
+        5104.63,
+        5138.58,
+        6350.63,
+        6723.91
+      ]
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 3,
+      "trial_id": 1,
+      "instruction": "",
+      "success": true,
+      "done": true,
+      "end_reason": "success",
+      "num_turns": 14,
+      "parse_ok_turns": 14,
+      "executed_steps": 123,
+      "mean_latency_ms": 4802.0,
+      "p50_latency_ms": 4614.63,
+      "turn_latencies_ms": [
+        4434.02,
+        3816.84,
+        4597.96,
+        4382.93,
+        5216.44,
+        4347.19,
+        4631.3,
+        3962.51,
+        4859.88,
+        5629.49,
+        5763.38,
+        4449.45,
+        5669.1,
+        5467.52
+      ]
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 3,
+      "trial_id": 2,
+      "instruction": "",
+      "success": true,
+      "done": true,
+      "end_reason": "success",
+      "num_turns": 14,
+      "parse_ok_turns": 14,
+      "executed_steps": 114,
+      "mean_latency_ms": 4669.35,
+      "p50_latency_ms": 4839.74,
+      "turn_latencies_ms": [
+        3748.74,
+        3105.13,
+        4002.99,
+        4739.57,
+        4269.84,
+        3595.32,
+        4939.9,
+        5443.36,
+        4542.83,
+        5433.14,
+        4978.06,
+        5343.99,
+        5423.14,
+        5804.84
+      ]
+    }
+  ]
+}

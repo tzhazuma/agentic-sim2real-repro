@@ -1,0 +1,24 @@
+[config] device=cuda N_LIST=[20, 100, 400, 800] fixed_N_LIST=[100, 400] seeds=[0, 1, 2] epochs=220
+[config] gpu=NVIDIA GeForce RTX 5090
+[verify:fixed] passed=706 overall=0.706 clean=1.000 buggy_caught=0.712 loose_mild_caught=0.000 loose_mild_passed_corrupt=0.31932773109243695
+[verify:multiscale] passed=587 overall=0.587 clean=1.000 buggy_caught=1.000 loose_mild_caught=1.000 loose_mild_passed_corrupt=None
+[eval] held-out envs: 100
+[scale:multi] N=20 seed=0 cand=30 corrupt=0.000 train=2.0s succ=0.100 ood=0.100 anchor=0.270
+[scale:multi] N=20 seed=1 cand=29 corrupt=0.000 train=1.5s succ=0.130 ood=0.140 anchor=0.290
+[scale:multi] N=20 seed=2 cand=34 corrupt=0.000 train=1.5s succ=0.050 ood=0.040 anchor=0.260
+[scale:multi] N=100 seed=0 cand=159 corrupt=0.000 train=3.1s succ=0.160 ood=0.170 anchor=0.350
+[scale:multi] N=100 seed=1 cand=166 corrupt=0.000 train=3.0s succ=0.190 ood=0.170 anchor=0.420
+[scale:multi] N=100 seed=2 cand=155 corrupt=0.000 train=2.9s succ=0.180 ood=0.180 anchor=0.330
+[scale:multi] N=400 seed=0 cand=677 corrupt=0.000 train=9.3s succ=0.530 ood=0.450 anchor=0.900
+[scale:multi] N=400 seed=1 cand=658 corrupt=0.000 train=10.3s succ=0.410 ood=0.410 anchor=0.850
+[scale:multi] N=400 seed=2 cand=698 corrupt=0.000 train=10.3s succ=0.420 ood=0.370 anchor=0.890
+[scale:multi] N=800 seed=0 cand=1338 corrupt=0.000 train=17.9s succ=0.560 ood=0.510 anchor=0.960
+[scale:multi] N=800 seed=1 cand=1355 corrupt=0.000 train=19.4s succ=0.510 ood=0.460 anchor=0.950
+[scale:multi] N=800 seed=2 cand=1320 corrupt=0.000 train=19.0s succ=0.610 ood=0.580 anchor=0.920
+[scale:fixed] N=100 seed=0 cand=142 corrupt=0.030 train=3.1s succ=0.180 ood=0.200 anchor=0.390
+[scale:fixed] N=100 seed=1 cand=154 corrupt=0.010 train=2.9s succ=0.190 ood=0.180 anchor=0.390
+[scale:fixed] N=100 seed=2 cand=132 corrupt=0.010 train=2.9s succ=0.160 ood=0.170 anchor=0.360
+[scale:fixed] N=400 seed=0 cand=566 corrupt=0.045 train=9.7s succ=0.470 ood=0.430 anchor=0.840
+[scale:fixed] N=400 seed=1 cand=568 corrupt=0.050 train=10.0s succ=0.450 ood=0.420 anchor=0.850
+[scale:fixed] N=400 seed=2 cand=580 corrupt=0.045 train=10.1s succ=0.430 ood=0.370 anchor=0.830
+[done] wall=161.2s

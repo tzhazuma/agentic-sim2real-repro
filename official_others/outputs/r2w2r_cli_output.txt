@@ -1,0 +1,68 @@
+=== real2sim-harness --help
+usage: real2sim-harness [-h]
+                        {task,deliver,doctor,extract-video,reopen-scene,generate,resume,cousins}
+                        ...
+
+positional arguments:
+  {task,deliver,doctor,extract-video,reopen-scene,generate,resume,cousins}
+    task                domain tasks for your existing coding-agent session;
+                        starts no model
+    deliver             write or re-check the delivery record of an accepted
+                        twin (either route); reads files only
+    reopen-scene        retain an accepted scene and reopen Astra review for
+                        new evidence or reported defects
+    resume              resume a retained Codex generation run without
+                        resetting evidence or call counters
+    cousins             plan and generate object or whole-scene cousins after
+                        an accepted twin
+
+options:
+  -h, --help            show this help message and exit
+=== calibrated-scene-reconstruction --help
+usage: calibrated-scene-reconstruction [-h] tool ...
+
+Command line for calibrated scene reconstruction and its experience records.
+
+positional arguments:
+  tool        schemas, a scene tool (for example stage_s0), or evolve
+  arguments   arguments passed to the selected tool
+
+options:
+  -h, --help  show this help message and exit
+=== astra-station --help
+usage: astra-station [-h]
+                     {bind,init,tools,status,heldout,prompt,handoff,exec,run,new-twin-task}
+                     ...
+
+positional arguments:
+  {bind,init,tools,status,heldout,prompt,handoff,exec,run,new-twin-task}
+
+options:
+  -h, --help            show this help message and exit
+=== astra-e2e schemas keys
+['request', 'module_plan', 'stages', 'delivery_record']
+=== python -m astra_e2e.chain schemas head
+{
+ "request": {
+  "type": "object",
+  "required": [
+   "name",
+   "task",
+   "observations"
+  ],
+  "properties": {
+   "name": {
+    "type": "string",
+    "pattern": "^[a-z][a-z0-9_]{1,40}$"
+=== python -m astra_e2e.oversight schemas keys
+['intake', 'packet', 'report']
+=== real2sim-harness doctor
+{
+  "python": "3.12.3",
+  "blender": null,
+  "blender_ready": false,
+  "task_execution_ready": true,
+  "openai_api_key_set": false,
+  "chatgpt_plan_auth_dir": null,
+  "chatgpt_plan_auth_present": false
+}

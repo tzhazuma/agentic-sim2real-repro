@@ -1,0 +1,58 @@
+{
+  "title": "其余官方仓库核查：GaP / RoboExpand / Real2Worlds2Real",
+  "date": "2026-12-15",
+  "summary": "3 个官方仓库中：GaP 静态验证通过但完整 sim 被依赖构建与 API/HF 凭据阻塞；RoboExpand 仅发布占位 README 无代码；Real2Worlds2Real 轻量 CLI/schemas/doctor 全部跑通，重建闭环需 Blender 4.5 + Isaac Sim 5.1 + ASTRA 凭证与任务目录。",
+  "repos": [
+    {
+      "name": "GaP (graph-as-policy)",
+      "status": "部分可复现",
+      "status_color": "yellow",
+      "key_facts": [
+        "含 LIBERO-PRO / Variational-Automation-Benchmark / robosuite / robots_realtime 四个子模块",
+        "gap --help 成功；registry list: open-robot-skills 8 tools / 33 skills ok",
+        "gap skills check: 43 bundle(s): 43 PASS, 0 WARN, 0 FAIL",
+        "libero_quickstart graph --validate-only: OK: 0 errors, 0 warning(s)",
+        "graph_planner --validate-only: OK: 0 errors, 1 warning(s)"
+      ],
+      "blockers": [
+        "uv sync --extra quickstart 失败于 nvidia-curobo 构建：ModuleNotFoundError: No module named 'setuptools'",
+        "端到端 sim 需要 torch/libero/robosuite/mujoco/viser 等重型栈及各 bundle venv",
+        "需要 OPENROUTER_API_KEY（或 Vertex/vLLM）和 gated SAM3 的 HF_TOKEN；未提供",
+        "最小环境实跑 sim 报 ModuleNotFoundError: No module named 'viser'"
+      ]
+    },
+    {
+      "name": "RoboExpand",
+      "status": "无代码可复现",
+      "status_color": "red",
+      "key_facts": [
+        "HEAD=e5f3c60 仅 3 个文件：README.md、LICENSE、assets/asset-scene.webp",
+        "提交历史含 'Add RoboExpand code placeholder'",
+        "仅有 main 分支，无 tag / 无其他代码目录"
+      ],
+      "blockers": [
+        "官方仓库为占位 README，未发布 reconstruction / planning / trajectory generalization / tests 代码",
+        "无依赖清单、权重或可运行入口"
+      ]
+    },
+    {
+      "name": "Real2Worlds2Real",
+      "status": "部分可复现（离线 CLI 通过）",
+      "status_color": "yellow",
+      "key_facts": [
+        "三个本地包安装成功（清华镜像；直连 pypi.org 超时）",
+        "real2sim-harness / calibrated-scene-reconstruction / astra-station --help 均成功",
+        "astra-e2e schemas 顶层 keys: request, module_plan, stages, delivery_record；6 stages",
+        "chain / oversight / harness schemas 均成功输出",
+        "real2sim-harness doctor: python 3.12.3, blender=null, blender_ready=false, task_execution_ready=true, openai_api_key_set=false"
+      ],
+      "blockers": [
+        "仓库不含离线 pytest 测试套件",
+        "需 Blender 4.5.15 LTS 与 Isaac Sim 5.1 + Isaac Lab 2.3（独立 Python 3.11 环境/容器）",
+        "需 ASTRA/OpenAI API key 或 Codex CLI 授权；当前均未配置",
+        "任务目录（task specs、Isaac 后端、真机 worker）不在开源范围，需自备",
+        "GPU 场景流水线需按 real2sim/setup/*.sh 构建 pinned Python 3.11 环境"
+      ]
+    }
+  ]
+}

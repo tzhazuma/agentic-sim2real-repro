@@ -1,0 +1,89 @@
+### START libero_object task 0 18:59:09
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 1/3 libero_object/t0/tr0 success=True turns=20 exec_steps=166 p50=5084.5ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 2/3 libero_object/t0/tr1 success=True turns=20 exec_steps=171 p50=5159.8ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 3/3 libero_object/t0/tr2 success=True turns=20 exec_steps=164 p50=5105.3ms reason=success
+
+=== LIBERO CLOSED-LOOP SUMMARY ===
+  Overall SR     : 100.00% (3/3)
+  By Suite       : {"libero_object": {"success": 3, "total": 3, "sr_pct": 100.0}}
+  Warm P50 / Mean: 5133.92 ms / 5084.83 ms (60 turns)
+  Wall Clock     : 328.0 s
+
+### END libero_object task 0 rc=0 19:04:40
+### START libero_object task 1 19:04:40
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 1/3 libero_object/t1/tr0 success=True turns=18 exec_steps=145 p50=4900.9ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 2/3 libero_object/t1/tr1 success=True turns=18 exec_steps=145 p50=4953.5ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 3/3 libero_object/t1/tr2 success=True turns=18 exec_steps=144 p50=5193.6ms reason=success
+
+=== LIBERO CLOSED-LOOP SUMMARY ===
+  Overall SR     : 100.00% (3/3)
+  By Suite       : {"libero_object": {"success": 3, "total": 3, "sr_pct": 100.0}}
+  Warm P50 / Mean: 5132.82 ms / 5171.65 ms (54 turns)
+  Wall Clock     : 299.6 s
+
+### END libero_object task 1 rc=0 19:09:42
+### START libero_goal task 0 19:09:42
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 1/3 libero_goal/t0/tr0 success=True turns=25 exec_steps=181 p50=5647.3ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 2/3 libero_goal/t0/tr1 success=True turns=14 exec_steps=98 p50=4955.3ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 3/3 libero_goal/t0/tr2 success=True turns=13 exec_steps=95 p50=4431.5ms reason=success
+
+=== LIBERO CLOSED-LOOP SUMMARY ===
+  Overall SR     : 100.00% (3/3)
+  By Suite       : {"libero_goal": {"success": 3, "total": 3, "sr_pct": 100.0}}
+  Warm P50 / Mean: 5172.10 ms / 5277.06 ms (52 turns)
+  Wall Clock     : 293.2 s
+
+### END libero_goal task 0 rc=0 19:14:39
+### START libero_goal task 1 19:14:39
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 1/3 libero_goal/t1/tr0 success=True turns=14 exec_steps=107 p50=4358.5ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 2/3 libero_goal/t1/tr1 success=True turns=14 exec_steps=108 p50=4574.7ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 3/3 libero_goal/t1/tr2 success=True turns=17 exec_steps=118 p50=4633.6ms reason=success
+
+=== LIBERO CLOSED-LOOP SUMMARY ===
+  Overall SR     : 100.00% (3/3)
+  By Suite       : {"libero_goal": {"success": 3, "total": 3, "sr_pct": 100.0}}
+  Warm P50 / Mean: 4618.16 ms / 4606.97 ms (45 turns)
+  Wall Clock     : 223.8 s
+
+### END libero_goal task 1 rc=0 19:18:26
+### ALL DONE 19:18:26

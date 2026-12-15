@@ -1,0 +1,40 @@
+ROBODEXPAND
+e5f3c60 Update README.md
+ README.md | 2 --
+ 1 file changed, 2 deletions(-)
+62fafe5 Autoplay and loop the reconstruction scene in README
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+7346835 Add looping reconstruction scene animation
+ assets/asset-scene.webp | Bin 0 -> 992084 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+26bc2b0 Replace asset GIF with an inline scene video
+ README.md | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+1ea3671 Expand project README with demos and add Apache 2.0 license
+ LICENSE   | 202 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ README.md | 126 +++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 324 insertions(+), 4 deletions(-)
+882de04 Add RoboExpand code placeholder
+ README.md | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+GAP
+e572392 README, docs: point to the released self-learning pipeline
+53e8049 README: CoRL 2026 citation, paper and project-page links
+71549e1 Merge pull request #4 from lgulich/codex/robot-io-autolab
+febee27 Add joint and camera RobotIO boundary for GaP connectors
+c8b5515 Merge pull request #3 from graph-robots/integrate/skills-and-runtime
+
+R2W2R
+e59869a Link the interactive Naiwa demo below Titanic in the README
+2b61693 Add the standalone Naiwa page under examples/naiwa
+789c25a Add Chinese explanation for WeChat group invitations
+8f51644 Keep community QR columns evenly sized
+10ebffa Update WeChat community entry to maintainer invitation
+
+GAP_SUBMODULES
+ 2da49576af2b71845557fc7085d02097d1741c32 third_party/LIBERO-PRO (heads/master)
+ fd2bc0f63369ba39137df018bbca8f6b372ffa0b third_party/Variational-Automation-Benchmark (remotes/origin/packing_v0.1)
+ a498b087d4bc5a3981e3d27030d09bc537a537f3 third_party/robosuite (remotes/origin/maxf/egl_context)
+ b91fa9db001f68483025ba2f78d7d8853348d07f third_party/robots_realtime (b91fa9d)

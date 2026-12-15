@@ -1,0 +1,26 @@
+{
+  "status": "partial_degenerate_output",
+  "headline": "RoMA-27B 官方 56GB 权重在 5090 上 4-bit/8-bit 加载与 serving 成功，但量化生成输出退化，未通过功能 smoke",
+  "steps": [
+    "克隆官方仓库 vlm-as-policy/RoMA 并下载 h-siyuan/RoMA-27B 全部 20 个 safetensors 分片（约 56GB）",
+    "在 148 GPU3（RTX 5090 32GB，driver 12.8）用 bitsandbytes 4-bit 加载：17.0s，allocated 17.92GB / reserved 18.12GB",
+    "启动 OpenAI 兼容 server 并用官方 roma.deploy.client 发送官方样例（2 图，1836 prompt tokens）",
+    "结果 HTTP 200 但输出为乱码/重复文本，不是合法动作 JSON；8-bit（71.4s，29.95GB）与手工 2+2 测试同样退化"
+  ],
+  "notes": [
+    "BF16 27B 需要 >32GB 显存；官方推荐 vLLM（2×H100 TP=2 或单 80GB GPU），当前 5090 单卡只能量化",
+    "4-bit/8-bit 是加载成功但生成退化，判断为 transformers 5.9 + bitsandbytes 与该模型架构/量化兼容性问题",
+    "因此未进入 LIBERO-Pro 评测；不伪造动作或成功率"
+  ],
+  "metrics": [
+    ["20/20", "safetensors 分片", "teal", "56GB 权重完整下载"],
+    ["17.0 s / 17.9 GB", "4-bit 加载 / 显存", "orange", "8-bit: 71.4s / 29.95GB"],
+    ["HTTP 200", "官方 client 请求", "green", "1836 prompt tokens，2 图，7.31 tok/s"],
+    ["退化", "输出质量", "red", "乱码/重复，不是合法动作 JSON"]
+  ],
+  "result_lines": [
+    "RoMA-27B 官方权重与仓库已完整就绪，4-bit/8-bit 量化加载与 OpenAI 兼容 serving 可运行。",
+    "量化生成输出退化（重复乱码），功能 smoke 未通过；问题指向 bitsandbytes/transformers 与模型兼容性。",
+    "下一步建议：用官方 vLLM 栈做 BF16 张量并行（需多卡/大显存）或修复量化兼容后再跑 LIBERO-Pro。"
+  ]
+}

@@ -1,0 +1,26 @@
+Warp UserWarning: 
+   Insufficient CUDA driver version.
+   The minimum required CUDA driver version is 13.0, but the installed CUDA driver version is 12.8.
+   Visit https://nvidia.github.io/warp/stable/user_guide/installation.html for guidance.
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 12.8 (insufficient CUDA driver version!)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /home/tangzh/.cache/warp/1.18.0
+Module newton._src.geometry.inertia f6b4bd8 load on device 'cpu' took 2.62 ms  (cached)
+Module warp._src.coloring 811e0ea load on device 'cpu' took 0.64 ms  (cached)
+Module validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 0.44 ms  (cached)
+Module newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.52 ms  (cached)
+Module newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.55 ms  (cached)
+Module newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 0.96 ms  (cached)
+[rss] cpu (no CUDA device) · CUDA graphs off · renderer tiled (cpu is not a CUDA device)
+Module robosimstudio.core.readback 990015d load on device 'cpu' took 0.45 ms  (cached)
+the cube came to rest at z=0.775 m, on a bench whose top is at 0.750 m
+╭────── viser (listening *:8081) ───────╮
+│             ╷                         │
+│   HTTP      │ http://localhost:8081   │
+│   Websocket │ ws://localhost:8081     │
+│             ╵                         │
+╰───────────────────────────────────────╯
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.

@@ -479,7 +479,7 @@ def slide_deliverables():
         '论文中文翻译：`论文中文翻译\\01_RoMA_中文翻译.md` … `09_RoboSimStudio_中文翻译.md`，以及原始 PDF、打包 zip',
         '论文分析：`论文分析\\论文实验与内容分析.md`、`paper_analysis.json`',
         '相关文献：`相关文献调研\\Sim2Real_AgenticDataSynthesis_SimScaling_文献综述.md`、`papers.csv`',
-        '复现结果：`复现结果\\SPAR\\`、`复现结果\\RoMA_RoboExpand_mini\\`（report.md / metrics.json / plots）',
+        '复现结果：`SPAR\\`（24/24）、`RoMA_RoboExpand_mini\\`、`RoMA_RoboExpand_mini_v2\\`、`RoboSimStudio\\`、`Official_Others\\`、`RoMA_27B\\`',
         'PPT：`PPT\\Agentic_Sim2Real_论文精读与复现_2026-12-15.pptx`',
         '源码：`repro\\agentic-sim2real-repro\\`',
     ], accent=COL['teal'], fill=COL['teal_l'], title_size=14, body_size=10.4)

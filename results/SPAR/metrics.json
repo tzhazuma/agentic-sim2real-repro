@@ -31,17 +31,43 @@
     "episodes": 3,
     "successes": 3,
     "success_rate_pct": 100.0,
-    "turns_per_episode": [14, 14, 14],
+    "turns_per_episode": [
+      14,
+      14,
+      14
+    ],
     "parse_ok_turns": 42,
     "total_action_turns": 42,
-    "executed_steps": [107, 118, 116],
+    "executed_steps": [
+      107,
+      118,
+      116
+    ],
     "warm_p50_latency_ms": 4954.19,
     "overall_mean_latency_ms": 4763.5,
     "wall_clock_s": 221.9,
     "per_episode": [
-      {"trial": 0, "success": true, "turns": 14, "executed_steps": 107, "mean_latency_ms": 4707.42},
-      {"trial": 1, "success": true, "turns": 14, "executed_steps": 118, "mean_latency_ms": 4673.57},
-      {"trial": 2, "success": true, "turns": 14, "executed_steps": 116, "mean_latency_ms": 4909.5}
+      {
+        "trial": 0,
+        "success": true,
+        "turns": 14,
+        "executed_steps": 107,
+        "mean_latency_ms": 4707.42
+      },
+      {
+        "trial": 1,
+        "success": true,
+        "turns": 14,
+        "executed_steps": 118,
+        "mean_latency_ms": 4673.57
+      },
+      {
+        "trial": 2,
+        "success": true,
+        "turns": 14,
+        "executed_steps": 116,
+        "mean_latency_ms": 4909.5
+      }
     ]
   },
   "environment": {
@@ -60,5 +86,238 @@
     "Only a minimal subset (1 task x 3 trials) evaluated, not full LIBERO-2000. Numbers are real but not benchmark-comparable.",
     "torch 2.5.1+cpu manually downloaded (pytorch CPU index) into libero_venv; matplotlib install bumped numpy to 2.5.5.",
     "Server process left running on 148 GPU3 port 18080 (pid ~369780) for follow-up."
-  ]
+  ],
+  "extended": {
+    "protocol": "official examples/eval/eval_libero.py via remote_extended.sh: backend=http, mode=fast, temperature=0.0, max_turns=35, trials_per_task=3, camera_size=512, --no-uuid-image-cache",
+    "suites": [
+      "libero_spatial",
+      "libero_object",
+      "libero_goal"
+    ],
+    "tasks_total": 8,
+    "episodes": 24,
+    "successes": 24,
+    "success_rate_pct": 100.0,
+    "total_action_turns": 394,
+    "parse_errors": 0,
+    "warm_p50_latency_ms": 4871.91,
+    "overall_mean_latency_ms": 4938.04,
+    "min_latency_ms": 2912.01,
+    "max_latency_ms": 8287.05,
+    "total_wall_clock_s": 2123.4,
+    "by_suite": {
+      "libero_goal": {
+        "successes": 6,
+        "episodes": 6,
+        "sr_pct": 100.0,
+        "turns_total": 97,
+        "warm_p50_latency_ms": 4736.21,
+        "mean_latency_ms": 4966.19,
+        "wall_clock_s": 517.0
+      },
+      "libero_object": {
+        "successes": 6,
+        "episodes": 6,
+        "sr_pct": 100.0,
+        "turns_total": 114,
+        "warm_p50_latency_ms": 5084.51,
+        "mean_latency_ms": 5125.96,
+        "wall_clock_s": 627.6
+      },
+      "libero_spatial": {
+        "successes": 12,
+        "episodes": 12,
+        "sr_pct": 100.0,
+        "turns_total": 183,
+        "warm_p50_latency_ms": 4780.21,
+        "mean_latency_ms": 4806.05,
+        "wall_clock_s": 978.8
+      }
+    },
+    "by_task": [
+      {
+        "suite": "libero_goal",
+        "task_id": 0,
+        "file": "eval_libero_goal_t0_3tr.json",
+        "episodes": 3,
+        "successes": 3,
+        "success_rate_pct": 100.0,
+        "turns_per_episode": [
+          25,
+          14,
+          13
+        ],
+        "executed_steps": [
+          181,
+          98,
+          95
+        ],
+        "warm_p50_latency_ms": 5156.64,
+        "mean_latency_ms": 5277.06,
+        "wall_clock_s": 293.2
+      },
+      {
+        "suite": "libero_goal",
+        "task_id": 1,
+        "file": "eval_libero_goal_t1_3tr.json",
+        "episodes": 3,
+        "successes": 3,
+        "success_rate_pct": 100.0,
+        "turns_per_episode": [
+          14,
+          14,
+          17
+        ],
+        "executed_steps": [
+          107,
+          108,
+          118
+        ],
+        "warm_p50_latency_ms": 4565.26,
+        "mean_latency_ms": 4606.97,
+        "wall_clock_s": 223.8
+      },
+      {
+        "suite": "libero_object",
+        "task_id": 0,
+        "file": "eval_libero_object_t0_3tr.json",
+        "episodes": 3,
+        "successes": 3,
+        "success_rate_pct": 100.0,
+        "turns_per_episode": [
+          20,
+          20,
+          20
+        ],
+        "executed_steps": [
+          166,
+          171,
+          164
+        ],
+        "warm_p50_latency_ms": 5084.51,
+        "mean_latency_ms": 5084.83,
+        "wall_clock_s": 328.0
+      },
+      {
+        "suite": "libero_object",
+        "task_id": 1,
+        "file": "eval_libero_object_t1_3tr.json",
+        "episodes": 3,
+        "successes": 3,
+        "success_rate_pct": 100.0,
+        "turns_per_episode": [
+          18,
+          18,
+          18
+        ],
+        "executed_steps": [
+          145,
+          145,
+          144
+        ],
+        "warm_p50_latency_ms": 5046.8,
+        "mean_latency_ms": 5171.65,
+        "wall_clock_s": 299.6
+      },
+      {
+        "suite": "libero_spatial",
+        "task_id": 0,
+        "file": "eval_libero_spatial_t0_3tr.json",
+        "episodes": 3,
+        "successes": 3,
+        "success_rate_pct": 100.0,
+        "turns_per_episode": [
+          14,
+          14,
+          14
+        ],
+        "executed_steps": [
+          107,
+          118,
+          116
+        ],
+        "warm_p50_latency_ms": 4864.51,
+        "mean_latency_ms": 4763.5,
+        "wall_clock_s": 221.9
+      },
+      {
+        "suite": "libero_spatial",
+        "task_id": 1,
+        "file": "eval_libero_spatial_t1_3tr.json",
+        "episodes": 3,
+        "successes": 3,
+        "success_rate_pct": 100.0,
+        "turns_per_episode": [
+          17,
+          17,
+          17
+        ],
+        "executed_steps": [
+          167,
+          165,
+          162
+        ],
+        "warm_p50_latency_ms": 4769.98,
+        "mean_latency_ms": 4914.14,
+        "wall_clock_s": 278.7
+      },
+      {
+        "suite": "libero_spatial",
+        "task_id": 2,
+        "file": "eval_libero_spatial_t2_3tr.json",
+        "episodes": 3,
+        "successes": 3,
+        "success_rate_pct": 100.0,
+        "turns_per_episode": [
+          16,
+          16,
+          16
+        ],
+        "executed_steps": [
+          137,
+          141,
+          134
+        ],
+        "warm_p50_latency_ms": 4816.55,
+        "mean_latency_ms": 4761.5,
+        "wall_clock_s": 254.5
+      },
+      {
+        "suite": "libero_spatial",
+        "task_id": 3,
+        "file": "eval_libero_spatial_t3_3tr.json",
+        "episodes": 3,
+        "successes": 3,
+        "success_rate_pct": 100.0,
+        "turns_per_episode": [
+          14,
+          14,
+          14
+        ],
+        "executed_steps": [
+          110,
+          123,
+          114
+        ],
+        "warm_p50_latency_ms": 4773.03,
+        "mean_latency_ms": 4768.29,
+        "wall_clock_s": 223.7
+      }
+    ],
+    "files": [
+      "eval_libero_goal_t0_3tr.json",
+      "eval_libero_goal_t1_3tr.json",
+      "eval_libero_object_t0_3tr.json",
+      "eval_libero_object_t1_3tr.json",
+      "eval_libero_spatial_t0_3tr.json",
+      "eval_libero_spatial_t1_3tr.json",
+      "eval_libero_spatial_t2_3tr.json",
+      "eval_libero_spatial_t3_3tr.json"
+    ],
+    "notes": [
+      "扩展评测包含原有 libero_spatial task0 x3，共 8 个任务 x 3 试次 = 24 个 episode，全部真实闭环评测，无失败/无解析错误。",
+      "tf_server 在 127.0.0.1:18080 (GPU3) 持续在线，进程 PID 369780；未重启服务。",
+      "此为子集评测（spatial 4/10 任务，object 2/10，goal 2/10），非完整 LIBERO-2000 基准，不能直接与论文数字对比。"
+    ]
+  }
 }

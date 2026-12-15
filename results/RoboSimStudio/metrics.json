@@ -1,0 +1,105 @@
+{
+  "tool": "RoboSimStudio",
+  "repo": "https://github.com/robosimstudio/robosimstudio",
+  "commit_date": "2026-12-15 (shallow clone main)",
+  "device": "cpu + cuda:0 (NVIDIA GeForce RTX 5090, sm_120)",
+  "gpu_note": "Solved: PyPI warp-lang 1.18.0 is built with CUDA Toolkit 13.4 (requires R580+ driver / driver >=13.0) and rejects driver 570.211.01 (CUDA 12.8). Using NVIDIA's official GitHub Releases wheel warp_lang-1.18.0+cu12 (CUDA Toolkit 12.9) via PYTHONPATH enables cuda:0 on RTX 5090 (sm_120) under Driver 12.8 (CUDA Toolkit 12.9, Driver 12.8). GPU used CUDA_VISIBLE_DEVICES=3 (~32 GB free), other GPUs untouched.",
+  "env": {
+    "path": "/dev/shm/tangzh_rss/robosimstudio/.venv",
+    "python": "3.12.3",
+    "install_method": "uv export --frozen --extra cpu --no-group rtx + uv pip install -r req.txt --index-url https://pypi.tuna.tsinghua.edu.cn/simple",
+    "install_time_s": 37.2,
+    "base_uv_sync_note": "uv sync --frozen hung/timed out downloading wheels from files.pythonhosted.org (network ~150 KB/s or stalled); mirror install completed in 37 s",
+    "warp_gpu_override": {
+      "wheel": "warp_lang-1.18.0+cu12-py3-none-manylinux_2_28_x86_64.whl",
+      "url": "https://github.com/NVIDIA/warp/releases/download/v1.18.0/warp_lang-1.18.0%2Bcu12-py3-none-manylinux_2_28_x86_64.whl",
+      "sha256": "6dda3c163dde4edaa7d46ade9fff3ddb1126ee7b147d9d890cd38cc70dafd656",
+      "unpacked_path": "/dev/shm/tangzh_rss/warp_cu12/site",
+      "activation": "PYTHONPATH=/dev/shm/tangzh_rss/warp_cu12/site:/dev/shm/tangzh_rss/robosimstudio",
+      "warp_greeting": "Warp 1.18.0 initialized: CUDA Toolkit 12.9, Driver 12.8; cuda:0 NVIDIA GeForce RTX 5090 (31 GiB, sm_120, mempool enabled)"
+    }
+  },
+  "hello_world": {
+    "official_script_run": true,
+    "official_script_output": "the cube came to rest at z=0.775 m, on a bench whose top is at 0.750 m",
+    "official_script_studio": "viser listening on :8081, blocked serving until timeout kill at 40 s",
+    "headless_replica": true,
+    "cube_start_z_m": 0.85,
+    "cube_rest_z_m": 0.7749954462051392,
+    "sim_time_s": 3.0,
+    "steps": 150,
+    "scene_build_s": 4.515584032982588,
+    "run_150_steps_s": 0.14886743016541004,
+    "ms_per_step": 1.0,
+    "realtime_factor": 20.15,
+    "in_process_total_s": 6.7862307713367045,
+    "first_ever_wall_s": 37.2,
+    "names": ["cube", "panda", "table"]
+  },
+  "render": {
+    "ok": true,
+    "renderer": "tiled",
+    "resolution": [540, 960, 3],
+    "first_frame_s": 3.87,
+    "warm_frame_s": 0.67,
+    "file": "hello_world.png"
+  },
+  "friction_sweep": {
+    "setup": "50 mm cube on 12-degree fixed slab ramp, cell=void, MUJOCO_500HZ (50 Hz control, 500 Hz physics), 100 control steps = 2.0 s",
+    "finding": "MuJoCo combines geom sliding friction by max(mu_a, mu_b): cube friction alone had no effect while the ramp stayed at default 1.0; setting both makes Coulomb threshold match tan(12 deg)=0.2126",
+    "static_threshold_mu": 0.21255656167002213,
+    "trials": [
+      {"mu": 0.05, "dx_m": 0.8037, "end_speed_mps": 0.0, "slides": true},
+      {"mu": 0.10, "dx_m": 0.6420, "end_speed_mps": 0.0, "slides": true},
+      {"mu": 0.15, "dx_m": 0.6910, "end_speed_mps": 0.0, "slides": true},
+      {"mu": 0.20, "dx_m": 0.4247, "end_speed_mps": 0.4277, "slides": true},
+      {"mu": 0.25, "dx_m": 0.0325, "end_speed_mps": 0.0087, "slides": false},
+      {"mu": 0.30, "dx_m": 0.0133, "end_speed_mps": 0.0, "slides": false},
+      {"mu": 0.50, "dx_m": 0.0069, "end_speed_mps": 0.0, "slides": false},
+      {"mu": 1.00, "dx_m": 0.0049, "end_speed_mps": 0.0, "slides": false}
+    ]
+  },
+  "gpu": {
+    "device": "cuda:0 (physical GPU3 via CUDA_VISIBLE_DEVICES=3)",
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "arch": "sm_120",
+    "driver_version": "570.211.01 (CUDA 12.8)",
+    "warp_toolkit_version": "12.9",
+    "warp_version": "1.18.0+cu12",
+    "cuda_graphs": true,
+    "renderer": "tiled",
+    "hello_world": {
+      "cube_rest_z_m": 0.7749953269958496,
+      "sim_time_s": 3.0,
+      "output_line": "the cube came to rest at z=0.775 m, on a bench whose top is at 0.750 m",
+      "cold_build_s_incl_jit": 154.82732279831544,
+      "cold_run_150_s": 0.48529741493985057,
+      "warm_build_s": 6.747584400232881,
+      "warm_run_150_first_s": 0.48447376070544124,
+      "warm_run_150_second_s": 0.47988669108599424,
+      "warm_ms_per_step": 3.2
+    },
+    "render": {
+      "ok": true,
+      "resolution": [540, 960, 3],
+      "cold_first_frame_s_incl_jit": 6.956996821798384,
+      "warm_first_render_s": 0.0774431237950921,
+      "warm_second_frame_s": 0.0017623272724449635,
+      "file": "hello_world_gpu.png"
+    },
+    "friction_sweep": {
+      "static_threshold_mu": 0.21255656167002213,
+      "finding": "same sliding/static split as CPU: mu<=0.20 slides, mu>=0.25 static; MuJoCo-Warp prints linesearch iterations limit warnings on GPU",
+      "trials": [
+        {"mu": 0.05, "dx_m": 0.8551, "end_speed_mps": 0.0, "slides": true},
+        {"mu": 0.10, "dx_m": 0.8692, "end_speed_mps": 0.0, "slides": true},
+        {"mu": 0.15, "dx_m": 0.5630, "end_speed_mps": 0.0, "slides": true},
+        {"mu": 0.20, "dx_m": 0.4296, "end_speed_mps": 0.4583, "slides": true},
+        {"mu": 0.25, "dx_m": 0.0327, "end_speed_mps": 0.0153, "slides": false},
+        {"mu": 0.30, "dx_m": 0.0144, "end_speed_mps": 0.0, "slides": false},
+        {"mu": 0.50, "dx_m": 0.0071, "end_speed_mps": 0.0, "slides": false},
+        {"mu": 1.00, "dx_m": 0.0049, "end_speed_mps": 0.0, "slides": false}
+      ]
+    }
+  }
+}

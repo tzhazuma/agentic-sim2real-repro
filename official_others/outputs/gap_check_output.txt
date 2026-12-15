@@ -1,0 +1,161 @@
+=== check ===
+environment
+  python 3.12.3 · gap 0.1.0.dev0
+  gpu: OK — NVIDIA GeForce RTX 5090, 32607 MiB; NVIDIA GeForce RTX 5090, 32607 MiB; NVIDIA GeForce RTX 5090, 32607 MiB; NVIDIA GeForce RTX 5090, 32607 MiB
+  llm: openrouter MISSING (export OPENROUTER_API_KEY=...) · vertex MISSING (gcloud auth application-default login)
+  vlm: openrouter MISSING — default (no GAP_VLM_PROVIDER or GAP_LLM_PROVIDER set) — no OpenRouter API key  (export OPENROUTER_API_KEY=... (or GAP_VLM_API_KEY), or route the vlm bundle elsewhere (export GAP_VLM_PROVIDER=vertex or set GAP_LLM_PROVIDER — VLM inherits when unset))
+
+registries (1 active)
+  1. open-robot-skills  /dev/shm/tangzh_other_official/open-robot-skills  [env]
+
+[registry open-robot-skills]
+  [policy] molmoact-libero: READY
+      weights: bundle has no weights_cached() hook — run `gap skills check --download` to (pre)fetch
+  [policy] pi05-libero: READY
+      weights: bundle has no weights_cached() hook — run `gap skills check --download` to (pre)fetch
+  [skill] anchoring-a-free-end: READY
+  [skill] computing-feature-mating-poses: READY
+  [skill] executing-feature-mating: READY
+  [skill] executing-held-object-motion: READY
+  [skill] grasping-concave-contour: READY
+  [skill] grasping-direct-ik: READY
+  [skill] grasping-linear-feature: READY
+  [skill] grasping-short-axis: READY
+  [skill] grasping-with-planner: READY
+  [skill] perceiving-deformable-linear-objects: READY
+  [skill] perceiving-functional-features: READY
+  [skill] perceiving-next-item: READY
+  [skill] perceiving-object-parts: READY
+  [skill] perceiving-objects: READY
+  [skill] perceiving-objects-oneshot: READY
+  [skill] perceiving-relational-correspondences: READY
+  [skill] perceiving-routing-fixtures: READY
+  [skill] perceiving-sorting-pairs: READY
+  [skill] placing-held-feature: READY
+  [skill] planning-held-object-motion: READY
+  [skill] plugging-a-cable-end: READY
+  [skill] proposing-short-axis-grasps: READY
+  [skill] proposing-side-grasps: READY
+  [skill] reconstructing-collision-worlds: READY
+  [skill] registering-held-objects: READY
+  [skill] seating-a-cable-crossing: READY
+  [skill] selecting-reachable-grasp: READY
+  [skill] tipping-over-a-surface-edge: READY
+  [skill] tracking-objects: READY
+  [skill] transporting-objects: READY
+  [skill] verifying-a-cable-route: READY
+  [skill] verifying-grasps: READY
+  [skill] verifying-placement: READY
+  [tool] curobo: READY
+  [tool] curve: READY
+  [tool] gemini-er: NOT READY
+      env_any:GOOGLE_API_KEY|GEMINI_API_KEY: none of GOOGLE_API_KEY, GEMINI_API_KEY set — export GOOGLE_API_KEY=...  (any one of these works; see the bundle's SKILL.md)
+  [tool] geometry: READY
+  [tool] grounding-dino: READY
+      weights: bundle has no weights_cached() hook — run `gap skills check --download` to (pre)fetch
+  [tool] molmo: NOT READY
+      env:GAP_MOLMO_BASE_URL: GAP_MOLMO_BASE_URL not set — export GAP_MOLMO_BASE_URL=...  (see the bundle's SKILL.md)
+  [tool] sam3: READY
+      weights: bundle has no weights_cached() hook — run `gap skills check --download` to (pre)fetch
+  [tool] vlm: NOT READY
+      env_any:OPENROUTER_API_KEY|GAP_VLM_API_KEY|GAP_VLM_BASE_URL|GAP_VLM_PROJECT_ID|GOOGLE_CLOUD_PROJECT|GAP_LLM_PROVIDER: none of OPENROUTER_API_KEY, GAP_VLM_API_KEY, GAP_VLM_BASE_URL, GAP_VLM_PROJECT_ID, GOOGLE_CLOUD_PROJECT, GAP_LLM_PROVIDER set — export OPENROUTER_API_KEY=...  (any one of these works; see the bundle's SKILL.md)
+  [skill] anchoring-a-free-end: READY — needs a connector providing cable.plan_support, robot.set_grip, robot.wait_steps
+  [skill] executing-feature-mating: READY — needs a connector providing robot.move_cartesian_until_contact, robot.wait_steps, motion.plan_to_pose, motion.plan_linear
+  [skill] executing-held-object-motion: READY — needs a connector providing motion.plan_to_pose, motion.plan_linear
+  [skill] grasping-concave-contour: READY — needs a connector providing robot.describe_gripper
+  [skill] grasping-direct-ik: READY — needs a connector providing robot.describe_workspace, robot.describe_gripper, robot.grasp_frame
+  [skill] perceiving-next-item: BLOCKED — blocked by: vlm
+  [skill] perceiving-object-parts: BLOCKED — blocked by: vlm
+  [skill] perceiving-objects: BLOCKED — blocked by: vlm
+  [skill] perceiving-objects-oneshot: BLOCKED — blocked by: vlm
+  [skill] perceiving-sorting-pairs: BLOCKED — blocked by: vlm
+  [skill] placing-held-feature: READY — needs a connector providing sim.get_object_pose
+  [skill] planning-held-object-motion: READY — needs a connector providing motion.plan_joint
+  [skill] plugging-a-cable-end: READY — needs a connector providing robot.grasp_frame, cable.plan_support, robot.set_grip, robot.wait_steps
+  [skill] proposing-short-axis-grasps: READY — needs a connector providing sim.get_object_obb, robot.describe_gripper, robot.grasp_frame
+  [skill] proposing-side-grasps: READY — needs a connector providing sim.get_object_obb, robot.describe_gripper, robot.grasp_frame
+  [skill] reconstructing-collision-worlds: READY — needs a connector providing motion.get_robot_collision_spheres
+  [skill] seating-a-cable-crossing: READY — needs a connector providing robot.wait_steps
+  [skill] selecting-reachable-grasp: READY — needs a connector providing robot.describe_arm, motion.plan_joint, sim.clearance
+  [skill] tipping-over-a-surface-edge: READY — needs a connector providing sim.get_object_pose, sim.query, robot.describe_arm, robot.describe_gripper, robot.grasp_frame, robot.set_grip, robot.stream_dual, robot.wait_steps, motion.plan_linear, motion.plan_joint
+  [skill] transporting-objects: BLOCKED — blocked by: vlm; needs a connector providing robot.describe_arm, robot.describe_gripper, robot.describe_workspace, robot.grasp_frame, robot.wait_steps
+[rc=0]
+=== skills check ===
+[tool] curobo: PASS (venv missing — run `gap skills install curobo`)
+[tool] curve: PASS (venv missing — run `gap skills install curve`)
+[tool] gemini-er: PASS (venv missing — run `gap skills install gemini-er`)
+[tool] geometry: PASS (venv missing — run `gap skills install geometry`)
+[tool] grounding-dino: PASS (venv missing — run `gap skills install grounding-dino`)
+[tool] molmo: PASS (venv missing — run `gap skills install molmo`)
+[tool] sam3: PASS (venv missing — run `gap skills install sam3`)
+[tool] vlm: PASS (venv missing — run `gap skills install vlm`)
+[skill] anchoring-a-free-end: PASS
+[skill] computing-feature-mating-poses: PASS
+[skill] executing-feature-mating: PASS
+[skill] executing-held-object-motion: PASS
+[skill] grasping-concave-contour: PASS
+[skill] grasping-direct-ik: PASS
+[skill] grasping-linear-feature: PASS
+[skill] grasping-short-axis: PASS
+[skill] grasping-with-planner: PASS
+[skill] perceiving-deformable-linear-objects: PASS
+[skill] perceiving-functional-features: PASS
+[skill] perceiving-next-item: PASS
+[skill] perceiving-object-parts: PASS
+[skill] perceiving-objects: PASS
+[skill] perceiving-objects-oneshot: PASS
+[skill] perceiving-relational-correspondences: PASS
+[skill] perceiving-routing-fixtures: PASS
+[skill] perceiving-sorting-pairs: PASS
+[skill] placing-held-feature: PASS
+[skill] planning-held-object-motion: PASS
+[skill] plugging-a-cable-end: PASS
+[skill] proposing-short-axis-grasps: PASS
+[skill] proposing-side-grasps: PASS
+[skill] reconstructing-collision-worlds: PASS
+[skill] registering-held-objects: PASS
+[skill] seating-a-cable-crossing: PASS
+[skill] selecting-reachable-grasp: PASS
+[skill] tipping-over-a-surface-edge: PASS
+[skill] tracking-objects: PASS
+[skill] transporting-objects: PASS
+[skill] verifying-a-cable-route: PASS
+[skill] verifying-grasps: PASS
+[skill] verifying-placement: PASS
+[policy] molmoact-libero: PASS (venv missing — run `gap skills install molmoact-libero`)
+[policy] pi05-libero: PASS (venv missing — run `gap skills install pi05-libero`)
+
+43 bundle(s): 43 PASS, 0 WARN, 0 FAIL
+[rc=0]
+=== run examples/libero_quickstart/graph --sim libero_object_all_variance/0 --no-video --trace-dir /tmp/gap_trace_test ===
+Traceback (most recent call last):
+  File "/tmp/gap_cli.py", line 3, in <module>
+    main()
+  File "/dev/shm/tangzh_other_official/gap/gap/cli/__init__.py", line 58, in main
+    result = args.func(args)
+             ^^^^^^^^^^^^^^^
+  File "/dev/shm/tangzh_other_official/gap/gap/cli/run.py", line 181, in _handle
+    connector = gap.connector.sim(
+                ^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/tangzh_other_official/gap/gap/connector/sim.py", line 354, in sim
+    factory, key = resolve(env)
+                   ^^^^^^^^^^^^
+  File "/dev/shm/tangzh_other_official/gap/gap/envs/registry.py", line 105, in resolve
+    return _load_factory(entry.factory_path), entry.key
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/tangzh_other_official/gap/gap/envs/registry.py", line 92, in _load_factory
+    module = importlib.import_module(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/dev/shm/tangzh_other_official/gap/gap/envs/libero_env.py", line 24, in <module>
+    import viser.transforms as vtf
+ModuleNotFoundError: No module named 'viser'
+[rc=1]

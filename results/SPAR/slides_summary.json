@@ -1,28 +1,49 @@
 {
   "status": "completed",
-  "headline": "SPAR-9B-RL-LIBERO-Fast 在 LIBERO-Spatial 任务0 上 3/3 试次全部成功",
+  "headline": "SPAR-9B-RL-LIBERO-Fast 官方 LIBERO 真实评测 24/24 全部成功（3 套件 8 任务 24 试次）",
   "steps": [
     "在 148 服务器 GPU3 加载完整 18.8GB BF16 权重（transformers 5.9.0，8.4s，显存 18.82GB）并启动 OpenAI 兼容 tf_server.py",
     "用官方例程 OpenAIVLLMActionClient 跑通 fast/JSON-prefill 协议：合法动作 JSON，单轮 4.25s / 61 tokens",
     "补齐 LIBERO 仿真环境（libero_venv：mujoco 3.2.3、robosuite 1.4.0、bddl、torch CPU、EGL 渲染）并打开原生 episode",
     "用官方 eval_libero.py 闭环评测 libero_spatial task0 × 3 trials（35 轮上限，temperature=0）",
-    "记录真实指标并归档 JSON/日志/报告到 复现结果/SPAR，删除 6.1GB 临时尾部文件"
+    "扩展真实评测：官方 eval_libero.py 在 libero_spatial(t0-3)、libero_object(t0-1)、libero_goal(t0-1) 共 8 任务×3 trials=24 episodes 闭环评测，全部成功",
+    "汇总真实指标（成功率/轮数/P50 延迟/错误数）并归档 8 份 JSON、扩展评测日志、更新 report.md 与 metrics.json"
   ],
   "notes": [
     "官方推理栈为 vLLM + RTX 5090D megakernel；本次用 transformers BF16 shim 替代，未启用 suffix speculation/FP8/compaction",
-    "shim 不支持 uuid 图像缓存，评测加 --no-uuid-image-cache，导致每轮重发历史图像、prompt tokens 递增",
-    "仅评测 1 个任务 3 个试次的最小真实子集，非完整 LIBERO-2000 基准"
+    "shim 不支持 uuid 图像缓存，评测加 --no-uuid-image-cache，导致每轮重发历史图像、prompt tokens 递增（~1k→~10k）",
+    "评测为 LIBERO 子集：spatial 4/10、object 2/10、goal 2/10 任务各 3 trials，共 24 episodes；成功率为真实闭环测量，非完整 LIBERO-2000 基准"
   ],
   "metrics": [
-    ["3/3 (100%)", "LIBERO 成功率", "teal", "libero_spatial task0，3 trials，每 trial 14 轮"],
-    ["4.95 s", "单步 P50 延迟", "orange", "42 个动作轮，均值 4.76s，transformers BF16 shim"],
-    ["8.4 s / 18.8 GB", "模型加载 / 显存", "green", "18,819,729,424 bytes BF16，GPU3 RTX 5090"],
-    ["42/42", "合法 JSON 动作轮", "purple", "全部通过官方 parse_and_validate_action，0 解析错误"]
+    [
+      "24/24 (100%)",
+      "LIBERO 成功率",
+      "teal",
+      "3 套件 8 任务×3 trials：spatial 12/12、object 6/6、goal 6/6；394 轮 0 解析错误"
+    ],
+    [
+      "4.87 s",
+      "单步 P50 延迟",
+      "orange",
+      "394 轮均值 4.94s，transformers BF16 shim，GPU3 RTX 5090"
+    ],
+    [
+      "8.4 s / 18.8 GB",
+      "模型加载 / 显存",
+      "green",
+      "18,819,729,424 bytes BF16，服务仍在 18080 运行"
+    ],
+    [
+      "8 任务",
+      "评测任务数",
+      "purple",
+      "24 episodes：3 trials/任务；spatial/object/goal 共 8 任务"
+    ]
   ],
   "result_lines": [
-    "SPAR-9B-RL-LIBERO-Fast 在服务器 148 成功加载并输出合法机器人动作 JSON。",
-    "官方 eval_libero.py 闭环评测 libero_spatial task0：3/3 试次成功，每试次 14 轮、约 107-118 物理步。",
-    "单轮延迟 P50 4.95s / 均值 4.76s（共 42 轮，221.9s 墙钟）。",
-    "最小真实复现已跑通；推理用 transformers BF16 shim（无 vLLM/5090D megakernel），仅覆盖 1 任务×3 试次的协议验证子集。"
+    "SPAR-9B-RL-LIBERO-Fast 在服务器 148 GPU3 加载并持续提供动作 JSON（18080 端口）。",
+    "官方 eval_libero.py 闭环评测 8 个任务×3 试次共 24 episodes：24/24 成功（100%），每 episode 13-25 轮。",
+    "全套件：libero_spatial 12/12、libero_object 6/6、libero_goal 6/6；394 个动作轮全部合法 JSON，0 解析错误。",
+    "单轮延迟 P50 4.87s / 均值 4.94s，总墙钟约 35 分钟（2123s）；推理用 transformers BF16 shim（无 vLLM/5090D megakernel）。"
   ]
 }

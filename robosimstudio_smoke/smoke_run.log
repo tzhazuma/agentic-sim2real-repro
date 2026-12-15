@@ -1,0 +1,33 @@
+Warp UserWarning: 
+   Insufficient CUDA driver version.
+   The minimum required CUDA driver version is 13.0, but the installed CUDA driver version is 12.8.
+   Visit https://nvidia.github.io/warp/stable/user_guide/installation.html for guidance.
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, Driver 12.8 (insufficient CUDA driver version!)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /home/tangzh/.cache/warp/1.18.0
+Module newton._src.geometry.inertia f6b4bd8 load on device 'cpu' took 2.62 ms  (cached)
+Module warp._src.coloring 811e0ea load on device 'cpu' took 0.61 ms  (cached)
+Module validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 0.35 ms  (cached)
+Module newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.43 ms  (cached)
+Module newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.42 ms  (cached)
+Module newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 0.73 ms  (cached)
+[rss] cpu (no CUDA device) · CUDA graphs off · renderer tiled (cpu is not a CUDA device)
+Module robosimstudio.core.readback 990015d load on device 'cpu' took 0.33 ms  (cached)
+the cube came to rest at z=0.775 m, on a bench whose top is at 0.750 m
+[sim] rendering with tiled, the colliders alone: cpu is not a CUDA device
+Module newton._src.sensors.warp_raytrace.camera_utils 6448de5 load on device 'cpu' took 0.36 ms  (cached)
+Module create_kernel__locals__render_megakernel_13b279a2 96bdfd3 load on device 'cpu' took 0.39 ms  (cached)
+Module robosimstudio.solvers.render.tiled 6cfbfda load on device 'cpu' took 0.38 ms  (cached)
+render ok: rgb (540, 960, 3) in 0.67 s -> /dev/shm/tangzh_rss/smoke_out/hello_world.png
+mu=0.05: dx=+0.8037 m  end_xyz=(0.6437, 0.0000, 0.0250)  |v|=0.0000
+mu=0.10: dx=+0.6420 m  end_xyz=(0.4820, -0.0000, 0.0250)  |v|=0.0000
+mu=0.15: dx=+0.6910 m  end_xyz=(0.5310, -0.0000, 0.0250)  |v|=0.0000
+mu=0.20: dx=+0.4247 m  end_xyz=(0.2647, 0.0000, 0.2774)  |v|=0.4277
+mu=0.25: dx=+0.0325 m  end_xyz=(-0.1275, 0.0000, 0.3629)  |v|=0.0087
+mu=0.30: dx=+0.0133 m  end_xyz=(-0.1467, 0.0000, 0.3670)  |v|=0.0000
+mu=0.50: dx=+0.0069 m  end_xyz=(-0.1531, 0.0000, 0.3683)  |v|=0.0000
+mu=1.00: dx=+0.0049 m  end_xyz=(-0.1551, -0.0000, 0.3688)  |v|=0.0000
+WROTE /dev/shm/tangzh_rss/smoke_out/smoke_raw.json

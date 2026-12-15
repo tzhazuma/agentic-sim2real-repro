@@ -1,0 +1,69 @@
+Warp 1.18.0 initialized:
+   CUDA Toolkit 12.9, Driver 12.8
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (31 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     /home/tangzh/.cache/warp/1.18.0
+Module newton._src.geometry.inertia 060c986 load on device 'cuda:0' took 0.90 ms  (cached)
+Module warp._src.coloring 811e0ea load on device 'cpu' took 1.89 ms  (cached)
+Module validate_and_correct_inertia_kernel_1ff2ac62 1ff2ac6 load on device 'cuda:0' took 0.48 ms  (cached)
+Module newton._src.geometry.bvh 58a3a49 load on device 'cuda:0' took 0.60 ms  (cached)
+Module create_eval_articulation_fk_tile__locals__eval_articulation_fk_tile_e991bdf3 ab4024e load on device 'cuda:0' took 0.45 ms  (cached)
+Module newton._src.solvers.mujoco.kernels f77d9bf load on device 'cuda:0' took 6.45 ms  (cached)
+Module mujoco_warp._src.set_const 4f91db5 load on device 'cuda:0' took 1.69 ms  (cached)
+Module mujoco_warp._src.smooth 7937da7 load on device 'cuda:0' took 2.05 ms  (cached)
+Module _small_cholesky_factorize_block__locals__kernel_79a57364 20d25ea load on device 'cuda:0' took 0.38 ms  (cached)
+Module _tile_cholesky_factorize_block__locals__kernel_f101fbbf 16ecce9 load on device 'cuda:0' took 24.01 ms  (cached)
+Module _small_cholesky_solve_block__locals__kernel_c4e2dcc2 4c4cbb4 load on device 'cuda:0' took 0.45 ms  (cached)
+Module _tile_cholesky_solve_block__locals__kernel_818a5faf 2f1cc99 load on device 'cuda:0' took 26.35 ms  (cached)
+[rss] cuda:0 (NVIDIA GeForce RTX 5090 (sm_120)) · CUDA graphs on · renderer tiled (ovrtx is not installed)
+Module _nxn_broadphase__locals__kernel_5424cb63 5424cb6 load on device 'cuda:0' took 0.56 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_d6e1c333 d6e1c33 load on device 'cuda:0' took 0.75 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_23ba5915 23ba591 load on device 'cuda:0' took 0.78 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_edb3a351 edb3a35 load on device 'cuda:0' took 0.76 ms  (cached)
+Module mujoco_warp._src.constraint 8d4d513 load on device 'cuda:0' took 0.53 ms  (cached)
+Module _friction_dof__locals__kernel_c23b2f31 c23b2f3 load on device 'cuda:0' took 0.65 ms  (cached)
+Module _limit_slide_hinge__locals__kernel_9573ef9b 9573ef9 load on device 'cuda:0' took 0.64 ms  (cached)
+Module _efc_contact_init__locals__kernel_301ea22d 301ea22 load on device 'cuda:0' took 0.57 ms  (cached)
+Module _efc_contact_jac_sparse__locals__kernel_f32c37f4 f32c37f load on device 'cuda:0' took 0.52 ms  (cached)
+Module _efc_contact_update__locals__kernel_fd314d91 fd314d9 load on device 'cuda:0' took 0.52 ms  (cached)
+Module mujoco_warp._src.forward 09bf588 load on device 'cuda:0' took 0.88 ms  (cached)
+Module mujoco_warp._src.passive 0de6fd1 load on device 'cuda:0' took 0.96 ms  (cached)
+Module mujoco_warp._src.support 770ef7d load on device 'cuda:0' took 0.53 ms  (cached)
+Module _qfrc_passive_kernel__locals__kernel_0d58b952 0d58b95 load on device 'cuda:0' took 0.51 ms  (cached)
+Module mujoco_warp._src.forward fa7fa28 load on device 'cuda:0' took 0.91 ms  (cached)
+Module _qfrc_smooth__locals__kernel_8b823980 8b82398 load on device 'cuda:0' took 0.52 ms  (cached)
+Module _small_cholesky_factorize_solve_block__locals__kernel_9da335f1 a5c2521 load on device 'cuda:0' took 0.52 ms  (cached)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_5c841c33 59ea685 load on device 'cuda:0' took 41.69 ms  (cached)
+Module _solve_init_dof__locals__kernel_7cb1664a 7cb1664 load on device 'cuda:0' took 0.57 ms  (cached)
+Module mujoco_warp._src.solver a33a125 load on device 'cuda:0' took 0.86 ms  (cached)
+Module _solve_init_jaref_kernel__locals__kernel_4c6514b9 4c6514b load on device 'cuda:0' took 0.50 ms  (cached)
+Module mul_m_kernel__locals___mul_m_f3de1cc7 f3de1cc load on device 'cuda:0' took 0.52 ms  (cached)
+Module _update_constraint_efc__locals__kernel_0539aa50 0539aa5 load on device 'cuda:0' took 0.53 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_sparse__locals__kernel_801f2ee2 801f2ee load on device 'cuda:0' took 0.51 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_b20934d7 b20934d load on device 'cuda:0' took 0.50 ms  (cached)
+Module _update_gradient_grad__locals__kernel_c876081d c876081 load on device 'cuda:0' took 0.52 ms  (cached)
+Module _update_gradient_init_h_sparse__locals__kernel_f82bfdd8 f82bfdd load on device 'cuda:0' took 0.52 ms  (cached)
+Module _JTDACJ_sparse__locals__kernel_765abea5 765abea load on device 'cuda:0' took 0.58 ms  (cached)
+Module _JTDACJ_sparse__locals__kernel_1bbb519d a7831ea load on device 'cuda:0' took 0.68 ms  (cached)
+Module _update_gradient_cholesky__locals__kernel_0bb97519 bc93337 load on device 'cuda:0' took 42.99 ms  (cached)
+Module _linesearch_jv_fused_kernel__locals__kernel_839a8107 839a810 load on device 'cuda:0' took 0.59 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_f46bd663 f379976 load on device 'cuda:0' took 0.83 ms  (cached)
+Module _solve_done__locals__kernel_a46fb74d a46fb74 load on device 'cuda:0' took 0.60 ms  (cached)
+Module mujoco_warp._src.derivative 73aac08 load on device 'cuda:0' took 1.26 ms  (cached)
+Module _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.63 ms  (cached)
+Module robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.72 ms  (cached)
+[sim] rendering with tiled, the colliders alone: ovrtx is not installed (ROBOSIMSTUDIO_RENDERER=rtx to override)
+Module newton._src.sensors.warp_raytrace.camera_utils 4ca4fe3 load on device 'cuda:0' took 0.67 ms  (cached)
+Module create_kernel__locals__render_megakernel_13b279a2 736f749 load on device 'cuda:0' took 0.60 ms  (cached)
+Module robosimstudio.solvers.render.tiled a61c3f5 load on device 'cuda:0' took 0.41 ms  (cached)
+{
+  "build_s": 6.747584400232881,
+  "run150_first_s": 0.48447376070544124,
+  "run150_second_s": 0.47988669108599424,
+  "render_first_s": 0.0774431237950921,
+  "render_second_s": 0.0017623272724449635,
+  "rest_z": 0.7749953269958496,
+  "sim_time": 5.99999999999996
+}

@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-15",
+  "environment": {
+    "host": "server 148 (Linux)",
+    "workdir_server": "/dev/shm/tangzh_other_official",
+    "python": "3.12.3",
+    "gpus": "3x RTX 5090 (32GB)",
+    "cuda_toolkit": "/usr/local/cuda/bin/nvcc present",
+    "local_results_dir": "C:\\Users\\tzh03\\Downloads\\复现结果\\Official_Others",
+    "local_repro_sync_dir": "C:\\Users\\tzh03\\Downloads\\repro\\agentic-sim2real-repro\\official_others"
+  },
+  "repos": [
+    {
+      "name": "GaP (graph-as-policy) + open-robot-skills",
+      "url": "https://github.com/graph-robots/graph-as-policy",
+      "sibling": "https://github.com/graph-robots/open-robot-skills",
+      "license": "Apache-2.0",
+      "commit": "e572392cce48475d1ca4ba0f564d306e437a69cc",
+      "submodules": {
+        "LIBERO-PRO": "2da49576af2b71845557fc7085d02097d1741c32",
+        "Variational-Automation-Benchmark": "fd2bc0f63369ba39137df018bbca8f6b372ffa0b",
+        "robosuite": "a498b087d4bc5a3981e3d27030d09bc537a537f3",
+        "robots_realtime": "b91fa9db001f68483025ba2f78d7d8853348d07f"
+      },
+      "status": "partial_static_validation_passed",
+      "reproducible": "partial",
+      "commands_run": [
+        "uv sync --extra quickstart (UV_DEFAULT_INDEX=tuna) -> FAILED building nvidia-curobo (No module named setuptools)",
+        "uv sync --extra quickstart --no-install-package nvidia-curobo -> FAILED same build error",
+        "gap --help -> rc=0",
+        "gap registry list -> open-robot-skills tool 8 skills 33 status ok, rc=0",
+        "gap skills check -> 43 bundle(s): 43 PASS, 0 WARN, 0 FAIL",
+        "gap check -> most skills READY; transporting-objects BLOCKED by vlm",
+        "gap run examples/libero_quickstart/graph --sim libero_object_all_variance/0 --validate-only -> OK: 0 errors, 0 warning(s), rc=0",
+        "gap run examples/libero_quickstart/graph_planner --validate-only -> OK: 0 errors, 1 warning(s), rc=0",
+        "gap run examples/libero_quickstart/graph --sim libero_object_all_variance/0 --no-video -> ModuleNotFoundError: No module named 'viser', rc=1 (minimal env)"
+      ],
+      "blockers": [
+        "nvidia-curobo build in uv sync fails: ModuleNotFoundError: No module named 'setuptools' during setuptools.build_meta.prepare_metadata_for_build_wheel",
+        "Full quickstart requires heavy stack (torch>=2.7, LIBERO/robosuite/mujoco/viser, cuRobo) and per-bundle venvs",
+        "Requires OPENROUTER_API_KEY (or Vertex/local vLLM) and HF_TOKEN for gated facebook/sam3 weights; neither set",
+        "Perception bundles (sam3, grounding-dino, vlm, curobo) not installed via gap skills install"
+      ],
+      "outputs": [
+        "gap_min_output2.txt",
+        "gap_check_output.txt"
+      ]
+    },
+    {
+      "name": "RoboExpand",
+      "url": "https://github.com/RoboExpand/RoboExpand",
+      "license": "Apache-2.0",
+      "commit": "e5f3c607080d9ac689055654d0e03f403098941c",
+      "status": "no_code_placeholder_only",
+      "reproducible": "no",
+      "repo_files": [
+        "LICENSE (11358 B)",
+        "README.md (7786 B)",
+        "assets/asset-scene.webp (992084 B)"
+      ],
+      "branches": ["main"],
+      "tags": [],
+      "key_commit": "882de04 Add RoboExpand code placeholder",
+      "commands_run": [
+        "git clone",
+        "git ls-tree -r --long HEAD",
+        "git ls-remote --heads --tags origin",
+        "git log --stat --oneline -8"
+      ],
+      "blockers": [
+        "Official repository contains only README, LICENSE and one asset image; no code, weights, tests, training or demo scripts released",
+        "No runnable trajectory generalization / planning / tests entry point"
+      ],
+      "next_steps": [
+        "Wait for or request official code release"
+      ]
+    },
+    {
+      "name": "Real2Worlds2Real",
+      "url": "https://github.com/real2worlds2real/real2worlds2real",
+      "license": "MIT (project-written code)",
+      "commit": "e59869add74d33d11280e010f3d74f0dddeb3850",
+      "status": "partial_offline_cli_passed",
+      "reproducible": "partial",
+      "commands_run": [
+        "python3 -m venv .venv; pip install -i tuna ./real2sim ./policy_development ./end_to_end -> success after pypi.org read timeouts on direct PyPI",
+        "real2sim-harness --help -> rc=0",
+        "calibrated-scene-reconstruction --help -> rc=0",
+        "calibrated-scene-reconstruction schemas -> rc=0",
+        "astra-station --help -> rc=0",
+        "astra-e2e schemas -> keys ['request','module_plan','stages','delivery_record']; 6 stages: observations, real2sim, station_task, policy_development, sealed_evaluation, real_preparation",
+        "python -m astra_e2e.chain schemas -> rc=0",
+        "python -m astra_e2e.oversight schemas -> keys ['intake','packet','report'], rc=0",
+        "python -m astra_e2e.harness schemas -> tools list incl. chain_init, rc=0",
+        "real2sim-harness doctor -> python 3.12.3, blender null, blender_ready false, task_execution_ready true, openai_api_key_set false, chatgpt_plan_auth_present false"
+      ],
+      "blockers": [
+        "No offline pytest/test suite in repository",
+        "Blender 4.5.15 LTS not installed (doctor: blender=null, blender_ready=false)",
+        "Isaac Sim 5.1 + Isaac Lab 2.3 (separate Python 3.11 env/container nvcr.io/nvidia/isaac-lab:2.3.0) not installed",
+        "ASTRA/OpenAI credentials or Codex CLI auth not configured (openai_api_key_set=false, chatgpt_plan_auth_present=false)",
+        "Task-specific directories (task specs, Isaac task backends, real-robot workers) are intentionally not part of the release",
+        "GPU scene pipeline requires pinned Python 3.11 envs built by real2sim/setup/*.sh"
+      ],
+      "outputs": [
+        "r2w2r_cli_output.txt"
+      ]
+    }
+  ]
+}

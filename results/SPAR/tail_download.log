@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\tzh03\Downloads\复现结果\SPAR\get_tail.py", line 59, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\tzh03\Downloads\复现结果\SPAR\get_tail.py", line 49, in main
+    os.pwrite(fd, data, i * CHUNK)
+    ^^^^^^^^^
+AttributeError: module 'os' has no attribute 'pwrite'. Did you mean '.write' instead of '.pwrite'?

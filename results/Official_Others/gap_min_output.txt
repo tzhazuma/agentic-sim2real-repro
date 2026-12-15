@@ -1,0 +1,151 @@
+=== --help ===
+usage: gap [-h]
+           {run,check,skills,tools,registry,generate,viz,trace-diff,benchmark,policy}
+           ...
+
+gap — graph as policy: typed, verified robot skill graphs
+
+positional arguments:
+  {run,check,skills,tools,registry,generate,viz,trace-diff,benchmark,policy}
+    run                 Execute a gap workflow graph
+    check               Capability report: which tool bundles are operational
+                        here, and which skills are therefore runnable
+    skills              Inspect, verify, scaffold, and test skill bundles
+    tools               Inspect the merged tool catalog (connector + registry
+                        bundles)
+    registry            Manage skill registries (local bundle checkouts,
+                        layered by precedence)
+    generate            Generate a workflow graph from a natural-language
+                        instruction
+    viz                 Interactive web-based workflow visualizer
+    trace-diff          Align two dag_trace.json files by node name and report
+                        per-node and aggregate agreement.
+    benchmark           Run a benchmark sweep (families x variations x modes)
+                        or an acceptance gate
+    policy              Manage learned-policy servers (serve a bundle, list
+                        known bundles)
+
+options:
+  -h, --help            show this help message and exit
+[rc=0]
+=== registry list ===
+Traceback (most recent call last):
+  File "/tmp/gap_cli.py", line 3, in <module>
+    main()
+  File "/dev/shm/tangzh_other_official/gap/gap/cli/__init__.py", line 58, in main
+    result = args.func(args)
+             ^^^^^^^^^^^^^^^
+  File "/dev/shm/tangzh_other_official/gap/gap/cli/registry.py", line 116, in _handle_list
+    reports = validate_checkout(spec.path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/validate.py", line 375, in validate_checkout
+    known = known_tool_names([r.meta for r in reports if r.meta is not None])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/validate.py", line 135, in known_tool_names
+    names = set(connector_tool_names())
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/validate.py", line 122, in connector_tool_names
+    from gap.connector.sim import SimConnector
+  File "/dev/shm/tangzh_other_official/gap/gap/connector/__init__.py", line 16, in <module>
+    from gap.connector.collector import DataCollector
+  File "/dev/shm/tangzh_other_official/gap/gap/connector/collector.py", line 32, in <module>
+    import h5py
+ModuleNotFoundError: No module named 'h5py'
+[rc=1]
+=== run examples/libero_quickstart/graph --sim libero_object_all_variance/0 --validate-only ===
+2026-12-15 18:56:02,187 [WARNING] gap.skills._registry: Failed to register skill bundle 'grasping-direct-ik'
+Traceback (most recent call last):
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 279, in discover
+    self.register_bundle(entry.name, entry, kind=kind, registry=registry)
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 346, in register_bundle
+    self._load_canonical_scripts(info)
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 379, in _load_canonical_scripts
+    module = self._import_module(sp, module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 687, in _import_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/dev/shm/tangzh_other_official/open-robot-skills/skills/grasping-direct-ik/scripts/refine_top_down_grasp.py", line 32, in <module>
+    from scipy.spatial.transform import Rotation
+ModuleNotFoundError: No module named 'scipy'
+2026-12-15 18:56:02,194 [WARNING] gap.skills._registry: Failed to register skill bundle 'grasping-linear-feature'
+Traceback (most recent call last):
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 279, in discover
+    self.register_bundle(entry.name, entry, kind=kind, registry=registry)
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 346, in register_bundle
+    self._load_canonical_scripts(info)
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 379, in _load_canonical_scripts
+    module = self._import_module(sp, module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 687, in _import_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/dev/shm/tangzh_other_official/open-robot-skills/skills/grasping-linear-feature/scripts/axis_aware_grasp_pose.py", line 8, in <module>
+    from scipy.spatial.transform import Rotation
+ModuleNotFoundError: No module named 'scipy'
+2026-12-15 18:56:02,206 [WARNING] gap.skills._registry: Failed to register skill bundle 'grasping-short-axis'
+Traceback (most recent call last):
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 279, in discover
+    self.register_bundle(entry.name, entry, kind=kind, registry=registry)
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 346, in register_bundle
+    self._load_canonical_scripts(info)
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 379, in _load_canonical_scripts
+    module = self._import_module(sp, module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 687, in _import_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/dev/shm/tangzh_other_official/open-robot-skills/skills/grasping-short-axis/scripts/short_axis_grasp_pose.py", line 30, in <module>
+    from scipy.spatial.transform import Rotation
+ModuleNotFoundError: No module named 'scipy'
+2026-12-15 18:56:02,219 [WARNING] gap.skills._registry: Failed to register skill bundle 'grasping-with-planner'
+Traceback (most recent call last):
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 279, in discover
+    self.register_bundle(entry.name, entry, kind=kind, registry=registry)
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 346, in register_bundle
+    self._load_canonical_scripts(info)
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 379, in _load_canonical_scripts
+    module = self._import_module(sp, module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 687, in _import_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/dev/shm/tangzh_other_official/open-robot-skills/skills/grasping-with-planner/scripts/select_short_axis.py", line 40, in <module>
+    from scipy.spatial.transform import Rotation
+ModuleNotFoundError: No module named 'scipy'
+2026-12-15 18:56:02,246 [WARNING] gap.skills._registry: Failed to register skill bundle 'perceiving-functional-features'
+Traceback (most recent call last):
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 279, in discover
+    self.register_bundle(entry.name, entry, kind=kind, registry=registry)
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 346, in register_bundle
+    self._load_canonical_scripts(info)
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 379, in _load_canonical_scripts
+    module = self._import_module(sp, module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 687, in _import_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/dev/shm/tangzh_other_official/open-robot-skills/skills/perceiving-functional-features/scripts/perceive_object_feature.py", line 39, in <module>
+    from scipy.ndimage import binary_dilation
+ModuleNotFoundError: No module named 'scipy'
+2026-12-15 18:56:02,360 [WARNING] gap.skills._registry: Failed to register skill bundle 'planning-held-object-motion'
+Traceback (most recent call last):
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 279, in discover
+    self.register_bundle(entry.name, entry, kind=kind, registry=registry)
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 346, in register_bundle
+    self._load_canonical_scripts(info)
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 379, in _load_canonical_scripts
+    module = self._import_module(sp, module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/tangzh_other_official/gap/gap/skills/_registry.py", line 687, in _import_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/dev/shm/tangzh_other_official/open-robot-skills/skills/planning-held-object-motion/scripts/plan_clearance_motion.py", line 31, in <module>
+    from scipy.spatial.transform import Rotation
+ModuleNotFoundError: No module named 'scipy'

@@ -99,3 +99,47 @@ libero_venv/bin/python spar/examples/eval/eval_libero.py \
 - `eval_libero_spatial_t0_3tr.json`（官方原始输出）
 - `eval_spatial_t0_3tr_and_server.log`（评测输出 + tf_server 请求日志尾部）
 - 已删除临时文件 `model_tail.bin`（6.1GB）；保留 `repo/`、`get_tail.py`、`tf_server.py`。
+
+## 7. 扩展评测（2026-12-15 18:45–19:18）
+
+在最小复现（第 4 节，libero_spatial task0 × 3）基础上，沿用同一 `tf_server`（18080，GPU3，PID 369780，全程未重启）与官方 `eval_libero.py`，新增 7 个任务 × 3 trials，合并 task0 后共 **3 套件 / 8 任务 / 24 episodes**，协议保持 `MODE=fast`、`temperature=0.0`、`max-turns=35`、`camera_size=512`、`--no-uuid-image-cache`，每个任务独立输出 JSON（远程 `eval_outputs/<suite>_t<id>_3tr.json`，本地归档为 `eval_libero_<suite>_t<id>_3tr.json`）。
+
+执行脚本：`remote_extended.sh`（上传至 `/dev/shm/tangzh_spar/remote_extended.sh`），日志 `eval_extended_spatial.log`、`eval_extended_other.log`。
+
+### 任务级结果
+
+| 套件 | task | 成功/试次 | 每试次轮数 | 物理步 | 延迟 P50 (ms) | 延迟均值 (ms) | 墙钟 (s) |
+|---|---|---|---|---|---|---|---|
+| libero_spatial | 0 | 3/3 | 14,14,14 | 107,118,116 | 4864.51 | 4763.50 | 221.9 |
+| libero_spatial | 1 | 3/3 | 17,17,17 | 167,165,162 | 4769.98 | 4914.14 | 278.7 |
+| libero_spatial | 2 | 3/3 | 16,16,16 | 137,141,134 | 4816.55 | 4761.50 | 254.5 |
+| libero_spatial | 3 | 3/3 | 14,14,14 | 110,123,114 | 4773.03 | 4768.29 | 223.7 |
+| libero_object | 0 | 3/3 | 20,20,20 | 166,171,164 | 5084.51 | 5084.83 | 328.0 |
+| libero_object | 1 | 3/3 | 18,18,18 | 145,145,144 | 5046.80 | 5171.65 | 299.6 |
+| libero_goal | 0 | 3/3 | 25,14,13 | 181,98,95 | 5156.64 | 5277.06 | 293.2 |
+| libero_goal | 1 | 3/3 | 14,14,17 | 107,108,118 | 4565.26 | 4606.97 | 223.8 |
+
+### 套件与总体汇总
+
+| 套件 | 成功/试次 | 成功率 | 动作轮数 | P50 (ms) | 均值 (ms) | 墙钟 (s) |
+|---|---|---|---|---|---|---|
+| libero_spatial | 12/12 | 100% | 183 | 4780.21 | 4806.05 | 978.8 |
+| libero_object | 6/6 | 100% | 114 | 5084.51 | 5125.96 | 627.6 |
+| libero_goal | 6/6 | 100% | 97 | 4736.21 | 4966.19 | 517.0 |
+| **总计** | **24/24** | **100%** | **394** | **4871.91** | **4938.04** | **2123.4** |
+
+- 成功数：**24/24**（100%），0 失败、0 提前终止（end_reason 均为 success）。
+- 轮数：每 episode 13–25 轮（min 13，max 25），394 个动作轮输出全部通过官方 `parse_and_validate_action`，**解析错误 0**。
+- 延迟：394 轮，P50 **4871.91 ms**，均值 **4938.04 ms**，最小 2912.01 ms，最大 8287.05 ms（随 prompt tokens 每轮增长，历史图像重发）。
+- 墙钟：8 个任务累计 **2123.4 s（约 35.4 分钟）**，不含原始 task0 之前的环境准备时间。
+- 服务状态：`tf_server.py` PID 369780 全程在线，评测结束后仍运行于 `127.0.0.1:18080`（GPU3，`torch.cuda` 占用约 18.8GB）。
+
+### 扩展评测文件
+
+- `eval_libero_spatial_t0_3tr.json`（原有最小复现）
+- `eval_libero_spatial_t1_3tr.json`、`eval_libero_spatial_t2_3tr.json`、`eval_libero_spatial_t3_3tr.json`
+- `eval_libero_object_t0_3tr.json`、`eval_libero_object_t1_3tr.json`
+- `eval_libero_goal_t0_3tr.json`、`eval_libero_goal_t1_3tr.json`
+- `eval_extended_spatial.log`、`eval_extended_other.log`、`remote_extended.sh`
+
+说明：仍为 LIBERO 子集评测（spatial 4/10、object 2/10、goal 2/10 任务各 3 trials），成功率为真实闭环测量，样本量仍小于论文 50 trials/task 协议，不能与论文基准直接对比。
