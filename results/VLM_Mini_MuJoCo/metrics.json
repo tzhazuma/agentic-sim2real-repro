@@ -1,0 +1,71 @@
+{
+  "environment": {
+    "engine": "MuJoCo 4.1.0",
+    "image_size": [
+      320,
+      240
+    ],
+    "scenes": 10,
+    "views": [
+      "default",
+      "perturb"
+    ],
+    "queries": 40,
+    "hit_threshold_px": 18.0,
+    "ground_truth": "MuJoCo segmentation mask centroids"
+  },
+  "color_baseline": {
+    "n": 40,
+    "hit_rate": 1.0,
+    "mean_err_px": 6.2705,
+    "median_err_px": 6.949999999999999
+  },
+  "vlm_qwen3_vl_4b": {
+    "n": 40,
+    "hit_rate": 0.55,
+    "mean_err_px": 19.159249999999997,
+    "median_err_px": 15.649999999999999
+  },
+  "vlm_latency_s": {
+    "mean": 0.764675,
+    "p50": 0.692,
+    "p95": 0.9295499999999999
+  },
+  "vlm_parse_errors": 0,
+  "by_view": {
+    "default": {
+      "n": 20,
+      "color_hit_rate": 1.0,
+      "vlm_hit_rate": 0.55,
+      "vlm_mean_err_px": 17.722
+    },
+    "perturb": {
+      "n": 20,
+      "color_hit_rate": 1.0,
+      "vlm_hit_rate": 0.55,
+      "vlm_mean_err_px": 20.5965
+    }
+  },
+  "by_target": {
+    "red_cube": {
+      "n": 14,
+      "color_hit_rate": 1.0,
+      "vlm_hit_rate": 0.2857142857142857
+    },
+    "green_sphere": {
+      "n": 14,
+      "color_hit_rate": 1.0,
+      "vlm_hit_rate": 0.7142857142857143
+    },
+    "blue_cylinder": {
+      "n": 12,
+      "color_hit_rate": 1.0,
+      "vlm_hit_rate": 0.6666666666666666
+    }
+  },
+  "source": "mujoco_grounding.json",
+  "notes": [
+    "Model inference ran on 148 server endpoint; simulation client ran locally because SSH was unavailable",
+    "Qwen4-35B-A3B / Qwen3.5-4B/9B comparison and LIBERO closed-loop not run due SSH outage"
+  ]
+}

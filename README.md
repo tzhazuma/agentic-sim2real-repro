@@ -107,6 +107,15 @@ Details: `results/Mini_SimEX_R2W2R/report.md`, `metrics.json`, `slides_summary.j
 
 **In progress / blocked by temporary SSH outage**: server-side reruns/expansions of RoMA-27B vLLM BF16 TP, RoboSimStudio deeper CPU/GPU comparison, GaP quickstart with local vLLM, SPAR extended spatial evaluation + megakernel research, MuJoCo/LIBERO small-VLM grounding, and official RUABench Isaac Sim evaluation. These will be added once the 5090 hosts are reachable again.
 
+## Partial fallback — MuJoCo RGB + small VLM 2D grounding
+
+Because SSH was unavailable, a local MuJoCo 4.1 fallback was run (simulation client local, VLM inference on the 148 server endpoint `qwen3-vl-4b-instruct`):
+
+- 10 randomized MuJoCo scenes x 2 camera views (`default`/`perturb`) x 2 targets = **40 RGB grounding queries** (320x240), ground truth from segmentation-mask centroids, hit threshold 18 px.
+- **Qwen3-VL-4B**: 55% hit (22/40), mean error 19.2 px, median 15.6 px, 0 parse errors; latency mean 0.765 s / P50 0.692 s / P95 0.930 s.
+- **Programmatic color detector baseline**: 100% hit (40/40), mean error 6.3 px. By target: red cube 28.6%, green sphere 71.4%, blue cylinder 66.7%.
+- Not run: Qwen4-35B-A3B / Qwen3.5-4B/9B comparison and LIBERO closed loop (blocked by SSH outage). Details: `results/VLM_Mini_MuJoCo/report.md`, `metrics.json`, `slides_summary.json`, `overlays/`, `plots/`; code `repro_vlm_mujoco/mj_grounding.py`.
+
 ## Docs
 
 - `docs/xiaohongshu_notes.md` — original notes for the 7 Xiaohongshu posts
