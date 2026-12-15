@@ -1,0 +1,49 @@
+{
+  "status": "partial",
+  "headline": "RUABench 已公开并完成 CPU 验证；实时原型复现 Offline 90%→RealTime 0%",
+  "steps": [
+    "检索确认 RUABench 官方仓库已公开（RLinf/RUABench，65 任务、4 档时间机制、AT-Score、200Hz replay），并拉取仓库",
+    "官方 CPU/时钟验证：ruabench list 输出 65 个任务；WSL Linux 下 174 项时钟/Guard/指标/布局单测全部通过",
+    "自研 480×480 像素 CUA 原型：click(x,y) 动作接口，click_grasp_moving 与 dexterous_sequence 两任务",
+    "实现 Paused/Offline（思考期间冻结仿真）与 Real-Time（按动作延迟推进仿真）双模式",
+    "脚本视觉伺服扫描 0/0.5/1/2/5s 延迟 × 30 episodes/格",
+    "通过 148 服务器的 Qwen3-VL-4B 端点做真实 VLM 动作预测：每任务/模式 5 trials，实测延迟约 0.9s"
+  ],
+  "notes": [
+    "官方 RUABench 端到端 Isaac Sim 5.1/Lab 2.3.2 尚未安装；SSH 22 端口在并行子智能体启动后持续不可达，GPU 端到端未验证",
+    "VLM 使用 0–1000 归一化坐标并转换为 480×480 像素；模型推理在 148 服务器，客户端因 SSH 不可用暂在本地执行",
+    "周期轨道导致 2s/5s 少量偶然命中，后续应使用非周期轨迹/随机速度消除时间混叠"
+  ],
+  "metrics": [
+    [
+      "90% → 0%",
+      "Offline vs Real-Time",
+      "teal",
+      "Qwen3-VL-4B：Paused 9/10 vs Real-Time 0/10"
+    ],
+    [
+      "65 任务",
+      "官方 RUABench",
+      "purple",
+      "CLI list 验证；174 项 Linux CPU 单测全过"
+    ],
+    [
+      "0.9 s",
+      "VLM 平均动作延迟",
+      "orange",
+      "148 服务器真实端点，P50 0.88–0.90s"
+    ],
+    [
+      "30 / 5",
+      "脚本 episodes / VLM trials",
+      "green",
+      "2 任务 × 5 档延迟；2 任务 × 2 模式"
+    ]
+  ],
+  "result_lines": [
+    "官方 RUABench 已公开：65 任务/73 单元，offline/0.125x/0.25x/1.0x 四档时间协议，SR/Score/AT-Score 指标。",
+    "同一 Qwen3-VL-4B agent：Paused 90%（9/10）→ Real-Time 0%（0/10），平均延迟仅约 0.9s 即完全失败；复现了笔记核心现象。",
+    "脚本策略在 0.5s 延迟下也迅速从 100% 跌至 ≤3.3%；Paused 在所有延迟设置下均 100%。",
+    "下一步：SSH 恢复后在 5090 上装 Isaac Sim/Lab，跑官方 eval offline vs realtime，并把本地 VLM 接成 RUABench PolicySpec(agent)。"
+  ]
+}

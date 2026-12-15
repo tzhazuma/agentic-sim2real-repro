@@ -1,0 +1,255 @@
+{
+  "source": "rt_results_v1.json",
+  "prototype": {
+    "scripted_sweep": {
+      "click_grasp_moving|paused|0.0": {
+        "n": 30,
+        "success_rate": 1.0,
+        "successes": 30,
+        "mean_steps": 2.0,
+        "mean_sim_time": 0.05,
+        "mean_action_latency_s": 0.0,
+        "p50_action_latency_s": 0.0
+      },
+      "click_grasp_moving|paused|0.5": {
+        "n": 30,
+        "success_rate": 1.0,
+        "successes": 30,
+        "mean_steps": 2.0,
+        "mean_sim_time": 0.05,
+        "mean_action_latency_s": 0.5,
+        "p50_action_latency_s": 0.5
+      },
+      "click_grasp_moving|paused|1.0": {
+        "n": 30,
+        "success_rate": 1.0,
+        "successes": 30,
+        "mean_steps": 2.0,
+        "mean_sim_time": 0.05,
+        "mean_action_latency_s": 1.0,
+        "p50_action_latency_s": 1.0
+      },
+      "click_grasp_moving|paused|2.0": {
+        "n": 30,
+        "success_rate": 1.0,
+        "successes": 30,
+        "mean_steps": 2.0,
+        "mean_sim_time": 0.05,
+        "mean_action_latency_s": 2.0,
+        "p50_action_latency_s": 2.0
+      },
+      "click_grasp_moving|paused|5.0": {
+        "n": 30,
+        "success_rate": 1.0,
+        "successes": 30,
+        "mean_steps": 2.0,
+        "mean_sim_time": 0.05,
+        "mean_action_latency_s": 5.0,
+        "p50_action_latency_s": 5.0
+      },
+      "click_grasp_moving|realtime|0.0": {
+        "n": 30,
+        "success_rate": 1.0,
+        "successes": 30,
+        "mean_steps": 2.0,
+        "mean_sim_time": 0.0,
+        "mean_action_latency_s": 0.0,
+        "p50_action_latency_s": 0.0
+      },
+      "click_grasp_moving|realtime|0.5": {
+        "n": 30,
+        "success_rate": 0.0333,
+        "successes": 1,
+        "mean_steps": 7.833,
+        "mean_sim_time": 3.917,
+        "mean_action_latency_s": 0.5,
+        "p50_action_latency_s": 0.5
+      },
+      "click_grasp_moving|realtime|1.0": {
+        "n": 30,
+        "success_rate": 0.0333,
+        "successes": 1,
+        "mean_steps": 8.0,
+        "mean_sim_time": 8.0,
+        "mean_action_latency_s": 1.0,
+        "p50_action_latency_s": 1.0
+      },
+      "click_grasp_moving|realtime|2.0": {
+        "n": 30,
+        "success_rate": 0.0667,
+        "successes": 2,
+        "mean_steps": 7.767,
+        "mean_sim_time": 15.533,
+        "mean_action_latency_s": 2.0,
+        "p50_action_latency_s": 2.0
+      },
+      "click_grasp_moving|realtime|5.0": {
+        "n": 30,
+        "success_rate": 0.1,
+        "successes": 3,
+        "mean_steps": 7.633,
+        "mean_sim_time": 38.167,
+        "mean_action_latency_s": 5.0,
+        "p50_action_latency_s": 5.0
+      },
+      "dexterous_sequence|paused|0.0": {
+        "n": 30,
+        "success_rate": 1.0,
+        "successes": 30,
+        "mean_steps": 4.0,
+        "mean_sim_time": 0.15,
+        "mean_action_latency_s": 0.0,
+        "p50_action_latency_s": 0.0
+      },
+      "dexterous_sequence|paused|0.5": {
+        "n": 30,
+        "success_rate": 1.0,
+        "successes": 30,
+        "mean_steps": 4.0,
+        "mean_sim_time": 0.15,
+        "mean_action_latency_s": 0.5,
+        "p50_action_latency_s": 0.5
+      },
+      "dexterous_sequence|paused|1.0": {
+        "n": 30,
+        "success_rate": 1.0,
+        "successes": 30,
+        "mean_steps": 4.0,
+        "mean_sim_time": 0.15,
+        "mean_action_latency_s": 1.0,
+        "p50_action_latency_s": 1.0
+      },
+      "dexterous_sequence|paused|2.0": {
+        "n": 30,
+        "success_rate": 1.0,
+        "successes": 30,
+        "mean_steps": 4.0,
+        "mean_sim_time": 0.15,
+        "mean_action_latency_s": 2.0,
+        "p50_action_latency_s": 2.0
+      },
+      "dexterous_sequence|paused|5.0": {
+        "n": 30,
+        "success_rate": 1.0,
+        "successes": 30,
+        "mean_steps": 4.0,
+        "mean_sim_time": 0.15,
+        "mean_action_latency_s": 5.0,
+        "p50_action_latency_s": 5.0
+      },
+      "dexterous_sequence|realtime|0.0": {
+        "n": 30,
+        "success_rate": 0.9667,
+        "successes": 29,
+        "mean_steps": 4.133,
+        "mean_sim_time": 0.0,
+        "mean_action_latency_s": 0.0,
+        "p50_action_latency_s": 0.0
+      },
+      "dexterous_sequence|realtime|0.5": {
+        "n": 30,
+        "success_rate": 0.0,
+        "successes": 0,
+        "mean_steps": 8.0,
+        "mean_sim_time": 4.0,
+        "mean_action_latency_s": 0.5,
+        "p50_action_latency_s": 0.5
+      },
+      "dexterous_sequence|realtime|1.0": {
+        "n": 30,
+        "success_rate": 0.0,
+        "successes": 0,
+        "mean_steps": 8.0,
+        "mean_sim_time": 8.0,
+        "mean_action_latency_s": 1.0,
+        "p50_action_latency_s": 1.0
+      },
+      "dexterous_sequence|realtime|2.0": {
+        "n": 30,
+        "success_rate": 0.0,
+        "successes": 0,
+        "mean_steps": 8.0,
+        "mean_sim_time": 16.0,
+        "mean_action_latency_s": 2.0,
+        "p50_action_latency_s": 2.0
+      },
+      "dexterous_sequence|realtime|5.0": {
+        "n": 30,
+        "success_rate": 0.0,
+        "successes": 0,
+        "mean_steps": 8.0,
+        "mean_sim_time": 40.0,
+        "mean_action_latency_s": 5.0,
+        "p50_action_latency_s": 5.0
+      }
+    },
+    "vlm_qwen3_vl_4b": {
+      "click_grasp_moving|paused": {
+        "n": 5,
+        "success_rate": 0.8,
+        "successes": 4,
+        "mean_steps": 3.2,
+        "mean_sim_time": 0.11,
+        "mean_action_latency_s": 0.913,
+        "p50_action_latency_s": 0.9,
+        "parse_errors": 0
+      },
+      "click_grasp_moving|realtime": {
+        "n": 5,
+        "success_rate": 0.0,
+        "successes": 0,
+        "mean_steps": 8.0,
+        "mean_sim_time": 7.22,
+        "mean_action_latency_s": 0.902,
+        "p50_action_latency_s": 0.887,
+        "parse_errors": 0
+      },
+      "dexterous_sequence|paused": {
+        "n": 5,
+        "success_rate": 1.0,
+        "successes": 5,
+        "mean_steps": 4.6,
+        "mean_sim_time": 0.18,
+        "mean_action_latency_s": 0.909,
+        "p50_action_latency_s": 0.883,
+        "parse_errors": 0
+      },
+      "dexterous_sequence|realtime": {
+        "n": 5,
+        "success_rate": 0.0,
+        "successes": 0,
+        "mean_steps": 8.0,
+        "mean_sim_time": 7.365,
+        "mean_action_latency_s": 0.921,
+        "p50_action_latency_s": 0.886,
+        "parse_errors": 0
+      }
+    }
+  },
+  "official_ruabench": {
+    "repo": "https://github.com/RLinf/RUABench",
+    "commit": "4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc",
+    "task_count_from_list": 65,
+    "cli_list_ok": true,
+    "cpu_unit_tests": {
+      "windows_subset": {
+        "passed": 147,
+        "failed": 6,
+        "reason": "missing fcntl/h5py on Windows"
+      },
+      "wsl_linux_python312_subset": {
+        "passed": 174,
+        "failed": 0,
+        "tests": [
+          "test_realtime_guard",
+          "test_difficulty_clock",
+          "test_evaluation_metrics",
+          "test_metrics_summary_contract",
+          "test_eval_layout",
+          "test_realtime_batch_metrics"
+        ]
+      }
+    },
+    "gpu_isaac_e2e": "not_run_due_to_ssh_unreachable_and_isaac_sim_not_installed"
+  }
+}

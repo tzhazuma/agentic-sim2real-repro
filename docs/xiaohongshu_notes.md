@@ -68,3 +68,15 @@
   - 从 SharpaDex 300 小时真机遥操数据中按接触变化切成 contact snippet（211,647 个），构建图；Agent 筛选、调整、组合片段，利用视觉/触觉适配新任务/新物体；简单或未覆盖动作由 coding agent 补齐。
   - 初步实验：zero-shot 拧开各种新瓶子瓶盖、完成全新 8 阶段长程任务；80% 成功率（50 次真机试验）vs 无片段 coding agent 18%、微调 VLA 0%；8 阶段任务 8/10。
   - Data engine：验证成功的真机数据回流扩充数据集与片段库，形成闭环，可用于训练 VLA/IL policy。
+
+## 8. 于超 THU｜skydive在实时具身benchmark表现如何？
+- 链接：https://www.xiaohongshu.com/discovery/item/6b212a42000000000f02bc48
+- 发布时间/地点：2026-12-15 上海（编辑于 2026-12-15 20:00，截图抓取于 2026-12-16）
+- 背景：OpenAI 于 2026-12-15 发布 Skydive（ChatGPT macOS 桌面端的实时 computer-use 界面，GPT-6.1 Terra 驱动，连续看屏幕视频 + 语音/键鼠操作；OSWorld 2.1 速度约 2 分钟/任务 vs 旧版 11 分钟）。
+- 笔记核心内容：
+  - 作者团队用 Skydive 在机器人仿真上做了内部测评（2 小时出视频+结果）。
+  - **二指夹爪**：把控制抽象成“点画面取点 + 敲坐标 + 开合夹爪”，Skydive 纯键鼠能打通感知、规划和闭环纠错，展现很强的通用智能；抓偏后会自己张开夹爪、抬高换腕部视角重新对准并完成任务（Offline 仿真暂停等思考）。
+  - **复杂本体（灵巧手）**：高维自由度、多指协同和连续精细接触很难靠离散键鼠操控凑出来，通用 CUA 明显吃力。
+  - **Offline → Real-Time 边界**：Offline（仿真暂停等你思考）下 Skydive 很聪明；Real-Time（真实时间不暂停）下，同一个模型思考 + 操作键鼠的几秒延迟致命——“脑子算明白了，回车刚敲下去，物体早就走了”。
+  - 评论补充：real-time track 最好的还是 π 类策略；bench 执行时仿真也不静止；作者正在搭真机灵巧手基建；**RUABench 将在约 3 天后（2026-12-19）发布**，可提交测评。
+- 关键词：Skydive、RUABench、computer-use agent (CUA)、实时具身 benchmark、Offline vs Real-Time、二指夹爪 vs 灵巧手、键鼠操控抽象。

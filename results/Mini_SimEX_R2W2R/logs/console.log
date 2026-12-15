@@ -1,0 +1,106 @@
+[03:23:33] [config] device=cpu torch=2.13.0+cpu numpy=2.4.6 threads=16 epochs=150 hidden=96 seeds=[0, 1, 2] n_base=100 n_rev=60 rounds=2 ns=[50, 100, 200] per_skill=16
+[03:23:34] [data] held-out envs=100 candidates=144 per_relation={'on_top': 20, 'inside': 20, 'stacking': 20, 'orientation': 20, 'placement': 20}
+[03:23:34] [data] diagnosis envs=100 candidates=129
+[03:23:34] [A] start SimEX-style revision experiments
+[03:23:51] [A] seed=0 base_only round=0 n=100 corrupt=0.000 train=14.8s succ=0.220 ood=0.210 diag=stacking/yawB_bin1 target_region=0.000/0.0
+[03:24:09] [A] seed=0 simEX_rand_revision round=1 n=128 cand=60 sandbox_pass=0.467 label_err=0.000 train=18.0s succ=0.210 ood=0.190 target_region=0.000/0.0
+[03:24:15] [A] seed=0 simEX_rand_revision round=2 n=159 cand=60 sandbox_pass=0.517 label_err=0.000 train=5.5s succ=0.200 ood=0.240 target_region=0.000/0.0
+[03:24:19] [A] seed=0 simEX_diff_revision round=1 n=136 cand=60 sandbox_pass=0.600 label_err=0.000 train=4.1s succ=0.210 ood=0.220 target_region=0.000/0.0
+[03:24:26] [A] seed=0 simEX_diff_revision round=2 n=168 cand=60 sandbox_pass=0.533 label_err=0.000 train=5.9s succ=0.190 ood=0.200 target_region=0.000/0.0
+[03:24:33] [A] seed=0 simEX_diff_no_sandbox round=1 n=160 cand=60 sandbox_pass=0.600 label_err=0.094 train=7.5s succ=0.200 ood=0.210 target_region=0.167/0.16666666666666666
+[03:24:40] [A] seed=0 simEX_diff_no_sandbox round=2 n=220 cand=60 sandbox_pass=0.533 label_err=0.118 train=6.3s succ=0.250 ood=0.220 target_region=0.000/0.0
+[03:24:44] [A] seed=1 base_only round=0 n=100 corrupt=0.000 train=3.2s succ=0.140 ood=0.150 diag=orientation/yawB_bin0 target_region=0.125/0.125
+[03:24:48] [A] seed=1 simEX_rand_revision round=1 n=135 cand=60 sandbox_pass=0.583 label_err=0.000 train=4.4s succ=0.150 ood=0.140 target_region=0.000/0.0
+[03:24:53] [A] seed=1 simEX_rand_revision round=2 n=162 cand=60 sandbox_pass=0.450 label_err=0.000 train=4.4s succ=0.220 ood=0.190 target_region=0.000/0.0
+[03:24:56] [A] seed=1 simEX_diff_revision round=1 n=126 cand=60 sandbox_pass=0.433 label_err=0.000 train=3.1s succ=0.160 ood=0.140 target_region=0.000/0.0
+[03:25:02] [A] seed=1 simEX_diff_revision round=2 n=155 cand=60 sandbox_pass=0.483 label_err=0.000 train=5.2s succ=0.200 ood=0.150 target_region=0.125/0.125
+[03:25:07] [A] seed=1 simEX_diff_no_sandbox round=1 n=160 cand=60 sandbox_pass=0.433 label_err=0.138 train=5.5s succ=0.160 ood=0.150 target_region=0.125/0.0
+[03:25:18] [A] seed=1 simEX_diff_no_sandbox round=2 n=220 cand=60 sandbox_pass=0.483 label_err=0.173 train=9.8s succ=0.240 ood=0.240 target_region=0.250/0.25
+[03:25:22] [A] seed=2 base_only round=0 n=100 corrupt=0.000 train=3.5s succ=0.220 ood=0.190 diag=orientation/yawB_bin0 target_region=0.000/0.0
+[03:25:27] [A] seed=2 simEX_rand_revision round=1 n=135 cand=60 sandbox_pass=0.583 label_err=0.000 train=5.2s succ=0.210 ood=0.220 target_region=0.000/0.0
+[03:25:33] [A] seed=2 simEX_rand_revision round=2 n=170 cand=60 sandbox_pass=0.583 label_err=0.000 train=5.6s succ=0.250 ood=0.290 target_region=0.000/0.0
+[03:25:39] [A] seed=2 simEX_diff_revision round=1 n=129 cand=60 sandbox_pass=0.483 label_err=0.000 train=5.4s succ=0.160 ood=0.150 target_region=0.000/0.0
+[03:25:44] [A] seed=2 simEX_diff_revision round=2 n=160 cand=60 sandbox_pass=0.517 label_err=0.000 train=4.7s succ=0.200 ood=0.220 target_region=0.125/0.25
+[03:25:49] [A] seed=2 simEX_diff_no_sandbox round=1 n=160 cand=60 sandbox_pass=0.483 label_err=0.056 train=4.6s succ=0.200 ood=0.210 target_region=0.000/0.0
+[03:25:54] [A] seed=2 simEX_diff_no_sandbox round=2 n=220 cand=60 sandbox_pass=0.517 label_err=0.109 train=5.6s succ=0.290 ood=0.280 target_region=0.000/0.0
+[03:25:54] [B1] start world quality/diversity scaling experiments
+[03:25:56] [B1] N=50 seed=0 low_quality_unfiltered corrupt=0.160 valid=1.000 train=1.3s succ=0.020 ood=0.030 anchor=0.320
+[03:25:58] [B1] N=50 seed=0 filtered corrupt=0.000 valid=0.625 train=1.5s succ=0.100 ood=0.110 anchor=0.250
+[03:25:59] [B1] N=50 seed=0 filtered_diverse corrupt=0.000 valid=0.625 train=1.3s succ=0.080 ood=0.150 anchor=0.210
+[03:26:01] [B1] N=50 seed=1 low_quality_unfiltered corrupt=0.100 valid=1.000 train=1.8s succ=0.110 ood=0.110 anchor=0.340
+[03:26:04] [B1] N=50 seed=1 filtered corrupt=0.000 valid=0.581 train=2.1s succ=0.070 ood=0.070 anchor=0.240
+[03:26:05] [B1] N=50 seed=1 filtered_diverse corrupt=0.000 valid=0.581 train=1.4s succ=0.090 ood=0.080 anchor=0.280
+[03:26:07] [B1] N=50 seed=2 low_quality_unfiltered corrupt=0.220 valid=1.000 train=1.4s succ=0.090 ood=0.070 anchor=0.300
+[03:26:09] [B1] N=50 seed=2 filtered corrupt=0.000 valid=0.543 train=1.7s succ=0.110 ood=0.130 anchor=0.310
+[03:26:11] [B1] N=50 seed=2 filtered_diverse corrupt=0.000 valid=0.543 train=2.2s succ=0.130 ood=0.100 anchor=0.350
+[03:26:15] [B1] N=100 seed=0 low_quality_unfiltered corrupt=0.090 valid=1.000 train=3.2s succ=0.200 ood=0.210 anchor=0.420
+[03:26:21] [B1] N=100 seed=0 filtered corrupt=0.000 valid=0.645 train=5.6s succ=0.220 ood=0.210 anchor=0.410
+[03:26:24] [B1] N=100 seed=0 filtered_diverse corrupt=0.000 valid=0.645 train=3.6s succ=0.190 ood=0.200 anchor=0.380
+[03:26:28] [B1] N=100 seed=1 low_quality_unfiltered corrupt=0.210 valid=1.000 train=2.9s succ=0.120 ood=0.130 anchor=0.320
+[03:26:33] [B1] N=100 seed=1 filtered corrupt=0.000 valid=0.592 train=4.8s succ=0.140 ood=0.150 anchor=0.300
+[03:26:38] [B1] N=100 seed=1 filtered_diverse corrupt=0.000 valid=0.592 train=5.4s succ=0.130 ood=0.130 anchor=0.320
+[03:26:42] [B1] N=100 seed=2 low_quality_unfiltered corrupt=0.240 valid=1.000 train=3.3s succ=0.050 ood=0.060 anchor=0.330
+[03:26:46] [B1] N=100 seed=2 filtered corrupt=0.000 valid=0.559 train=4.0s succ=0.220 ood=0.190 anchor=0.480
+[03:26:49] [B1] N=100 seed=2 filtered_diverse corrupt=0.000 valid=0.559 train=2.6s succ=0.190 ood=0.200 anchor=0.460
+[03:26:56] [B1] N=200 seed=0 low_quality_unfiltered corrupt=0.210 valid=1.000 train=5.6s succ=0.240 ood=0.220 anchor=0.500
+[03:27:02] [B1] N=200 seed=0 filtered corrupt=0.000 valid=0.570 train=5.2s succ=0.310 ood=0.280 anchor=0.600
+[03:27:09] [B1] N=200 seed=0 filtered_diverse corrupt=0.000 valid=0.570 train=6.8s succ=0.330 ood=0.310 anchor=0.620
+[03:27:16] [B1] N=200 seed=1 low_quality_unfiltered corrupt=0.220 valid=1.000 train=5.2s succ=0.300 ood=0.230 anchor=0.550
+[03:27:20] [B1] N=200 seed=1 filtered corrupt=0.000 valid=0.608 train=4.2s succ=0.270 ood=0.260 anchor=0.550
+[03:27:28] [B1] N=200 seed=1 filtered_diverse corrupt=0.000 valid=0.608 train=7.5s succ=0.240 ood=0.220 anchor=0.510
+[03:27:37] [B1] N=200 seed=2 low_quality_unfiltered corrupt=0.250 valid=1.000 train=8.1s succ=0.220 ood=0.240 anchor=0.460
+[03:27:46] [B1] N=200 seed=2 filtered corrupt=0.000 valid=0.602 train=9.0s succ=0.300 ood=0.280 anchor=0.570
+[03:27:53] [B1] N=200 seed=2 filtered_diverse corrupt=0.000 valid=0.602 train=6.3s succ=0.280 ood=0.270 anchor=0.540
+[03:27:53] [B2] start skill library experiments
+[03:27:54] [B2] seed=0 single subset=['on_top'] n=16 train=1.1s succ=0.170 ood=0.170 unseen=0.1 worst=on_top:0.450
+[03:27:56] [B2] seed=0 single subset=['inside'] n=16 train=1.4s succ=0.170 ood=0.160 unseen=0.1625 worst=inside:0.200
+[03:27:58] [B2] seed=0 single subset=['stacking'] n=16 train=1.8s succ=0.100 ood=0.110 unseen=0.11249999999999999 worst=stacking:0.050
+[03:27:59] [B2] seed=0 single subset=['orientation'] n=16 train=1.6s succ=0.000 ood=0.000 unseen=0.0 worst=orientation:0.000
+[03:28:01] [B2] seed=0 single subset=['placement'] n=16 train=1.4s succ=0.110 ood=0.110 unseen=0.12499999999999999 worst=placement:0.050
+[03:28:03] [B2] seed=0 three subset=['on_top', 'inside', 'stacking'] n=48 train=2.5s succ=0.120 ood=0.130 unseen=0.05 worst=stacking:0.050
+[03:28:04] [B2] seed=0 three subset=['on_top', 'inside', 'orientation'] n=48 train=1.1s succ=0.120 ood=0.100 unseen=0.0 worst=orientation:0.000
+[03:28:06] [B2] seed=0 three subset=['on_top', 'inside', 'placement'] n=48 train=1.4s succ=0.130 ood=0.140 unseen=0.05 worst=placement:0.000
+[03:28:08] [B2] seed=0 three subset=['on_top', 'stacking', 'orientation'] n=48 train=2.4s succ=0.110 ood=0.100 unseen=0.05 worst=stacking:0.000
+[03:28:10] [B2] seed=0 three subset=['on_top', 'stacking', 'placement'] n=48 train=1.2s succ=0.090 ood=0.110 unseen=0.075 worst=stacking:0.000
+[03:28:11] [B2] seed=0 three subset=['on_top', 'orientation', 'placement'] n=48 train=1.2s succ=0.090 ood=0.060 unseen=0.05 worst=orientation:0.000
+[03:28:12] [B2] seed=0 three subset=['inside', 'stacking', 'orientation'] n=48 train=1.2s succ=0.060 ood=0.050 unseen=0.1 worst=orientation:0.000
+[03:28:14] [B2] seed=0 three subset=['inside', 'stacking', 'placement'] n=48 train=1.3s succ=0.070 ood=0.080 unseen=0.05 worst=stacking:0.050
+[03:28:15] [B2] seed=0 three subset=['inside', 'orientation', 'placement'] n=48 train=1.0s succ=0.050 ood=0.040 unseen=0.075 worst=orientation:0.000
+[03:28:16] [B2] seed=0 three subset=['stacking', 'orientation', 'placement'] n=48 train=1.1s succ=0.090 ood=0.050 unseen=0.2 worst=orientation:0.000
+[03:28:19] [B2] seed=0 five_balanced subset=['on_top', 'inside', 'stacking', 'orientation', 'placement'] n=80 train=3.4s succ=0.150 ood=0.160 unseen=None worst=stacking:0.000
+[03:28:22] [B2] seed=0 five_failure_weighted subset=['on_top', 'inside', 'stacking', 'orientation', 'placement'] n=96 train=2.1s succ=0.170 ood=0.150 unseen=None worst=orientation:0.000
+[03:28:23] [B2] seed=1 single subset=['on_top'] n=16 train=0.9s succ=0.150 ood=0.160 unseen=0.0875 worst=on_top:0.400
+[03:28:24] [B2] seed=1 single subset=['inside'] n=16 train=0.8s succ=0.170 ood=0.160 unseen=0.09999999999999999 worst=inside:0.450
+[03:28:25] [B2] seed=1 single subset=['stacking'] n=16 train=0.8s succ=0.110 ood=0.110 unseen=0.125 worst=stacking:0.050
+[03:28:25] [B2] seed=1 single subset=['orientation'] n=16 train=0.8s succ=0.010 ood=0.010 unseen=0.0 worst=orientation:0.050
+[03:28:29] [B2] seed=1 single subset=['placement'] n=16 train=3.0s succ=0.150 ood=0.140 unseen=0.1625 worst=placement:0.100
+[03:28:30] [B2] seed=1 three subset=['on_top', 'inside', 'stacking'] n=48 train=1.5s succ=0.160 ood=0.150 unseen=0.0 worst=stacking:0.000
+[03:28:32] [B2] seed=1 three subset=['on_top', 'inside', 'orientation'] n=48 train=1.5s succ=0.170 ood=0.180 unseen=0.025 worst=orientation:0.050
+[03:28:34] [B2] seed=1 three subset=['on_top', 'inside', 'placement'] n=48 train=1.9s succ=0.180 ood=0.170 unseen=0.05 worst=placement:0.050
+[03:28:35] [B2] seed=1 three subset=['on_top', 'stacking', 'orientation'] n=48 train=1.0s succ=0.080 ood=0.060 unseen=0.1 worst=orientation:0.000
+[03:28:36] [B2] seed=1 three subset=['on_top', 'stacking', 'placement'] n=48 train=1.0s succ=0.180 ood=0.150 unseen=0.175 worst=placement:0.050
+[03:28:37] [B2] seed=1 three subset=['on_top', 'orientation', 'placement'] n=48 train=1.3s succ=0.090 ood=0.090 unseen=0.075 worst=orientation:0.000
+[03:28:40] [B2] seed=1 three subset=['inside', 'stacking', 'orientation'] n=48 train=2.7s succ=0.080 ood=0.090 unseen=0.025 worst=orientation:0.000
+[03:28:42] [B2] seed=1 three subset=['inside', 'stacking', 'placement'] n=48 train=1.8s succ=0.160 ood=0.140 unseen=0.15 worst=stacking:0.050
+[03:28:44] [B2] seed=1 three subset=['inside', 'orientation', 'placement'] n=48 train=1.8s succ=0.070 ood=0.090 unseen=0.025 worst=orientation:0.000
+[03:28:45] [B2] seed=1 three subset=['stacking', 'orientation', 'placement'] n=48 train=1.6s succ=0.070 ood=0.070 unseen=0.125 worst=stacking:0.000
+[03:28:50] [B2] seed=1 five_balanced subset=['on_top', 'inside', 'stacking', 'orientation', 'placement'] n=80 train=4.1s succ=0.160 ood=0.180 unseen=None worst=placement:0.000
+[03:28:53] [B2] seed=1 five_failure_weighted subset=['on_top', 'inside', 'stacking', 'orientation', 'placement'] n=96 train=3.4s succ=0.210 ood=0.200 unseen=None worst=orientation:0.000
+[03:28:55] [B2] seed=2 single subset=['on_top'] n=16 train=1.5s succ=0.110 ood=0.110 unseen=0.0625 worst=on_top:0.300
+[03:28:57] [B2] seed=2 single subset=['inside'] n=16 train=1.3s succ=0.110 ood=0.100 unseen=0.075 worst=inside:0.250
+[03:28:58] [B2] seed=2 single subset=['stacking'] n=16 train=1.4s succ=0.160 ood=0.160 unseen=0.1875 worst=stacking:0.050
+[03:29:00] [B2] seed=2 single subset=['orientation'] n=16 train=1.5s succ=0.000 ood=0.000 unseen=0.0 worst=orientation:0.000
+[03:29:01] [B2] seed=2 single subset=['placement'] n=16 train=1.3s succ=0.110 ood=0.150 unseen=0.1375 worst=placement:0.000
+[03:29:03] [B2] seed=2 three subset=['on_top', 'inside', 'stacking'] n=48 train=1.6s succ=0.180 ood=0.190 unseen=0.075 worst=stacking:0.050
+[03:29:04] [B2] seed=2 three subset=['on_top', 'inside', 'orientation'] n=48 train=1.4s succ=0.060 ood=0.070 unseen=0.0 worst=orientation:0.000
+[03:29:06] [B2] seed=2 three subset=['on_top', 'inside', 'placement'] n=48 train=1.3s succ=0.130 ood=0.150 unseen=0.0 worst=placement:0.050
+[03:29:07] [B2] seed=2 three subset=['on_top', 'stacking', 'orientation'] n=48 train=1.2s succ=0.070 ood=0.110 unseen=0.025 worst=orientation:0.000
+[03:29:09] [B2] seed=2 three subset=['on_top', 'stacking', 'placement'] n=48 train=1.5s succ=0.160 ood=0.150 unseen=0.15 worst=stacking:0.050
+[03:29:10] [B2] seed=2 three subset=['on_top', 'orientation', 'placement'] n=48 train=1.6s succ=0.040 ood=0.050 unseen=0.025 worst=orientation:0.000
+[03:29:12] [B2] seed=2 three subset=['inside', 'stacking', 'orientation'] n=48 train=1.7s succ=0.050 ood=0.080 unseen=0.05 worst=orientation:0.000
+[03:29:13] [B2] seed=2 three subset=['inside', 'stacking', 'placement'] n=48 train=1.3s succ=0.120 ood=0.110 unseen=0.125 worst=stacking:0.000
+[03:29:15] [B2] seed=2 three subset=['inside', 'orientation', 'placement'] n=48 train=1.9s succ=0.080 ood=0.060 unseen=0.075 worst=orientation:0.000
+[03:29:17] [B2] seed=2 three subset=['stacking', 'orientation', 'placement'] n=48 train=1.3s succ=0.050 ood=0.060 unseen=0.1 worst=orientation:0.000
+[03:29:19] [B2] seed=2 five_balanced subset=['on_top', 'inside', 'stacking', 'orientation', 'placement'] n=80 train=1.9s succ=0.110 ood=0.080 unseen=None worst=stacking:0.000
+[03:29:22] [B2] seed=2 five_failure_weighted subset=['on_top', 'inside', 'stacking', 'orientation', 'placement'] n=96 train=2.9s succ=0.130 ood=0.120 unseen=None worst=orientation:0.000
+[03:29:24] [done] wall_total=348.4s plots=['plots/A_simex_revision.png', 'plots/B_world_quality_diversity.png', 'plots/B_skill_library.png']

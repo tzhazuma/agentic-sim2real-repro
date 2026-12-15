@@ -1,0 +1,46 @@
+{
+  "status": "completed",
+  "headline": "mini 2.5D 复现 SimEX 修订与 R2W2R 质量/技能机制",
+  "steps": [
+    "固定 5×20 held-out 与独立诊断集",
+    "基线失败模式诊断（最差关系/区域）",
+    "SimEX 差异/随机修订 + 沙盒验证 3 对照，3 seeds",
+    "世界质量/多样性 scaling 与技能库 4 条件，3 seeds",
+    "真实训练评估、落盘 metrics 与报告绘图"
+  ],
+  "notes": [
+    "设备：cpu（本地 CPU），epochs=150，hidden=96",
+    "所有数字来自真实运行，未伪造；SSH 恢复后可用 run.sh 在 GPU 复跑"
+  ],
+  "metrics": [
+    [
+      "19.7%",
+      "diff修订默认成功率",
+      "teal",
+      "base_only 19.3%，3 seeds"
+    ],
+    [
+      "19.3%",
+      "filtered世界成功率",
+      "orange",
+      "N=100，unfiltered 12.3%，3 seeds"
+    ],
+    [
+      "17.0%",
+      "five_failure_weighted",
+      "green",
+      "five_balanced 14.0%，3 seeds"
+    ],
+    [
+      "0% / 13.3%",
+      "沙盒 vs 无沙盒标签错",
+      "purple",
+      "diff 修订同候选序列，3 seeds"
+    ]
+  ],
+  "result_lines": [
+    "A: base_only 19.3% → diff+沙盒 19.7% (OOD 19.0%)；最差关系 10.0% → 5.0%",
+    "B1: N=100 filtered 19.3% vs unfiltered 12.3%；标签错误率 0.0% vs 18.0%",
+    "B2: single 10.9% / three 10.4% / five_balanced 14.0% / five_failure_weighted 17.0%"
+  ]
+}

@@ -11,6 +11,23 @@ SPAR_DIR = r'C:\Users\tzh03\Downloads\复现结果\SPAR'
 RSS_DIR = r'C:\Users\tzh03\Downloads\复现结果\RoboSimStudio'
 OTHERS_DIR = r'C:\Users\tzh03\Downloads\复现结果\Official_Others'
 ROMA27_DIR = r'C:\Users\tzh03\Downloads\复现结果\RoMA_27B'
+RESULT_ROOT = r'C:\Users\tzh03\Downloads\复现结果'
+NEW_SUMMARY_SLIDES = [
+    ('RoMA_27B_vllm', '复现 6｜RoMA-27B：vLLM BF16 三卡推理',
+     '官方 56GB 权重 · 149 服务器 3×RTX 5090 张量并行 · 对比此前 bitsandbytes 退化', 'teal'),
+    ('RoboSimStudio_deep', '复现 7｜RoboSimStudio GPU/CPU 深化',
+     '官方示例、场景规模扩展、吞吐与物理参数扫描 · CUDA 12.8 兼容修复后的 GPU 实测', 'teal'),
+    ('GaP_vllm', '复现 8｜GaP quickstart 与本地 vLLM',
+     '修复 nvidia-curobo/setuptools 构建问题 · 148 本地 vLLM 端点驱动 GaP 端到端仿真', 'purple'),
+    ('SPAR_extended', '复现 9｜SPAR 扩展评测与推理栈调研',
+     '149 GPU3 复用官方环境 · LIBERO-Spatial 扩展评测 · 官方 5090D megakernel 调研', 'orange'),
+    ('Mini_SimEX_R2W2R', '复现 10｜SimEX / Real2Worlds2Real 机制',
+     'mini 2.5D 基准上的差异驱动修订、沙盒验证、世界质量/多样性与技能库 scaling', 'green'),
+    ('VLM_Mini_MuJoCo', '复现 11｜MuJoCo 真图 + 小型 VLM',
+     '真实 RGB 图像 2D grounding · Qwen3-VL-4B 本地端点 · Qwen3.5-4B / Qwen4 对照', 'orange'),
+    ('Skydive_RUABench_like', '新增｜Skydive / RUABench 式实时测评',
+     'Offline 暂停 vs Real-Time 连续运行 · CUA 键鼠动作接口 · 本地 VLM 与延迟扫描', 'red'),
+]
 
 
 def _pct(x, nd=1):
@@ -294,6 +311,14 @@ def slide_roma27b(prs, next_page):
     return s
 
 
+def build_new_repro_slides(prs, next_page):
+    for dirname, title, kicker, accent in NEW_SUMMARY_SLIDES:
+        summary_path = os.path.join(RESULT_ROOT, dirname, 'slides_summary.json')
+        if os.path.exists(summary_path):
+            another = 'teal' if accent != 'teal' else 'orange'
+            _slide_from_summary(prs, next_page, title, kicker, summary_path, another)
+
+
 def build_repro_slides(prs, next_page):
     m = _load(os.path.join(MINI_DIR, 'metrics.json'))
     if not m:
@@ -306,3 +331,4 @@ def build_repro_slides(prs, next_page):
     slide_rss(prs, next_page)
     slide_others(prs, next_page)
     slide_roma27b(prs, next_page)
+    build_new_repro_slides(prs, next_page)

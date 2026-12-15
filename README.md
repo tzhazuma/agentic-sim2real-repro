@@ -12,12 +12,14 @@ Paper study, Chinese translations, literature review and simulation reproduction
 - GaP (arXiv:2607.05369)
 - RoboSimStudio (arXiv:2610.18835)
 
-Date: 2026-12-15
+Date: 2026-12-16
 
 ## Contents
 
 - `repro_mini/` — lightweight 2.5D tabletop simulation benchmark reproducing RoMA (verified environment scaling, verifier filtering, camera-geometry closed-loop policy) and RoboExpand (single-demo -> layout/camera/visual expansion)
 - `repro_mini_v2/` — v2 improvement: multi-scale counterexample verifier + N=800 scaling point
+- `repro_mini_v3/` — mechanism experiments for SimEX (failure-mode-driven revision + sandbox verification) and Real2Worlds2Real (world quality/diversity scaling + skill library)
+- `skydive_ruabench_like/` — lightweight Offline-vs-RealTime CUA benchmark prototype (`rt_bench.py`) inspired by Skydive/RUABench
 - `results/` — reproduction reports, metrics and plots (mirrored under `C:\Users\tzh03\Downloads\复现结果\`)
 - `docs/` — Xiaohongshu notes, paper analysis (Markdown + JSON), literature review (33 papers) and translation index
 - `robosimstudio_smoke/` — official RoboSimStudio hello_world/friction-sweep smoke scripts (CPU & GPU)
@@ -84,6 +86,26 @@ Details: `results/Official_Others/report.md`, `official_others/`.
 - **Output was degenerate repetition/gibberish**, not valid action JSON; 8-bit (71.4 s, 29.95 GB) and manual `2+2` test degraded similarly. Functional smoke not passed; no LIBERO-Pro run.
 
 Details: `results/RoMA_27B/report.md`, `metrics`/`slides_summary.json`, scripts in `roma_official/`.
+
+## Reproduction 6 — Mini v3: SimEX / Real2Worlds2Real mechanisms
+
+Mechanism-level experiments on top of mini v2, run on **local Windows CPU** (Python 3.14, torch 2.13.0+cpu; epochs=150, hidden=96, 3 seeds) while the 5090 servers were temporarily unreachable; same code can be re-run with `repro_mini_v3/run.sh --device cuda` after SSH recovers.
+
+- **SimEX-style revision**: baseline 19.3% default (OOD 18.3%); diff-driven revision + sandbox 19.7% (OOD 19.0%); random revision + sandbox 22.3%; no-sandbox 26.0% (confounded by 220 vs 161 envs). Sandbox verification reduced training-label error from **13.3% to 0.0%**, but in this small mini setting did not improve success beyond random revision (honest negative result).
+- **World quality / diversity (R2W2R)**: at N=100, filtered worlds 19.3% vs unfiltered 12.3% (label error 0% vs 18.0%); N=50/100/200 filtered 9.3/19.3/29.3%. Camera/visual perturbation diversity gave no gain over filtered alone.
+- **Skill library**: single 10.9%, three 10.4%, five_balanced 14.0%, five_failure_weighted 17.0% default; worst-skill remained 0% (orientation), so failure-weighted addition improved overall but not the weakest skill.
+
+Details: `results/Mini_SimEX_R2W2R/report.md`, `metrics.json`, `slides_summary.json`, `plots/`.
+
+## New work — Skydive / RUABench real-time embodied benchmark
+
+- **Official RUABench is public**: `https://github.com/RLinf/RUABench` (65 tasks / 73 units, 4 timing regimes `offline`/`0.125x`/`0.25x`/`1.0x`, `RealtimeGuard`, `SR`/`Score`/`AT-Score`, 200 Hz physics / 20 Hz control, 200 Hz replay; requires Python 3.11 + Isaac Sim 5.1.0 + Isaac Lab v2.3.2). We cloned it, verified `python -m ruabench list` -> **65 tasks**, ran CPU tests (Windows subset 147 passed + 6 env failures; **WSL Linux 174 passed / 0 failed**). Full Isaac Sim end-to-end not yet run (SSH outage + Isaac Sim/assets not installed).
+- **Lightweight Offline vs Real-Time prototype** (`skydive_ruabench_like/rt_bench.py`): 480×480 pixel CUA interface with `click_grasp_moving` (2-finger style) and `dexterous_sequence` (3 sequential moving contact points) tasks; paused vs real-time modes.
+  - Scripted pixel servo (30 episodes/point): paused **100%** at every latency; real-time drops from 100% at 0 s to **3.3%/0%** at 0.5 s for the two tasks.
+  - Real **Qwen3-VL-4B** (148 server endpoint, 5 trials/task/mode, ~0.90–0.92 s per action): **Paused 9/10 = 90% vs Real-Time 0/10 = 0%** (click_grasp 80%→0%, dexterous 100%→0%). This reproduces the Xiaohongshu note's main observation: <1 s latency destroys otherwise successful offline manipulation.
+- Details: `results/Skydive_RUABench_like/report.md`, `metrics.json`, `slides_summary.json`, `plots/`, `docs/skydive_ruabench_approach.md`.
+
+**In progress / blocked by temporary SSH outage**: server-side reruns/expansions of RoMA-27B vLLM BF16 TP, RoboSimStudio deeper CPU/GPU comparison, GaP quickstart with local vLLM, SPAR extended spatial evaluation + megakernel research, MuJoCo/LIBERO small-VLM grounding, and official RUABench Isaac Sim evaluation. These will be added once the 5090 hosts are reachable again.
 
 ## Docs
 
