@@ -29,21 +29,21 @@ def slide_cover():
     add_rect(s, 0, 0, 0.20, 7.5, fill=COL['teal'])
     add_text(s, 0.8, 0.9, 8.0, 0.4, '论文精读 · 仿真复现 · 改进实验', size=14, bold=True, color=COL['teal'])
     add_text(s, 0.78, 1.55, 11.0, 1.7, '环境 Scaling 与\nAgentic Sim2Real', size=46, bold=True, color=COL['white'], line_spacing=0.95)
-    add_text(s, 0.82, 3.55, 10.5, 0.7, '9 篇前沿论文：它们做了什么实验、得到什么结论、我们复现了什么', size=18, color=RGBColor(0xD7, 0xE3, 0xF0))
+    add_text(s, 0.82, 3.55, 10.5, 0.7, '9 篇前沿论文 + RUABench：实验、复现与实时具身测评', size=18, color=RGBColor(0xD7, 0xE3, 0xF0))
     add_pill(s, 0.82, 4.55, 4.65, 0.42, 'Baseline  RoMA · arXiv:2611.41797', color=COL['teal'], fill=RGBColor(0x12, 0x3A, 0x40), size=11)
     add_pill(s, 5.62, 4.55, 4.5, 0.42, '5090 服务器 · WSL gh · 并行子智能体', color=RGBColor(0xFF, 0xD1, 0xA8), fill=RGBColor(0x3A, 0x2A, 0x22), size=11)
-    add_text(s, 0.82, 5.55, 9.5, 0.4, '2026-12-15  ·  数据集来源：小红书 7 篇笔记 + arXiv / 项目主页核实', size=11, color=RGBColor(0x9F, 0xB0, 0xC7))
+    add_text(s, 0.82, 5.55, 9.5, 0.4, '2026-12-16  ·  数据来源：小红书 8 篇笔记 + arXiv / 项目主页核实', size=11, color=RGBColor(0x9F, 0xB0, 0xC7))
     add_text(s, 0.82, 6.25, 11.5, 0.35, REPO_URL, size=11, color=COL['teal'])
 
 
 # ---------------- 2. Overview ----------------
 def slide_overview():
-    s = add_base(prs, '本次工作总览：从论文阅读到可核对结果', '7 篇小红书笔记 → 9 篇核心论文 → 9 份中文全文翻译 → 2 条仿真复现线 → 1 套 PPT', next_page())
+    s = add_base(prs, '本次工作总览：从论文阅读到可核对结果', '8 篇小红书笔记 → 9 篇核心论文 + RUABench → 9 份中文翻译 → 多条复现线 → 1 套 PPT（28 页）', next_page())
     items = [
-        ('01', '论文阅读与核实', '读取 7 篇小红书笔记，定位并核实 9 篇论文的 arXiv 编号、项目页、开源状态', COL['teal'], COL['teal_l']),
+        ('01', '论文阅读与核实', '读取 8 篇小红书笔记，定位并核实 9 篇论文 + RUABench 的 arXiv/项目页/开源状态', COL['teal'], COL['teal_l']),
         ('02', '中文全文翻译', '9 篇论文逐节翻译为中文 Markdown，保存到 Downloads\\论文中文翻译（附原始 PDF）', COL['purple'], COL['purple_l']),
-        ('03', '仿真复现', 'SPAR 官方代码/权重最小真实评测；RoMA / RoboExpand 轻量仿真机制复现', COL['orange'], COL['orange_l']),
-        ('04', '改进尝试 + PPT', '验证器过滤、射线几何动作、布局/视觉扩展等消融；汇总为 PPT 与 GitHub 仓库', COL['green'], COL['green_l']),
+        ('03', '仿真复现', 'SPAR 官方评测；RoMA/RoboExpand mini 机制复现；SimEX/R2W2R 与实时具身原型', COL['orange'], COL['orange_l']),
+        ('04', '改进尝试 + PPT', '验证器/机制消融、Offline vs RealTime 实测；汇总为 28 页 PPT 与 GitHub 仓库', COL['green'], COL['green_l']),
     ]
     for i, (num, title, body, accent, fillc) in enumerate(items):
         x = 0.55 + (i % 2) * 6.25
@@ -89,7 +89,7 @@ def slide_map():
             add_text(s, x + 0.15, yy + 0.10, 2.65, 0.30, name, size=12, bold=True, color=accent)
             add_text(s, x + 0.15, yy + 0.42, 2.65, h - 0.48, desc, size=9.5, color=COL['black'], line_spacing=1.02)
             yy += h + 0.16
-    add_text(s, 0.58, 6.78, 12.2, 0.26, '说明：7 篇笔记中第 2 篇同时涉及 RoboSimStudio 与 GaP，第 3 篇对应 SimEX / Cléo，因此汇总为 9 篇核心论文。',
+    add_text(s, 0.58, 6.78, 12.2, 0.26, '说明：前 7 篇笔记对应 9 篇核心论文；第 8 篇（于超 THU）对应 Skydive / RUABench 新增章节。',
              size=9.5, color=COL['gray'], italic=True)
 
 
@@ -479,7 +479,7 @@ def slide_deliverables():
         '论文中文翻译：`论文中文翻译\\01_RoMA_中文翻译.md` … `09_RoboSimStudio_中文翻译.md`，以及原始 PDF、打包 zip',
         '论文分析：`论文分析\\论文实验与内容分析.md`、`paper_analysis.json`',
         '相关文献：`相关文献调研\\Sim2Real_AgenticDataSynthesis_SimScaling_文献综述.md`、`papers.csv`',
-        '复现结果：`SPAR\\`（24/24）、`RoMA_RoboExpand_mini\\`、`RoMA_RoboExpand_mini_v2\\`、`RoboSimStudio\\`、`Official_Others\\`、`RoMA_27B\\`',
+        '复现结果：`SPAR\\`、`RoMA_RoboExpand_mini(_v2)\\`、`Mini_SimEX_R2W2R\\`、`Skydive_RUABench_like\\`、`RoboSimStudio\\`、`Official_Others\\`、`RoMA_27B\\`',
         'PPT：`PPT\\Agentic_Sim2Real_论文精读与复现_2026-12-15.pptx`',
         '源码：`repro\\agentic-sim2real-repro\\`',
     ], accent=COL['teal'], fill=COL['teal_l'], title_size=14, body_size=10.4)
@@ -489,7 +489,7 @@ def slide_deliverables():
         '创建方式：WSL 内 `gh repo create tzhazuma/agentic-sim2real-repro --public`',
     ], accent=COL['purple'], fill=COL['purple_l'], title_size=14, body_size=10.4)
     add_card(s, 6.82, 4.26, 5.98, 2.51, '数据来源与致谢', [
-        '小红书笔记：牛码、Panda师兄的AI笔记、Guanya、上大学、macarich、momo、丨J丨',
+        '小红书笔记：牛码、Panda师兄的AI笔记、Guanya、上大学、macarich、momo、丨J丨、于超 THU',
         '论文作者与开源团队：RoMA、Real2Worlds2Real、RoboExpand、SPAR、DaP、SimEX、Cléo、GaP、RoboSimStudio',
         '计算资源：5090 服务器 10.19.138.148 / 10.19.138.149（GPU3 空闲卡等）',
     ], accent=COL['orange'], fill=COL['orange_l'], title_size=14, body_size=10.2)
