@@ -1,0 +1,3012 @@
+{
+  "meta": {
+    "description": "Lightweight mechanism-level reproduction of RoMA and RoboExpand (2.5D tabletop point-placement simulation). Not a full paper reproduction.",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.4.6",
+    "epochs": 220,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "N_LIST": [
+      20,
+      100,
+      400
+    ],
+    "quick": false,
+    "eval_envs": 100,
+    "wall_time_s": 424.17463541030884
+  },
+  "verification": {
+    "pool_size": 1000,
+    "bug_prob": 0.4,
+    "verifier_passed": 706,
+    "overall_pass_rate": 0.706,
+    "clean_count": 587,
+    "clean_pass_rate": 1.0,
+    "buggy_count": 413,
+    "buggy_caught": 294,
+    "buggy_caught_rate": 0.711864406779661,
+    "buggy_passed_false_negative": 119,
+    "check_failure_counts": {
+      "cex_false": 159,
+      "goal_true": 135
+    },
+    "by_bug": {
+      "none": {
+        "n": 587,
+        "verifier_passed": 587,
+        "verifier_passed_rate": 1.0,
+        "verifier_caught": 0,
+        "verifier_caught_rate": 0.0,
+        "verified_label_corrupt_rate": 0.0
+      },
+      "loose_tol": {
+        "n": 111,
+        "verifier_passed": 0,
+        "verifier_passed_rate": 0.0,
+        "verifier_caught": 111,
+        "verifier_caught_rate": 1.0,
+        "verified_label_corrupt_rate": null
+      },
+      "loose_mild": {
+        "n": 119,
+        "verifier_passed": 119,
+        "verifier_passed_rate": 1.0,
+        "verifier_caught": 0,
+        "verifier_caught_rate": 0.0,
+        "verified_label_corrupt_rate": 0.31932773109243695
+      },
+      "zero_tol": {
+        "n": 103,
+        "verifier_passed": 0,
+        "verifier_passed_rate": 0.0,
+        "verifier_caught": 103,
+        "verifier_caught_rate": 1.0,
+        "verified_label_corrupt_rate": null
+      },
+      "no_yaw": {
+        "n": 48,
+        "verifier_passed": 0,
+        "verifier_passed_rate": 0.0,
+        "verifier_caught": 48,
+        "verifier_caught_rate": 1.0,
+        "verified_label_corrupt_rate": null
+      },
+      "shifted_ref": {
+        "n": 13,
+        "verifier_passed": 0,
+        "verifier_passed_rate": 0.0,
+        "verifier_caught": 13,
+        "verifier_caught_rate": 1.0,
+        "verified_label_corrupt_rate": null
+      },
+      "wrong_ref": {
+        "n": 19,
+        "verifier_passed": 0,
+        "verifier_passed_rate": 0.0,
+        "verifier_caught": 19,
+        "verifier_caught_rate": 1.0,
+        "verified_label_corrupt_rate": null
+      }
+    },
+    "by_relation": {
+      "on_top": {
+        "n": 200,
+        "verifier_passed": 150,
+        "verifier_passed_rate": 0.75
+      },
+      "inside": {
+        "n": 200,
+        "verifier_passed": 150,
+        "verifier_passed_rate": 0.75
+      },
+      "stacking": {
+        "n": 200,
+        "verifier_passed": 130,
+        "verifier_passed_rate": 0.65
+      },
+      "orientation": {
+        "n": 200,
+        "verifier_passed": 135,
+        "verifier_passed_rate": 0.675
+      },
+      "placement": {
+        "n": 200,
+        "verifier_passed": 141,
+        "verifier_passed_rate": 0.705
+      }
+    },
+    "generation_by_N": {
+      "20": {
+        "n_requested": 20,
+        "candidates_tested_mean": 26.0,
+        "valid_rate_mean": 0.7699905033238368,
+        "valid_rate_std": 0.02419845516981274,
+        "first_N_raw_valid_rate_mean": 0.7833333333333332
+      },
+      "100": {
+        "n_requested": 100,
+        "candidates_tested_mean": 142.66666666666666,
+        "valid_rate_mean": 0.7037172530130276,
+        "valid_rate_std": 0.044184176172813984,
+        "first_N_raw_valid_rate_mean": 0.6966666666666667
+      },
+      "400": {
+        "n_requested": 400,
+        "candidates_tested_mean": 571.3333333333334,
+        "valid_rate_mean": 0.7001981018150657,
+        "valid_rate_std": 0.007523877092335668,
+        "first_N_raw_valid_rate_mean": 0.7058333333333332
+      }
+    }
+  },
+  "scaling": {
+    "20": {
+      "n_runs": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n_samples": 20,
+      "n_envs": 20,
+      "k": 1,
+      "kind": "geom",
+      "success_mean": 0.12666666666666668,
+      "success_std": 0.004714045207910321,
+      "success_ood_mean": 0.12333333333333334,
+      "success_ood_std": 0.004714045207910321,
+      "anchor_acc_mean": 0.2733333333333334,
+      "anchor_acc_std": 0.012472191289246459,
+      "anchor_acc_ood_mean": 0.2833333333333334,
+      "anchor_acc_ood_std": 0.004714045207910295,
+      "mean_pos_err_m_mean": 0.25044418596448115,
+      "mean_pos_err_m_ood_mean": 0.24763410405976383,
+      "train_time_s_mean": 1.657024418314298,
+      "train_time_s_std": 0.30797797925071424,
+      "corrupt_rate_mean": 0.06666666666666667,
+      "n_valid_mean": 20.0,
+      "per_relation_default": {
+        "on_top": {
+          "mean": 0.2698412698412698,
+          "std": 0.08093681767607594
+        },
+        "inside": {
+          "mean": 0.2631578947368421,
+          "std": 0.042973504259354
+        },
+        "stacking": {
+          "mean": 0.03333333333333333,
+          "std": 0.023570226039551584
+        },
+        "orientation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "placement": {
+          "mean": 0.07017543859649122,
+          "std": 0.024810764252159563
+        }
+      },
+      "per_relation_ood": {
+        "on_top": {
+          "mean": 0.2698412698412698,
+          "std": 0.08093681767607594
+        },
+        "inside": {
+          "mean": 0.24561403508771928,
+          "std": 0.06564311204866563
+        },
+        "stacking": {
+          "mean": 0.03333333333333333,
+          "std": 0.023570226039551584
+        },
+        "orientation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "placement": {
+          "mean": 0.07017543859649122,
+          "std": 0.024810764252159563
+        }
+      }
+    },
+    "100": {
+      "n_runs": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n_samples": 100,
+      "n_envs": 100,
+      "k": 1,
+      "kind": "geom",
+      "success_mean": 0.17666666666666667,
+      "success_std": 0.01247219128924647,
+      "success_ood_mean": 0.18333333333333335,
+      "success_ood_std": 0.012472191289246473,
+      "anchor_acc_mean": 0.38000000000000006,
+      "anchor_acc_std": 0.014142135623730965,
+      "anchor_acc_ood_mean": 0.38000000000000006,
+      "anchor_acc_ood_std": 0.02449489742783178,
+      "mean_pos_err_m_mean": 0.21471846354833204,
+      "mean_pos_err_m_ood_mean": 0.21327015232468294,
+      "train_time_s_mean": 2.854108880273998,
+      "train_time_s_std": 0.06462877365997367,
+      "corrupt_rate_mean": 0.016666666666666666,
+      "n_valid_mean": 100.0,
+      "per_relation_default": {
+        "on_top": {
+          "mean": 0.36507936507936506,
+          "std": 0.022447834323382456
+        },
+        "inside": {
+          "mean": 0.3508771929824561,
+          "std": 0.024810764252159563
+        },
+        "stacking": {
+          "mean": 0.09999999999999999,
+          "std": 0.0408248290463863
+        },
+        "orientation": {
+          "mean": 0.015873015873015872,
+          "std": 0.022447834323382456
+        },
+        "placement": {
+          "mean": 0.05263157894736842,
+          "std": 0.042973504259354
+        }
+      },
+      "per_relation_ood": {
+        "on_top": {
+          "mean": 0.38095238095238093,
+          "std": 0.0
+        },
+        "inside": {
+          "mean": 0.3508771929824561,
+          "std": 0.024810764252159563
+        },
+        "stacking": {
+          "mean": 0.06666666666666667,
+          "std": 0.06236095644623235
+        },
+        "orientation": {
+          "mean": 0.015873015873015872,
+          "std": 0.022447834323382456
+        },
+        "placement": {
+          "mean": 0.10526315789473684,
+          "std": 0.0
+        }
+      }
+    },
+    "400": {
+      "n_runs": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n_samples": 400,
+      "n_envs": 400,
+      "k": 1,
+      "kind": "geom",
+      "success_mean": 0.44999999999999996,
+      "success_std": 0.016329931618554512,
+      "success_ood_mean": 0.4066666666666667,
+      "success_ood_std": 0.0262466929133727,
+      "anchor_acc_mean": 0.84,
+      "anchor_acc_std": 0.008164965809277268,
+      "anchor_acc_ood_mean": 0.8133333333333335,
+      "anchor_acc_ood_std": 0.028674417556808735,
+      "mean_pos_err_m_mean": 0.08318745528786246,
+      "mean_pos_err_m_ood_mean": 0.08894711795288922,
+      "train_time_s_mean": 9.64438815911611,
+      "train_time_s_std": 0.27983718502433197,
+      "corrupt_rate_mean": 0.04666666666666667,
+      "n_valid_mean": 400.0,
+      "per_relation_default": {
+        "on_top": {
+          "mean": 0.8730158730158729,
+          "std": 0.059391387091649844
+        },
+        "inside": {
+          "mean": 0.8771929824561403,
+          "std": 0.049621528504319126
+        },
+        "stacking": {
+          "mean": 0.21666666666666667,
+          "std": 0.047140452079103175
+        },
+        "orientation": {
+          "mean": 0.047619047619047616,
+          "std": 0.038880789567986955
+        },
+        "placement": {
+          "mean": 0.24561403508771928,
+          "std": 0.024810764252159563
+        }
+      },
+      "per_relation_ood": {
+        "on_top": {
+          "mean": 0.7777777777777778,
+          "std": 0.059391387091649844
+        },
+        "inside": {
+          "mean": 0.8070175438596491,
+          "std": 0.06564311204866566
+        },
+        "stacking": {
+          "mean": 0.16666666666666666,
+          "std": 0.06236095644623235
+        },
+        "orientation": {
+          "mean": 0.031746031746031744,
+          "std": 0.022447834323382456
+        },
+        "placement": {
+          "mean": 0.2631578947368421,
+          "std": 0.0
+        }
+      }
+    }
+  },
+  "ablations": {
+    "filtered_1demo_N100": {
+      "n_runs": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n_samples": 100,
+      "n_envs": 100,
+      "k": 1,
+      "kind": "geom",
+      "success_mean": 0.17666666666666667,
+      "success_std": 0.01247219128924647,
+      "success_ood_mean": 0.18333333333333335,
+      "success_ood_std": 0.012472191289246473,
+      "anchor_acc_mean": 0.38000000000000006,
+      "anchor_acc_std": 0.014142135623730965,
+      "anchor_acc_ood_mean": 0.38000000000000006,
+      "anchor_acc_ood_std": 0.02449489742783178,
+      "mean_pos_err_m_mean": 0.21471846354833204,
+      "mean_pos_err_m_ood_mean": 0.21327015232468294,
+      "train_time_s_mean": 2.854108880273998,
+      "train_time_s_std": 0.06462877365997367,
+      "corrupt_rate_mean": 0.016666666666666666,
+      "n_valid_mean": 100.0,
+      "per_relation_default": {
+        "on_top": {
+          "mean": 0.36507936507936506,
+          "std": 0.022447834323382456
+        },
+        "inside": {
+          "mean": 0.3508771929824561,
+          "std": 0.024810764252159563
+        },
+        "stacking": {
+          "mean": 0.09999999999999999,
+          "std": 0.0408248290463863
+        },
+        "orientation": {
+          "mean": 0.015873015873015872,
+          "std": 0.022447834323382456
+        },
+        "placement": {
+          "mean": 0.05263157894736842,
+          "std": 0.042973504259354
+        }
+      },
+      "per_relation_ood": {
+        "on_top": {
+          "mean": 0.38095238095238093,
+          "std": 0.0
+        },
+        "inside": {
+          "mean": 0.3508771929824561,
+          "std": 0.024810764252159563
+        },
+        "stacking": {
+          "mean": 0.06666666666666667,
+          "std": 0.06236095644623235
+        },
+        "orientation": {
+          "mean": 0.015873015873015872,
+          "std": 0.022447834323382456
+        },
+        "placement": {
+          "mean": 0.10526315789473684,
+          "std": 0.0
+        }
+      }
+    },
+    "geom_1demo_N400": {
+      "n_runs": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n_samples": 400,
+      "n_envs": 400,
+      "k": 1,
+      "kind": "geom",
+      "success_mean": 0.44999999999999996,
+      "success_std": 0.016329931618554512,
+      "success_ood_mean": 0.4066666666666667,
+      "success_ood_std": 0.0262466929133727,
+      "anchor_acc_mean": 0.84,
+      "anchor_acc_std": 0.008164965809277268,
+      "anchor_acc_ood_mean": 0.8133333333333335,
+      "anchor_acc_ood_std": 0.028674417556808735,
+      "mean_pos_err_m_mean": 0.08318745528786246,
+      "mean_pos_err_m_ood_mean": 0.08894711795288922,
+      "train_time_s_mean": 9.64438815911611,
+      "train_time_s_std": 0.27983718502433197,
+      "corrupt_rate_mean": 0.04666666666666667,
+      "n_valid_mean": 400.0,
+      "per_relation_default": {
+        "on_top": {
+          "mean": 0.8730158730158729,
+          "std": 0.059391387091649844
+        },
+        "inside": {
+          "mean": 0.8771929824561403,
+          "std": 0.049621528504319126
+        },
+        "stacking": {
+          "mean": 0.21666666666666667,
+          "std": 0.047140452079103175
+        },
+        "orientation": {
+          "mean": 0.047619047619047616,
+          "std": 0.038880789567986955
+        },
+        "placement": {
+          "mean": 0.24561403508771928,
+          "std": 0.024810764252159563
+        }
+      },
+      "per_relation_ood": {
+        "on_top": {
+          "mean": 0.7777777777777778,
+          "std": 0.059391387091649844
+        },
+        "inside": {
+          "mean": 0.8070175438596491,
+          "std": 0.06564311204866566
+        },
+        "stacking": {
+          "mean": 0.16666666666666666,
+          "std": 0.06236095644623235
+        },
+        "orientation": {
+          "mean": 0.031746031746031744,
+          "std": 0.022447834323382456
+        },
+        "placement": {
+          "mean": 0.2631578947368421,
+          "std": 0.0
+        }
+      }
+    },
+    "unfiltered_1demo_N100": {
+      "n_runs": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n_samples": 100,
+      "n_envs": 100,
+      "k": 1,
+      "kind": "geom",
+      "success_mean": 0.15666666666666665,
+      "success_std": 0.03858612300930075,
+      "success_ood_mean": 0.15333333333333335,
+      "success_ood_std": 0.0339934634239519,
+      "anchor_acc_mean": 0.3499999999999999,
+      "anchor_acc_std": 0.037416573867739424,
+      "anchor_acc_ood_mean": 0.3666666666666667,
+      "anchor_acc_ood_std": 0.04027681991198192,
+      "mean_pos_err_m_mean": 0.2288939136298976,
+      "mean_pos_err_m_ood_mean": 0.2214803934448513,
+      "train_time_s_mean": 2.749548319571962,
+      "train_time_s_std": 0.12838845385072087,
+      "corrupt_rate_mean": 0.21,
+      "n_valid_mean": 69.66666666666667,
+      "per_relation_default": {
+        "on_top": {
+          "mean": 0.34920634920634913,
+          "std": 0.05939138709164986
+        },
+        "inside": {
+          "mean": 0.2982456140350877,
+          "std": 0.08945648269461025
+        },
+        "stacking": {
+          "mean": 0.06666666666666667,
+          "std": 0.06236095644623235
+        },
+        "orientation": {
+          "mean": 0.015873015873015872,
+          "std": 0.022447834323382456
+        },
+        "placement": {
+          "mean": 0.05263157894736842,
+          "std": 0.07443229275647868
+        }
+      },
+      "per_relation_ood": {
+        "on_top": {
+          "mean": 0.3333333333333333,
+          "std": 0.038880789567986955
+        },
+        "inside": {
+          "mean": 0.3157894736842105,
+          "std": 0.11369720523522561
+        },
+        "stacking": {
+          "mean": 0.05000000000000001,
+          "std": 0.040824829046386304
+        },
+        "orientation": {
+          "mean": 0.015873015873015872,
+          "std": 0.022447834323382456
+        },
+        "placement": {
+          "mean": 0.05263157894736842,
+          "std": 0.07443229275647868
+        }
+      }
+    },
+    "filtered_matched_N100": {
+      "n_runs": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n_samples": 70,
+      "n_envs": 70,
+      "k": 1,
+      "kind": "geom",
+      "success_mean": 0.14,
+      "success_std": 0.04320493798938573,
+      "success_ood_mean": 0.1366666666666667,
+      "success_ood_std": 0.047842333648024406,
+      "anchor_acc_mean": 0.3466666666666667,
+      "anchor_acc_std": 0.04496912521077349,
+      "anchor_acc_ood_mean": 0.34,
+      "anchor_acc_ood_std": 0.0571547606649408,
+      "mean_pos_err_m_mean": 0.23300499778123654,
+      "mean_pos_err_m_ood_mean": 0.23392205956018705,
+      "train_time_s_mean": 2.836490800604224,
+      "train_time_s_std": 0.0639177361027748,
+      "corrupt_rate_mean": 0.01465201465201465,
+      "n_valid_mean": 69.66666666666667,
+      "per_relation_default": {
+        "on_top": {
+          "mean": 0.3333333333333333,
+          "std": 0.06734350297014738
+        },
+        "inside": {
+          "mean": 0.2982456140350877,
+          "std": 0.13814048901775106
+        },
+        "stacking": {
+          "mean": 0.016666666666666666,
+          "std": 0.023570226039551587
+        },
+        "orientation": {
+          "mean": 0.015873015873015872,
+          "std": 0.022447834323382456
+        },
+        "placement": {
+          "mean": 0.03508771929824561,
+          "std": 0.049621528504319126
+        }
+      },
+      "per_relation_ood": {
+        "on_top": {
+          "mean": 0.30158730158730157,
+          "std": 0.04489566864676491
+        },
+        "inside": {
+          "mean": 0.2631578947368421,
+          "std": 0.14886458551295736
+        },
+        "stacking": {
+          "mean": 0.03333333333333333,
+          "std": 0.023570226039551587
+        },
+        "orientation": {
+          "mean": 0.015873015873015872,
+          "std": 0.022447834323382456
+        },
+        "placement": {
+          "mean": 0.07017543859649122,
+          "std": 0.049621528504319126
+        }
+      }
+    },
+    "pixel_1demo_N100": {
+      "n_runs": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n_samples": 100,
+      "n_envs": 100,
+      "k": 1,
+      "kind": "pixel",
+      "success_mean": 0.14666666666666667,
+      "success_std": 0.02494438257849294,
+      "success_ood_mean": 0.016666666666666666,
+      "success_ood_std": 0.012472191289246471,
+      "anchor_acc_mean": 0.37000000000000005,
+      "anchor_acc_std": 0.021602468994692862,
+      "anchor_acc_ood_mean": 0.38999999999999996,
+      "anchor_acc_ood_std": 0.02449489742783178,
+      "mean_pos_err_m_mean": 0.21734649191016656,
+      "mean_pos_err_m_ood_mean": 0.23530355490271448,
+      "train_time_s_mean": 2.8082469074676433,
+      "train_time_s_std": 0.17228981568836846,
+      "corrupt_rate_mean": 0.016666666666666666,
+      "n_valid_mean": 100.0,
+      "per_relation_default": {
+        "on_top": {
+          "mean": 0.3333333333333333,
+          "std": 0.0
+        },
+        "inside": {
+          "mean": 0.31578947368421045,
+          "std": 0.042973504259354
+        },
+        "stacking": {
+          "mean": 0.049999999999999996,
+          "std": 0.07071067811865475
+        },
+        "orientation": {
+          "mean": 0.015873015873015872,
+          "std": 0.022447834323382456
+        },
+        "placement": {
+          "mean": 0.017543859649122806,
+          "std": 0.024810764252159563
+        }
+      },
+      "per_relation_ood": {
+        "on_top": {
+          "mean": 0.06349206349206349,
+          "std": 0.04489566864676491
+        },
+        "inside": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "stacking": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "orientation": {
+          "mean": 0.015873015873015872,
+          "std": 0.022447834323382456
+        },
+        "placement": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    "unfiltered_1demo_N400": {
+      "n_runs": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n_samples": 400,
+      "n_envs": 400,
+      "k": 1,
+      "kind": "geom",
+      "success_mean": 0.4266666666666667,
+      "success_std": 0.024944382578492946,
+      "success_ood_mean": 0.39999999999999997,
+      "success_ood_std": 0.021602468994692862,
+      "anchor_acc_mean": 0.8466666666666667,
+      "anchor_acc_std": 0.032998316455372205,
+      "anchor_acc_ood_mean": 0.8133333333333334,
+      "anchor_acc_ood_std": 0.00942809041582059,
+      "mean_pos_err_m_mean": 0.07922597164047997,
+      "mean_pos_err_m_ood_mean": 0.09139089837221574,
+      "train_time_s_mean": 9.546391313274702,
+      "train_time_s_std": 0.4448908479995962,
+      "corrupt_rate_mean": 0.20583333333333334,
+      "n_valid_mean": 282.3333333333333,
+      "per_relation_default": {
+        "on_top": {
+          "mean": 0.888888888888889,
+          "std": 0.059391387091649844
+        },
+        "inside": {
+          "mean": 0.7719298245614036,
+          "std": 0.09924305700863825
+        },
+        "stacking": {
+          "mean": 0.21666666666666667,
+          "std": 0.02357022603955158
+        },
+        "orientation": {
+          "mean": 0.047619047619047616,
+          "std": 0.0
+        },
+        "placement": {
+          "mean": 0.21052631578947367,
+          "std": 0.0
+        }
+      },
+      "per_relation_ood": {
+        "on_top": {
+          "mean": 0.8571428571428571,
+          "std": 0.038880789567986955
+        },
+        "inside": {
+          "mean": 0.7192982456140351,
+          "std": 0.06564311204866566
+        },
+        "stacking": {
+          "mean": 0.2333333333333333,
+          "std": 0.06236095644623235
+        },
+        "orientation": {
+          "mean": 0.015873015873015872,
+          "std": 0.022447834323382456
+        },
+        "placement": {
+          "mean": 0.17543859649122806,
+          "std": 0.024810764252159563
+        }
+      }
+    },
+    "pixel_1demo_N400": {
+      "n_runs": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n_samples": 400,
+      "n_envs": 400,
+      "k": 1,
+      "kind": "pixel",
+      "success_mean": 0.39333333333333337,
+      "success_std": 0.028674417556808753,
+      "success_ood_mean": 0.056666666666666664,
+      "success_ood_std": 0.004714045207910314,
+      "anchor_acc_mean": 0.8166666666666668,
+      "anchor_acc_std": 0.030912061651652323,
+      "anchor_acc_ood_mean": 0.8233333333333334,
+      "anchor_acc_ood_std": 0.026246692913372675,
+      "mean_pos_err_m_mean": 0.09847046839572803,
+      "mean_pos_err_m_ood_mean": 0.14523631862276581,
+      "train_time_s_mean": 9.962868278070042,
+      "train_time_s_std": 0.25672650624721044,
+      "corrupt_rate_mean": 0.04666666666666667,
+      "n_valid_mean": 400.0,
+      "per_relation_default": {
+        "on_top": {
+          "mean": 0.8253968253968255,
+          "std": 0.05939138709164988
+        },
+        "inside": {
+          "mean": 0.7543859649122807,
+          "std": 0.13128622409733126
+        },
+        "stacking": {
+          "mean": 0.15,
+          "std": 0.08164965809277261
+        },
+        "orientation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "placement": {
+          "mean": 0.24561403508771928,
+          "std": 0.024810764252159563
+        }
+      },
+      "per_relation_ood": {
+        "on_top": {
+          "mean": 0.2222222222222222,
+          "std": 0.022447834323382456
+        },
+        "inside": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "stacking": {
+          "mean": 0.05000000000000001,
+          "std": 0.040824829046386304
+        },
+        "orientation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "placement": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    }
+  },
+  "expansion": {
+    "1demo": {
+      "n_runs": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n_samples": 100,
+      "n_envs": 100,
+      "k": 1,
+      "kind": "geom",
+      "success_mean": 0.17666666666666667,
+      "success_std": 0.01247219128924647,
+      "success_ood_mean": 0.18333333333333335,
+      "success_ood_std": 0.012472191289246473,
+      "anchor_acc_mean": 0.38000000000000006,
+      "anchor_acc_std": 0.014142135623730965,
+      "anchor_acc_ood_mean": 0.38000000000000006,
+      "anchor_acc_ood_std": 0.02449489742783178,
+      "mean_pos_err_m_mean": 0.21471846354833204,
+      "mean_pos_err_m_ood_mean": 0.21327015232468294,
+      "train_time_s_mean": 2.854108880273998,
+      "train_time_s_std": 0.06462877365997367,
+      "corrupt_rate_mean": 0.016666666666666666,
+      "n_valid_mean": 100.0,
+      "per_relation_default": {
+        "on_top": {
+          "mean": 0.36507936507936506,
+          "std": 0.022447834323382456
+        },
+        "inside": {
+          "mean": 0.3508771929824561,
+          "std": 0.024810764252159563
+        },
+        "stacking": {
+          "mean": 0.09999999999999999,
+          "std": 0.0408248290463863
+        },
+        "orientation": {
+          "mean": 0.015873015873015872,
+          "std": 0.022447834323382456
+        },
+        "placement": {
+          "mean": 0.05263157894736842,
+          "std": 0.042973504259354
+        }
+      },
+      "per_relation_ood": {
+        "on_top": {
+          "mean": 0.38095238095238093,
+          "std": 0.0
+        },
+        "inside": {
+          "mean": 0.3508771929824561,
+          "std": 0.024810764252159563
+        },
+        "stacking": {
+          "mean": 0.06666666666666667,
+          "std": 0.06236095644623235
+        },
+        "orientation": {
+          "mean": 0.015873015873015872,
+          "std": 0.022447834323382456
+        },
+        "placement": {
+          "mean": 0.10526315789473684,
+          "std": 0.0
+        }
+      }
+    },
+    "repeat8": {
+      "n_runs": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n_samples": 800,
+      "n_envs": 100,
+      "k": 8,
+      "kind": "geom",
+      "success_mean": 0.19333333333333336,
+      "success_std": 0.012472191289246471,
+      "success_ood_mean": 0.18666666666666668,
+      "success_ood_std": 0.004714045207910321,
+      "anchor_acc_mean": 0.4033333333333333,
+      "anchor_acc_std": 0.02357022603955158,
+      "anchor_acc_ood_mean": 0.38999999999999996,
+      "anchor_acc_ood_std": 0.021602468994692862,
+      "mean_pos_err_m_mean": 0.21104355074205142,
+      "mean_pos_err_m_ood_mean": 0.2166616522426205,
+      "train_time_s_mean": 19.156879684732605,
+      "train_time_s_std": 0.14305332962162906,
+      "corrupt_rate_mean": 0.016666666666666666,
+      "n_valid_mean": 100.0,
+      "per_relation_default": {
+        "on_top": {
+          "mean": 0.42857142857142855,
+          "std": 0.0673435029701474
+        },
+        "inside": {
+          "mean": 0.3859649122807018,
+          "std": 0.024810764252159563
+        },
+        "stacking": {
+          "mean": 0.06666666666666667,
+          "std": 0.023570226039551584
+        },
+        "orientation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "placement": {
+          "mean": 0.08771929824561403,
+          "std": 0.024810764252159563
+        }
+      },
+      "per_relation_ood": {
+        "on_top": {
+          "mean": 0.3968253968253968,
+          "std": 0.04489566864676492
+        },
+        "inside": {
+          "mean": 0.3684210526315789,
+          "std": 0.042973504259354
+        },
+        "stacking": {
+          "mean": 0.05000000000000001,
+          "std": 6.938893903907228e-18
+        },
+        "orientation": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "placement": {
+          "mean": 0.12280701754385964,
+          "std": 0.024810764252159563
+        }
+      }
+    },
+    "layout_only": {
+      "n_runs": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n_samples": 800,
+      "n_envs": 100,
+      "k": 8,
+      "kind": "geom",
+      "success_mean": 0.5533333333333333,
+      "success_std": 0.04988876515698588,
+      "success_ood_mean": 0.5133333333333333,
+      "success_ood_std": 0.046427960923947076,
+      "anchor_acc_mean": 0.9566666666666667,
+      "anchor_acc_std": 0.004714045207910321,
+      "anchor_acc_ood_mean": 0.9033333333333333,
+      "anchor_acc_ood_std": 0.020548046676563275,
+      "mean_pos_err_m_mean": 0.0419548781947752,
+      "mean_pos_err_m_ood_mean": 0.05572853580507927,
+      "train_time_s_mean": 18.74856192447866,
+      "train_time_s_std": 0.268692248692067,
+      "corrupt_rate_mean": 0.02666666666666667,
+      "n_valid_mean": 100.0,
+      "per_relation_default": {
+        "on_top": {
+          "mean": 0.9523809523809522,
+          "std": 1.1102230246251565e-16
+        },
+        "inside": {
+          "mean": 0.9298245614035087,
+          "std": 0.06564311204866566
+        },
+        "stacking": {
+          "mean": 0.3666666666666667,
+          "std": 0.023570226039551608
+        },
+        "orientation": {
+          "mean": 0.06349206349206349,
+          "std": 0.05939138709164986
+        },
+        "placement": {
+          "mean": 0.47368421052631576,
+          "std": 0.11369720523522561
+        }
+      },
+      "per_relation_ood": {
+        "on_top": {
+          "mean": 0.9047619047619048,
+          "std": 0.0
+        },
+        "inside": {
+          "mean": 0.8771929824561403,
+          "std": 0.09924305700863825
+        },
+        "stacking": {
+          "mean": 0.3333333333333333,
+          "std": 0.04714045207910318
+        },
+        "orientation": {
+          "mean": 0.015873015873015872,
+          "std": 0.022447834323382456
+        },
+        "placement": {
+          "mean": 0.4561403508771929,
+          "std": 0.13128622409733126
+        }
+      }
+    },
+    "layout_cam": {
+      "n_runs": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n_samples": 800,
+      "n_envs": 100,
+      "k": 8,
+      "kind": "geom",
+      "success_mean": 0.56,
+      "success_std": 0.021602468994692835,
+      "success_ood_mean": 0.5499999999999999,
+      "success_ood_std": 0.029439202887759464,
+      "anchor_acc_mean": 0.9533333333333335,
+      "anchor_acc_std": 0.023570226039551553,
+      "anchor_acc_ood_mean": 0.9266666666666667,
+      "anchor_acc_ood_std": 0.012472191289246443,
+      "mean_pos_err_m_mean": 0.0413522428427213,
+      "mean_pos_err_m_ood_mean": 0.051574628047205556,
+      "train_time_s_mean": 18.522311309042077,
+      "train_time_s_std": 0.17092513997320294,
+      "corrupt_rate_mean": 0.03291666666666667,
+      "n_valid_mean": 100.0,
+      "per_relation_default": {
+        "on_top": {
+          "mean": 0.9682539682539683,
+          "std": 0.04489566864676491
+        },
+        "inside": {
+          "mean": 0.9298245614035089,
+          "std": 0.04962152850431912
+        },
+        "stacking": {
+          "mean": 0.3833333333333333,
+          "std": 0.023570226039551605
+        },
+        "orientation": {
+          "mean": 0.047619047619047616,
+          "std": 0.0
+        },
+        "placement": {
+          "mean": 0.49122807017543857,
+          "std": 0.13128622409733126
+        }
+      },
+      "per_relation_ood": {
+        "on_top": {
+          "mean": 0.9206349206349206,
+          "std": 0.022447834323382432
+        },
+        "inside": {
+          "mean": 0.912280701754386,
+          "std": 0.06564311204866566
+        },
+        "stacking": {
+          "mean": 0.39999999999999997,
+          "std": 0.04082482904638631
+        },
+        "orientation": {
+          "mean": 0.06349206349206349,
+          "std": 0.04489566864676491
+        },
+        "placement": {
+          "mean": 0.47368421052631576,
+          "std": 0.11369720523522561
+        }
+      }
+    },
+    "layout_visual": {
+      "n_runs": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n_samples": 800,
+      "n_envs": 100,
+      "k": 8,
+      "kind": "geom",
+      "success_mean": 0.54,
+      "success_std": 0.021602468994692835,
+      "success_ood_mean": 0.5166666666666667,
+      "success_ood_std": 0.012472191289246483,
+      "anchor_acc_mean": 0.96,
+      "anchor_acc_std": 0.014142135623730963,
+      "anchor_acc_ood_mean": 0.9233333333333333,
+      "anchor_acc_ood_std": 0.012472191289246433,
+      "mean_pos_err_m_mean": 0.03850284188194725,
+      "mean_pos_err_m_ood_mean": 0.04919619640582562,
+      "train_time_s_mean": 18.77862293412909,
+      "train_time_s_std": 0.16873263257341045,
+      "corrupt_rate_mean": 0.029166666666666664,
+      "n_valid_mean": 100.0,
+      "per_relation_default": {
+        "on_top": {
+          "mean": 0.9523809523809522,
+          "std": 0.038880789567986955
+        },
+        "inside": {
+          "mean": 0.9824561403508771,
+          "std": 0.024810764252159587
+        },
+        "stacking": {
+          "mean": 0.3666666666666667,
+          "std": 0.08498365855987976
+        },
+        "orientation": {
+          "mean": 0.015873015873015872,
+          "std": 0.022447834323382456
+        },
+        "placement": {
+          "mean": 0.40350877192982454,
+          "std": 0.15091798714109872
+        }
+      },
+      "per_relation_ood": {
+        "on_top": {
+          "mean": 0.9365079365079364,
+          "std": 0.022447834323382435
+        },
+        "inside": {
+          "mean": 0.9649122807017543,
+          "std": 0.024810764252159587
+        },
+        "stacking": {
+          "mean": 0.35000000000000003,
+          "std": 0.07071067811865477
+        },
+        "orientation": {
+          "mean": 0.031746031746031744,
+          "std": 0.022447834323382456
+        },
+        "placement": {
+          "mean": 0.3157894736842105,
+          "std": 0.07443229275647868
+        }
+      }
+    },
+    "full": {
+      "n_runs": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n_samples": 800,
+      "n_envs": 100,
+      "k": 8,
+      "kind": "geom",
+      "success_mean": 0.5066666666666667,
+      "success_std": 0.012472191289246483,
+      "success_ood_mean": 0.48666666666666664,
+      "success_ood_std": 0.012472191289246483,
+      "anchor_acc_mean": 0.9500000000000001,
+      "anchor_acc_std": 0.01414213562373091,
+      "anchor_acc_ood_mean": 0.9166666666666666,
+      "anchor_acc_ood_std": 0.009428090415820642,
+      "mean_pos_err_m_mean": 0.04077587946352747,
+      "mean_pos_err_m_ood_mean": 0.05061977975627822,
+      "train_time_s_mean": 19.126137672613066,
+      "train_time_s_std": 0.21792920352871226,
+      "corrupt_rate_mean": 0.028749999999999998,
+      "n_valid_mean": 100.0,
+      "per_relation_default": {
+        "on_top": {
+          "mean": 0.9682539682539683,
+          "std": 0.022447834323382487
+        },
+        "inside": {
+          "mean": 0.9298245614035087,
+          "std": 0.06564311204866566
+        },
+        "stacking": {
+          "mean": 0.21666666666666667,
+          "std": 0.02357022603955158
+        },
+        "orientation": {
+          "mean": 0.031746031746031744,
+          "std": 0.02244783432338246
+        },
+        "placement": {
+          "mean": 0.4035087719298245,
+          "std": 0.06564311204866563
+        }
+      },
+      "per_relation_ood": {
+        "on_top": {
+          "mean": 0.9206349206349206,
+          "std": 0.022447834323382432
+        },
+        "inside": {
+          "mean": 0.8771929824561404,
+          "std": 0.08945648269461026
+        },
+        "stacking": {
+          "mean": 0.21666666666666667,
+          "std": 0.02357022603955158
+        },
+        "orientation": {
+          "mean": 0.047619047619047616,
+          "std": 0.038880789567986955
+        },
+        "placement": {
+          "mean": 0.3859649122807018,
+          "std": 0.06564311204866563
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "tag": "scaling_geom_1demo",
+      "N": 20,
+      "k": 1,
+      "kind": "geom",
+      "seed": 0,
+      "n_envs": 20,
+      "n_valid": 20,
+      "n_samples": 20,
+      "corrupt_rate": 0.05,
+      "train_time_s": 2.0924544208683074,
+      "epochs": 220,
+      "data_seed": 302000,
+      "eval_default": {
+        "success": 0.13,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.38095238095238093,
+          "inside": 0.21052631578947367,
+          "stacking": 0.0,
+          "orientation": 0.0,
+          "placement": 0.05263157894736842
+        },
+        "anchor_acc": 0.27,
+        "mean_pos_err_m": 0.251960734955534,
+        "mean_yaw_err_deg": 41.56877620789759
+      },
+      "eval_ood": {
+        "success": 0.12,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.38095238095238093,
+          "inside": 0.15789473684210525,
+          "stacking": 0.0,
+          "orientation": 0.0,
+          "placement": 0.05263157894736842
+        },
+        "anchor_acc": 0.28,
+        "mean_pos_err_m": 0.24760163936355323,
+        "mean_yaw_err_deg": 42.30827156857949
+      },
+      "pool_info": {
+        "n_requested": 20,
+        "candidates_tested": 26,
+        "valid_rate": 0.7692307692307693,
+        "first_N_raw_valid": 16
+      },
+      "N_requested": 20
+    },
+    {
+      "tag": "scaling_geom_1demo",
+      "N": 20,
+      "k": 1,
+      "kind": "geom",
+      "seed": 1,
+      "n_envs": 20,
+      "n_valid": 20,
+      "n_samples": 20,
+      "corrupt_rate": 0.1,
+      "train_time_s": 1.4305808311328292,
+      "epochs": 220,
+      "data_seed": 302001,
+      "eval_default": {
+        "success": 0.12,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.23809523809523808,
+          "inside": 0.2631578947368421,
+          "stacking": 0.05,
+          "orientation": 0.0,
+          "placement": 0.05263157894736842
+        },
+        "anchor_acc": 0.26,
+        "mean_pos_err_m": 0.24564141458340658,
+        "mean_yaw_err_deg": 40.81260462730676
+      },
+      "eval_ood": {
+        "success": 0.13,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.23809523809523808,
+          "inside": 0.3157894736842105,
+          "stacking": 0.05,
+          "orientation": 0.0,
+          "placement": 0.05263157894736842
+        },
+        "anchor_acc": 0.28,
+        "mean_pos_err_m": 0.2392903596091703,
+        "mean_yaw_err_deg": 39.966643949069386
+      },
+      "pool_info": {
+        "n_requested": 20,
+        "candidates_tested": 25,
+        "valid_rate": 0.8,
+        "first_N_raw_valid": 17
+      },
+      "N_requested": 20
+    },
+    {
+      "tag": "scaling_geom_1demo",
+      "N": 20,
+      "k": 1,
+      "kind": "geom",
+      "seed": 2,
+      "n_envs": 20,
+      "n_valid": 20,
+      "n_samples": 20,
+      "corrupt_rate": 0.05,
+      "train_time_s": 1.4480380029417574,
+      "epochs": 220,
+      "data_seed": 302002,
+      "eval_default": {
+        "success": 0.13,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.19047619047619047,
+          "inside": 0.3157894736842105,
+          "stacking": 0.05,
+          "orientation": 0.0,
+          "placement": 0.10526315789473684
+        },
+        "anchor_acc": 0.29,
+        "mean_pos_err_m": 0.2537304083545029,
+        "mean_yaw_err_deg": 42.377142130446266
+      },
+      "eval_ood": {
+        "success": 0.12,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.19047619047619047,
+          "inside": 0.2631578947368421,
+          "stacking": 0.05,
+          "orientation": 0.0,
+          "placement": 0.10526315789473684
+        },
+        "anchor_acc": 0.29,
+        "mean_pos_err_m": 0.25601031320656803,
+        "mean_yaw_err_deg": 41.76634555546612
+      },
+      "pool_info": {
+        "n_requested": 20,
+        "candidates_tested": 27,
+        "valid_rate": 0.7407407407407407,
+        "first_N_raw_valid": 14
+      },
+      "N_requested": 20
+    },
+    {
+      "tag": "scaling_geom_1demo",
+      "N": 100,
+      "k": 1,
+      "kind": "geom",
+      "seed": 0,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 100,
+      "corrupt_rate": 0.03,
+      "train_time_s": 2.944933536928147,
+      "epochs": 220,
+      "data_seed": 310000,
+      "eval_default": {
+        "success": 0.18,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.3333333333333333,
+          "inside": 0.3157894736842105,
+          "stacking": 0.15,
+          "orientation": 0.0,
+          "placement": 0.10526315789473684
+        },
+        "anchor_acc": 0.39,
+        "mean_pos_err_m": 0.2094884428699634,
+        "mean_yaw_err_deg": 41.05813458850221
+      },
+      "eval_ood": {
+        "success": 0.2,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.38095238095238093,
+          "inside": 0.3684210526315789,
+          "stacking": 0.15,
+          "orientation": 0.0,
+          "placement": 0.10526315789473684
+        },
+        "anchor_acc": 0.41,
+        "mean_pos_err_m": 0.2062738781749792,
+        "mean_yaw_err_deg": 40.42249996657229
+      },
+      "pool_info": {
+        "n_requested": 100,
+        "candidates_tested": 142,
+        "valid_rate": 0.704225352112676,
+        "first_N_raw_valid": 70
+      },
+      "N_requested": 100
+    },
+    {
+      "tag": "scaling_geom_1demo",
+      "N": 100,
+      "k": 1,
+      "kind": "geom",
+      "seed": 1,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 100,
+      "corrupt_rate": 0.01,
+      "train_time_s": 2.817555382847786,
+      "epochs": 220,
+      "data_seed": 310001,
+      "eval_default": {
+        "success": 0.19,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.38095238095238093,
+          "inside": 0.3684210526315789,
+          "stacking": 0.1,
+          "orientation": 0.047619047619047616,
+          "placement": 0.05263157894736842
+        },
+        "anchor_acc": 0.39,
+        "mean_pos_err_m": 0.21336967965084916,
+        "mean_yaw_err_deg": 34.906888092823635
+      },
+      "eval_ood": {
+        "success": 0.18,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.38095238095238093,
+          "inside": 0.3157894736842105,
+          "stacking": 0.05,
+          "orientation": 0.047619047619047616,
+          "placement": 0.10526315789473684
+        },
+        "anchor_acc": 0.38,
+        "mean_pos_err_m": 0.21246619867765118,
+        "mean_yaw_err_deg": 34.43038496129787
+      },
+      "pool_info": {
+        "n_requested": 100,
+        "candidates_tested": 154,
+        "valid_rate": 0.6493506493506493,
+        "first_N_raw_valid": 65
+      },
+      "N_requested": 100
+    },
+    {
+      "tag": "scaling_geom_1demo",
+      "N": 100,
+      "k": 1,
+      "kind": "geom",
+      "seed": 2,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 100,
+      "corrupt_rate": 0.01,
+      "train_time_s": 2.7998377210460603,
+      "epochs": 220,
+      "data_seed": 310002,
+      "eval_default": {
+        "success": 0.16,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.38095238095238093,
+          "inside": 0.3684210526315789,
+          "stacking": 0.05,
+          "orientation": 0.0,
+          "placement": 0.0
+        },
+        "anchor_acc": 0.36,
+        "mean_pos_err_m": 0.22129726812418365,
+        "mean_yaw_err_deg": 41.551149595624786
+      },
+      "eval_ood": {
+        "success": 0.17,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.38095238095238093,
+          "inside": 0.3684210526315789,
+          "stacking": 0.0,
+          "orientation": 0.0,
+          "placement": 0.10526315789473684
+        },
+        "anchor_acc": 0.35,
+        "mean_pos_err_m": 0.22107038012141839,
+        "mean_yaw_err_deg": 42.13630850771719
+      },
+      "pool_info": {
+        "n_requested": 100,
+        "candidates_tested": 132,
+        "valid_rate": 0.7575757575757576,
+        "first_N_raw_valid": 74
+      },
+      "N_requested": 100
+    },
+    {
+      "tag": "scaling_geom_1demo",
+      "N": 400,
+      "k": 1,
+      "kind": "geom",
+      "seed": 0,
+      "n_envs": 400,
+      "n_valid": 400,
+      "n_samples": 400,
+      "corrupt_rate": 0.045,
+      "train_time_s": 9.254028967116028,
+      "epochs": 220,
+      "data_seed": 340000,
+      "eval_default": {
+        "success": 0.47,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.8571428571428571,
+          "inside": 0.9473684210526315,
+          "stacking": 0.25,
+          "orientation": 0.047619047619047616,
+          "placement": 0.2631578947368421
+        },
+        "anchor_acc": 0.84,
+        "mean_pos_err_m": 0.08936403982292941,
+        "mean_yaw_err_deg": 34.315498482956485
+      },
+      "eval_ood": {
+        "success": 0.43,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.8571428571428571,
+          "inside": 0.8947368421052632,
+          "stacking": 0.15,
+          "orientation": 0.0,
+          "placement": 0.2631578947368421
+        },
+        "anchor_acc": 0.85,
+        "mean_pos_err_m": 0.08117802205567448,
+        "mean_yaw_err_deg": 34.583945208691645
+      },
+      "pool_info": {
+        "n_requested": 400,
+        "candidates_tested": 566,
+        "valid_rate": 0.7067137809187279,
+        "first_N_raw_valid": 280
+      },
+      "N_requested": 400
+    },
+    {
+      "tag": "scaling_geom_1demo",
+      "N": 400,
+      "k": 1,
+      "kind": "geom",
+      "seed": 1,
+      "n_envs": 400,
+      "n_valid": 400,
+      "n_samples": 400,
+      "corrupt_rate": 0.05,
+      "train_time_s": 9.783193549141288,
+      "epochs": 220,
+      "data_seed": 340001,
+      "eval_default": {
+        "success": 0.45,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9523809523809523,
+          "inside": 0.8421052631578947,
+          "stacking": 0.25,
+          "orientation": 0.0,
+          "placement": 0.21052631578947367
+        },
+        "anchor_acc": 0.85,
+        "mean_pos_err_m": 0.07654243314726301,
+        "mean_yaw_err_deg": 31.5136651680366
+      },
+      "eval_ood": {
+        "success": 0.42,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.7619047619047619,
+          "inside": 0.7894736842105263,
+          "stacking": 0.25,
+          "orientation": 0.047619047619047616,
+          "placement": 0.2631578947368421
+        },
+        "anchor_acc": 0.81,
+        "mean_pos_err_m": 0.08620412810156264,
+        "mean_yaw_err_deg": 34.82860578641267
+      },
+      "pool_info": {
+        "n_requested": 400,
+        "candidates_tested": 568,
+        "valid_rate": 0.704225352112676,
+        "first_N_raw_valid": 290
+      },
+      "N_requested": 400
+    },
+    {
+      "tag": "scaling_geom_1demo",
+      "N": 400,
+      "k": 1,
+      "kind": "geom",
+      "seed": 2,
+      "n_envs": 400,
+      "n_valid": 400,
+      "n_samples": 400,
+      "corrupt_rate": 0.045,
+      "train_time_s": 9.895941961091012,
+      "epochs": 220,
+      "data_seed": 340002,
+      "eval_default": {
+        "success": 0.43,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.8095238095238095,
+          "inside": 0.8421052631578947,
+          "stacking": 0.15,
+          "orientation": 0.09523809523809523,
+          "placement": 0.2631578947368421
+        },
+        "anchor_acc": 0.83,
+        "mean_pos_err_m": 0.08365589289339498,
+        "mean_yaw_err_deg": 35.84254718371678
+      },
+      "eval_ood": {
+        "success": 0.37,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.7142857142857143,
+          "inside": 0.7368421052631579,
+          "stacking": 0.1,
+          "orientation": 0.047619047619047616,
+          "placement": 0.2631578947368421
+        },
+        "anchor_acc": 0.78,
+        "mean_pos_err_m": 0.09945920370143052,
+        "mean_yaw_err_deg": 36.37385584563488
+      },
+      "pool_info": {
+        "n_requested": 400,
+        "candidates_tested": 580,
+        "valid_rate": 0.6896551724137931,
+        "first_N_raw_valid": 277
+      },
+      "N_requested": 400
+    },
+    {
+      "tag": "unfiltered_1demo_N100",
+      "N": 100,
+      "k": 1,
+      "kind": "geom",
+      "seed": 0,
+      "n_envs": 100,
+      "n_valid": 70,
+      "n_samples": 100,
+      "corrupt_rate": 0.17,
+      "train_time_s": 2.8700113468803465,
+      "epochs": 220,
+      "data_seed": 310000,
+      "eval_default": {
+        "success": 0.21,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.42857142857142855,
+          "inside": 0.42105263157894735,
+          "stacking": 0.15,
+          "orientation": 0.047619047619047616,
+          "placement": 0.0
+        },
+        "anchor_acc": 0.39,
+        "mean_pos_err_m": 0.20418195441691334,
+        "mean_yaw_err_deg": 39.24938328739076
+      },
+      "eval_ood": {
+        "success": 0.2,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.38095238095238093,
+          "inside": 0.47368421052631576,
+          "stacking": 0.1,
+          "orientation": 0.047619047619047616,
+          "placement": 0.0
+        },
+        "anchor_acc": 0.4,
+        "mean_pos_err_m": 0.20168441625878908,
+        "mean_yaw_err_deg": 38.07058936920069
+      }
+    },
+    {
+      "tag": "unfiltered_1demo_N100",
+      "N": 100,
+      "k": 1,
+      "kind": "geom",
+      "seed": 1,
+      "n_envs": 100,
+      "n_valid": 65,
+      "n_samples": 100,
+      "corrupt_rate": 0.23,
+      "train_time_s": 2.5716652572155,
+      "epochs": 220,
+      "data_seed": 310001,
+      "eval_default": {
+        "success": 0.12,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.2857142857142857,
+          "inside": 0.2631578947368421,
+          "stacking": 0.05,
+          "orientation": 0.0,
+          "placement": 0.0
+        },
+        "anchor_acc": 0.3,
+        "mean_pos_err_m": 0.2454498300954151,
+        "mean_yaw_err_deg": 41.17538601628632
+      },
+      "eval_ood": {
+        "success": 0.12,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.2857142857142857,
+          "inside": 0.2631578947368421,
+          "stacking": 0.05,
+          "orientation": 0.0,
+          "placement": 0.0
+        },
+        "anchor_acc": 0.31,
+        "mean_pos_err_m": 0.23678761165271253,
+        "mean_yaw_err_deg": 42.4054003305899
+      }
+    },
+    {
+      "tag": "unfiltered_1demo_N100",
+      "N": 100,
+      "k": 1,
+      "kind": "geom",
+      "seed": 2,
+      "n_envs": 100,
+      "n_valid": 74,
+      "n_samples": 100,
+      "corrupt_rate": 0.23,
+      "train_time_s": 2.8069683546200395,
+      "epochs": 220,
+      "data_seed": 310002,
+      "eval_default": {
+        "success": 0.14,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.3333333333333333,
+          "inside": 0.21052631578947367,
+          "stacking": 0.0,
+          "orientation": 0.0,
+          "placement": 0.15789473684210525
+        },
+        "anchor_acc": 0.36,
+        "mean_pos_err_m": 0.23704995637736437,
+        "mean_yaw_err_deg": 36.66095541245086
+      },
+      "eval_ood": {
+        "success": 0.14,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.3333333333333333,
+          "inside": 0.21052631578947367,
+          "stacking": 0.0,
+          "orientation": 0.0,
+          "placement": 0.15789473684210525
+        },
+        "anchor_acc": 0.39,
+        "mean_pos_err_m": 0.2259691524230523,
+        "mean_yaw_err_deg": 36.988886895997894
+      }
+    },
+    {
+      "tag": "filtered_matched_N100",
+      "N": 70,
+      "k": 1,
+      "kind": "geom",
+      "seed": 0,
+      "n_envs": 70,
+      "n_valid": 70,
+      "n_samples": 70,
+      "corrupt_rate": 0.02857142857142857,
+      "train_time_s": 2.81376724364236,
+      "epochs": 220,
+      "data_seed": 310000,
+      "eval_default": {
+        "success": 0.18,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.38095238095238093,
+          "inside": 0.3684210526315789,
+          "stacking": 0.0,
+          "orientation": 0.047619047619047616,
+          "placement": 0.10526315789473684
+        },
+        "anchor_acc": 0.4,
+        "mean_pos_err_m": 0.20473105093960572,
+        "mean_yaw_err_deg": 38.903815259337506
+      },
+      "eval_ood": {
+        "success": 0.18,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.3333333333333333,
+          "inside": 0.3684210526315789,
+          "stacking": 0.05,
+          "orientation": 0.047619047619047616,
+          "placement": 0.10526315789473684
+        },
+        "anchor_acc": 0.41,
+        "mean_pos_err_m": 0.20355285495017697,
+        "mean_yaw_err_deg": 38.29099714046211
+      }
+    },
+    {
+      "tag": "filtered_matched_N100",
+      "N": 65,
+      "k": 1,
+      "kind": "geom",
+      "seed": 1,
+      "n_envs": 65,
+      "n_valid": 65,
+      "n_samples": 65,
+      "corrupt_rate": 0.015384615384615385,
+      "train_time_s": 2.7720835520885885,
+      "epochs": 220,
+      "data_seed": 310001,
+      "eval_default": {
+        "success": 0.08,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.23809523809523808,
+          "inside": 0.10526315789473684,
+          "stacking": 0.05,
+          "orientation": 0.0,
+          "placement": 0.0
+        },
+        "anchor_acc": 0.29,
+        "mean_pos_err_m": 0.26649334300497257,
+        "mean_yaw_err_deg": 36.72516706671087
+      },
+      "eval_ood": {
+        "success": 0.07,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.23809523809523808,
+          "inside": 0.05263157894736842,
+          "stacking": 0.05,
+          "orientation": 0.0,
+          "placement": 0.0
+        },
+        "anchor_acc": 0.27,
+        "mean_pos_err_m": 0.26849314185915374,
+        "mean_yaw_err_deg": 36.46409853899013
+      }
+    },
+    {
+      "tag": "filtered_matched_N100",
+      "N": 74,
+      "k": 1,
+      "kind": "geom",
+      "seed": 2,
+      "n_envs": 74,
+      "n_valid": 74,
+      "n_samples": 74,
+      "corrupt_rate": 0.0,
+      "train_time_s": 2.923621606081724,
+      "epochs": 220,
+      "data_seed": 310002,
+      "eval_default": {
+        "success": 0.16,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.38095238095238093,
+          "inside": 0.42105263157894735,
+          "stacking": 0.0,
+          "orientation": 0.0,
+          "placement": 0.0
+        },
+        "anchor_acc": 0.35,
+        "mean_pos_err_m": 0.2277905993991314,
+        "mean_yaw_err_deg": 35.590437580342595
+      },
+      "eval_ood": {
+        "success": 0.16,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.3333333333333333,
+          "inside": 0.3684210526315789,
+          "stacking": 0.0,
+          "orientation": 0.0,
+          "placement": 0.10526315789473684
+        },
+        "anchor_acc": 0.34,
+        "mean_pos_err_m": 0.22972018187123042,
+        "mean_yaw_err_deg": 36.60411608651145
+      }
+    },
+    {
+      "tag": "pixel_1demo_N100",
+      "N": 100,
+      "k": 1,
+      "kind": "pixel",
+      "seed": 0,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 100,
+      "corrupt_rate": 0.03,
+      "train_time_s": 3.0356734208762646,
+      "epochs": 220,
+      "data_seed": 310000,
+      "eval_default": {
+        "success": 0.18,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.3333333333333333,
+          "inside": 0.3684210526315789,
+          "stacking": 0.15,
+          "orientation": 0.0,
+          "placement": 0.05263157894736842
+        },
+        "anchor_acc": 0.39,
+        "mean_pos_err_m": 0.20820000382180873,
+        "mean_yaw_err_deg": 39.00316063117699
+      },
+      "eval_ood": {
+        "success": 0.03,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.09523809523809523,
+          "inside": 0.0,
+          "stacking": 0.0,
+          "orientation": 0.047619047619047616,
+          "placement": 0.0
+        },
+        "anchor_acc": 0.42,
+        "mean_pos_err_m": 0.22670036478914632,
+        "mean_yaw_err_deg": 38.50526078659652
+      }
+    },
+    {
+      "tag": "pixel_1demo_N100",
+      "N": 100,
+      "k": 1,
+      "kind": "pixel",
+      "seed": 1,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 100,
+      "corrupt_rate": 0.01,
+      "train_time_s": 2.770253903232515,
+      "epochs": 220,
+      "data_seed": 310001,
+      "eval_default": {
+        "success": 0.14,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.3333333333333333,
+          "inside": 0.3157894736842105,
+          "stacking": 0.0,
+          "orientation": 0.047619047619047616,
+          "placement": 0.0
+        },
+        "anchor_acc": 0.38,
+        "mean_pos_err_m": 0.2174448030861665,
+        "mean_yaw_err_deg": 36.507643641647256
+      },
+      "eval_ood": {
+        "success": 0.0,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.0,
+          "inside": 0.0,
+          "stacking": 0.0,
+          "orientation": 0.0,
+          "placement": 0.0
+        },
+        "anchor_acc": 0.39,
+        "mean_pos_err_m": 0.23727304233483631,
+        "mean_yaw_err_deg": 35.72913525072506
+      }
+    },
+    {
+      "tag": "pixel_1demo_N100",
+      "N": 100,
+      "k": 1,
+      "kind": "pixel",
+      "seed": 2,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 100,
+      "corrupt_rate": 0.01,
+      "train_time_s": 2.618813398294151,
+      "epochs": 220,
+      "data_seed": 310002,
+      "eval_default": {
+        "success": 0.12,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.3333333333333333,
+          "inside": 0.2631578947368421,
+          "stacking": 0.0,
+          "orientation": 0.0,
+          "placement": 0.0
+        },
+        "anchor_acc": 0.34,
+        "mean_pos_err_m": 0.22639466882252443,
+        "mean_yaw_err_deg": 40.46067950029044
+      },
+      "eval_ood": {
+        "success": 0.02,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.09523809523809523,
+          "inside": 0.0,
+          "stacking": 0.0,
+          "orientation": 0.0,
+          "placement": 0.0
+        },
+        "anchor_acc": 0.36,
+        "mean_pos_err_m": 0.2419372575841609,
+        "mean_yaw_err_deg": 41.05654171723996
+      }
+    },
+    {
+      "tag": "unfiltered_1demo_N400",
+      "N": 400,
+      "k": 1,
+      "kind": "geom",
+      "seed": 0,
+      "n_envs": 400,
+      "n_valid": 280,
+      "n_samples": 400,
+      "corrupt_rate": 0.2175,
+      "train_time_s": 9.718988985288888,
+      "epochs": 220,
+      "data_seed": 340000,
+      "eval_default": {
+        "success": 0.4,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9047619047619048,
+          "inside": 0.631578947368421,
+          "stacking": 0.2,
+          "orientation": 0.047619047619047616,
+          "placement": 0.21052631578947367
+        },
+        "anchor_acc": 0.84,
+        "mean_pos_err_m": 0.08002594074870156,
+        "mean_yaw_err_deg": 30.176864915714248
+      },
+      "eval_ood": {
+        "success": 0.37,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.8571428571428571,
+          "inside": 0.631578947368421,
+          "stacking": 0.15,
+          "orientation": 0.047619047619047616,
+          "placement": 0.15789473684210525
+        },
+        "anchor_acc": 0.82,
+        "mean_pos_err_m": 0.09171483946417806,
+        "mean_yaw_err_deg": 32.561920411202465
+      }
+    },
+    {
+      "tag": "unfiltered_1demo_N400",
+      "N": 400,
+      "k": 1,
+      "kind": "geom",
+      "seed": 1,
+      "n_envs": 400,
+      "n_valid": 290,
+      "n_samples": 400,
+      "corrupt_rate": 0.1925,
+      "train_time_s": 8.936117923818529,
+      "epochs": 220,
+      "data_seed": 340001,
+      "eval_default": {
+        "success": 0.42,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.8095238095238095,
+          "inside": 0.8421052631578947,
+          "stacking": 0.2,
+          "orientation": 0.047619047619047616,
+          "placement": 0.21052631578947367
+        },
+        "anchor_acc": 0.81,
+        "mean_pos_err_m": 0.09043655365967707,
+        "mean_yaw_err_deg": 31.656991920866457
+      },
+      "eval_ood": {
+        "success": 0.41,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.8095238095238095,
+          "inside": 0.7894736842105263,
+          "stacking": 0.25,
+          "orientation": 0.0,
+          "placement": 0.21052631578947367
+        },
+        "anchor_acc": 0.8,
+        "mean_pos_err_m": 0.0915425438958766,
+        "mean_yaw_err_deg": 33.91552732937472
+      }
+    },
+    {
+      "tag": "unfiltered_1demo_N400",
+      "N": 400,
+      "k": 1,
+      "kind": "geom",
+      "seed": 2,
+      "n_envs": 400,
+      "n_valid": 277,
+      "n_samples": 400,
+      "corrupt_rate": 0.2075,
+      "train_time_s": 9.984067030716687,
+      "epochs": 220,
+      "data_seed": 340002,
+      "eval_default": {
+        "success": 0.46,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9523809523809523,
+          "inside": 0.8421052631578947,
+          "stacking": 0.25,
+          "orientation": 0.047619047619047616,
+          "placement": 0.21052631578947367
+        },
+        "anchor_acc": 0.89,
+        "mean_pos_err_m": 0.06721542051306127,
+        "mean_yaw_err_deg": 31.979988094703526
+      },
+      "eval_ood": {
+        "success": 0.42,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9047619047619048,
+          "inside": 0.7368421052631579,
+          "stacking": 0.3,
+          "orientation": 0.0,
+          "placement": 0.15789473684210525
+        },
+        "anchor_acc": 0.82,
+        "mean_pos_err_m": 0.09091531175659254,
+        "mean_yaw_err_deg": 30.99929403768142
+      }
+    },
+    {
+      "tag": "pixel_1demo_N400",
+      "N": 400,
+      "k": 1,
+      "kind": "pixel",
+      "seed": 0,
+      "n_envs": 400,
+      "n_valid": 400,
+      "n_samples": 400,
+      "corrupt_rate": 0.045,
+      "train_time_s": 9.599920227192342,
+      "epochs": 220,
+      "data_seed": 340000,
+      "eval_default": {
+        "success": 0.36,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.8095238095238095,
+          "inside": 0.5789473684210527,
+          "stacking": 0.15,
+          "orientation": 0.0,
+          "placement": 0.2631578947368421
+        },
+        "anchor_acc": 0.79,
+        "mean_pos_err_m": 0.11022101795977829,
+        "mean_yaw_err_deg": 30.38493347710714
+      },
+      "eval_ood": {
+        "success": 0.06,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.19047619047619047,
+          "inside": 0.0,
+          "stacking": 0.1,
+          "orientation": 0.0,
+          "placement": 0.0
+        },
+        "anchor_acc": 0.8,
+        "mean_pos_err_m": 0.15617087971511856,
+        "mean_yaw_err_deg": 29.462718461000744
+      }
+    },
+    {
+      "tag": "pixel_1demo_N400",
+      "N": 400,
+      "k": 1,
+      "kind": "pixel",
+      "seed": 1,
+      "n_envs": 400,
+      "n_valid": 400,
+      "n_samples": 400,
+      "corrupt_rate": 0.05,
+      "train_time_s": 10.152359958272427,
+      "epochs": 220,
+      "data_seed": 340001,
+      "eval_default": {
+        "success": 0.43,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9047619047619048,
+          "inside": 0.7894736842105263,
+          "stacking": 0.25,
+          "orientation": 0.0,
+          "placement": 0.21052631578947367
+        },
+        "anchor_acc": 0.86,
+        "mean_pos_err_m": 0.08455223045701515,
+        "mean_yaw_err_deg": 30.533349916151767
+      },
+      "eval_ood": {
+        "success": 0.05,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.23809523809523808,
+          "inside": 0.0,
+          "stacking": 0.0,
+          "orientation": 0.0,
+          "placement": 0.0
+        },
+        "anchor_acc": 0.86,
+        "mean_pos_err_m": 0.1338397065072215,
+        "mean_yaw_err_deg": 30.94198314409807
+      }
+    },
+    {
+      "tag": "pixel_1demo_N400",
+      "N": 400,
+      "k": 1,
+      "kind": "pixel",
+      "seed": 2,
+      "n_envs": 400,
+      "n_valid": 400,
+      "n_samples": 400,
+      "corrupt_rate": 0.045,
+      "train_time_s": 10.136324648745358,
+      "epochs": 220,
+      "data_seed": 340002,
+      "eval_default": {
+        "success": 0.39,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.7619047619047619,
+          "inside": 0.8947368421052632,
+          "stacking": 0.05,
+          "orientation": 0.0,
+          "placement": 0.2631578947368421
+        },
+        "anchor_acc": 0.8,
+        "mean_pos_err_m": 0.10063815677039063,
+        "mean_yaw_err_deg": 36.603281444509655
+      },
+      "eval_ood": {
+        "success": 0.06,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.23809523809523808,
+          "inside": 0.0,
+          "stacking": 0.05,
+          "orientation": 0.0,
+          "placement": 0.0
+        },
+        "anchor_acc": 0.81,
+        "mean_pos_err_m": 0.1456983696459574,
+        "mean_yaw_err_deg": 36.94594947562696
+      }
+    },
+    {
+      "tag": "expand_repeat8",
+      "N": 100,
+      "k": 8,
+      "kind": "geom",
+      "seed": 0,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 800,
+      "corrupt_rate": 0.03,
+      "train_time_s": 19.177735947072506,
+      "epochs": 220,
+      "data_seed": 310000,
+      "eval_default": {
+        "success": 0.19,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.38095238095238093,
+          "inside": 0.3684210526315789,
+          "stacking": 0.1,
+          "orientation": 0.0,
+          "placement": 0.10526315789473684
+        },
+        "anchor_acc": 0.42,
+        "mean_pos_err_m": 0.20687886254949242,
+        "mean_yaw_err_deg": 38.849784734857785
+      },
+      "eval_ood": {
+        "success": 0.19,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.42857142857142855,
+          "inside": 0.3684210526315789,
+          "stacking": 0.05,
+          "orientation": 0.0,
+          "placement": 0.10526315789473684
+        },
+        "anchor_acc": 0.42,
+        "mean_pos_err_m": 0.21061894647702786,
+        "mean_yaw_err_deg": 40.1178014995531
+      },
+      "camera_mode": "none",
+      "visual_mode": "none"
+    },
+    {
+      "tag": "expand_repeat8",
+      "N": 100,
+      "k": 8,
+      "kind": "geom",
+      "seed": 1,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 800,
+      "corrupt_rate": 0.01,
+      "train_time_s": 19.320721874944866,
+      "epochs": 220,
+      "data_seed": 310001,
+      "eval_default": {
+        "success": 0.21,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.5238095238095238,
+          "inside": 0.3684210526315789,
+          "stacking": 0.05,
+          "orientation": 0.0,
+          "placement": 0.10526315789473684
+        },
+        "anchor_acc": 0.42,
+        "mean_pos_err_m": 0.204885398767884,
+        "mean_yaw_err_deg": 39.822969183871756
+      },
+      "eval_ood": {
+        "success": 0.18,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.42857142857142855,
+          "inside": 0.3157894736842105,
+          "stacking": 0.05,
+          "orientation": 0.0,
+          "placement": 0.10526315789473684
+        },
+        "anchor_acc": 0.38,
+        "mean_pos_err_m": 0.21775631026526107,
+        "mean_yaw_err_deg": 38.9111202676061
+      },
+      "camera_mode": "none",
+      "visual_mode": "none"
+    },
+    {
+      "tag": "expand_repeat8",
+      "N": 100,
+      "k": 8,
+      "kind": "geom",
+      "seed": 2,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 800,
+      "corrupt_rate": 0.01,
+      "train_time_s": 18.972181232180446,
+      "epochs": 220,
+      "data_seed": 310002,
+      "eval_default": {
+        "success": 0.18,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.38095238095238093,
+          "inside": 0.42105263157894735,
+          "stacking": 0.05,
+          "orientation": 0.0,
+          "placement": 0.05263157894736842
+        },
+        "anchor_acc": 0.37,
+        "mean_pos_err_m": 0.22136639090877785,
+        "mean_yaw_err_deg": 40.628415143632004
+      },
+      "eval_ood": {
+        "success": 0.19,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.3333333333333333,
+          "inside": 0.42105263157894735,
+          "stacking": 0.05,
+          "orientation": 0.0,
+          "placement": 0.15789473684210525
+        },
+        "anchor_acc": 0.37,
+        "mean_pos_err_m": 0.2216096999855726,
+        "mean_yaw_err_deg": 40.76789351175139
+      },
+      "camera_mode": "none",
+      "visual_mode": "none"
+    },
+    {
+      "tag": "expand_layout_only",
+      "N": 100,
+      "k": 8,
+      "kind": "geom",
+      "seed": 0,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 800,
+      "corrupt_rate": 0.025,
+      "train_time_s": 18.389365138020366,
+      "epochs": 220,
+      "data_seed": 310000,
+      "eval_default": {
+        "success": 0.62,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9523809523809523,
+          "inside": 1.0,
+          "stacking": 0.4,
+          "orientation": 0.14285714285714285,
+          "placement": 0.631578947368421
+        },
+        "anchor_acc": 0.96,
+        "mean_pos_err_m": 0.04233653394044587,
+        "mean_yaw_err_deg": 18.33139994896072
+      },
+      "eval_ood": {
+        "success": 0.56,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9047619047619048,
+          "inside": 0.9473684210526315,
+          "stacking": 0.3,
+          "orientation": 0.047619047619047616,
+          "placement": 0.631578947368421
+        },
+        "anchor_acc": 0.9,
+        "mean_pos_err_m": 0.056281469114325716,
+        "mean_yaw_err_deg": 21.900965654677112
+      },
+      "camera_mode": "default",
+      "visual_mode": "default"
+    },
+    {
+      "tag": "expand_layout_only",
+      "N": 100,
+      "k": 8,
+      "kind": "geom",
+      "seed": 1,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 800,
+      "corrupt_rate": 0.02125,
+      "train_time_s": 19.03552203439176,
+      "epochs": 220,
+      "data_seed": 310001,
+      "eval_default": {
+        "success": 0.54,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9523809523809523,
+          "inside": 0.9473684210526315,
+          "stacking": 0.35,
+          "orientation": 0.047619047619047616,
+          "placement": 0.42105263157894735
+        },
+        "anchor_acc": 0.96,
+        "mean_pos_err_m": 0.03513665151766214,
+        "mean_yaw_err_deg": 21.533769821944833
+      },
+      "eval_ood": {
+        "success": 0.53,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9047619047619048,
+          "inside": 0.9473684210526315,
+          "stacking": 0.4,
+          "orientation": 0.0,
+          "placement": 0.42105263157894735
+        },
+        "anchor_acc": 0.93,
+        "mean_pos_err_m": 0.04691779398210762,
+        "mean_yaw_err_deg": 23.296201668706086
+      },
+      "camera_mode": "default",
+      "visual_mode": "default"
+    },
+    {
+      "tag": "expand_layout_only",
+      "N": 100,
+      "k": 8,
+      "kind": "geom",
+      "seed": 2,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 800,
+      "corrupt_rate": 0.03375,
+      "train_time_s": 18.820798601023853,
+      "epochs": 220,
+      "data_seed": 310002,
+      "eval_default": {
+        "success": 0.5,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9523809523809523,
+          "inside": 0.8421052631578947,
+          "stacking": 0.35,
+          "orientation": 0.0,
+          "placement": 0.3684210526315789
+        },
+        "anchor_acc": 0.95,
+        "mean_pos_err_m": 0.04839144912621759,
+        "mean_yaw_err_deg": 27.01410752523442
+      },
+      "eval_ood": {
+        "success": 0.45,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9047619047619048,
+          "inside": 0.7368421052631579,
+          "stacking": 0.3,
+          "orientation": 0.0,
+          "placement": 0.3157894736842105
+        },
+        "anchor_acc": 0.88,
+        "mean_pos_err_m": 0.06398634431880446,
+        "mean_yaw_err_deg": 26.544192671452084
+      },
+      "camera_mode": "default",
+      "visual_mode": "default"
+    },
+    {
+      "tag": "expand_layout_cam",
+      "N": 100,
+      "k": 8,
+      "kind": "geom",
+      "seed": 0,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 800,
+      "corrupt_rate": 0.035,
+      "train_time_s": 18.76045475807041,
+      "epochs": 220,
+      "data_seed": 310000,
+      "eval_default": {
+        "success": 0.57,
+        "n": 100,
+        "per_relation": {
+          "on_top": 1.0,
+          "inside": 0.8947368421052632,
+          "stacking": 0.4,
+          "orientation": 0.047619047619047616,
+          "placement": 0.5263157894736842
+        },
+        "anchor_acc": 0.97,
+        "mean_pos_err_m": 0.03721087775855187,
+        "mean_yaw_err_deg": 18.208923458478065
+      },
+      "eval_ood": {
+        "success": 0.52,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9523809523809523,
+          "inside": 0.8421052631578947,
+          "stacking": 0.4,
+          "orientation": 0.0,
+          "placement": 0.42105263157894735
+        },
+        "anchor_acc": 0.94,
+        "mean_pos_err_m": 0.04656156694445057,
+        "mean_yaw_err_deg": 20.537706764958354
+      },
+      "camera_mode": "perturb",
+      "visual_mode": "default"
+    },
+    {
+      "tag": "expand_layout_cam",
+      "N": 100,
+      "k": 8,
+      "kind": "geom",
+      "seed": 1,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 800,
+      "corrupt_rate": 0.01875,
+      "train_time_s": 18.367338630836457,
+      "epochs": 220,
+      "data_seed": 310001,
+      "eval_default": {
+        "success": 0.53,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9047619047619048,
+          "inside": 1.0,
+          "stacking": 0.4,
+          "orientation": 0.047619047619047616,
+          "placement": 0.3157894736842105
+        },
+        "anchor_acc": 0.92,
+        "mean_pos_err_m": 0.047951876714516936,
+        "mean_yaw_err_deg": 25.225891187862615
+      },
+      "eval_ood": {
+        "success": 0.54,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9047619047619048,
+          "inside": 1.0,
+          "stacking": 0.35,
+          "orientation": 0.09523809523809523,
+          "placement": 0.3684210526315789
+        },
+        "anchor_acc": 0.91,
+        "mean_pos_err_m": 0.0541169397838039,
+        "mean_yaw_err_deg": 23.91284022543461
+      },
+      "camera_mode": "perturb",
+      "visual_mode": "default"
+    },
+    {
+      "tag": "expand_layout_cam",
+      "N": 100,
+      "k": 8,
+      "kind": "geom",
+      "seed": 2,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 800,
+      "corrupt_rate": 0.045,
+      "train_time_s": 18.439140538219362,
+      "epochs": 220,
+      "data_seed": 310002,
+      "eval_default": {
+        "success": 0.58,
+        "n": 100,
+        "per_relation": {
+          "on_top": 1.0,
+          "inside": 0.8947368421052632,
+          "stacking": 0.35,
+          "orientation": 0.047619047619047616,
+          "placement": 0.631578947368421
+        },
+        "anchor_acc": 0.97,
+        "mean_pos_err_m": 0.03889397405509509,
+        "mean_yaw_err_deg": 25.58114985985117
+      },
+      "eval_ood": {
+        "success": 0.59,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9047619047619048,
+          "inside": 0.8947368421052632,
+          "stacking": 0.45,
+          "orientation": 0.09523809523809523,
+          "placement": 0.631578947368421
+        },
+        "anchor_acc": 0.93,
+        "mean_pos_err_m": 0.054045377413362204,
+        "mean_yaw_err_deg": 26.690144452742963
+      },
+      "camera_mode": "perturb",
+      "visual_mode": "default"
+    },
+    {
+      "tag": "expand_layout_visual",
+      "N": 100,
+      "k": 8,
+      "kind": "geom",
+      "seed": 0,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 800,
+      "corrupt_rate": 0.02625,
+      "train_time_s": 18.540573892183602,
+      "epochs": 220,
+      "data_seed": 310000,
+      "eval_default": {
+        "success": 0.57,
+        "n": 100,
+        "per_relation": {
+          "on_top": 1.0,
+          "inside": 1.0,
+          "stacking": 0.25,
+          "orientation": 0.047619047619047616,
+          "placement": 0.5789473684210527
+        },
+        "anchor_acc": 0.98,
+        "mean_pos_err_m": 0.03893542362610039,
+        "mean_yaw_err_deg": 26.082811139411035
+      },
+      "eval_ood": {
+        "success": 0.52,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9523809523809523,
+          "inside": 0.9473684210526315,
+          "stacking": 0.3,
+          "orientation": 0.047619047619047616,
+          "placement": 0.3684210526315789
+        },
+        "anchor_acc": 0.92,
+        "mean_pos_err_m": 0.05569934030788917,
+        "mean_yaw_err_deg": 26.76692228548057
+      },
+      "camera_mode": "default",
+      "visual_mode": "perturb"
+    },
+    {
+      "tag": "expand_layout_visual",
+      "N": 100,
+      "k": 8,
+      "kind": "geom",
+      "seed": 1,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 800,
+      "corrupt_rate": 0.0225,
+      "train_time_s": 18.883310713339597,
+      "epochs": 220,
+      "data_seed": 310001,
+      "eval_default": {
+        "success": 0.53,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9047619047619048,
+          "inside": 0.9473684210526315,
+          "stacking": 0.4,
+          "orientation": 0.0,
+          "placement": 0.42105263157894735
+        },
+        "anchor_acc": 0.95,
+        "mean_pos_err_m": 0.04340213292242457,
+        "mean_yaw_err_deg": 23.782177887523176
+      },
+      "eval_ood": {
+        "success": 0.5,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9047619047619048,
+          "inside": 0.9473684210526315,
+          "stacking": 0.3,
+          "orientation": 0.0,
+          "placement": 0.3684210526315789
+        },
+        "anchor_acc": 0.91,
+        "mean_pos_err_m": 0.05561899708614443,
+        "mean_yaw_err_deg": 24.020808227296175
+      },
+      "camera_mode": "default",
+      "visual_mode": "perturb"
+    },
+    {
+      "tag": "expand_layout_visual",
+      "N": 100,
+      "k": 8,
+      "kind": "geom",
+      "seed": 2,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 800,
+      "corrupt_rate": 0.03875,
+      "train_time_s": 18.91198419686407,
+      "epochs": 220,
+      "data_seed": 310002,
+      "eval_default": {
+        "success": 0.52,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9523809523809523,
+          "inside": 1.0,
+          "stacking": 0.45,
+          "orientation": 0.0,
+          "placement": 0.21052631578947367
+        },
+        "anchor_acc": 0.95,
+        "mean_pos_err_m": 0.03317096909731679,
+        "mean_yaw_err_deg": 27.66442860490199
+      },
+      "eval_ood": {
+        "success": 0.53,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9523809523809523,
+          "inside": 1.0,
+          "stacking": 0.45,
+          "orientation": 0.047619047619047616,
+          "placement": 0.21052631578947367
+        },
+        "anchor_acc": 0.94,
+        "mean_pos_err_m": 0.03627025182344326,
+        "mean_yaw_err_deg": 28.712941331970008
+      },
+      "camera_mode": "default",
+      "visual_mode": "perturb"
+    },
+    {
+      "tag": "expand_full",
+      "N": 100,
+      "k": 8,
+      "kind": "geom",
+      "seed": 0,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 800,
+      "corrupt_rate": 0.025,
+      "train_time_s": 19.325132932979614,
+      "epochs": 220,
+      "data_seed": 310000,
+      "eval_default": {
+        "success": 0.51,
+        "n": 100,
+        "per_relation": {
+          "on_top": 1.0,
+          "inside": 0.8421052631578947,
+          "stacking": 0.25,
+          "orientation": 0.047619047619047616,
+          "placement": 0.42105263157894735
+        },
+        "anchor_acc": 0.96,
+        "mean_pos_err_m": 0.036488600920099035,
+        "mean_yaw_err_deg": 24.444855328126735
+      },
+      "eval_ood": {
+        "success": 0.47,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9047619047619048,
+          "inside": 0.8421052631578947,
+          "stacking": 0.2,
+          "orientation": 0.09523809523809523,
+          "placement": 0.3157894736842105
+        },
+        "anchor_acc": 0.91,
+        "mean_pos_err_m": 0.05060458864081749,
+        "mean_yaw_err_deg": 23.901994269230773
+      },
+      "camera_mode": "perturb",
+      "visual_mode": "perturb"
+    },
+    {
+      "tag": "expand_full",
+      "N": 100,
+      "k": 8,
+      "kind": "geom",
+      "seed": 1,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 800,
+      "corrupt_rate": 0.01875,
+      "train_time_s": 19.230454593896866,
+      "epochs": 220,
+      "data_seed": 310001,
+      "eval_default": {
+        "success": 0.52,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9523809523809523,
+          "inside": 0.9473684210526315,
+          "stacking": 0.2,
+          "orientation": 0.047619047619047616,
+          "placement": 0.47368421052631576
+        },
+        "anchor_acc": 0.93,
+        "mean_pos_err_m": 0.04741533804989831,
+        "mean_yaw_err_deg": 27.41769768300704
+      },
+      "eval_ood": {
+        "success": 0.5,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9523809523809523,
+          "inside": 0.7894736842105263,
+          "stacking": 0.25,
+          "orientation": 0.047619047619047616,
+          "placement": 0.47368421052631576
+        },
+        "anchor_acc": 0.91,
+        "mean_pos_err_m": 0.055057034339403774,
+        "mean_yaw_err_deg": 28.68569775642758
+      },
+      "camera_mode": "perturb",
+      "visual_mode": "perturb"
+    },
+    {
+      "tag": "expand_full",
+      "N": 100,
+      "k": 8,
+      "kind": "geom",
+      "seed": 2,
+      "n_envs": 100,
+      "n_valid": 100,
+      "n_samples": 800,
+      "corrupt_rate": 0.0425,
+      "train_time_s": 18.822825490962714,
+      "epochs": 220,
+      "data_seed": 310002,
+      "eval_default": {
+        "success": 0.49,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9523809523809523,
+          "inside": 1.0,
+          "stacking": 0.2,
+          "orientation": 0.0,
+          "placement": 0.3157894736842105
+        },
+        "anchor_acc": 0.96,
+        "mean_pos_err_m": 0.03842369942058506,
+        "mean_yaw_err_deg": 27.668846413945836
+      },
+      "eval_ood": {
+        "success": 0.49,
+        "n": 100,
+        "per_relation": {
+          "on_top": 0.9047619047619048,
+          "inside": 1.0,
+          "stacking": 0.2,
+          "orientation": 0.0,
+          "placement": 0.3684210526315789
+        },
+        "anchor_acc": 0.93,
+        "mean_pos_err_m": 0.04619771628861341,
+        "mean_yaw_err_deg": 27.029434384354563
+      },
+      "camera_mode": "perturb",
+      "visual_mode": "perturb"
+    }
+  ],
+  "plots": [
+    "plots/verification.png",
+    "plots/scaling.png",
+    "plots/ablations.png",
+    "plots/expansion.png"
+  ]
+}

@@ -1,0 +1,823 @@
+{
+  "meta": {
+    "generated": "2026-12-15",
+    "note": "数字来自 arXiv 原文/项目页/官方仓库；推断项在 limitations 中标注。",
+    "papers": 9
+  },
+  "papers": [
+    {
+      "id": "RoMA",
+      "arxiv": "2611.41797",
+      "title": "RoMA: VLM as Universal Robot Policy via Environment Scaling",
+      "affiliation": "S-Lab, NTU",
+      "date": "2026-11-30",
+      "problem": "机器人学习缺乏大规模可验证交互经验，策略难跨 embodiment/环境迁移；现有基准靠人工编写，仅几十到几百任务。",
+      "method": {
+        "summary": "VLM 编码智能体（GPT-6 Astra）在 SAPIEN 中合成 5,000 个带自动验证 check() 的可执行环境；基于 Qwen3.8-27B 后训练 RoMA-27B，以 2D grounding + 标定射线求交输出原语动作。",
+        "components": [
+          "环境合成：build()/指令/check()/goal()/counterexamples()；99.9% 通过验证，86.1% 含反例，20.1% 被修订",
+          "资产：3,115 扫描物体、105 铰接件；Franka 75% + PiPER-Pika 25%",
+          "策略输入：指令+前后/腕 RGB+相机内外参+机器人状态+上轮反馈；输出：推理+笔记+≤4 原语动作",
+          "射线算术：p = C + λ R K^-1 [u,v,1]^T 与支撑面相交",
+          "SFT：6,835 轨迹（中位 8 轮），bf16，seq 24,576，batch 64，lr 1.4e-5",
+          "RL：GRPO，160 GPU（20×8 节点），20 步，2,816 rollouts/步，check() 二值奖励"
+        ],
+        "input": "指令、前视/腕部 RGB、相机标定参数、机器人状态、上一轮执行反馈",
+        "output": "自由推理文本 + 持久笔记 + 最多 4 个笛卡尔/夹爪原语动作"
+      },
+      "experiments": {
+        "sim_platforms": [
+          "LIBERO-Pro (MuJoCo)",
+          "RoboLab-120 (Isaac Sim)"
+        ],
+        "real_platform": "AgileX PiPER 6-DoF + Pika 夹爪，前视+腕部 RGB，无真实训练数据",
+        "tasks": "LIBERO-Pro 3 套件 ×2 扰动 ×500；RoboLab-120 120 任务（64 Simple/39 Moderate/17 Complex）×10；真机 10 桌面任务 ×3",
+        "training": "SFT 6,835 轨迹 + GRPO 20 步；评估全 zero-shot（无 LIBERO/MuJoCo 数据）",
+        "baselines": [
+          "PEAR-27B (LIBERO RL / +RoboDojo)",
+          "Guava-4B",
+          "nanoAstra-9B",
+          "Qwen3.8-27B base",
+          "RoboUniverse-35B-A3B",
+          "Cosmos3-Nano-Policy",
+          "π0.5",
+          "DreamZero",
+          "GR00T N1.6"
+        ],
+        "metrics": [
+          "成功率",
+          "subtask score",
+          "通用 VLM benchmark 准确率",
+          "推理延迟/调用次数",
+          "定位误差"
+        ]
+      },
+      "results": [
+        "LIBERO-Pro 总体 56.07%（1,682/3,000）：Object 53.4 / Goal 44.0 / Spatial 70.8（位置 67.8、任务 73.8）(Table 3)",
+        "RoboLab-120 总体 39.3%（472/1,200）：Simple 44.2 / Moderate 38.5 / Complex 22.9 / Score 53.0 (Table 4)",
+        "真机 23/30=76.7%：Simple 8/9、Medium 8/9、Hard 7/12 (Table 5)",
+        "RL：LIBERO-Pro 53.30%→56.07%，token −14.2%，畸形回复 1,394→121，畸形终止 178→3",
+        "每轮 4.75 s（2×H100，比 PEAR-27B 快 8.9×）；2.08 动作/轮，VLM 调用 −52.0% (Table 1)",
+        "首轮水平误差中位 1.5 cm，抓取时 0.7 cm (Fig.10)",
+        "通用能力：MATH-500 98.6、RealWorldQA 83.5、MMMU 79.6、MMMU-Pro 75.4/73.9、IFBench 71.3、ERQA 62.8，CI 跨 0 (Table 2)"
+      ],
+      "ablations": [
+        "环境 scaling 100→5,000：LIBERO-Pro 11.07%→56.07%（+45.0pp）；Spatial 8.8→70.8、Object 14.8→53.4、Goal 9.6→44.0 (Fig.7)",
+        "SFT vs +RL (Fig.3,6)；多动作回复 (Table 1)；SFT 2–6 epoch 通用能力平稳 (Fig.8)"
+      ],
+      "limitations": [
+        "4.75 s/轮 仅够准静态任务，10–50 Hz 动态/力控未解",
+        "失败集中在细粒度接触/抓取几何、长程子目标与遮挡、杂物歧义",
+        "check() 非形式化完备性证明",
+        "真机仅一套硬件 10 任务 30 trials；scaling 瓶颈将转向物理丰富度（可变形/双臂/移动）"
+      ],
+      "open_source": {
+        "status": "完整",
+        "license": "Apache-2.0",
+        "links": [
+          "https://github.com/vlm-as-policy/RoMA",
+          "https://huggingface.co/collections/h-siyuan/roma",
+          "https://huggingface.co/datasets/h-siyuan/roma-envs"
+        ],
+        "released": [
+          "权重 RoMA-27B",
+          "vLLM 推理与闭环评测",
+          "SFT(ms-swift+ZeRO-3)/RL(veRL) recipe",
+          "SAPIEN 环境初始 100 个（非全部 5,000）",
+          "LIBERO-Pro 评测器（复现 57.00%=1,710/3,000）",
+          "RoboLab-120 评测 worker"
+        ]
+      },
+      "sim_repro": {
+        "rating": "中",
+        "reason": "评测器、权重与 100 个环境全开源；论文级训练需 5,000 环境与 160 GPU，且仅发布 100 环境。",
+        "min_plan": "用官方权重+脚本复跑 LIBERO-Pro；用 100 个 roma-envs 做小规模 SFT scaling 曲线；复跑 verifier 统计。"
+      },
+      "ppt_bullets": [
+        "VLM 编码智能体合成 5,000 个带自动验证 check() 的 SAPIEN 环境，零机器人数据/零人工演示",
+        "RoMA-27B = Qwen3.8-27B + SFT(6,835 轨迹) + GRPO（check() 二值奖励，160 GPU/20 步）",
+        "关键机制：2D grounding + 标定射线算术把像素变厘米级 3D 动作，无外部感知工具",
+        "零样本：LIBERO-Pro 56.07%（Spatial 70.8%）、RoboLab-120 39.3%、真机 76.7%",
+        "环境 100→5,000 带来 +45.0 pp；通用能力基本无损"
+      ]
+    },
+    {
+      "id": "Real2Worlds2Real",
+      "arxiv": "2611.31098",
+      "title": "Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation",
+      "affiliation": "UC Berkeley / NVIDIA / UIUC / CMU",
+      "date": "2026-11-26",
+      "problem": "Real2Sim2Real 在多样任务与物理交互上难以扩展：数字孪生不忠实、缺多样数字表亲、物理参数靠默认值。",
+      "method": {
+        "summary": "GPT-6 Astra 驱动的自改进 agentic Real2Sim2Real：从图像/视频+语言构建忠实数字孪生并扩展为物理可执行的 digital cousins，再在仿真中编排数据生成/IL/RL/MPC 策略开发，并蒸馏可复用技能。",
+        "components": [
+          "工具编排 harness：SAM3、COLMAP、VGGT、Blender、3DGS、PhysX、Newton、cuRobo、BODEx、MPC",
+          "三层技能：核心原则/任务工作流/专项技能 + 蒸馏的个人技能",
+          "世界构建：场景重建、物体建模与精修、cousins（物体/布局/外观/光照）、物理推断与校准",
+          "策略开发：code-as-policy、RL、ACT/Diffusion Policy、DAgger、RL decorator、MPC"
+        ],
+        "input": "少量 RGB 图像/视频 + 任务语言描述",
+        "output": "可执行仿真世界 + 可部署真机策略"
+      },
+      "experiments": {
+        "sim_platforms": [
+          "数字孪生/ cousins 仿真（PhysX、Newton、Omniverse RTX 渲染）",
+          "LIBERO-Pro Long（技能复用实验）"
+        ],
+        "real_platform": "Dexmate 机器人 + Sharpa 灵巧手 + Orbbec RGB-D",
+        "tasks": "世界构建：Peg/Cup/Gear/Wipe/Cap；策略开发：Lift/PickPlace/Nut/Cup；scaling：Stack Cups",
+        "baselines": [
+          "Real-World Training",
+          "PolaRiS",
+          "SimFoundry",
+          "ASPIRE",
+          "ENPIRE",
+          "ACT"
+        ],
+        "metrics": [
+          "真机成功率（30 trials/任务）",
+          "PSNR/SSIM/LPIPS、Depth、Object F1、Position/Visible-surface、Stability、Support recall、IoU",
+          "物理参数误差/预测误差/约束违背"
+        ]
+      },
+      "results": [
+        "真机世界构建：Ours 100/100/93.3/70.0/93.3 vs Real-World 86.7/96.7/86.7/60.0/93.3 vs PolaRiS 83.3/66.7/60/50/63.3 vs SimFoundry 73.3/83.3/40/46.7/56.7 (Table 1a)",
+        "真机策略开发：Ours 100/90/73.3/100 vs ASPIRE 90/86.7/63.3/80 vs ENPIRE 76.7/83.3/53.3/80 (Table 1b)",
+        "世界质量：PSNR 23.8、SSIM 0.85、LPIPS 0.25、Object F1 0.69、Visible-surface F-score@1cm 0.108、Stability 0.63、Support recall 0.58、IoU 0.16 (Table 2)",
+        "物理校准：参数误差 4.2%、预测误差 2.6%、约束违背 0.0% (Table 3)",
+        "世界多样性 10→1,000：未见场景 17%→71% (Fig.4b)",
+        "技能库 0→136：LIBERO-Pro Long 52.9%→82.2%（位置 46.8→78.8，任务 59.0→85.6）；世界构建 token 28.1M→13.9M（SSIM 0.925 vs 0.929）(Fig.5)"
+      ],
+      "ablations": [
+        "w/o agent（固定流水线）SSIM 0.61、Stability 0.10 vs 0.85/0.63",
+        "w/o adaptive refinement SSIM 0.66",
+        "交互数据 scaling 上升后平台，DAgger 追加增益",
+        "技能库扩展同时降低 token 并提升长程成功率"
+      ],
+      "limitations": [
+        "论文无独立 Limitations 章节；推断：依赖 GPT-6 Astra 与 Omniverse/PhysX 工具链",
+        "真机仅一台 Dexmate+Sharpa 手，5+4 任务×30 trials",
+        "物理校准仅 7 个较简单参数任务",
+        "world-building token/算力开销大（单任务千万级 token）",
+        "scaling 仅在一个 Stack Cups 任务上系统展开"
+      ],
+      "open_source": {
+        "status": "部分",
+        "license": "MIT",
+        "links": [
+          "https://github.com/real2worlds2real/real2worlds2real"
+        ],
+        "released": [
+          "校准场景重建等公共接口",
+          "examples/titanic",
+          "演示视频/资源"
+        ],
+        "not_released": [
+          "任务级策略开发代码（任务规格、手写仿真后端、真机 worker）"
+        ]
+      },
+      "sim_repro": {
+        "rating": "低–中",
+        "reason": "MIT 部分开源但任务级代码未放；依赖 Omniverse/RTX 与闭源/商业智能体。",
+        "min_plan": "用公开数据（ARKitScenes/HOPE）复现重建质量或 7 任务物理参数估计协议；用公开 calibrated_scene_reconstruction 在桌面做 1 任务孪生 + 2–3 cousins。"
+      },
+      "ppt_bullets": [
+        "自改进 agentic Real2Sim2Real：少量观测 → 数字孪生 + 多样 digital cousins → 仿真中编排策略开发",
+        "工具编排 + 视觉/执行反馈精修 + 三层内置技能与蒸馏个人技能，跨任务自提升",
+        "真机（Dexmate+Sharpa）：世界构建 93.3–100%、策略开发 73.3–100%，超 PolaRiS/SimFoundry/ASPIRE/ENPIRE",
+        "保真度：PSNR 23.8/SSIM 0.85/Stability 0.63；物理校准参数误差 4.2%、预测误差 2.6%",
+        "scaling：世界多样性 10→1,000 未见场景 17→71%；技能库 0→136 使 LIBERO-Pro Long 52.9→82.2%"
+      ]
+    },
+    {
+      "id": "RoboExpand",
+      "arxiv": "2611.36418",
+      "title": "ROBOEXPAND: A Real2Sim2Real Data Engine with Agentic Reconstruction and Multi-View Video Generation",
+      "affiliation": "Renmin Univ / HKU / Beijing Innovation Center of Humanoid Robotics 等",
+      "date": "2026-12-03",
+      "problem": "真实演示采集昂贵且只覆盖单一布局/外观；仿真扩展受几何、接触动力学、外观 sim2real 差距阻碍。",
+      "method": {
+        "summary": "从单条真实机器人演示出发：重建 Agent 重放动作修几何与物理 → 轨迹泛化 Agent 复用段+cuRobo 重规划生成多布局轨迹 → 多视角视频生成器产出同步真实感观测，保留动作-状态对齐。",
+        "components": [
+          "Reconstruction Agent：相机标定、关键帧几何重建、碰撞/物理参数、动作重放与最早分歧点诊断 (Alg.1)",
+          "Trajectory Generalization Agent：运动分段、布局采样、目标变换、复用/重规划、事件校验 (Alg.2)",
+          "多视角视频生成：Wan2.2-Fun-5B-Control 共享 DiT + cross-view residual blocks；150,000 clips 训练数据；Video Depth Anything Small 深度；Qwen3.7-plus caption",
+          "两阶段训练：cross-view 4K 步 + LoRA 联合 16K 步（100.3M 可训练参数），640×352@24FPS"
+        ],
+        "input": "单条真实 episode（指令、多视角视频、动作）+ 机器人 URDF",
+        "output": "仿真数据集 Dsim：执行轨迹 + 多视角 RGB-D 视频 + 指令，及迁移后的真实感训练数据"
+      },
+      "experiments": {
+        "sim_platforms": [
+          "重建的交互仿真场景（5 平台：Astribot、AgileX、Franka、UR5e、Tienyi 2.0）"
+        ],
+        "real_platform": "Astribot（Lemon Placement、Cup Handover）、AgileX（Drawer Loading）、Tienyi 2.0（Corn Placement）",
+        "tasks": "9 个任务规划评测；500 留出 episodes/1,424 视角视频评测；50 RoboTwin 2.0 轨迹×15 场景参照专家盲评；真机 4 任务 ×10 trials/条件",
+        "baselines": [
+          "RoboRender",
+          "Wan-Fun-Control",
+          "Cosmos-Transfer2.5（视频生成）",
+          "Real（遥操作）",
+          "Reconstructed sim（原始仿真渲染）"
+        ],
+        "metrics": [
+          "规划成功率",
+          "FID/FVD/PSNR/SSIM/LPIPS",
+          "专家平均排名/Top-1/Top-2",
+          "真机任务成功率"
+        ]
+      },
+      "results": [
+        "规划成功率 93.8%（720/768），9 任务 76.9–100% (Table 1)",
+        "视频：FID 6.415、FVD 65.961、PSNR 21.340、SSIM 0.7688、LPIPS 0.1862（次优 Wan-Fun-Control 17.815/333.984/15.764/0.6709/0.3136）(Table 2)",
+        "专家盲评：Ours 平均排名 1.515、Top-1 62.67%、Top-2 88.47%；RoboRender 2.215、Wan 2.953、Cosmos 3.318 (Table 3)",
+        "真机默认场景：RoboExpand 72.5%(29/40) vs 真实 75.0%(30/40) vs 原始仿真渲染 40.0%(16/40) (Table 4)",
+        "视觉泛化（Astribot 2 任务×5 变化，200 trials）：合成混合 68% vs 真实默认场景 39%（+29pp）(Table 5)"
+      ],
+      "ablations": [
+        "视频模型消融：独立视角 PSNR 17.84/SSIM 0.7216/LPIPS 0.2846 → latent concat 18.29/0.7294/0.2727 → cross-view residual 19.09/0.7437/0.2554 → 完整 19.33/0.7473/0.2489 (Table 6)",
+        "history-conditioned training：overlap L1 −47.5%，末段 LPIPS 0.3057→0.2934",
+        "轨迹泛化 93.8% 作为单演示→多布局扩展性指标"
+      ],
+      "limitations": [
+        "论文无独立 Limitations 章节；推断：重建依赖单演示视角覆盖与动作可重放性（banana 抓取仍失败）",
+        "视频生成器需 150K 多视角真实 clip 与 5B 级视频扩散模型",
+        "真机仅 4 任务、10 trials/条件",
+        "未做可变形/力交互物理校准"
+      ],
+      "open_source": {
+        "status": "部分",
+        "license": "Apache-2.0",
+        "links": [
+          "https://github.com/RoboExpand/RoboExpand",
+          "https://roboexpand.github.io"
+        ],
+        "released": [
+          "重建仿真资产",
+          "生成 episode 演示与结果说明"
+        ],
+        "not_confirmed": [
+          "完整训练代码",
+          "视频模型权重"
+        ]
+      },
+      "sim_repro": {
+        "rating": "中",
+        "reason": "数据引擎前半段可用开源工具复现；视觉生成依赖 5B 视频模型与大规模筛选数据。",
+        "min_plan": "在开源仿真中单演示复现分段复用+cuRobo 重规划+布局采样；用公开多视角数据小规模微调轻量深度条件视频模型复现 cross-view 消融趋势。"
+      },
+      "ppt_bullets": [
+        "单条真实演示 → 动作多样+外观多样 的仿真训练数据，保持动作-状态-视频对齐",
+        "三段式：重建 Agent（重放动作修几何/物理）→ 轨迹泛化 Agent（分段复用+cuRobo）→ 多视角视频生成（共享 DiT + cross-view 残差）",
+        "规划 93.8%（720/768）；视频 FID 6.415/FVD 65.961 全面优于 RoboRender/Wan/Cosmos",
+        "真机 π0.5 微调：72.5% vs 原始仿真 40.0% vs 真实 75.0%",
+        "外观泛化：合成混合 68% vs 真实默认场景 39%（+29pp）"
+      ]
+    },
+    {
+      "id": "Dataset as Policy",
+      "arxiv": "2612.14378",
+      "title": "Dataset as Policy: Generalizing Dexterity through Agentic Composition",
+      "affiliation": "Sharpa Robotics / NTU",
+      "date": "2026-12-09",
+      "problem": "模仿学习每个新物体/场景/任务都需新演示与重训；code-as-policy 难生成 22-DoF 灵巧手的接触丰富手指动作。",
+      "method": {
+        "summary": "将 300h 遥操作数据按接触变化切成 211,647 个 contact snippet 构图；coding agent（Claude Opus 5.5）规划图路径并写任务程序，用视觉+触觉闭环把 snippet 适配新物体，失败可恢复。",
+        "components": [
+          "数据：SharpaDex v1.0（300h、28,993 演示、59 任务、同款 Sharpa 手）",
+          "切分：56,904 grasp + 99,320 manipulation + 55,423 release",
+          "snippet graph：节点(轨迹, h_in, h_out)，边=同手且手状态兼容",
+          "视觉适配：接触坐标系 c、立体点云拟合形状得 b_T_o、agent 选 o_T_c",
+          "触觉适配：缩放 α_k 闭合量 + 指尖力反馈确认接触",
+          "agentic 组合：路径规划、检索、写 Python 程序、恢复、按物体索引记忆"
+        ],
+        "input": "任务指令 + 场景图像 + SharpaDex 数据集",
+        "output": "可直接执行的灵巧操作任务程序（无需策略训练）"
+      },
+      "experiments": {
+        "sim_platforms": [],
+        "real_platform": "Sharpa North：两 7-DoF 臂 + 7-DoF 躯干 + 两 22-DoF SharpaWave 手；指尖视觉触觉 30Hz；头立体+两腕相机",
+        "tasks": "3 个未见瓶拧盖（各 10 trials）、闪灯抓放（10）、8 阶段盐任务（10）；数据引擎任务（苹果/柠檬放两碗）",
+        "baselines": [
+          "π0.5（全部 59 任务微调）",
+          "RAX（code-as-policy，同 Claude Opus 5.5 与接口，无 snippets）"
+        ],
+        "metrics": [
+          "真机成功率",
+          "完成速度（数据引擎对比）"
+        ]
+      },
+      "results": [
+        "综合 DaP 40/50=80%，RAX 9/50=18%（仅抓放 9/10），π0.5 0/50=0% (Fig.4D)",
+        "三瓶拧盖 9/10、4/10、9/10；闪灯抓放 10/10；8 阶段盐任务 8/10",
+        "数据引擎：DaP 10/10；50 条自采执行微调 π0.5 → 9/10 且比 DaP 更快"
+      ],
+      "ablations": [
+        "RAX（同 LLM/接口、无 snippets）18% vs DaP 80%，差距归因于 contact snippets",
+        "π0.5 全数据微调对未见物体/场景/新任务 0 成功"
+      ],
+      "limitations": [
+        "仅真机、单型号机器人/手；无仿真评测",
+        "强依赖同款手的大规模公开数据集与触觉传感器",
+        "Bottle 2 成功率仅 40%",
+        "agent 推理时机器人空等（训练前需剪停顿）",
+        "测试规模小：5 用例各 10 trials"
+      ],
+      "open_source": {
+        "status": "数据公开、代码未见",
+        "links": [
+          "https://jingliangli.com/DaP/",
+          "https://huggingface.co/datasets/Sharpa-Robotics/SharpaDex-v1.0"
+        ],
+        "released": [
+          "SharpaDex v1.0 数据集"
+        ]
+      },
+      "sim_repro": {
+        "rating": "低",
+        "reason": "核心依赖 22-DoF 灵巧手+指尖触觉+真机+特定数据集；常见仿真难等价复现。",
+        "min_plan": "仿真中用公开灵巧手资产复现「按力阈值切 snippet→构图→组合执行」流程并统计 snippet/图连通性；或对 SharpaDex 做离线接触分割与图规模分析。"
+      },
+      "ppt_bullets": [
+        "300h 灵巧手遥操作 → 211,647 个 contact snippet 构图，coding agent 组合成新任务程序，无需策略训练",
+        "视觉（立体点云+接触坐标系）+触觉（指尖力二分调 α_k）双闭环适配新物体",
+        "真机：DaP 80% vs 无 snippet 的 RAX 18% vs 全数据微调 π0.5 0%",
+        "跨演示组合出数据集没有的 8 阶段长程任务（8/10）；3 未见瓶拧盖 9/4/9",
+        "数据引擎：50 条自采执行微调 π0.5 → 9/10 且更快"
+      ]
+    },
+    {
+      "id": "SPAR",
+      "arxiv": "Technical Report (manyuan97/spar)",
+      "title": "SPAR: Scaling Native Robot Control in Foundation Models — From Pre-Training to Real-Time Deployment",
+      "affiliation": "Meituan",
+      "date": "2026",
+      "problem": "开源原生 RUA 跳过 CPT/SFT，直接对基座 VLM 做 RL：跨任务泛化受限、每步数千 token 的慢 CoT（PEAR-27B 3.23k token/步、4.3 s/步）；需全生命周期训练且不损通用多模态能力。",
+      "method": {
+        "summary": "SPAR：闭环物理数据引擎（~500K 真实轨迹/7 平台 + 7 仿真套件）→ 四阶段 setpoint tokenization → 具身 CPT（~45B 联合 token，运动学课程退火）→ 多源+VLM Co-SFT（278K 上下文）→ 多轮 RL（FDPO）→ 单卡实时推理引擎。基座 Qwen3.5-9B，并扩到 27B。",
+        "components": [
+          "数据：~500K episodes、~57M 帧、~16B 唯一机器人 token（YAM/Galaxea/AgiBot/CobotMagic/DROID/R1-Lite/RoboCOIN）",
+          "tokenization：SO(3) 解缠、弦/SLERP 分段、夹爪起点对齐、闭环重放校验（LIBERO 99.9%）",
+          "CPT：35% 机器人 / 65% VLM；两阶段运动学退火",
+          "Co-SFT：84–92% 机器人 + 8–16% VLM；46 任务；50/50 权重平均",
+          "RL：FDPO（二值终局+前沿折扣进度塑形），128 并行 Isaac Sim，G=8，β_KL=0.01",
+          "推理：前缀缓存+后缀投机+混合精度+持久 megakernel，单 RTX 5090D"
+        ],
+        "input": "多相机 RGB + JSON 机器人状态 + 语言目标",
+        "output": "JSON ΔEEF setpoint（可选 <think> 推理）"
+      },
+      "experiments": {
+        "sim_platforms": [
+          "LIBERO-2000 (MuJoCo)",
+          "LIBERO-Plus",
+          "LIBERO-Pro",
+          "RoboDojo (Isaac Sim, 14-DoF 双臂)",
+          "RoboTwin 2.0",
+          "RoboCasa-24",
+          "CALVIN"
+        ],
+        "real_platform": "14-DoF 双臂 AgileX Piper、双臂 YAM、单臂 SO-101",
+        "tasks": "LIBERO 4 套件 2,000 eps；Plus 1,400 eps；Pro 1,510 eps；RoboDojo-2 328 eps + 全量 54 任务 ~2,100 eps + Strat-432；16-bmk VLM 59,214 样本",
+        "baselines": [
+          "GPT-6 Astra / GPT-6.1 Sol",
+          "6 个开源 VLA（StarVLA 系列、π0.5、ABot-M0、Xiaomi-Robotics-0）",
+          "PEAR-27B (xhigh/low)",
+          "OpenETA-27B",
+          "多个工业基座 VLA"
+        ],
+        "metrics": [
+          "成功率",
+          "VLM 16-bmk 准确率/2D pointing",
+          "延迟 P50"
+        ]
+      },
+      "results": [
+        "LIBERO-2000：99.55% Fast(0-CoT，1,991/2,000) / 99.15% Think (Table 3)",
+        "LIBERO-Plus 89.71%（Think）/89.64%（Fast）；LIBERO-Pro 80.25%（Fast）/78.11%（Think）",
+        "16-bmk VLM：68.16 → 73.09 Co-SFT → 73.00/73.25 RL（+5.09）；action-only SFT 52.11（−16.1）",
+        "RoboDojo-2：FDPO 87.46%（Step 40，11.0 h），未见 88.07%；Step 30 84.10% 用 8.4 h",
+        "全 RoboDojo：9B 12.27%（24/54，2.95× PEAR）；27B 16.20%（26/54，3.89× PEAR），5-Hard 69.50%",
+        "延迟：9B 单 5090D 92.0 ms P50 LIBERO（12.26×），三套件均值 148.7 ms；27B 551.8 ms 单卡 / 444.2 ms 双卡",
+        "真机：彩虹分类 122 轮、三明治 97 轮含自恢复、MEITUAN 186 轮、新顺序 TIME 137 轮；267.9–292.9 ms P50"
+      ],
+      "ablations": [
+        "CPT 课程退火：46.04%→60.67%（+14.63pp）",
+        "VLM 协同监督：0% VLM 时 2D pointing −44.4pp；8% 消除遗忘并 LIBERO 73.20→83.85%",
+        "多源 SFT：单域 4.57 → +CPT 38.72 → 7 套件 60.67（+21.95pp）",
+        "46 任务 Co-SFT：Base 初始 17.38% vs CPT 初始 41.77%",
+        "CoT 格式：冗长视觉描述最差；紧凑运动学短 CoT（~22 tok/轮）最优；0-CoT 优于 Think",
+        "RL 目标：FDPO > Binary (DAPO) > Progress (Neso)；去 SCAH rollout 28.0→55.2 轮",
+        "9B→27B：全 RoboDojo 12.27→16.20%，VLM 73.0→76.85%"
+      ],
+      "limitations": [
+        "作者列出的后续方向：扩大基座、更多 real embodiment 语料、更广真机部署；扩展到力/触觉反馈与全身移动操作（当前未覆盖）",
+        "训练语料以自有/公开遥操作数据为主；真机为定性演示；完整训练需数十 B token 与大规模 GPU 集群（推断）"
+      ],
+      "open_source": {
+        "status": "非常完整",
+        "links": [
+          "https://github.com/manyuan97/spar",
+          "https://huggingface.co/collections/manyuan97/spar",
+          "https://huggingface.co/datasets/MeituanRobotics/RoboDesk"
+        ],
+        "released": [
+          "代码与训练/评测脚本（CPT/Co-SFT/FDPO RL，基于 verl）",
+          "SPAR-9B/27B 权重",
+          "RoboDesk 预训练数据（16K BFD packing，CC-BY-NC-SA-4.0）",
+          "单卡实时推理引擎"
+        ]
+      },
+      "sim_repro": {
+        "rating": "中",
+        "reason": "权重/代码/评测全开源，仿真数字可直接复跑；但 ~500K 真实轨迹未公开，训练需要大规模算力。",
+        "min_plan": "下载 SPAR-9B 跑 LIBERO/LIBERO-Pro 评测验证 0-CoT vs Think；复现 16-bmk 子集的 2D pointing 崩塌；用 LIBERO 数据 + 开源 Qwen3.5 小模型做 8% VLM Co-SFT 小实验。"
+      },
+      "ppt_bullets": [
+        "开源 RUA 缺的是全生命周期：~45B CPT + 278K Co-SFT + 多轮 RL(FDPO)，而非只做 RL",
+        "~500K 真实轨迹/7 平台/~16B 机器人 token + 7 仿真套件 → 四阶段 setpoint tokenization 成 JSON ΔEEF",
+        "SPAR-9B：LIBERO 99.55%(0-CoT)/99.15%(Think)，LIBERO-Pro 80.25%，全 RoboDojo 12.27%(24/54, 2.95×PEAR)",
+        "关键洞见：0-CoT 超过 Think（推理内化）；8% VLM 协同监督消除 2D pointing 遗忘（+5.09pp）",
+        "单张 RTX 5090D 92.0 ms/步（12.26×）；真机双臂自恢复/零样本新顺序；27B 全 RoboDojo 16.20%"
+      ]
+    },
+    {
+      "id": "SimEX",
+      "arxiv": "2609.38982",
+      "title": "SimEX: Simulation-Integrated Robotics AutoResearch",
+      "affiliation": "Amazon FAR / UT Austin / CMU",
+      "date": "2026-09-30",
+      "problem": "Code-as-Policies 缺少对物理环境理解、依赖人工原语；真机反复试错成本高、不安全、需自动复位与监控。",
+      "method": {
+        "summary": "把仿真当作 coding agent 的「实验室」：Stage 1 在仿真中开放式 autoresearch 建 toolbox.py+skill.md（自生成任务与成功谓词、选子目标、爬山、能力库回放、population）；Stage 2 用每任务 5 次真机试次，每次 rollout 回仿真对齐、生成多假设候选修复并在仿真筛选。",
+        "components": [
+          "toolbox.py（感知/控制原语）+ skill.md（使用知识/极限/失败模式）",
+          "固定低层 robot API；LLM 用 toolbox 写 code-as-policy 程序",
+          "Stage 1：probe → 选子目标 → hill-climb + capability-bank replay；population 独立运行（20 迭代）",
+          "Stage 2：1 rollout → replay 对齐模拟器 → 假设→候选修复 → 仿真筛选（无自动选优，agent 判断）"
+        ],
+        "input": "工作区图像（重建沙盒）、任务描述、真实机器人 rollout",
+        "output": "可迁移的机器人 toolbox（代码 + 使用知识）与任务程序"
+      },
+      "experiments": {
+        "sim_platforms": [
+          "沙盒→评测：MuJoCo→Isaac Sim（Barcode、Plate）",
+          "FLASH→MJWarp Flex（Towel）"
+        ],
+        "real_platform": "双臂 YAM + 1 顶视 + 2 腕部相机",
+        "tasks": "3 族×7 held-out 任务=21；每任务 25 评测 trials（5 seeds×5）；真机 3 代表任务×10 trials",
+        "baselines": [
+          "Direct CaP",
+          "ENPIRE*",
+          "Zero-Shot Sim2Real (DrEureka 式)",
+          "ASPIRE*",
+          "SimEX(no discovery)",
+          "SimEX(direct repair)"
+        ],
+        "metrics": [
+          "成功率",
+          "在线适配曲线",
+          "跨编码 agent 对比"
+        ]
+      },
+      "results": [
+        "Sim-to-sim（7 任务均值，Plate/Towel/Barcode）：SimEX 94/67/85；Direct CaP 25/17/1；ENPIRE* 35/34/0；ZS Sim2Real 27/36/1；ASPIRE* 30/38/18；no discovery 60/47/24；direct repair 79/39/58 (Fig.3)",
+        "真机（10 trials/任务）：SimEX 10/10、8/10、8/10 = 26/30；ENPIRE* 3/30；ASPIRE* 2/30；ZS Sim2Real 2/30；Direct CaP 0/30 (Table 1)",
+        "跨 agent：Fable 5.1 85、Opus 5 77、GPT-5.5 67、GPT-6 Astra 82，均超最强基线 >50pp (Fig.6)",
+        "在线 agent 控制：模型等待时间 >50× 执行时间，均未完成"
+      ],
+      "ablations": [
+        "完整 85% → 去 population 66%（−19）、去 capability bank 69%（−16）、去 repair alternatives 78%（−7）、去 hypothesis generation 72%（−13）(Fig.5)"
+      ],
+      "limitations": [
+        "仅单一机器人平台（YAM）",
+        "Stage 2 真机试次间仍需人工复位",
+        "推断：强依赖前沿编码 agent（GPT-5.5 67% vs GPT-6 Astra 82%）；仅 3 任务族；每任务 5 真机试次"
+      ],
+      "open_source": {
+        "status": "未见代码",
+        "links": [
+          "https://robo-simex.github.io/"
+        ],
+        "released": [
+          "论文与视频"
+        ]
+      },
+      "sim_repro": {
+        "rating": "中",
+        "reason": "所需仿真器（MuJoCo/Isaac/FLASH/MJWarp）开源，方法为 agent+harness 流程工程；但需付费前沿模型与长时运行。",
+        "min_plan": "MuJoCo 单 pick-place 任务上用编码 agent 实现简化 SimEX：Stage1 10 轮 probe+hill-climb；Stage2 用参数不同的第二个 MuJoCo 场景当「真机」做 3–5 试次，对比 direct repair vs sandbox 筛选。"
+      },
+      "ppt_bullets": [
+        "仿真不是高保真孪生，而是 coding agent 的「大致正确的实验室」——转移知识、极限与策略",
+        "两阶段：Stage1 开放式仿真 autoresearch（自生成任务+成功谓词、子目标爬山、能力库回放、population）；Stage2 真机 rollout→仿真对齐→多假设修复筛选",
+        "每任务 5 次真机试次（~10 分钟）、零演示：真机 3 任务 26/30 vs 最强基线 3/30",
+        "Sim-to-sim：Plate 94%、Towel 67%、Barcode 85%（7 任务均值）",
+        "跨 4 个编码 agent 稳定（85/77/67/82）；消融 population(−19) 与能力库(−16) 最关键"
+      ]
+    },
+    {
+      "id": "Cléo",
+      "arxiv": "2612.07934",
+      "title": "From Robot-Use To Robot-Dev Agents (Cléo)",
+      "affiliation": "UC Berkeley / CMU / Magenta Labs",
+      "date": "2026-12-04",
+      "problem": "机器人需高频闭环控制，但现有 robot-use agent 每步依赖慢速 System 2 推理，牺牲实时性。",
+      "method": {
+        "summary": "提出 robot-dev agent：agent 建仿真（单观测 agentic real2sim）、用特权状态老师生成数据、训练快速学生策略（后训练 π0.5 或 Qwen3.6-35B-A3B+NAT）、真机部署；sim/real 双循环 + DAgger 自改进；决策模型 Qwen3.8-27B 异步选技能（语言）。",
+        "components": [
+          "前沿编码 agent：GPT-6 Astra 或 Claude Opus 5.5",
+          "特权状态老师：写控制器或 RL；可暂停/并行/读精确位姿",
+          "学生：π0.5（关节动作，~45 ms/次）；Qwen3.6-35B-A3B NAT 动作 token（~83 ms/chunk）",
+          "异步决策模型 Qwen3.8-27B（~140 ms/决策）"
+        ],
+        "input": "真实任务与单次场景观测",
+        "output": "可实时运行于真机的策略（agent 退出控制回路）"
+      },
+      "experiments": {
+        "sim_platforms": [
+          "agentic real2sim 重建的仿真环境"
+        ],
+        "real_platform": "真机（双臂/多臂/六臂装置）",
+        "tasks": "抓取与抓放（未见物体、桌面清理、早餐托盘）；反应性（气垫球、乒乓）；精密（工具头交接、插销、手电筒）；力控（拔帽、写 BAIR、盖帽、投笔）；六臂叠杯",
+        "baselines": [
+          "Astra 直接仿真控制（65.7%）",
+          "Astra + 特权状态（100%）"
+        ],
+        "metrics": [
+          "成功率（仿真 70 trials、真机 60 trials；易/难各 30）",
+          "推理时间"
+        ]
+      },
+      "results": [
+        "Astra 直接仿真操作抓取 65.7% → 特权状态 100% (Fig.6a)",
+        "后训练 π0.5 V1→V6 仿真与真机成功率同步上升；Qwen3.6-35B-A3B+NAT V4 仿真 84.3% (Fig.7b)",
+        "每次成功抓取推理时间：VLA ~0.3 s vs Astra 平均 74 s（约 200×）(Fig.6b)",
+        "真机 1× 实时视频演示：反应性、精密、力控、六臂协同"
+      ],
+      "ablations": [
+        "robot-use vs robot-dev：~200× 推理时间差 + 实时闭环",
+        "Astra 直接 65.7% vs 特权状态 100% vs 学习策略 84.3%+",
+        "V1→V6 续训循环仿真/真机成功率持续上升"
+      ],
+      "limitations": [
+        "复杂物体难仿真：绳、纸等变形难以建模，策略可能不迁移 (Fig.12)",
+        "复杂任务难零样本：系鞋带、折盒子需视频示例或人工指导 (Fig.13)",
+        "推断：无标准化 benchmark 数字/方差；依赖闭源前沿模型与真机硬件"
+      ],
+      "open_source": {
+        "status": "未见代码/权重",
+        "links": [
+          "https://cleo.blog"
+        ],
+        "released": [
+          "技术报告/网页与演示视频"
+        ]
+      },
+      "sim_repro": {
+        "rating": "低–中",
+        "reason": "真机新奇任务无法直接仿真复现；流程可在开源仿真+开源 VLA 上小规模重搭。",
+        "min_plan": "MuJoCo/Isaac 中选 1 个 pick-place：编码 agent 写特权状态脚本老师生成 200–500 条演示→训练小 vision policy→对比有无 DAgger 的成功率（sim-to-sim）。"
+      },
+      "ppt_bullets": [
+        "范式转变：robot-use（agent 在控制回路推理）→ robot-dev（agent 开发环境/数据/策略，执行时退出回路）",
+        "Cléo：单观测 real2sim → 特权状态老师 → 后训练 π0.5 / Qwen3.6+NAT → 真机实时；双循环 + DAgger",
+        "速度：π0.5 ~45 ms/次、Qwen3.6 ~83 ms/chunk；Astra 直接控制每次成功抓取 74 s（~200×）",
+        "证据：Astra 直接 65.7% → 特权状态 100% → 学习策略 84.3%+（sim），真机随版本上升；覆盖反应/精密/力控/六臂",
+        "边界：绳/纸等难仿真；系鞋带/折盒类复杂任务仍需视频或人工指导"
+      ]
+    },
+    {
+      "id": "GaP",
+      "arxiv": "2607.05369",
+      "title": "GaP: A Graph-as-Policy Multi-Agent Self-Learning Harness For Variational Automation (VA) Tasks",
+      "affiliation": "Bosch / NVIDIA / UC Berkeley (CoRL 2026)",
+      "date": "2026-11-04",
+      "problem": "通用 VLA 难达工业可靠性；变异性自动化（物体几何/位姿非平凡变化）任务需要可解释、可持续运行的策略；编码 agent 易幻觉/违反约束，需 harness 引导。",
+      "method": {
+        "summary": "多智能体编码 harness 从 MORSL 技能库生成有向计算图（感知/规划/控制节点），经类型校验后在内部仿真（RoboSimStudio）中并行排练并迭代修图（成功率+吞吐），部署时图由边缘解释器执行、无需 agent。",
+        "components": [
+          "VA 任务定义 T=<L,E,R,O,X,B,J>；假设环境/机器人/传感器/物体模型/位姿范围已知",
+          "MORSL：ROS 服务、GraspGen 等 model-based + model-free 原子技能",
+          "多智能体：任务分解、子图作者（Gemini-3.1-Flash-Lite, T=0.1）、图校验",
+          "自学习：Build Scene → 并行排练 → Analyze Failure → Graph Update → 100 新实例验证接受/拒绝"
+        ],
+        "input": "VA 任务语言描述、工作站/机器人配置、物体 3D 模型与位姿分布",
+        "output": "优化后的计算图 G*（可在边端持续执行）"
+      },
+      "experiments": {
+        "sim_platforms": [
+          "LIBERO / LIBERO-Pro 系仿真（I-a、II-a、III-a、V）",
+          "RoboSimStudio"
+        ],
+        "real_platform": "Franka + 腕相机（I-b/II-b/III-b）；UR5 + ZED Mini（IV USB-C）",
+        "tasks": "I Fulfill Grocery Orders；II Pack Grocery Items；III Make Popcorn；IV Insert USB-C；V Wash Crates",
+        "baselines": [
+          "CaP-X",
+          "π0.5",
+          "MolmoAct2",
+          "TipTop",
+          "π0.5/MolmoAct2 + GaP",
+          "手写图（V）"
+        ],
+        "metrics": [
+          "成功率",
+          "吞吐 cycles/hr",
+          "周期时间",
+          "执行时间"
+        ]
+      },
+      "results": [
+        "仿真 Table 1（Grocery 各扰动列 object swap/X-Y/basket swap/permutation/mixed all）：GaP 0.95/0.95/0.97/0.93/0.97；π0.5 0.24/0.78/0.15/0.20/0.20；MolmoAct2 0.43/0.90/0.26/0.10/0.20；TipTop 0.22/0.29/0.24/0.31/0.24；Pack fixed/varied：GaP 0.99/0.98",
+        "真机 Table 2：Grocery 25/25 vs TipTop 8/25；Pack 28/30 vs 10/30；Popcorn 18/20 vs 0/20；单次 pick-place 67 s vs 95 s",
+        "自学习：Popcorn 33%→94%（sim，10 轮），真机 18/20 (Fig.2)",
+        "吞吐 Table 3：Grocery 49.7→124.1 cycles/hr；Pack 7.3→16.2；Popcorn 30.5→76.6；周期时间最多 −57%",
+        "USB-C：121/130=0.93；奇数列 20/20、偶数列 14/15；位姿变化 4/5–5/5 (Table 4)",
+        "Wash Crates：GaP 0.953(143/150) vs 人工 0.987(148/150)；3h 吞吐 18.33 vs 19.33/hr (Table 5)"
+      ],
+      "ablations": [
+        "Graphless 原始 Python → 成功率 0",
+        "多智能体合并为单 LLM → 0（静态结构校验全败）",
+        "图校验提升连通性",
+        "TipTop+MORSL：Fulfill 0.24→0.53、Pack 0.34→0.60；GaP 0.97/0.97",
+        "自学习消融见 Fig.2（GraspGen → 混合 OBB → 定位锅柄 → 调偏移）"
+      ],
+      "limitations": [
+        "可靠性未达工业级，仍需额外自学习/参数调优",
+        "节拍远低于工业标准 500 units/hr（7 s/件）；需减少 VLM 请求与 IK 规划时间",
+        "8 个 VA benchmark 多为准静态 pick-and-place，仅 USB-C 需力传感"
+      ],
+      "open_source": {
+        "status": "较完整（beta）",
+        "links": [
+          "https://github.com/graph-robots/graph-as-policy",
+          "https://github.com/graph-robots/open-robot-skills",
+          "https://github.com/graph-robots/agentic-self-learning",
+          "https://graph-robots.github.io/gap/"
+        ],
+        "released": [
+          "Beta 代码（图构建、agent quickstart、benchmark harness）",
+          "MORSL 技能库",
+          "自学习流水线（2026-11 开源）"
+        ]
+      },
+      "sim_repro": {
+        "rating": "中–高",
+        "reason": "LIBERO 系仿真任务基于开源 LIBERO/LIBERO-Pro，所需 LLM API 与感知模型可获取；Beta 代码已开源。",
+        "min_plan": "在 LIBERO-Pro 复现 Grocery 的 X-Y 20×20 与 basket swap 两种设定，对比单 LLM 生成 vs 图结构；跑 Popcorn 5–10 轮自学习记录接受/拒绝的图更新类型。"
+      },
+      "ppt_bullets": [
+        "Graph-as-Policy：策略=可执行计算图（MORSL 原子技能节点 + 数据/控制边），多智能体编码 harness 自动生成并静态校验",
+        "仿真自学习（成功率+吞吐双目标）：<30 次 LLM 调用/$0.01 生成图；部署时无 agent",
+        "位置扰动极稳：object swap 0.95、permutation 0.93、mixed all 0.97，而 π0.5/MolmoAct2 0.1–0.4",
+        "真机：Grocery 25/25、Pack 28/30、Popcorn 18/20、USB-C 121/130；Wash Crates 0.953 vs 人工 0.987",
+        "自学习 Popcorn 33%→94%，周期时间最多 −57%；但节拍与可靠性距工业标准仍远"
+      ]
+    },
+    {
+      "id": "RoboSimStudio",
+      "arxiv": "2610.18835",
+      "title": "RoboSimStudio: An Interactive Toolkit for Rapid Real2Sim of Robot Manipulation Tasks",
+      "affiliation": "UC Berkeley / NVIDIA 等",
+      "date": "2026-10-14",
+      "problem": "准确建模机器人-物体交互物理（接触、变形、刚度、摩擦）困难；现有仿真框架的选择与迭代精修需大量手工；视觉逼真≠物理准确。",
+      "method": {
+        "summary": "基于 Newton 多物理 + Viser 的交互式工具包：把求解器（MuJoCo-Warp/VBD/XPBD + 外部 SuperDex/Genesis 协同）、接触模型、材料参数显式可编辑；提供人（GUI 滑块、Gello 力反馈）与编码 agent（时空文本+视觉反馈）两套接口。",
+        "components": [
+          "机器人接口：Franka、UR5e、单/双臂 YAM（FK/IK、pyroki、cuRobo）",
+          "多物理耦合：MuJoCo-Warp 关节/刚体、VBD 线缆/布料、FEM/外部引擎软体，交换力/位姿",
+          "人类界面：浏览器 studio、参数检查器、力反馈 leader 臂（速度死区）",
+          "Agent 接口：运动原语 rollout、时空反馈（目标误差/物体运动/接触事件/抓取滑移/进展）"
+        ],
+        "input": "真实操作任务视频或致动命令",
+        "output": "多物理可执行仿真场景"
+      },
+      "experiments": {
+        "sim_platforms": [
+          "Newton（MuJoCo-Warp/VBD/XPBD）+ SuperDex/Genesis 协同",
+          "Viser 交互界面"
+        ],
+        "real_platform": "双臂机器人海绵擦拭（真机部署）",
+        "tasks": "18 个接触丰富操作仿真任务（刚体、铰接、线缆、布料、软体）；力反馈 tool hanging；agentic 海绵擦拭 pilot",
+        "baselines": [
+          "Table 1 框架能力对比：MuJoCo、IsaacLab、ManiSkill3、Genesis、Newton"
+        ],
+        "metrics": [
+          "定性：仿真保真度、构建时间、擦拭面积、真机能否完成"
+        ]
+      },
+      "results": [
+        "构建 18 个接触丰富多物理仿真任务 (Fig.5)",
+        "Agentic 构建：两编码 agent（Fable 5.1 / GPT-6 Astra）约 1 小时完成双臂海绵擦拭仿真，一个 56 min 验证通过 (Fig.7c)",
+        "GaP 14 轮把擦拭面积 0%→100%（iter9 29%、iter11 71%）(Fig.7f)；策略部署真机成功",
+        "真机失败（杆支架固定）→ 改为自由刚体后仿真复现位移/倾翻 (Fig.7i)"
+      ],
+      "ablations": [
+        "Table 1 能力对比：RSS 在耦合多物理、参数调节、agent 结构化反馈、人机共享、视频驱动 agentic Real2Sim、力反馈、失败驱动修订 等维度为 ✓",
+        "力反馈遥操作直接评估接触模型质量（定性）"
+      ],
+      "limitations": [
+        "发展中系统的 pilot；依赖 RSS 已有材料模型/耦合/机器人资产，受支持求解器限制",
+        "外部引擎协同仿真开销大，可能限制吞吐",
+        "sim-to-real 仅单任务，吻合度主要定性",
+        "缺乏系统定量评测（仿真精度、接触力、轨迹、构建时间、真机成功率）"
+      ],
+      "open_source": {
+        "status": "开源",
+        "links": [
+          "https://github.com/robosimstudio/robosimstudio",
+          "https://robosimstudio.github.io"
+        ],
+        "released": [
+          "工具包代码与示例（20 个操作任务）",
+          "基于开源 Newton+Viser"
+        ]
+      },
+      "sim_repro": {
+        "rating": "高",
+        "reason": "工具链全开源，无需闭源模型即可复现人类视觉/力反馈 Real2Sim 与多数任务；agentic 部分需自备编码 agent API。",
+        "min_plan": "用 RSS 构建 1 个接触任务（connector insertion/towel folding）做参数扫描；用 Claude Code/Codex+RSS 做单任务 agentic Real2Sim，对比有无时空文本反馈的收敛速度；复现失败→修约束→再仿真。"
+      },
+      "ppt_bullets": [
+        "面向 Real2Sim 的交互式多物理仿真工具箱（Newton + Viser），求解器/接触模型/物理参数显式可编辑",
+        "人与 agent 共用同一仿真：GUI 滑块调刚度/阻尼；Gello 力反馈遥操作「感受」接触",
+        "多物理耦合：MuJoCo-Warp + VBD + 外部引擎，覆盖刚体/铰接/线缆/布料/软体；18 个接触丰富任务",
+        "Agentic Real2Sim2Real：手机视频约 1 小时（56 分钟验证）搭出双臂海绵擦拭仿真；GaP 14 轮 0%→100% 并上真机",
+        "真机失败驱动修订（固定支架→自由刚体）可复现倾翻；当前为单任务定性验证，依赖支持求解器、协同仿真开销大"
+      ]
+    }
+  ],
+  "comparison_table": [
+    {
+      "paper": "RoMA",
+      "contribution": "5,000 个带自动 check() 的 SAPIEN 环境 + 标定射线算术的 VLM 策略",
+      "experiments": "LIBERO-Pro 3,000 eps；RoboLab-120 1,200 eps；真机 10 任务 30 trials",
+      "results": "LIBERO-Pro 56.07%（Spatial 70.8）；RoboLab-120 39.3%；真机 76.7%；100→5,000 环境 11.07→56.07%",
+      "sim_repro": "中"
+    },
+    {
+      "paper": "Real2Worlds2Real",
+      "contribution": "自改进 agentic Real2Sim2Real：孪生 + cousins + 物理校准 + 策略编排 + 技能复用",
+      "experiments": "真机 5+4 任务×30 trials；世界质量；7 任务物理校准；LIBERO-Pro Long；scaling",
+      "results": "真机 93.3–100%；参数误差 4.2%/预测 2.6%；多样性 17→71%；Long 52.9→82.2%",
+      "sim_repro": "低–中"
+    },
+    {
+      "paper": "RoboExpand",
+      "contribution": "单演示 → 重建+布局泛化+多视角视频生成 的 Real2Sim2Real 数据引擎",
+      "experiments": "9 任务规划；1,424 视角视频；50 轨迹专家盲评；π0.5 真机 4 任务",
+      "results": "规划 93.8%；FID 6.415/FVD 65.961；真机 72.5% vs 40.0% vs 75.0%；泛化 68% vs 39%",
+      "sim_repro": "中"
+    },
+    {
+      "paper": "Dataset as Policy",
+      "contribution": "211,647 个 contact snippet 构图 + 视触觉适配组合 + 数据引擎",
+      "experiments": "真机 5 用例×10 trials；π0.5 数据引擎",
+      "results": "DaP 80% vs RAX 18% vs π0.5 0%；50 条自采数据微调 π0.5 9/10",
+      "sim_repro": "低"
+    },
+    {
+      "paper": "SPAR",
+      "contribution": "原生 RUA 全生命周期（500K 轨迹/45B CPT/278K Co-SFT/FDPO RL/单卡 92 ms）",
+      "experiments": "LIBERO-2000/Plus/Pro；RoboDojo；16-bmk VLM 审计；真机双臂/单臂",
+      "results": "99.55%/99.15% LIBERO；80.25% LIBERO-Pro；全 RoboDojo 12.27%(9B)/16.20%(27B)；92.0 ms/步",
+      "sim_repro": "中"
+    },
+    {
+      "paper": "SimEX",
+      "contribution": "仿真作 coding agent 实验室：开放式仿真 autoresearch + 少试次真机修复筛选",
+      "experiments": "sim-to-sim 21 任务；真机 YAM 3 任务；4 编码 agent；消融",
+      "results": "真机 26/30 vs 最强基线 3/30；sim-to-sim 94/67/85；跨 agent 67–85%",
+      "sim_repro": "中"
+    },
+    {
+      "paper": "Cléo",
+      "contribution": "robot-dev agent 范式：agent 建仿真/生成数据/训策略，执行时退出回路",
+      "experiments": "真机多任务（抓取/反应/精密/力控/六臂）；仿真/真机成功率曲线",
+      "results": "Astra 65.7%→特权 100%；学习策略 84.3%+；VLA 0.3 s vs Astra 74 s（~200×）",
+      "sim_repro": "低–中"
+    },
+    {
+      "paper": "GaP",
+      "contribution": "Graph-as-Policy 多智能体编码 harness + 内部仿真自学习（成功率+吞吐）",
+      "experiments": "8 个 VA benchmark（4 仿 4 真）；5,500 仿 trials；USB-C 130；Wash 150",
+      "results": "扰动下 0.93–0.99 vs VLA 0.1–0.4；真机 25/25、28/30、18/20；USB-C 121/130；周期时间 −57%",
+      "sim_repro": "中–高"
+    },
+    {
+      "paper": "RoboSimStudio",
+      "contribution": "交互式多物理 Real2Sim 工具箱（Newton+Viser），人与 agent 共享，力反馈",
+      "experiments": "18 接触任务；力反馈；双臂海绵擦拭 agentic Real2Sim2Real pilot",
+      "results": "约 1 小时（56 分钟验证）搭仿真；GaP 14 轮 0%→100%；真机成功；失败驱动修订",
+      "sim_repro": "高"
+    }
+  ],
+  "key_takeaways": [
+    "环境/数据 scaling 被多条路线验证：RoMA 100→5,000 环境 +45pp；Real2Worlds2Real 10→1,000 世界 17→71%；SPAR 500K 轨迹全 RoboDojo 2.95–3.89× PEAR",
+    "规模不是唯一变量：Real2Worlds2Real 世界多样性独立于数据量；SPAR 课程退火 +14.6pp、多源协同 +22.0pp",
+    "策略三路线：VLM 原生（SPAR/RoMA，保留推理+可 RL，但需大规模训练/标定算术）、训练快速策略（R2W2R/RoboExpand/Cléo/SimEX，实时但受数据/仿真上限）、程序/图组合（DaP/GaP/SimEX，零训练可解释但需技能库/昂贵 LLM、节拍未达工业级）",
+    "主线：把推理成本从执行期挪到开发期（SPAR 0-CoT、GaP 部署无 agent、Cléo robot-dev、SimEX 1 rollout→多仿真实验）",
+    "VLM 协同监督防遗忘：SPAR 0% VLM SFT 使 2D pointing −44.4pp，8% 消除；RoMA 配对评测证明通用能力无损",
+    "仿真复现优先级：高 RoboSimStudio；中高 GaP；中 SimEX/RoboExpand/SPAR/RoMA；低 Real2Worlds2Real/Cléo/Dataset as Policy",
+    "反直觉发现：0-CoT 可优于 Think；图结构可靠性来自静态校验+仿真筛选而非 LLM 一次写对"
+  ]
+}

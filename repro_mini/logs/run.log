@@ -1,0 +1,44 @@
+[config] device=cuda N_LIST=[20, 100, 400] seeds=[0, 1, 2] epochs=220
+[config] gpu=NVIDIA GeForce RTX 5090
+[eval] held-out envs: 100
+[verify] pool: {'pool_size': 1000, 'verifier_passed': 706, 'overall_pass_rate': 0.706, 'clean_pass_rate': 1.0, 'buggy_caught_rate': 0.711864406779661}
+[scaling] N=20 seed=0 samples=20 corrupt=0.050 train=2.1s succ=0.130 ood=0.120 anchor=0.270
+[scaling] N=20 seed=1 samples=20 corrupt=0.100 train=1.4s succ=0.120 ood=0.130 anchor=0.260
+[scaling] N=20 seed=2 samples=20 corrupt=0.050 train=1.4s succ=0.130 ood=0.120 anchor=0.290
+[scaling] N=100 seed=0 samples=100 corrupt=0.030 train=2.9s succ=0.180 ood=0.200 anchor=0.390
+[scaling] N=100 seed=1 samples=100 corrupt=0.010 train=2.8s succ=0.190 ood=0.180 anchor=0.390
+[scaling] N=100 seed=2 samples=100 corrupt=0.010 train=2.8s succ=0.160 ood=0.170 anchor=0.360
+[scaling] N=400 seed=0 samples=400 corrupt=0.045 train=9.3s succ=0.470 ood=0.430 anchor=0.840
+[scaling] N=400 seed=1 samples=400 corrupt=0.050 train=9.8s succ=0.450 ood=0.420 anchor=0.850
+[scaling] N=400 seed=2 samples=400 corrupt=0.045 train=9.9s succ=0.430 ood=0.370 anchor=0.830
+[ablation] unfiltered_100 seed=0 valid=70/100 corrupt=0.170 succ=0.210 ood=0.200
+[ablation] filtered_matched seed=0 n=70 corrupt=0.029 succ=0.180
+[ablation] pixel_100 seed=0 succ=0.180 ood=0.030 anchor=0.390
+[ablation] unfiltered_100 seed=1 valid=65/100 corrupt=0.230 succ=0.120 ood=0.120
+[ablation] filtered_matched seed=1 n=65 corrupt=0.015 succ=0.080
+[ablation] pixel_100 seed=1 succ=0.140 ood=0.000 anchor=0.380
+[ablation] unfiltered_100 seed=2 valid=74/100 corrupt=0.230 succ=0.140 ood=0.140
+[ablation] filtered_matched seed=2 n=74 corrupt=0.000 succ=0.160
+[ablation] pixel_100 seed=2 succ=0.120 ood=0.020 anchor=0.340
+[ablation] unfiltered_400 seed=0 valid=280/400 corrupt=0.217 succ=0.400 ood=0.370
+[ablation] pixel_400 seed=0 succ=0.360 ood=0.060 anchor=0.790
+[ablation] unfiltered_400 seed=1 valid=290/400 corrupt=0.193 succ=0.420 ood=0.410
+[ablation] pixel_400 seed=1 succ=0.430 ood=0.050 anchor=0.860
+[ablation] unfiltered_400 seed=2 valid=277/400 corrupt=0.207 succ=0.460 ood=0.420
+[ablation] pixel_400 seed=2 succ=0.390 ood=0.060 anchor=0.800
+[expand] repeat8 seed=0 samples=800 corrupt=0.030 train=19.2s succ=0.190 ood=0.190 anchor=0.420/0.420
+[expand] repeat8 seed=1 samples=800 corrupt=0.010 train=19.3s succ=0.210 ood=0.180 anchor=0.420/0.380
+[expand] repeat8 seed=2 samples=800 corrupt=0.010 train=19.0s succ=0.180 ood=0.190 anchor=0.370/0.370
+[expand] layout_only seed=0 samples=800 corrupt=0.025 train=18.4s succ=0.620 ood=0.560 anchor=0.960/0.900
+[expand] layout_only seed=1 samples=800 corrupt=0.021 train=19.0s succ=0.540 ood=0.530 anchor=0.960/0.930
+[expand] layout_only seed=2 samples=800 corrupt=0.034 train=18.8s succ=0.500 ood=0.450 anchor=0.950/0.880
+[expand] layout_cam seed=0 samples=800 corrupt=0.035 train=18.8s succ=0.570 ood=0.520 anchor=0.970/0.940
+[expand] layout_cam seed=1 samples=800 corrupt=0.019 train=18.4s succ=0.530 ood=0.540 anchor=0.920/0.910
+[expand] layout_cam seed=2 samples=800 corrupt=0.045 train=18.4s succ=0.580 ood=0.590 anchor=0.970/0.930
+[expand] layout_visual seed=0 samples=800 corrupt=0.026 train=18.5s succ=0.570 ood=0.520 anchor=0.980/0.920
+[expand] layout_visual seed=1 samples=800 corrupt=0.022 train=18.9s succ=0.530 ood=0.500 anchor=0.950/0.910
+[expand] layout_visual seed=2 samples=800 corrupt=0.039 train=18.9s succ=0.520 ood=0.530 anchor=0.950/0.940
+[expand] full seed=0 samples=800 corrupt=0.025 train=19.3s succ=0.510 ood=0.470 anchor=0.960/0.910
+[expand] full seed=1 samples=800 corrupt=0.019 train=19.2s succ=0.520 ood=0.500 anchor=0.930/0.910
+[expand] full seed=2 samples=800 corrupt=0.043 train=18.8s succ=0.490 ood=0.490 anchor=0.960/0.930
+[done] wall=425.5s metrics -> /dev/shm/tangzh_agentic_mini/results/metrics.json
