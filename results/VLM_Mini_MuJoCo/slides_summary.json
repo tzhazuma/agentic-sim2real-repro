@@ -1,28 +1,50 @@
 {
   "status": "partial",
-  "headline": "MuJoCo 真图 + Qwen3-VL-4B 2D grounding：55% vs 颜色基线 100%",
+  "headline": "服务器 148 真实重跑：MuJoCo VLM grounding 42.5%（前10场景复现本地 55%），LIBERO 真图 grounding 80%，Qwen3.5-4B/9B 文本策略对照已补全",
   "steps": [
-    "MuJoCo 4.1 搭建 3 物体桌面场景（红方块/绿球/蓝圆柱），320×240 离屏 RGB 渲染",
-    "10 个随机场景 × default/perturb 两档相机 × 2 个目标 = 40 次查询，真值来自 segmentation mask",
-    "程序化颜色阈值检测作为 mini v2 检测特征基线",
-    "通过 148 服务器 Qwen3-VL-4B 端点做真实图像 grounding（0–1000 归一化坐标）",
-    "统计命中率、像素误差、延迟与按物体/视角拆解，输出可视化样例"
+    "148 /dev/shm/tangzh_vlm_mini 复用 libero_venv（mujoco 3.2.3 + robosuite 1.4.0），EGL 服务器端渲染真实 MuJoCo RGB 与 LIBERO 256×256 agentview RGB",
+    "MuJoCo 20 场景 × 2 视角 × 2 目标 = 80 条 Qwen3-VL-4B grounding 查询（segmentation 真值 + 颜色基线）",
+    "LIBERO libero_spatial 任务 0/2 × 5 初始状态 × 2 目标 = 20 条 Qwen3-VL-4B grounding（解析投影真值，overlay 校准），中心基线对照",
+    "文本状态任务 40 条（3D→2D 投影 20、空间选择 10、动作规划 JSON 10）对照 Qwen3-VL-4B 纯文本与 llama-swap Qwen4-35B-A3B（max_tokens=4096）",
+    "LIBERO 脚本 OSC 闭环 3 初始状态：oracle 2D vs Qwen3-VL-4B 选点（libero_object 任务0 真实 check_success）",
+    "Qwen3.5-4B/9B（transformers 本地 BF16，无 vLLM，GPU2，enable_thinking=False）同 40 条纯文本任务真实运行，补齐此前 :18200 崩溃缺失的模型结果"
   ],
   "notes": [
-    "SSH 持续不可达：MuJoCo 客户端在本地执行，但 VLM 推理在 148 服务器；未下载大模型",
-    "Qwen4-35B-A3B / Qwen3.5-4B/9B 对照与 LIBERO 闭环未运行，待 SSH 恢复补跑",
-    "命中阈值 18px；Qwen3-VL 输出坐标常量化到 50/100 格，是误差主要来源之一"
+    "服务器复跑：MuJoCo 20 场景 80 查询 VLM 42.5%/误差21.5px，前10场景 55% 与本地降级版一致；颜色基线 100%；LIBERO 真图 grounding 80%（中心基线 25%）",
+    "Qwen3.5-4B/9B 已真实运行 40 条纯文本：4B 投影 5%(1/20)/选择 80%/规划 100%，投影 16/20 条在 160 token 截断于推导文本（延迟 proj 5.08s、sel 0.40s、plan 2.45s）；9B 投影 30%(6/20, 误差 58.8px)/选择 80%/规划 100%，延迟 proj 1.01s、sel 0.56s、plan 3.02s；均无请求错误",
+    "LIBERO segmentation API 报错不可用，真值用相机解析投影+overlay 人工核验；闭环 libero_object oracle 3/3 成功、VLM 0/3；spatial 碗任务因夹爪开口小于碗径 oracle 也 0/3（脚本抓取限制）",
+    "Qwen4-35B-A3B 已真实运行 40 条：投影 20%、选择 20%、规划 JSON 100%，延迟含思考 0.9–10.9s，max_tokens 2048 会截断空回答故正式用 4096；首次加载约 36s；与 Qwen3.5 同为纯文本无图任务"
   ],
   "metrics": [
-    ["55%", "Qwen3-VL-4B 命中率", "purple", "22/40 @18px，平均误差 19.2px"],
-    ["100%", "颜色检测基线", "green", "40/40 @18px，平均误差 6.3px"],
-    ["0.69 s", "VLM grounding P50", "orange", "mean 0.765s，P95 0.930s，0 解析错误"],
-    ["28.6%", "红立方体命中率", "red", "绿球 71.4% / 蓝圆柱 66.7%"]
+    [
+      "42.5%",
+      "MuJoCo VLM 命中率（服务器）",
+      "purple",
+      "34/80 @18px；前10场景 22/40=55% 复现本地"
+    ],
+    [
+      "80%",
+      "LIBERO Qwen3-VL 命中率",
+      "purple",
+      "16/20 @24px，误差 16.7px；图像中心基线 25%"
+    ],
+    [
+      "100% / 6.3px",
+      "颜色检测基线",
+      "green",
+      "80/80 @18px，平均误差 6.27px"
+    ],
+    [
+      "30% / 5%",
+      "Qwen3.5 投影 9B/4B",
+      "orange",
+      "9B 6/20 误差 58.8px/1.01s；4B 1/20，16/20 截断"
+    ]
   ],
   "result_lines": [
-    "真实 MuJoCo RGB 图像上，程序化颜色检测仍全面胜出（100% vs 55%），说明结构固定场景下传统视觉是强基线。",
-    "Qwen3-VL-4B 在 40 次查询中命中 22 次（55%），平均误差 19.2px，P50 延迟 0.692s；两档相机下命中率同为 55%。",
-    "坐标量化（0–1000 网格）与红色小目标使误差增大；端到端 0.7s/次难以支撑 20Hz 实时闭环。",
-    "Qwen4/Qwen3.5 对照与 LIBERO 闭环因服务器 SSH 不可达尚未执行；模型推理始终在 148 服务器上完成。"
+    "服务器 148 真实重跑验证本地降级版可复现：MuJoCo 前 10 场景 VLM 命中率同为 55%；扩到 20 场景 80 查询后为 42.5%，颜色基线仍 100%。",
+    "LIBERO 真图（256×256）Qwen3-VL-4B grounding 80% @24px（任务0 100%、任务2 60%），中心基线 25%；脚本闭环 libero_object oracle 3/3 成功，VLM 选点误差 46px/0.244m 导致 0/3。",
+    "纯文本状态策略：4B 投影仅 5%、空间选择 90%、规划 JSON 100%；Qwen4-35B 投影 20%、选择 20%、规划 100%，但延迟 0.9–10.9s 且需 4096 tokens 才能完成思考。",
+    "Qwen3.5-9B（本地 transformers，纯文本）投影 30%（6/20，平均误差 58.8px）、空间选择 80%、规划 JSON 100%，延迟 1.01/0.56/3.02s；Qwen3.5-4B 投影 5%、选择 80%、规划 100%，但 16/20 条投影在 160 token 截断于推导文本，延迟 5.08/0.40/2.45s。"
   ]
 }

@@ -1,0 +1,23 @@
+=== validate graph ===
+OK: 0 errors, 0 warning(s)
+[rc=0]
+=== validate graph_planner ===
+[warning] subgraphs.grasp_sg.nodes.plan: could not introspect schema: union type hint for 'grasp_poses' must be T | None, got list[gap_core.types.Se3Pose] | gap_core.types.Se3Pose
+OK: 0 errors, 1 warning(s)
+[rc=0]
+=== skills check ===
+[skill] proposing-side-grasps: PASS
+[skill] reconstructing-collision-worlds: PASS
+[skill] registering-held-objects: PASS
+[skill] seating-a-cable-crossing: PASS
+[skill] selecting-reachable-grasp: PASS
+[skill] tipping-over-a-surface-edge: PASS
+[skill] tracking-objects: PASS
+[skill] transporting-objects: PASS
+[skill] verifying-a-cable-route: PASS
+[skill] verifying-grasps: PASS
+[skill] verifying-placement: PASS
+[policy] molmoact-libero: PASS (venv missing — run `gap skills install molmoact-libero`)
+[policy] pi05-libero: PASS (venv missing — run `gap skills install pi05-libero`)
+
+43 bundle(s): 43 PASS, 0 WARN, 0 FAIL

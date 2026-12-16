@@ -1,0 +1,921 @@
+{
+  "device": "cuda:0",
+  "part": "all",
+  "started_at": "2026-12-16 12:06:28",
+  "errors": [],
+  "scaling": {
+    "device": "cuda:0",
+    "platform": "cuda:0 (asked for) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)",
+    "scale": [
+      {
+        "n_boxes": 1,
+        "steps": 100,
+        "smi_used_before_mib": 11698,
+        "warp_mempool_before_mib": 0.0,
+        "build_s": 3.113322051241994,
+        "platform": "cuda:0 (asked for) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)",
+        "num_worlds": 1,
+        "warp_mempool_after_build_mib": 0.15978527069091797,
+        "smi_used_after_build_mib": 12290,
+        "run1_s": 0.21758864633738995,
+        "run2_s": 0.19951729476451874,
+        "ms_per_step_run1": 2.1758864633738995,
+        "ms_per_step_run2": 1.9951729476451874,
+        "sim_time_s": 4.000000000000003,
+        "pos_sum_first3_after_1": [
+          0.02499544247984886
+        ],
+        "pos_sum_first3_after_2": [
+          0.02499544247984886
+        ],
+        "finite": true,
+        "warp_mempool_after_run_mib": 0.15978527069091797,
+        "smi_used_after_run_mib": 12334,
+        "render_first_s": 0.09370735799893737,
+        "render_shape": [
+          540,
+          960,
+          3
+        ],
+        "render_mean_rgb": [
+          51.16104552469136,
+          51.13407986111111,
+          54.100154320987656
+        ],
+        "render_warm_s": [
+          0.0025990400463342667,
+          0.001142788678407669,
+          0.00112086720764637,
+          0.0011282777413725853
+        ],
+        "render_warm_median_s": 0.0011355332098901272,
+        "render_warm_min_s": 0.00112086720764637
+      },
+      {
+        "n_boxes": 4,
+        "steps": 100,
+        "smi_used_before_mib": 12334,
+        "warp_mempool_before_mib": 0.15978527069091797,
+        "build_s": 5.3498361320234835,
+        "platform": "cuda:0 (asked for) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)",
+        "num_worlds": 1,
+        "warp_mempool_after_build_mib": 0.3557252883911133,
+        "smi_used_after_build_mib": 12334,
+        "run1_s": 0.19886090280488133,
+        "run2_s": 0.18941127881407738,
+        "ms_per_step_run1": 1.9886090280488133,
+        "ms_per_step_run2": 1.8941127881407738,
+        "sim_time_s": 4.000000000000003,
+        "pos_sum_first3_after_1": [
+          -0.05000456050038338,
+          0.02499544247984886,
+          0.02499544247984886
+        ],
+        "pos_sum_first3_after_2": [
+          -0.05000456050038338,
+          0.02499544247984886,
+          0.02499544247984886
+        ],
+        "finite": true,
+        "warp_mempool_after_run_mib": 0.3557252883911133,
+        "smi_used_after_run_mib": 12344,
+        "render_first_s": 0.06474168412387371,
+        "render_shape": [
+          540,
+          960,
+          3
+        ],
+        "render_mean_rgb": [
+          51.584126157407404,
+          51.491840277777776,
+          54.37148148148148
+        ],
+        "render_warm_s": [
+          0.0010266611352562904,
+          0.0008693831041455269,
+          0.0007986929267644882,
+          0.0008006878197193146
+        ],
+        "render_warm_median_s": 0.0008350354619324207,
+        "render_warm_min_s": 0.0007986929267644882
+      },
+      {
+        "n_boxes": 16,
+        "steps": 100,
+        "smi_used_before_mib": 12344,
+        "warp_mempool_before_mib": 0.3557252883911133,
+        "build_s": 9.022899766918272,
+        "platform": "cuda:0 (asked for) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)",
+        "num_worlds": 1,
+        "warp_mempool_after_build_mib": 0.713496208190918,
+        "smi_used_after_build_mib": 12348,
+        "run1_s": 0.3618774898350239,
+        "run2_s": 0.3519692337140441,
+        "ms_per_step_run1": 3.618774898350239,
+        "ms_per_step_run2": 3.519692337140441,
+        "sim_time_s": 4.000000000000003,
+        "pos_sum_first3_after_1": [
+          -0.20000455155968666,
+          -0.12500455603003502,
+          -0.05000455304980278
+        ],
+        "pos_sum_first3_after_2": [
+          -0.20000455155968666,
+          -0.12500455603003502,
+          -0.05000455304980278
+        ],
+        "finite": true,
+        "warp_mempool_after_run_mib": 0.713496208190918,
+        "smi_used_after_run_mib": 12348,
+        "render_first_s": 0.08003160217776895,
+        "render_shape": [
+          540,
+          960,
+          3
+        ],
+        "render_mean_rgb": [
+          53.221315586419756,
+          52.87272569444445,
+          55.4139949845679
+        ],
+        "render_warm_s": [
+          0.0014573042280972004,
+          0.0011967699974775314,
+          0.0011623729951679707,
+          0.0011353339068591595
+        ],
+        "render_warm_median_s": 0.001179571496322751,
+        "render_warm_min_s": 0.0011353339068591595,
+        "image": "/dev/shm/tangzh_rss/deep_out/scale_cuda_0_16.png"
+      },
+      {
+        "n_boxes": 64,
+        "steps": 100,
+        "smi_used_before_mib": 12348,
+        "warp_mempool_before_mib": 0.713496208190918,
+        "build_s": 5.974204824306071,
+        "platform": "cuda:0 (asked for) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)",
+        "num_worlds": 1,
+        "warp_mempool_after_build_mib": 2.436518669128418,
+        "smi_used_after_build_mib": 12352,
+        "run1_s": 7.692322897259146,
+        "run2_s": 8.469926110934466,
+        "ms_per_step_run1": 76.92322897259146,
+        "ms_per_step_run2": 84.69926110934466,
+        "sim_time_s": 4.000000000000003,
+        "pos_sum_first3_after_1": [
+          -0.5000079534947872,
+          -0.425006041303277,
+          -0.3500054795295
+        ],
+        "pos_sum_first3_after_2": [
+          -0.4999975301325321,
+          -0.4250063467770815,
+          -0.35002024099230766
+        ],
+        "finite": true,
+        "warp_mempool_after_run_mib": 2.436518669128418,
+        "smi_used_after_run_mib": 12352,
+        "render_first_s": 0.07329596392810345,
+        "render_shape": [
+          540,
+          960,
+          3
+        ],
+        "render_mean_rgb": [
+          59.90121141975309,
+          58.50348572530864,
+          59.6647762345679
+        ],
+        "render_warm_s": [
+          0.001424460206180811,
+          0.0009662797674536705,
+          0.0009529842063784599,
+          0.0008913581259548664
+        ],
+        "render_warm_median_s": 0.0009596319869160652,
+        "render_warm_min_s": 0.0008913581259548664,
+        "image": "/dev/shm/tangzh_rss/deep_out/scale_cuda_0_64.png"
+      }
+    ]
+  },
+  "batch": {
+    "device": "cuda:0",
+    "batch": [
+      {
+        "num_worlds": 1,
+        "boxes_per_world": 1,
+        "steps": 100,
+        "warp_mempool_before_mib": 2.436518669128418,
+        "smi_used_before_mib": 12352,
+        "build_s": 0.5469486750662327,
+        "platform": "cuda:0 (asked for) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)",
+        "sim_num_worlds": 1,
+        "warp_mempool_after_build_mib": 2.2426061630249023,
+        "smi_used_after_build_mib": 12352,
+        "run_s": 0.21541079506278038,
+        "run2_s": 0.19981225719675422,
+        "ms_per_step_total": 2.154107950627804,
+        "ms_per_step_per_world": 2.154107950627804,
+        "world_steps_per_s": 464.22928790943604,
+        "world_steps_per_s_second": 500.4697980140951,
+        "sim_time_s": 4.000000000000003,
+        "finite": true,
+        "pos_box0_world0": [
+          0.0,
+          0.0,
+          0.02499544247984886
+        ],
+        "warp_mempool_after_run_mib": 2.2426061630249023,
+        "smi_used_after_run_mib": 12362
+      },
+      {
+        "num_worlds": 4,
+        "boxes_per_world": 1,
+        "steps": 100,
+        "warp_mempool_before_mib": 2.2426061630249023,
+        "smi_used_before_mib": 12362,
+        "build_s": 0.4972124299965799,
+        "platform": "cuda:0 (asked for) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)",
+        "sim_num_worlds": 4,
+        "warp_mempool_after_build_mib": 2.8605451583862305,
+        "smi_used_after_build_mib": 12362,
+        "run_s": 0.21043950878083706,
+        "run2_s": 0.20325641334056854,
+        "ms_per_step_total": 2.1043950878083706,
+        "ms_per_step_per_world": 0.5260987719520926,
+        "world_steps_per_s": 1900.7837564218103,
+        "world_steps_per_s_second": 1967.9575833593774,
+        "sim_time_s": 4.000000000000003,
+        "finite": true,
+        "pos_box0_world0": [
+          0.0,
+          0.0,
+          0.02499544247984886
+        ],
+        "pos_box0_world1": [
+          0.0,
+          0.0,
+          0.02499544247984886
+        ],
+        "warp_mempool_after_run_mib": 2.8605451583862305,
+        "smi_used_after_run_mib": 12362
+      },
+      {
+        "num_worlds": 16,
+        "boxes_per_world": 1,
+        "steps": 100,
+        "warp_mempool_before_mib": 2.8605451583862305,
+        "smi_used_before_mib": 12362,
+        "build_s": 0.5082770339213312,
+        "platform": "cuda:0 (asked for) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)",
+        "sim_num_worlds": 16,
+        "warp_mempool_after_build_mib": 5.16927433013916,
+        "smi_used_after_build_mib": 12362,
+        "run_s": 0.21790085779502988,
+        "run2_s": 0.21024981699883938,
+        "ms_per_step_total": 2.179008577950299,
+        "ms_per_step_per_world": 0.13618803612189367,
+        "world_steps_per_s": 7342.788900377126,
+        "world_steps_per_s_second": 7609.9947331170915,
+        "sim_time_s": 4.000000000000003,
+        "finite": true,
+        "pos_box0_world0": [
+          0.0,
+          0.0,
+          0.02499544247984886
+        ],
+        "pos_box0_world1": [
+          0.0,
+          0.0,
+          0.02499544247984886
+        ],
+        "warp_mempool_after_run_mib": 5.16927433013916,
+        "smi_used_after_run_mib": 12362
+      },
+      {
+        "num_worlds": 64,
+        "boxes_per_world": 1,
+        "steps": 100,
+        "warp_mempool_before_mib": 5.16927433013916,
+        "smi_used_before_mib": 12362,
+        "build_s": 0.5358442929573357,
+        "platform": "cuda:0 (asked for) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)",
+        "sim_num_worlds": 64,
+        "warp_mempool_after_build_mib": 14.394116401672363,
+        "smi_used_after_build_mib": 12362,
+        "run_s": 0.2659548809751868,
+        "run2_s": 0.2569460365921259,
+        "ms_per_step_total": 2.6595488097518682,
+        "ms_per_step_per_world": 0.04155545015237294,
+        "world_steps_per_s": 24064.23216048105,
+        "world_steps_per_s_second": 24907.95376680322,
+        "sim_time_s": 4.000000000000003,
+        "finite": true,
+        "pos_box0_world0": [
+          0.0,
+          0.0,
+          0.02499544247984886
+        ],
+        "pos_box0_world1": [
+          0.0,
+          0.0,
+          0.02499544247984886
+        ],
+        "warp_mempool_after_run_mib": 14.394116401672363,
+        "smi_used_after_run_mib": 12362
+      },
+      {
+        "num_worlds": 256,
+        "boxes_per_world": 1,
+        "steps": 100,
+        "warp_mempool_before_mib": 14.394116401672363,
+        "smi_used_before_mib": 12362,
+        "build_s": 0.6005128240212798,
+        "platform": "cuda:0 (asked for) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)",
+        "sim_num_worlds": 256,
+        "warp_mempool_after_build_mib": 51.293484687805176,
+        "smi_used_after_build_mib": 12394,
+        "run_s": 0.29205762315541506,
+        "run2_s": 0.2863568142056465,
+        "ms_per_step_total": 2.9205762315541506,
+        "ms_per_step_per_world": 0.0114085009045084,
+        "world_steps_per_s": 87653.93528652139,
+        "world_steps_per_s_second": 89398.95518468584,
+        "sim_time_s": 4.000000000000003,
+        "finite": true,
+        "pos_box0_world0": [
+          0.0,
+          0.0,
+          0.02499544247984886
+        ],
+        "pos_box0_world1": [
+          0.0,
+          0.0,
+          0.02499544247984886
+        ],
+        "warp_mempool_after_run_mib": 51.293484687805176,
+        "smi_used_after_run_mib": 12394
+      }
+    ],
+    "errors": []
+  },
+  "demos": {
+    "device": "cuda:0",
+    "demo_throughput": [
+      {
+        "demos": 10,
+        "steps_per_demo": 100,
+        "mode": "replicated_batch_one_model",
+        "build_total_s": 0.9814056409522891,
+        "run_total_s": 0.210353865288198,
+        "wall_total_s": 1.1917616305872798,
+        "wall_s_per_demo": 0.11917616305872798,
+        "run_s_per_demo": 0.0210353865288198,
+        "sim_num_worlds": 10,
+        "platform": "cuda:0 (asked for) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)",
+        "finite": true,
+        "final_z_samples": [
+          0.02499544247984886,
+          0.02499544247984886,
+          0.02499544247984886
+        ],
+        "run_world_steps_per_s": 4753.894104251126
+      },
+      {
+        "demos": 50,
+        "steps_per_demo": 100,
+        "mode": "replicated_batch_one_model",
+        "build_total_s": 0.9943164540454745,
+        "run_total_s": 0.23234107997268438,
+        "wall_total_s": 1.2266589282080531,
+        "wall_s_per_demo": 0.02453317856416106,
+        "run_s_per_demo": 0.004646821599453688,
+        "sim_num_worlds": 50,
+        "platform": "cuda:0 (asked for) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)",
+        "finite": true,
+        "final_z_samples": [
+          0.02499544247984886,
+          0.02499544247984886,
+          0.02499544247984886
+        ],
+        "run_world_steps_per_s": 21520.08590382654
+      },
+      {
+        "demos": 100,
+        "steps_per_demo": 100,
+        "mode": "replicated_batch_one_model",
+        "build_total_s": 1.020936718210578,
+        "run_total_s": 0.2683809008449316,
+        "wall_total_s": 1.2893188311718404,
+        "wall_s_per_demo": 0.012893188311718404,
+        "run_s_per_demo": 0.002683809008449316,
+        "sim_num_worlds": 100,
+        "platform": "cuda:0 (asked for) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)",
+        "finite": true,
+        "final_z_samples": [
+          0.02499544247984886,
+          0.02499544247984886,
+          0.02499544247984886
+        ],
+        "run_world_steps_per_s": 37260.475572283445
+      }
+    ],
+    "note": "synthetic single-cube demos, 100 control steps each, no policy/no render/no collection; not the paper's 500-demo pipeline"
+  },
+  "param": {
+    "device": "cuda:0",
+    "ramp_trials": [
+      {
+        "kind": "friction",
+        "angle_deg": 12.0,
+        "mu": 0.05,
+        "mass": null,
+        "steps": 100,
+        "build_s": 0.5416814219206572,
+        "run_s": 0.2011067857965827,
+        "end_xyz": [
+          0.6950957179069519,
+          2.7402300020185066e-06,
+          0.02499544620513916
+        ],
+        "dx_m": 0.8550957179069519,
+        "dz_m": -0.3497955244823404,
+        "end_speed_mps": 7.631477459885943e-07,
+        "sim_time_s": 2.0000000000000013,
+        "finite": true,
+        "static_threshold_mu": 0.21255656167002213,
+        "slides_by_threshold": true
+      },
+      {
+        "kind": "friction",
+        "angle_deg": 12.0,
+        "mu": 0.1,
+        "mass": null,
+        "steps": 100,
+        "build_s": 0.5310825691558421,
+        "run_s": 0.1886769882403314,
+        "end_xyz": [
+          0.5357508063316345,
+          -6.746760732312396e-07,
+          0.02499544247984886
+        ],
+        "dx_m": 0.6957508063316346,
+        "dz_m": -0.3497955282076307,
+        "end_speed_mps": 4.2342651437084927e-07,
+        "sim_time_s": 2.0000000000000013,
+        "finite": true,
+        "static_threshold_mu": 0.21255656167002213,
+        "slides_by_threshold": true
+      },
+      {
+        "kind": "friction",
+        "angle_deg": 12.0,
+        "mu": 0.15,
+        "mass": null,
+        "steps": 100,
+        "build_s": 0.5364349228329957,
+        "run_s": 0.18144802702590823,
+        "end_xyz": [
+          0.4029857814311981,
+          3.396471356609254e-06,
+          0.02499544620513916
+        ],
+        "dx_m": 0.5629857814311982,
+        "dz_m": -0.3497955244823404,
+        "end_speed_mps": 9.467923435879811e-07,
+        "sim_time_s": 2.0000000000000013,
+        "finite": true,
+        "static_threshold_mu": 0.21255656167002213,
+        "slides_by_threshold": true
+      },
+      {
+        "kind": "friction",
+        "angle_deg": 12.0,
+        "mu": 0.2,
+        "mass": null,
+        "steps": 100,
+        "build_s": 0.5435471748933196,
+        "run_s": 0.1857785452157259,
+        "end_xyz": [
+          0.26958656311035156,
+          -3.220628514100099e-06,
+          0.27471256256103516
+        ],
+        "dx_m": 0.4295865631103516,
+        "dz_m": -0.10007840812644442,
+        "end_speed_mps": 0.4583083130853329,
+        "sim_time_s": 2.0000000000000013,
+        "finite": true,
+        "static_threshold_mu": 0.21255656167002213,
+        "slides_by_threshold": true
+      },
+      {
+        "kind": "friction",
+        "angle_deg": 12.0,
+        "mu": 0.25,
+        "mass": null,
+        "steps": 100,
+        "build_s": 0.5424206922762096,
+        "run_s": 0.24967246176674962,
+        "end_xyz": [
+          -0.12725543975830078,
+          -2.0285426671762252e-07,
+          0.36279699206352234
+        ],
+        "dx_m": 0.03274456024169922,
+        "dz_m": -0.011993978623957235,
+        "end_speed_mps": 0.01527663913947144,
+        "sim_time_s": 2.0000000000000013,
+        "finite": true,
+        "static_threshold_mu": 0.21255656167002213,
+        "slides_by_threshold": false
+      },
+      {
+        "kind": "friction",
+        "angle_deg": 12.0,
+        "mu": 0.3,
+        "mass": null,
+        "steps": 100,
+        "build_s": 0.5419110571965575,
+        "run_s": 0.2241008160635829,
+        "end_xyz": [
+          -0.14560243487358093,
+          1.305806449636293e-07,
+          0.3667261600494385
+        ],
+        "dx_m": 0.01439756512641907,
+        "dz_m": -0.008064810638041098,
+        "end_speed_mps": 1.0980716471039203e-05,
+        "sim_time_s": 2.0000000000000013,
+        "finite": true,
+        "static_threshold_mu": 0.21255656167002213,
+        "slides_by_threshold": false
+      },
+      {
+        "kind": "friction",
+        "angle_deg": 12.0,
+        "mu": 0.5,
+        "mass": null,
+        "steps": 100,
+        "build_s": 0.5457927519455552,
+        "run_s": 0.2254163189791143,
+        "end_xyz": [
+          -0.15293800830841064,
+          -6.449472067515671e-09,
+          0.3682853877544403
+        ],
+        "dx_m": 0.007061991691589359,
+        "dz_m": -0.006505582933039267,
+        "end_speed_mps": 1.1091764621406288e-05,
+        "sim_time_s": 2.0000000000000013,
+        "finite": true,
+        "static_threshold_mu": 0.21255656167002213,
+        "slides_by_threshold": false
+      },
+      {
+        "kind": "friction",
+        "angle_deg": 12.0,
+        "mu": 0.8,
+        "mass": null,
+        "steps": 100,
+        "build_s": 0.5425903480499983,
+        "run_s": 0.22549851797521114,
+        "end_xyz": [
+          -0.15501362085342407,
+          -4.1517442261884696e-10,
+          0.36872658133506775
+        ],
+        "dx_m": 0.004986379146575931,
+        "dz_m": -0.006064389352411825,
+        "end_speed_mps": 1.1236334993587888e-05,
+        "sim_time_s": 2.0000000000000013,
+        "finite": true,
+        "static_threshold_mu": 0.21255656167002213,
+        "slides_by_threshold": false
+      },
+      {
+        "kind": "friction",
+        "angle_deg": 12.0,
+        "mu": 1.0,
+        "mass": null,
+        "steps": 100,
+        "build_s": 0.5506778648123145,
+        "run_s": 0.22745490679517388,
+        "end_xyz": [
+          -0.15511521697044373,
+          2.689785616460938e-10,
+          0.36874818801879883
+        ],
+        "dx_m": 0.004884783029556278,
+        "dz_m": -0.006042782668680746,
+        "end_speed_mps": 1.1983682990292503e-05,
+        "sim_time_s": 2.0000000000000013,
+        "finite": true,
+        "static_threshold_mu": 0.21255656167002213,
+        "slides_by_threshold": false
+      },
+      {
+        "kind": "angle",
+        "angle_deg": 5.0,
+        "mu": 0.3,
+        "mass": null,
+        "steps": 100,
+        "build_s": 0.5431329822167754,
+        "run_s": 0.22487109107896686,
+        "end_xyz": [
+          -0.15919479727745056,
+          1.2723351539012384e-10,
+          0.3490569293498993
+        ],
+        "dx_m": 0.0008052027225494418,
+        "dz_m": -0.00507495112826567,
+        "end_speed_mps": 8.38489363655657e-06,
+        "sim_time_s": 2.0000000000000013,
+        "finite": true,
+        "static_threshold_mu": 0.08748866352592401,
+        "slides_by_threshold": false
+      },
+      {
+        "kind": "angle",
+        "angle_deg": 10.0,
+        "mu": 0.3,
+        "mass": null,
+        "steps": 100,
+        "build_s": 0.5409098831005394,
+        "run_s": 0.22552437474951148,
+        "end_xyz": [
+          -0.15302753448486328,
+          5.51931389480842e-09,
+          0.362518310546875
+        ],
+        "dx_m": 0.006972465515136722,
+        "dz_m": -0.006233937782480492,
+        "end_speed_mps": 9.832651408094586e-06,
+        "sim_time_s": 2.0000000000000013,
+        "finite": true,
+        "static_threshold_mu": 0.17632698070846498,
+        "slides_by_threshold": false
+      },
+      {
+        "kind": "angle",
+        "angle_deg": 15.0,
+        "mu": 0.3,
+        "mass": null,
+        "steps": 100,
+        "build_s": 0.5532403392717242,
+        "run_s": 0.2517340248450637,
+        "end_xyz": [
+          -0.09719524532556534,
+          1.963665681614657e-06,
+          0.3622570335865021
+        ],
+        "dx_m": 0.06280475467443467,
+        "dz_m": -0.02184950351683046,
+        "end_speed_mps": 0.009204986718013912,
+        "sim_time_s": 2.0000000000000013,
+        "finite": true,
+        "static_threshold_mu": 0.2679491924311227,
+        "slides_by_threshold": false
+      },
+      {
+        "kind": "angle",
+        "angle_deg": 20.0,
+        "mu": 0.3,
+        "mass": null,
+        "steps": 100,
+        "build_s": 0.5365651417523623,
+        "run_s": 0.19812170090153813,
+        "end_xyz": [
+          0.607410192489624,
+          0.00014809695130679756,
+          0.02499544247984886
+        ],
+        "dx_m": 0.767410192489624,
+        "dz_m": -0.37548601703940043,
+        "end_speed_mps": 4.2339974075622435e-07,
+        "sim_time_s": 2.0000000000000013,
+        "finite": true,
+        "static_threshold_mu": 0.36397023426620234,
+        "slides_by_threshold": true
+      },
+      {
+        "kind": "angle",
+        "angle_deg": 25.0,
+        "mu": 0.3,
+        "mass": null,
+        "steps": 100,
+        "build_s": 0.5398749420419335,
+        "run_s": 0.20446099527180195,
+        "end_xyz": [
+          0.4595825970172882,
+          0.021408163011074066,
+          0.02499544620513916
+        ],
+        "dx_m": 0.6195825970172882,
+        "dz_m": -0.39323200626334787,
+        "end_speed_mps": 1.1398882675034628e-06,
+        "sim_time_s": 2.0000000000000013,
+        "finite": true,
+        "static_threshold_mu": 0.4663076581549986,
+        "slides_by_threshold": true
+      },
+      {
+        "kind": "mass",
+        "angle_deg": 12.0,
+        "mu": 0.2,
+        "mass": 0.02,
+        "steps": 100,
+        "build_s": 0.5376329030841589,
+        "run_s": 0.2061843378469348,
+        "end_xyz": [
+          0.27029848098754883,
+          -2.9498412459361134e-06,
+          0.2726118564605713
+        ],
+        "dx_m": 0.43029848098754886,
+        "dz_m": -0.10217911422690829,
+        "end_speed_mps": 0.5071389361138633,
+        "sim_time_s": 2.0000000000000013,
+        "finite": true,
+        "static_threshold_mu": 0.21255656167002213,
+        "slides_by_threshold": true
+      },
+      {
+        "kind": "mass",
+        "angle_deg": 12.0,
+        "mu": 0.2,
+        "mass": 0.1,
+        "steps": 100,
+        "build_s": 0.5350203956477344,
+        "run_s": 0.20724053215235472,
+        "end_xyz": [
+          0.2732882499694824,
+          -9.123422159973416e-07,
+          0.2714706063270569
+        ],
+        "dx_m": 0.43328824996948245,
+        "dz_m": -0.10332036436042269,
+        "end_speed_mps": 0.5149713323160847,
+        "sim_time_s": 2.0000000000000013,
+        "finite": true,
+        "static_threshold_mu": 0.21255656167002213,
+        "slides_by_threshold": true
+      },
+      {
+        "kind": "mass",
+        "angle_deg": 12.0,
+        "mu": 0.2,
+        "mass": 0.5,
+        "steps": 100,
+        "build_s": 0.5394892171025276,
+        "run_s": 0.20674748811870813,
+        "end_xyz": [
+          0.27118855714797974,
+          2.8103956992708845e-06,
+          0.272830605506897
+        ],
+        "dx_m": 0.43118855714797977,
+        "dz_m": -0.1019603651805826,
+        "end_speed_mps": 0.49471279390798334,
+        "sim_time_s": 2.0000000000000013,
+        "finite": true,
+        "static_threshold_mu": 0.21255656167002213,
+        "slides_by_threshold": true
+      },
+      {
+        "kind": "mass",
+        "angle_deg": 12.0,
+        "mu": 0.2,
+        "mass": 2.0,
+        "steps": 100,
+        "build_s": 0.5439390321262181,
+        "run_s": 0.20660397922620177,
+        "end_xyz": [
+          0.2718087434768677,
+          -2.9809328339069907e-07,
+          0.27291339635849
+        ],
+        "dx_m": 0.4318087434768677,
+        "dz_m": -0.10187757432898958,
+        "end_speed_mps": 0.48650219792761157,
+        "sim_time_s": 2.0000000000000013,
+        "finite": true,
+        "static_threshold_mu": 0.21255656167002213,
+        "slides_by_threshold": true
+      }
+    ],
+    "drop_trials": [
+      {
+        "kind": "restitution",
+        "restitution": 0.0,
+        "steps": 100,
+        "tunable_write": {
+          "slab": true,
+          "ball": true
+        },
+        "run_s": 0.21233278280124068,
+        "start_z": 0.35,
+        "min_z": 0.07460160553455353,
+        "max_z_after_first_contact": 0.2781907916069031,
+        "final_z": 0.07498177886009216,
+        "z_series_every10": [
+          0.3478417992591858,
+          0.11043958365917206,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216
+        ],
+        "finite": true
+      },
+      {
+        "kind": "restitution",
+        "restitution": 0.3,
+        "steps": 100,
+        "tunable_write": {
+          "slab": true,
+          "ball": true
+        },
+        "run_s": 0.20372978691011667,
+        "start_z": 0.35,
+        "min_z": 0.07460160553455353,
+        "max_z_after_first_contact": 0.2781907916069031,
+        "final_z": 0.07498177886009216,
+        "z_series_every10": [
+          0.3478417992591858,
+          0.11043958365917206,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216
+        ],
+        "finite": true
+      },
+      {
+        "kind": "restitution",
+        "restitution": 0.6,
+        "steps": 100,
+        "tunable_write": {
+          "slab": true,
+          "ball": true
+        },
+        "run_s": 0.20306361513212323,
+        "start_z": 0.35,
+        "min_z": 0.07460160553455353,
+        "max_z_after_first_contact": 0.2781907916069031,
+        "final_z": 0.07498177886009216,
+        "z_series_every10": [
+          0.3478417992591858,
+          0.11043958365917206,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216
+        ],
+        "finite": true
+      },
+      {
+        "kind": "restitution",
+        "restitution": 0.9,
+        "steps": 100,
+        "tunable_write": {
+          "slab": true,
+          "ball": true
+        },
+        "run_s": 0.2028713133186102,
+        "start_z": 0.35,
+        "min_z": 0.07460160553455353,
+        "max_z_after_first_contact": 0.2781907916069031,
+        "final_z": 0.07498177886009216,
+        "z_series_every10": [
+          0.3478417992591858,
+          0.11043958365917206,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216,
+          0.07498177886009216
+        ],
+        "finite": true
+      }
+    ],
+    "errors": []
+  },
+  "elapsed_s": 74.39815291389823
+}

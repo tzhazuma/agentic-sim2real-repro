@@ -1,0 +1,30 @@
+{
+  "status": "partial",
+  "headline": "定位4个坏分片并修复，vLLM BF16 TP=2复现成功",
+  "steps": [
+    "149 创建 venv 安装 vLLM 0.35.0 (torch 2.14.0+cu130, transformers 5.25.1)",
+    "排查 TP=3 不可行与 flash-attn PTX 兼容问题，确定 TP=2 + TRITON_ATTN + TORCH_SDPA + eager",
+    "发现原权重 4/20 分片 sha256 与 HF 不符，重下并验证 20/20 通过",
+    "修复权重后启动 149 端口 18100 server，简单 prompt 与官方 client 2 图样例均输出合法动作"
+  ],
+  "notes": [
+    "退化根因是权重分片 1-4 损坏，而非量化/vLLM；之前 148 bnb 结论应修正",
+    "RoMA 官方协议为文本三段 thinking/NOTES/COMMANDS，非 JSON；两次输出命令均通过语法校验",
+    "LIBERO-Pro 未运行：缺 3rdparty/libero_pro 与 robosuite，磁盘/时间不足，未伪造成功率",
+    "已停止自身 vLLM 进程，GPU0-2 已释放，GPU3 未触碰"
+  ],
+  "metrics": [
+    ["20/20", "修复分片 sha256 校验", "green", "4 个坏片重下后全部匹配 HF"],
+    ["7m37s", "vLLM 启动加载时间", "orange", "TP=2 5090 32GB，每卡 25.6GiB"],
+    ["200 OK", "官方 client 2 图样例", "teal", "temp=0 22.2s，命令合法"],
+    ["15.1 tok/s", "官方默认采样吞吐", "purple", "1836+448 tokens，29.7s"]
+  ],
+  "result_lines": [
+    "原始权重 sha256：16/20 通过，model-00001~00004 损坏；修复目录 20/20 通过",
+    "TP=3 报错：16 is not divisible by 3 / 248320 is not divisible by 3，官方 stock vLLM 不支持",
+    "简单 prompt：HTTP 200，4.82s，content='Four'（64 prompt / 56 completion tokens）",
+    "官方 client temp=0：HTTP 200，22.17s，COMMANDS: point down / move 0.5 0.3 -1.3，ALL_VALID",
+    "官方 client temp=0.3：HTTP 200，29.66s，COMMANDS: move -1.6 0.3 0，15.1 tok/s",
+    "LIBERO-Pro：未运行（缺 robosuite 与 LIBERO-PRO 资产，磁盘/时间不足），success_rate=null"
+  ]
+}

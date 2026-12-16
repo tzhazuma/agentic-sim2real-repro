@@ -1,0 +1,124 @@
+{
+  "project": "SPAR (manyuan97/spar) - SPAR-9B-RL-LIBERO-Fast spatial 10 tasks x 5 trials",
+  "date": "2026-12-16",
+  "server": "10.19.138.148 (Windows Bash -> ssh_ctl.py), workdir /dev/shm/tangzh_spar",
+  "service": {
+    "script": "/dev/shm/tangzh_spar/tf_server.py (transformers 5.9.0 BF16 OpenAI-compatible shim)",
+    "model": "/dev/shm/tangzh_spar/models/SPAR-9B-RL-LIBERO-Fast (18,819,729,424 bytes BF16)",
+    "launch_cmd": "CUDA_VISIBLE_DEVICES=3 MODEL_PATH=/dev/shm/tangzh_spar/models/SPAR-9B-RL-LIBERO-Fast SERVED_NAME=spar-9b PORT=18080 HOST=127.0.0.1 PYTHONUNBUFFERED=1 nohup ~/venv314/bin/python /dev/shm/tangzh_spar/tf_server.py > /dev/shm/tangzh_spar/logs/tf_server_18080_new.log 2>&1 &",
+    "gpu": "NVIDIA GeForce RTX 5090 (GPU3, 32607 MiB total, compute capability 12.0, 170 SM)",
+    "port": 18080,
+    "port_note": "18080 was free at start; no fallback port needed",
+    "load_time_s": 10.1,
+    "cuda_memory_allocated_gb": 18.82,
+    "pid": 1923828,
+    "final_state": "killed after eval; GPU3 memory back to 2 MiB",
+    "requests_logged": 836
+  },
+  "eval_protocol": {
+    "entrypoint": "official spar/examples/eval/eval_libero.py",
+    "backend": "http",
+    "base_url": "http://127.0.0.1:18080/v1",
+    "suite": "libero_spatial",
+    "task_ids": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "trials_per_task": 5,
+    "mode": "fast",
+    "temperature": 0.0,
+    "max_turns": 35,
+    "camera_size": 512,
+    "uuid_image_cache": "disabled (--no-uuid-image-cache; shim lacks uuid image cache)",
+    "env": "LIBERO_CONFIG_PATH=/dev/shm/tangzh_spar/libero_cfg MUJOCO_GL=egl PYOPENGL_PLATFORM=egl EGL_PLATFORM=device PYTHONPATH=/dev/shm/tangzh_spar/spar; python /dev/shm/tangzh_spar/libero_venv/bin/python",
+    "runner_script": "/dev/shm/tangzh_spar/remote_spatial5.sh (copied to SPAR_extended/remote_spatial5.sh)"
+  },
+  "smoke_test": {
+    "description": "1 task (spatial task 4) x 1 trial official eval_libero.py before full run",
+    "success": 1,
+    "episodes": 1,
+    "turns": 17,
+    "executed_steps": 153,
+    "warm_p50_ms": 4635.94,
+    "wall_clock_s": 90.0,
+    "file": "smoke_t4_1tr.json",
+    "note": "Same task/trial later rerun in spatial5_t4.json with identical success/turns/steps (17 turns, 153 steps); latency p50 5174.7ms (variance under concurrent GPU load)."
+  },
+  "spatial_10x5": {
+    "run_window": "2026-12-16 11:58:41 -> 13:09:17 (local server time)",
+    "actual_elapsed_s": 4236,
+    "actual_elapsed_min": 70.6,
+    "sum_episode_wall_clock_s": 4201.6,
+    "episodes": 50,
+    "successes": 50,
+    "success_rate_pct": 100.0,
+    "total_action_turns": 819,
+    "parse_ok_turns": 819,
+    "parse_errors": 0,
+    "total_executed_steps": 7240,
+    "latency_ms_all_turns": {
+      "n": 819,
+      "p50": 4537.65,
+      "p95": 6318.98,
+      "mean": 4586.65,
+      "min": 2775.51,
+      "max": 8433.0
+    },
+    "episode_mean_latency_ms": {
+      "n": 50,
+      "p50": 4514.3,
+      "p95": 5207.8
+    },
+    "per_task": [
+      {"task_id": 0, "success": 5, "episodes": 5, "turns": [14, 14, 14, 14, 14], "executed_steps": [107, 118, 116, 110, 115], "action_turns": 70, "p50_ms": 4931.39, "p95_ms": 6383.59, "mean_ms": 5005.86, "wall_clock_s": 387.2, "parse_errors": 0},
+      {"task_id": 1, "success": 5, "episodes": 5, "turns": [17, 17, 17, 17, 19], "executed_steps": [167, 165, 162, 165, 170], "action_turns": 87, "p50_ms": 4976.67, "p95_ms": 6785.27, "mean_ms": 5072.51, "wall_clock_s": 489.9, "parse_errors": 0},
+      {"task_id": 2, "success": 5, "episodes": 5, "turns": [16, 16, 16, 15, 15], "executed_steps": [137, 141, 134, 134, 130], "action_turns": 78, "p50_ms": 4182.43, "p95_ms": 6236.37, "mean_ms": 4339.93, "wall_clock_s": 379.8, "parse_errors": 0},
+      {"task_id": 3, "success": 5, "episodes": 5, "turns": [14, 14, 14, 14, 14], "executed_steps": [110, 123, 114, 113, 116], "action_turns": 70, "p50_ms": 4346.02, "p95_ms": 5508.52, "mean_ms": 4336.63, "wall_clock_s": 341.3, "parse_errors": 0},
+      {"task_id": 4, "success": 5, "episodes": 5, "turns": [17, 18, 16, 18, 18], "executed_steps": [153, 165, 136, 164, 160], "action_turns": 87, "p50_ms": 4618.51, "p95_ms": 5973.68, "mean_ms": 4611.08, "wall_clock_s": 447.9, "parse_errors": 0},
+      {"task_id": 5, "success": 5, "episodes": 5, "turns": [15, 15, 15, 15, 15], "executed_steps": [121, 139, 128, 132, 131], "action_turns": 75, "p50_ms": 4129.54, "p95_ms": 5747.3, "mean_ms": 4255.59, "wall_clock_s": 362.0, "parse_errors": 0},
+      {"task_id": 6, "success": 5, "episodes": 5, "turns": [19, 18, 18, 18, 17], "executed_steps": [180, 172, 158, 176, 153], "action_turns": 90, "p50_ms": 4547.35, "p95_ms": 6286.9, "mean_ms": 4586.83, "wall_clock_s": 463.0, "parse_errors": 0},
+      {"task_id": 7, "success": 5, "episodes": 5, "turns": [16, 17, 17, 17, 17], "executed_steps": [158, 172, 162, 163, 174], "action_turns": 84, "p50_ms": 4229.97, "p95_ms": 6253.07, "mean_ms": 4470.76, "wall_clock_s": 426.3, "parse_errors": 0},
+      {"task_id": 8, "success": 5, "episodes": 5, "turns": [16, 16, 15, 16, 16], "executed_steps": [130, 125, 120, 125, 125], "action_turns": 79, "p50_ms": 4544.77, "p95_ms": 6277.63, "mean_ms": 4555.03, "wall_clock_s": 399.4, "parse_errors": 0},
+      {"task_id": 9, "success": 5, "episodes": 5, "turns": [20, 20, 20, 19, 20], "executed_steps": [178, 179, 174, 169, 171], "action_turns": 99, "p50_ms": 4621.16, "p95_ms": 6183.91, "mean_ms": 4587.17, "wall_clock_s": 504.8, "parse_errors": 0}
+    ]
+  },
+  "comparison_with_previous": {
+    "previous_run": "2026-12-15, 3 suites x 8 tasks x 3 trials = 24/24 (100%), spatial 12/12 (tasks 0-3 x 3), P50 4871.91ms over 394 turns, wall 2123.4s",
+    "new_run_overlap_check": "spatial tasks 0-3 trials 0-2 (12 episodes) reproduced identical success, turn counts and executed steps as previous 3-trial run (deterministic temperature=0)",
+    "new_run": "spatial 10 tasks x 5 trials = 50/50 (100%), P50 4537.65ms over 819 turns, wall 4236s"
+  },
+  "megakernel_survey": {
+    "official_config": "spar/configs/edge_5090d_9b.yaml: single RTX 5090D 24GB, 7.8 GiB, state_protected_mixed (24 GatedDeltaNet + 8 full-attn layers FP8/BF16, 67% stateless SwiGLU MLP FP4, ViT BF16 CUDA graph), anchored vision compaction M=8/W=6/max 15000 tokens, zero-weight suffix speculation max_context 12 / max_draft_tokens 8; claimed 92.0 ms P50 LIBERO / 148.7 ms 3-suite mean",
+    "code_locations": {
+      "launcher": "examples/serving/serve_5090d.sh (PRECISION=bf16|fp8|nvfp4|mixed_nvfp4_fp8|megakernel_9b|megakernel_27b; uses `vllm serve` with --worker-extension-cls, --speculative-config, --mamba-cache-mode align, --kv-cache-dtype fp8_e4m3, --kv-cache-memory-bytes, --kernel-config, --compilation-config)",
+      "engine": "spar/edge_5090d/fast_action_engine.py (in-process vllm.LLM, precision configs, BPE-safe JSON prefill, suffix speculation, periodic compaction)",
+      "megakernel_cuda": "spar/edge_5090d/kernels/nvfp4_9b/csrc/*.cu/*.cuh (and nvfp4_27b); loaded as torch.ops.spar_edge_5090d_nvfp4_9b by spar/edge_5090d/cuda_extension.py with TORCH_CUDA_ARCH_LIST=<major>.<minor>a (i.e. 12.0a) via torch.utils.cpp_extension.load (requires nvcc)",
+      "worker_extension": "spar/edge_5090d/kernels/nvfp4_9b/worker_ext.py (Megakernel9BWorkerExtension: sets vllm_config.kernel_config.linear_backend=flashinfer_cutlass, builds extension, DecodeLaunch.install())",
+      "runner_and_spec": "spar/edge_5090d/kernels/nvfp4_9b/runner.py / draft.py patch vllm.v1.worker.gpu.model_runner.GPUModelRunner, DFlash2Speculator, SpecSampler; requires vLLM V1 internal APIs (vllm.v1.worker.gpu.*, model_states.mamba_hybrid, sample.states, DFlash2Speculator)",
+      "checkpoint_export": "spar/edge_5090d/build_9b.py --mode mixed (uses export_nvfp4.py to produce *_mixed_megakernel checkpoint with quant_method=modelopt and producer modelopt 0.25.0)",
+      "benchmark": "examples/serving/bench_5090d.py (endpoint/http/inproc, --megakernel-9b/--megakernel-27b, BPE-safe prefill)"
+    },
+    "hardware_requirements": "SM120 (Blackwell) GPU, 170 SMs, 24GB+ (5090D); local RTX 5090 is compute capability 12.0, 170 SMs, 33.7GB total, driver 570.211.01, CUDA 12.8 nvcc at /usr/local/cuda-12.8/bin/nvcc (V12.8.93) -> hardware itself is compatible with 5090D target",
+    "attempted_and_findings": [
+      "Checked ~/venv314: vllm not installed (importlib spec None, no vllm binary); torch 2.11.0+cu128, transformers 5.9.0; ninja not installed.",
+      "Downloaded upstream PyPI vllm-0.35.0 wheel (cp38-abi3, 214.9 MB; saved then deleted) and inspected its contents: it contains modelopt_mixed quantization and vllm.v1.worker.gpu.spec_decode.dflash2.speculator.DFlash2Speculator, but no `mamba_cache_mode` and no `--mamba-cache-mode` CLI option anywhere in the wheel, whereas official serve_5090d.sh/fast_action_engine.py require `--mamba-cache-mode align` / `mamba_cache_mode='align'`; repo does not pin a vLLM commit/version or ship a vLLM patch series.",
+      "Wheel metadata requires torch==2.14.0, torchvision==0.29.2, transformers>=5.16.1, flashinfer-python==0.7.6.post1, nvidia-cutlass-dsl[cu13]==4.8.0 etc.; local torch is 2.11.0+cu128 and transformers 5.9.0.",
+      "Attempted isolated install: python -m venv /dev/shm/tangzh_spar/vllm_venv; default PyPI unavailable to pip (regex not found), aliyun mirror reachable but downloaded only ~32 MB of the 214.9 MB vllm wheel in ~2 min (~0.1-0.3 MB/s); multi-GB dependency stack (torch 2.14, flashinfer, cutlass, tvm, tilelang, etc.) not downloadable in reasonable time; /root disk has only 3.7 GB free (workaround was /dev/shm 118GB). Install aborted and temporary venv/probe dirs deleted; probe log retained (vllm_install_probe.log).",
+      "No exported *_mixed_megakernel checkpoint exists on 148 (only BF16 HF checkpoint SPAR-9B-RL-LIBERO-Fast); would require running spar/edge_5090d/build_9b.py --mode mixed on GPU (calibration + export) first."
+    ],
+    "blocker_summary": "Hardware (RTX 5090 SM120 170SM 33.7GB) meets the 5090D requirement, but official vLLM+ megakernel stack cannot be launched here: (1) no vLLM environment with SPAR-compatible API/version (serve script uses --mamba-cache-mode which upstream vllm 0.35 lacks, repo does not pin/patch vLLM); (2) installing upstream vllm 0.35 needs torch 2.14 + flashinfer/cutlass stack and network+time were infeasible; (3) megakernel requires a modelopt mixed_megakernel checkpoint not present. Therefore no official vLLM/megakernel latency benchmark was run; only the real transformers BF16 shim latency is reported."
+  },
+  "latency_measured_vs_claim": {
+    "transformers_bf16_shim_current": {"p50_ms": 4537.65, "p95_ms": 6318.98, "mean_ms": 4586.65, "n_turns": 819},
+    "transformers_bf16_shim_previous": {"p50_ms": 4871.91, "mean_ms": 4938.04, "n_turns": 394},
+    "official_5090d_megakernel_claim_from_repo_config": "92.0 ms P50 on LIBERO (not measured here; repo config/README claim only)",
+    "comparison_note": "No official vLLM/megakernel benchmark was executed on this machine; the ~5s P50 is the BF16 transformers shim with refeeding full image history each turn and no FP8/FP4/speculation/compaction."
+  },
+  "artifacts_local": [
+    "spatial5_t0.json .. spatial5_t9.json (official eval_libero.py raw outputs, 5 trials each)",
+    "smoke_t4_1tr.json",
+    "eval_spatial5.log",
+    "tf_server_18080_new.log",
+    "remote_spatial5.sh",
+    "vllm_install_probe.log",
+    "report.md", "metrics.json", "slides_summary.json"
+  ],
+  "left_untouched": "Existing 复现结果/SPAR directory and remote old eval_outputs/eval_libero_*t*_3tr.json were not modified; no git push; GPU0/1/2 processes untouched; own tf_server on GPU3 killed."
+}

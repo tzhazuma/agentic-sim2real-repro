@@ -38,12 +38,12 @@ def slide_cover():
 
 # ---------------- 2. Overview ----------------
 def slide_overview():
-    s = add_base(prs, '本次工作总览：从论文阅读到可核对结果', '8 篇小红书笔记 → 9 篇核心论文 + RUABench → 9 份中文翻译 → 多条复现线 → 1 套 PPT（29 页）', next_page())
+    s = add_base(prs, '本次工作总览：从论文阅读到可核对结果', '8 篇小红书笔记 → 9 篇核心论文 + RUABench → 9 份中文翻译 → 多条复现线 → 1 套 PPT（33 页）', next_page())
     items = [
         ('01', '论文阅读与核实', '读取 8 篇小红书笔记，定位并核实 9 篇论文 + RUABench 的 arXiv/项目页/开源状态', COL['teal'], COL['teal_l']),
         ('02', '中文全文翻译', '9 篇论文逐节翻译为中文 Markdown，保存到 Downloads\\论文中文翻译（附原始 PDF）', COL['purple'], COL['purple_l']),
         ('03', '仿真复现', 'SPAR 官方评测；RoMA/RoboExpand mini 机制复现；SimEX/R2W2R 与实时具身原型', COL['orange'], COL['orange_l']),
-        ('04', '改进尝试 + PPT', '验证器/机制消融、Offline vs RealTime 实测；汇总为 29 页 PPT 与 GitHub 仓库', COL['green'], COL['green_l']),
+        ('04', '改进尝试 + PPT', '验证器/机制消融、Offline vs RealTime 实测；汇总为 33 页 PPT 与 GitHub 仓库', COL['green'], COL['green_l']),
     ]
     for i, (num, title, body, accent, fillc) in enumerate(items):
         x = 0.55 + (i % 2) * 6.25
@@ -479,7 +479,7 @@ def slide_deliverables():
         '论文中文翻译：`论文中文翻译\\01_RoMA_中文翻译.md` … `09_RoboSimStudio_中文翻译.md`，以及原始 PDF、打包 zip',
         '论文分析：`论文分析\\论文实验与内容分析.md`、`paper_analysis.json`',
         '相关文献：`相关文献调研\\Sim2Real_AgenticDataSynthesis_SimScaling_文献综述.md`、`papers.csv`',
-        '复现结果：`SPAR\\`、`RoMA_RoboExpand_mini(_v2)\\`、`Mini_SimEX_R2W2R\\`、`Skydive_RUABench_like\\`、`RoboSimStudio\\`、`Official_Others\\`、`RoMA_27B\\`',
+        '复现结果：`SPAR(_extended)\\`、`RoMA_mini(v1/v2)\\`、`Mini_SimEX_R2W2R\\`、`RoMA_27B(_vllm)\\`、`RoboSimStudio(_deep)\\`、`GaP_vllm\\`、`VLM_Mini_MuJoCo\\`、`Skydive_RUABench_like\\` 等',
         'PPT：`PPT\\Agentic_Sim2Real_论文精读与复现_2026-12-15.pptx`',
         '源码：`repro\\agentic-sim2real-repro\\`',
     ], accent=COL['teal'], fill=COL['teal_l'], title_size=14, body_size=10.4)

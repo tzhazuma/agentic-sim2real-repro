@@ -1,0 +1,6 @@
+{
+  "image": "<ndarray shape=(512, 800, 3) dtype=uint8>",
+  "query": "object.",
+  "box_threshold": 0.2,
+  "text_threshold": 0.2
+}

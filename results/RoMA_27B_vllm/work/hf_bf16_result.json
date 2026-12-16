@@ -1,0 +1,12 @@
+{
+  "capital": {
+    "prompt": "The capital of France is",
+    "prompt_rendered": "<|im_start|>user\nThe capital of France is<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "reply": "1ell1l1l1l1l1l1l1l1l1l1l1l1l1l1l1l"
+  },
+  "math": {
+    "prompt": "What is 2+2? Answer in one word.",
+    "prompt_rendered": "<|im_start|>user\nWhat is 2+2? Answer in one word.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "reply": "4+++++++++++++++++++++++++++++++"
+  }
+}

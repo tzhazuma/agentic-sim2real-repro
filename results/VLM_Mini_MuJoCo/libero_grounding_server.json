@@ -1,0 +1,694 @@
+{
+  "config": {
+    "suite": "libero_spatial",
+    "tasks": [
+      0,
+      2
+    ],
+    "states_per_task": 5,
+    "targets_per_state": 2,
+    "size": 256,
+    "hit_px": 24.0,
+    "vlm_base_url": "http://127.0.0.1:8000/v1",
+    "vlm_model": "qwen3-vl-4b-instruct",
+    "out": "/dev/shm/tangzh_vlm_mini/libero_grounding_server.json",
+    "overlays_dir": "/dev/shm/tangzh_vlm_mini/overlays_libero",
+    "closed_loop": false,
+    "closed_loop_trials": 3
+  },
+  "queries": 20,
+  "vlm": {
+    "n": 20,
+    "hit_rate": 0.8,
+    "mean_err_px": 16.703,
+    "median_err_px": 14.555
+  },
+  "center_baseline": {
+    "hit_rate": 0.25,
+    "mean_err_px": 62.68249999999999
+  },
+  "vlm_latency_s": {
+    "mean": 0.9290500000000002,
+    "p50": 0.921,
+    "p95": 1.0543
+  },
+  "vlm_parse_errors": 0,
+  "vlm_request_errors": 0,
+  "by_task": {
+    "0": {
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "n": 10,
+      "vlm_hit_rate": 1.0,
+      "vlm_mean_err_px": 13.136000000000001
+    },
+    "2": {
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "n": 10,
+      "vlm_hit_rate": 0.6,
+      "vlm_mean_err_px": 20.27
+    }
+  },
+  "wall_time_s": 41.95230484008789,
+  "rows": [
+    {
+      "task_idx": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "state_idx": 0,
+      "target": "akita_black_bowl_1",
+      "target_phrase": "akita black bowl",
+      "gt_xyz": [
+        -0.0635,
+        0.2021,
+        0.9583
+      ],
+      "gt_xy": [
+        192.28,
+        110.94
+      ],
+      "hit_px": 24.0,
+      "latency_s": 0.875,
+      "raw": "{\"x\": 700, \"y\": 400}",
+      "center_xy": [
+        128.0,
+        128.0
+      ],
+      "center_err": 66.5,
+      "center_hit": false,
+      "vlm_xy": [
+        179.2,
+        102.4
+      ],
+      "vlm_err": 15.62,
+      "vlm_hit": true
+    },
+    {
+      "task_idx": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "state_idx": 0,
+      "target": "plate_1",
+      "target_phrase": "plate",
+      "gt_xyz": [
+        0.0534,
+        0.2052,
+        0.9583
+      ],
+      "gt_xy": [
+        200.01,
+        83.4
+      ],
+      "hit_px": 24.0,
+      "latency_s": 0.852,
+      "raw": "{\"x\": 750, \"y\": 350}",
+      "center_xy": [
+        128.0,
+        128.0
+      ],
+      "center_err": 84.7,
+      "center_hit": false,
+      "vlm_xy": [
+        192.0,
+        89.6
+      ],
+      "vlm_err": 10.13,
+      "vlm_hit": true
+    },
+    {
+      "task_idx": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "state_idx": 1,
+      "target": "akita_black_bowl_1",
+      "target_phrase": "akita black bowl",
+      "gt_xyz": [
+        -0.0643,
+        0.197,
+        0.9583
+      ],
+      "gt_xy": [
+        190.62,
+        111.12
+      ],
+      "hit_px": 24.0,
+      "latency_s": 0.867,
+      "raw": "{\"x\": 700, \"y\": 400}",
+      "center_xy": [
+        128.0,
+        128.0
+      ],
+      "center_err": 64.85,
+      "center_hit": false,
+      "vlm_xy": [
+        179.2,
+        102.4
+      ],
+      "vlm_err": 14.36,
+      "vlm_hit": true
+    },
+    {
+      "task_idx": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "state_idx": 1,
+      "target": "plate_1",
+      "target_phrase": "plate",
+      "gt_xyz": [
+        0.0613,
+        0.1951,
+        0.9583
+      ],
+      "gt_xy": [
+        196.94,
+        81.33
+      ],
+      "hit_px": 24.0,
+      "latency_s": 0.879,
+      "raw": "{\"x\": 725, \"y\": 325}",
+      "center_xy": [
+        128.0,
+        128.0
+      ],
+      "center_err": 83.25,
+      "center_hit": false,
+      "vlm_xy": [
+        185.6,
+        83.2
+      ],
+      "vlm_err": 11.49,
+      "vlm_hit": true
+    },
+    {
+      "task_idx": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "state_idx": 2,
+      "target": "akita_black_bowl_1",
+      "target_phrase": "akita black bowl",
+      "gt_xyz": [
+        -0.0627,
+        0.1995,
+        0.9697
+      ],
+      "gt_xy": [
+        191.99,
+        113.49
+      ],
+      "hit_px": 24.0,
+      "latency_s": 1.011,
+      "raw": "{\"x\": 700, \"y\": 450}",
+      "center_xy": [
+        128.0,
+        128.0
+      ],
+      "center_err": 65.61,
+      "center_hit": false,
+      "vlm_xy": [
+        179.2,
+        115.2
+      ],
+      "vlm_err": 12.9,
+      "vlm_hit": true
+    },
+    {
+      "task_idx": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "state_idx": 2,
+      "target": "plate_1",
+      "target_phrase": "plate",
+      "gt_xyz": [
+        0.0591,
+        0.2082,
+        0.9533
+      ],
+      "gt_xy": [
+        201.17,
+        80.72
+      ],
+      "hit_px": 24.0,
+      "latency_s": 0.847,
+      "raw": "{\"x\": 775, \"y\": 333}",
+      "center_xy": [
+        128.0,
+        128.0
+      ],
+      "center_err": 87.11,
+      "center_hit": false,
+      "vlm_xy": [
+        198.4,
+        85.25
+      ],
+      "vlm_err": 5.31,
+      "vlm_hit": true
+    },
+    {
+      "task_idx": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "state_idx": 3,
+      "target": "akita_black_bowl_1",
+      "target_phrase": "akita black bowl",
+      "gt_xyz": [
+        -0.0472,
+        0.2011,
+        0.9583
+      ],
+      "gt_xy": [
+        192.82,
+        107.41
+      ],
+      "hit_px": 24.0,
+      "latency_s": 0.837,
+      "raw": "{\"x\": 700, \"y\": 400}",
+      "center_xy": [
+        128.0,
+        128.0
+      ],
+      "center_err": 68.01,
+      "center_hit": false,
+      "vlm_xy": [
+        179.2,
+        102.4
+      ],
+      "vlm_err": 14.51,
+      "vlm_hit": true
+    },
+    {
+      "task_idx": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "state_idx": 3,
+      "target": "plate_1",
+      "target_phrase": "plate",
+      "gt_xyz": [
+        0.064,
+        0.1943,
+        0.9583
+      ],
+      "gt_xy": [
+        196.85,
+        80.62
+      ],
+      "hit_px": 24.0,
+      "latency_s": 0.84,
+      "raw": "{\"x\": 725, \"y\": 325}",
+      "center_xy": [
+        128.0,
+        128.0
+      ],
+      "center_err": 83.57,
+      "center_hit": false,
+      "vlm_xy": [
+        185.6,
+        83.2
+      ],
+      "vlm_err": 11.54,
+      "vlm_hit": true
+    },
+    {
+      "task_idx": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "state_idx": 4,
+      "target": "akita_black_bowl_1",
+      "target_phrase": "akita black bowl",
+      "gt_xyz": [
+        -0.0427,
+        0.1859,
+        0.9597
+      ],
+      "gt_xy": [
+        188.2,
+        106.75
+      ],
+      "hit_px": 24.0,
+      "latency_s": 0.868,
+      "raw": "{\"x\": 675, \"y\": 450}",
+      "center_xy": [
+        128.0,
+        128.0
+      ],
+      "center_err": 63.84,
+      "center_hit": false,
+      "vlm_xy": [
+        172.8,
+        115.2
+      ],
+      "vlm_err": 17.57,
+      "vlm_hit": true
+    },
+    {
+      "task_idx": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "state_idx": 4,
+      "target": "plate_1",
+      "target_phrase": "plate",
+      "gt_xyz": [
+        0.0699,
+        0.1939,
+        0.9577
+      ],
+      "gt_xy": [
+        197.01,
+        78.9
+      ],
+      "hit_px": 24.0,
+      "latency_s": 0.856,
+      "raw": "{\"x\": 700, \"y\": 300}",
+      "center_xy": [
+        128.0,
+        128.0
+      ],
+      "center_err": 84.69,
+      "center_hit": false,
+      "vlm_xy": [
+        179.2,
+        76.8
+      ],
+      "vlm_err": 17.93,
+      "vlm_hit": true
+    },
+    {
+      "task_idx": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "language": "pick up the black bowl from table center and place it on the plate",
+      "state_idx": 0,
+      "target": "akita_black_bowl_1",
+      "target_phrase": "akita black bowl",
+      "gt_xyz": [
+        -0.075,
+        0.015,
+        0.9583
+      ],
+      "gt_xy": [
+        132.73,
+        113.38
+      ],
+      "hit_px": 24.0,
+      "latency_s": 1.079,
+      "raw": "{\"x\": 400, \"y\": 400}",
+      "center_xy": [
+        128.0,
+        128.0
+      ],
+      "center_err": 15.37,
+      "center_hit": true,
+      "vlm_xy": [
+        102.4,
+        102.4
+      ],
+      "vlm_err": 32.25,
+      "vlm_hit": false
+    },
+    {
+      "task_idx": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "language": "pick up the black bowl from table center and place it on the plate",
+      "state_idx": 0,
+      "target": "plate_1",
+      "target_phrase": "plate",
+      "gt_xyz": [
+        0.0716,
+        0.2004,
+        0.9583
+      ],
+      "gt_xy": [
+        199.48,
+        78.59
+      ],
+      "hit_px": 24.0,
+      "latency_s": 1.053,
+      "raw": "{\"x\": 725, \"y\": 300}",
+      "center_xy": [
+        128.0,
+        128.0
+      ],
+      "center_err": 86.89,
+      "center_hit": false,
+      "vlm_xy": [
+        185.6,
+        76.8
+      ],
+      "vlm_err": 13.99,
+      "vlm_hit": true
+    },
+    {
+      "task_idx": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "language": "pick up the black bowl from table center and place it on the plate",
+      "state_idx": 1,
+      "target": "akita_black_bowl_1",
+      "target_phrase": "akita black bowl",
+      "gt_xyz": [
+        -0.075,
+        -0.0031,
+        0.9583
+      ],
+      "gt_xy": [
+        127.02,
+        113.38
+      ],
+      "hit_px": 24.0,
+      "latency_s": 0.963,
+      "raw": "{\"x\": 375, \"y\": 450}",
+      "center_xy": [
+        128.0,
+        128.0
+      ],
+      "center_err": 14.66,
+      "center_hit": true,
+      "vlm_xy": [
+        96.0,
+        115.2
+      ],
+      "vlm_err": 31.07,
+      "vlm_hit": false
+    },
+    {
+      "task_idx": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "language": "pick up the black bowl from table center and place it on the plate",
+      "state_idx": 1,
+      "target": "plate_1",
+      "target_phrase": "plate",
+      "gt_xyz": [
+        0.0677,
+        0.1869,
+        0.9583
+      ],
+      "gt_xy": [
+        194.44,
+        79.64
+      ],
+      "hit_px": 24.0,
+      "latency_s": 0.831,
+      "raw": "{\"x\": 675, \"y\": 300}",
+      "center_xy": [
+        128.0,
+        128.0
+      ],
+      "center_err": 82.18,
+      "center_hit": false,
+      "vlm_xy": [
+        172.8,
+        76.8
+      ],
+      "vlm_err": 21.83,
+      "vlm_hit": true
+    },
+    {
+      "task_idx": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "language": "pick up the black bowl from table center and place it on the plate",
+      "state_idx": 2,
+      "target": "akita_black_bowl_1",
+      "target_phrase": "akita black bowl",
+      "gt_xyz": [
+        -0.075,
+        0.0079,
+        0.9583
+      ],
+      "gt_xy": [
+        130.49,
+        113.38
+      ],
+      "hit_px": 24.0,
+      "latency_s": 0.964,
+      "raw": "{\"x\": 425, \"y\": 450}",
+      "center_xy": [
+        128.0,
+        128.0
+      ],
+      "center_err": 14.83,
+      "center_hit": true,
+      "vlm_xy": [
+        108.8,
+        115.2
+      ],
+      "vlm_err": 21.77,
+      "vlm_hit": true
+    },
+    {
+      "task_idx": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "language": "pick up the black bowl from table center and place it on the plate",
+      "state_idx": 2,
+      "target": "plate_1",
+      "target_phrase": "plate",
+      "gt_xyz": [
+        0.0547,
+        0.2037,
+        0.9583
+      ],
+      "gt_xy": [
+        199.57,
+        83.05
+      ],
+      "hit_px": 24.0,
+      "latency_s": 0.998,
+      "raw": "{\"x\": 775, \"y\": 333}",
+      "center_xy": [
+        128.0,
+        128.0
+      ],
+      "center_err": 84.52,
+      "center_hit": false,
+      "vlm_xy": [
+        198.4,
+        85.25
+      ],
+      "vlm_err": 2.49,
+      "vlm_hit": true
+    },
+    {
+      "task_idx": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "language": "pick up the black bowl from table center and place it on the plate",
+      "state_idx": 3,
+      "target": "akita_black_bowl_1",
+      "target_phrase": "akita black bowl",
+      "gt_xyz": [
+        -0.075,
+        0.0086,
+        0.9583
+      ],
+      "gt_xy": [
+        130.7,
+        113.38
+      ],
+      "hit_px": 24.0,
+      "latency_s": 0.998,
+      "raw": "{\"x\": 400, \"y\": 400}",
+      "center_xy": [
+        128.0,
+        128.0
+      ],
+      "center_err": 14.87,
+      "center_hit": true,
+      "vlm_xy": [
+        102.4,
+        102.4
+      ],
+      "vlm_err": 30.36,
+      "vlm_hit": false
+    },
+    {
+      "task_idx": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "language": "pick up the black bowl from table center and place it on the plate",
+      "state_idx": 3,
+      "target": "plate_1",
+      "target_phrase": "plate",
+      "gt_xyz": [
+        0.0538,
+        0.2005,
+        0.9583
+      ],
+      "gt_xy": [
+        198.4,
+        83.29
+      ],
+      "hit_px": 24.0,
+      "latency_s": 1.0,
+      "raw": "{\"x\": 775, \"y\": 333}",
+      "center_xy": [
+        128.0,
+        128.0
+      ],
+      "center_err": 83.4,
+      "center_hit": false,
+      "vlm_xy": [
+        198.4,
+        85.25
+      ],
+      "vlm_err": 1.96,
+      "vlm_hit": true
+    },
+    {
+      "task_idx": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "language": "pick up the black bowl from table center and place it on the plate",
+      "state_idx": 4,
+      "target": "akita_black_bowl_1",
+      "target_phrase": "akita black bowl",
+      "gt_xyz": [
+        -0.075,
+        -0.0049,
+        0.9583
+      ],
+      "gt_xy": [
+        126.47,
+        113.38
+      ],
+      "hit_px": 24.0,
+      "latency_s": 0.998,
+      "raw": "{\"x\": 375, \"y\": 400}",
+      "center_xy": [
+        128.0,
+        128.0
+      ],
+      "center_err": 14.7,
+      "center_hit": true,
+      "vlm_xy": [
+        96.0,
+        102.4
+      ],
+      "vlm_err": 32.38,
+      "vlm_hit": false
+    },
+    {
+      "task_idx": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "language": "pick up the black bowl from table center and place it on the plate",
+      "state_idx": 4,
+      "target": "plate_1",
+      "target_phrase": "plate",
+      "gt_xyz": [
+        0.0794,
+        0.2043,
+        0.9537
+      ],
+      "gt_xy": [
+        201.14,
+        75.38
+      ],
+      "hit_px": 24.0,
+      "latency_s": 0.965,
+      "raw": "{\"x\": 750, \"y\": 250}",
+      "center_xy": [
+        128.0,
+        128.0
+      ],
+      "center_err": 90.1,
+      "center_hit": false,
+      "vlm_xy": [
+        192.0,
+        64.0
+      ],
+      "vlm_err": 14.6,
+      "vlm_hit": true
+    }
+  ]
+}

@@ -1,0 +1,2066 @@
+{
+  "config": {
+    "out": "/dev/shm/tangzh_vlm_mini/mujoco_grounding_server.json",
+    "overlays_dir": "/dev/shm/tangzh_vlm_mini/overlays_server",
+    "scenes": 20,
+    "seed": 20261216,
+    "vlm_base_url": "http://127.0.0.1:8000/v1",
+    "vlm_model": "qwen3-vl-4b-instruct",
+    "hit_px": 18.0,
+    "no_vlm": false
+  },
+  "hit_threshold_px": 18.0,
+  "queries": 80,
+  "color_baseline": {
+    "n": 80,
+    "hit_rate": 1.0,
+    "mean_err_px": 6.269374999999999,
+    "median_err_px": 6.859999999999999
+  },
+  "vlm": {
+    "n": 80,
+    "hit_rate": 0.425,
+    "mean_err_px": 21.538125,
+    "median_err_px": 19.53
+  },
+  "vlm_latency_s": {
+    "mean": 0.9100374999999999,
+    "p50": 0.9435,
+    "p95": 0.96915
+  },
+  "vlm_parse_errors": 0,
+  "by_view": {
+    "default": {
+      "n": 40,
+      "color_hit_rate": 1.0,
+      "vlm_hit_rate": 0.425,
+      "vlm_mean_err_px": 20.209
+    },
+    "perturb": {
+      "n": 40,
+      "color_hit_rate": 1.0,
+      "vlm_hit_rate": 0.425,
+      "vlm_mean_err_px": 22.867250000000002
+    }
+  },
+  "by_target": {
+    "red_cube": {
+      "n": 26,
+      "color_hit_rate": 1.0,
+      "vlm_hit_rate": 0.2692307692307692
+    },
+    "green_sphere": {
+      "n": 28,
+      "color_hit_rate": 1.0,
+      "vlm_hit_rate": 0.5357142857142857
+    },
+    "blue_cylinder": {
+      "n": 26,
+      "color_hit_rate": 1.0,
+      "vlm_hit_rate": 0.46153846153846156
+    }
+  },
+  "wall_time_s": 79.0434901714325,
+  "rows": [
+    {
+      "scene": 0,
+      "view": "default",
+      "target": "red_cube",
+      "gt_xy": [
+        162.87,
+        140.04
+      ],
+      "gt_area_px": 804,
+      "hit_px": 18.0,
+      "color_xy": [
+        162.91,
+        130.71
+      ],
+      "color_err": 9.34,
+      "color_hit": true,
+      "vlm_latency_s": 0.977,
+      "vlm_xy": [
+        160.0,
+        144.0
+      ],
+      "vlm_err": 4.88,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 500, \"y\": 600}"
+    },
+    {
+      "scene": 0,
+      "view": "default",
+      "target": "green_sphere",
+      "gt_xy": [
+        210.35,
+        117.5
+      ],
+      "gt_area_px": 337,
+      "hit_px": 18.0,
+      "color_xy": [
+        210.18,
+        113.39
+      ],
+      "color_err": 4.12,
+      "color_hit": true,
+      "vlm_latency_s": 0.814,
+      "vlm_xy": [
+        208.0,
+        120.0
+      ],
+      "vlm_err": 3.43,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 650, \"y\": 500}"
+    },
+    {
+      "scene": 0,
+      "view": "perturb",
+      "target": "red_cube",
+      "gt_xy": [
+        175.41,
+        136.82
+      ],
+      "gt_area_px": 613,
+      "hit_px": 18.0,
+      "color_xy": [
+        175.6,
+        130.0
+      ],
+      "color_err": 6.82,
+      "color_hit": true,
+      "vlm_latency_s": 0.907,
+      "vlm_xy": [
+        160.0,
+        120.0
+      ],
+      "vlm_err": 22.81,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 500, \"y\": 500}"
+    },
+    {
+      "scene": 0,
+      "view": "perturb",
+      "target": "green_sphere",
+      "gt_xy": [
+        195.5,
+        107.5
+      ],
+      "gt_area_px": 216,
+      "hit_px": 18.0,
+      "color_xy": [
+        195.55,
+        105.47
+      ],
+      "color_err": 2.03,
+      "color_hit": true,
+      "vlm_latency_s": 0.961,
+      "vlm_xy": [
+        192.0,
+        108.0
+      ],
+      "vlm_err": 3.54,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 600, \"y\": 450}"
+    },
+    {
+      "scene": 1,
+      "view": "default",
+      "target": "green_sphere",
+      "gt_xy": [
+        193.09,
+        117.21
+      ],
+      "gt_area_px": 339,
+      "hit_px": 18.0,
+      "color_xy": [
+        191.12,
+        113.61
+      ],
+      "color_err": 4.1,
+      "color_hit": true,
+      "vlm_latency_s": 0.832,
+      "vlm_xy": [
+        176.0,
+        108.0
+      ],
+      "vlm_err": 19.41,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 550, \"y\": 450}"
+    },
+    {
+      "scene": 1,
+      "view": "default",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        211.89,
+        131.57
+      ],
+      "gt_area_px": 599,
+      "hit_px": 18.0,
+      "color_xy": [
+        212.96,
+        123.51
+      ],
+      "color_err": 8.13,
+      "color_hit": true,
+      "vlm_latency_s": 0.976,
+      "vlm_xy": [
+        208.0,
+        120.0
+      ],
+      "vlm_err": 12.21,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 650, \"y\": 500}"
+    },
+    {
+      "scene": 1,
+      "view": "perturb",
+      "target": "green_sphere",
+      "gt_xy": [
+        183.12,
+        109.12
+      ],
+      "gt_area_px": 236,
+      "hit_px": 18.0,
+      "color_xy": [
+        183.13,
+        107.14
+      ],
+      "color_err": 1.99,
+      "color_hit": true,
+      "vlm_latency_s": 0.968,
+      "vlm_xy": [
+        160.0,
+        120.0
+      ],
+      "vlm_err": 25.55,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 500, \"y\": 500}"
+    },
+    {
+      "scene": 1,
+      "view": "perturb",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        205.3,
+        118.79
+      ],
+      "gt_area_px": 381,
+      "hit_px": 18.0,
+      "color_xy": [
+        206.03,
+        113.11
+      ],
+      "color_err": 5.73,
+      "color_hit": true,
+      "vlm_latency_s": 0.958,
+      "vlm_xy": [
+        192.0,
+        120.0
+      ],
+      "vlm_err": 13.35,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 600, \"y\": 500}"
+    },
+    {
+      "scene": 2,
+      "view": "default",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        179.14,
+        141.76
+      ],
+      "gt_area_px": 652,
+      "hit_px": 18.0,
+      "color_xy": [
+        179.6,
+        133.66
+      ],
+      "color_err": 8.11,
+      "color_hit": true,
+      "vlm_latency_s": 0.966,
+      "vlm_xy": [
+        160.0,
+        120.0
+      ],
+      "vlm_err": 28.98,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 500, \"y\": 500}"
+    },
+    {
+      "scene": 2,
+      "view": "default",
+      "target": "red_cube",
+      "gt_xy": [
+        155.4,
+        124.48
+      ],
+      "gt_area_px": 666,
+      "hit_px": 18.0,
+      "color_xy": [
+        155.46,
+        115.52
+      ],
+      "color_err": 8.96,
+      "color_hit": true,
+      "vlm_latency_s": 0.963,
+      "vlm_xy": [
+        144.0,
+        120.0
+      ],
+      "vlm_err": 12.25,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 450, \"y\": 500}"
+    },
+    {
+      "scene": 2,
+      "view": "perturb",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        169.72,
+        137.81
+      ],
+      "gt_area_px": 464,
+      "hit_px": 18.0,
+      "color_xy": [
+        170.02,
+        130.58
+      ],
+      "color_err": 7.23,
+      "color_hit": true,
+      "vlm_latency_s": 0.959,
+      "vlm_xy": [
+        144.0,
+        132.0
+      ],
+      "vlm_err": 26.37,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 450, \"y\": 550}"
+    },
+    {
+      "scene": 2,
+      "view": "perturb",
+      "target": "red_cube",
+      "gt_xy": [
+        154.11,
+        122.29
+      ],
+      "gt_area_px": 469,
+      "hit_px": 18.0,
+      "color_xy": [
+        154.86,
+        115.1
+      ],
+      "color_err": 7.23,
+      "color_hit": true,
+      "vlm_latency_s": 0.951,
+      "vlm_xy": [
+        120.0,
+        108.0
+      ],
+      "vlm_err": 36.98,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 375, \"y\": 450}"
+    },
+    {
+      "scene": 3,
+      "view": "default",
+      "target": "red_cube",
+      "gt_xy": [
+        162.72,
+        107.07
+      ],
+      "gt_area_px": 549,
+      "hit_px": 18.0,
+      "color_xy": [
+        162.36,
+        98.55
+      ],
+      "color_err": 8.52,
+      "color_hit": true,
+      "vlm_latency_s": 0.969,
+      "vlm_xy": [
+        144.0,
+        108.0
+      ],
+      "vlm_err": 18.74,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 450, \"y\": 450}"
+    },
+    {
+      "scene": 3,
+      "view": "default",
+      "target": "green_sphere",
+      "gt_xy": [
+        188.69,
+        117.8
+      ],
+      "gt_area_px": 342,
+      "hit_px": 18.0,
+      "color_xy": [
+        188.91,
+        114.83
+      ],
+      "color_err": 2.97,
+      "color_hit": true,
+      "vlm_latency_s": 0.963,
+      "vlm_xy": [
+        176.0,
+        120.0
+      ],
+      "vlm_err": 12.88,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 550, \"y\": 500}"
+    },
+    {
+      "scene": 3,
+      "view": "perturb",
+      "target": "red_cube",
+      "gt_xy": [
+        157.42,
+        107.91
+      ],
+      "gt_area_px": 597,
+      "hit_px": 18.0,
+      "color_xy": [
+        156.89,
+        99.28
+      ],
+      "color_err": 8.65,
+      "color_hit": true,
+      "vlm_latency_s": 0.962,
+      "vlm_xy": [
+        144.0,
+        108.0
+      ],
+      "vlm_err": 13.42,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 450, \"y\": 450}"
+    },
+    {
+      "scene": 3,
+      "view": "perturb",
+      "target": "green_sphere",
+      "gt_xy": [
+        186.84,
+        114.18
+      ],
+      "gt_area_px": 305,
+      "hit_px": 18.0,
+      "color_xy": [
+        184.2,
+        110.83
+      ],
+      "color_err": 4.26,
+      "color_hit": true,
+      "vlm_latency_s": 0.961,
+      "vlm_xy": [
+        176.0,
+        108.0
+      ],
+      "vlm_err": 12.48,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 550, \"y\": 450}"
+    },
+    {
+      "scene": 4,
+      "view": "default",
+      "target": "green_sphere",
+      "gt_xy": [
+        122.37,
+        125.95
+      ],
+      "gt_area_px": 372,
+      "hit_px": 18.0,
+      "color_xy": [
+        122.08,
+        123.01
+      ],
+      "color_err": 2.96,
+      "color_hit": true,
+      "vlm_latency_s": 0.967,
+      "vlm_xy": [
+        96.0,
+        120.0
+      ],
+      "vlm_err": 27.03,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 300, \"y\": 500}"
+    },
+    {
+      "scene": 4,
+      "view": "default",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        196.17,
+        129.85
+      ],
+      "gt_area_px": 582,
+      "hit_px": 18.0,
+      "color_xy": [
+        196.93,
+        121.9
+      ],
+      "color_err": 7.99,
+      "color_hit": true,
+      "vlm_latency_s": 0.957,
+      "vlm_xy": [
+        192.0,
+        120.0
+      ],
+      "vlm_err": 10.7,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 600, \"y\": 500}"
+    },
+    {
+      "scene": 4,
+      "view": "perturb",
+      "target": "green_sphere",
+      "gt_xy": [
+        132.9,
+        127.48
+      ],
+      "gt_area_px": 271,
+      "hit_px": 18.0,
+      "color_xy": [
+        132.91,
+        132.31
+      ],
+      "color_err": 4.83,
+      "color_hit": true,
+      "vlm_latency_s": 0.959,
+      "vlm_xy": [
+        112.0,
+        108.0
+      ],
+      "vlm_err": 28.58,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 350, \"y\": 450}"
+    },
+    {
+      "scene": 4,
+      "view": "perturb",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        192.32,
+        121.37
+      ],
+      "gt_area_px": 353,
+      "hit_px": 18.0,
+      "color_xy": [
+        192.76,
+        114.42
+      ],
+      "color_err": 6.96,
+      "color_hit": true,
+      "vlm_latency_s": 0.959,
+      "vlm_xy": [
+        192.0,
+        120.0
+      ],
+      "vlm_err": 1.41,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 600, \"y\": 500}"
+    },
+    {
+      "scene": 5,
+      "view": "default",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        189.15,
+        121.5
+      ],
+      "gt_area_px": 532,
+      "hit_px": 18.0,
+      "color_xy": [
+        189.64,
+        114.02
+      ],
+      "color_err": 7.5,
+      "color_hit": true,
+      "vlm_latency_s": 0.974,
+      "vlm_xy": [
+        160.0,
+        120.0
+      ],
+      "vlm_err": 29.19,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 500, \"y\": 500}"
+    },
+    {
+      "scene": 5,
+      "view": "default",
+      "target": "red_cube",
+      "gt_xy": [
+        150.77,
+        112.03
+      ],
+      "gt_area_px": 585,
+      "hit_px": 18.0,
+      "color_xy": [
+        150.59,
+        103.51
+      ],
+      "color_err": 8.52,
+      "color_hit": true,
+      "vlm_latency_s": 0.91,
+      "vlm_xy": [
+        112.0,
+        108.0
+      ],
+      "vlm_err": 38.98,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 350, \"y\": 450}"
+    },
+    {
+      "scene": 5,
+      "view": "perturb",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        189.82,
+        115.42
+      ],
+      "gt_area_px": 580,
+      "hit_px": 18.0,
+      "color_xy": [
+        190.48,
+        106.88
+      ],
+      "color_err": 8.57,
+      "color_hit": true,
+      "vlm_latency_s": 0.854,
+      "vlm_xy": [
+        160.0,
+        96.0
+      ],
+      "vlm_err": 35.59,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 500, \"y\": 400}"
+    },
+    {
+      "scene": 5,
+      "view": "perturb",
+      "target": "red_cube",
+      "gt_xy": [
+        144.77,
+        114.72
+      ],
+      "gt_area_px": 817,
+      "hit_px": 18.0,
+      "color_xy": [
+        144.24,
+        104.96
+      ],
+      "color_err": 9.77,
+      "color_hit": true,
+      "vlm_latency_s": 0.835,
+      "vlm_xy": [
+        112.0,
+        120.0
+      ],
+      "vlm_err": 33.19,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 350, \"y\": 500}"
+    },
+    {
+      "scene": 6,
+      "view": "default",
+      "target": "red_cube",
+      "gt_xy": [
+        115.58,
+        118.99
+      ],
+      "gt_area_px": 691,
+      "hit_px": 18.0,
+      "color_xy": [
+        115.09,
+        110.17
+      ],
+      "color_err": 8.84,
+      "color_hit": true,
+      "vlm_latency_s": 0.969,
+      "vlm_xy": [
+        80.0,
+        96.0
+      ],
+      "vlm_err": 42.36,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 250, \"y\": 400}"
+    },
+    {
+      "scene": 6,
+      "view": "default",
+      "target": "green_sphere",
+      "gt_xy": [
+        181.47,
+        121.12
+      ],
+      "gt_area_px": 355,
+      "hit_px": 18.0,
+      "color_xy": [
+        181.06,
+        118.07
+      ],
+      "color_err": 3.08,
+      "color_hit": true,
+      "vlm_latency_s": 0.867,
+      "vlm_xy": [
+        176.0,
+        120.0
+      ],
+      "vlm_err": 5.59,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 550, \"y\": 500}"
+    },
+    {
+      "scene": 6,
+      "view": "perturb",
+      "target": "red_cube",
+      "gt_xy": [
+        124.57,
+        112.63
+      ],
+      "gt_area_px": 569,
+      "hit_px": 18.0,
+      "color_xy": [
+        124.58,
+        104.68
+      ],
+      "color_err": 7.95,
+      "color_hit": true,
+      "vlm_latency_s": 0.812,
+      "vlm_xy": [
+        96.0,
+        72.0
+      ],
+      "vlm_err": 49.66,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 300, \"y\": 300}"
+    },
+    {
+      "scene": 6,
+      "view": "perturb",
+      "target": "green_sphere",
+      "gt_xy": [
+        177.35,
+        124.21
+      ],
+      "gt_area_px": 325,
+      "hit_px": 18.0,
+      "color_xy": [
+        186.02,
+        121.84
+      ],
+      "color_err": 8.99,
+      "color_hit": true,
+      "vlm_latency_s": 0.807,
+      "vlm_xy": [
+        192.0,
+        120.0
+      ],
+      "vlm_err": 15.24,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 600, \"y\": 500}"
+    },
+    {
+      "scene": 7,
+      "view": "default",
+      "target": "green_sphere",
+      "gt_xy": [
+        193.76,
+        122.03
+      ],
+      "gt_area_px": 356,
+      "hit_px": 18.0,
+      "color_xy": [
+        193.48,
+        118.96
+      ],
+      "color_err": 3.08,
+      "color_hit": true,
+      "vlm_latency_s": 0.912,
+      "vlm_xy": [
+        192.0,
+        120.0
+      ],
+      "vlm_err": 2.68,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 600, \"y\": 500}"
+    },
+    {
+      "scene": 7,
+      "view": "default",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        151.27,
+        113.79
+      ],
+      "gt_area_px": 474,
+      "hit_px": 18.0,
+      "color_xy": [
+        150.89,
+        106.62
+      ],
+      "color_err": 7.18,
+      "color_hit": true,
+      "vlm_latency_s": 0.938,
+      "vlm_xy": [
+        144.0,
+        108.0
+      ],
+      "vlm_err": 9.3,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 450, \"y\": 450}"
+    },
+    {
+      "scene": 7,
+      "view": "perturb",
+      "target": "green_sphere",
+      "gt_xy": [
+        191.33,
+        126.43
+      ],
+      "gt_area_px": 327,
+      "hit_px": 18.0,
+      "color_xy": [
+        191.41,
+        124.31
+      ],
+      "color_err": 2.12,
+      "color_hit": true,
+      "vlm_latency_s": 0.965,
+      "vlm_xy": [
+        176.0,
+        120.0
+      ],
+      "vlm_err": 16.63,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 550, \"y\": 500}"
+    },
+    {
+      "scene": 7,
+      "view": "perturb",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        153.05,
+        112.06
+      ],
+      "gt_area_px": 435,
+      "hit_px": 18.0,
+      "color_xy": [
+        152.97,
+        106.03
+      ],
+      "color_err": 6.03,
+      "color_hit": true,
+      "vlm_latency_s": 0.815,
+      "vlm_xy": [
+        144.0,
+        108.0
+      ],
+      "vlm_err": 9.92,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 450, \"y\": 450}"
+    },
+    {
+      "scene": 8,
+      "view": "default",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        193.76,
+        104.85
+      ],
+      "gt_area_px": 442,
+      "hit_px": 18.0,
+      "color_xy": [
+        194.49,
+        97.81
+      ],
+      "color_err": 7.08,
+      "color_hit": true,
+      "vlm_latency_s": 0.819,
+      "vlm_xy": [
+        192.0,
+        96.0
+      ],
+      "vlm_err": 9.03,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 600, \"y\": 400}"
+    },
+    {
+      "scene": 8,
+      "view": "default",
+      "target": "red_cube",
+      "gt_xy": [
+        143.07,
+        106.67
+      ],
+      "gt_area_px": 454,
+      "hit_px": 18.0,
+      "color_xy": [
+        142.19,
+        100.54
+      ],
+      "color_err": 6.19,
+      "color_hit": true,
+      "vlm_latency_s": 0.805,
+      "vlm_xy": [
+        120.0,
+        108.0
+      ],
+      "vlm_err": 23.11,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 375, \"y\": 450}"
+    },
+    {
+      "scene": 8,
+      "view": "perturb",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        190.1,
+        107.42
+      ],
+      "gt_area_px": 342,
+      "hit_px": 18.0,
+      "color_xy": [
+        190.32,
+        101.0
+      ],
+      "color_err": 6.43,
+      "color_hit": true,
+      "vlm_latency_s": 0.85,
+      "vlm_xy": [
+        192.0,
+        96.0
+      ],
+      "vlm_err": 11.58,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 600, \"y\": 400}"
+    },
+    {
+      "scene": 8,
+      "view": "perturb",
+      "target": "red_cube",
+      "gt_xy": [
+        144.93,
+        108.38
+      ],
+      "gt_area_px": 350,
+      "hit_px": 18.0,
+      "color_xy": [
+        144.11,
+        103.08
+      ],
+      "color_err": 5.36,
+      "color_hit": true,
+      "vlm_latency_s": 0.957,
+      "vlm_xy": [
+        120.0,
+        108.0
+      ],
+      "vlm_err": 24.93,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 375, \"y\": 450}"
+    },
+    {
+      "scene": 9,
+      "view": "default",
+      "target": "red_cube",
+      "gt_xy": [
+        120.87,
+        129.98
+      ],
+      "gt_area_px": 756,
+      "hit_px": 18.0,
+      "color_xy": [
+        120.24,
+        120.57
+      ],
+      "color_err": 9.44,
+      "color_hit": true,
+      "vlm_latency_s": 0.856,
+      "vlm_xy": [
+        96.0,
+        120.0
+      ],
+      "vlm_err": 26.8,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 300, \"y\": 500}"
+    },
+    {
+      "scene": 9,
+      "view": "default",
+      "target": "green_sphere",
+      "gt_xy": [
+        209.65,
+        119.4
+      ],
+      "gt_area_px": 346,
+      "hit_px": 18.0,
+      "color_xy": [
+        208.8,
+        116.46
+      ],
+      "color_err": 3.06,
+      "color_hit": true,
+      "vlm_latency_s": 0.869,
+      "vlm_xy": [
+        224.0,
+        120.0
+      ],
+      "vlm_err": 14.36,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 700, \"y\": 500}"
+    },
+    {
+      "scene": 9,
+      "view": "perturb",
+      "target": "red_cube",
+      "gt_xy": [
+        124.55,
+        126.75
+      ],
+      "gt_area_px": 587,
+      "hit_px": 18.0,
+      "color_xy": [
+        123.86,
+        119.93
+      ],
+      "color_err": 6.85,
+      "color_hit": true,
+      "vlm_latency_s": 0.964,
+      "vlm_xy": [
+        112.0,
+        120.0
+      ],
+      "vlm_err": 14.25,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 350, \"y\": 500}"
+    },
+    {
+      "scene": 9,
+      "view": "perturb",
+      "target": "green_sphere",
+      "gt_xy": [
+        203.83,
+        123.74
+      ],
+      "gt_area_px": 279,
+      "hit_px": 18.0,
+      "color_xy": [
+        203.89,
+        121.54
+      ],
+      "color_err": 2.2,
+      "color_hit": true,
+      "vlm_latency_s": 0.96,
+      "vlm_xy": [
+        208.0,
+        132.0
+      ],
+      "vlm_err": 9.25,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 650, \"y\": 550}"
+    },
+    {
+      "scene": 10,
+      "view": "default",
+      "target": "green_sphere",
+      "gt_xy": [
+        177.57,
+        128.8
+      ],
+      "gt_area_px": 384,
+      "hit_px": 18.0,
+      "color_xy": [
+        177.1,
+        125.62
+      ],
+      "color_err": 3.22,
+      "color_hit": true,
+      "vlm_latency_s": 0.821,
+      "vlm_xy": [
+        160.0,
+        120.0
+      ],
+      "vlm_err": 19.65,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 500, \"y\": 500}"
+    },
+    {
+      "scene": 10,
+      "view": "default",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        188.32,
+        112.61
+      ],
+      "gt_area_px": 409,
+      "hit_px": 18.0,
+      "color_xy": [
+        187.96,
+        106.43
+      ],
+      "color_err": 6.19,
+      "color_hit": true,
+      "vlm_latency_s": 0.816,
+      "vlm_xy": [
+        176.0,
+        108.0
+      ],
+      "vlm_err": 13.15,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 550, \"y\": 450}"
+    },
+    {
+      "scene": 10,
+      "view": "perturb",
+      "target": "green_sphere",
+      "gt_xy": [
+        171.48,
+        129.97
+      ],
+      "gt_area_px": 269,
+      "hit_px": 18.0,
+      "color_xy": [
+        171.35,
+        127.54
+      ],
+      "color_err": 2.43,
+      "color_hit": true,
+      "vlm_latency_s": 0.961,
+      "vlm_xy": [
+        144.0,
+        108.0
+      ],
+      "vlm_err": 35.19,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 450, \"y\": 450}"
+    },
+    {
+      "scene": 10,
+      "view": "perturb",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        184.86,
+        116.65
+      ],
+      "gt_area_px": 346,
+      "hit_px": 18.0,
+      "color_xy": [
+        185.02,
+        110.82
+      ],
+      "color_err": 5.83,
+      "color_hit": true,
+      "vlm_latency_s": 0.923,
+      "vlm_xy": [
+        160.0,
+        120.0
+      ],
+      "vlm_err": 25.08,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 500, \"y\": 500}"
+    },
+    {
+      "scene": 11,
+      "view": "default",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        117.08,
+        106.69
+      ],
+      "gt_area_px": 448,
+      "hit_px": 18.0,
+      "color_xy": [
+        116.55,
+        99.64
+      ],
+      "color_err": 7.06,
+      "color_hit": true,
+      "vlm_latency_s": 0.829,
+      "vlm_xy": [
+        80.0,
+        96.0
+      ],
+      "vlm_err": 38.59,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 250, \"y\": 400}"
+    },
+    {
+      "scene": 11,
+      "view": "default",
+      "target": "red_cube",
+      "gt_xy": [
+        134.17,
+        133.51
+      ],
+      "gt_area_px": 767,
+      "hit_px": 18.0,
+      "color_xy": [
+        133.91,
+        124.09
+      ],
+      "color_err": 9.42,
+      "color_hit": true,
+      "vlm_latency_s": 0.927,
+      "vlm_xy": [
+        112.0,
+        144.0
+      ],
+      "vlm_err": 24.53,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 350, \"y\": 600}"
+    },
+    {
+      "scene": 11,
+      "view": "perturb",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        131.84,
+        96.83
+      ],
+      "gt_area_px": 366,
+      "hit_px": 18.0,
+      "color_xy": [
+        131.45,
+        91.0
+      ],
+      "color_err": 5.84,
+      "color_hit": true,
+      "vlm_latency_s": 0.959,
+      "vlm_xy": [
+        112.0,
+        96.0
+      ],
+      "vlm_err": 19.86,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 350, \"y\": 400}"
+    },
+    {
+      "scene": 11,
+      "view": "perturb",
+      "target": "red_cube",
+      "gt_xy": [
+        130.94,
+        127.63
+      ],
+      "gt_area_px": 667,
+      "hit_px": 18.0,
+      "color_xy": [
+        130.39,
+        120.63
+      ],
+      "color_err": 7.02,
+      "color_hit": true,
+      "vlm_latency_s": 0.956,
+      "vlm_xy": [
+        112.0,
+        108.0
+      ],
+      "vlm_err": 27.28,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 350, \"y\": 450}"
+    },
+    {
+      "scene": 12,
+      "view": "default",
+      "target": "red_cube",
+      "gt_xy": [
+        135.81,
+        123.47
+      ],
+      "gt_area_px": 691,
+      "hit_px": 18.0,
+      "color_xy": [
+        135.56,
+        114.63
+      ],
+      "color_err": 8.84,
+      "color_hit": true,
+      "vlm_latency_s": 0.93,
+      "vlm_xy": [
+        96.0,
+        120.0
+      ],
+      "vlm_err": 39.96,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 300, \"y\": 500}"
+    },
+    {
+      "scene": 12,
+      "view": "default",
+      "target": "green_sphere",
+      "gt_xy": [
+        160.09,
+        104.02
+      ],
+      "gt_area_px": 293,
+      "hit_px": 18.0,
+      "color_xy": [
+        161.48,
+        100.68
+      ],
+      "color_err": 3.62,
+      "color_hit": true,
+      "vlm_latency_s": 0.884,
+      "vlm_xy": [
+        128.0,
+        96.0
+      ],
+      "vlm_err": 33.07,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 400, \"y\": 400}"
+    },
+    {
+      "scene": 12,
+      "view": "perturb",
+      "target": "red_cube",
+      "gt_xy": [
+        143.55,
+        127.8
+      ],
+      "gt_area_px": 505,
+      "hit_px": 18.0,
+      "color_xy": [
+        143.08,
+        121.63
+      ],
+      "color_err": 6.18,
+      "color_hit": true,
+      "vlm_latency_s": 0.956,
+      "vlm_xy": [
+        112.0,
+        120.0
+      ],
+      "vlm_err": 32.5,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 350, \"y\": 500}"
+    },
+    {
+      "scene": 12,
+      "view": "perturb",
+      "target": "green_sphere",
+      "gt_xy": [
+        151.5,
+        104.54
+      ],
+      "gt_area_px": 207,
+      "hit_px": 18.0,
+      "color_xy": [
+        151.33,
+        102.68
+      ],
+      "color_err": 1.87,
+      "color_hit": true,
+      "vlm_latency_s": 0.961,
+      "vlm_xy": [
+        128.0,
+        96.0
+      ],
+      "vlm_err": 25.0,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 400, \"y\": 400}"
+    },
+    {
+      "scene": 13,
+      "view": "default",
+      "target": "green_sphere",
+      "gt_xy": [
+        176.05,
+        101.43
+      ],
+      "gt_area_px": 277,
+      "hit_px": 18.0,
+      "color_xy": [
+        175.33,
+        98.69
+      ],
+      "color_err": 2.83,
+      "color_hit": true,
+      "vlm_latency_s": 0.972,
+      "vlm_xy": [
+        176.0,
+        108.0
+      ],
+      "vlm_err": 6.57,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 550, \"y\": 450}"
+    },
+    {
+      "scene": 13,
+      "view": "default",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        132.89,
+        136.87
+      ],
+      "gt_area_px": 625,
+      "hit_px": 18.0,
+      "color_xy": [
+        132.54,
+        128.69
+      ],
+      "color_err": 8.19,
+      "color_hit": true,
+      "vlm_latency_s": 0.961,
+      "vlm_xy": [
+        120.0,
+        150.0
+      ],
+      "vlm_err": 18.4,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 375, \"y\": 625}"
+    },
+    {
+      "scene": 13,
+      "view": "perturb",
+      "target": "green_sphere",
+      "gt_xy": [
+        187.73,
+        108.87
+      ],
+      "gt_area_px": 230,
+      "hit_px": 18.0,
+      "color_xy": [
+        189.86,
+        106.27
+      ],
+      "color_err": 3.37,
+      "color_hit": true,
+      "vlm_latency_s": 0.896,
+      "vlm_xy": [
+        192.0,
+        96.0
+      ],
+      "vlm_err": 13.56,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 600, \"y\": 400}"
+    },
+    {
+      "scene": 13,
+      "view": "perturb",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        127.36,
+        126.66
+      ],
+      "gt_area_px": 416,
+      "hit_px": 18.0,
+      "color_xy": [
+        126.87,
+        119.77
+      ],
+      "color_err": 6.91,
+      "color_hit": true,
+      "vlm_latency_s": 0.834,
+      "vlm_xy": [
+        96.0,
+        96.0
+      ],
+      "vlm_err": 43.86,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 300, \"y\": 400}"
+    },
+    {
+      "scene": 14,
+      "view": "default",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        109.75,
+        138.41
+      ],
+      "gt_area_px": 630,
+      "hit_px": 18.0,
+      "color_xy": [
+        108.9,
+        130.69
+      ],
+      "color_err": 7.77,
+      "color_hit": true,
+      "vlm_latency_s": 0.968,
+      "vlm_xy": [
+        96.0,
+        144.0
+      ],
+      "vlm_err": 14.84,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 300, \"y\": 600}"
+    },
+    {
+      "scene": 14,
+      "view": "default",
+      "target": "red_cube",
+      "gt_xy": [
+        120.95,
+        113.29
+      ],
+      "gt_area_px": 599,
+      "hit_px": 18.0,
+      "color_xy": [
+        119.89,
+        105.57
+      ],
+      "color_err": 7.8,
+      "color_hit": true,
+      "vlm_latency_s": 0.964,
+      "vlm_xy": [
+        96.0,
+        96.0
+      ],
+      "vlm_err": 30.36,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 300, \"y\": 400}"
+    },
+    {
+      "scene": 14,
+      "view": "perturb",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        106.6,
+        134.23
+      ],
+      "gt_area_px": 652,
+      "hit_px": 18.0,
+      "color_xy": [
+        105.64,
+        125.69
+      ],
+      "color_err": 8.59,
+      "color_hit": true,
+      "vlm_latency_s": 0.961,
+      "vlm_xy": [
+        80.0,
+        144.0
+      ],
+      "vlm_err": 28.34,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 250, \"y\": 600}"
+    },
+    {
+      "scene": 14,
+      "view": "perturb",
+      "target": "red_cube",
+      "gt_xy": [
+        121.39,
+        112.54
+      ],
+      "gt_area_px": 593,
+      "hit_px": 18.0,
+      "color_xy": [
+        120.35,
+        104.38
+      ],
+      "color_err": 8.23,
+      "color_hit": true,
+      "vlm_latency_s": 0.956,
+      "vlm_xy": [
+        96.0,
+        96.0
+      ],
+      "vlm_err": 30.3,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 300, \"y\": 400}"
+    },
+    {
+      "scene": 15,
+      "view": "default",
+      "target": "red_cube",
+      "gt_xy": [
+        134.93,
+        133.03
+      ],
+      "gt_area_px": 741,
+      "hit_px": 18.0,
+      "color_xy": [
+        134.78,
+        123.56
+      ],
+      "color_err": 9.47,
+      "color_hit": true,
+      "vlm_latency_s": 0.819,
+      "vlm_xy": [
+        112.0,
+        144.0
+      ],
+      "vlm_err": 25.42,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 350, \"y\": 600}"
+    },
+    {
+      "scene": 15,
+      "view": "default",
+      "target": "green_sphere",
+      "gt_xy": [
+        170.15,
+        104.06
+      ],
+      "gt_area_px": 287,
+      "hit_px": 18.0,
+      "color_xy": [
+        165.93,
+        100.22
+      ],
+      "color_err": 5.7,
+      "color_hit": true,
+      "vlm_latency_s": 0.947,
+      "vlm_xy": [
+        160.0,
+        120.0
+      ],
+      "vlm_err": 18.9,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 500, \"y\": 500}"
+    },
+    {
+      "scene": 15,
+      "view": "perturb",
+      "target": "red_cube",
+      "gt_xy": [
+        128.8,
+        127.62
+      ],
+      "gt_area_px": 823,
+      "hit_px": 18.0,
+      "color_xy": [
+        128.56,
+        117.94
+      ],
+      "color_err": 9.69,
+      "color_hit": true,
+      "vlm_latency_s": 0.953,
+      "vlm_xy": [
+        96.0,
+        96.0
+      ],
+      "vlm_err": 45.56,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 300, \"y\": 400}"
+    },
+    {
+      "scene": 15,
+      "view": "perturb",
+      "target": "green_sphere",
+      "gt_xy": [
+        179.58,
+        107.19
+      ],
+      "gt_area_px": 297,
+      "hit_px": 18.0,
+      "color_xy": [
+        181.86,
+        103.85
+      ],
+      "color_err": 4.04,
+      "color_hit": true,
+      "vlm_latency_s": 0.935,
+      "vlm_xy": [
+        192.0,
+        96.0
+      ],
+      "vlm_err": 16.72,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 600, \"y\": 400}"
+    },
+    {
+      "scene": 16,
+      "view": "default",
+      "target": "green_sphere",
+      "gt_xy": [
+        192.65,
+        122.17
+      ],
+      "gt_area_px": 356,
+      "hit_px": 18.0,
+      "color_xy": [
+        191.9,
+        118.94
+      ],
+      "color_err": 3.32,
+      "color_hit": true,
+      "vlm_latency_s": 0.832,
+      "vlm_xy": [
+        192.0,
+        120.0
+      ],
+      "vlm_err": 2.26,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 600, \"y\": 500}"
+    },
+    {
+      "scene": 16,
+      "view": "default",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        134.97,
+        104.57
+      ],
+      "gt_area_px": 425,
+      "hit_px": 18.0,
+      "color_xy": [
+        134.91,
+        97.43
+      ],
+      "color_err": 7.13,
+      "color_hit": true,
+      "vlm_latency_s": 0.865,
+      "vlm_xy": [
+        120.0,
+        96.0
+      ],
+      "vlm_err": 17.25,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 375, \"y\": 400}"
+    },
+    {
+      "scene": 16,
+      "view": "perturb",
+      "target": "green_sphere",
+      "gt_xy": [
+        188.4,
+        122.36
+      ],
+      "gt_area_px": 270,
+      "hit_px": 18.0,
+      "color_xy": [
+        188.09,
+        119.92
+      ],
+      "color_err": 2.46,
+      "color_hit": true,
+      "vlm_latency_s": 0.813,
+      "vlm_xy": [
+        184.0,
+        120.0
+      ],
+      "vlm_err": 4.99,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 575, \"y\": 500}"
+    },
+    {
+      "scene": 16,
+      "view": "perturb",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        138.01,
+        104.43
+      ],
+      "gt_area_px": 343,
+      "hit_px": 18.0,
+      "color_xy": [
+        137.82,
+        98.36
+      ],
+      "color_err": 6.08,
+      "color_hit": true,
+      "vlm_latency_s": 0.909,
+      "vlm_xy": [
+        120.0,
+        96.0
+      ],
+      "vlm_err": 19.88,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 375, \"y\": 400}"
+    },
+    {
+      "scene": 17,
+      "view": "default",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        119.87,
+        110.1
+      ],
+      "gt_area_px": 396,
+      "hit_px": 18.0,
+      "color_xy": [
+        119.88,
+        104.29
+      ],
+      "color_err": 5.81,
+      "color_hit": true,
+      "vlm_latency_s": 0.966,
+      "vlm_xy": [
+        96.0,
+        96.0
+      ],
+      "vlm_err": 27.72,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 300, \"y\": 400}"
+    },
+    {
+      "scene": 17,
+      "view": "default",
+      "target": "red_cube",
+      "gt_xy": [
+        130.51,
+        132.91
+      ],
+      "gt_area_px": 776,
+      "hit_px": 18.0,
+      "color_xy": [
+        130.19,
+        123.58
+      ],
+      "color_err": 9.34,
+      "color_hit": true,
+      "vlm_latency_s": 0.866,
+      "vlm_xy": [
+        112.0,
+        132.0
+      ],
+      "vlm_err": 18.53,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 350, \"y\": 550}"
+    },
+    {
+      "scene": 17,
+      "view": "perturb",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        111.45,
+        112.57
+      ],
+      "gt_area_px": 565,
+      "hit_px": 18.0,
+      "color_xy": [
+        111.37,
+        105.13
+      ],
+      "color_err": 7.43,
+      "color_hit": true,
+      "vlm_latency_s": 0.813,
+      "vlm_xy": [
+        96.0,
+        108.0
+      ],
+      "vlm_err": 16.11,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 300, \"y\": 450}"
+    },
+    {
+      "scene": 17,
+      "view": "perturb",
+      "target": "red_cube",
+      "gt_xy": [
+        129.49,
+        137.25
+      ],
+      "gt_area_px": 1031,
+      "hit_px": 18.0,
+      "color_xy": [
+        129.06,
+        126.03
+      ],
+      "color_err": 11.23,
+      "color_hit": true,
+      "vlm_latency_s": 0.869,
+      "vlm_xy": [
+        120.0,
+        150.0
+      ],
+      "vlm_err": 15.89,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 375, \"y\": 625}"
+    },
+    {
+      "scene": 18,
+      "view": "default",
+      "target": "red_cube",
+      "gt_xy": [
+        207.53,
+        136.3
+      ],
+      "gt_area_px": 847,
+      "hit_px": 18.0,
+      "color_xy": [
+        207.94,
+        126.57
+      ],
+      "color_err": 9.74,
+      "color_hit": true,
+      "vlm_latency_s": 0.963,
+      "vlm_xy": [
+        208.0,
+        132.0
+      ],
+      "vlm_err": 4.33,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 650, \"y\": 550}"
+    },
+    {
+      "scene": 18,
+      "view": "default",
+      "target": "green_sphere",
+      "gt_xy": [
+        159.03,
+        141.65
+      ],
+      "gt_area_px": 446,
+      "hit_px": 18.0,
+      "color_xy": [
+        156.48,
+        136.54
+      ],
+      "color_err": 5.71,
+      "color_hit": true,
+      "vlm_latency_s": 0.958,
+      "vlm_xy": [
+        120.0,
+        120.0
+      ],
+      "vlm_err": 44.63,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 375, \"y\": 500}"
+    },
+    {
+      "scene": 18,
+      "view": "perturb",
+      "target": "red_cube",
+      "gt_xy": [
+        213.55,
+        127.78
+      ],
+      "gt_area_px": 866,
+      "hit_px": 18.0,
+      "color_xy": [
+        214.43,
+        119.24
+      ],
+      "color_err": 8.58,
+      "color_hit": true,
+      "vlm_latency_s": 0.816,
+      "vlm_xy": [
+        224.0,
+        120.0
+      ],
+      "vlm_err": 13.03,
+      "vlm_hit": true,
+      "vlm_raw": "{\"x\": 700, \"y\": 500}"
+    },
+    {
+      "scene": 18,
+      "view": "perturb",
+      "target": "green_sphere",
+      "gt_xy": [
+        174.43,
+        144.22
+      ],
+      "gt_area_px": 449,
+      "hit_px": 18.0,
+      "color_xy": [
+        174.48,
+        141.17
+      ],
+      "color_err": 3.05,
+      "color_hit": true,
+      "vlm_latency_s": 0.809,
+      "vlm_xy": [
+        144.0,
+        144.0
+      ],
+      "vlm_err": 30.43,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 450, \"y\": 600}"
+    },
+    {
+      "scene": 19,
+      "view": "default",
+      "target": "green_sphere",
+      "gt_xy": [
+        138.48,
+        113.06
+      ],
+      "gt_area_px": 322,
+      "hit_px": 18.0,
+      "color_xy": [
+        137.78,
+        110.06
+      ],
+      "color_err": 3.08,
+      "color_hit": true,
+      "vlm_latency_s": 0.857,
+      "vlm_xy": [
+        120.0,
+        108.0
+      ],
+      "vlm_err": 19.16,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 375, \"y\": 450}"
+    },
+    {
+      "scene": 19,
+      "view": "default",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        118.27,
+        104.13
+      ],
+      "gt_area_px": 429,
+      "hit_px": 18.0,
+      "color_xy": [
+        117.69,
+        97.28
+      ],
+      "color_err": 6.87,
+      "color_hit": true,
+      "vlm_latency_s": 0.96,
+      "vlm_xy": [
+        80.0,
+        96.0
+      ],
+      "vlm_err": 39.13,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 250, \"y\": 400}"
+    },
+    {
+      "scene": 19,
+      "view": "perturb",
+      "target": "green_sphere",
+      "gt_xy": [
+        139.88,
+        112.01
+      ],
+      "gt_area_px": 383,
+      "hit_px": 18.0,
+      "color_xy": [
+        140.67,
+        107.58
+      ],
+      "color_err": 4.5,
+      "color_hit": true,
+      "vlm_latency_s": 0.94,
+      "vlm_xy": [
+        128.0,
+        96.0
+      ],
+      "vlm_err": 19.94,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 400, \"y\": 400}"
+    },
+    {
+      "scene": 19,
+      "view": "perturb",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        122.55,
+        102.61
+      ],
+      "gt_area_px": 427,
+      "hit_px": 18.0,
+      "color_xy": [
+        122.85,
+        94.67
+      ],
+      "color_err": 7.94,
+      "color_hit": true,
+      "vlm_latency_s": 0.811,
+      "vlm_xy": [
+        80.0,
+        84.0
+      ],
+      "vlm_err": 46.44,
+      "vlm_hit": false,
+      "vlm_raw": "{\"x\": 250, \"y\": 350}"
+    }
+  ]
+}

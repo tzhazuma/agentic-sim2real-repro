@@ -1,0 +1,17 @@
+{"example": "examples/00_getting_started/00_hello_world.py", "device": "cuda", "ok": true, "rc": 0, "elapsed_s": 10.1381132658571}
+{"example": "examples/00_getting_started/01_core_concepts.py", "device": "cuda", "ok": true, "rc": 0, "elapsed_s": 41.075337540823966}
+{"example": "examples/01_cloth/00_towel.py", "device": "cuda", "ok": false, "rc": "timeout", "elapsed_s": 75.26996638299897}
+{"example": "examples/02_soft/00_sponge.py", "device": "cuda", "ok": true, "rc": 0, "elapsed_s": 42.12858211901039}
+{"example": "examples/03_materials/00_rope.py", "device": "cuda", "ok": false, "rc": "timeout", "elapsed_s": 75.26207902096212}
+{"example": "examples/03_materials/05_paper.py", "device": "cuda", "ok": true, "rc": 0, "elapsed_s": 59.318961470387876}
+{"example": "examples/03_materials/10_cutting.py", "device": "cuda", "ok": true, "rc": 0, "elapsed_s": 31.43401269009337}
+{"example": "examples/03_materials/11_granular.py", "device": "cuda", "ok": true, "rc": 0, "elapsed_s": 65.12452322803438}
+{"example": "examples/03_materials/12_liquid.py", "device": "cuda", "ok": true, "rc": 0, "elapsed_s": 17.548343575093895}
+{"example": "examples/03_materials/13_dough.py", "device": "cuda", "ok": true, "rc": 0, "elapsed_s": 19.92656617704779}
+{"example": "examples/03_materials/14_water.py", "device": "cuda", "ok": false, "rc": 1, "elapsed_s": 9.159192186780274}
+{"example": "examples/04_extending/00_add_a_robot.py", "device": "cuda", "ok": true, "rc": 0, "elapsed_s": 10.345660011284053}
+{"example": "examples/04_extending/02_suction.py", "device": "cuda", "ok": true, "rc": 0, "elapsed_s": 71.1701780911535}
+{"example": "examples/06_tasks/02_episodes.py", "device": "cuda", "ok": true, "rc": 0, "elapsed_s": 12.300728262867779}
+{"example": "examples/07_policies/03_many_worlds.py", "device": "cuda", "ok": false, "rc": 1, "elapsed_s": 13.876490619964898}
+{"example": "examples/08_demos/wipe_the_bar/wipe_the_bar.py", "device": "cuda", "ok": false, "rc": 1, "elapsed_s": 0.056605447083711624}
+WROTE /dev/shm/tangzh_rss/deep_out/examples_cuda.json

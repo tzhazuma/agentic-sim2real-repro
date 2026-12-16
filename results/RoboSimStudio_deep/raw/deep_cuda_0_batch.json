@@ -1,0 +1,168 @@
+{
+  "device": "cuda:0",
+  "part": "batch",
+  "started_at": "2026-12-16 12:04:46",
+  "errors": [],
+  "batch": {
+    "device": "cuda:0",
+    "batch": [
+      {
+        "num_worlds": 1,
+        "boxes_per_world": 1,
+        "steps": 2,
+        "warp_mempool_before_mib": 0.0,
+        "smi_used_before_mib": 11698,
+        "build_s": 5.080754309892654,
+        "platform": "cuda:0 (asked for) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)",
+        "sim_num_worlds": 1,
+        "warp_mempool_after_build_mib": 0.15978527069091797,
+        "smi_used_after_build_mib": 12290,
+        "run_s": 0.01829893607646227,
+        "run2_s": 0.00409687589854002,
+        "ms_per_step_total": 9.149468038231134,
+        "ms_per_step_per_world": 9.149468038231134,
+        "world_steps_per_s": 109.2959717244206,
+        "world_steps_per_s_second": 488.1768570809598,
+        "sim_time_s": 0.08,
+        "finite": true,
+        "pos_box0_world0": [
+          0.0,
+          0.0,
+          0.024994805455207825
+        ],
+        "warp_mempool_after_run_mib": 0.15978527069091797,
+        "smi_used_after_run_mib": 12334
+      },
+      {
+        "num_worlds": 4,
+        "boxes_per_world": 1,
+        "steps": 2,
+        "warp_mempool_before_mib": 0.15978527069091797,
+        "smi_used_before_mib": 12334,
+        "build_s": 1.952261642087251,
+        "platform": "cuda:0 (asked for) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)",
+        "sim_num_worlds": 4,
+        "warp_mempool_after_build_mib": 0.7780675888061523,
+        "smi_used_after_build_mib": 12334,
+        "run_s": 0.014238390140235424,
+        "run2_s": 0.0041990433819592,
+        "ms_per_step_total": 7.119195070117712,
+        "ms_per_step_per_world": 1.779798767529428,
+        "world_steps_per_s": 561.8612723213191,
+        "world_steps_per_s_second": 1905.1958439799068,
+        "sim_time_s": 0.08,
+        "finite": true,
+        "pos_box0_world0": [
+          0.0,
+          0.0,
+          0.024994805455207825
+        ],
+        "pos_box0_world1": [
+          0.0,
+          0.0,
+          0.02499544247984886
+        ],
+        "warp_mempool_after_run_mib": 0.7780675888061523,
+        "smi_used_after_run_mib": 12344
+      },
+      {
+        "num_worlds": 16,
+        "boxes_per_world": 1,
+        "steps": 2,
+        "warp_mempool_before_mib": 0.7780675888061523,
+        "smi_used_before_mib": 12344,
+        "build_s": 1.5164700322784483,
+        "platform": "cuda:0 (asked for) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)",
+        "sim_num_worlds": 16,
+        "warp_mempool_after_build_mib": 3.2325658798217773,
+        "smi_used_after_build_mib": 12344,
+        "run_s": 0.011703555006533861,
+        "run2_s": 0.004242973867803812,
+        "ms_per_step_total": 5.851777503266931,
+        "ms_per_step_per_world": 0.36573609395418316,
+        "world_steps_per_s": 2734.2119537298745,
+        "world_steps_per_s_second": 7541.880057951756,
+        "sim_time_s": 0.08,
+        "finite": true,
+        "pos_box0_world0": [
+          0.0,
+          0.0,
+          0.024994805455207825
+        ],
+        "pos_box0_world1": [
+          0.0,
+          0.0,
+          0.02499544247984886
+        ],
+        "warp_mempool_after_run_mib": 3.2325658798217773,
+        "smi_used_after_run_mib": 12344
+      },
+      {
+        "num_worlds": 64,
+        "boxes_per_world": 1,
+        "steps": 2,
+        "warp_mempool_before_mib": 3.2325658798217773,
+        "smi_used_before_mib": 12344,
+        "build_s": 1.4318755478598177,
+        "platform": "cuda:0 (asked for) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)",
+        "sim_num_worlds": 64,
+        "warp_mempool_after_build_mib": 12.45740795135498,
+        "smi_used_after_build_mib": 12344,
+        "run_s": 0.013602837920188904,
+        "run2_s": 0.005390404257923365,
+        "ms_per_step_total": 6.801418960094452,
+        "ms_per_step_per_world": 0.10627217125147581,
+        "world_steps_per_s": 9409.80115700904,
+        "world_steps_per_s_second": 23745.89991313779,
+        "sim_time_s": 0.08,
+        "finite": true,
+        "pos_box0_world0": [
+          0.0,
+          0.0,
+          0.024994805455207825
+        ],
+        "pos_box0_world1": [
+          0.0,
+          0.0,
+          0.02499544247984886
+        ],
+        "warp_mempool_after_run_mib": 12.45740795135498,
+        "smi_used_after_run_mib": 12344
+      },
+      {
+        "num_worlds": 256,
+        "boxes_per_world": 1,
+        "steps": 2,
+        "warp_mempool_before_mib": 12.45740795135498,
+        "smi_used_before_mib": 12344,
+        "build_s": 1.6648615351878107,
+        "platform": "cuda:0 (asked for) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)",
+        "sim_num_worlds": 256,
+        "warp_mempool_after_build_mib": 49.35677623748779,
+        "smi_used_after_build_mib": 12376,
+        "run_s": 0.015006955713033676,
+        "run2_s": 0.005835841875523329,
+        "ms_per_step_total": 7.503477856516838,
+        "ms_per_step_per_world": 0.0293104603770189,
+        "world_steps_per_s": 34117.51255821482,
+        "world_steps_per_s_second": 87733.69993923737,
+        "sim_time_s": 0.08,
+        "finite": true,
+        "pos_box0_world0": [
+          0.0,
+          0.0,
+          0.024994805455207825
+        ],
+        "pos_box0_world1": [
+          0.0,
+          0.0,
+          0.02499544247984886
+        ],
+        "warp_mempool_after_run_mib": 49.35677623748779,
+        "smi_used_after_run_mib": 12376
+      }
+    ],
+    "errors": []
+  },
+  "elapsed_s": 15.12663224618882
+}

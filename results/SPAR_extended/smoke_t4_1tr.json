@@ -1,0 +1,55 @@
+{
+  "benchmark": "libero",
+  "backend": "http",
+  "mode": "fast",
+  "served_name": "spar-9b",
+  "total_episodes": 1,
+  "total_success": 1,
+  "overall_sr_pct": 100.0,
+  "by_suite": {
+    "libero_spatial": {
+      "success": 1,
+      "total": 1,
+      "sr_pct": 100.0
+    }
+  },
+  "total_action_turns": 17,
+  "warm_p50_ms": 4635.94,
+  "overall_mean_ms": 4658.72,
+  "wall_clock_s": 90.0,
+  "episodes": [
+    {
+      "suite": "libero_spatial",
+      "task_id": 4,
+      "trial_id": 0,
+      "instruction": "",
+      "success": true,
+      "done": true,
+      "end_reason": "success",
+      "num_turns": 17,
+      "parse_ok_turns": 17,
+      "executed_steps": 153,
+      "mean_latency_ms": 4658.72,
+      "p50_latency_ms": 4543.59,
+      "turn_latencies_ms": [
+        4209.65,
+        2943.83,
+        3098.97,
+        3076.16,
+        3458.74,
+        4543.59,
+        5049.2,
+        4351.88,
+        4398.91,
+        4389.58,
+        5257.57,
+        5239.31,
+        4728.3,
+        5346.56,
+        6267.46,
+        5824.49,
+        7014.04
+      ]
+    }
+  ]
+}

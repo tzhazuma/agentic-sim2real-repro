@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-16",
+  "host": "149 (user-MD72-HB3-00)",
+  "gpu": {
+    "type": "NVIDIA GeForce RTX 5090 32GB",
+    "driver": "580.95.05",
+    "cuda_driver": "13.0",
+    "used_for_final": "GPU0,1 (TP=2)",
+    "gpu0_co_tenant_mib": 1205,
+    "gpu2_co_tenant_mib": 826,
+    "gpu3_reserved_untouched": true
+  },
+  "stack": {
+    "venv": "/dev/shm/tangzh_roma_149/vllm_env",
+    "vllm": "0.35.0",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.25.1",
+    "accelerate": "1.16.0",
+    "python": "3.12.3",
+    "repo_commit": "4512f8a",
+    "install_index": "https://pypi.tuna.tsinghua.edu.cn/simple"
+  },
+  "weights": {
+    "original_dir": "/dev/shm/tangzh_roma_mnt/models/RoMA-27B",
+    "fixed_dir": "/dev/shm/tangzh_roma_149/models/RoMA-27B_fixed",
+    "total_shards": 20,
+    "original_sha256_ok": 16,
+    "original_sha256_bad": 4,
+    "bad_shards": [
+      "model-00001-of-00020.safetensors",
+      "model-00002-of-00020.safetensors",
+      "model-00003-of-00020.safetensors",
+      "model-00004-of-00020.safetensors"
+    ],
+    "bad_shards_redownloaded_verified": 4,
+    "fixed_sha256_ok": 20,
+    "fixed_sha256_total": 20,
+    "downloaded_shards": [
+      {"name": "model-00001-of-00020.safetensors", "size": 1842957392, "sha256": "4b58858c6713e04b806b99a6fc1874b2739a9b5dc6a37f9697ab3d0dd49a44ef", "seconds": 122.3},
+      {"name": "model-00002-of-00020.safetensors", "size": 2952808408, "sha256": "26bf817bd809285d9009f752fdb6c832c71f15bc0bb290035ed1d5836c7b2062", "seconds": 253.5},
+      {"name": "model-00003-of-00020.safetensors", "size": 2865898736, "sha256": "fffa1dc2b95945f777f04fbb8c2c9e4407025da1cf72ce86f98f17ebf5c201f7", "seconds": 95.6},
+      {"name": "model-00004-of-00020.safetensors", "size": 2980258776, "sha256": "591d84a5b9b25cd2618bfd28965e24412bfac0e861c25ce8d66a06a27fafc8a9", "seconds": 445.1}
+    ]
+  },
+  "tp3_attempt": {
+    "supported": false,
+    "errors": [
+      "AssertionError: 16 is not divisible by 3 (vision attention heads=16)",
+      "with --mm-encoder-tp-mode data: AssertionError: 248320 is not divisible by 3 (vocab_size=248320)"
+    ]
+  },
+  "server": {
+    "port": 18100,
+    "tp": 2,
+    "dtype": "bfloat16",
+    "attention_backend": "TRITON_ATTN",
+    "mm_encoder_attn_backend": "TORCH_SDPA",
+    "reasoning_parser": "qwen3",
+    "enforce_eager": true,
+    "max_num_seqs": 8,
+    "max_model_len": 24576,
+    "gpu_memory_utilization": 0.92,
+    "startup_seconds_approx": 457,
+    "model_loading_seconds_per_worker": 403.95,
+    "weights_per_gpu_gib": 25.6,
+    "gpu_mem_used_serving_mib": {"gpu0": 29785, "gpu1": 28596},
+    "kv_cache_gib": 1.82,
+    "kv_cache_tokens": 28356,
+    "flash_attn_ptx_error_before_workaround": "CUDA error: the provided PTX was compiled with an unsupported toolchain (cudaErrorUnsupportedPtxVersion)",
+    "gdn_prefill_backend": "FlashInfer (auto)"
+  },
+  "smoke": {
+    "simple_prompt": {
+      "http_status": 200,
+      "latency_s": 4.821,
+      "prompt_tokens": 64,
+      "completion_tokens": 56,
+      "reasoning_tokens": 52,
+      "content": "\n\nFour",
+      "reasoning_head": "We need answer user: \"What is 2+2? Answer in one word.\" Need final one word. Answer: 4 or four. One word. Probably \"4\" is one word? Could be \"Four\". Ensure only one word."
+    },
+    "official_client_temp0": {
+      "http_status": 200,
+      "wall_s": 22.168,
+      "reply_chars": 786,
+      "prompt_tokens": 1836,
+      "completion_tokens": 335,
+      "e2e_server_s_approx": 21.94,
+      "tokens_per_s_approx": 15.3,
+      "commands": ["point down", "move 0.5 0.3 -1.3"],
+      "commands_valid": true,
+      "is_json": false,
+      "has_thinking": true,
+      "has_notes": true
+    },
+    "official_client_default_temp03": {
+      "http_status": 200,
+      "prompt_tokens": 1836,
+      "completion_tokens": 448,
+      "e2e_s": 29.661,
+      "ttft_s": 0.2175,
+      "decode_s": 29.445,
+      "tokens_per_s": 15.1,
+      "reply_chars": 993,
+      "commands": ["move -1.6 0.3 0"],
+      "commands_valid": true,
+      "is_json": false,
+      "has_thinking": true,
+      "has_notes": true
+    },
+    "metrics_totals_after_3_requests": {
+      "prompt_tokens_total": 3736,
+      "generation_tokens_total": 839,
+      "request_success_stop": 3
+    }
+  },
+  "pre_fix_degenerate_evidence": {
+    "vllm_bf16_raw_completion": "The capital of France is -> ' is is is is ...'",
+    "hf_transformers_bf16": {
+      "capital": "1ell1l1l1l1l1l1l1l1l1l1l1l1l1l1l1l",
+      "math": "4+++++++++++++++++++++++++++++++"
+    },
+    "sanity_small_qwen_env": {
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "capital": "Paris.",
+      "math": "Two."
+    }
+  },
+  "libero_pro": {
+    "run": false,
+    "reason": "3rdparty/libero_pro missing and robosuite not installed; install requires git clone LIBERO-PRO + HF dataset + robosuite==1.4.1/mujoco/OSMesa + separate py3.10-3.11 env; insufficient disk (~11GB /dev/shm, ~9GB root) and time",
+    "exact_error": "ModuleNotFoundError: No module named 'robosuite'; ls: cannot access '/dev/shm/tangzh_roma_149/repo/3rdparty/libero_pro': No such file or directory",
+    "success_rate": null
+  },
+  "official_reference": {
+    "gpu": "2x H100 80GB, TP=2 (single 80GB also fits TP=1)",
+    "latency": "4.75 s/turn (60 LIBERO-Pro tasks, BS=1)",
+    "libero_pro_overall": "56.07% (3000 rollouts)"
+  },
+  "cleanup": {
+    "vllm_killed": true,
+    "gpu_after": {"gpu0_mib": 1205, "gpu1_mib": 15, "gpu2_mib": 826, "gpu3_mib": 15},
+    "restart_model_dir": "/dev/shm/tangzh_roma_149/models/RoMA-27B_fixed",
+    "runs_left": ["/dev/shm/tangzh_roma_149/vllm_env", "/dev/shm/tangzh_roma_149/repo", "/dev/shm/tangzh_roma_149/logs", "/dev/shm/tangzh_roma_149/work"]
+  }
+}

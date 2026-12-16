@@ -1,0 +1,66 @@
+2026-12-16 12:39:06,757 [INFO] gap.envs.libero_env: Creating env: libero_object_all_variance task=0 (motion=closed_loop)
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+2026-12-16 12:39:06,916 [WARNING] robosuite_logs: No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+2026-12-16 12:39:06,916 [WARNING] robosuite_logs: It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /dev/shm/tangzh_other_official/gap/third_party/robosuite/robosuite/scripts/setup_macros.py (__init__.py:9)
+2026-12-16 12:39:06,916 [WARNING] robosuite_logs: To setup, run: python /dev/shm/tangzh_other_official/gap/third_party/robosuite/robosuite/scripts/setup_macros.py
+2026-12-16 12:39:07,027 [INFO] OpenGL.acceleratesupport: No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+2026-12-16 12:39:13,529 [INFO] gap.connector.sim: sim connector: env=libero key=libero suite=libero_object_all_variance task=0 render=False
+2026-12-16 12:39:13,975 [INFO] gap.runtime.tool_bundle_manager: [tool-bundle:curobo] booting
+2026-12-16 12:39:13,976 [INFO] gap_core.rpc.client: [tool-bundle:curobo] spawning: uv run --project /dev/shm/tangzh_other_official/open-robot-skills/tools/curobo -- python -m gap_core.rpc.server --bundle curobo
+2026-12-16 12:39:14,460 [INFO] gap.runtime.tool_bundle_manager: [tool-bundle:curobo] 11 tools registered
+2026-12-16 12:39:14,460 [INFO] gap.runtime.tool_bundle_manager: [tool-bundle:geometry] booting
+2026-12-16 12:39:14,460 [INFO] gap_core.rpc.client: [tool-bundle:geometry] spawning: uv run --project /dev/shm/tangzh_other_official/open-robot-skills/tools/geometry -- python -m gap_core.rpc.server --bundle geometry
+2026-12-16 12:39:14,899 [INFO] gap.runtime.tool_bundle_manager: [tool-bundle:geometry] 22 tools registered
+2026-12-16 12:39:14,899 [INFO] gap.runtime.tool_bundle_manager: [tool-bundle:grounding-dino] booting
+2026-12-16 12:39:14,899 [INFO] gap_core.rpc.client: [tool-bundle:grounding-dino] spawning: uv run --project /dev/shm/tangzh_other_official/open-robot-skills/tools/grounding-dino -- python -m gap_core.rpc.server --bundle grounding-dino
+2026-12-16 12:39:15,318 [INFO] gap.runtime.tool_bundle_manager: [tool-bundle:grounding-dino] 1 tools registered
+2026-12-16 12:39:15,318 [INFO] gap.runtime.tool_bundle_manager: [tool-bundle:sam3] booting
+2026-12-16 12:39:15,318 [INFO] gap_core.rpc.client: [tool-bundle:sam3] spawning: uv run --project /dev/shm/tangzh_other_official/open-robot-skills/tools/sam3 -- python -m gap_core.rpc.server --bundle sam3
+2026-12-16 12:39:15,761 [INFO] gap.runtime.tool_bundle_manager: [tool-bundle:sam3] 6 tools registered
+2026-12-16 12:39:15,761 [INFO] gap.runtime.tool_bundle_manager: [tool-bundle:vlm] booting
+2026-12-16 12:39:15,761 [INFO] gap_core.rpc.client: [tool-bundle:vlm] spawning: uv run --project /dev/shm/tangzh_other_official/open-robot-skills/tools/vlm -- python -m gap_core.rpc.server --bundle vlm
+2026-12-16 12:39:16,325 [INFO] gap.runtime.tool_bundle_manager: [tool-bundle:vlm] 2 tools registered
+2026-12-16 12:39:16,358 [INFO] gap.runtime.executor: --- Subgraph 'target_sg' ---
+2026-12-16 12:39:16,359 [INFO] gap.runtime.nodes: [target_sg.observe] invoking tool robot.get_observation
+2026-12-16 12:39:16,371 [INFO] gap.runtime.nodes: [target_sg.observe] tool robot.get_observation completed
+2026-12-16 12:39:17,051 [INFO] gap.runtime.nodes: [target_sg.perceive] running script scripts/target/perceive_dino_vlm.py
+2026-12-16 12:39:17,074 [INFO] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: perceiving-objects cache MISS key=0143993d75d7
+Loading weights:   0%|          | 0/1182 [00:00<?, ?it/s]Loading weights:  21%|██        | 244/1182 [00:00<00:00, 2432.60it/s]Loading weights:  44%|████▍     | 519/1182 [00:00<00:00, 2617.81it/s]Loading weights:  69%|██████▉   | 820/1182 [00:00<00:00, 2796.35it/s]Loading weights:  94%|█████████▍| 1116/1182 [00:00<00:00, 2833.93it/s]Loading weights: 100%|██████████| 1182/1182 [00:00<00:00, 2792.00it/s]
+/dev/shm/tangzh_other_official/open-robot-skills/tools/grounding-dino/.venv/lib/python3.11/site-packages/transformers/models/grounding_dino/processing_grounding_dino.py:91: FutureWarning: The key `labels` is will return integer ids in `GroundingDinoProcessor.post_process_grounded_object_detection` output since v4.51.0. Use `text_labels` instead to retrieve string object names.
+  warnings.warn(self.message, FutureWarning)
+2026-12-16 12:39:38,259 [INFO] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: containment-NMS dropped 1 sub-region boxes (kept 7/8): 7<<3
+2026-12-16 12:39:41,256 [INFO] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: VLM tournament selected box 0 for 'blue and yellow alphabet soup can' from 7 detections
+/dev/shm/tangzh_other_official/open-robot-skills/tools/sam3/.venv/lib/python3.11/site-packages/sam3/model_builder.py:6: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+2026-12-16 12:39:58,444 [WARNING] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: sam3.segment_box failed (perceiving-objects); falling back to segment_text: : GatedRepoError: 403 Client Error. (Request ID: Root=1-6b22161e-6a845d0962013017710f4222;724fbb69-e841-45b1-8b44-b111a06f9471)
+
+Cannot access gated repo for url https://hf-mirror.com/facebook/sam3/resolve/main/config.json.
+Access to model facebook/sam3 is restricted and you are not in the authorized list. Visit https://huggingface.co/facebook/sam3 to ask for access.
+2026-12-16 12:40:08,126 [WARNING] gap.runtime.executor: subgraph 'target_sg' raised Node 'target_sg.perceive' failed: : GatedRepoError: 403 Client Error. (Request ID: Root=1-6b221627-1239d6aa31b8ab4d4517fc7c;b047869c-49e3-409f-ba9a-5504fecf0bb4)
+
+Cannot access gated repo for url https://hf-mirror.com/facebook/sam3/resolve/main/config.json.
+Access to model facebook/sam3 is restricted and you are not in the authorized list. Visit https://huggingface.co/facebook/sam3 to ask for access.; routing to on_error='not_found'
+2026-12-16 12:40:08,127 [INFO] gap.runtime.executor: End node 'abort' (failure): running 2 recovery action(s)
+2026-12-16 12:40:09,277 [INFO] gap.connector.core: robot.open_gripper arm=0 settle=40 -> position=0.9987
+2026-12-16 12:40:09,278 [INFO] gap.runtime.executor:   recovery[0] robot.open_gripper OK
+2026-12-16 12:40:11,202 [INFO] gap.runtime.executor:   recovery[1] robot.go_home OK
+2026-12-16 12:40:11,205 [INFO] gap.runtime.executor: DAG trace written to /dev/shm/tangzh_other_official/gap_trace_run4
+2026-12-16 12:40:11,209 [WARNING] gap.runtime.execute: workflow execution failed: workflow terminated at end node 'abort' (failure); first node error -- target_sg.perceive: Node 'target_sg.perceive' failed: ToolRemoteError: : GatedRepoError: 403 Client Error. (Request ID: Root=1-6b221627-1239d6aa31b8ab4d4517fc7c;b047869c-49e3-409f-ba9a-5504fecf0bb4)
+
+Cannot access gated repo for url https://hf-mirror.com/facebook/sam3/resolve/main/config.json.
+Access to model facebook/sam3 is restricted and you are not in the authorized list. Visit https://huggingface.co/facebook/sam3 to ask for access.
+2026-12-16 12:40:11,209 [INFO] gap.runtime.tool_bundle_manager: ToolBundleManager: shutting down 5 tool bundles
+FAILURE (exit=failure, 59.7s)
+reward: 0.0000  success=False
+sim wallclock: 59.72 s
+physical execution: 58.75 s  (control: 2.05 s @ 20.0 Hz × 41 steps; compute: 56.70 s)
+trace: /dev/shm/tangzh_other_official/gap_trace_run4
+error: workflow terminated at end node 'abort' (failure); first node error -- target_sg.perceive: Node 'target_sg.perceive' failed: ToolRemoteError: : GatedRepoError: 403 Client Error. (Request ID: Root=1-6b221627-1239d6aa31b8ab4d4517fc7c;b047869c-49e3-409f-ba9a-5504fecf0bb4)
+
+Cannot access gated repo for url https://hf-mirror.com/facebook/sam3/resolve/main/config.json.
+Access to model facebook/sam3 is restricted and you are not in the authorized list. Visit https://huggingface.co/facebook/sam3 to ask for access.

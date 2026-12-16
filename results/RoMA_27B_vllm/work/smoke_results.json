@@ -1,0 +1,42 @@
+{
+  "models": {
+    "status": 200,
+    "body": "{\"object\":\"list\",\"data\":[{\"id\":\"h-siyuan/RoMA-27B\",\"object\":\"model\",\"created\":1797401525,\"owned_by\":\"vllm\",\"root\":\"/dev/shm/tangzh_roma_149/models/RoMA-27B_fixed\",\"parent\":null,\"max_model_len\":24576,\"permission\":[{\"id\":\"modelperm-9f3b3ba1bfb0d794\",\"object\":\"model_permission\",\"created\":1797401525,\"allow_create_engine\":false,\"allow_sampling\":true,\"allow_logprobs\":true,\"allow_search_indices\":false,\"allow_view\":true,\"allow_fine_tuning\":false,\"organization\":\"*\",\"group\":null,\"is_blocking\":false}]}]}"
+  },
+  "simple_prompt": {
+    "http_status": 200,
+    "latency_s": 4.821,
+    "usage": {
+      "prompt_tokens": 64,
+      "total_tokens": 120,
+      "completion_tokens": 56,
+      "completion_tokens_details": {
+        "reasoning_tokens": 52
+      }
+    },
+    "message": {
+      "role": "assistant",
+      "content": "\n\nFour",
+      "refusal": null,
+      "audio": null,
+      "function_call": null,
+      "reasoning": "We need answer user: \"What is 2+2? Answer in one word.\" Need final one word. Answer: 4 or four. One word. Probably \"4\" is one word? Could be \"Four\". Ensure only one word.\n"
+    },
+    "raw_first_2000": "{\"id\":\"chatcmpl-b828bd8656500383\",\"object\":\"chat.completion\",\"created\":1797401525,\"model\":\"h-siyuan/RoMA-27B\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\\n\\nFour\",\"refusal\":null,\"audio\":null,\"function_call\":null,\"reasoning\":\"We need answer user: \\\"What is 2+2? Answer in one word.\\\" Need final one word. Answer: 4 or four. One word. Probably \\\"4\\\" is one word? Could be \\\"Four\\\". Ensure only one word.\\n\"},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null,\"weight_versions\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.35.0-tp2-ad44ba80\",\"usage\":{\"prompt_tokens\":64,\"total_tokens\":120,\"completion_tokens\":56,\"completion_tokens_details\":{\"reasoning_tokens\":52}},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}"
+  },
+  "official_client_sample": {
+    "returncode": 0,
+    "wall_s": 22.168,
+    "reply_chars": 786,
+    "has_think_tag": true,
+    "has_commands_header": true,
+    "command_lines": [
+      "point down",
+      "move 0.5 0.3 -1.3"
+    ],
+    "all_commands_valid": false,
+    "reply_head_1500": "<think>\nThe wrist now shows the whole ball centred near (191,307), about 116 pixels across. Its ray is (0.231,0.019,-0.973)+(-1/346.7)(0.023,-1,-0.014)+(116.3/346.7)(-0.973,-0.019,-0.231)=(-0.096,0.014,-1.050). At centre z4.75, t=(25.9-4.75)/1.050=20.2, giving (40.8,9.2,4.75). The apparent diameter gives 116*20.2/346.7=6.75 cm, consistent with a tennis ball. I will point straight down and move the open fingers to (40.8,9.2,11.5). This is 3 cm above the estimated ball top, leaving room to check the final alignment before entering its sides.\n</think>\n\nNOTES:\nBall centre refined from wrist to (40.8,9.2,4.75), diameter about 6.75 cm. Can remains upright. Moving open hand above ball to z11.5, straight down; next inspect and descend to grasp.\nCOMMANDS:\npoint down\nmove 0.5 0.3 -1.3\n",
+    "reply_tail_800": "<think>\nThe wrist now shows the whole ball centred near (191,307), about 116 pixels across. Its ray is (0.231,0.019,-0.973)+(-1/346.7)(0.023,-1,-0.014)+(116.3/346.7)(-0.973,-0.019,-0.231)=(-0.096,0.014,-1.050). At centre z4.75, t=(25.9-4.75)/1.050=20.2, giving (40.8,9.2,4.75). The apparent diameter gives 116*20.2/346.7=6.75 cm, consistent with a tennis ball. I will point straight down and move the open fingers to (40.8,9.2,11.5). This is 3 cm above the estimated ball top, leaving room to check the final alignment before entering its sides.\n</think>\n\nNOTES:\nBall centre refined from wrist to (40.8,9.2,4.75), diameter about 6.75 cm. Can remains upright. Moving open hand above ball to z11.5, straight down; next inspect and descend to grasp.\nCOMMANDS:\npoint down\nmove 0.5 0.3 -1.3\n",
+    "stderr_tail": ""
+  }
+}

@@ -1,0 +1,282 @@
+### ALL START 2026-12-16 11:58:41
+### START libero_spatial task 0 11:58:41
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 1/5 libero_spatial/t0/tr0 success=True turns=14 exec_steps=107 p50=4507.4ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 2/5 libero_spatial/t0/tr1 success=True turns=14 exec_steps=118 p50=5279.4ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 3/5 libero_spatial/t0/tr2 success=True turns=14 exec_steps=116 p50=5041.8ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 4/5 libero_spatial/t0/tr3 success=True turns=14 exec_steps=110 p50=4912.7ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 5/5 libero_spatial/t0/tr4 success=True turns=14 exec_steps=115 p50=4672.4ms reason=success
+
+=== LIBERO CLOSED-LOOP SUMMARY ===
+  Overall SR     : 100.00% (5/5)
+  By Suite       : {"libero_spatial": {"success": 5, "total": 5, "sr_pct": 100.0}}
+  Warm P50 / Mean: 5015.30 ms / 5005.86 ms (70 turns)
+  Wall Clock     : 387.2 s
+
+### END libero_spatial task 0 rc=0 12:05:11
+### START libero_spatial task 1 12:05:11
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 1/5 libero_spatial/t1/tr0 success=True turns=17 exec_steps=167 p50=5608.5ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 2/5 libero_spatial/t1/tr1 success=True turns=17 exec_steps=165 p50=4412.0ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 3/5 libero_spatial/t1/tr2 success=True turns=17 exec_steps=162 p50=5062.7ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 4/5 libero_spatial/t1/tr3 success=True turns=17 exec_steps=165 p50=4426.5ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 5/5 libero_spatial/t1/tr4 success=True turns=19 exec_steps=170 p50=4976.7ms reason=success
+
+=== LIBERO CLOSED-LOOP SUMMARY ===
+  Overall SR     : 100.00% (5/5)
+  By Suite       : {"libero_spatial": {"success": 5, "total": 5, "sr_pct": 100.0}}
+  Warm P50 / Mean: 5082.79 ms / 5072.51 ms (87 turns)
+  Wall Clock     : 489.9 s
+
+### END libero_spatial task 1 rc=0 12:13:25
+### START libero_spatial task 2 12:13:25
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 1/5 libero_spatial/t2/tr0 success=True turns=16 exec_steps=137 p50=4465.5ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 2/5 libero_spatial/t2/tr1 success=True turns=16 exec_steps=141 p50=3682.5ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 3/5 libero_spatial/t2/tr2 success=True turns=16 exec_steps=134 p50=4724.6ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 4/5 libero_spatial/t2/tr3 success=True turns=15 exec_steps=134 p50=4170.8ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 5/5 libero_spatial/t2/tr4 success=True turns=15 exec_steps=130 p50=3908.3ms reason=success
+
+=== LIBERO CLOSED-LOOP SUMMARY ===
+  Overall SR     : 100.00% (5/5)
+  By Suite       : {"libero_spatial": {"success": 5, "total": 5, "sr_pct": 100.0}}
+  Warm P50 / Mean: 4247.49 ms / 4339.93 ms (78 turns)
+  Wall Clock     : 379.8 s
+
+### END libero_spatial task 2 rc=0 12:19:48
+### START libero_spatial task 3 12:19:48
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 1/5 libero_spatial/t3/tr0 success=True turns=14 exec_steps=110 p50=4760.6ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 2/5 libero_spatial/t3/tr1 success=True turns=14 exec_steps=123 p50=4455.2ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 3/5 libero_spatial/t3/tr2 success=True turns=14 exec_steps=114 p50=4071.9ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 4/5 libero_spatial/t3/tr3 success=True turns=14 exec_steps=113 p50=4307.7ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 5/5 libero_spatial/t3/tr4 success=True turns=14 exec_steps=116 p50=4053.6ms reason=success
+
+=== LIBERO CLOSED-LOOP SUMMARY ===
+  Overall SR     : 100.00% (5/5)
+  By Suite       : {"libero_spatial": {"success": 5, "total": 5, "sr_pct": 100.0}}
+  Warm P50 / Mean: 4392.28 ms / 4336.63 ms (70 turns)
+  Wall Clock     : 341.3 s
+
+### END libero_spatial task 3 rc=0 12:25:33
+### START libero_spatial task 4 12:25:33
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 1/5 libero_spatial/t4/tr0 success=True turns=17 exec_steps=153 p50=5174.7ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 2/5 libero_spatial/t4/tr1 success=True turns=18 exec_steps=165 p50=4893.3ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 3/5 libero_spatial/t4/tr2 success=True turns=16 exec_steps=136 p50=4429.1ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 4/5 libero_spatial/t4/tr3 success=True turns=18 exec_steps=164 p50=4277.2ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 5/5 libero_spatial/t4/tr4 success=True turns=18 exec_steps=160 p50=4097.1ms reason=success
+
+=== LIBERO CLOSED-LOOP SUMMARY ===
+  Overall SR     : 100.00% (5/5)
+  By Suite       : {"libero_spatial": {"success": 5, "total": 5, "sr_pct": 100.0}}
+  Warm P50 / Mean: 4669.76 ms / 4611.08 ms (87 turns)
+  Wall Clock     : 447.9 s
+
+### END libero_spatial task 4 rc=0 12:33:04
+### START libero_spatial task 5 12:33:04
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 1/5 libero_spatial/t5/tr0 success=True turns=15 exec_steps=121 p50=3854.3ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 2/5 libero_spatial/t5/tr1 success=True turns=15 exec_steps=139 p50=3994.1ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 3/5 libero_spatial/t5/tr2 success=True turns=15 exec_steps=128 p50=4196.6ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 4/5 libero_spatial/t5/tr3 success=True turns=15 exec_steps=132 p50=3838.8ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 5/5 libero_spatial/t5/tr4 success=True turns=15 exec_steps=131 p50=4663.5ms reason=success
+
+=== LIBERO CLOSED-LOOP SUMMARY ===
+  Overall SR     : 100.00% (5/5)
+  By Suite       : {"libero_spatial": {"success": 5, "total": 5, "sr_pct": 100.0}}
+  Warm P50 / Mean: 4102.60 ms / 4255.59 ms (75 turns)
+  Wall Clock     : 362.0 s
+
+### END libero_spatial task 5 rc=0 12:39:10
+### START libero_spatial task 6 12:39:10
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 1/5 libero_spatial/t6/tr0 success=True turns=19 exec_steps=180 p50=5389.9ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 2/5 libero_spatial/t6/tr1 success=True turns=18 exec_steps=172 p50=4780.5ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 3/5 libero_spatial/t6/tr2 success=True turns=18 exec_steps=158 p50=3940.5ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 4/5 libero_spatial/t6/tr3 success=True turns=18 exec_steps=176 p50=4793.0ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 5/5 libero_spatial/t6/tr4 success=True turns=17 exec_steps=153 p50=4290.2ms reason=success
+
+=== LIBERO CLOSED-LOOP SUMMARY ===
+  Overall SR     : 100.00% (5/5)
+  By Suite       : {"libero_spatial": {"success": 5, "total": 5, "sr_pct": 100.0}}
+  Warm P50 / Mean: 4617.25 ms / 4586.83 ms (90 turns)
+  Wall Clock     : 463.0 s
+
+### END libero_spatial task 6 rc=0 12:46:56
+### START libero_spatial task 7 12:46:56
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 1/5 libero_spatial/t7/tr0 success=True turns=16 exec_steps=158 p50=3888.1ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 2/5 libero_spatial/t7/tr1 success=True turns=17 exec_steps=172 p50=4207.6ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 3/5 libero_spatial/t7/tr2 success=True turns=17 exec_steps=162 p50=4722.4ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 4/5 libero_spatial/t7/tr3 success=True turns=17 exec_steps=163 p50=4245.9ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 5/5 libero_spatial/t7/tr4 success=True turns=17 exec_steps=174 p50=4680.5ms reason=success
+
+=== LIBERO CLOSED-LOOP SUMMARY ===
+  Overall SR     : 100.00% (5/5)
+  By Suite       : {"libero_spatial": {"success": 5, "total": 5, "sr_pct": 100.0}}
+  Warm P50 / Mean: 4334.49 ms / 4470.76 ms (84 turns)
+  Wall Clock     : 426.3 s
+
+### END libero_spatial task 7 rc=0 12:54:06
+### START libero_spatial task 8 12:54:06
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 1/5 libero_spatial/t8/tr0 success=True turns=16 exec_steps=130 p50=4555.3ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 2/5 libero_spatial/t8/tr1 success=True turns=16 exec_steps=125 p50=4470.8ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 3/5 libero_spatial/t8/tr2 success=True turns=15 exec_steps=120 p50=4459.5ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 4/5 libero_spatial/t8/tr3 success=True turns=16 exec_steps=125 p50=4512.0ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 5/5 libero_spatial/t8/tr4 success=True turns=16 exec_steps=125 p50=4802.0ms reason=success
+
+=== LIBERO CLOSED-LOOP SUMMARY ===
+  Overall SR     : 100.00% (5/5)
+  By Suite       : {"libero_spatial": {"success": 5, "total": 5, "sr_pct": 100.0}}
+  Warm P50 / Mean: 4595.87 ms / 4555.03 ms (79 turns)
+  Wall Clock     : 399.4 s
+
+### END libero_spatial task 8 rc=0 13:00:49
+### START libero_spatial task 9 13:00:49
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 1/5 libero_spatial/t9/tr0 success=True turns=20 exec_steps=178 p50=4573.1ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 2/5 libero_spatial/t9/tr1 success=True turns=20 exec_steps=179 p50=4602.2ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 3/5 libero_spatial/t9/tr2 success=True turns=20 exec_steps=174 p50=4495.0ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 4/5 libero_spatial/t9/tr3 success=True turns=19 exec_steps=169 p50=4621.2ms reason=success
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[Warning]: datasets path /dev/shm/tangzh_spar/LIBERO/libero/libero/datasets does not exist!
+[LIBERO] 5/5 libero_spatial/t9/tr4 success=True turns=20 exec_steps=171 p50=4940.3ms reason=success
+
+=== LIBERO CLOSED-LOOP SUMMARY ===
+  Overall SR     : 100.00% (5/5)
+  By Suite       : {"libero_spatial": {"success": 5, "total": 5, "sr_pct": 100.0}}
+  Warm P50 / Mean: 4621.57 ms / 4587.17 ms (99 turns)
+  Wall Clock     : 504.8 s
+
+### END libero_spatial task 9 rc=0 13:09:17
+### ALL DONE 2026-12-16 13:09:17

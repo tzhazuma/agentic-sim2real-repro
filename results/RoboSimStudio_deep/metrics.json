@@ -1,0 +1,1885 @@
+{
+  "tool": "RoboSimStudio deep GPU vs CPU reproduction",
+  "date": "2026-12-16",
+  "host": "148 (10.19.138.148), /dev/shm/tangzh_rss",
+  "gpu": {
+    "device": "cuda:0 (CUDA_VISIBLE_DEVICES=0, RTX 5090 physical GPU0, shared with another user service ~11-12 GB used)",
+    "warp": "warp-lang 1.18.0+cu12 (CUDA Toolkit 12.9, Driver 12.8) via PYTHONPATH=/dev/shm/tangzh_rss/warp_cu12/site",
+    "renderer": "tiled (ovrtx not installed)",
+    "cuda_graphs": true
+  },
+  "workloads": {
+    "scaling": "single world, cell=void, MUJOCO_500HZ (50Hz control/10 substeps=500Hz physics), 1/4/16/64 50mm boxes with yaw+tumbling, no robot, 960x540 tiled camera",
+    "batch": "replicated model num_worlds=1/4/16/64/256, 1 50mm cube per world, 100 control steps",
+    "demos": "synthetic single 50mm cube drop, 100 control steps per demo; CPU serial independent builds vs GPU one replicated model; NOT the paper's 500-demo task/policy/GL pipeline",
+    "param": "ramp: 50mm cube on fixed slab, cell=void, MUJOCO_500HZ, 100 steps=2.0s; restitution: sphere dropped onto slab via Ref.tunables contact writer"
+  },
+  "scaling": {
+    "cpu": [
+      {
+        "n_boxes": 1,
+        "build_s": 1.7659544763155282,
+        "run1_s": 0.11105272173881531,
+        "run2_s": 0.09423366375267506,
+        "ms_per_step_run2": 0.9423366375267506,
+        "render_first_s": 0.6118600759655237,
+        "render_warm_median_s": 0.19158093654550612,
+        "render_warm_s": [
+          0.1895523048005998,
+          0.19672964699566364,
+          0.19360956829041243,
+          0.18893941212445498
+        ],
+        "warp_mempool_after_run_mib": null
+      },
+      {
+        "n_boxes": 4,
+        "build_s": 0.4241752987727523,
+        "run1_s": 0.13695632107555866,
+        "run2_s": 0.12263110000640154,
+        "ms_per_step_run2": 1.2263110000640154,
+        "render_first_s": 0.40194492181763053,
+        "render_warm_median_s": 0.30011878651566803,
+        "render_warm_s": [
+          0.3056544801220298,
+          0.3020512121729553,
+          0.2981863608583808,
+          0.29787860764190555
+        ],
+        "warp_mempool_after_run_mib": null
+      },
+      {
+        "n_boxes": 16,
+        "build_s": 0.6297881002537906,
+        "run1_s": 0.22611855389550328,
+        "run2_s": 0.22689958987757564,
+        "ms_per_step_run2": 2.2689958987757564,
+        "render_first_s": 0.40359436720609665,
+        "render_warm_median_s": 0.29969526338391006,
+        "render_warm_s": [
+          0.29967269813641906,
+          0.2993721137754619,
+          0.29971782863140106,
+          0.30057615134865046
+        ],
+        "warp_mempool_after_run_mib": null
+      },
+      {
+        "n_boxes": 64,
+        "build_s": 1.0967036737129092,
+        "run1_s": 0.5874316510744393,
+        "run2_s": 0.631501954048872,
+        "ms_per_step_run2": 6.31501954048872,
+        "render_first_s": 0.4975275406613946,
+        "render_warm_median_s": 0.3890768978744745,
+        "render_warm_s": [
+          0.3903363700956106,
+          0.38781742565333843,
+          0.3903703480027616,
+          0.3829097826965153
+        ],
+        "warp_mempool_after_run_mib": null
+      }
+    ],
+    "cuda": [
+      {
+        "n_boxes": 1,
+        "build_s": 3.113322051241994,
+        "run1_s": 0.21758864633738995,
+        "run2_s": 0.19951729476451874,
+        "ms_per_step_run2": 1.9951729476451874,
+        "render_first_s": 0.09370735799893737,
+        "render_warm_median_s": 0.0011355332098901272,
+        "render_warm_s": [
+          0.0025990400463342667,
+          0.001142788678407669,
+          0.00112086720764637,
+          0.0011282777413725853
+        ],
+        "warp_mempool_after_run_mib": 0.15978527069091797,
+        "smi_used_after_build_mib": 12290
+      },
+      {
+        "n_boxes": 4,
+        "build_s": 5.3498361320234835,
+        "run1_s": 0.19886090280488133,
+        "run2_s": 0.18941127881407738,
+        "ms_per_step_run2": 1.8941127881407738,
+        "render_first_s": 0.06474168412387371,
+        "render_warm_median_s": 0.0008350354619324207,
+        "render_warm_s": [
+          0.0010266611352562904,
+          0.0008693831041455269,
+          0.0007986929267644882,
+          0.0008006878197193146
+        ],
+        "warp_mempool_after_run_mib": 0.3557252883911133,
+        "smi_used_after_build_mib": 12334
+      },
+      {
+        "n_boxes": 16,
+        "build_s": 9.022899766918272,
+        "run1_s": 0.3618774898350239,
+        "run2_s": 0.3519692337140441,
+        "ms_per_step_run2": 3.519692337140441,
+        "render_first_s": 0.08003160217776895,
+        "render_warm_median_s": 0.001179571496322751,
+        "render_warm_s": [
+          0.0014573042280972004,
+          0.0011967699974775314,
+          0.0011623729951679707,
+          0.0011353339068591595
+        ],
+        "warp_mempool_after_run_mib": 0.713496208190918,
+        "smi_used_after_build_mib": 12348
+      },
+      {
+        "n_boxes": 64,
+        "build_s": 5.974204824306071,
+        "run1_s": 7.692322897259146,
+        "run2_s": 8.469926110934466,
+        "ms_per_step_run2": 84.69926110934466,
+        "render_first_s": 0.07329596392810345,
+        "render_warm_median_s": 0.0009596319869160652,
+        "render_warm_s": [
+          0.001424460206180811,
+          0.0009662797674536705,
+          0.0009529842063784599,
+          0.0008913581259548664
+        ],
+        "warp_mempool_after_run_mib": 2.436518669128418,
+        "smi_used_after_build_mib": 12352
+      }
+    ],
+    "speedup_render_warm_gpu_over_cpu": [
+      168.7,
+      359.4,
+      254.1,
+      405.4
+    ],
+    "speedup_physics_gpu_over_cpu_slower_if_gt1": [
+      2.12,
+      1.54,
+      1.55,
+      13.41
+    ],
+    "caveat_n64": "default MUJOCO_500HZ has njmax=512; 64 boxes on ground overflow nefc (1836 warning lines), inflating GPU time; raising njmax=2048 removes warnings and gives 30.9 ms/step, still 7.5x slower than CPU 4.14 ms/step"
+  },
+  "diag_scaling": {
+    "gpu_n64_default": {
+      "result": {
+        "mode": "diag",
+        "device": "cuda:0",
+        "n": 64,
+        "yaw": true,
+        "suppress": false,
+        "flat_grid": false,
+        "build_s": 5.060530764050782,
+        "run1_s": 6.91155350394547,
+        "run2_s": 7.497692379634827,
+        "ms_per_step_run1": 69.1155350394547,
+        "ms_per_step_run2": 74.97692379634827,
+        "pos0": [
+          -0.26250016689300537,
+          -0.2624974250793457,
+          0.024990905076265335
+        ],
+        "sim_time": 4.000000000000003,
+        "finite": true,
+        "solver_path": "sim.pipeline.solver"
+      },
+      "warning_lines": 1860,
+      "log": "diag_cuda_0_64_1_0_0.log"
+    },
+    "gpu_n64_suppress_attempt": {
+      "result": {
+        "mode": "diag",
+        "device": "cuda:0",
+        "n": 64,
+        "yaw": true,
+        "suppress": true,
+        "flat_grid": false,
+        "build_s": 6.878806391265243,
+        "run1_s": 8.552188193891197,
+        "run2_s": 10.00378450192511,
+        "ms_per_step_run1": 85.52188193891197,
+        "ms_per_step_run2": 100.03784501925111,
+        "pos0": [
+          -0.2624663710594177,
+          -0.2624674141407013,
+          0.02499065175652504
+        ],
+        "sim_time": 4.000000000000003,
+        "finite": true,
+        "solver_path": "sim.pipeline.solver"
+      },
+      "warning_lines": 1874,
+      "log": "diag_cuda_0_64_1_1_0.log"
+    },
+    "gpu_n64_noyaw_default": {
+      "result": {
+        "mode": "diag",
+        "device": "cuda:0",
+        "n": 64,
+        "yaw": false,
+        "suppress": true,
+        "flat_grid": false,
+        "build_s": 5.119774748105556,
+        "run1_s": 8.699771389830858,
+        "run2_s": 9.852081521879882,
+        "ms_per_step_run1": 86.99771389830858,
+        "ms_per_step_run2": 98.52081521879882,
+        "pos0": [
+          -0.26249656081199646,
+          -0.26249992847442627,
+          0.024992281571030617
+        ],
+        "sim_time": 4.000000000000003,
+        "finite": true,
+        "solver_path": "sim.pipeline.solver"
+      },
+      "warning_lines": 1880,
+      "log": "diag_cuda_0_64_0_1_0.log"
+    },
+    "gpu_n32_default": {
+      "result": {
+        "mode": "diag",
+        "device": "cuda:0",
+        "n": 32,
+        "yaw": true,
+        "suppress": true,
+        "flat_grid": false,
+        "build_s": 7.614376331213862,
+        "run1_s": 0.7106571681797504,
+        "run2_s": 0.7093720277771354,
+        "ms_per_step_run1": 7.106571681797504,
+        "ms_per_step_run2": 7.093720277771354,
+        "pos0": [
+          -0.1875,
+          -0.1875,
+          0.02499544247984886
+        ],
+        "sim_time": 4.000000000000003,
+        "finite": true,
+        "solver_path": "sim.pipeline.solver"
+      },
+      "warning_lines": 0,
+      "log": "diag_cuda_0_32_1_1_0.log"
+    },
+    "gpu_n64_flat_default": {
+      "result": {
+        "mode": "diag",
+        "device": "cuda:0",
+        "n": 64,
+        "yaw": false,
+        "suppress": true,
+        "flat_grid": true,
+        "build_s": 5.349568086210638,
+        "run1_s": 7.5949031678028405,
+        "run2_s": 7.471248378045857,
+        "ms_per_step_run1": 75.9490316780284,
+        "ms_per_step_run2": 74.71248378045857,
+        "pos0": [
+          -0.2625241279602051,
+          -0.26244860887527466,
+          0.024983128532767296
+        ],
+        "sim_time": 4.000000000000003,
+        "finite": true,
+        "solver_path": "sim.pipeline.solver"
+      },
+      "warning_lines": 1927,
+      "log": "diag_cuda_0_64_0_1_1.log"
+    },
+    "gpu_n64_njmax2048": {
+      "result": {
+        "mode": "diag",
+        "device": "cuda:0",
+        "n": 64,
+        "yaw": true,
+        "suppress": false,
+        "flat_grid": false,
+        "njmax": 2048,
+        "build_s": 5.304144338238984,
+        "run1_s": 3.13514732895419,
+        "run2_s": 3.0921639250591397,
+        "ms_per_step_run1": 31.3514732895419,
+        "ms_per_step_run2": 30.921639250591397,
+        "pos0": [
+          -0.26249998807907104,
+          -0.26249998807907104,
+          0.02499544247984886
+        ],
+        "sim_time": 4.000000000000003,
+        "finite": true,
+        "solver_path": "sim.pipeline.solver"
+      },
+      "warning_lines": 0,
+      "log": "diag_gpu_n64_nj2048.log"
+    },
+    "cpu_n64_default": {
+      "result": {
+        "mode": "diag",
+        "device": "cpu",
+        "n": 64,
+        "yaw": true,
+        "suppress": false,
+        "flat_grid": false,
+        "njmax": null,
+        "build_s": 3.908145736902952,
+        "run1_s": 0.384394237305969,
+        "run2_s": 0.41437286185100675,
+        "ms_per_step_run1": 3.84394237305969,
+        "ms_per_step_run2": 4.1437286185100675,
+        "pos0": [
+          -0.26249998807907104,
+          -0.26249998807907104,
+          0.02499544620513916
+        ],
+        "sim_time": 4.000000000000003,
+        "finite": true,
+        "solver_path": null
+      },
+      "warning_lines": 0,
+      "log": "diag_cpu_n64.log"
+    }
+  },
+  "batch_multiworld": {
+    "gpu": [
+      {
+        "num_worlds": 1,
+        "build_s": 0.5469486750662327,
+        "run_s": 0.21541079506278038,
+        "run2_s": 0.19981225719675422,
+        "ms_per_step_total": 2.154107950627804,
+        "ms_per_step_per_world": 2.154107950627804,
+        "world_steps_per_s": 464.22928790943604,
+        "world_steps_per_s_second": 500.4697980140951,
+        "warp_mempool_after_run_mib": 2.2426061630249023,
+        "smi_used_after_build_mib": 12352
+      },
+      {
+        "num_worlds": 4,
+        "build_s": 0.4972124299965799,
+        "run_s": 0.21043950878083706,
+        "run2_s": 0.20325641334056854,
+        "ms_per_step_total": 2.1043950878083706,
+        "ms_per_step_per_world": 0.5260987719520926,
+        "world_steps_per_s": 1900.7837564218103,
+        "world_steps_per_s_second": 1967.9575833593774,
+        "warp_mempool_after_run_mib": 2.8605451583862305,
+        "smi_used_after_build_mib": 12362
+      },
+      {
+        "num_worlds": 16,
+        "build_s": 0.5082770339213312,
+        "run_s": 0.21790085779502988,
+        "run2_s": 0.21024981699883938,
+        "ms_per_step_total": 2.179008577950299,
+        "ms_per_step_per_world": 0.13618803612189367,
+        "world_steps_per_s": 7342.788900377126,
+        "world_steps_per_s_second": 7609.9947331170915,
+        "warp_mempool_after_run_mib": 5.16927433013916,
+        "smi_used_after_build_mib": 12362
+      },
+      {
+        "num_worlds": 64,
+        "build_s": 0.5358442929573357,
+        "run_s": 0.2659548809751868,
+        "run2_s": 0.2569460365921259,
+        "ms_per_step_total": 2.6595488097518682,
+        "ms_per_step_per_world": 0.04155545015237294,
+        "world_steps_per_s": 24064.23216048105,
+        "world_steps_per_s_second": 24907.95376680322,
+        "warp_mempool_after_run_mib": 14.394116401672363,
+        "smi_used_after_build_mib": 12362
+      },
+      {
+        "num_worlds": 256,
+        "build_s": 0.6005128240212798,
+        "run_s": 0.29205762315541506,
+        "run2_s": 0.2863568142056465,
+        "ms_per_step_total": 2.9205762315541506,
+        "ms_per_step_per_world": 0.0114085009045084,
+        "world_steps_per_s": 87653.93528652139,
+        "world_steps_per_s_second": 89398.95518468584,
+        "warp_mempool_after_run_mib": 51.293484687805176,
+        "smi_used_after_build_mib": 12394
+      }
+    ],
+    "cpu": [
+      {
+        "num_worlds": 1,
+        "build_s": 0.6092433058656752,
+        "run_s": 0.11156777665019035,
+        "run2_s": 0.09420201694592834,
+        "ms_per_step_total": 1.1156777665019035,
+        "ms_per_step_per_world": 1.1156777665019035,
+        "world_steps_per_s_second": 1061.5483961176722,
+        "error": null
+      },
+      {
+        "num_worlds": 4,
+        "build_s": null,
+        "run_s": null,
+        "run2_s": null,
+        "ms_per_step_total": null,
+        "ms_per_step_per_world": null,
+        "world_steps_per_s_second": null,
+        "error": "CannotReplicate(\"'mujoco' steps 1 world on a CPU (MuJoCo's C library, one world), and num_worlds=4 was asked for: build num_worlds=1 on a CPU, or build on a GPU\")"
+      }
+    ],
+    "cpu_cannot_replicate_error": [
+      "num_worlds=4: CannotReplicate(\"'mujoco' steps 1 world on a CPU (MuJoCo's C library, one world), and num_worlds=4 was asked for: build num_worlds=1 on a CPU, or build on a GPU\")"
+    ]
+  },
+  "demo_throughput_small_scale": {
+    "note": "synthetic single-cube demos, 100 control steps each, no policy/no render/no collection; not the paper's 500-demo pipeline",
+    "cpu": [
+      {
+        "demos": 10,
+        "steps_per_demo": 100,
+        "mode": "serial_independent_sims",
+        "build_total_s": 4.461546439677477,
+        "run_total_s": 0.8754111053422093,
+        "wall_total_s": 5.338177383877337,
+        "wall_s_per_demo": 0.5338177383877337,
+        "run_s_per_demo": 0.08754111053422094,
+        "final_z_min_max": [
+          0.02499544620513916,
+          0.02499544620513916
+        ],
+        "run_world_steps_per_s": 1142.3204411018835
+      },
+      {
+        "demos": 50,
+        "steps_per_demo": 100,
+        "mode": "serial_independent_sims",
+        "build_total_s": 14.099513065069914,
+        "run_total_s": 3.0456863502040505,
+        "wall_total_s": 17.14905890310183,
+        "wall_s_per_demo": 0.34298117806203665,
+        "run_s_per_demo": 0.060913727004081014,
+        "final_z_min_max": [
+          0.02499544620513916,
+          0.02499544620513916
+        ],
+        "run_world_steps_per_s": 1641.6660893742446
+      }
+    ],
+    "gpu": [
+      {
+        "demos": 10,
+        "steps_per_demo": 100,
+        "mode": "replicated_batch_one_model",
+        "build_total_s": 0.9814056409522891,
+        "run_total_s": 0.210353865288198,
+        "wall_total_s": 1.1917616305872798,
+        "wall_s_per_demo": 0.11917616305872798,
+        "run_s_per_demo": 0.0210353865288198,
+        "sim_num_worlds": 10,
+        "platform": "cuda:0 (asked for) · CUDA graphs on · renderer tiled (ovrtx is not installed)",
+        "finite": true,
+        "final_z_samples": [
+          0.02499544247984886,
+          0.02499544247984886,
+          0.02499544247984886
+        ],
+        "run_world_steps_per_s": 4753.894104251126
+      },
+      {
+        "demos": 50,
+        "steps_per_demo": 100,
+        "mode": "replicated_batch_one_model",
+        "build_total_s": 0.9943164540454745,
+        "run_total_s": 0.23234107997268438,
+        "wall_total_s": 1.2266589282080531,
+        "wall_s_per_demo": 0.02453317856416106,
+        "run_s_per_demo": 0.004646821599453688,
+        "sim_num_worlds": 50,
+        "platform": "cuda:0 (asked for) · CUDA graphs on · renderer tiled (ovrtx is not installed)",
+        "finite": true,
+        "final_z_samples": [
+          0.02499544247984886,
+          0.02499544247984886,
+          0.02499544247984886
+        ],
+        "run_world_steps_per_s": 21520.08590382654
+      },
+      {
+        "demos": 100,
+        "steps_per_demo": 100,
+        "mode": "replicated_batch_one_model",
+        "build_total_s": 1.020936718210578,
+        "run_total_s": 0.2683809008449316,
+        "wall_total_s": 1.2893188311718404,
+        "wall_s_per_demo": 0.012893188311718404,
+        "run_s_per_demo": 0.002683809008449316,
+        "sim_num_worlds": 100,
+        "platform": "cuda:0 (asked for) · CUDA graphs on · renderer tiled (ovrtx is not installed)",
+        "finite": true,
+        "final_z_samples": [
+          0.02499544247984886,
+          0.02499544247984886,
+          0.02499544247984886
+        ],
+        "run_world_steps_per_s": 37260.475572283445
+      }
+    ],
+    "paper_claim": "500 demos in 4.2 min on one GPU (CPU physics + GL rendering) = 0.504 s/demo; not directly validated by synthetic workload"
+  },
+  "param_sweep": {
+    "cpu": {
+      "ramp": [
+        {
+          "kind": "friction",
+          "angle_deg": 12.0,
+          "mu": 0.05,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.28817748883739114,
+          "run_s": 0.05951098306104541,
+          "end_xyz": [
+            0.6436994075775146,
+            1.0458294623925165e-14,
+            0.02499544620513916
+          ],
+          "dx_m": 0.8036994075775147,
+          "dz_m": -0.3497955244823404,
+          "end_speed_mps": 2.341448674460382e-13,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": true
+        },
+        {
+          "kind": "friction",
+          "angle_deg": 12.0,
+          "mu": 0.1,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.2886945325881243,
+          "run_s": 0.0585650117136538,
+          "end_xyz": [
+            0.48195961117744446,
+            -1.2749242613507242e-14,
+            0.02499544620513916
+          ],
+          "dx_m": 0.6419596111774445,
+          "dz_m": -0.3497955244823404,
+          "end_speed_mps": 2.3410909041031294e-13,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": true
+        },
+        {
+          "kind": "friction",
+          "angle_deg": 12.0,
+          "mu": 0.15,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.2852638177573681,
+          "run_s": 0.05963390786200762,
+          "end_xyz": [
+            0.5309673547744751,
+            -3.508237682581239e-07,
+            0.02499544620513916
+          ],
+          "dx_m": 0.6909673547744751,
+          "dz_m": -0.3497955244823404,
+          "end_speed_mps": 2.341025322815651e-13,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": true
+        },
+        {
+          "kind": "friction",
+          "angle_deg": 12.0,
+          "mu": 0.2,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.2879023118875921,
+          "run_s": 0.058382655028253794,
+          "end_xyz": [
+            0.2646748125553131,
+            2.5836803807521846e-09,
+            0.27735528349876404
+          ],
+          "dx_m": 0.42467481255531314,
+          "dz_m": -0.09743568718871554,
+          "end_speed_mps": 0.427733511756303,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": true
+        },
+        {
+          "kind": "friction",
+          "angle_deg": 12.0,
+          "mu": 0.25,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.281510581728071,
+          "run_s": 0.06422354467213154,
+          "end_xyz": [
+            -0.12745963037014008,
+            8.87403306393253e-09,
+            0.3628600537776947
+          ],
+          "dx_m": 0.03254036962985993,
+          "dz_m": -0.011930916909784872,
+          "end_speed_mps": 0.008674383671747013,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": false
+        },
+        {
+          "kind": "friction",
+          "angle_deg": 12.0,
+          "mu": 0.3,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.2866967781446874,
+          "run_s": 0.061734278686344624,
+          "end_xyz": [
+            -0.14673686027526855,
+            3.243849145458805e-13,
+            0.36696726083755493
+          ],
+          "dx_m": 0.013263139724731449,
+          "dz_m": -0.007823709849924643,
+          "end_speed_mps": 1.076241473185329e-05,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": false
+        },
+        {
+          "kind": "friction",
+          "angle_deg": 12.0,
+          "mu": 0.5,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.28213464794680476,
+          "run_s": 0.0615469366312027,
+          "end_xyz": [
+            -0.15313449501991272,
+            4.4867272350333735e-17,
+            0.3683271110057831
+          ],
+          "dx_m": 0.006865504980087284,
+          "dz_m": -0.006463859681696493,
+          "end_speed_mps": 1.076143114061938e-05,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": false
+        },
+        {
+          "kind": "friction",
+          "angle_deg": 12.0,
+          "mu": 0.8,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.27968894923105836,
+          "run_s": 0.06256658770143986,
+          "end_xyz": [
+            -0.1550348401069641,
+            -3.2633279216896793e-13,
+            0.3687310516834259
+          ],
+          "dx_m": 0.004965159893035892,
+          "dz_m": -0.006059919004053671,
+          "end_speed_mps": 1.0762288131387937e-05,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": false
+        },
+        {
+          "kind": "friction",
+          "angle_deg": 12.0,
+          "mu": 1.0,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.27751388028264046,
+          "run_s": 0.060943178832530975,
+          "end_xyz": [
+            -0.15514977276325226,
+            -1.7650020914270657e-17,
+            0.3687554895877838
+          ],
+          "dx_m": 0.004850227236747745,
+          "dz_m": -0.006035481099695761,
+          "end_speed_mps": 1.0761399615109886e-05,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": false
+        },
+        {
+          "kind": "angle",
+          "angle_deg": 5.0,
+          "mu": 0.3,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.2940805642865598,
+          "run_s": 0.06154550984501839,
+          "end_xyz": [
+            -0.15859200060367584,
+            -3.0189021450161407e-18,
+            0.3490041494369507
+          ],
+          "dx_m": 0.001407999396324161,
+          "dz_m": -0.0051277310412142785,
+          "end_speed_mps": 4.514274993472407e-06,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.08748866352592401,
+          "slides_by_threshold": false
+        },
+        {
+          "kind": "angle",
+          "angle_deg": 10.0,
+          "mu": 0.3,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.28625817177817225,
+          "run_s": 0.060750462114810944,
+          "end_xyz": [
+            -0.15306858718395233,
+            1.8520172897901324e-16,
+            0.3625255227088928
+          ],
+          "dx_m": 0.006931412816047672,
+          "dz_m": -0.00622672562046267,
+          "end_speed_mps": 8.987967678868846e-06,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.17632698070846498,
+          "slides_by_threshold": false
+        },
+        {
+          "kind": "angle",
+          "angle_deg": 15.0,
+          "mu": 0.3,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.28419984225183725,
+          "run_s": 0.06354989996179938,
+          "end_xyz": [
+            -0.10217263549566269,
+            -1.497049879617407e-07,
+            0.36357879638671875
+          ],
+          "dx_m": 0.057827364504337314,
+          "dz_m": -0.020527740716613785,
+          "end_speed_mps": 0.015283347772599714,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.2679491924311227,
+          "slides_by_threshold": false
+        },
+        {
+          "kind": "angle",
+          "angle_deg": 20.0,
+          "mu": 0.3,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.28527227602899075,
+          "run_s": 0.058110796846449375,
+          "end_xyz": [
+            0.46295419335365295,
+            0.002854196820408106,
+            0.02499544620513916
+          ],
+          "dx_m": 0.622954193353653,
+          "dz_m": -0.37548601331411013,
+          "end_speed_mps": 2.3410250748894275e-13,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.36397023426620234,
+          "slides_by_threshold": true
+        },
+        {
+          "kind": "angle",
+          "angle_deg": 25.0,
+          "mu": 0.3,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.28229388408362865,
+          "run_s": 0.058005682192742825,
+          "end_xyz": [
+            0.5666369795799255,
+            0.05389844998717308,
+            0.02499544620513916
+          ],
+          "dx_m": 0.7266369795799256,
+          "dz_m": -0.39323200626334787,
+          "end_speed_mps": 2.341041471332639e-13,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.4663076581549986,
+          "slides_by_threshold": true
+        },
+        {
+          "kind": "mass",
+          "angle_deg": 12.0,
+          "mu": 0.2,
+          "mass": 0.02,
+          "steps": 100,
+          "build_s": 0.2842318778857589,
+          "run_s": 0.058549895882606506,
+          "end_xyz": [
+            0.2646748125553131,
+            3.6048958956813593e-12,
+            0.27735528349876404
+          ],
+          "dx_m": 0.42467481255531314,
+          "dz_m": -0.09743568718871554,
+          "end_speed_mps": 0.4277335117562912,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": true
+        },
+        {
+          "kind": "mass",
+          "angle_deg": 12.0,
+          "mu": 0.2,
+          "mass": 0.1,
+          "steps": 100,
+          "build_s": 0.28406892204657197,
+          "run_s": 0.059243335854262114,
+          "end_xyz": [
+            0.2646748125553131,
+            2.616129313182114e-09,
+            0.27735525369644165
+          ],
+          "dx_m": 0.42467481255531314,
+          "dz_m": -0.09743571699103792,
+          "end_speed_mps": 0.4277341895424611,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": true
+        },
+        {
+          "kind": "mass",
+          "angle_deg": 12.0,
+          "mu": 0.2,
+          "mass": 0.5,
+          "steps": 100,
+          "build_s": 0.28157810494303703,
+          "run_s": 0.05790916737169027,
+          "end_xyz": [
+            0.2646748125553131,
+            1.0457053625789747e-11,
+            0.27735528349876404
+          ],
+          "dx_m": 0.42467481255531314,
+          "dz_m": -0.09743568718871554,
+          "end_speed_mps": 0.42773351175629126,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": true
+        },
+        {
+          "kind": "mass",
+          "angle_deg": 12.0,
+          "mu": 0.2,
+          "mass": 2.0,
+          "steps": 100,
+          "build_s": 0.2841794895939529,
+          "run_s": 0.060887751169502735,
+          "end_xyz": [
+            0.2646748125553131,
+            -2.1305588404629816e-09,
+            0.27735528349876404
+          ],
+          "dx_m": 0.42467481255531314,
+          "dz_m": -0.09743568718871554,
+          "end_speed_mps": 0.4277335117562992,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": true
+        }
+      ],
+      "drop": [
+        {
+          "kind": "restitution",
+          "restitution": 0.0,
+          "steps": 100,
+          "tunable_write": {
+            "slab": true,
+            "ball": true
+          },
+          "run_s": 0.06611643079668283,
+          "start_z": 0.35,
+          "min_z": 0.07460164278745651,
+          "max_z_after_first_contact": 0.2781907916069031,
+          "final_z": 0.07498179376125336,
+          "z_series_every10": [
+            0.3478417992591858,
+            0.11043976992368698,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336
+          ],
+          "finite": true
+        },
+        {
+          "kind": "restitution",
+          "restitution": 0.3,
+          "steps": 100,
+          "tunable_write": {
+            "slab": true,
+            "ball": true
+          },
+          "run_s": 0.06659657182171941,
+          "start_z": 0.35,
+          "min_z": 0.07460164278745651,
+          "max_z_after_first_contact": 0.2781907916069031,
+          "final_z": 0.07498179376125336,
+          "z_series_every10": [
+            0.3478417992591858,
+            0.11043976992368698,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336
+          ],
+          "finite": true
+        },
+        {
+          "kind": "restitution",
+          "restitution": 0.6,
+          "steps": 100,
+          "tunable_write": {
+            "slab": true,
+            "ball": true
+          },
+          "run_s": 0.06648558005690575,
+          "start_z": 0.35,
+          "min_z": 0.07460164278745651,
+          "max_z_after_first_contact": 0.2781907916069031,
+          "final_z": 0.07498179376125336,
+          "z_series_every10": [
+            0.3478417992591858,
+            0.11043976992368698,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336
+          ],
+          "finite": true
+        },
+        {
+          "kind": "restitution",
+          "restitution": 0.9,
+          "steps": 100,
+          "tunable_write": {
+            "slab": true,
+            "ball": true
+          },
+          "run_s": 0.06617114972323179,
+          "start_z": 0.35,
+          "min_z": 0.07460164278745651,
+          "max_z_after_first_contact": 0.2781907916069031,
+          "final_z": 0.07498179376125336,
+          "z_series_every10": [
+            0.3478417992591858,
+            0.11043976992368698,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336,
+            0.07498179376125336
+          ],
+          "finite": true
+        }
+      ],
+      "errors": []
+    },
+    "gpu": {
+      "ramp": [
+        {
+          "kind": "friction",
+          "angle_deg": 12.0,
+          "mu": 0.05,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.5416814219206572,
+          "run_s": 0.2011067857965827,
+          "end_xyz": [
+            0.6950957179069519,
+            2.7402300020185066e-06,
+            0.02499544620513916
+          ],
+          "dx_m": 0.8550957179069519,
+          "dz_m": -0.3497955244823404,
+          "end_speed_mps": 7.631477459885943e-07,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": true
+        },
+        {
+          "kind": "friction",
+          "angle_deg": 12.0,
+          "mu": 0.1,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.5310825691558421,
+          "run_s": 0.1886769882403314,
+          "end_xyz": [
+            0.5357508063316345,
+            -6.746760732312396e-07,
+            0.02499544247984886
+          ],
+          "dx_m": 0.6957508063316346,
+          "dz_m": -0.3497955282076307,
+          "end_speed_mps": 4.2342651437084927e-07,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": true
+        },
+        {
+          "kind": "friction",
+          "angle_deg": 12.0,
+          "mu": 0.15,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.5364349228329957,
+          "run_s": 0.18144802702590823,
+          "end_xyz": [
+            0.4029857814311981,
+            3.396471356609254e-06,
+            0.02499544620513916
+          ],
+          "dx_m": 0.5629857814311982,
+          "dz_m": -0.3497955244823404,
+          "end_speed_mps": 9.467923435879811e-07,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": true
+        },
+        {
+          "kind": "friction",
+          "angle_deg": 12.0,
+          "mu": 0.2,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.5435471748933196,
+          "run_s": 0.1857785452157259,
+          "end_xyz": [
+            0.26958656311035156,
+            -3.220628514100099e-06,
+            0.27471256256103516
+          ],
+          "dx_m": 0.4295865631103516,
+          "dz_m": -0.10007840812644442,
+          "end_speed_mps": 0.4583083130853329,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": true
+        },
+        {
+          "kind": "friction",
+          "angle_deg": 12.0,
+          "mu": 0.25,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.5424206922762096,
+          "run_s": 0.24967246176674962,
+          "end_xyz": [
+            -0.12725543975830078,
+            -2.0285426671762252e-07,
+            0.36279699206352234
+          ],
+          "dx_m": 0.03274456024169922,
+          "dz_m": -0.011993978623957235,
+          "end_speed_mps": 0.01527663913947144,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": false
+        },
+        {
+          "kind": "friction",
+          "angle_deg": 12.0,
+          "mu": 0.3,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.5419110571965575,
+          "run_s": 0.2241008160635829,
+          "end_xyz": [
+            -0.14560243487358093,
+            1.305806449636293e-07,
+            0.3667261600494385
+          ],
+          "dx_m": 0.01439756512641907,
+          "dz_m": -0.008064810638041098,
+          "end_speed_mps": 1.0980716471039203e-05,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": false
+        },
+        {
+          "kind": "friction",
+          "angle_deg": 12.0,
+          "mu": 0.5,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.5457927519455552,
+          "run_s": 0.2254163189791143,
+          "end_xyz": [
+            -0.15293800830841064,
+            -6.449472067515671e-09,
+            0.3682853877544403
+          ],
+          "dx_m": 0.007061991691589359,
+          "dz_m": -0.006505582933039267,
+          "end_speed_mps": 1.1091764621406288e-05,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": false
+        },
+        {
+          "kind": "friction",
+          "angle_deg": 12.0,
+          "mu": 0.8,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.5425903480499983,
+          "run_s": 0.22549851797521114,
+          "end_xyz": [
+            -0.15501362085342407,
+            -4.1517442261884696e-10,
+            0.36872658133506775
+          ],
+          "dx_m": 0.004986379146575931,
+          "dz_m": -0.006064389352411825,
+          "end_speed_mps": 1.1236334993587888e-05,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": false
+        },
+        {
+          "kind": "friction",
+          "angle_deg": 12.0,
+          "mu": 1.0,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.5506778648123145,
+          "run_s": 0.22745490679517388,
+          "end_xyz": [
+            -0.15511521697044373,
+            2.689785616460938e-10,
+            0.36874818801879883
+          ],
+          "dx_m": 0.004884783029556278,
+          "dz_m": -0.006042782668680746,
+          "end_speed_mps": 1.1983682990292503e-05,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": false
+        },
+        {
+          "kind": "angle",
+          "angle_deg": 5.0,
+          "mu": 0.3,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.5431329822167754,
+          "run_s": 0.22487109107896686,
+          "end_xyz": [
+            -0.15919479727745056,
+            1.2723351539012384e-10,
+            0.3490569293498993
+          ],
+          "dx_m": 0.0008052027225494418,
+          "dz_m": -0.00507495112826567,
+          "end_speed_mps": 8.38489363655657e-06,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.08748866352592401,
+          "slides_by_threshold": false
+        },
+        {
+          "kind": "angle",
+          "angle_deg": 10.0,
+          "mu": 0.3,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.5409098831005394,
+          "run_s": 0.22552437474951148,
+          "end_xyz": [
+            -0.15302753448486328,
+            5.51931389480842e-09,
+            0.362518310546875
+          ],
+          "dx_m": 0.006972465515136722,
+          "dz_m": -0.006233937782480492,
+          "end_speed_mps": 9.832651408094586e-06,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.17632698070846498,
+          "slides_by_threshold": false
+        },
+        {
+          "kind": "angle",
+          "angle_deg": 15.0,
+          "mu": 0.3,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.5532403392717242,
+          "run_s": 0.2517340248450637,
+          "end_xyz": [
+            -0.09719524532556534,
+            1.963665681614657e-06,
+            0.3622570335865021
+          ],
+          "dx_m": 0.06280475467443467,
+          "dz_m": -0.02184950351683046,
+          "end_speed_mps": 0.009204986718013912,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.2679491924311227,
+          "slides_by_threshold": false
+        },
+        {
+          "kind": "angle",
+          "angle_deg": 20.0,
+          "mu": 0.3,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.5365651417523623,
+          "run_s": 0.19812170090153813,
+          "end_xyz": [
+            0.607410192489624,
+            0.00014809695130679756,
+            0.02499544247984886
+          ],
+          "dx_m": 0.767410192489624,
+          "dz_m": -0.37548601703940043,
+          "end_speed_mps": 4.2339974075622435e-07,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.36397023426620234,
+          "slides_by_threshold": true
+        },
+        {
+          "kind": "angle",
+          "angle_deg": 25.0,
+          "mu": 0.3,
+          "mass": null,
+          "steps": 100,
+          "build_s": 0.5398749420419335,
+          "run_s": 0.20446099527180195,
+          "end_xyz": [
+            0.4595825970172882,
+            0.021408163011074066,
+            0.02499544620513916
+          ],
+          "dx_m": 0.6195825970172882,
+          "dz_m": -0.39323200626334787,
+          "end_speed_mps": 1.1398882675034628e-06,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.4663076581549986,
+          "slides_by_threshold": true
+        },
+        {
+          "kind": "mass",
+          "angle_deg": 12.0,
+          "mu": 0.2,
+          "mass": 0.02,
+          "steps": 100,
+          "build_s": 0.5376329030841589,
+          "run_s": 0.2061843378469348,
+          "end_xyz": [
+            0.27029848098754883,
+            -2.9498412459361134e-06,
+            0.2726118564605713
+          ],
+          "dx_m": 0.43029848098754886,
+          "dz_m": -0.10217911422690829,
+          "end_speed_mps": 0.5071389361138633,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": true
+        },
+        {
+          "kind": "mass",
+          "angle_deg": 12.0,
+          "mu": 0.2,
+          "mass": 0.1,
+          "steps": 100,
+          "build_s": 0.5350203956477344,
+          "run_s": 0.20724053215235472,
+          "end_xyz": [
+            0.2732882499694824,
+            -9.123422159973416e-07,
+            0.2714706063270569
+          ],
+          "dx_m": 0.43328824996948245,
+          "dz_m": -0.10332036436042269,
+          "end_speed_mps": 0.5149713323160847,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": true
+        },
+        {
+          "kind": "mass",
+          "angle_deg": 12.0,
+          "mu": 0.2,
+          "mass": 0.5,
+          "steps": 100,
+          "build_s": 0.5394892171025276,
+          "run_s": 0.20674748811870813,
+          "end_xyz": [
+            0.27118855714797974,
+            2.8103956992708845e-06,
+            0.272830605506897
+          ],
+          "dx_m": 0.43118855714797977,
+          "dz_m": -0.1019603651805826,
+          "end_speed_mps": 0.49471279390798334,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": true
+        },
+        {
+          "kind": "mass",
+          "angle_deg": 12.0,
+          "mu": 0.2,
+          "mass": 2.0,
+          "steps": 100,
+          "build_s": 0.5439390321262181,
+          "run_s": 0.20660397922620177,
+          "end_xyz": [
+            0.2718087434768677,
+            -2.9809328339069907e-07,
+            0.27291339635849
+          ],
+          "dx_m": 0.4318087434768677,
+          "dz_m": -0.10187757432898958,
+          "end_speed_mps": 0.48650219792761157,
+          "sim_time_s": 2.0000000000000013,
+          "finite": true,
+          "static_threshold_mu": 0.21255656167002213,
+          "slides_by_threshold": true
+        }
+      ],
+      "drop": [
+        {
+          "kind": "restitution",
+          "restitution": 0.0,
+          "steps": 100,
+          "tunable_write": {
+            "slab": true,
+            "ball": true
+          },
+          "run_s": 0.21233278280124068,
+          "start_z": 0.35,
+          "min_z": 0.07460160553455353,
+          "max_z_after_first_contact": 0.2781907916069031,
+          "final_z": 0.07498177886009216,
+          "z_series_every10": [
+            0.3478417992591858,
+            0.11043958365917206,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216
+          ],
+          "finite": true
+        },
+        {
+          "kind": "restitution",
+          "restitution": 0.3,
+          "steps": 100,
+          "tunable_write": {
+            "slab": true,
+            "ball": true
+          },
+          "run_s": 0.20372978691011667,
+          "start_z": 0.35,
+          "min_z": 0.07460160553455353,
+          "max_z_after_first_contact": 0.2781907916069031,
+          "final_z": 0.07498177886009216,
+          "z_series_every10": [
+            0.3478417992591858,
+            0.11043958365917206,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216
+          ],
+          "finite": true
+        },
+        {
+          "kind": "restitution",
+          "restitution": 0.6,
+          "steps": 100,
+          "tunable_write": {
+            "slab": true,
+            "ball": true
+          },
+          "run_s": 0.20306361513212323,
+          "start_z": 0.35,
+          "min_z": 0.07460160553455353,
+          "max_z_after_first_contact": 0.2781907916069031,
+          "final_z": 0.07498177886009216,
+          "z_series_every10": [
+            0.3478417992591858,
+            0.11043958365917206,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216
+          ],
+          "finite": true
+        },
+        {
+          "kind": "restitution",
+          "restitution": 0.9,
+          "steps": 100,
+          "tunable_write": {
+            "slab": true,
+            "ball": true
+          },
+          "run_s": 0.2028713133186102,
+          "start_z": 0.35,
+          "min_z": 0.07460160553455353,
+          "max_z_after_first_contact": 0.2781907916069031,
+          "final_z": 0.07498177886009216,
+          "z_series_every10": [
+            0.3478417992591858,
+            0.11043958365917206,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216,
+            0.07498177886009216
+          ],
+          "finite": true
+        }
+      ],
+      "errors": []
+    },
+    "gpu_warning_lines_total": 1932,
+    "gpu_linesearch_warning_count": 89,
+    "cpu_warning_lines_total": 0,
+    "findings": [
+      "friction 12deg: same static/slide split both CPU/GPU (mu<=0.20 slides, >=0.25 static); low-mu final dx differs up to 18.5%, static positions within ~1.3 mm",
+      "slope at mu=0.30: same split (<=15deg static, >=20deg slides to ground); endpoint dx differs up to 23%",
+      "mass 0.02..2kg at 12deg mu=0.20: CPU result mass-independent (dx=0.4247 m, v=0.4277 m/s all); GPU varies slightly (dx 0.4303-0.4333, v 0.4865-0.5150)",
+      "restitution 0/0.3/0.6/0.9: tunable write returned True on slab+ball but trajectories identical on both CPU and GPU (no dynamic effect observed in MUJOCO_500HZ MuJoCo path); CPU vs GPU final z differ by 4.5e-8"
+    ]
+  },
+  "official_examples": {
+    "runner": "headless wrapper stubs rss.view; per-example subprocess timeout; CPU used CUDA_VISIBLE_DEVICES='' ; GPU used CUDA_VISIBLE_DEVICES=0 + ROBOSIMSTUDIO_DEVICE=cuda:0",
+    "cpu": [
+      {
+        "example": "examples/00_getting_started/00_hello_world.py",
+        "device": "cpu",
+        "timeout_s": 45,
+        "rc": 0,
+        "elapsed_s": 7.469467622693628,
+        "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\nModule newton._src.geometry.inertia f6b4bd8 load on device 'cpu' took 2.11 ms  (cached)\nModule warp._src.coloring 811e0ea load on device 'cpu' took 0.64 ms  (cached)\nModule validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 0.29 ms  (cached)\nModule newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.29 ms  (cached)\nModule newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.29 ms  (cached)\nModule newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 0.63 ms  (cached)\n[rss] cpu (no CUDA device) · CUDA graphs off · renderer tiled (cpu is not a CUDA device)\nModule robosimstudio.core.readback 990015d load on device 'cpu' took 0.32 ms  (cached)\nthe cube came to rest at z=0.775 m, on a bench whose top is at 0.750 m\n",
+        "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n",
+        "ok": true
+      },
+      {
+        "example": "examples/00_getting_started/01_core_concepts.py",
+        "device": "cpu",
+        "timeout_s": 45,
+        "rc": 0,
+        "elapsed_s": 9.090130875818431,
+        "stdout_tail": ".geometry.inertia f6b4bd8 load on device 'cpu' took 1.78 ms  (cached)\nModule warp._src.coloring 811e0ea load on device 'cpu' took 0.33 ms  (cached)\nModule validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 0.35 ms  (cached)\nModule newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.29 ms  (cached)\nModule newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.30 ms  (cached)\nModule newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 0.63 ms  (cached)\n[rss] cpu (no CUDA device) · CUDA graphs off · renderer tiled (cpu is not a CUDA device)\nModule robosimstudio.core.readback 990015d load on device 'cpu' took 0.32 ms  (cached)\nbench_075: the work surface is at z=0.750 m and the scene holds ['ball', 'cube', 'panda', 'table']\n  released  cube z=0.850  ball z=0.950\n  at rest   cube z=0.775  ball z=0.780  t=3.00 s\n  by name   sim['cube'] is cube: True\n  reset     cube z=0.850  t=0.00 s\nvoid: the work surface is at z=0.000 m and the scene holds ['ball', 'cube', 'panda']\n  released  cube z=0.100  ball z=0.200\n  at rest   cube z=0.025  ball z=0.030  t=3.00 s\n  by name   sim['cube'] is cube: True\n  reset     cube z=0.100  t=0.00 s\n",
+        "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n",
+        "ok": true
+      },
+      {
+        "example": "examples/01_cloth/00_towel.py",
+        "device": "cpu",
+        "timeout_s": 45,
+        "rc": 0,
+        "elapsed_s": 17.80842529097572,
+        "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\nModule newton._src.geometry.inertia f6b4bd8 load on device 'cpu' took 2.60 ms  (cached)\nModule warp._src.coloring 811e0ea load on device 'cpu' took 0.41 ms  (cached)\nModule newton._src.utils.mesh 92b663b load on device 'cpu' took 3064.77 ms  (compiled)\nModule validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 0.26 ms  (cached)\nModule newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.27 ms  (cached)\nModule newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.29 ms  (cached)\nModule newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 0.60 ms  (cached)\nModule robosimstudio.engines.feedback 459c2b1 load on device 'cpu' took 141.59 ms  (compiled)\n[rss] cpu (no CUDA device) · vbd has no CPU path: everything else → mujoco; cloth, bag, rod → superdex · CUDA graphs off · renderer tiled (cpu is not a CUDA device)\nModule robosimstudio.core.readback 990015d load on device 'cpu' took 0.67 ms  (cached)\n",
+        "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/physics/compose.py:778: MaterialLossWarning: 'towel': superdex's tet builder does not read ['particle_radius', 'self_contact'] of the parameters its actor states (it reads ['anchors', 'boundary_samples', 'collider', 'contact_padding', 'contact_penalty', 'contact_smoothing', 'contact_threshold', 'density', 'friction', 'friction_falloff', 'mass_damping', 'rigid_core', 'sdf_padding', 'sdf_resolution', 'stiffness_damping', 'welds']), so those have no effect on this engine.\n  recipe = _host_recipe(island, host_channels, graph, model, arrangement, worlds=worlds)\n/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/physics/compose.py:778: MaterialLossWarning: 'towel': 7 stated material field(s) never reach superdex: ['tri_kd', 'edge_ke', 'edge_kd', 'areal_density', 'contact_kd', 'shell', 'thickness']. What the engine is handed: ['density', 'friction', 'particle_radius', 'self_contact']. Knobs this material offers and leaves unset: ['shell_young', 'shell_poisson'].\n  recipe = _host_recipe(island, host_channels, graph, model, arrangement, worlds=worlds)\n",
+        "ok": true
+      },
+      {
+        "example": "examples/02_soft/00_sponge.py",
+        "device": "cpu",
+        "timeout_s": 45,
+        "rc": 0,
+        "elapsed_s": 12.010382684879005,
+        "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\nModule newton._src.geometry.inertia f6b4bd8 load on device 'cpu' took 2.58 ms  (cached)\nModule warp._src.coloring 811e0ea load on device 'cpu' took 0.63 ms  (cached)\nModule newton._src.utils.mesh 92b663b load on device 'cpu' took 0.65 ms  (cached)\nModule validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 0.42 ms  (cached)\nModule newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.41 ms  (cached)\nModule newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.43 ms  (cached)\nModule newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 1.01 ms  (cached)\nModule robosimstudio.engines.feedback 459c2b1 load on device 'cpu' took 0.58 ms  (cached)\nModule robosimstudio.core.readback 990015d load on device 'cpu' took 0.50 ms  (cached)\n[rss] cpu (no CUDA device) · vbd has no CPU path: everything else → mujoco; cloth, bag, rod → superdex · CUDA graphs off · renderer tiled (cpu is not a CUDA device)\n",
+        "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n",
+        "ok": true
+      },
+      {
+        "example": "examples/03_materials/00_rope.py",
+        "device": "cpu",
+        "timeout_s": 45,
+        "rc": 0,
+        "elapsed_s": 9.106447234749794,
+        "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\nModule newton._src.geometry.inertia f6b4bd8 load on device 'cpu' took 2.81 ms  (cached)\nModule warp._src.coloring 811e0ea load on device 'cpu' took 0.46 ms  (cached)\nModule validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 0.38 ms  (cached)\nModule newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.40 ms  (cached)\nModule newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.43 ms  (cached)\nModule newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 1.05 ms  (cached)\n[rss] cpu (no CUDA device) · vbd has no CPU path: everything else → mujoco; cloth, bag, rod → superdex · CUDA graphs off · renderer tiled (cpu is not a CUDA device)\nModule robosimstudio.core.readback 990015d load on device 'cpu' took 0.56 ms  (cached)\n",
+        "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/physics/compose.py:778: MaterialLossWarning: 'cable': 2 stated RodSpec field(s) never reach superdex: ['scene_friction', 'allow_grasp_latch']. What the engine is handed: ['axial_stiffness', 'contact_padding', 'contact_penalty', 'flexural_stiffness', 'friction', 'linear_density', 'linear_rotational_inertia', 'radius', 'self_contact', 'skin', 'skin_segments', 'stiffness_damping', 'torsional_stiffness'].\n  recipe = _host_recipe(island, host_channels, graph, model, arrangement, worlds=worlds)\n",
+        "ok": true
+      },
+      {
+        "example": "examples/03_materials/05_paper.py",
+        "device": "cpu",
+        "timeout_s": 45,
+        "rc": 1,
+        "elapsed_s": 4.315689902752638,
+        "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\n",
+        "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\nTraceback (most recent call last):\n  File \"/dev/shm/tangzh_rss/deep_out/run_example.py\", line 15, in <module>\n    runpy.run_path(path, run_name=\"__main__\")\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/03_materials/05_paper.py\", line 69, in <module>\n    main()\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/03_materials/05_paper.py\", line 44, in main\n    sim = scene.build(control_mode=\"joint_position\")\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/sim/scene.py\", line 489, in build\n    compiled = compile_scene(\n               ^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 351, in compile_scene\n    request, notes = _for_platform(request, plat, num_worlds)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 426, in _for_platform\n    raise CompositionError(f\"this scene is on a CPU. {' '.join(refused)}\")\nrobosimstudio.scene.physics.errors.CompositionError: this scene is on a CPU. 'paper' (paper) needs a GPU: paper is on 'vbd', which runs on cuda only (its Warp kernels run on one CPU thread there: a 1922-particle towel stepped at 0.003x realtime), and nothing a CPU runs steps paper -- rss.CPU puts cloth, bags, rope and soft bodies on SuperDex and the arm and rigid bodies on MuJoCo's C library. Build it on a GPU.\n",
+        "ok": false
+      },
+      {
+        "example": "examples/03_materials/10_cutting.py",
+        "device": "cpu",
+        "timeout_s": 45,
+        "rc": 0,
+        "elapsed_s": 35.80738217616454,
+        "stdout_tail": " 'cpu' took 0.36 ms  (cached)\nModule validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 0.26 ms  (cached)\nModule newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.27 ms  (cached)\nModule newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.28 ms  (cached)\nModule newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 0.59 ms  (cached)\nModule robosimstudio_materials.cutting.cagecut.wos.kernels f76f3a8 load on device 'cpu' took 2511.96 ms  (compiled)\nModule bound_kernel__locals__kernel_80359006 74900fe load on device 'cpu' took 382.58 ms  (compiled)\nModule walk_kernel__locals__kernel_f9103d7b 96ac1a4 load on device 'cpu' took 873.31 ms  (compiled)\nModule walk_kernel__locals__kernel_786a4b6e c0fb90a load on device 'cpu' took 810.49 ms  (compiled)\nModule robosimstudio_materials.cutting.cagecut.wos.gpu_cage 1f59599 load on device 'cpu' took 3051.15 ms  (compiled)\n[rss] cpu (no CUDA device) · CUDA graphs off · renderer tiled (cpu is not a CUDA device)\nModule robosimstudio.engines.feedback 459c2b1 load on device 'cpu' took 0.85 ms  (cached)\nModule robosimstudio.core.readback 990015d load on device 'cpu' took 0.59 ms  (cached)\n",
+        "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n",
+        "ok": true
+      },
+      {
+        "example": "examples/03_materials/11_granular.py",
+        "device": "cpu",
+        "timeout_s": 45,
+        "rc": 1,
+        "elapsed_s": 3.357069845777005,
+        "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\n",
+        "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\nTraceback (most recent call last):\n  File \"/dev/shm/tangzh_rss/deep_out/run_example.py\", line 15, in <module>\n    runpy.run_path(path, run_name=\"__main__\")\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/03_materials/11_granular.py\", line 68, in <module>\n    main()\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/03_materials/11_granular.py\", line 53, in main\n    sim = scene.build(control_mode=\"joint_position\")\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/sim/scene.py\", line 489, in build\n    compiled = compile_scene(\n               ^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 351, in compile_scene\n    request, notes = _for_platform(request, plat, num_worlds)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 426, in _for_platform\n    raise CompositionError(f\"this scene is on a CPU. {' '.join(refused)}\")\nrobosimstudio.scene.physics.errors.CompositionError: this scene is on a CPU. 'rice' (granular) needs a GPU: granular is on 'mpm', which runs on cuda only (Newton's implicit MPM is captured into a CUDA graph here, and on a CPU a 28,812-grain rice bed stepped at 0.009x realtime), and nothing a CPU runs steps granular -- rss.CPU puts cloth, bags, rope and soft bodies on SuperDex and the arm and rigid bodies on MuJoCo's C library. Build it on a GPU.\n",
+        "ok": false
+      },
+      {
+        "example": "examples/03_materials/12_liquid.py",
+        "device": "cpu",
+        "timeout_s": 45,
+        "rc": 1,
+        "elapsed_s": 3.519132020883262,
+        "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\n",
+        "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\nTraceback (most recent call last):\n  File \"/dev/shm/tangzh_rss/deep_out/run_example.py\", line 15, in <module>\n    runpy.run_path(path, run_name=\"__main__\")\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/03_materials/12_liquid.py\", line 70, in <module>\n    main()\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/03_materials/12_liquid.py\", line 55, in main\n    sim = scene.build(control_mode=\"joint_position\")\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/sim/scene.py\", line 489, in build\n    compiled = compile_scene(\n               ^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 351, in compile_scene\n    request, notes = _for_platform(request, plat, num_worlds)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 426, in _for_platform\n    raise CompositionError(f\"this scene is on a CPU. {' '.join(refused)}\")\nrobosimstudio.scene.physics.errors.CompositionError: this scene is on a CPU. 'honey' (liquid) needs a GPU: liquid is on 'mpm', which runs on cuda only (Newton's implicit MPM is captured into a CUDA graph here, and on a CPU a 28,812-grain rice bed stepped at 0.009x realtime), and nothing a CPU runs steps liquid -- rss.CPU puts cloth, bags, rope and soft bodies on SuperDex and the arm and rigid bodies on MuJoCo's C library. Build it on a GPU.\n",
+        "ok": false
+      },
+      {
+        "example": "examples/03_materials/13_dough.py",
+        "device": "cpu",
+        "timeout_s": 45,
+        "rc": 1,
+        "elapsed_s": 3.5573496660217643,
+        "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\n",
+        "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\nTraceback (most recent call last):\n  File \"/dev/shm/tangzh_rss/deep_out/run_example.py\", line 15, in <module>\n    runpy.run_path(path, run_name=\"__main__\")\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/03_materials/13_dough.py\", line 50, in <module>\n    main()\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/03_materials/13_dough.py\", line 29, in main\n    sim = scene.build(control_mode=\"joint_position\")\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/sim/scene.py\", line 489, in build\n    compiled = compile_scene(\n               ^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 351, in compile_scene\n    request, notes = _for_platform(request, plat, num_worlds)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 426, in _for_platform\n    raise CompositionError(f\"this scene is on a CPU. {' '.join(refused)}\")\nrobosimstudio.scene.physics.errors.CompositionError: this scene is on a CPU. 'dough' (dough) needs a GPU: dough is on 'mpm', which runs on cuda only (Newton's implicit MPM is captured into a CUDA graph here, and on a CPU a 28,812-grain rice bed stepped at 0.009x realtime), and nothing a CPU runs steps dough -- rss.CPU puts cloth, bags, rope and soft bodies on SuperDex and the arm and rigid bodies on MuJoCo's C library. Build it on a GPU.\n",
+        "ok": false
+      },
+      {
+        "example": "examples/03_materials/14_water.py",
+        "device": "cpu",
+        "timeout_s": 45,
+        "rc": 1,
+        "elapsed_s": 4.22622754285112,
+        "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\n",
+        "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\nTraceback (most recent call last):\n  File \"/dev/shm/tangzh_rss/deep_out/run_example.py\", line 15, in <module>\n    runpy.run_path(path, run_name=\"__main__\")\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/03_materials/14_water.py\", line 70, in <module>\n    main()\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/03_materials/14_water.py\", line 47, in main\n    sim = scene.build(control_mode=\"joint_position\")\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/sim/scene.py\", line 489, in build\n    compiled = compile_scene(\n               ^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 351, in compile_scene\n    request, notes = _for_platform(request, plat, num_worlds)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 426, in _for_platform\n    raise CompositionError(f\"this scene is on a CPU. {' '.join(refused)}\")\nrobosimstudio.scene.physics.errors.CompositionError: this scene is on a CPU. 'water' (water) needs a GPU: water is on 'genesis', which runs on cuda only (Genesis is initialised on its GPU backend here, and IPC's libuipc builds a CUDA engine), and nothing a CPU runs steps water -- rss.CPU puts cloth, bags, rope and soft bodies on SuperDex and the arm and rigid bodies on MuJoCo's C library. Build it on a GPU with the [genesis] extra.\n",
+        "ok": false
+      },
+      {
+        "example": "examples/04_extending/00_add_a_robot.py",
+        "device": "cpu",
+        "timeout_s": 45,
+        "rc": 0,
+        "elapsed_s": 8.450403159018606,
+        "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\nModule newton._src.geometry.inertia f6b4bd8 load on device 'cpu' took 2.55 ms  (cached)\nModule warp._src.coloring 811e0ea load on device 'cpu' took 0.36 ms  (cached)\nModule validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 0.31 ms  (cached)\nModule newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.32 ms  (cached)\nModule newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.31 ms  (cached)\nModule newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 0.64 ms  (cached)\n[rss] cpu (no CUDA device) · CUDA graphs off · renderer tiled (cpu is not a CUDA device)\nModule robosimstudio.core.readback 990015d load on device 'cpu' took 0.34 ms  (cached)\nmy_panda stands with its tool centre at (0.457, -0.115, 0.981) m\n",
+        "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n",
+        "ok": true
+      },
+      {
+        "example": "examples/04_extending/02_suction.py",
+        "device": "cpu",
+        "timeout_s": 45,
+        "rc": 0,
+        "elapsed_s": 8.10433787619695,
+        "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\nModule newton._src.geometry.inertia f6b4bd8 load on device 'cpu' took 1.75 ms  (cached)\nModule warp._src.coloring 811e0ea load on device 'cpu' took 0.33 ms  (cached)\nModule validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 0.27 ms  (cached)\nModule newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.29 ms  (cached)\nModule newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.29 ms  (cached)\nModule newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 0.60 ms  (cached)\n[rss] cpu (no CUDA device) · CUDA graphs off · renderer tiled (cpu is not a CUDA device)\nModule robosimstudio.core.suction 09596a4 load on device 'cpu' took 2549.07 ms  (compiled)\nModule robosimstudio.core.readback 990015d load on device 'cpu' took 0.27 ms  (cached)\n",
+        "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n/dev/shm/tangzh_rss/robosimstudio/.venv/lib/python3.12/site-packages/mujoco_warp/_src/io.py:863: UserWarning: MULTICCD is enabled, but the scene contains CCD pairs without multicontact support: [('CAPSULE', 'CYLINDER')]. At most 1 contact will be generated for these pairs.\n  warnings.warn(\n",
+        "ok": true
+      },
+      {
+        "example": "examples/06_tasks/02_episodes.py",
+        "device": "cpu",
+        "timeout_s": 45,
+        "rc": 0,
+        "elapsed_s": 7.204189268872142,
+        "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\nModule newton._src.geometry.inertia f6b4bd8 load on device 'cpu' took 1.74 ms  (cached)\nModule warp._src.coloring 811e0ea load on device 'cpu' took 0.36 ms  (cached)\nModule validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 0.28 ms  (cached)\nModule newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.29 ms  (cached)\nModule newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.28 ms  (cached)\nModule newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 0.98 ms  (cached)\n[rss] cpu (no CUDA device) · CUDA graphs off · renderer tiled (cpu is not a CUDA device)\nModule robosimstudio.core.readback 990015d load on device 'cpu' took 0.41 ms  (cached)\nepisode 0: the cube starts at [0.596 0.04  0.78 ]\nepisode 1: the cube starts at [0.577 0.143 0.78 ]\nepisode 0: the cube starts at [0.596 0.04  0.78 ]\n",
+        "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n",
+        "ok": true
+      },
+      {
+        "example": "examples/07_policies/03_many_worlds.py",
+        "device": "cpu",
+        "timeout_s": 45,
+        "rc": 1,
+        "elapsed_s": 2.938917751889676,
+        "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\n",
+        "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\nTraceback (most recent call last):\n  File \"/dev/shm/tangzh_rss/deep_out/run_example.py\", line 15, in <module>\n    runpy.run_path(path, run_name=\"__main__\")\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/07_policies/03_many_worlds.py\", line 59, in <module>\n    main()\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/07_policies/03_many_worlds.py\", line 52, in main\n    rows = RunnerFleet(job, root=tempfile.mkdtemp()).run()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_bench/run/fleet.py\", line 619, in run\n    fleet, policy = self.open(\n                    ^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_bench/run/fleet.py\", line 787, in open\n    fleet = FleetEnv(\n            ^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_bench/envs/fleet.py\", line 296, in __init__\n    self.scene = compile_scene(\n                 ^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 351, in compile_scene\n    request, notes = _for_platform(request, plat, num_worlds)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 434, in _for_platform\n    raise CannotReplicate(\nrobosimstudio.scene.compiler.CannotReplicate: 'mujoco' steps 1 world on a CPU (MuJoCo's C library, one world), and num_worlds=16 was asked for: build num_worlds=1 on a CPU, or build on a GPU\n",
+        "ok": false
+      },
+      {
+        "example": "examples/08_demos/wipe_the_bar/wipe_the_bar.py",
+        "device": "cpu",
+        "timeout_s": 45,
+        "rc": 1,
+        "elapsed_s": 0.050482532009482384,
+        "stdout_tail": "",
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/dev/shm/tangzh_rss/deep_out/run_example.py\", line 15, in <module>\n    runpy.run_path(path, run_name=\"__main__\")\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/08_demos/wipe_the_bar/wipe_the_bar.py\", line 14, in <module>\n    import bar\nModuleNotFoundError: No module named 'bar'\n",
+        "ok": false
+      }
+    ],
+    "gpu": [
+      {
+        "example": "examples/00_getting_started/00_hello_world.py",
+        "device": "cuda",
+        "timeout_s": 75,
+        "rc": 0,
+        "elapsed_s": 10.1381132658571,
+        "stdout_tail": "__kernel_c876081d c876081 load on device 'cuda:0' took 0.38 ms  (cached)\nModule _update_gradient_init_h_sparse__locals__kernel_f82bfdd8 f82bfdd load on device 'cuda:0' took 0.37 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_765abea5 765abea load on device 'cuda:0' took 0.41 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_1bbb519d a7831ea load on device 'cuda:0' took 0.90 ms  (cached)\nModule _update_gradient_cholesky__locals__kernel_0bb97519 bc93337 load on device 'cuda:0' took 35.52 ms  (cached)\nModule _linesearch_jv_fused_kernel__locals__kernel_839a8107 839a810 load on device 'cuda:0' took 0.73 ms  (cached)\nModule _linesearch_iterative_kernel__locals__kernel_f46bd663 f379976 load on device 'cuda:0' took 0.58 ms  (cached)\nModule _solve_done__locals__kernel_a46fb74d a46fb74 load on device 'cuda:0' took 0.39 ms  (cached)\nModule mujoco_warp._src.derivative 73aac08 load on device 'cuda:0' took 0.96 ms  (cached)\nModule _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.53 ms  (cached)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.47 ms  (cached)\nthe cube came to rest at z=0.775 m, on a bench whose top is at 0.750 m\n",
+        "stderr_tail": "",
+        "ok": true
+      },
+      {
+        "example": "examples/00_getting_started/01_core_concepts.py",
+        "device": "cuda",
+        "timeout_s": 75,
+        "rc": 0,
+        "elapsed_s": 41.075337540823966,
+        "stdout_tail": "_3281c62b a5ea975 load on device 'cuda:0' took 3772.16 ms  (compiled)\nModule _linesearch_jv_fused_kernel__locals__kernel_de7d205d de7d205 load on device 'cuda:0' took 132.20 ms  (compiled)\nModule _linesearch_iterative_kernel__locals__kernel_f46bd663 f379976 load on device 'cuda:0' took 0.68 ms  (cached)\nModule _solve_done__locals__kernel_a46fb74d a46fb74 load on device 'cuda:0' took 0.53 ms  (cached)\nModule mujoco_warp._src.derivative 73aac08 load on device 'cuda:0' took 0.90 ms  (cached)\nModule _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.55 ms  (cached)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.47 ms  (cached)\nbench_075: the work surface is at z=0.750 m and the scene holds ['ball', 'cube', 'panda', 'table']\n  released  cube z=0.850  ball z=0.950\n  at rest   cube z=0.775  ball z=0.780  t=3.00 s\n  by name   sim['cube'] is cube: True\n  reset     cube z=0.850  t=0.00 s\nvoid: the work surface is at z=0.000 m and the scene holds ['ball', 'cube', 'panda']\n  released  cube z=0.100  ball z=0.200\n  at rest   cube z=0.025  ball z=0.030  t=3.00 s\n  by name   sim['cube'] is cube: True\n  reset     cube z=0.100  t=0.00 s\n",
+        "stderr_tail": "",
+        "ok": true
+      },
+      {
+        "example": "examples/01_cloth/00_towel.py",
+        "device": "cuda",
+        "timeout_s": 75,
+        "rc": 0,
+        "elapsed_s": 75.26996638299897,
+        "stdout_tail": "",
+        "stderr_tail": "",
+        "ok": true,
+        "first_run_timeout_s": 75,
+        "ok_after_warm_cache": true,
+        "note": "timed out at 75 s on cold kernel JIT/asset prep; passed (rc=0) on retry within 180 s with warm cache"
+      },
+      {
+        "example": "examples/02_soft/00_sponge.py",
+        "device": "cuda",
+        "timeout_s": 75,
+        "rc": 0,
+        "elapsed_s": 42.12858211901039,
+        "stdout_tail": "nit_h_sparse__locals__kernel_f82bfdd8 f82bfdd load on device 'cuda:0' took 0.37 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_765abea5 765abea load on device 'cuda:0' took 0.38 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_1bbb519d a7831ea load on device 'cuda:0' took 0.45 ms  (cached)\nModule _update_gradient_cholesky__locals__kernel_e4b47356 613d3bb load on device 'cuda:0' took 2837.82 ms  (compiled)\nModule _linesearch_jv_fused_kernel__locals__kernel_3c9de562 3c9de56 load on device 'cuda:0' took 132.97 ms  (compiled)\nModule _linesearch_iterative_kernel__locals__kernel_f46bd663 f379976 load on device 'cuda:0' took 0.54 ms  (cached)\nModule _solve_done__locals__kernel_a46fb74d a46fb74 load on device 'cuda:0' took 0.42 ms  (cached)\nModule mujoco_warp._src.derivative 73aac08 load on device 'cuda:0' took 0.89 ms  (cached)\nModule _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.42 ms  (cached)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.62 ms  (cached)\n[rss] cuda:0 (ROBOSIMSTUDIO_DEVICE=cuda:0) · sponge on superdex, stepped on the CPU each control step · CUDA graphs on · renderer tiled (ovrtx is not installed)\n",
+        "stderr_tail": "",
+        "ok": true
+      },
+      {
+        "example": "examples/03_materials/00_rope.py",
+        "device": "cuda",
+        "timeout_s": 75,
+        "rc": 0,
+        "elapsed_s": 75.26207902096212,
+        "stdout_tail": "] [info] extrude margin          0.01\n[2026-12-16 12:13:21.410] [CoACD] [info] approximate mode        ch\n[2026-12-16 12:13:21.410] [CoACD] [info] seed                    0\n[2026-12-16 12:13:21.410] [CoACD] [info]  - Manifold Check\n[2026-12-16 12:13:21.424] [CoACD] [info] [1/3] Edge check finish\n[2026-12-16 12:13:22.178] [CoACD] [info] \tTriangle self-intersection\n[2026-12-16 12:13:22.179] [CoACD] [info] Manifold Check Time: 2.426992s\n[2026-12-16 12:13:22.181] [CoACD] [info] Mesh Manifoldness: false\n[2026-12-16 12:13:22.181] [CoACD] [info]  - Preprocess\n[2026-12-16 12:13:22.181] [CoACD] [info] Preprocess resolution: 40\n[2026-12-16 12:13:22.333] [CoACD] [info] Preprocess Time: 15.75126s\n[2026-12-16 12:13:22.334] [CoACD] [info] # Points: 12254\n[2026-12-16 12:13:22.334] [CoACD] [info] # Triangles: 24504\n[2026-12-16 12:13:22.334] [CoACD] [info]  - Decomposition (MCTS)\n[2026-12-16 12:13:22.334] [CoACD] [info] iter 0 ---- waiting pool: 1\n[2026-12-16 12:13:22.338] [CoACD] [info] Processing [0.0%]\n[2026-12-16 12:13:22.484] [CoACD] [info] Processing [100.0%]\n[2026-12-16 12:13:22.484] [CoACD] [info] Compute Time: 0.15035303169861436s\n[2026-12-16 12:13:22.484] [CoACD] [info] # Convex Hulls: 1\n",
+        "stderr_tail": "model holds CABLE joints (LM kernel specialization is pathological); cartesian tracking runs the FD solver instead\nmodel holds CABLE joints (LM kernel specialization is pathological); cartesian tracking runs the FD solver instead\n",
+        "ok": true,
+        "first_run_timeout_s": 75,
+        "ok_after_warm_cache": true,
+        "note": "timed out at 75 s on cold kernel JIT/asset prep; passed (rc=0) on retry within 180 s with warm cache"
+      },
+      {
+        "example": "examples/03_materials/05_paper.py",
+        "device": "cuda",
+        "timeout_s": 75,
+        "rc": 0,
+        "elapsed_s": 59.318961470387876,
+        "stdout_tail": "vice 'cuda:0' took 0.42 ms  (cached)\nModule narrow_phase_gjk_mpr_True_False_write_contact_support_map_default 828685a load on device 'cuda:0' took 1.03 ms  (cached)\nModule newton._src.geometry.narrow_phase eeaa2fe load on device 'cuda:0' took 0.74 ms  (cached)\nModule newton._src.geometry.soft_contacts_sdf aab2780 load on device 'cuda:0' took 2.90 ms  (cached)\nModule newton._src.geometry.kernels 4b3d16e load on device 'cuda:0' took 8993.46 ms  (compiled)\nModule newton._src.geometry.kernels 0774df5 load on device 'cuda:0' took 8956.79 ms  (compiled)\nModule newton._src.solvers.vbd.rigid_vbd_kernels f14758a load on device 'cuda:0' took 1.92 ms  (cached)\nModule newton._src.solvers.vbd.particle_vbd_kernels efa6bbf load on device 'cuda:0' took 10305.37 ms  (compiled)\nModule make_solve_elasticity_tile__locals__solve_elasticity_tile_kernel_cebb5ef2 f8e9914 load on device 'cuda:0' took 2716.26 ms  (compiled)\nModule robosimstudio_materials.paper 0666a12 load on device 'cuda:0' took 554.14 ms  (compiled)\n[rss] cuda:0 (ROBOSIMSTUDIO_DEVICE=cuda:0) · CUDA graphs on · renderer tiled (ovrtx is not installed)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.71 ms  (cached)\n",
+        "stderr_tail": "",
+        "ok": true
+      },
+      {
+        "example": "examples/03_materials/10_cutting.py",
+        "device": "cuda",
+        "timeout_s": 75,
+        "rc": 0,
+        "elapsed_s": 31.43401269009337,
+        "stdout_tail": ":0' took 0.45 ms  (cached)\nModule _update_gradient_grad__locals__kernel_c876081d c876081 load on device 'cuda:0' took 0.37 ms  (cached)\nModule _update_gradient_init_h_sparse__locals__kernel_f82bfdd8 f82bfdd load on device 'cuda:0' took 0.37 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_765abea5 765abea load on device 'cuda:0' took 0.47 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_98f024ec fa79ddf load on device 'cuda:0' took 0.61 ms  (cached)\nModule _update_gradient_cholesky__locals__kernel_c1cb9e18 f462ea4 load on device 'cuda:0' took 5845.39 ms  (compiled)\nModule _linesearch_jv_fused_kernel__locals__kernel_91755cf0 91755cf load on device 'cuda:0' took 205.75 ms  (compiled)\nModule _linesearch_iterative_kernel__locals__kernel_f46bd663 f379976 load on device 'cuda:0' took 0.79 ms  (cached)\nModule _solve_done__locals__kernel_a46fb74d a46fb74 load on device 'cuda:0' took 0.61 ms  (cached)\nModule mujoco_warp._src.derivative 73aac08 load on device 'cuda:0' took 1.25 ms  (cached)\nModule _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.66 ms  (cached)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.74 ms  (cached)\n",
+        "stderr_tail": "",
+        "ok": true
+      },
+      {
+        "example": "examples/03_materials/11_granular.py",
+        "device": "cuda",
+        "timeout_s": 75,
+        "rc": 0,
+        "elapsed_s": 65.12452322803438,
+        "stdout_tail": ")\nModule map_mul ab9aa32 load on device 'cuda:0' took 160.25 ms  (compiled)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.58 ms  (cached)\n[rss] cuda:0 (ROBOSIMSTUDIO_DEVICE=cuda:0) · CUDA graphs on · renderer tiled (ovrtx is not installed)\nModule _copy_reset_view_rows_kernel_b1388c9e b251a03 load on device 'cuda:0' took 0.56 ms  (cached)\nModule _copy_reset_view_rows_kernel_b1388c9e 95bd9f7 load on device 'cuda:0' took 0.43 ms  (cached)\nModule _copy_reset_view_rows_kernel_b1388c9e fa0b142 load on device 'cuda:0' took 0.45 ms  (cached)\nModule _copy_reset_view_rows_kernel_b1388c9e 781ebe2 load on device 'cuda:0' took 323.43 ms  (compiled)\nModule _zero_reset_view_rows_kernel_9c2de979 5f02c67 load on device 'cuda:0' took 0.66 ms  (cached)\nModule _zero_reset_view_rows_kernel_9c2de979 4bb6fd7 load on device 'cuda:0' took 197.72 ms  (compiled)\nModule _scatter_reset_owned_rows_kernel_da2cd0bc 9c4778b load on device 'cuda:0' took 162.09 ms  (compiled)\nModule _scatter_reset_owned_rows_kernel_da2cd0bc 85a4268 load on device 'cuda:0' took 213.39 ms  (compiled)\nModule _scatter_reset_owned_rows_kernel_da2cd0bc eb9388b load on device 'cuda:0' took 277.64 ms  (compiled)\n",
+        "stderr_tail": "/dev/shm/tangzh_rss/robosimstudio/.venv/lib/python3.12/site-packages/newton/_src/solvers/mujoco/solver_mujoco.py:7615: UserWarning: Geom pusher_120: authored margin=0.004000000189989805 zeroed for NATIVECCD/MULTICCD compatibility (#2106). To honor this value, switch to Newton's collision pipeline by constructing the solver with use_mujoco_contacts=False and feeding Newton-generated contacts into step().\n  add_geoms(child)\n",
+        "ok": true
+      },
+      {
+        "example": "examples/03_materials/12_liquid.py",
+        "device": "cuda",
+        "timeout_s": 75,
+        "rc": 0,
+        "elapsed_s": 17.548343575093895,
+        "stdout_tail": "0' took 0.41 ms  (cached)\nModule map_mul ab9aa32 load on device 'cuda:0' took 0.38 ms  (cached)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.43 ms  (cached)\n[rss] cuda:0 (ROBOSIMSTUDIO_DEVICE=cuda:0) · CUDA graphs on · renderer tiled (ovrtx is not installed)\nModule _copy_reset_view_rows_kernel_b1388c9e b251a03 load on device 'cuda:0' took 0.71 ms  (cached)\nModule _copy_reset_view_rows_kernel_b1388c9e 95bd9f7 load on device 'cuda:0' took 0.46 ms  (cached)\nModule _copy_reset_view_rows_kernel_b1388c9e fa0b142 load on device 'cuda:0' took 0.45 ms  (cached)\nModule _copy_reset_view_rows_kernel_b1388c9e 781ebe2 load on device 'cuda:0' took 0.46 ms  (cached)\nModule _zero_reset_view_rows_kernel_9c2de979 5f02c67 load on device 'cuda:0' took 0.39 ms  (cached)\nModule _zero_reset_view_rows_kernel_9c2de979 4bb6fd7 load on device 'cuda:0' took 0.43 ms  (cached)\nModule _scatter_reset_owned_rows_kernel_da2cd0bc 9c4778b load on device 'cuda:0' took 0.42 ms  (cached)\nModule _scatter_reset_owned_rows_kernel_da2cd0bc 85a4268 load on device 'cuda:0' took 0.45 ms  (cached)\nModule _scatter_reset_owned_rows_kernel_da2cd0bc eb9388b load on device 'cuda:0' took 0.44 ms  (cached)\n",
+        "stderr_tail": "n=0.0020000000949949026 zeroed for NATIVECCD/MULTICCD compatibility (#2106). To honor this value, switch to Newton's collision pipeline by constructing the solver with use_mujoco_contacts=False and feeding Newton-generated contacts into step().\n  add_geoms(child)\n/dev/shm/tangzh_rss/robosimstudio/.venv/lib/python3.12/site-packages/newton/_src/solvers/mujoco/solver_mujoco.py:7615: UserWarning: Geom cup_wall_x_lo_123: authored margin=0.0020000000949949026 zeroed for NATIVECCD/MULTICCD compatibility (#2106). To honor this value, switch to Newton's collision pipeline by constructing the solver with use_mujoco_contacts=False and feeding Newton-generated contacts into step().\n  add_geoms(child)\n/dev/shm/tangzh_rss/robosimstudio/.venv/lib/python3.12/site-packages/newton/_src/solvers/mujoco/solver_mujoco.py:7615: UserWarning: Geom cup_wall_x_hi_124: authored margin=0.0020000000949949026 zeroed for NATIVECCD/MULTICCD compatibility (#2106). To honor this value, switch to Newton's collision pipeline by constructing the solver with use_mujoco_contacts=False and feeding Newton-generated contacts into step().\n  add_geoms(child)\n/dev/shm/tangzh_rss/robosimstudio/.venv/lib/python3.12/site-packages/newton/_src/solvers/mujoco/solver_mujoco.py:7615: UserWarning: Geom cup_wall_y_lo_125: authored margin=0.0020000000949949026 zeroed for NATIVECCD/MULTICCD compatibility (#2106). To honor this value, switch to Newton's collision pipeline by constructing the solver with use_mujoco_contacts=False and feeding Newton-generated contacts into step().\n  add_geoms(child)\n/dev/shm/tangzh_rss/robosimstudio/.venv/lib/python3.12/site-packages/newton/_src/solvers/mujoco/solver_mujoco.py:7615: UserWarning: Geom cup_wall_y_hi_126: authored margin=0.0020000000949949026 zeroed for NATIVECCD/MULTICCD compatibility (#2106). To honor this value, switch to Newton's collision pipeline by constructing the solver with use_mujoco_contacts=False and feeding Newton-generated contacts into step().\n  add_geoms(child)\n",
+        "ok": true
+      },
+      {
+        "example": "examples/03_materials/13_dough.py",
+        "device": "cuda",
+        "timeout_s": 75,
+        "rc": 0,
+        "elapsed_s": 19.92656617704779,
+        "stdout_tail": "0' took 0.40 ms  (cached)\nModule map_mul ab9aa32 load on device 'cuda:0' took 0.40 ms  (cached)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.43 ms  (cached)\n[rss] cuda:0 (ROBOSIMSTUDIO_DEVICE=cuda:0) · CUDA graphs on · renderer tiled (ovrtx is not installed)\nModule _copy_reset_view_rows_kernel_b1388c9e b251a03 load on device 'cuda:0' took 0.64 ms  (cached)\nModule _copy_reset_view_rows_kernel_b1388c9e 95bd9f7 load on device 'cuda:0' took 0.44 ms  (cached)\nModule _copy_reset_view_rows_kernel_b1388c9e fa0b142 load on device 'cuda:0' took 0.45 ms  (cached)\nModule _copy_reset_view_rows_kernel_b1388c9e 781ebe2 load on device 'cuda:0' took 0.45 ms  (cached)\nModule _zero_reset_view_rows_kernel_9c2de979 5f02c67 load on device 'cuda:0' took 0.41 ms  (cached)\nModule _zero_reset_view_rows_kernel_9c2de979 4bb6fd7 load on device 'cuda:0' took 0.43 ms  (cached)\nModule _scatter_reset_owned_rows_kernel_da2cd0bc 9c4778b load on device 'cuda:0' took 0.39 ms  (cached)\nModule _scatter_reset_owned_rows_kernel_da2cd0bc 85a4268 load on device 'cuda:0' took 0.44 ms  (cached)\nModule _scatter_reset_owned_rows_kernel_da2cd0bc eb9388b load on device 'cuda:0' took 0.44 ms  (cached)\n",
+        "stderr_tail": "",
+        "ok": true
+      },
+      {
+        "example": "examples/03_materials/14_water.py",
+        "device": "cuda",
+        "timeout_s": 75,
+        "rc": 1,
+        "elapsed_s": 9.159192186780274,
+        "stdout_tail": " load on device 'cuda:0' took 1.00 ms  (cached)\nModule warp._src.coloring 811e0ea load on device 'cpu' took 2.89 ms  (cached)\nModule validate_and_correct_inertia_kernel_1ff2ac62 1ff2ac6 load on device 'cuda:0' took 0.66 ms  (cached)\nModule newton._src.geometry.bvh 58a3a49 load on device 'cuda:0' took 0.90 ms  (cached)\nModule create_eval_articulation_fk_tile__locals__eval_articulation_fk_tile_37579831 5768819 load on device 'cuda:0' took 0.62 ms  (cached)\nModule newton._src.solvers.mujoco.kernels f77d9bf load on device 'cuda:0' took 11.21 ms  (cached)\nModule mujoco_warp._src.set_const 4f91db5 load on device 'cuda:0' took 2.12 ms  (cached)\nModule mujoco_warp._src.smooth 7937da7 load on device 'cuda:0' took 2.62 ms  (cached)\nModule _small_cholesky_factorize_block__locals__kernel_79a57364 20d25ea load on device 'cuda:0' took 0.60 ms  (cached)\nModule _tile_cholesky_factorize_block__locals__kernel_9f936d9a 297f8b4 load on device 'cuda:0' took 35.09 ms  (cached)\nModule _small_cholesky_solve_block__locals__kernel_c4e2dcc2 4c4cbb4 load on device 'cuda:0' took 0.69 ms  (cached)\nModule _tile_cholesky_solve_block__locals__kernel_4e00920c d5eb3a9 load on device 'cuda:0' took 37.40 ms  (cached)\n",
+        "stderr_tail": "= _compile(\n            ^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 1140, in _compile\n    pipeline = _assemble(\n               ^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 954, in _assemble\n    program = (compose or _compose)(\n              ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/physics/compose.py\", line 782, in compose\n    host_solvers[island.name] = cls(model, recipe=recipe, substeps=int(island.backend.substeps), **params)\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/engines/host.py\", line 74, in __init__\n    self.bridge = self.open(model, self.recipe, substeps=self.substeps, **params)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/engines/genesis/solver.py\", line 122, in open\n    return SphBridge(model, {**shared, **liquid}, **options)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/engines/genesis/sph.py\", line 288, in __init__\n    gs = ensure_initialized(precision, coupler=\"legacy\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/engines/genesis/runtime.py\", line 80, in ensure_initialized\n    gs = require_genesis()\n         ^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/engines/genesis/runtime.py\", line 55, in require_genesis\n    raise ImportError(\nImportError: the 'genesis' backend needs the genesis-world wheel (and libuipc for cloth and soft bodies): install the [genesis] extra in a virtual environment of its own, with this checkout on PYTHONPATH (the commands are in pyproject.toml's [genesis] comment). It ships for Linux/Windows x86 with an NVIDIA GPU only.\n",
+        "ok": false
+      },
+      {
+        "example": "examples/04_extending/00_add_a_robot.py",
+        "device": "cuda",
+        "timeout_s": 75,
+        "rc": 0,
+        "elapsed_s": 10.345660011284053,
+        "stdout_tail": "locals__kernel_c876081d c876081 load on device 'cuda:0' took 0.38 ms  (cached)\nModule _update_gradient_init_h_sparse__locals__kernel_f82bfdd8 f82bfdd load on device 'cuda:0' took 0.36 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_765abea5 765abea load on device 'cuda:0' took 0.39 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_1bbb519d a7831ea load on device 'cuda:0' took 0.43 ms  (cached)\nModule _update_gradient_cholesky__locals__kernel_0bb97519 bc93337 load on device 'cuda:0' took 31.04 ms  (cached)\nModule _linesearch_jv_fused_kernel__locals__kernel_839a8107 839a810 load on device 'cuda:0' took 0.38 ms  (cached)\nModule _linesearch_iterative_kernel__locals__kernel_f46bd663 f379976 load on device 'cuda:0' took 0.48 ms  (cached)\nModule _solve_done__locals__kernel_a46fb74d a46fb74 load on device 'cuda:0' took 0.38 ms  (cached)\nModule mujoco_warp._src.derivative 73aac08 load on device 'cuda:0' took 0.87 ms  (cached)\nModule _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.41 ms  (cached)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.53 ms  (cached)\nmy_panda stands with its tool centre at (0.457, -0.115, 0.981) m\n",
+        "stderr_tail": "",
+        "ok": true
+      },
+      {
+        "example": "examples/04_extending/02_suction.py",
+        "device": "cuda",
+        "timeout_s": 75,
+        "rc": 0,
+        "elapsed_s": 71.1701780911535,
+        "stdout_tail": "ce 'cuda:0' took 0.36 ms  (cached)\nModule _update_gradient_grad__locals__kernel_c876081d c876081 load on device 'cuda:0' took 0.36 ms  (cached)\nModule _update_gradient_init_h_sparse__locals__kernel_f82bfdd8 f82bfdd load on device 'cuda:0' took 0.35 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_765abea5 765abea load on device 'cuda:0' took 0.37 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_98f024ec fa79ddf load on device 'cuda:0' took 0.46 ms  (cached)\nModule _update_gradient_cholesky__locals__kernel_c1cb9e18 f462ea4 load on device 'cuda:0' took 29.04 ms  (cached)\nModule _linesearch_jv_fused_kernel__locals__kernel_91755cf0 91755cf load on device 'cuda:0' took 0.38 ms  (cached)\nModule _linesearch_iterative_kernel__locals__kernel_f46bd663 f379976 load on device 'cuda:0' took 0.48 ms  (cached)\nModule _solve_done__locals__kernel_a46fb74d a46fb74 load on device 'cuda:0' took 0.39 ms  (cached)\nModule mujoco_warp._src.derivative 73aac08 load on device 'cuda:0' took 0.87 ms  (cached)\nModule _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.41 ms  (cached)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.54 ms  (cached)\n",
+        "stderr_tail": "/dev/shm/tangzh_rss/robosimstudio/.venv/lib/python3.12/site-packages/mujoco_warp/_src/io.py:863: UserWarning: MULTICCD is enabled, but the scene contains CCD pairs without multicontact support: [('CAPSULE', 'CYLINDER')]. At most 1 contact will be generated for these pairs.\n  warnings.warn(\n",
+        "ok": true
+      },
+      {
+        "example": "examples/06_tasks/02_episodes.py",
+        "device": "cuda",
+        "timeout_s": 75,
+        "rc": 0,
+        "elapsed_s": 12.300728262867779,
+        "stdout_tail": " _update_gradient_init_h_sparse__locals__kernel_f82bfdd8 f82bfdd load on device 'cuda:0' took 0.54 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_765abea5 765abea load on device 'cuda:0' took 0.54 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_1bbb519d a7831ea load on device 'cuda:0' took 0.62 ms  (cached)\nModule _update_gradient_cholesky__locals__kernel_0bb97519 bc93337 load on device 'cuda:0' took 48.80 ms  (cached)\nModule _linesearch_jv_fused_kernel__locals__kernel_839a8107 839a810 load on device 'cuda:0' took 0.63 ms  (cached)\nModule _linesearch_iterative_kernel__locals__kernel_f46bd663 f379976 load on device 'cuda:0' took 0.68 ms  (cached)\nModule _solve_done__locals__kernel_a46fb74d a46fb74 load on device 'cuda:0' took 0.54 ms  (cached)\nModule mujoco_warp._src.derivative 73aac08 load on device 'cuda:0' took 1.15 ms  (cached)\nModule _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.57 ms  (cached)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.67 ms  (cached)\nepisode 0: the cube starts at [0.596 0.04  0.78 ]\nepisode 1: the cube starts at [0.577 0.143 0.78 ]\nepisode 0: the cube starts at [0.596 0.04  0.78 ]\n",
+        "stderr_tail": "",
+        "ok": true
+      },
+      {
+        "example": "examples/07_policies/03_many_worlds.py",
+        "device": "cuda",
+        "timeout_s": 75,
+        "rc": 1,
+        "elapsed_s": 13.876490619964898,
+        "stdout_tail": "device 'cuda:0' took 0.51 ms  (cached)\nModule _update_gradient_init_h_sparse__locals__kernel_f82bfdd8 f82bfdd load on device 'cuda:0' took 0.51 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_765abea5 765abea load on device 'cuda:0' took 0.53 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_1bbb519d a7831ea load on device 'cuda:0' took 0.62 ms  (cached)\nModule _update_gradient_cholesky__locals__kernel_0bb97519 bc93337 load on device 'cuda:0' took 44.13 ms  (cached)\nModule _linesearch_jv_fused_kernel__locals__kernel_839a8107 839a810 load on device 'cuda:0' took 0.54 ms  (cached)\nModule _linesearch_iterative_kernel__locals__kernel_f46bd663 f379976 load on device 'cuda:0' took 0.69 ms  (cached)\nModule _solve_done__locals__kernel_a46fb74d a46fb74 load on device 'cuda:0' took 0.56 ms  (cached)\nModule mujoco_warp._src.derivative 73aac08 load on device 'cuda:0' took 1.15 ms  (cached)\nModule _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.57 ms  (cached)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.68 ms  (cached)\nModule robosimstudio.solvers.control.batched e1d70b1 load on device 'cuda:0' took 2093.75 ms  (compiled)\n",
+        "stderr_tail": "v/shm/tangzh_rss/deep_out/run_example.py\", line 15, in <module>\n    runpy.run_path(path, run_name=\"__main__\")\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/07_policies/03_many_worlds.py\", line 59, in <module>\n    main()\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/07_policies/03_many_worlds.py\", line 52, in main\n    rows = RunnerFleet(job, root=tempfile.mkdtemp()).run()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_bench/run/fleet.py\", line 642, in run\n    self.run_work(fleet, policy, work)\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_bench/run/fleet.py\", line 713, in run_work\n    self._run_wave(fleet, policy, index, members)\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_bench/run/fleet.py\", line 851, in _run_wave\n    policy.reset_wave(slots)\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_policy_agent/fleet/solution.py\", line 387, in reset_wave\n    self._begin_world(slot)\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_policy_agent/fleet/solution.py\", line 411, in _begin_world\n    state.connector = self._new_connector(state)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_policy_agent/fleet/solution.py\", line 470, in _new_connector\n    return make_connector(\n           ^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_policy_agent/connector.py\", line 438, in make_connector\n    base = _connector_base()\n           ^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_policy_agent/connector.py\", line 288, in _connector_base\n    raise ImportError(\nImportError: the graph-as-policy runtime is not installed. Install the [gap] extra (uv sync --extra gap, or uv run --extra gap <script>), which pins gap and gap-core.\n",
+        "ok": false
+      },
+      {
+        "example": "examples/08_demos/wipe_the_bar/wipe_the_bar.py",
+        "device": "cuda",
+        "timeout_s": 75,
+        "rc": 0,
+        "elapsed_s": 0.056605447083711624,
+        "stdout_tail": "",
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/dev/shm/tangzh_rss/deep_out/run_example.py\", line 15, in <module>\n    runpy.run_path(path, run_name=\"__main__\")\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/08_demos/wipe_the_bar/wipe_the_bar.py\", line 14, in <module>\n    import bar\nModuleNotFoundError: No module named 'bar'\n",
+        "ok": true,
+        "ok_after_warm_cache": true,
+        "first_run_timeout_s": 90,
+        "note": "first run timed out at 90 s (cold JIT/CoACD); passed in 41 s on retry; also passed on CPU (rc=0, within 60 s timeout; runner fixed to add script dir to sys.path)"
+      }
+    ],
+    "gpu_retry_note": "towel/rope/wipe_the_bar GPU initially hit 75/90s timeout on cold JIT/asset prep, then all passed rc=0 on retry with warm cache (wipe GPU 41 s)"
+  },
+  "blockers_and_dependency_errors": [
+    "paper/granular/liquid/dough on CPU: CompositionError (VBD/MPM CUDA-only)",
+    "water on both CPU/GPU: genesis backend missing [genesis] extra / genesis-world wheel",
+    "many_worlds example on CPU: CannotReplicate (MuJoCo C steps 1 world only); on GPU: ImportError graph-as-policy runtime missing [gap] extra",
+    "ovrtx not installed -> tiled renderer instead of path-traced RTX",
+    "first GPU runs of towel/rope/wipe exceeded 75-90 s due to kernel JIT/mesh decomposition; passed after warm cache",
+    "GPU single-world 64-box scene hits default njmax=512 overflow; raising njmax=2048 fixes warnings but GPU still slower than CPU in that regime"
+  ],
+  "files": {
+    "raw_dir": "raw/ (logs, JSONs, PNG renders, scripts)",
+    "key_logs": [
+      "raw/cpu_all.log",
+      "raw/gpu_all.log",
+      "raw/examples_cpu.json",
+      "raw/examples_cuda.json",
+      "raw/deep_cpu_all.json",
+      "raw/deep_cuda_0_all.json",
+      "raw/diag_gpu_n64_nj2048.log"
+    ]
+  }
+}

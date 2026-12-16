@@ -1,0 +1,279 @@
+[2026-12-16 12:31:02.275] [CoACD] [info] threshold               0.06
+[2026-12-16 12:31:02.275] [CoACD] [info] max # convex hull       64
+[2026-12-16 12:31:02.275] [CoACD] [info] preprocess mode         on
+[2026-12-16 12:31:02.275] [CoACD] [info] preprocess resolution   50
+[2026-12-16 12:31:02.275] [CoACD] [info] pca                     false
+[2026-12-16 12:31:02.275] [CoACD] [info] mcts max depth          1
+[2026-12-16 12:31:02.275] [CoACD] [info] mcts nodes              20
+[2026-12-16 12:31:02.275] [CoACD] [info] mcts iterations         5
+[2026-12-16 12:31:02.275] [CoACD] [info] merge                   true
+[2026-12-16 12:31:02.275] [CoACD] [info] decimate                false
+[2026-12-16 12:31:02.275] [CoACD] [info] max_ch_vertex           256
+[2026-12-16 12:31:02.275] [CoACD] [info] extrude                 false
+[2026-12-16 12:31:02.275] [CoACD] [info] extrude margin          0.01
+[2026-12-16 12:31:02.275] [CoACD] [info] approximate mode        ch
+[2026-12-16 12:31:02.275] [CoACD] [info] seed                    0
+[2026-12-16 12:31:02.275] [CoACD] [info]  - Preprocess
+[2026-12-16 12:31:02.275] [CoACD] [info] Preprocess resolution: 50
+[2026-12-16 12:31:02.426] [CoACD] [info] Preprocess Time: 12.590027s
+[2026-12-16 12:31:02.427] [CoACD] [info] # Points: 21124
+[2026-12-16 12:31:02.427] [CoACD] [info] # Triangles: 42248
+[2026-12-16 12:31:02.427] [CoACD] [info]  - Decomposition (MCTS)
+[2026-12-16 12:31:02.427] [CoACD] [info] iter 0 ---- waiting pool: 1
+[2026-12-16 12:31:02.442] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:31:02.919] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:31:02.919] [CoACD] [info] iter 1 ---- waiting pool: 2
+[2026-12-16 12:31:02.923] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:31:02.923] [CoACD] [info] Processing [50.0%]
+[2026-12-16 12:31:03.266] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:31:03.266] [CoACD] [info] iter 2 ---- waiting pool: 4
+[2026-12-16 12:31:03.266] [CoACD] [info] Processing [25.0%]
+[2026-12-16 12:31:03.266] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:31:03.266] [CoACD] [info] Processing [75.0%]
+[2026-12-16 12:31:03.266] [CoACD] [info] Processing [50.0%]
+[2026-12-16 12:31:03.536] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:31:03.536] [CoACD] [info] iter 3 ---- waiting pool: 8
+[2026-12-16 12:31:03.540] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:31:03.540] [CoACD] [info] Processing [25.0%]
+[2026-12-16 12:31:03.540] [CoACD] [info] Processing [12.5%]
+[2026-12-16 12:31:03.540] [CoACD] [info] Processing [37.5%]
+[2026-12-16 12:31:03.540] [CoACD] [info] Processing [62.5%]
+[2026-12-16 12:31:03.540] [CoACD] [info] Processing [87.5%]
+[2026-12-16 12:31:03.540] [CoACD] [info] Processing [75.0%]
+[2026-12-16 12:31:03.540] [CoACD] [info] Processing [50.0%]
+[2026-12-16 12:31:03.741] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:31:03.741] [CoACD] [info] iter 4 ---- waiting pool: 14
+[2026-12-16 12:31:03.741] [CoACD] [info] Processing [28.6%]
+[2026-12-16 12:31:03.741] [CoACD] [info] Processing [42.9%]
+[2026-12-16 12:31:03.741] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:31:03.741] [CoACD] [info] Processing [14.3%]
+[2026-12-16 12:31:03.742] [CoACD] [info] Processing [71.4%]
+[2026-12-16 12:31:03.742] [CoACD] [info] Processing [85.7%]
+[2026-12-16 12:31:03.742] [CoACD] [info] Processing [57.1%]
+[2026-12-16 12:31:03.977] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:31:03.977] [CoACD] [info] iter 5 ---- waiting pool: 24
+[2026-12-16 12:31:03.981] [CoACD] [info] Processing [50.0%]
+[2026-12-16 12:31:03.981] [CoACD] [info] Processing [25.0%]
+[2026-12-16 12:31:03.981] [CoACD] [info] Processing [12.5%]
+[2026-12-16 12:31:03.981] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:31:03.981] [CoACD] [info] Processing [75.0%]
+[2026-12-16 12:31:03.981] [CoACD] [info] Processing [62.5%]
+[2026-12-16 12:31:03.982] [CoACD] [info] Processing [87.5%]
+[2026-12-16 12:31:03.981] [CoACD] [info] Processing [37.5%]
+[2026-12-16 12:31:04.107] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:31:04.107] [CoACD] [info] iter 6 ---- waiting pool: 34
+[2026-12-16 12:31:04.111] [CoACD] [info] Processing [35.3%]
+[2026-12-16 12:31:04.111] [CoACD] [info] Processing [58.8%]
+[2026-12-16 12:31:04.111] [CoACD] [info] Processing [47.1%]
+[2026-12-16 12:31:04.111] [CoACD] [info] Processing [11.8%]
+[2026-12-16 12:31:04.111] [CoACD] [info] Processing [94.1%]
+[2026-12-16 12:31:04.111] [CoACD] [info] Processing [82.4%]
+[2026-12-16 12:31:04.115] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:31:04.111] [CoACD] [info] Processing [23.5%]
+[2026-12-16 12:31:04.115] [CoACD] [info] Processing [70.6%]
+[2026-12-16 12:31:04.229] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:31:04.229] [CoACD] [info] iter 7 ---- waiting pool: 28
+[2026-12-16 12:31:04.233] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:31:04.233] [CoACD] [info] Processing [53.6%]
+[2026-12-16 12:31:04.233] [CoACD] [info] Processing [85.7%]
+[2026-12-16 12:31:04.233] [CoACD] [info] Processing [75.0%]
+[2026-12-16 12:31:04.233] [CoACD] [info] Processing [42.9%]
+[2026-12-16 12:31:04.233] [CoACD] [info] Processing [21.4%]
+[2026-12-16 12:31:04.233] [CoACD] [info] Processing [32.1%]
+[2026-12-16 12:31:04.233] [CoACD] [info] Processing [10.7%]
+[2026-12-16 12:31:04.233] [CoACD] [info] Processing [96.4%]
+[2026-12-16 12:31:04.233] [CoACD] [info] Processing [64.3%]
+[2026-12-16 12:31:04.318] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:31:04.318] [CoACD] [info] iter 8 ---- waiting pool: 14
+[2026-12-16 12:31:04.322] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:31:04.322] [CoACD] [info] Processing [28.6%]
+[2026-12-16 12:31:04.322] [CoACD] [info] Processing [14.3%]
+[2026-12-16 12:31:04.322] [CoACD] [info] Processing [71.4%]
+[2026-12-16 12:31:04.322] [CoACD] [info] Processing [85.7%]
+[2026-12-16 12:31:04.322] [CoACD] [info] Processing [57.1%]
+[2026-12-16 12:31:04.322] [CoACD] [info] Processing [42.9%]
+[2026-12-16 12:31:04.347] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:31:04.347] [CoACD] [info]  - Merge Convex Hulls
+[2026-12-16 12:31:06.425] [CoACD] [info] Compute Time: 3.9973829281516373s
+[2026-12-16 12:31:06.425] [CoACD] [info] # Convex Hulls: 51
+[2026-12-16 12:31:06.484] [CoACD] [info] threshold               0.06
+[2026-12-16 12:31:06.484] [CoACD] [info] max # convex hull       64
+[2026-12-16 12:31:06.484] [CoACD] [info] preprocess mode         on
+[2026-12-16 12:31:06.484] [CoACD] [info] preprocess resolution   50
+[2026-12-16 12:31:06.484] [CoACD] [info] pca                     false
+[2026-12-16 12:31:06.484] [CoACD] [info] mcts max depth          1
+[2026-12-16 12:31:06.484] [CoACD] [info] mcts nodes              20
+[2026-12-16 12:31:06.484] [CoACD] [info] mcts iterations         5
+[2026-12-16 12:31:06.484] [CoACD] [info] merge                   true
+[2026-12-16 12:31:06.484] [CoACD] [info] decimate                false
+[2026-12-16 12:31:06.484] [CoACD] [info] max_ch_vertex           256
+[2026-12-16 12:31:06.484] [CoACD] [info] extrude                 false
+[2026-12-16 12:31:06.484] [CoACD] [info] extrude margin          0.01
+[2026-12-16 12:31:06.484] [CoACD] [info] approximate mode        ch
+[2026-12-16 12:31:06.484] [CoACD] [info] seed                    0
+[2026-12-16 12:31:06.485] [CoACD] [info]  - Preprocess
+[2026-12-16 12:31:06.485] [CoACD] [info] Preprocess resolution: 50
+[2026-12-16 12:31:06.638] [CoACD] [info] Preprocess Time: 15.872638s
+[2026-12-16 12:31:06.638] [CoACD] [info] # Points: 21124
+[2026-12-16 12:31:06.639] [CoACD] [info] # Triangles: 42248
+[2026-12-16 12:31:06.639] [CoACD] [info]  - Decomposition (MCTS)
+[2026-12-16 12:31:06.639] [CoACD] [info] iter 0 ---- waiting pool: 1
+[2026-12-16 12:31:06.639] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:31:07.063] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:31:07.064] [CoACD] [info] iter 1 ---- waiting pool: 2
+[2026-12-16 12:31:07.067] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:31:07.067] [CoACD] [info] Processing [50.0%]
+[2026-12-16 12:31:07.567] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:31:07.567] [CoACD] [info] iter 2 ---- waiting pool: 4
+[2026-12-16 12:31:07.571] [CoACD] [info] Processing [25.0%]
+[2026-12-16 12:31:07.571] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:31:07.571] [CoACD] [info] Processing [75.0%]
+[2026-12-16 12:31:07.571] [CoACD] [info] Processing [50.0%]
+[2026-12-16 12:31:07.912] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:31:07.912] [CoACD] [info] iter 3 ---- waiting pool: 8
+[2026-12-16 12:31:07.912] [CoACD] [info] Processing [25.0%]
+[2026-12-16 12:31:07.912] [CoACD] [info] Processing [87.5%]
+[2026-12-16 12:31:07.912] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:31:07.912] [CoACD] [info] Processing [37.5%]
+[2026-12-16 12:31:07.912] [CoACD] [info] Processing [50.0%]
+[2026-12-16 12:31:07.912] [CoACD] [info] Processing [75.0%]
+[2026-12-16 12:31:07.912] [CoACD] [info] Processing [62.5%]
+[2026-12-16 12:31:07.912] [CoACD] [info] Processing [12.5%]
+[2026-12-16 12:31:08.200] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:31:08.200] [CoACD] [info] iter 4 ---- waiting pool: 12
+[2026-12-16 12:31:08.204] [CoACD] [info] Processing [50.0%]
+[2026-12-16 12:31:08.204] [CoACD] [info] Processing [33.3%]
+[2026-12-16 12:31:08.204] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:31:08.204] [CoACD] [info] Processing [16.7%]
+[2026-12-16 12:31:08.204] [CoACD] [info] Processing [66.7%]
+[2026-12-16 12:31:08.204] [CoACD] [info] Processing [83.3%]
+[2026-12-16 12:31:08.404] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:31:08.405] [CoACD] [info] iter 5 ---- waiting pool: 22
+[2026-12-16 12:31:08.408] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:31:08.408] [CoACD] [info] Processing [13.6%]
+[2026-12-16 12:31:08.408] [CoACD] [info] Processing [40.9%]
+[2026-12-16 12:31:08.408] [CoACD] [info] Processing [27.3%]
+[2026-12-16 12:31:08.408] [CoACD] [info] Processing [95.5%]
+[2026-12-16 12:31:08.408] [CoACD] [info] Processing [54.5%]
+[2026-12-16 12:31:08.408] [CoACD] [info] Processing [68.2%]
+[2026-12-16 12:31:08.408] [CoACD] [info] Processing [81.8%]
+[2026-12-16 12:31:08.583] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:31:08.584] [CoACD] [info] iter 6 ---- waiting pool: 28
+[2026-12-16 12:31:08.587] [CoACD] [info] Processing [64.3%]
+[2026-12-16 12:31:08.587] [CoACD] [info] Processing [32.1%]
+[2026-12-16 12:31:08.587] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:31:08.587] [CoACD] [info] Processing [10.7%]
+[2026-12-16 12:31:08.587] [CoACD] [info] Processing [42.9%]
+[2026-12-16 12:31:08.587] [CoACD] [info] Processing [75.0%]
+[2026-12-16 12:31:08.587] [CoACD] [info] Processing [96.4%]
+[2026-12-16 12:31:08.587] [CoACD] [info] Processing [85.7%]
+[2026-12-16 12:31:08.587] [CoACD] [info] Processing [53.6%]
+[2026-12-16 12:31:08.587] [CoACD] [info] Processing [21.4%]
+[2026-12-16 12:31:08.744] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:31:08.745] [CoACD] [info] iter 7 ---- waiting pool: 38
+[2026-12-16 12:31:08.748] [CoACD] [info] Processing [63.2%]
+[2026-12-16 12:31:08.748] [CoACD] [info] Processing [42.1%]
+[2026-12-16 12:31:08.748] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:31:08.748] [CoACD] [info] Processing [52.6%]
+[2026-12-16 12:31:08.748] [CoACD] [info] Processing [73.7%]
+[2026-12-16 12:31:08.748] [CoACD] [info] Processing [21.1%]
+[2026-12-16 12:31:08.748] [CoACD] [info] Processing [10.5%]
+[2026-12-16 12:31:08.748] [CoACD] [info] Processing [84.2%]
+[2026-12-16 12:31:08.748] [CoACD] [info] Processing [31.6%]
+[2026-12-16 12:31:08.748] [CoACD] [info] Processing [94.7%]
+[2026-12-16 12:31:08.931] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:31:08.932] [CoACD] [info] iter 8 ---- waiting pool: 44
+[2026-12-16 12:31:08.935] [CoACD] [info] Processing [45.5%]
+[2026-12-16 12:31:08.935] [CoACD] [info] Processing [11.4%]
+[2026-12-16 12:31:08.935] [CoACD] [info] Processing [56.8%]
+[2026-12-16 12:31:08.935] [CoACD] [info] Processing [22.7%]
+[2026-12-16 12:31:08.935] [CoACD] [info] Processing [90.9%]
+[2026-12-16 12:31:08.935] [CoACD] [info] Processing [79.5%]
+[2026-12-16 12:31:08.935] [CoACD] [info] Processing [68.2%]
+[2026-12-16 12:31:08.935] [CoACD] [info] Processing [34.1%]
+[2026-12-16 12:31:08.935] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:31:09.086] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:31:09.086] [CoACD] [info] iter 9 ---- waiting pool: 28
+[2026-12-16 12:31:09.090] [CoACD] [info] Processing [75.0%]
+[2026-12-16 12:31:09.090] [CoACD] [info] Processing [10.7%]
+[2026-12-16 12:31:09.090] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:31:09.090] [CoACD] [info] Processing [53.6%]
+[2026-12-16 12:31:09.090] [CoACD] [info] Processing [96.4%]
+[2026-12-16 12:31:09.090] [CoACD] [info] Processing [32.1%]
+[2026-12-16 12:31:09.090] [CoACD] [info] Processing [85.7%]
+[2026-12-16 12:31:09.090] [CoACD] [info] Processing [21.4%]
+[2026-12-16 12:31:09.090] [CoACD] [info] Processing [64.3%]
+[2026-12-16 12:31:09.090] [CoACD] [info] Processing [42.9%]
+[2026-12-16 12:31:09.146] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:31:09.146] [CoACD] [info] iter 10 ---- waiting pool: 6
+[2026-12-16 12:31:09.150] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:31:09.150] [CoACD] [info] Processing [66.7%]
+[2026-12-16 12:31:09.150] [CoACD] [info] Processing [33.3%]
+[2026-12-16 12:31:09.150] [CoACD] [info] Processing [83.3%]
+[2026-12-16 12:31:09.150] [CoACD] [info] Processing [50.0%]
+[2026-12-16 12:31:09.150] [CoACD] [info] Processing [16.7%]
+[2026-12-16 12:31:09.165] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:31:09.165] [CoACD] [info]  - Merge Convex Hulls
+[2026-12-16 12:31:13.691] [CoACD] [info] Compute Time: 7.052912976127118s
+[2026-12-16 12:31:13.691] [CoACD] [info] # Convex Hulls: 52
+/dev/shm/tangzh_rss/robosimstudio/.venv/lib/python3.12/site-packages/newton/_src/solvers/mujoco/solver_mujoco.py:4482: UserWarning: SolverMuJoCo is converting 1 joint(s) outside articulations as standalone world roots: ['bar_weld']. This fallback is specific to SolverMuJoCo.
+  self._convert_to_mjc(
+Warp 1.18.0 initialized:
+   CUDA Toolkit 12.9, Driver 12.8
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (31 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     /home/tangzh/.cache/warp/1.18.0
+Module newton._src.geometry.inertia 060c986 load on device 'cuda:0' took 0.93 ms  (cached)
+Module warp._src.coloring 811e0ea load on device 'cpu' took 3.88 ms  (cached)
+Module newton._src.utils.mesh 92b663b load on device 'cpu' took 0.71 ms  (cached)
+Module validate_and_correct_inertia_kernel_1ff2ac62 1ff2ac6 load on device 'cuda:0' took 0.78 ms  (cached)
+Module newton._src.geometry.bvh 58a3a49 load on device 'cuda:0' took 0.78 ms  (cached)
+Module create_eval_articulation_fk_tile__locals__eval_articulation_fk_tile_37579831 5768819 load on device 'cuda:0' took 0.77 ms  (cached)
+Module newton._src.solvers.mujoco.kernels f77d9bf load on device 'cuda:0' took 9.77 ms  (cached)
+Module mujoco_warp._src.set_const 4f91db5 load on device 'cuda:0' took 1.31 ms  (cached)
+Module mujoco_warp._src.smooth 7937da7 load on device 'cuda:0' took 2.08 ms  (cached)
+Module _tile_cholesky_factorize_block__locals__kernel_9f936d9a 297f8b4 load on device 'cuda:0' took 36.56 ms  (cached)
+Module _tile_cholesky_solve_block__locals__kernel_4e00920c d5eb3a9 load on device 'cuda:0' took 37.37 ms  (cached)
+Module robosimstudio.engines.feedback 4194ad8 load on device 'cuda:0' took 0.84 ms  (cached)
+Module _nxn_broadphase__locals__kernel_5424cb63 5424cb6 load on device 'cuda:0' took 0.68 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_ec47733c ec47733 load on device 'cuda:0' took 1.18 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_7899f252 7899f25 load on device 'cuda:0' took 1.13 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_0af065ac 0af065a load on device 'cuda:0' took 1.28 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_23ba5915 23ba591 load on device 'cuda:0' took 1.38 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_9a90ff7d 9a90ff7 load on device 'cuda:0' took 4649.31 ms  (compiled)
+Module _primitive_narrowphase__locals__primitive_narrowphase_393e9029 393e902 load on device 'cuda:0' took 3507.17 ms  (compiled)
+Module mujoco_warp._src.constraint 8d4d513 load on device 'cuda:0' took 0.42 ms  (cached)
+Module _equality_joint__locals__kernel_4bf5e920 4bf5e92 load on device 'cuda:0' took 0.48 ms  (cached)
+Module _friction_dof__locals__kernel_c23b2f31 c23b2f3 load on device 'cuda:0' took 0.63 ms  (cached)
+Module _limit_slide_hinge__locals__kernel_9573ef9b 9573ef9 load on device 'cuda:0' took 0.43 ms  (cached)
+Module _efc_contact_init__locals__kernel_301ea22d 301ea22 load on device 'cuda:0' took 0.38 ms  (cached)
+Module _efc_contact_jac_sparse__locals__kernel_f32c37f4 f32c37f load on device 'cuda:0' took 0.37 ms  (cached)
+Module _efc_contact_update__locals__kernel_fd314d91 fd314d9 load on device 'cuda:0' took 0.38 ms  (cached)
+Module mujoco_warp._src.forward 09bf588 load on device 'cuda:0' took 0.66 ms  (cached)
+Module mujoco_warp._src.passive 0de6fd1 load on device 'cuda:0' took 0.66 ms  (cached)
+Module _qfrc_passive_kernel__locals__kernel_976399dd 976399d load on device 'cuda:0' took 0.36 ms  (cached)
+Module mujoco_warp._src.forward fa7fa28 load on device 'cuda:0' took 0.58 ms  (cached)
+Module _qfrc_smooth__locals__kernel_8b823980 8b82398 load on device 'cuda:0' took 0.35 ms  (cached)
+Module mujoco_warp._src.support 770ef7d load on device 'cuda:0' took 0.36 ms  (cached)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_379cda95 6fb4a35 load on device 'cuda:0' took 27.45 ms  (cached)
+Module _solve_init_dof__locals__kernel_7cb1664a 7cb1664 load on device 'cuda:0' took 0.36 ms  (cached)
+Module mujoco_warp._src.solver a33a125 load on device 'cuda:0' took 0.60 ms  (cached)
+Module _solve_init_jaref_kernel__locals__kernel_5bd346bd 5bd346b load on device 'cuda:0' took 0.37 ms  (cached)
+Module mul_m_kernel__locals___mul_m_f3de1cc7 f3de1cc load on device 'cuda:0' took 0.37 ms  (cached)
+Module _update_constraint_efc__locals__kernel_0539aa50 0539aa5 load on device 'cuda:0' took 0.36 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_sparse__locals__kernel_801f2ee2 801f2ee load on device 'cuda:0' took 0.35 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_b20934d7 b20934d load on device 'cuda:0' took 0.35 ms  (cached)
+Module _update_gradient_grad__locals__kernel_c876081d c876081 load on device 'cuda:0' took 0.34 ms  (cached)
+Module _update_gradient_init_h_sparse__locals__kernel_f82bfdd8 f82bfdd load on device 'cuda:0' took 0.35 ms  (cached)
+Module _JTDACJ_sparse__locals__kernel_765abea5 765abea load on device 'cuda:0' took 0.36 ms  (cached)
+Module _JTDACJ_sparse__locals__kernel_84216d1a 13aba53 load on device 'cuda:0' took 0.41 ms  (cached)
+Module _update_gradient_cholesky__locals__kernel_6c06c3f2 efb5dd3 load on device 'cuda:0' took 28.61 ms  (cached)
+Module _linesearch_jv_fused_kernel__locals__kernel_5189c750 5189c75 load on device 'cuda:0' took 0.36 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_16ef30a1 fe96231 load on device 'cuda:0' took 2279.53 ms  (compiled)
+Module _solve_done__locals__kernel_a46fb74d a46fb74 load on device 'cuda:0' took 0.61 ms  (cached)
+Module mujoco_warp._src.derivative 73aac08 load on device 'cuda:0' took 1.15 ms  (cached)
+Module _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.60 ms  (cached)
+Module robosimstudio.core.readback 4427528 load on device 'cuda:0' took 1.33 ms  (cached)
+[rss] cuda:0 (ROBOSIMSTUDIO_DEVICE=cuda:0) · sponge on superdex, stepped on the CPU each control step · CUDA graphs on · renderer tiled (ovrtx is not installed)

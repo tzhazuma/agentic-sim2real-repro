@@ -83,9 +83,7 @@ Details: `results/Official_Others/report.md`, `official_others/`.
 
 - Official repo cloned and all 20 safetensors shards (~56 GB) downloaded.
 - 4-bit bitsandbytes load on RTX 5090 GPU3: 17.0 s, allocated 17.92 GB; OpenAI-compatible server ran and official client got HTTP 200 (1836 prompt tokens, 2 images, 1200 tokens, 164.1 s, 7.31 tok/s).
-- **Output was degenerate repetition/gibberish**, not valid action JSON; 8-bit (71.4 s, 29.95 GB) and manual `2+2` test degraded similarly. Functional smoke not passed; no LIBERO-Pro run.
-
-Details: `results/RoMA_27B/report.md`, `metrics`/`slides_summary.json`, scripts in `roma_official/`.
+- Initial 4-bit/8-bit runs produced degenerate repetition; **2026-12-16 follow-up found the root cause was 4 corrupted cached safetensors shards** (`model-00001`–`00004`, sha256 mismatch vs HF), not bitsandbytes itself. After re-downloading those 4 shards (20/20 sha256 OK), vLLM BF16 became coherent (see server rerun updates below). Historical details: `results/RoMA_27B/report.md`; fixed run: `results/RoMA_27B_vllm/report.md`.
 
 ## Reproduction 6 — Mini v3: SimEX / Real2Worlds2Real mechanisms
 
@@ -105,16 +103,61 @@ Details: `results/Mini_SimEX_R2W2R/report.md`, `metrics.json`, `slides_summary.j
   - Real **Qwen3-VL-4B** (148 server endpoint, 5 trials/task/mode, ~0.90–0.92 s per action): **Paused 9/10 = 90% vs Real-Time 0/10 = 0%** (click_grasp 80%→0%, dexterous 100%→0%). This reproduces the Xiaohongshu note's main observation: <1 s latency destroys otherwise successful offline manipulation.
 - Details: `results/Skydive_RUABench_like/report.md`, `metrics.json`, `slides_summary.json`, `plots/`, `docs/skydive_ruabench_approach.md`.
 
-**In progress / blocked by temporary SSH outage**: server-side reruns/expansions of RoMA-27B vLLM BF16 TP, RoboSimStudio deeper CPU/GPU comparison, GaP quickstart with local vLLM, SPAR extended spatial evaluation + megakernel research, MuJoCo/LIBERO small-VLM grounding, and official RUABench Isaac Sim evaluation. These will be added once the 5090 hosts are reachable again.
+**Remaining limitations (honest scope)**: full official RUABench Isaac Sim episodes were not run (needs Isaac Sim 5.1/Lab 2.3.2 + assets); RoMA LIBERO-Pro 60-task smoke not run (missing robosuite/LIBERO-PRO assets/disk); GaP blocked only at gated `facebook/sam3` weights; SPAR official 5090D megakernel latency not reproduced (requires SPAR-matched vLLM + mixed checkpoint); Qwen3.5-4B vLLM launch failed on CUDA13-built vLLM vs driver 12.8, so Qwen3.5-4B/9B were run via transformers instead.
 
 ## Partial fallback — MuJoCo RGB + small VLM 2D grounding
 
-Because SSH was unavailable, a local MuJoCo 4.1 fallback was run (simulation client local, VLM inference on the 148 server endpoint `qwen3-vl-4b-instruct`):
+An initial local MuJoCo 4.1 fallback was run while SSH was down, then fully rerun on the 148 server (see 2026-12-16 server rerun updates) (simulation client local, VLM inference on the 148 server endpoint `qwen3-vl-4b-instruct`):
 
 - 10 randomized MuJoCo scenes x 2 camera views (`default`/`perturb`) x 2 targets = **40 RGB grounding queries** (320x240), ground truth from segmentation-mask centroids, hit threshold 18 px.
 - **Qwen3-VL-4B**: 55% hit (22/40), mean error 19.2 px, median 15.6 px, 0 parse errors; latency mean 0.765 s / P50 0.692 s / P95 0.930 s.
 - **Programmatic color detector baseline**: 100% hit (40/40), mean error 6.3 px. By target: red cube 28.6%, green sphere 71.4%, blue cylinder 66.7%.
 - Not run: Qwen4-35B-A3B / Qwen3.5-4B/9B comparison and LIBERO closed loop (blocked by SSH outage). Details: `results/VLM_Mini_MuJoCo/report.md`, `metrics.json`, `slides_summary.json`, `overlays/`, `plots/`; code `repro_vlm_mujoco/mj_grounding.py`.
+
+
+## 2026-12-16 server rerun updates (148/149, real runs)
+
+### RoMA-27B fixed weights + vLLM BF16 (149 GPU0/1)
+- **Root cause found**: the shared cached `RoMA-27B` had 4/20 corrupted shards (`model-00001`..`00004`, sizes matched HF but sha256 differed; `.incomplete` remnants in cache). Re-downloaded those 4 shards to `/dev/shm/tangzh_roma_149/models/RoMA-27B_fixed`, symlinked 16 good shards; **20/20 sha256 now match HF**.
+- Fixed model on vLLM 0.35.0 (torch 2.14.0+cu130, transformers 5.25.1) on 149 GPU0/1, TP=2, port 18100, 24576 max len, TRITON_ATTN + TORCH_SDPA + eager; load **7m37s**, ~25.6GiB weights/card, ~29.8/28.6GB used. TP=3 impossible in stock vLLM (vision heads 16 / vocab 248320 not divisible by 3); driver flash-attn PTX incompatible -> triton/SDPA workaround.
+- **Functional smoke passed after repair**: simple prompt `2+2` -> `Four` (HTTP 200, 4.82s); official `roma.deploy.client` 2-image sample -> HTTP 200, coherent thinking/NOTES/COMMANDS, `point down` / `move 0.5 0.3 -1.3`, all commands valid (temp=0, 22.17s); temp=0.3 -> `move -1.6 0.3 0` (29.66s, 15.1 tok/s). Official RoMA protocol is text commands (system prompt says No JSON), not action JSON.
+- LIBERO-Pro smoke not run (no `3rdparty/libero_pro`, no robosuite, disk/time limits); success rate not fabricated. Also corrects earlier bitsandbytes conclusion: degeneration came from corrupted shards, not quantization. Details: `results/RoMA_27B_vllm/report.md`.
+
+### SPAR extended evaluation (148 GPU3)
+- Official `eval_libero.py`, same fast/temperature=0/max-turns=35 protocol, **libero_spatial all 10 tasks x 5 trials = 50 episodes: 50/50 success (100%)**, 819/819 valid JSON, 7240 physics steps, 70.6 min wall time.
+- Per-step latency P50 **4.54 s**, P95 6.32 s, mean 4.59 s (transformers BF16 shim). Overlapping spatial t0-3 trials 0-2 exactly reproduce the earlier 24/24 run.
+- 5090D megakernel research: code/kernels are in `spar/edge_5090d/` (`serve_5090d.sh`, `kernels/nvfp4_9b/csrc`, `fast_action_engine.py`); RTX 5090 is SM120/170SM compatible, but the SPAR-compatible vLLM (`--mamba-cache-mode`, modelopt_mixed, DFlash2), mixed megakernel checkpoint and matching torch/flashinfer stack are missing on 148; upstream vllm 0.35 wheel lacks `--mamba-cache-mode`. Official 92 ms P50 not reproduced/claimed. Details: `results/SPAR_extended/report.md`.
+
+### RoboSimStudio deep CPU/GPU comparison (148 GPU0)
+- 16 representative official examples: GPU 14 passed / 2 failed (`14_water` missing genesis, `03_many_worlds` missing graph-as-policy); CPU 10 passed / 6 GPU/genesis-only or unsupported.
+- Single-scene physics (1/4/16/64 boxes, 100 control steps): CPU **0.94 / 1.23 / 2.27 / 6.32 ms/step** vs GPU **2.00 / 1.89 / 3.52 / 84.7 ms/step** (n=64 default `njmax=512` overflow; with `njmax=nconmax=2048` GPU 30.9 ms/step, still ~7.5x slower than CPU 4.14 ms). Small single-scene GPU physics is not faster.
+- Tiled 960x540 render: GPU warm frame **0.84-1.18 ms** vs CPU 192-389 ms (**168-405x faster**).
+- Multi-world batch (`num_worlds`): GPU W=1/4/16/64/256 total **2.15/2.10/2.18/2.66/2.92 ms/step**; per-world cost 2.15/0.526/0.136/0.0416/0.0114 ms (W=256 = 89,399 world-steps/s, mempool 51 MiB); CPU MuJoCo C rejects `num_worlds>1`; GPU becomes cheaper per world around **W>=3-4**.
+- Synthetic demo throughput (1 box, 100 steps; not the 500-demo pipeline): 50 demos CPU 0.343 s/demo vs GPU batched 0.0245 s/demo (~14x incl. build).
+- Parameter scans: 12° friction threshold (mu<=0.20 slide, >=0.25 stick) and slope threshold (mu=0.30; <=15° stick, >=20° slide) match CPU/GPU; terminal slide dx differs up to 18.5-23%; mass 0.02-2 kg CPU exact vs GPU 1-2% dispersion; restitution tunable writes returned True but had no effect on trajectories (both CPU/GPU); GPU emitted 89 linesearch warnings. Details: `results/RoboSimStudio_deep/report.md`.
+
+### GaP quickstart with local endpoint (148 GPU2 / 8000)
+- Fixed `uv sync --extra quickstart` (`nvidia-curobo` setuptools error) by preinstalling setuptools+wheel in `.venv` and adding `graph-as-policy -> gap` symlink: **rc=0, 240 packages** (torch 2.9.1, nvidia-curobo 0.8.0, mujoco 3.6.0, viser 1.0.30, libero 0.2.0, robosuite 1.4.0); tool bundles (geometry/grounding-dino/sam3/vlm/curobo) installed; torch cu130 bundles downgraded to cu128.
+- Local vLLM (Qwen3.5-4B on GPU2/18200) **failed**: vLLM 0.26.0 C extension links `/usr/local/cuda-13.0/libcudart.so.13`; driver 570.211.01 only supports CUDA 12.8 (`CUDA driver version is insufficient...`). Used existing local OpenAI-compatible **Qwen3-VL-4B** at `127.0.0.1:8000` (transformers) instead.
+- Actual `gap run examples/libero_quickstart/graph --sim libero_object_all_variance/0 --no-video`: LIBERO env + 5 tool bundles + **Grounding DINO (7 boxes after NMS) + local VLM tournament (6 queries, selected box 0)** all executed; blocked at **SAM3 `facebook/sam3` gated repo 403** (no authorized HF token/cache); run ended failure/reward 0 after 59.7s. Static checks still pass (`graph --validate-only` 0 errors 0 warnings, `graph_planner` 0 errors 1 warning, `skills check` 43 PASS). Details: `results/GaP_vllm/report.md`.
+
+### Mini v3 GPU rerun and larger scale (148 GPU0)
+- Same config GPU (RTX 5090, 237.7s) reproduces CPU (348.4s): A base 19.3%/18.3% (CPU=GPU), rand+sandbox 22.3%, diff+sandbox 20.3% vs CPU 19.7% (OOD 19.3% vs 19.0%), no-sandbox label error 13.6% vs CPU 13.3%; B1 N=100 filtered 19.3% vs unfiltered 12.7%; B2 five_failure_weighted 17.0%. Minor differences from CPU/CUDA RNG/ordering.
+- Larger scale (epochs=220, Ns=100/200/400, 410.9s): diff+sandbox 25.7% vs random+sandbox 27.7%, no-sandbox 30.7% (12.9% label error); B1 filtered 20.7/32.0/43.3% vs unfiltered 14.3/29.0/45.0% (filtering advantage disappears/reverses at N=400); B2 single 10.9%, three 11.1%, five_balanced 16.0%, five_failure_weighted 18.0%. Details: `results/Mini_SimEX_R2W2R/report_gpu.md`, `report_gpu_scale.md`.
+
+### MuJoCo / LIBERO grounding + small VLM comparison (148 server)
+- Server MuJoCo rerun (20 scenes x 2 views x 2 targets = 80 queries, 320x240, 18px): color detector **100%** (mean 6.27px); Qwen3-VL-4B **42.5%** (34/80, mean 21.54px; first 10 scenes 55% reproduces local fallback exactly), 0 parse errors, latency mean 0.910s / P50 0.944s.
+- LIBERO true RGB grounding (libero_spatial task 0/2, 5 states, 2 targets = 20 queries, 256x256, 24px): Qwen3-VL-4B **80%** (task0 100%, task2 60%), mean 16.70px; image-center baseline 25%. LIBERO segmentation unavailable (robosuite wrapper/mujoco mismatch), GT via calibrated analytic projection + overlay check.
+- LIBERO scripted OSC pick-place (3 states): `libero_object` task0 oracle **3/3**, Qwen3-VL-4B selection **0/3** (46px / 0.244m error); `libero_spatial` bowl task0 oracle 0/3 (bowl diameter > gripper opening, controller limit).
+- Text-policy comparison (40 queries: 20 projection / 10 spatial selection / 10 planning JSON):
+  | model | input | projection | selection | planning | latency mean (proj/sel/plan) |
+  |---|---|---:|---:|---:|---|
+  | Qwen3-VL-4B | text | 5% | 90% | 100% | 0.77 / 0.24 / 1.54 s |
+  | Qwen4-35B-A3B (llama-swap :18000) | text+reasoning | 20% (80% parsed) | 20% | 100% | 10.9 / 7.3 / 0.87 s |
+  | Qwen3.5-4B (transformers, 148 GPU2) | text | 5%* | 80% | 100% | 5.08 / 0.40 / 2.45 s |
+  | Qwen3.5-9B (transformers, 148 GPU2) | text | 30% | 80% | 100% | 1.01 / 0.56 / 3.03 s |
+  (*4B projection had 16/20 truncated reasoning at max_tokens=160; 9B best projection/error 58.8px.) Qwen4 loading took ~36s and had 4/20 empty projection content at max_tokens=4096. Qwen3.5-9B (19.3GB) was downloaded to server `/dev/shm/tangzh_vlm_mini/qwen35_9b`.
+- Details: `results/VLM_Mini_MuJoCo/report_server.md`, `report_qwen35.md`, `metrics_server.json`, `qwen35_text_server.json`; scripts in `repro_vlm_mujoco/`.
 
 ## Docs
 

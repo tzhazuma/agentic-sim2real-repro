@@ -1,0 +1,48 @@
+{
+  "status": "partial",
+  "headline": "GaP 跑通 sim+DINO+本地 VLM，卡在 gated SAM3；vLLM 因 CUDA13 不兼容失败",
+  "steps": [
+    "在 148 GPU2 启动 Qwen3.5-4B vLLM (18200)：4 次参数调整均因 CUDA13 运行时失败",
+    "改用 148 已部署 8000 端点 (qwen3-vl-4b-instruct，transformers)",
+    "预装 setuptools+wheel 并补 graph-as-policy 链接，uv sync --extra quickstart rc=0（240 包）",
+    "真实运行 libero_quickstart graph：LIBERO sim + DINO + VLM 成功，SAM3 403 阻塞",
+    "静态验证复测：graph 0 errors/0 warnings；graph_planner 0 errors/1 warning；skills check 43 PASS"
+  ],
+  "notes": [
+    "vLLM 0.26.0 链接 libcudart.so.13，而驱动 570.211.01 仅支持 CUDA 12.8；--skip-mm-profiling/VLLM_USE_FLASHINFER_SAMPLER=0/--enforce-eager 均失败",
+    "facebook/sam3 为 manual gated repo，本地 HF token 未授权，hf-mirror 403；未伪造 token",
+    "运行期间 GPU2 被其他任务 llama-server 占用 29.15GiB 导致 DINO OOM，改 CPU 成功执行 DINO+VLM"
+  ],
+  "metrics": [
+    [
+      "240 包",
+      "uv sync quickstart",
+      "green",
+      "rc=0，含 cuRobo 0.8.0、viser 1.0.30、mujoco 3.6.0"
+    ],
+    [
+      "SAM3 403",
+      "quickstart 阻塞点",
+      "red",
+      "DINO 7 框 + 本地 VLM 锦标赛成功，reward 0"
+    ],
+    [
+      "失败",
+      "vLLM 18200 (CUDA13)",
+      "orange",
+      "驱动 12.8 不兼容；改用 8000 端点"
+    ],
+    [
+      "43 PASS",
+      "静态验证",
+      "purple",
+      "graph/graph_planner validate + skills check"
+    ]
+  ],
+  "result_lines": [
+    "修复 setuptools+wheel 与 graph-as-policy 链接后 uv sync --extra quickstart 成功（240 包，cuRobo 0.8.0）。",
+    "vLLM 0.26 链接 CUDA13 运行时与驱动 12.8 不兼容，18200 Qwen3.5-4B 启动失败；改用已有 8000 Qwen3-VL-4B 端点。",
+    "真实 gap quickstart 已跑通 LIBERO sim + Grounding DINO（7 框）+ 本地 VLM 锦标赛（6 次 query，选中 box 0）。",
+    "最终 SAM3 加载 facebook/sam3 报 GatedRepoError 403，reward 0；需授权 SAM3 权重后重跑。"
+  ]
+}

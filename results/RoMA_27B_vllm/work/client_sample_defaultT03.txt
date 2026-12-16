@@ -1,0 +1,9 @@
+<think>
+The wrist now shows the whole ball centred near (191,305), diameter about 116 pixels. Using the estimated centre height z4.75, its ray is (0.231,0.019,-0.973)+(-1/346.7)(0.023,-1,-0.014)+(114.3/346.7)(-0.973,-0.019,-0.231)=(-0.090,0.014,-1.049). Distance (25.9-4.75)/1.049=20.2 gives centre (40.9,9.2,4.75). The apparent diameter gives 116*20.2/346.7=6.75 cm, consistent with a tennis ball. The front confirms it has not moved.
+The current fingertips are (40.3,8.9,12.8). A down15 approach to the ball centre would advance x by (12.8-4.75)*0.26/0.97=2.16 cm. Therefore the pregrasp should be x40.9-2.16=38.7, y9.2. I will shift (-1.6,+0.3,0) while still 5.5 cm above the ball's top, then check the view before descending.
+</think>
+
+NOTES:
+Ball centre refined from wrist to (40.9,9.2,4.75), diameter about 6.75 cm, uncertainty roughly 0.7 cm. Hand (40.3,8.9,12.8), down15, open. Shift to pregrasp (38.7,9.2,12.8) so the tilted descent ends at the ball centre.
+COMMANDS:
+move -1.6 0.3 0

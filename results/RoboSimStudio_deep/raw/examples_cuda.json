@@ -1,0 +1,165 @@
+{
+  "device": "cuda",
+  "rows": [
+    {
+      "example": "examples/00_getting_started/00_hello_world.py",
+      "device": "cuda",
+      "timeout_s": 75,
+      "rc": 0,
+      "elapsed_s": 10.1381132658571,
+      "stdout_tail": "__kernel_c876081d c876081 load on device 'cuda:0' took 0.38 ms  (cached)\nModule _update_gradient_init_h_sparse__locals__kernel_f82bfdd8 f82bfdd load on device 'cuda:0' took 0.37 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_765abea5 765abea load on device 'cuda:0' took 0.41 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_1bbb519d a7831ea load on device 'cuda:0' took 0.90 ms  (cached)\nModule _update_gradient_cholesky__locals__kernel_0bb97519 bc93337 load on device 'cuda:0' took 35.52 ms  (cached)\nModule _linesearch_jv_fused_kernel__locals__kernel_839a8107 839a810 load on device 'cuda:0' took 0.73 ms  (cached)\nModule _linesearch_iterative_kernel__locals__kernel_f46bd663 f379976 load on device 'cuda:0' took 0.58 ms  (cached)\nModule _solve_done__locals__kernel_a46fb74d a46fb74 load on device 'cuda:0' took 0.39 ms  (cached)\nModule mujoco_warp._src.derivative 73aac08 load on device 'cuda:0' took 0.96 ms  (cached)\nModule _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.53 ms  (cached)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.47 ms  (cached)\nthe cube came to rest at z=0.775 m, on a bench whose top is at 0.750 m\n",
+      "stderr_tail": "",
+      "ok": true
+    },
+    {
+      "example": "examples/00_getting_started/01_core_concepts.py",
+      "device": "cuda",
+      "timeout_s": 75,
+      "rc": 0,
+      "elapsed_s": 41.075337540823966,
+      "stdout_tail": "_3281c62b a5ea975 load on device 'cuda:0' took 3772.16 ms  (compiled)\nModule _linesearch_jv_fused_kernel__locals__kernel_de7d205d de7d205 load on device 'cuda:0' took 132.20 ms  (compiled)\nModule _linesearch_iterative_kernel__locals__kernel_f46bd663 f379976 load on device 'cuda:0' took 0.68 ms  (cached)\nModule _solve_done__locals__kernel_a46fb74d a46fb74 load on device 'cuda:0' took 0.53 ms  (cached)\nModule mujoco_warp._src.derivative 73aac08 load on device 'cuda:0' took 0.90 ms  (cached)\nModule _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.55 ms  (cached)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.47 ms  (cached)\nbench_075: the work surface is at z=0.750 m and the scene holds ['ball', 'cube', 'panda', 'table']\n  released  cube z=0.850  ball z=0.950\n  at rest   cube z=0.775  ball z=0.780  t=3.00 s\n  by name   sim['cube'] is cube: True\n  reset     cube z=0.850  t=0.00 s\nvoid: the work surface is at z=0.000 m and the scene holds ['ball', 'cube', 'panda']\n  released  cube z=0.100  ball z=0.200\n  at rest   cube z=0.025  ball z=0.030  t=3.00 s\n  by name   sim['cube'] is cube: True\n  reset     cube z=0.100  t=0.00 s\n",
+      "stderr_tail": "",
+      "ok": true
+    },
+    {
+      "example": "examples/01_cloth/00_towel.py",
+      "device": "cuda",
+      "timeout_s": 75,
+      "rc": "timeout",
+      "elapsed_s": 75.26996638299897,
+      "stdout_tail": "",
+      "stderr_tail": "",
+      "ok": false
+    },
+    {
+      "example": "examples/02_soft/00_sponge.py",
+      "device": "cuda",
+      "timeout_s": 75,
+      "rc": 0,
+      "elapsed_s": 42.12858211901039,
+      "stdout_tail": "nit_h_sparse__locals__kernel_f82bfdd8 f82bfdd load on device 'cuda:0' took 0.37 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_765abea5 765abea load on device 'cuda:0' took 0.38 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_1bbb519d a7831ea load on device 'cuda:0' took 0.45 ms  (cached)\nModule _update_gradient_cholesky__locals__kernel_e4b47356 613d3bb load on device 'cuda:0' took 2837.82 ms  (compiled)\nModule _linesearch_jv_fused_kernel__locals__kernel_3c9de562 3c9de56 load on device 'cuda:0' took 132.97 ms  (compiled)\nModule _linesearch_iterative_kernel__locals__kernel_f46bd663 f379976 load on device 'cuda:0' took 0.54 ms  (cached)\nModule _solve_done__locals__kernel_a46fb74d a46fb74 load on device 'cuda:0' took 0.42 ms  (cached)\nModule mujoco_warp._src.derivative 73aac08 load on device 'cuda:0' took 0.89 ms  (cached)\nModule _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.42 ms  (cached)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.62 ms  (cached)\n[rss] cuda:0 (ROBOSIMSTUDIO_DEVICE=cuda:0) \u00b7 sponge on superdex, stepped on the CPU each control step \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)\n",
+      "stderr_tail": "",
+      "ok": true
+    },
+    {
+      "example": "examples/03_materials/00_rope.py",
+      "device": "cuda",
+      "timeout_s": 75,
+      "rc": "timeout",
+      "elapsed_s": 75.26207902096212,
+      "stdout_tail": "] [info] extrude margin          0.01\n[2026-12-16 12:13:21.410] [CoACD] [info] approximate mode        ch\n[2026-12-16 12:13:21.410] [CoACD] [info] seed                    0\n[2026-12-16 12:13:21.410] [CoACD] [info]  - Manifold Check\n[2026-12-16 12:13:21.424] [CoACD] [info] [1/3] Edge check finish\n[2026-12-16 12:13:22.178] [CoACD] [info] \tTriangle self-intersection\n[2026-12-16 12:13:22.179] [CoACD] [info] Manifold Check Time: 2.426992s\n[2026-12-16 12:13:22.181] [CoACD] [info] Mesh Manifoldness: false\n[2026-12-16 12:13:22.181] [CoACD] [info]  - Preprocess\n[2026-12-16 12:13:22.181] [CoACD] [info] Preprocess resolution: 40\n[2026-12-16 12:13:22.333] [CoACD] [info] Preprocess Time: 15.75126s\n[2026-12-16 12:13:22.334] [CoACD] [info] # Points: 12254\n[2026-12-16 12:13:22.334] [CoACD] [info] # Triangles: 24504\n[2026-12-16 12:13:22.334] [CoACD] [info]  - Decomposition (MCTS)\n[2026-12-16 12:13:22.334] [CoACD] [info] iter 0 ---- waiting pool: 1\n[2026-12-16 12:13:22.338] [CoACD] [info] Processing [0.0%]\n[2026-12-16 12:13:22.484] [CoACD] [info] Processing [100.0%]\n[2026-12-16 12:13:22.484] [CoACD] [info] Compute Time: 0.15035303169861436s\n[2026-12-16 12:13:22.484] [CoACD] [info] # Convex Hulls: 1\n",
+      "stderr_tail": "model holds CABLE joints (LM kernel specialization is pathological); cartesian tracking runs the FD solver instead\nmodel holds CABLE joints (LM kernel specialization is pathological); cartesian tracking runs the FD solver instead\n",
+      "ok": false
+    },
+    {
+      "example": "examples/03_materials/05_paper.py",
+      "device": "cuda",
+      "timeout_s": 75,
+      "rc": 0,
+      "elapsed_s": 59.318961470387876,
+      "stdout_tail": "vice 'cuda:0' took 0.42 ms  (cached)\nModule narrow_phase_gjk_mpr_True_False_write_contact_support_map_default 828685a load on device 'cuda:0' took 1.03 ms  (cached)\nModule newton._src.geometry.narrow_phase eeaa2fe load on device 'cuda:0' took 0.74 ms  (cached)\nModule newton._src.geometry.soft_contacts_sdf aab2780 load on device 'cuda:0' took 2.90 ms  (cached)\nModule newton._src.geometry.kernels 4b3d16e load on device 'cuda:0' took 8993.46 ms  (compiled)\nModule newton._src.geometry.kernels 0774df5 load on device 'cuda:0' took 8956.79 ms  (compiled)\nModule newton._src.solvers.vbd.rigid_vbd_kernels f14758a load on device 'cuda:0' took 1.92 ms  (cached)\nModule newton._src.solvers.vbd.particle_vbd_kernels efa6bbf load on device 'cuda:0' took 10305.37 ms  (compiled)\nModule make_solve_elasticity_tile__locals__solve_elasticity_tile_kernel_cebb5ef2 f8e9914 load on device 'cuda:0' took 2716.26 ms  (compiled)\nModule robosimstudio_materials.paper 0666a12 load on device 'cuda:0' took 554.14 ms  (compiled)\n[rss] cuda:0 (ROBOSIMSTUDIO_DEVICE=cuda:0) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.71 ms  (cached)\n",
+      "stderr_tail": "",
+      "ok": true
+    },
+    {
+      "example": "examples/03_materials/10_cutting.py",
+      "device": "cuda",
+      "timeout_s": 75,
+      "rc": 0,
+      "elapsed_s": 31.43401269009337,
+      "stdout_tail": ":0' took 0.45 ms  (cached)\nModule _update_gradient_grad__locals__kernel_c876081d c876081 load on device 'cuda:0' took 0.37 ms  (cached)\nModule _update_gradient_init_h_sparse__locals__kernel_f82bfdd8 f82bfdd load on device 'cuda:0' took 0.37 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_765abea5 765abea load on device 'cuda:0' took 0.47 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_98f024ec fa79ddf load on device 'cuda:0' took 0.61 ms  (cached)\nModule _update_gradient_cholesky__locals__kernel_c1cb9e18 f462ea4 load on device 'cuda:0' took 5845.39 ms  (compiled)\nModule _linesearch_jv_fused_kernel__locals__kernel_91755cf0 91755cf load on device 'cuda:0' took 205.75 ms  (compiled)\nModule _linesearch_iterative_kernel__locals__kernel_f46bd663 f379976 load on device 'cuda:0' took 0.79 ms  (cached)\nModule _solve_done__locals__kernel_a46fb74d a46fb74 load on device 'cuda:0' took 0.61 ms  (cached)\nModule mujoco_warp._src.derivative 73aac08 load on device 'cuda:0' took 1.25 ms  (cached)\nModule _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.66 ms  (cached)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.74 ms  (cached)\n",
+      "stderr_tail": "",
+      "ok": true
+    },
+    {
+      "example": "examples/03_materials/11_granular.py",
+      "device": "cuda",
+      "timeout_s": 75,
+      "rc": 0,
+      "elapsed_s": 65.12452322803438,
+      "stdout_tail": ")\nModule map_mul ab9aa32 load on device 'cuda:0' took 160.25 ms  (compiled)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.58 ms  (cached)\n[rss] cuda:0 (ROBOSIMSTUDIO_DEVICE=cuda:0) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)\nModule _copy_reset_view_rows_kernel_b1388c9e b251a03 load on device 'cuda:0' took 0.56 ms  (cached)\nModule _copy_reset_view_rows_kernel_b1388c9e 95bd9f7 load on device 'cuda:0' took 0.43 ms  (cached)\nModule _copy_reset_view_rows_kernel_b1388c9e fa0b142 load on device 'cuda:0' took 0.45 ms  (cached)\nModule _copy_reset_view_rows_kernel_b1388c9e 781ebe2 load on device 'cuda:0' took 323.43 ms  (compiled)\nModule _zero_reset_view_rows_kernel_9c2de979 5f02c67 load on device 'cuda:0' took 0.66 ms  (cached)\nModule _zero_reset_view_rows_kernel_9c2de979 4bb6fd7 load on device 'cuda:0' took 197.72 ms  (compiled)\nModule _scatter_reset_owned_rows_kernel_da2cd0bc 9c4778b load on device 'cuda:0' took 162.09 ms  (compiled)\nModule _scatter_reset_owned_rows_kernel_da2cd0bc 85a4268 load on device 'cuda:0' took 213.39 ms  (compiled)\nModule _scatter_reset_owned_rows_kernel_da2cd0bc eb9388b load on device 'cuda:0' took 277.64 ms  (compiled)\n",
+      "stderr_tail": "/dev/shm/tangzh_rss/robosimstudio/.venv/lib/python3.12/site-packages/newton/_src/solvers/mujoco/solver_mujoco.py:7615: UserWarning: Geom pusher_120: authored margin=0.004000000189989805 zeroed for NATIVECCD/MULTICCD compatibility (#2106). To honor this value, switch to Newton's collision pipeline by constructing the solver with use_mujoco_contacts=False and feeding Newton-generated contacts into step().\n  add_geoms(child)\n",
+      "ok": true
+    },
+    {
+      "example": "examples/03_materials/12_liquid.py",
+      "device": "cuda",
+      "timeout_s": 75,
+      "rc": 0,
+      "elapsed_s": 17.548343575093895,
+      "stdout_tail": "0' took 0.41 ms  (cached)\nModule map_mul ab9aa32 load on device 'cuda:0' took 0.38 ms  (cached)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.43 ms  (cached)\n[rss] cuda:0 (ROBOSIMSTUDIO_DEVICE=cuda:0) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)\nModule _copy_reset_view_rows_kernel_b1388c9e b251a03 load on device 'cuda:0' took 0.71 ms  (cached)\nModule _copy_reset_view_rows_kernel_b1388c9e 95bd9f7 load on device 'cuda:0' took 0.46 ms  (cached)\nModule _copy_reset_view_rows_kernel_b1388c9e fa0b142 load on device 'cuda:0' took 0.45 ms  (cached)\nModule _copy_reset_view_rows_kernel_b1388c9e 781ebe2 load on device 'cuda:0' took 0.46 ms  (cached)\nModule _zero_reset_view_rows_kernel_9c2de979 5f02c67 load on device 'cuda:0' took 0.39 ms  (cached)\nModule _zero_reset_view_rows_kernel_9c2de979 4bb6fd7 load on device 'cuda:0' took 0.43 ms  (cached)\nModule _scatter_reset_owned_rows_kernel_da2cd0bc 9c4778b load on device 'cuda:0' took 0.42 ms  (cached)\nModule _scatter_reset_owned_rows_kernel_da2cd0bc 85a4268 load on device 'cuda:0' took 0.45 ms  (cached)\nModule _scatter_reset_owned_rows_kernel_da2cd0bc eb9388b load on device 'cuda:0' took 0.44 ms  (cached)\n",
+      "stderr_tail": "n=0.0020000000949949026 zeroed for NATIVECCD/MULTICCD compatibility (#2106). To honor this value, switch to Newton's collision pipeline by constructing the solver with use_mujoco_contacts=False and feeding Newton-generated contacts into step().\n  add_geoms(child)\n/dev/shm/tangzh_rss/robosimstudio/.venv/lib/python3.12/site-packages/newton/_src/solvers/mujoco/solver_mujoco.py:7615: UserWarning: Geom cup_wall_x_lo_123: authored margin=0.0020000000949949026 zeroed for NATIVECCD/MULTICCD compatibility (#2106). To honor this value, switch to Newton's collision pipeline by constructing the solver with use_mujoco_contacts=False and feeding Newton-generated contacts into step().\n  add_geoms(child)\n/dev/shm/tangzh_rss/robosimstudio/.venv/lib/python3.12/site-packages/newton/_src/solvers/mujoco/solver_mujoco.py:7615: UserWarning: Geom cup_wall_x_hi_124: authored margin=0.0020000000949949026 zeroed for NATIVECCD/MULTICCD compatibility (#2106). To honor this value, switch to Newton's collision pipeline by constructing the solver with use_mujoco_contacts=False and feeding Newton-generated contacts into step().\n  add_geoms(child)\n/dev/shm/tangzh_rss/robosimstudio/.venv/lib/python3.12/site-packages/newton/_src/solvers/mujoco/solver_mujoco.py:7615: UserWarning: Geom cup_wall_y_lo_125: authored margin=0.0020000000949949026 zeroed for NATIVECCD/MULTICCD compatibility (#2106). To honor this value, switch to Newton's collision pipeline by constructing the solver with use_mujoco_contacts=False and feeding Newton-generated contacts into step().\n  add_geoms(child)\n/dev/shm/tangzh_rss/robosimstudio/.venv/lib/python3.12/site-packages/newton/_src/solvers/mujoco/solver_mujoco.py:7615: UserWarning: Geom cup_wall_y_hi_126: authored margin=0.0020000000949949026 zeroed for NATIVECCD/MULTICCD compatibility (#2106). To honor this value, switch to Newton's collision pipeline by constructing the solver with use_mujoco_contacts=False and feeding Newton-generated contacts into step().\n  add_geoms(child)\n",
+      "ok": true
+    },
+    {
+      "example": "examples/03_materials/13_dough.py",
+      "device": "cuda",
+      "timeout_s": 75,
+      "rc": 0,
+      "elapsed_s": 19.92656617704779,
+      "stdout_tail": "0' took 0.40 ms  (cached)\nModule map_mul ab9aa32 load on device 'cuda:0' took 0.40 ms  (cached)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.43 ms  (cached)\n[rss] cuda:0 (ROBOSIMSTUDIO_DEVICE=cuda:0) \u00b7 CUDA graphs on \u00b7 renderer tiled (ovrtx is not installed)\nModule _copy_reset_view_rows_kernel_b1388c9e b251a03 load on device 'cuda:0' took 0.64 ms  (cached)\nModule _copy_reset_view_rows_kernel_b1388c9e 95bd9f7 load on device 'cuda:0' took 0.44 ms  (cached)\nModule _copy_reset_view_rows_kernel_b1388c9e fa0b142 load on device 'cuda:0' took 0.45 ms  (cached)\nModule _copy_reset_view_rows_kernel_b1388c9e 781ebe2 load on device 'cuda:0' took 0.45 ms  (cached)\nModule _zero_reset_view_rows_kernel_9c2de979 5f02c67 load on device 'cuda:0' took 0.41 ms  (cached)\nModule _zero_reset_view_rows_kernel_9c2de979 4bb6fd7 load on device 'cuda:0' took 0.43 ms  (cached)\nModule _scatter_reset_owned_rows_kernel_da2cd0bc 9c4778b load on device 'cuda:0' took 0.39 ms  (cached)\nModule _scatter_reset_owned_rows_kernel_da2cd0bc 85a4268 load on device 'cuda:0' took 0.44 ms  (cached)\nModule _scatter_reset_owned_rows_kernel_da2cd0bc eb9388b load on device 'cuda:0' took 0.44 ms  (cached)\n",
+      "stderr_tail": "",
+      "ok": true
+    },
+    {
+      "example": "examples/03_materials/14_water.py",
+      "device": "cuda",
+      "timeout_s": 75,
+      "rc": 1,
+      "elapsed_s": 9.159192186780274,
+      "stdout_tail": " load on device 'cuda:0' took 1.00 ms  (cached)\nModule warp._src.coloring 811e0ea load on device 'cpu' took 2.89 ms  (cached)\nModule validate_and_correct_inertia_kernel_1ff2ac62 1ff2ac6 load on device 'cuda:0' took 0.66 ms  (cached)\nModule newton._src.geometry.bvh 58a3a49 load on device 'cuda:0' took 0.90 ms  (cached)\nModule create_eval_articulation_fk_tile__locals__eval_articulation_fk_tile_37579831 5768819 load on device 'cuda:0' took 0.62 ms  (cached)\nModule newton._src.solvers.mujoco.kernels f77d9bf load on device 'cuda:0' took 11.21 ms  (cached)\nModule mujoco_warp._src.set_const 4f91db5 load on device 'cuda:0' took 2.12 ms  (cached)\nModule mujoco_warp._src.smooth 7937da7 load on device 'cuda:0' took 2.62 ms  (cached)\nModule _small_cholesky_factorize_block__locals__kernel_79a57364 20d25ea load on device 'cuda:0' took 0.60 ms  (cached)\nModule _tile_cholesky_factorize_block__locals__kernel_9f936d9a 297f8b4 load on device 'cuda:0' took 35.09 ms  (cached)\nModule _small_cholesky_solve_block__locals__kernel_c4e2dcc2 4c4cbb4 load on device 'cuda:0' took 0.69 ms  (cached)\nModule _tile_cholesky_solve_block__locals__kernel_4e00920c d5eb3a9 load on device 'cuda:0' took 37.40 ms  (cached)\n",
+      "stderr_tail": "= _compile(\n            ^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 1140, in _compile\n    pipeline = _assemble(\n               ^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 954, in _assemble\n    program = (compose or _compose)(\n              ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/physics/compose.py\", line 782, in compose\n    host_solvers[island.name] = cls(model, recipe=recipe, substeps=int(island.backend.substeps), **params)\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/engines/host.py\", line 74, in __init__\n    self.bridge = self.open(model, self.recipe, substeps=self.substeps, **params)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/engines/genesis/solver.py\", line 122, in open\n    return SphBridge(model, {**shared, **liquid}, **options)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/engines/genesis/sph.py\", line 288, in __init__\n    gs = ensure_initialized(precision, coupler=\"legacy\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/engines/genesis/runtime.py\", line 80, in ensure_initialized\n    gs = require_genesis()\n         ^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/engines/genesis/runtime.py\", line 55, in require_genesis\n    raise ImportError(\nImportError: the 'genesis' backend needs the genesis-world wheel (and libuipc for cloth and soft bodies): install the [genesis] extra in a virtual environment of its own, with this checkout on PYTHONPATH (the commands are in pyproject.toml's [genesis] comment). It ships for Linux/Windows x86 with an NVIDIA GPU only.\n",
+      "ok": false
+    },
+    {
+      "example": "examples/04_extending/00_add_a_robot.py",
+      "device": "cuda",
+      "timeout_s": 75,
+      "rc": 0,
+      "elapsed_s": 10.345660011284053,
+      "stdout_tail": "locals__kernel_c876081d c876081 load on device 'cuda:0' took 0.38 ms  (cached)\nModule _update_gradient_init_h_sparse__locals__kernel_f82bfdd8 f82bfdd load on device 'cuda:0' took 0.36 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_765abea5 765abea load on device 'cuda:0' took 0.39 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_1bbb519d a7831ea load on device 'cuda:0' took 0.43 ms  (cached)\nModule _update_gradient_cholesky__locals__kernel_0bb97519 bc93337 load on device 'cuda:0' took 31.04 ms  (cached)\nModule _linesearch_jv_fused_kernel__locals__kernel_839a8107 839a810 load on device 'cuda:0' took 0.38 ms  (cached)\nModule _linesearch_iterative_kernel__locals__kernel_f46bd663 f379976 load on device 'cuda:0' took 0.48 ms  (cached)\nModule _solve_done__locals__kernel_a46fb74d a46fb74 load on device 'cuda:0' took 0.38 ms  (cached)\nModule mujoco_warp._src.derivative 73aac08 load on device 'cuda:0' took 0.87 ms  (cached)\nModule _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.41 ms  (cached)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.53 ms  (cached)\nmy_panda stands with its tool centre at (0.457, -0.115, 0.981) m\n",
+      "stderr_tail": "",
+      "ok": true
+    },
+    {
+      "example": "examples/04_extending/02_suction.py",
+      "device": "cuda",
+      "timeout_s": 75,
+      "rc": 0,
+      "elapsed_s": 71.1701780911535,
+      "stdout_tail": "ce 'cuda:0' took 0.36 ms  (cached)\nModule _update_gradient_grad__locals__kernel_c876081d c876081 load on device 'cuda:0' took 0.36 ms  (cached)\nModule _update_gradient_init_h_sparse__locals__kernel_f82bfdd8 f82bfdd load on device 'cuda:0' took 0.35 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_765abea5 765abea load on device 'cuda:0' took 0.37 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_98f024ec fa79ddf load on device 'cuda:0' took 0.46 ms  (cached)\nModule _update_gradient_cholesky__locals__kernel_c1cb9e18 f462ea4 load on device 'cuda:0' took 29.04 ms  (cached)\nModule _linesearch_jv_fused_kernel__locals__kernel_91755cf0 91755cf load on device 'cuda:0' took 0.38 ms  (cached)\nModule _linesearch_iterative_kernel__locals__kernel_f46bd663 f379976 load on device 'cuda:0' took 0.48 ms  (cached)\nModule _solve_done__locals__kernel_a46fb74d a46fb74 load on device 'cuda:0' took 0.39 ms  (cached)\nModule mujoco_warp._src.derivative 73aac08 load on device 'cuda:0' took 0.87 ms  (cached)\nModule _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.41 ms  (cached)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.54 ms  (cached)\n",
+      "stderr_tail": "/dev/shm/tangzh_rss/robosimstudio/.venv/lib/python3.12/site-packages/mujoco_warp/_src/io.py:863: UserWarning: MULTICCD is enabled, but the scene contains CCD pairs without multicontact support: [('CAPSULE', 'CYLINDER')]. At most 1 contact will be generated for these pairs.\n  warnings.warn(\n",
+      "ok": true
+    },
+    {
+      "example": "examples/06_tasks/02_episodes.py",
+      "device": "cuda",
+      "timeout_s": 75,
+      "rc": 0,
+      "elapsed_s": 12.300728262867779,
+      "stdout_tail": " _update_gradient_init_h_sparse__locals__kernel_f82bfdd8 f82bfdd load on device 'cuda:0' took 0.54 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_765abea5 765abea load on device 'cuda:0' took 0.54 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_1bbb519d a7831ea load on device 'cuda:0' took 0.62 ms  (cached)\nModule _update_gradient_cholesky__locals__kernel_0bb97519 bc93337 load on device 'cuda:0' took 48.80 ms  (cached)\nModule _linesearch_jv_fused_kernel__locals__kernel_839a8107 839a810 load on device 'cuda:0' took 0.63 ms  (cached)\nModule _linesearch_iterative_kernel__locals__kernel_f46bd663 f379976 load on device 'cuda:0' took 0.68 ms  (cached)\nModule _solve_done__locals__kernel_a46fb74d a46fb74 load on device 'cuda:0' took 0.54 ms  (cached)\nModule mujoco_warp._src.derivative 73aac08 load on device 'cuda:0' took 1.15 ms  (cached)\nModule _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.57 ms  (cached)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.67 ms  (cached)\nepisode 0: the cube starts at [0.596 0.04  0.78 ]\nepisode 1: the cube starts at [0.577 0.143 0.78 ]\nepisode 0: the cube starts at [0.596 0.04  0.78 ]\n",
+      "stderr_tail": "",
+      "ok": true
+    },
+    {
+      "example": "examples/07_policies/03_many_worlds.py",
+      "device": "cuda",
+      "timeout_s": 75,
+      "rc": 1,
+      "elapsed_s": 13.876490619964898,
+      "stdout_tail": "device 'cuda:0' took 0.51 ms  (cached)\nModule _update_gradient_init_h_sparse__locals__kernel_f82bfdd8 f82bfdd load on device 'cuda:0' took 0.51 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_765abea5 765abea load on device 'cuda:0' took 0.53 ms  (cached)\nModule _JTDACJ_sparse__locals__kernel_1bbb519d a7831ea load on device 'cuda:0' took 0.62 ms  (cached)\nModule _update_gradient_cholesky__locals__kernel_0bb97519 bc93337 load on device 'cuda:0' took 44.13 ms  (cached)\nModule _linesearch_jv_fused_kernel__locals__kernel_839a8107 839a810 load on device 'cuda:0' took 0.54 ms  (cached)\nModule _linesearch_iterative_kernel__locals__kernel_f46bd663 f379976 load on device 'cuda:0' took 0.69 ms  (cached)\nModule _solve_done__locals__kernel_a46fb74d a46fb74 load on device 'cuda:0' took 0.56 ms  (cached)\nModule mujoco_warp._src.derivative 73aac08 load on device 'cuda:0' took 1.15 ms  (cached)\nModule _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.57 ms  (cached)\nModule robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.68 ms  (cached)\nModule robosimstudio.solvers.control.batched e1d70b1 load on device 'cuda:0' took 2093.75 ms  (compiled)\n",
+      "stderr_tail": "v/shm/tangzh_rss/deep_out/run_example.py\", line 15, in <module>\n    runpy.run_path(path, run_name=\"__main__\")\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/07_policies/03_many_worlds.py\", line 59, in <module>\n    main()\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/07_policies/03_many_worlds.py\", line 52, in main\n    rows = RunnerFleet(job, root=tempfile.mkdtemp()).run()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_bench/run/fleet.py\", line 642, in run\n    self.run_work(fleet, policy, work)\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_bench/run/fleet.py\", line 713, in run_work\n    self._run_wave(fleet, policy, index, members)\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_bench/run/fleet.py\", line 851, in _run_wave\n    policy.reset_wave(slots)\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_policy_agent/fleet/solution.py\", line 387, in reset_wave\n    self._begin_world(slot)\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_policy_agent/fleet/solution.py\", line 411, in _begin_world\n    state.connector = self._new_connector(state)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_policy_agent/fleet/solution.py\", line 470, in _new_connector\n    return make_connector(\n           ^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_policy_agent/connector.py\", line 438, in make_connector\n    base = _connector_base()\n           ^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_policy_agent/connector.py\", line 288, in _connector_base\n    raise ImportError(\nImportError: the graph-as-policy runtime is not installed. Install the [gap] extra (uv sync --extra gap, or uv run --extra gap <script>), which pins gap and gap-core.\n",
+      "ok": false
+    },
+    {
+      "example": "examples/08_demos/wipe_the_bar/wipe_the_bar.py",
+      "device": "cuda",
+      "timeout_s": 75,
+      "rc": 1,
+      "elapsed_s": 0.056605447083711624,
+      "stdout_tail": "",
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/dev/shm/tangzh_rss/deep_out/run_example.py\", line 15, in <module>\n    runpy.run_path(path, run_name=\"__main__\")\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/08_demos/wipe_the_bar/wipe_the_bar.py\", line 14, in <module>\n    import bar\nModuleNotFoundError: No module named 'bar'\n",
+      "ok": false
+    }
+  ]
+}

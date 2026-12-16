@@ -1,0 +1,270 @@
+{
+  "source": "server 148 /dev/shm/tangzh_vlm_mini, 2026-12-16",
+  "server_env": {
+    "host": "10.19.138.148",
+    "python": "/dev/shm/tangzh_spar/libero_venv/bin/python (3.12.3, mujoco 3.2.3, robosuite 1.4.0, PIL 13.0.0, numpy 2.5.5, matplotlib 3.11.2)",
+    "gl": "MUJOCO_GL=egl PYOPENGL_PLATFORM=egl EGL_PLATFORM=device",
+    "LIBERO": "/dev/shm/tangzh_spar/LIBERO (read-only reuse), LIBERO_CONFIG_PATH=/dev/shm/tangzh_spar/libero_cfg",
+    "endpoints": {
+      "qwen3_vl_4b": "http://127.0.0.1:8000/v1 model qwen3-vl-4b-instruct (image+text)",
+      "qwen3_5_4b": "http://127.0.0.1:18200/v1 NOT AVAILABLE: vLLM process crashed at startup (EngineCore initialization failed in /dev/shm/tangzh_other_official/vllm_18200.log); port not listening",
+      "qwen4_35b_a3b": "http://10.19.138.148:18000/v1 model qwen4-5090/q4-quality (llama-swap GGUF, text-only reasoning model; API key read from /proc/545126/environ in-shell, not stored)",
+      "qwen3_5_9b": "not attempted: no local cache and no free/non-reserved GPU allowed for starting a new heavy service"
+    },
+    "gpu_policy": "did not touch GPU2/GaP or GPU3/SPAR; no model service started by this task"
+  },
+  "mujoco_grounding_server": {
+    "queries": 80,
+    "scenes": 20,
+    "seed": 20261216,
+    "hit_px": 18.0,
+    "wall_time_s": 79.0434901714325,
+    "color_baseline": {
+      "n": 80,
+      "hit_rate": 1.0,
+      "mean_err_px": 6.269374999999999,
+      "median_err_px": 6.859999999999999
+    },
+    "vlm": {
+      "n": 80,
+      "hit_rate": 0.425,
+      "mean_err_px": 21.538125,
+      "median_err_px": 19.53
+    },
+    "vlm_latency_s": {
+      "mean": 0.9100374999999999,
+      "p50": 0.9435,
+      "p95": 0.96915
+    },
+    "vlm_parse_errors": 0,
+    "by_view": {
+      "default": {
+        "n": 40,
+        "color_hit_rate": 1.0,
+        "vlm_hit_rate": 0.425,
+        "vlm_mean_err_px": 20.209
+      },
+      "perturb": {
+        "n": 40,
+        "color_hit_rate": 1.0,
+        "vlm_hit_rate": 0.425,
+        "vlm_mean_err_px": 22.867250000000002
+      }
+    },
+    "by_target": {
+      "red_cube": {
+        "n": 26,
+        "color_hit_rate": 1.0,
+        "vlm_hit_rate": 0.2692307692307692
+      },
+      "green_sphere": {
+        "n": 28,
+        "color_hit_rate": 1.0,
+        "vlm_hit_rate": 0.5357142857142857
+      },
+      "blue_cylinder": {
+        "n": 26,
+        "color_hit_rate": 1.0,
+        "vlm_hit_rate": 0.46153846153846156
+      }
+    },
+    "first10_scenes_subset": {
+      "n": 40,
+      "vlm_hit_rate": 0.55,
+      "vlm_mean_err_px": 18.916,
+      "vlm_median_err_px": 14.8,
+      "color_hit_rate": 1.0,
+      "vlm_latency_mean_s": 0.916675,
+      "vlm_latency_p50_s": 0.9575
+    }
+  },
+  "mujoco_grounding_local_reference": {
+    "queries": 40,
+    "color_baseline": {
+      "n": 40,
+      "hit_rate": 1.0,
+      "mean_err_px": 6.2705,
+      "median_err_px": 6.949999999999999
+    },
+    "vlm": {
+      "n": 40,
+      "hit_rate": 0.55,
+      "mean_err_px": 19.159249999999997,
+      "median_err_px": 15.649999999999999
+    },
+    "vlm_latency_s": {
+      "mean": 0.764675,
+      "p50": 0.692,
+      "p95": 0.9295499999999999
+    },
+    "vlm_parse_errors": 0
+  },
+  "libero_grounding_server": {
+    "suite": "libero_spatial",
+    "tasks": [
+      0,
+      2
+    ],
+    "states_per_task": 5,
+    "size": 256,
+    "hit_px": 24.0,
+    "queries": 20,
+    "gt_method": "analytic pinhole projection of object body center through robosuite camera extrinsics (vertical axis adjusted to match agentview image orientation; overlays manually checked)",
+    "vlm": {
+      "n": 20,
+      "hit_rate": 0.8,
+      "mean_err_px": 16.703,
+      "median_err_px": 14.555
+    },
+    "center_baseline": {
+      "hit_rate": 0.25,
+      "mean_err_px": 62.68249999999999
+    },
+    "vlm_latency_s": {
+      "mean": 0.9290500000000002,
+      "p50": 0.921,
+      "p95": 1.0543
+    },
+    "vlm_parse_errors": 0,
+    "vlm_request_errors": 0,
+    "by_task": {
+      "0": {
+        "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+        "n": 10,
+        "vlm_hit_rate": 1.0,
+        "vlm_mean_err_px": 13.136000000000001
+      },
+      "2": {
+        "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+        "n": 10,
+        "vlm_hit_rate": 0.6,
+        "vlm_mean_err_px": 20.27
+      }
+    },
+    "wall_time_s": 41.95230484008789
+  },
+  "text_policy_qwen3_vl_4b_server": {
+    "model": "qwen3-vl-4b-instruct",
+    "endpoint": "http://127.0.0.1:8000/v1",
+    "queries": 40,
+    "wall_time_s": 35.66278028488159,
+    "request_errors": 0,
+    "max_tokens": 160,
+    "projection": {
+      "n": 20,
+      "accuracy": 0.05,
+      "parse_rate": 1.0,
+      "mean_err_px": 80.39099999999999,
+      "median_err_px": 91.42,
+      "latency_mean_s": 0.7686,
+      "latency_p50_s": 0.8194999999999999,
+      "latency_p95_s": 0.97285
+    },
+    "selection": {
+      "n": 10,
+      "accuracy": 0.9,
+      "parse_rate": 1.0,
+      "mean_err_px": null,
+      "median_err_px": null,
+      "latency_mean_s": 0.23890000000000003,
+      "latency_p50_s": 0.2375,
+      "latency_p95_s": 0.25055
+    },
+    "planning": {
+      "n": 10,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "mean_err_px": null,
+      "median_err_px": null,
+      "latency_mean_s": 1.5405,
+      "latency_p50_s": 1.5415,
+      "latency_p95_s": 1.5655000000000001
+    }
+  },
+  "text_policy_qwen4_35b_server": {
+    "model": "qwen4-5090/q4-quality",
+    "endpoint": "http://10.19.138.148:18000/v1",
+    "queries": 40,
+    "wall_time_s": 303.09007358551025,
+    "request_errors": 0,
+    "max_tokens": 4096,
+    "projection": {
+      "n": 20,
+      "accuracy": 0.2,
+      "parse_rate": 0.8,
+      "mean_err_px": 49.871874999999996,
+      "median_err_px": 55.72,
+      "latency_mean_s": 10.9332,
+      "latency_p50_s": 10.8155,
+      "latency_p95_s": 18.764
+    },
+    "selection": {
+      "n": 10,
+      "accuracy": 0.2,
+      "parse_rate": 1.0,
+      "mean_err_px": null,
+      "median_err_px": null,
+      "latency_mean_s": 7.2931,
+      "latency_p50_s": 6.603,
+      "latency_p95_s": 13.325149999999995
+    },
+    "planning": {
+      "n": 10,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "mean_err_px": null,
+      "median_err_px": null,
+      "latency_mean_s": 0.8713,
+      "latency_p50_s": 0.8405,
+      "latency_p95_s": 1.08575
+    }
+  },
+  "qwen4_notes": "reasoning model: max_tokens=160/512/2048 truncated reasoning for many queries (empty content); final run used max_tokens=4096, still 4/20 projection queries returned empty content (parse_rate 0.80). First request warm-up/load took 36s; subsequent per-request latency includes reasoning tokens.",
+  "libero_object_closed_loop_server": {
+    "task": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+    "language": "pick up the alphabet soup and place it in the basket",
+    "by_mode": {
+      "oracle": {
+        "n": 3,
+        "success_rate": 1.0,
+        "mean_grounding_err_px": 0.0,
+        "mean_world_xy_err_m": 0.0
+      },
+      "vlm": {
+        "n": 3,
+        "success_rate": 0.0,
+        "mean_grounding_err_px": 46.153333333333336,
+        "mean_world_xy_err_m": 0.24416666666666664
+      }
+    },
+    "trials": 6,
+    "target_obj": "alphabet_soup_1",
+    "place_obj": "basket_1"
+  },
+  "libero_spatial_closed_loop_server": {
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "by_mode": {
+      "oracle": {
+        "n": 3,
+        "success_rate": 0.0,
+        "mean_grounding_err_px": 0.0,
+        "mean_world_xy_err_m": 0.0
+      },
+      "vlm": {
+        "n": 3,
+        "success_rate": 0.0,
+        "mean_grounding_err_px": 29.013333333333332,
+        "mean_world_xy_err_m": 0.10859999999999999
+      }
+    },
+    "trials": 6,
+    "target_obj": "akita_black_bowl_1",
+    "place_obj": "plate_1",
+    "note": "oracle also 0/3: top-down center grasp fails because bowl diameter (geom radius 0.056) exceeds gripper opening; mechanical limitation of the simple scripted controller, not grounding."
+  },
+  "blocked": {
+    "qwen3_5_4b_18200": "vLLM service started by another agent (GaP) crashed during EngineCore init before this task queried it; not restarted to respect GPU2 ownership and no-heavy-service constraint.",
+    "qwen3_5_9b": "not attempted (no cache, no allowed free GPU, time budget)."
+  }
+}

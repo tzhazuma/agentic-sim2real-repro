@@ -1,0 +1,17 @@
+{"example": "examples/00_getting_started/00_hello_world.py", "device": "cpu", "ok": true, "rc": 0, "elapsed_s": 7.469467622693628}
+{"example": "examples/00_getting_started/01_core_concepts.py", "device": "cpu", "ok": true, "rc": 0, "elapsed_s": 9.090130875818431}
+{"example": "examples/01_cloth/00_towel.py", "device": "cpu", "ok": true, "rc": 0, "elapsed_s": 17.80842529097572}
+{"example": "examples/02_soft/00_sponge.py", "device": "cpu", "ok": true, "rc": 0, "elapsed_s": 12.010382684879005}
+{"example": "examples/03_materials/00_rope.py", "device": "cpu", "ok": true, "rc": 0, "elapsed_s": 9.106447234749794}
+{"example": "examples/03_materials/05_paper.py", "device": "cpu", "ok": false, "rc": 1, "elapsed_s": 4.315689902752638}
+{"example": "examples/03_materials/10_cutting.py", "device": "cpu", "ok": true, "rc": 0, "elapsed_s": 35.80738217616454}
+{"example": "examples/03_materials/11_granular.py", "device": "cpu", "ok": false, "rc": 1, "elapsed_s": 3.357069845777005}
+{"example": "examples/03_materials/12_liquid.py", "device": "cpu", "ok": false, "rc": 1, "elapsed_s": 3.519132020883262}
+{"example": "examples/03_materials/13_dough.py", "device": "cpu", "ok": false, "rc": 1, "elapsed_s": 3.5573496660217643}
+{"example": "examples/03_materials/14_water.py", "device": "cpu", "ok": false, "rc": 1, "elapsed_s": 4.22622754285112}
+{"example": "examples/04_extending/00_add_a_robot.py", "device": "cpu", "ok": true, "rc": 0, "elapsed_s": 8.450403159018606}
+{"example": "examples/04_extending/02_suction.py", "device": "cpu", "ok": true, "rc": 0, "elapsed_s": 8.10433787619695}
+{"example": "examples/06_tasks/02_episodes.py", "device": "cpu", "ok": true, "rc": 0, "elapsed_s": 7.204189268872142}
+{"example": "examples/07_policies/03_many_worlds.py", "device": "cpu", "ok": false, "rc": 1, "elapsed_s": 2.938917751889676}
+{"example": "examples/08_demos/wipe_the_bar/wipe_the_bar.py", "device": "cpu", "ok": false, "rc": 1, "elapsed_s": 0.050482532009482384}
+WROTE /dev/shm/tangzh_rss/deep_out/examples_cpu.json

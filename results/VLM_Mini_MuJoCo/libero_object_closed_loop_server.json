@@ -1,0 +1,289 @@
+{
+  "config": {
+    "suite": "libero_object",
+    "task": 0,
+    "states": [
+      0,
+      1,
+      2
+    ],
+    "modes": [
+      "oracle",
+      "vlm"
+    ],
+    "size": 256,
+    "vlm_base_url": "http://127.0.0.1:8000/v1",
+    "vlm_model": "qwen3-vl-4b-instruct",
+    "out": "/dev/shm/tangzh_vlm_mini/libero_object_closed_loop_server.json",
+    "overlays_dir": ""
+  },
+  "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+  "language": "pick up the alphabet soup and place it in the basket",
+  "obj_of_interest": [
+    "alphabet_soup_1",
+    "basket_1"
+  ],
+  "target_obj": "alphabet_soup_1",
+  "place_obj": "basket_1",
+  "trials": 6,
+  "by_mode": {
+    "oracle": {
+      "n": 3,
+      "success_rate": 1.0,
+      "mean_grounding_err_px": 0.0,
+      "mean_world_xy_err_m": 0.0
+    },
+    "vlm": {
+      "n": 3,
+      "success_rate": 0.0,
+      "mean_grounding_err_px": 46.153333333333336,
+      "mean_world_xy_err_m": 0.24416666666666664
+    }
+  },
+  "wall_time_s": 47.75722861289978,
+  "rows": [
+    {
+      "task_idx": 0,
+      "state_idx": 0,
+      "mode": "oracle",
+      "target_obj": "alphabet_soup_1",
+      "place_obj": "basket_1",
+      "target_xyz": [
+        -0.1191,
+        -0.2398,
+        0.0384
+      ],
+      "place_xyz": [
+        0.0148,
+        0.2521,
+        -0.0046
+      ],
+      "gt_px": [
+        65.5,
+        132.68
+      ],
+      "latency_query_s": 0.0,
+      "used_px": [
+        65.5,
+        132.68
+      ],
+      "grounding_err_px": 0.0,
+      "pred_world_xy": [
+        -0.1191,
+        -0.2398
+      ],
+      "world_xy_err_m": 0.0,
+      "success": true,
+      "target_after_xyz": [
+        0.0242,
+        0.256,
+        0.0554
+      ],
+      "target_to_place_xy_m": 0.0095,
+      "trial_wall_s": 6.54
+    },
+    {
+      "task_idx": 0,
+      "state_idx": 1,
+      "mode": "oracle",
+      "target_obj": "alphabet_soup_1",
+      "place_obj": "basket_1",
+      "target_xyz": [
+        -0.1191,
+        -0.2398,
+        0.0384
+      ],
+      "place_xyz": [
+        0.0145,
+        0.2572,
+        -0.0046
+      ],
+      "gt_px": [
+        65.5,
+        132.68
+      ],
+      "latency_query_s": 0.0,
+      "used_px": [
+        65.5,
+        132.68
+      ],
+      "grounding_err_px": 0.0,
+      "pred_world_xy": [
+        -0.1191,
+        -0.2398
+      ],
+      "world_xy_err_m": 0.0,
+      "success": true,
+      "target_after_xyz": [
+        0.0221,
+        0.2645,
+        0.0554
+      ],
+      "target_to_place_xy_m": 0.01,
+      "trial_wall_s": 6.09
+    },
+    {
+      "task_idx": 0,
+      "state_idx": 2,
+      "mode": "oracle",
+      "target_obj": "alphabet_soup_1",
+      "place_obj": "basket_1",
+      "target_xyz": [
+        -0.1191,
+        -0.2398,
+        0.0384
+      ],
+      "place_xyz": [
+        0.0088,
+        0.2533,
+        -0.0046
+      ],
+      "gt_px": [
+        65.5,
+        132.68
+      ],
+      "latency_query_s": 0.0,
+      "used_px": [
+        65.5,
+        132.68
+      ],
+      "grounding_err_px": 0.0,
+      "pred_world_xy": [
+        -0.1191,
+        -0.2398
+      ],
+      "world_xy_err_m": 0.0,
+      "success": true,
+      "target_after_xyz": [
+        0.0182,
+        0.2572,
+        0.0554
+      ],
+      "target_to_place_xy_m": 0.0094,
+      "trial_wall_s": 6.02
+    },
+    {
+      "task_idx": 0,
+      "state_idx": 0,
+      "mode": "vlm",
+      "target_obj": "alphabet_soup_1",
+      "place_obj": "basket_1",
+      "target_xyz": [
+        -0.1191,
+        -0.2398,
+        0.0384
+      ],
+      "place_xyz": [
+        0.0148,
+        0.2521,
+        -0.0046
+      ],
+      "gt_px": [
+        65.5,
+        132.68
+      ],
+      "latency_query_s": 0.854,
+      "vlm_raw": "{\"x\": 375, \"y\": 400}",
+      "used_px": [
+        96.0,
+        102.4
+      ],
+      "grounding_err_px": 42.98,
+      "pred_world_xy": [
+        0.0748,
+        -0.1057
+      ],
+      "world_xy_err_m": 0.2357,
+      "success": false,
+      "target_after_xyz": [
+        -0.1191,
+        -0.2398,
+        0.0384
+      ],
+      "target_to_place_xy_m": 0.5105,
+      "trial_wall_s": 9.83
+    },
+    {
+      "task_idx": 0,
+      "state_idx": 1,
+      "mode": "vlm",
+      "target_obj": "alphabet_soup_1",
+      "place_obj": "basket_1",
+      "target_xyz": [
+        -0.1191,
+        -0.2398,
+        0.0384
+      ],
+      "place_xyz": [
+        0.0145,
+        0.2572,
+        -0.0046
+      ],
+      "gt_px": [
+        65.5,
+        132.68
+      ],
+      "latency_query_s": 0.916,
+      "vlm_raw": "{\"x\": 400, \"y\": 400}",
+      "used_px": [
+        102.4,
+        102.4
+      ],
+      "grounding_err_px": 47.74,
+      "pred_world_xy": [
+        0.0748,
+        -0.0846
+      ],
+      "world_xy_err_m": 0.2484,
+      "success": false,
+      "target_after_xyz": [
+        -0.1191,
+        -0.2398,
+        0.0384
+      ],
+      "target_to_place_xy_m": 0.5153,
+      "trial_wall_s": 6.46
+    },
+    {
+      "task_idx": 0,
+      "state_idx": 2,
+      "mode": "vlm",
+      "target_obj": "alphabet_soup_1",
+      "place_obj": "basket_1",
+      "target_xyz": [
+        -0.1191,
+        -0.2398,
+        0.0384
+      ],
+      "place_xyz": [
+        0.0088,
+        0.2533,
+        -0.0046
+      ],
+      "gt_px": [
+        65.5,
+        132.68
+      ],
+      "latency_query_s": 0.956,
+      "vlm_raw": "{\"x\": 400, \"y\": 400}",
+      "used_px": [
+        102.4,
+        102.4
+      ],
+      "grounding_err_px": 47.74,
+      "pred_world_xy": [
+        0.0748,
+        -0.0846
+      ],
+      "world_xy_err_m": 0.2484,
+      "success": false,
+      "target_after_xyz": [
+        -0.1191,
+        -0.2398,
+        0.0384
+      ],
+      "target_to_place_xy_m": 0.5103,
+      "trial_wall_s": 6.06
+    }
+  ]
+}

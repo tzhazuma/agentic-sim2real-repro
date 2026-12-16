@@ -1,0 +1,165 @@
+{
+  "device": "cpu",
+  "rows": [
+    {
+      "example": "examples/00_getting_started/00_hello_world.py",
+      "device": "cpu",
+      "timeout_s": 45,
+      "rc": 0,
+      "elapsed_s": 7.469467622693628,
+      "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\nModule newton._src.geometry.inertia f6b4bd8 load on device 'cpu' took 2.11 ms  (cached)\nModule warp._src.coloring 811e0ea load on device 'cpu' took 0.64 ms  (cached)\nModule validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 0.29 ms  (cached)\nModule newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.29 ms  (cached)\nModule newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.29 ms  (cached)\nModule newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 0.63 ms  (cached)\n[rss] cpu (no CUDA device) \u00b7 CUDA graphs off \u00b7 renderer tiled (cpu is not a CUDA device)\nModule robosimstudio.core.readback 990015d load on device 'cpu' took 0.32 ms  (cached)\nthe cube came to rest at z=0.775 m, on a bench whose top is at 0.750 m\n",
+      "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n",
+      "ok": true
+    },
+    {
+      "example": "examples/00_getting_started/01_core_concepts.py",
+      "device": "cpu",
+      "timeout_s": 45,
+      "rc": 0,
+      "elapsed_s": 9.090130875818431,
+      "stdout_tail": ".geometry.inertia f6b4bd8 load on device 'cpu' took 1.78 ms  (cached)\nModule warp._src.coloring 811e0ea load on device 'cpu' took 0.33 ms  (cached)\nModule validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 0.35 ms  (cached)\nModule newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.29 ms  (cached)\nModule newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.30 ms  (cached)\nModule newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 0.63 ms  (cached)\n[rss] cpu (no CUDA device) \u00b7 CUDA graphs off \u00b7 renderer tiled (cpu is not a CUDA device)\nModule robosimstudio.core.readback 990015d load on device 'cpu' took 0.32 ms  (cached)\nbench_075: the work surface is at z=0.750 m and the scene holds ['ball', 'cube', 'panda', 'table']\n  released  cube z=0.850  ball z=0.950\n  at rest   cube z=0.775  ball z=0.780  t=3.00 s\n  by name   sim['cube'] is cube: True\n  reset     cube z=0.850  t=0.00 s\nvoid: the work surface is at z=0.000 m and the scene holds ['ball', 'cube', 'panda']\n  released  cube z=0.100  ball z=0.200\n  at rest   cube z=0.025  ball z=0.030  t=3.00 s\n  by name   sim['cube'] is cube: True\n  reset     cube z=0.100  t=0.00 s\n",
+      "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n",
+      "ok": true
+    },
+    {
+      "example": "examples/01_cloth/00_towel.py",
+      "device": "cpu",
+      "timeout_s": 45,
+      "rc": 0,
+      "elapsed_s": 17.80842529097572,
+      "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\nModule newton._src.geometry.inertia f6b4bd8 load on device 'cpu' took 2.60 ms  (cached)\nModule warp._src.coloring 811e0ea load on device 'cpu' took 0.41 ms  (cached)\nModule newton._src.utils.mesh 92b663b load on device 'cpu' took 3064.77 ms  (compiled)\nModule validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 0.26 ms  (cached)\nModule newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.27 ms  (cached)\nModule newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.29 ms  (cached)\nModule newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 0.60 ms  (cached)\nModule robosimstudio.engines.feedback 459c2b1 load on device 'cpu' took 141.59 ms  (compiled)\n[rss] cpu (no CUDA device) \u00b7 vbd has no CPU path: everything else \u2192 mujoco; cloth, bag, rod \u2192 superdex \u00b7 CUDA graphs off \u00b7 renderer tiled (cpu is not a CUDA device)\nModule robosimstudio.core.readback 990015d load on device 'cpu' took 0.67 ms  (cached)\n",
+      "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/physics/compose.py:778: MaterialLossWarning: 'towel': superdex's tet builder does not read ['particle_radius', 'self_contact'] of the parameters its actor states (it reads ['anchors', 'boundary_samples', 'collider', 'contact_padding', 'contact_penalty', 'contact_smoothing', 'contact_threshold', 'density', 'friction', 'friction_falloff', 'mass_damping', 'rigid_core', 'sdf_padding', 'sdf_resolution', 'stiffness_damping', 'welds']), so those have no effect on this engine.\n  recipe = _host_recipe(island, host_channels, graph, model, arrangement, worlds=worlds)\n/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/physics/compose.py:778: MaterialLossWarning: 'towel': 7 stated material field(s) never reach superdex: ['tri_kd', 'edge_ke', 'edge_kd', 'areal_density', 'contact_kd', 'shell', 'thickness']. What the engine is handed: ['density', 'friction', 'particle_radius', 'self_contact']. Knobs this material offers and leaves unset: ['shell_young', 'shell_poisson'].\n  recipe = _host_recipe(island, host_channels, graph, model, arrangement, worlds=worlds)\n",
+      "ok": true
+    },
+    {
+      "example": "examples/02_soft/00_sponge.py",
+      "device": "cpu",
+      "timeout_s": 45,
+      "rc": 0,
+      "elapsed_s": 12.010382684879005,
+      "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\nModule newton._src.geometry.inertia f6b4bd8 load on device 'cpu' took 2.58 ms  (cached)\nModule warp._src.coloring 811e0ea load on device 'cpu' took 0.63 ms  (cached)\nModule newton._src.utils.mesh 92b663b load on device 'cpu' took 0.65 ms  (cached)\nModule validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 0.42 ms  (cached)\nModule newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.41 ms  (cached)\nModule newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.43 ms  (cached)\nModule newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 1.01 ms  (cached)\nModule robosimstudio.engines.feedback 459c2b1 load on device 'cpu' took 0.58 ms  (cached)\nModule robosimstudio.core.readback 990015d load on device 'cpu' took 0.50 ms  (cached)\n[rss] cpu (no CUDA device) \u00b7 vbd has no CPU path: everything else \u2192 mujoco; cloth, bag, rod \u2192 superdex \u00b7 CUDA graphs off \u00b7 renderer tiled (cpu is not a CUDA device)\n",
+      "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n",
+      "ok": true
+    },
+    {
+      "example": "examples/03_materials/00_rope.py",
+      "device": "cpu",
+      "timeout_s": 45,
+      "rc": 0,
+      "elapsed_s": 9.106447234749794,
+      "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\nModule newton._src.geometry.inertia f6b4bd8 load on device 'cpu' took 2.81 ms  (cached)\nModule warp._src.coloring 811e0ea load on device 'cpu' took 0.46 ms  (cached)\nModule validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 0.38 ms  (cached)\nModule newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.40 ms  (cached)\nModule newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.43 ms  (cached)\nModule newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 1.05 ms  (cached)\n[rss] cpu (no CUDA device) \u00b7 vbd has no CPU path: everything else \u2192 mujoco; cloth, bag, rod \u2192 superdex \u00b7 CUDA graphs off \u00b7 renderer tiled (cpu is not a CUDA device)\nModule robosimstudio.core.readback 990015d load on device 'cpu' took 0.56 ms  (cached)\n",
+      "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/physics/compose.py:778: MaterialLossWarning: 'cable': 2 stated RodSpec field(s) never reach superdex: ['scene_friction', 'allow_grasp_latch']. What the engine is handed: ['axial_stiffness', 'contact_padding', 'contact_penalty', 'flexural_stiffness', 'friction', 'linear_density', 'linear_rotational_inertia', 'radius', 'self_contact', 'skin', 'skin_segments', 'stiffness_damping', 'torsional_stiffness'].\n  recipe = _host_recipe(island, host_channels, graph, model, arrangement, worlds=worlds)\n",
+      "ok": true
+    },
+    {
+      "example": "examples/03_materials/05_paper.py",
+      "device": "cpu",
+      "timeout_s": 45,
+      "rc": 1,
+      "elapsed_s": 4.315689902752638,
+      "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\n",
+      "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\nTraceback (most recent call last):\n  File \"/dev/shm/tangzh_rss/deep_out/run_example.py\", line 15, in <module>\n    runpy.run_path(path, run_name=\"__main__\")\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/03_materials/05_paper.py\", line 69, in <module>\n    main()\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/03_materials/05_paper.py\", line 44, in main\n    sim = scene.build(control_mode=\"joint_position\")\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/sim/scene.py\", line 489, in build\n    compiled = compile_scene(\n               ^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 351, in compile_scene\n    request, notes = _for_platform(request, plat, num_worlds)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 426, in _for_platform\n    raise CompositionError(f\"this scene is on a CPU. {' '.join(refused)}\")\nrobosimstudio.scene.physics.errors.CompositionError: this scene is on a CPU. 'paper' (paper) needs a GPU: paper is on 'vbd', which runs on cuda only (its Warp kernels run on one CPU thread there: a 1922-particle towel stepped at 0.003x realtime), and nothing a CPU runs steps paper -- rss.CPU puts cloth, bags, rope and soft bodies on SuperDex and the arm and rigid bodies on MuJoCo's C library. Build it on a GPU.\n",
+      "ok": false
+    },
+    {
+      "example": "examples/03_materials/10_cutting.py",
+      "device": "cpu",
+      "timeout_s": 45,
+      "rc": 0,
+      "elapsed_s": 35.80738217616454,
+      "stdout_tail": " 'cpu' took 0.36 ms  (cached)\nModule validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 0.26 ms  (cached)\nModule newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.27 ms  (cached)\nModule newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.28 ms  (cached)\nModule newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 0.59 ms  (cached)\nModule robosimstudio_materials.cutting.cagecut.wos.kernels f76f3a8 load on device 'cpu' took 2511.96 ms  (compiled)\nModule bound_kernel__locals__kernel_80359006 74900fe load on device 'cpu' took 382.58 ms  (compiled)\nModule walk_kernel__locals__kernel_f9103d7b 96ac1a4 load on device 'cpu' took 873.31 ms  (compiled)\nModule walk_kernel__locals__kernel_786a4b6e c0fb90a load on device 'cpu' took 810.49 ms  (compiled)\nModule robosimstudio_materials.cutting.cagecut.wos.gpu_cage 1f59599 load on device 'cpu' took 3051.15 ms  (compiled)\n[rss] cpu (no CUDA device) \u00b7 CUDA graphs off \u00b7 renderer tiled (cpu is not a CUDA device)\nModule robosimstudio.engines.feedback 459c2b1 load on device 'cpu' took 0.85 ms  (cached)\nModule robosimstudio.core.readback 990015d load on device 'cpu' took 0.59 ms  (cached)\n",
+      "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n",
+      "ok": true
+    },
+    {
+      "example": "examples/03_materials/11_granular.py",
+      "device": "cpu",
+      "timeout_s": 45,
+      "rc": 1,
+      "elapsed_s": 3.357069845777005,
+      "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\n",
+      "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\nTraceback (most recent call last):\n  File \"/dev/shm/tangzh_rss/deep_out/run_example.py\", line 15, in <module>\n    runpy.run_path(path, run_name=\"__main__\")\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/03_materials/11_granular.py\", line 68, in <module>\n    main()\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/03_materials/11_granular.py\", line 53, in main\n    sim = scene.build(control_mode=\"joint_position\")\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/sim/scene.py\", line 489, in build\n    compiled = compile_scene(\n               ^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 351, in compile_scene\n    request, notes = _for_platform(request, plat, num_worlds)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 426, in _for_platform\n    raise CompositionError(f\"this scene is on a CPU. {' '.join(refused)}\")\nrobosimstudio.scene.physics.errors.CompositionError: this scene is on a CPU. 'rice' (granular) needs a GPU: granular is on 'mpm', which runs on cuda only (Newton's implicit MPM is captured into a CUDA graph here, and on a CPU a 28,812-grain rice bed stepped at 0.009x realtime), and nothing a CPU runs steps granular -- rss.CPU puts cloth, bags, rope and soft bodies on SuperDex and the arm and rigid bodies on MuJoCo's C library. Build it on a GPU.\n",
+      "ok": false
+    },
+    {
+      "example": "examples/03_materials/12_liquid.py",
+      "device": "cpu",
+      "timeout_s": 45,
+      "rc": 1,
+      "elapsed_s": 3.519132020883262,
+      "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\n",
+      "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\nTraceback (most recent call last):\n  File \"/dev/shm/tangzh_rss/deep_out/run_example.py\", line 15, in <module>\n    runpy.run_path(path, run_name=\"__main__\")\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/03_materials/12_liquid.py\", line 70, in <module>\n    main()\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/03_materials/12_liquid.py\", line 55, in main\n    sim = scene.build(control_mode=\"joint_position\")\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/sim/scene.py\", line 489, in build\n    compiled = compile_scene(\n               ^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 351, in compile_scene\n    request, notes = _for_platform(request, plat, num_worlds)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 426, in _for_platform\n    raise CompositionError(f\"this scene is on a CPU. {' '.join(refused)}\")\nrobosimstudio.scene.physics.errors.CompositionError: this scene is on a CPU. 'honey' (liquid) needs a GPU: liquid is on 'mpm', which runs on cuda only (Newton's implicit MPM is captured into a CUDA graph here, and on a CPU a 28,812-grain rice bed stepped at 0.009x realtime), and nothing a CPU runs steps liquid -- rss.CPU puts cloth, bags, rope and soft bodies on SuperDex and the arm and rigid bodies on MuJoCo's C library. Build it on a GPU.\n",
+      "ok": false
+    },
+    {
+      "example": "examples/03_materials/13_dough.py",
+      "device": "cpu",
+      "timeout_s": 45,
+      "rc": 1,
+      "elapsed_s": 3.5573496660217643,
+      "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\n",
+      "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\nTraceback (most recent call last):\n  File \"/dev/shm/tangzh_rss/deep_out/run_example.py\", line 15, in <module>\n    runpy.run_path(path, run_name=\"__main__\")\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/03_materials/13_dough.py\", line 50, in <module>\n    main()\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/03_materials/13_dough.py\", line 29, in main\n    sim = scene.build(control_mode=\"joint_position\")\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/sim/scene.py\", line 489, in build\n    compiled = compile_scene(\n               ^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 351, in compile_scene\n    request, notes = _for_platform(request, plat, num_worlds)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 426, in _for_platform\n    raise CompositionError(f\"this scene is on a CPU. {' '.join(refused)}\")\nrobosimstudio.scene.physics.errors.CompositionError: this scene is on a CPU. 'dough' (dough) needs a GPU: dough is on 'mpm', which runs on cuda only (Newton's implicit MPM is captured into a CUDA graph here, and on a CPU a 28,812-grain rice bed stepped at 0.009x realtime), and nothing a CPU runs steps dough -- rss.CPU puts cloth, bags, rope and soft bodies on SuperDex and the arm and rigid bodies on MuJoCo's C library. Build it on a GPU.\n",
+      "ok": false
+    },
+    {
+      "example": "examples/03_materials/14_water.py",
+      "device": "cpu",
+      "timeout_s": 45,
+      "rc": 1,
+      "elapsed_s": 4.22622754285112,
+      "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\n",
+      "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\nTraceback (most recent call last):\n  File \"/dev/shm/tangzh_rss/deep_out/run_example.py\", line 15, in <module>\n    runpy.run_path(path, run_name=\"__main__\")\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/03_materials/14_water.py\", line 70, in <module>\n    main()\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/03_materials/14_water.py\", line 47, in main\n    sim = scene.build(control_mode=\"joint_position\")\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/sim/scene.py\", line 489, in build\n    compiled = compile_scene(\n               ^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 351, in compile_scene\n    request, notes = _for_platform(request, plat, num_worlds)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 426, in _for_platform\n    raise CompositionError(f\"this scene is on a CPU. {' '.join(refused)}\")\nrobosimstudio.scene.physics.errors.CompositionError: this scene is on a CPU. 'water' (water) needs a GPU: water is on 'genesis', which runs on cuda only (Genesis is initialised on its GPU backend here, and IPC's libuipc builds a CUDA engine), and nothing a CPU runs steps water -- rss.CPU puts cloth, bags, rope and soft bodies on SuperDex and the arm and rigid bodies on MuJoCo's C library. Build it on a GPU with the [genesis] extra.\n",
+      "ok": false
+    },
+    {
+      "example": "examples/04_extending/00_add_a_robot.py",
+      "device": "cpu",
+      "timeout_s": 45,
+      "rc": 0,
+      "elapsed_s": 8.450403159018606,
+      "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\nModule newton._src.geometry.inertia f6b4bd8 load on device 'cpu' took 2.55 ms  (cached)\nModule warp._src.coloring 811e0ea load on device 'cpu' took 0.36 ms  (cached)\nModule validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 0.31 ms  (cached)\nModule newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.32 ms  (cached)\nModule newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.31 ms  (cached)\nModule newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 0.64 ms  (cached)\n[rss] cpu (no CUDA device) \u00b7 CUDA graphs off \u00b7 renderer tiled (cpu is not a CUDA device)\nModule robosimstudio.core.readback 990015d load on device 'cpu' took 0.34 ms  (cached)\nmy_panda stands with its tool centre at (0.457, -0.115, 0.981) m\n",
+      "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n",
+      "ok": true
+    },
+    {
+      "example": "examples/04_extending/02_suction.py",
+      "device": "cpu",
+      "timeout_s": 45,
+      "rc": 0,
+      "elapsed_s": 8.10433787619695,
+      "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\nModule newton._src.geometry.inertia f6b4bd8 load on device 'cpu' took 1.75 ms  (cached)\nModule warp._src.coloring 811e0ea load on device 'cpu' took 0.33 ms  (cached)\nModule validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 0.27 ms  (cached)\nModule newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.29 ms  (cached)\nModule newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.29 ms  (cached)\nModule newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 0.60 ms  (cached)\n[rss] cpu (no CUDA device) \u00b7 CUDA graphs off \u00b7 renderer tiled (cpu is not a CUDA device)\nModule robosimstudio.core.suction 09596a4 load on device 'cpu' took 2549.07 ms  (compiled)\nModule robosimstudio.core.readback 990015d load on device 'cpu' took 0.27 ms  (cached)\n",
+      "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n/dev/shm/tangzh_rss/robosimstudio/.venv/lib/python3.12/site-packages/mujoco_warp/_src/io.py:863: UserWarning: MULTICCD is enabled, but the scene contains CCD pairs without multicontact support: [('CAPSULE', 'CYLINDER')]. At most 1 contact will be generated for these pairs.\n  warnings.warn(\n",
+      "ok": true
+    },
+    {
+      "example": "examples/06_tasks/02_episodes.py",
+      "device": "cpu",
+      "timeout_s": 45,
+      "rc": 0,
+      "elapsed_s": 7.204189268872142,
+      "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\nModule newton._src.geometry.inertia f6b4bd8 load on device 'cpu' took 1.74 ms  (cached)\nModule warp._src.coloring 811e0ea load on device 'cpu' took 0.36 ms  (cached)\nModule validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 0.28 ms  (cached)\nModule newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.29 ms  (cached)\nModule newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.28 ms  (cached)\nModule newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 0.98 ms  (cached)\n[rss] cpu (no CUDA device) \u00b7 CUDA graphs off \u00b7 renderer tiled (cpu is not a CUDA device)\nModule robosimstudio.core.readback 990015d load on device 'cpu' took 0.41 ms  (cached)\nepisode 0: the cube starts at [0.596 0.04  0.78 ]\nepisode 1: the cube starts at [0.577 0.143 0.78 ]\nepisode 0: the cube starts at [0.596 0.04  0.78 ]\n",
+      "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\n",
+      "ok": true
+    },
+    {
+      "example": "examples/07_policies/03_many_worlds.py",
+      "device": "cpu",
+      "timeout_s": 45,
+      "rc": 1,
+      "elapsed_s": 2.938917751889676,
+      "stdout_tail": "Warp 1.18.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"x86_64\"\n   Kernel cache:\n     /home/tangzh/.cache/warp/1.18.0\n",
+      "stderr_tail": "Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)\nTraceback (most recent call last):\n  File \"/dev/shm/tangzh_rss/deep_out/run_example.py\", line 15, in <module>\n    runpy.run_path(path, run_name=\"__main__\")\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/07_policies/03_many_worlds.py\", line 59, in <module>\n    main()\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/07_policies/03_many_worlds.py\", line 52, in main\n    rows = RunnerFleet(job, root=tempfile.mkdtemp()).run()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_bench/run/fleet.py\", line 619, in run\n    fleet, policy = self.open(\n                    ^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_bench/run/fleet.py\", line 787, in open\n    fleet = FleetEnv(\n            ^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio_bench/envs/fleet.py\", line 296, in __init__\n    self.scene = compile_scene(\n                 ^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 351, in compile_scene\n    request, notes = _for_platform(request, plat, num_worlds)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/tangzh_rss/robosimstudio/robosimstudio/scene/compiler.py\", line 434, in _for_platform\n    raise CannotReplicate(\nrobosimstudio.scene.compiler.CannotReplicate: 'mujoco' steps 1 world on a CPU (MuJoCo's C library, one world), and num_worlds=16 was asked for: build num_worlds=1 on a CPU, or build on a GPU\n",
+      "ok": false
+    },
+    {
+      "example": "examples/08_demos/wipe_the_bar/wipe_the_bar.py",
+      "device": "cpu",
+      "timeout_s": 45,
+      "rc": 1,
+      "elapsed_s": 0.050482532009482384,
+      "stdout_tail": "",
+      "stderr_tail": "Traceback (most recent call last):\n  File \"/dev/shm/tangzh_rss/deep_out/run_example.py\", line 15, in <module>\n    runpy.run_path(path, run_name=\"__main__\")\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/dev/shm/tangzh_rss/robosimstudio/examples/08_demos/wipe_the_bar/wipe_the_bar.py\", line 14, in <module>\n    import bar\nModuleNotFoundError: No module named 'bar'\n",
+      "ok": false
+    }
+  ]
+}

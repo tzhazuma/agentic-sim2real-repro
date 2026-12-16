@@ -1,0 +1,203 @@
+[2026-12-16 12:29:20.840] [CoACD] [info] threshold               0.3
+[2026-12-16 12:29:20.840] [CoACD] [info] max # convex hull       6
+[2026-12-16 12:29:20.840] [CoACD] [info] preprocess mode         auto
+[2026-12-16 12:29:20.840] [CoACD] [info] preprocess resolution   40
+[2026-12-16 12:29:20.840] [CoACD] [info] pca                     false
+[2026-12-16 12:29:20.840] [CoACD] [info] mcts max depth          1
+[2026-12-16 12:29:20.840] [CoACD] [info] mcts nodes              20
+[2026-12-16 12:29:20.840] [CoACD] [info] mcts iterations         5
+[2026-12-16 12:29:20.840] [CoACD] [info] merge                   false
+[2026-12-16 12:29:20.840] [CoACD] [info] decimate                false
+[2026-12-16 12:29:20.840] [CoACD] [info] max_ch_vertex           256
+[2026-12-16 12:29:20.840] [CoACD] [info] extrude                 false
+[2026-12-16 12:29:20.840] [CoACD] [info] extrude margin          0.01
+[2026-12-16 12:29:20.840] [CoACD] [info] approximate mode        ch
+[2026-12-16 12:29:20.840] [CoACD] [info] seed                    0
+[2026-12-16 12:29:20.840] [CoACD] [info]  - Manifold Check
+[2026-12-16 12:29:20.849] [CoACD] [info] [1/3] Edge check finish
+[2026-12-16 12:29:21.496] [CoACD] [info] 	Triangle self-intersection
+[2026-12-16 12:29:21.496] [CoACD] [info] Manifold Check Time: 0.656814s
+[2026-12-16 12:29:21.498] [CoACD] [info] Mesh Manifoldness: false
+[2026-12-16 12:29:21.498] [CoACD] [info]  - Preprocess
+[2026-12-16 12:29:21.498] [CoACD] [info] Preprocess resolution: 40
+[2026-12-16 12:29:21.664] [CoACD] [info] Preprocess Time: 13.494535s
+[2026-12-16 12:29:21.664] [CoACD] [info] # Points: 12026
+[2026-12-16 12:29:21.664] [CoACD] [info] # Triangles: 24048
+[2026-12-16 12:29:21.664] [CoACD] [info]  - Decomposition (MCTS)
+[2026-12-16 12:29:21.664] [CoACD] [info] iter 0 ---- waiting pool: 1
+[2026-12-16 12:29:21.676] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:29:21.787] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:29:21.787] [CoACD] [info] Compute Time: 0.12225013505667448s
+[2026-12-16 12:29:21.787] [CoACD] [info] # Convex Hulls: 1
+[2026-12-16 12:29:21.792] [CoACD] [info] threshold               0.3
+[2026-12-16 12:29:21.792] [CoACD] [info] max # convex hull       6
+[2026-12-16 12:29:21.792] [CoACD] [info] preprocess mode         auto
+[2026-12-16 12:29:21.792] [CoACD] [info] preprocess resolution   40
+[2026-12-16 12:29:21.792] [CoACD] [info] pca                     false
+[2026-12-16 12:29:21.792] [CoACD] [info] mcts max depth          1
+[2026-12-16 12:29:21.792] [CoACD] [info] mcts nodes              20
+[2026-12-16 12:29:21.792] [CoACD] [info] mcts iterations         5
+[2026-12-16 12:29:21.792] [CoACD] [info] merge                   false
+[2026-12-16 12:29:21.792] [CoACD] [info] decimate                false
+[2026-12-16 12:29:21.792] [CoACD] [info] max_ch_vertex           256
+[2026-12-16 12:29:21.792] [CoACD] [info] extrude                 false
+[2026-12-16 12:29:21.792] [CoACD] [info] extrude margin          0.01
+[2026-12-16 12:29:21.792] [CoACD] [info] approximate mode        ch
+[2026-12-16 12:29:21.792] [CoACD] [info] seed                    0
+[2026-12-16 12:29:21.792] [CoACD] [info]  - Manifold Check
+[2026-12-16 12:29:21.804] [CoACD] [info] [1/3] Edge check finish
+[2026-12-16 12:29:22.777] [CoACD] [info] [2/3] Self-intersection check finish
+[2026-12-16 12:29:22.777] [CoACD] [info] [3/3] Triangle orientation check finish. Reversed: false
+[2026-12-16 12:29:22.777] [CoACD] [info] Manifold Check Time: 2.055232s
+[2026-12-16 12:29:22.778] [CoACD] [info] Mesh Manifoldness: true
+[2026-12-16 12:29:22.778] [CoACD] [info] # Points: 1826
+[2026-12-16 12:29:22.778] [CoACD] [info] # Triangles: 3672
+[2026-12-16 12:29:22.778] [CoACD] [info]  - Decomposition (MCTS)
+[2026-12-16 12:29:22.778] [CoACD] [info] iter 0 ---- waiting pool: 1
+[2026-12-16 12:29:22.779] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:29:22.911] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:29:22.911] [CoACD] [info] Compute Time: 0.13246791390702128s
+[2026-12-16 12:29:22.911] [CoACD] [info] # Convex Hulls: 1
+[2026-12-16 12:29:22.914] [CoACD] [info] threshold               0.3
+[2026-12-16 12:29:22.914] [CoACD] [info] max # convex hull       6
+[2026-12-16 12:29:22.914] [CoACD] [info] preprocess mode         auto
+[2026-12-16 12:29:22.914] [CoACD] [info] preprocess resolution   40
+[2026-12-16 12:29:22.914] [CoACD] [info] pca                     false
+[2026-12-16 12:29:22.914] [CoACD] [info] mcts max depth          1
+[2026-12-16 12:29:22.914] [CoACD] [info] mcts nodes              20
+[2026-12-16 12:29:22.914] [CoACD] [info] mcts iterations         5
+[2026-12-16 12:29:22.914] [CoACD] [info] merge                   false
+[2026-12-16 12:29:22.914] [CoACD] [info] decimate                false
+[2026-12-16 12:29:22.914] [CoACD] [info] max_ch_vertex           256
+[2026-12-16 12:29:22.914] [CoACD] [info] extrude                 false
+[2026-12-16 12:29:22.914] [CoACD] [info] extrude margin          0.01
+[2026-12-16 12:29:22.914] [CoACD] [info] approximate mode        ch
+[2026-12-16 12:29:22.914] [CoACD] [info] seed                    0
+[2026-12-16 12:29:22.914] [CoACD] [info]  - Manifold Check
+[2026-12-16 12:29:22.919] [CoACD] [info] [1/3] Edge check finish
+[2026-12-16 12:29:23.773] [CoACD] [info] [2/3] Self-intersection check finish
+[2026-12-16 12:29:23.773] [CoACD] [info] [3/3] Triangle orientation check finish. Reversed: false
+[2026-12-16 12:29:23.773] [CoACD] [info] Manifold Check Time: 2.692411s
+[2026-12-16 12:29:23.774] [CoACD] [info] Mesh Manifoldness: true
+[2026-12-16 12:29:23.774] [CoACD] [info] # Points: 1826
+[2026-12-16 12:29:23.774] [CoACD] [info] # Triangles: 3672
+[2026-12-16 12:29:23.774] [CoACD] [info]  - Decomposition (MCTS)
+[2026-12-16 12:29:23.774] [CoACD] [info] iter 0 ---- waiting pool: 1
+[2026-12-16 12:29:23.774] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:29:23.914] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:29:23.914] [CoACD] [info] Compute Time: 0.13970554899424314s
+[2026-12-16 12:29:23.914] [CoACD] [info] # Convex Hulls: 1
+[2026-12-16 12:29:23.918] [CoACD] [info] threshold               0.3
+[2026-12-16 12:29:23.918] [CoACD] [info] max # convex hull       6
+[2026-12-16 12:29:23.918] [CoACD] [info] preprocess mode         auto
+[2026-12-16 12:29:23.918] [CoACD] [info] preprocess resolution   40
+[2026-12-16 12:29:23.918] [CoACD] [info] pca                     false
+[2026-12-16 12:29:23.918] [CoACD] [info] mcts max depth          1
+[2026-12-16 12:29:23.918] [CoACD] [info] mcts nodes              20
+[2026-12-16 12:29:23.918] [CoACD] [info] mcts iterations         5
+[2026-12-16 12:29:23.918] [CoACD] [info] merge                   false
+[2026-12-16 12:29:23.918] [CoACD] [info] decimate                false
+[2026-12-16 12:29:23.918] [CoACD] [info] max_ch_vertex           256
+[2026-12-16 12:29:23.918] [CoACD] [info] extrude                 false
+[2026-12-16 12:29:23.918] [CoACD] [info] extrude margin          0.01
+[2026-12-16 12:29:23.918] [CoACD] [info] approximate mode        ch
+[2026-12-16 12:29:23.918] [CoACD] [info] seed                    0
+[2026-12-16 12:29:23.919] [CoACD] [info]  - Manifold Check
+[2026-12-16 12:29:23.934] [CoACD] [info] [1/3] Edge check finish
+[2026-12-16 12:29:24.684] [CoACD] [info] 	Triangle self-intersection
+[2026-12-16 12:29:24.684] [CoACD] [info] Manifold Check Time: 2.295472s
+[2026-12-16 12:29:24.686] [CoACD] [info] Mesh Manifoldness: false
+[2026-12-16 12:29:24.686] [CoACD] [info]  - Preprocess
+[2026-12-16 12:29:24.686] [CoACD] [info] Preprocess resolution: 40
+[2026-12-16 12:29:24.809] [CoACD] [info] Preprocess Time: 12.646515s
+[2026-12-16 12:29:24.810] [CoACD] [info] # Points: 12254
+[2026-12-16 12:29:24.810] [CoACD] [info] # Triangles: 24504
+[2026-12-16 12:29:24.810] [CoACD] [info]  - Decomposition (MCTS)
+[2026-12-16 12:29:24.810] [CoACD] [info] iter 0 ---- waiting pool: 1
+[2026-12-16 12:29:24.811] [CoACD] [info] Processing [0.0%]
+[2026-12-16 12:29:24.908] [CoACD] [info] Processing [100.0%]
+[2026-12-16 12:29:24.908] [CoACD] [info] Compute Time: 0.09839115105569363s
+[2026-12-16 12:29:24.908] [CoACD] [info] # Convex Hulls: 1
+model holds CABLE joints (LM kernel specialization is pathological); cartesian tracking runs the FD solver instead
+model holds CABLE joints (LM kernel specialization is pathological); cartesian tracking runs the FD solver instead
+Warp 1.18.0 initialized:
+   CUDA Toolkit 12.9, Driver 12.8
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (31 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     /home/tangzh/.cache/warp/1.18.0
+Module newton._src.geometry.inertia 060c986 load on device 'cuda:0' took 0.82 ms  (cached)
+Module warp._src.coloring 811e0ea load on device 'cpu' took 2.95 ms  (cached)
+Module validate_and_correct_inertia_kernel_1ff2ac62 1ff2ac6 load on device 'cuda:0' took 0.57 ms  (cached)
+Module newton._src.geometry.bvh 58a3a49 load on device 'cuda:0' took 0.64 ms  (cached)
+Module create_eval_articulation_fk_tile__locals__eval_articulation_fk_tile_c4764653 b03dc6f load on device 'cuda:0' took 0.60 ms  (cached)
+Module newton._src.solvers.coupled.model_view a945984 load on device 'cuda:0' took 0.80 ms  (cached)
+Module newton._src.solvers.coupled.solver_coupled c3e4e36 load on device 'cuda:0' took 1.26 ms  (cached)
+Module newton._src.solvers.mujoco.kernels f77d9bf load on device 'cuda:0' took 7.76 ms  (cached)
+Module mujoco_warp._src.set_const 4f91db5 load on device 'cuda:0' took 1.87 ms  (cached)
+Module mujoco_warp._src.smooth 7937da7 load on device 'cuda:0' took 2.35 ms  (cached)
+Module _tile_cholesky_factorize_block__locals__kernel_9f936d9a 297f8b4 load on device 'cuda:0' took 30.72 ms  (cached)
+Module _tile_cholesky_solve_block__locals__kernel_4e00920c d5eb3a9 load on device 'cuda:0' took 32.11 ms  (cached)
+Module newton._src.solvers.vbd.rigid_vbd_kernels 070f7da load on device 'cpu' took 0.63 ms  (cached)
+Module newton._src.solvers.vbd.rigid_vbd_kernels f14758a load on device 'cuda:0' took 2.65 ms  (cached)
+Module newton._src.solvers.solver d7b7ff4 load on device 'cuda:0' took 0.59 ms  (cached)
+Module newton._src.solvers.coupled.interface 8695af3 load on device 'cuda:0' took 0.63 ms  (cached)
+[rss] cuda:0 (ROBOSIMSTUDIO_DEVICE=cuda:0) · CUDA graphs on · renderer tiled (ovrtx is not installed)
+Module _copy_reset_view_rows_kernel_b1388c9e b251a03 load on device 'cuda:0' took 0.67 ms  (cached)
+Module _copy_reset_view_rows_kernel_b1388c9e 95bd9f7 load on device 'cuda:0' took 0.58 ms  (cached)
+Module _copy_reset_view_rows_kernel_b1388c9e fa0b142 load on device 'cuda:0' took 0.61 ms  (cached)
+Module _zero_reset_view_rows_kernel_9c2de979 5f02c67 load on device 'cuda:0' took 0.54 ms  (cached)
+Module newton._src.sim.contacts 9fb4206 load on device 'cuda:0' took 0.54 ms  (cached)
+Module _scatter_reset_owned_rows_kernel_da2cd0bc 375280a load on device 'cuda:0' took 0.52 ms  (cached)
+Module _scatter_reset_owned_rows_kernel_da2cd0bc f8a8bc1 load on device 'cuda:0' took 0.54 ms  (cached)
+Module _scatter_reset_owned_rows_kernel_da2cd0bc dbcddb1 load on device 'cuda:0' took 0.57 ms  (cached)
+Module newton._src.solvers.vbd.vbd_coupling_kernels b01d4aa load on device 'cuda:0' took 0.71 ms  (cached)
+Module _nxn_broadphase__locals__kernel_5424cb63 5424cb6 load on device 'cuda:0' took 0.54 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_1a0e5f50 1a0e5f5 load on device 'cuda:0' took 1.05 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_701b0e5b 701b0e5 load on device 'cuda:0' took 1.72 ms  (cached)
+Module mujoco_warp._src.constraint 8d4d513 load on device 'cuda:0' took 0.61 ms  (cached)
+Module _equality_joint__locals__kernel_4bf5e920 4bf5e92 load on device 'cuda:0' took 0.54 ms  (cached)
+Module _friction_dof__locals__kernel_c23b2f31 c23b2f3 load on device 'cuda:0' took 0.52 ms  (cached)
+Module _limit_slide_hinge__locals__kernel_9573ef9b 9573ef9 load on device 'cuda:0' took 0.51 ms  (cached)
+Module _efc_contact_init__locals__kernel_301ea22d 301ea22 load on device 'cuda:0' took 0.52 ms  (cached)
+Module _efc_contact_jac_sparse__locals__kernel_f32c37f4 f32c37f load on device 'cuda:0' took 0.50 ms  (cached)
+Module _efc_contact_update__locals__kernel_fd314d91 fd314d9 load on device 'cuda:0' took 0.51 ms  (cached)
+Module mujoco_warp._src.forward 09bf588 load on device 'cuda:0' took 1.23 ms  (cached)
+Module mujoco_warp._src.passive 0de6fd1 load on device 'cuda:0' took 1.36 ms  (cached)
+Module _qfrc_passive_kernel__locals__kernel_976399dd 976399d load on device 'cuda:0' took 0.53 ms  (cached)
+Module mujoco_warp._src.forward fa7fa28 load on device 'cuda:0' took 1.26 ms  (cached)
+Module _qfrc_smooth__locals__kernel_8b823980 8b82398 load on device 'cuda:0' took 0.55 ms  (cached)
+Module mujoco_warp._src.support 770ef7d load on device 'cuda:0' took 0.55 ms  (cached)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_379cda95 6fb4a35 load on device 'cuda:0' took 46.66 ms  (cached)
+Module _solve_init_dof__locals__kernel_7cb1664a 7cb1664 load on device 'cuda:0' took 0.55 ms  (cached)
+Module mujoco_warp._src.solver a33a125 load on device 'cuda:0' took 1.09 ms  (cached)
+Module _solve_init_jaref_kernel__locals__kernel_5bd346bd 5bd346b load on device 'cuda:0' took 0.51 ms  (cached)
+Module mul_m_kernel__locals___mul_m_f3de1cc7 f3de1cc load on device 'cuda:0' took 0.55 ms  (cached)
+Module _update_constraint_efc__locals__kernel_0539aa50 0539aa5 load on device 'cuda:0' took 0.53 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_sparse__locals__kernel_801f2ee2 801f2ee load on device 'cuda:0' took 0.55 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_b20934d7 b20934d load on device 'cuda:0' took 0.52 ms  (cached)
+Module _update_gradient_grad__locals__kernel_c876081d c876081 load on device 'cuda:0' took 0.52 ms  (cached)
+Module _update_gradient_init_h_sparse__locals__kernel_f82bfdd8 f82bfdd load on device 'cuda:0' took 0.52 ms  (cached)
+Module _JTDACJ_sparse__locals__kernel_765abea5 765abea load on device 'cuda:0' took 0.53 ms  (cached)
+Module _JTDACJ_sparse__locals__kernel_98f024ec fa79ddf load on device 'cuda:0' took 0.61 ms  (cached)
+Module _update_gradient_cholesky__locals__kernel_6c06c3f2 efb5dd3 load on device 'cuda:0' took 49.37 ms  (cached)
+Module _linesearch_jv_fused_kernel__locals__kernel_5189c750 5189c75 load on device 'cuda:0' took 0.53 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_f46bd663 f379976 load on device 'cuda:0' took 0.69 ms  (cached)
+Module _solve_done__locals__kernel_a46fb74d a46fb74 load on device 'cuda:0' took 0.56 ms  (cached)
+Module mujoco_warp._src.derivative 73aac08 load on device 'cuda:0' took 1.94 ms  (cached)
+Module _next_time_builder__locals___next_time_bc454e15 bc454e1 load on device 'cuda:0' took 0.63 ms  (cached)
+Module newton._src.sim.articulation cc479e3 load on device 'cuda:0' took 2.20 ms  (cached)
+Module newton._src.solvers.coupled.proxy_utils 390346f load on device 'cuda:0' took 0.75 ms  (cached)
+Module newton._src.sim.collide 56e960b load on device 'cuda:0' took 0.86 ms  (cached)
+Module newton._src.geometry.broad_phase_nxn 0c4afcd load on device 'cuda:0' took 0.67 ms  (cached)
+Module narrow_phase_primitive_write_contact_False_False_False 6b2fd5c load on device 'cuda:0' took 0.88 ms  (cached)
+Module narrow_phase_gjk_mpr_True_False_write_contact_support_map_default 828685a load on device 'cuda:0' took 1.04 ms  (cached)
+Module newton._src.geometry.narrow_phase eeaa2fe load on device 'cuda:0' took 1.04 ms  (cached)
+Module newton._src.geometry.contact_sort 896bb11 load on device 'cuda:0' took 0.55 ms  (cached)
+Module newton._src.geometry.contact_match a5624f9 load on device 'cuda:0' took 0.61 ms  (cached)
+Module newton._src.solvers.xpbd.kernels 10d9537 load on device 'cuda:0' took 22316.60 ms  (compiled)
+Module create_accumulate_body_body_contacts_per_body__locals__accumulate_body_body_contacts_per_body_94d724d6 5729c2b load on device 'cuda:0' took 1245.06 ms  (compiled)
+Module create_update_duals_body_body_contacts__locals__update_duals_body_body_contacts_b19bbc98 c387c66 load on device 'cuda:0' took 247.31 ms  (compiled)
+Module create_compute_rigid_contact_forces__locals__compute_rigid_contact_forces_24b0790d 6d56992 load on device 'cuda:0' took 883.59 ms  (compiled)
+Module robosimstudio.core.readback 4427528 load on device 'cuda:0' took 0.54 ms  (cached)

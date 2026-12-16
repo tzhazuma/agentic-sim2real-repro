@@ -1,0 +1,1450 @@
+{
+  "nodes": [
+    {
+      "id": "n_0000",
+      "name": "target",
+      "node_type": "subgraph",
+      "service": null,
+      "method": null,
+      "script": null,
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0001",
+      "name": "container",
+      "node_type": "subgraph",
+      "service": null,
+      "method": null,
+      "script": null,
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0002",
+      "name": "grasp",
+      "node_type": "subgraph",
+      "service": null,
+      "method": null,
+      "script": null,
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0003",
+      "name": "transport",
+      "node_type": "subgraph",
+      "service": null,
+      "method": null,
+      "script": null,
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0004",
+      "name": "done",
+      "node_type": "end",
+      "service": null,
+      "method": null,
+      "script": null,
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0005",
+      "name": "abort",
+      "node_type": "end",
+      "service": null,
+      "method": null,
+      "script": null,
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0006",
+      "name": "target_sg.observe",
+      "node_type": "tool",
+      "service": null,
+      "method": null,
+      "script": null,
+      "started_at": 1797395956.358333,
+      "finished_at": 1797395956.647483,
+      "duration_ms": 289.15,
+      "status": "ok",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": true,
+      "has_output": true,
+      "visits": 1,
+      "assets": [
+        "assets/output_cameras_agentview_rgb_rgb.png",
+        "assets/output_cameras_agentview_depth_depth.npy",
+        "assets/output_cameras_robot0_eye_in_hand_rgb_rgb.png",
+        "assets/output_cameras_robot0_eye_in_hand_depth_depth.npy"
+      ]
+    },
+    {
+      "id": "n_0007",
+      "name": "target_sg.perceive",
+      "node_type": "script",
+      "service": null,
+      "method": null,
+      "script": "scripts/target/perceive_dino_vlm.py",
+      "started_at": 1797395956.6502638,
+      "finished_at": 1797396008.1197658,
+      "duration_ms": 51469.5,
+      "status": "error",
+      "condition": null,
+      "condition_result": null,
+      "error_message": "Node 'target_sg.perceive' failed: ToolRemoteError: : GatedRepoError: 403 Client Error. (Request ID: Root=1-6b221627-1239d6aa31b8ab4d4517fc7c;b047869c-49e3-409f-ba9a-5504fecf0bb4)\n\nCannot access gated repo for url https://hf-mirror.com/facebook/sam3/resolve/main/config.json.\nAccess to model facebook/sam3 is restricted and you are not in the authorized list. Visit https://huggingface.co/facebook/sam3 to ask for access.",
+      "has_inputs": true,
+      "has_output": false,
+      "visits": 1,
+      "assets": [
+        "assets/input_cameras_agentview_rgb_rgb.png",
+        "assets/input_cameras_agentview_depth_depth.npy",
+        "assets/input_cameras_robot0_eye_in_hand_rgb_rgb.png",
+        "assets/input_cameras_robot0_eye_in_hand_depth_depth.npy"
+      ]
+    },
+    {
+      "id": "n_0008",
+      "name": "target_sg.filter_obb",
+      "node_type": "tool",
+      "service": null,
+      "method": null,
+      "script": null,
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0009",
+      "name": "target_sg.found",
+      "node_type": "noop",
+      "service": null,
+      "method": null,
+      "script": null,
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0010",
+      "name": "container_sg.observe",
+      "node_type": "tool",
+      "service": null,
+      "method": null,
+      "script": null,
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0011",
+      "name": "container_sg.perceive",
+      "node_type": "script",
+      "service": null,
+      "method": null,
+      "script": "scripts/container/perceive_dino_vlm.py",
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0012",
+      "name": "container_sg.filter_obb",
+      "node_type": "tool",
+      "service": null,
+      "method": null,
+      "script": null,
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0013",
+      "name": "container_sg.found",
+      "node_type": "noop",
+      "service": null,
+      "method": null,
+      "script": null,
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0014",
+      "name": "grasp_sg.open",
+      "node_type": "tool",
+      "service": null,
+      "method": null,
+      "script": null,
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0015",
+      "name": "grasp_sg.compute_grasp",
+      "node_type": "tool",
+      "service": null,
+      "method": null,
+      "script": null,
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0016",
+      "name": "grasp_sg.compute_align",
+      "node_type": "script",
+      "service": null,
+      "method": null,
+      "script": "scripts/grasp/compute_align_pose.py",
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0017",
+      "name": "grasp_sg.rotate_align",
+      "node_type": "script",
+      "service": null,
+      "method": null,
+      "script": "scripts/grasp/move_linear.py",
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0018",
+      "name": "grasp_sg.descend",
+      "node_type": "script",
+      "service": null,
+      "method": null,
+      "script": "scripts/grasp/move_linear.py",
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0019",
+      "name": "grasp_sg.close",
+      "node_type": "tool",
+      "service": null,
+      "method": null,
+      "script": null,
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0020",
+      "name": "grasp_sg.grasped",
+      "node_type": "noop",
+      "service": null,
+      "method": null,
+      "script": null,
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0021",
+      "name": "transport_sg.compute_drop",
+      "node_type": "script",
+      "service": null,
+      "method": null,
+      "script": "scripts/transport/compute_drop_pose.py",
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0022",
+      "name": "transport_sg.move_above",
+      "node_type": "script",
+      "service": null,
+      "method": null,
+      "script": "scripts/transport/waypoint_move.py",
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0023",
+      "name": "transport_sg.release",
+      "node_type": "script",
+      "service": null,
+      "method": null,
+      "script": "scripts/transport/descend_release.py",
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    },
+    {
+      "id": "n_0024",
+      "name": "transport_sg.placed",
+      "node_type": "noop",
+      "service": null,
+      "method": null,
+      "script": null,
+      "started_at": 0.0,
+      "finished_at": 0.0,
+      "duration_ms": 0.0,
+      "status": "pending",
+      "condition": null,
+      "condition_result": null,
+      "error_message": null,
+      "has_inputs": false,
+      "has_output": false,
+      "visits": 0,
+      "assets": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "n_0000",
+      "to": "n_0001",
+      "from_id": "n_0000",
+      "to_id": "n_0001",
+      "from_name": "target",
+      "to_name": "container"
+    },
+    {
+      "from": "n_0000",
+      "to": "n_0005",
+      "from_id": "n_0000",
+      "to_id": "n_0005",
+      "from_name": "target",
+      "to_name": "abort"
+    },
+    {
+      "from": "n_0001",
+      "to": "n_0002",
+      "from_id": "n_0001",
+      "to_id": "n_0002",
+      "from_name": "container",
+      "to_name": "grasp"
+    },
+    {
+      "from": "n_0001",
+      "to": "n_0005",
+      "from_id": "n_0001",
+      "to_id": "n_0005",
+      "from_name": "container",
+      "to_name": "abort"
+    },
+    {
+      "from": "n_0002",
+      "to": "n_0003",
+      "from_id": "n_0002",
+      "to_id": "n_0003",
+      "from_name": "grasp",
+      "to_name": "transport"
+    },
+    {
+      "from": "n_0002",
+      "to": "n_0005",
+      "from_id": "n_0002",
+      "to_id": "n_0005",
+      "from_name": "grasp",
+      "to_name": "abort"
+    },
+    {
+      "from": "n_0003",
+      "to": "n_0004",
+      "from_id": "n_0003",
+      "to_id": "n_0004",
+      "from_name": "transport",
+      "to_name": "done"
+    },
+    {
+      "from": "n_0003",
+      "to": "n_0005",
+      "from_id": "n_0003",
+      "to_id": "n_0005",
+      "from_name": "transport",
+      "to_name": "abort"
+    },
+    {
+      "from": "n_0006",
+      "to": "n_0007",
+      "from_id": "n_0006",
+      "to_id": "n_0007",
+      "from_name": "target_sg.observe",
+      "to_name": "target_sg.perceive"
+    },
+    {
+      "from": "n_0007",
+      "to": "n_0008",
+      "from_id": "n_0007",
+      "to_id": "n_0008",
+      "from_name": "target_sg.perceive",
+      "to_name": "target_sg.filter_obb"
+    },
+    {
+      "from": "n_0008",
+      "to": "n_0009",
+      "from_id": "n_0008",
+      "to_id": "n_0009",
+      "from_name": "target_sg.filter_obb",
+      "to_name": "target_sg.found"
+    },
+    {
+      "from": "n_0010",
+      "to": "n_0011",
+      "from_id": "n_0010",
+      "to_id": "n_0011",
+      "from_name": "container_sg.observe",
+      "to_name": "container_sg.perceive"
+    },
+    {
+      "from": "n_0011",
+      "to": "n_0012",
+      "from_id": "n_0011",
+      "to_id": "n_0012",
+      "from_name": "container_sg.perceive",
+      "to_name": "container_sg.filter_obb"
+    },
+    {
+      "from": "n_0012",
+      "to": "n_0013",
+      "from_id": "n_0012",
+      "to_id": "n_0013",
+      "from_name": "container_sg.filter_obb",
+      "to_name": "container_sg.found"
+    },
+    {
+      "from": "n_0014",
+      "to": "n_0015",
+      "from_id": "n_0014",
+      "to_id": "n_0015",
+      "from_name": "grasp_sg.open",
+      "to_name": "grasp_sg.compute_grasp"
+    },
+    {
+      "from": "n_0015",
+      "to": "n_0016",
+      "from_id": "n_0015",
+      "to_id": "n_0016",
+      "from_name": "grasp_sg.compute_grasp",
+      "to_name": "grasp_sg.compute_align"
+    },
+    {
+      "from": "n_0016",
+      "to": "n_0017",
+      "from_id": "n_0016",
+      "to_id": "n_0017",
+      "from_name": "grasp_sg.compute_align",
+      "to_name": "grasp_sg.rotate_align"
+    },
+    {
+      "from": "n_0017",
+      "to": "n_0018",
+      "from_id": "n_0017",
+      "to_id": "n_0018",
+      "from_name": "grasp_sg.rotate_align",
+      "to_name": "grasp_sg.descend"
+    },
+    {
+      "from": "n_0018",
+      "to": "n_0019",
+      "from_id": "n_0018",
+      "to_id": "n_0019",
+      "from_name": "grasp_sg.descend",
+      "to_name": "grasp_sg.close"
+    },
+    {
+      "from": "n_0019",
+      "to": "n_0020",
+      "from_id": "n_0019",
+      "to_id": "n_0020",
+      "from_name": "grasp_sg.close",
+      "to_name": "grasp_sg.grasped"
+    },
+    {
+      "from": "n_0021",
+      "to": "n_0022",
+      "from_id": "n_0021",
+      "to_id": "n_0022",
+      "from_name": "transport_sg.compute_drop",
+      "to_name": "transport_sg.move_above"
+    },
+    {
+      "from": "n_0022",
+      "to": "n_0023",
+      "from_id": "n_0022",
+      "to_id": "n_0023",
+      "from_name": "transport_sg.move_above",
+      "to_name": "transport_sg.release"
+    },
+    {
+      "from": "n_0023",
+      "to": "n_0024",
+      "from_id": "n_0023",
+      "to_id": "n_0024",
+      "from_name": "transport_sg.release",
+      "to_name": "transport_sg.placed"
+    }
+  ],
+  "events": [
+    {
+      "seq": 0,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.3497498,
+      "node_id": "n_0000",
+      "node_name": "target",
+      "status": null,
+      "detail": {
+        "node_type": "subgraph"
+      }
+    },
+    {
+      "seq": 1,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.3497796,
+      "node_id": "n_0001",
+      "node_name": "container",
+      "status": null,
+      "detail": {
+        "node_type": "subgraph"
+      }
+    },
+    {
+      "seq": 2,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.3497875,
+      "node_id": "n_0002",
+      "node_name": "grasp",
+      "status": null,
+      "detail": {
+        "node_type": "subgraph"
+      }
+    },
+    {
+      "seq": 3,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.3497934,
+      "node_id": "n_0003",
+      "node_name": "transport",
+      "status": null,
+      "detail": {
+        "node_type": "subgraph"
+      }
+    },
+    {
+      "seq": 4,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.3497999,
+      "node_id": "n_0004",
+      "node_name": "done",
+      "status": null,
+      "detail": {
+        "node_type": "end"
+      }
+    },
+    {
+      "seq": 5,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.3498063,
+      "node_id": "n_0005",
+      "node_name": "abort",
+      "status": null,
+      "detail": {
+        "node_type": "end"
+      }
+    },
+    {
+      "seq": 6,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.3498306,
+      "node_id": "n_0000",
+      "node_name": "target",
+      "status": null,
+      "detail": {
+        "from_name": "target",
+        "to_name": "container",
+        "to_id": "n_0001"
+      }
+    },
+    {
+      "seq": 7,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.3498383,
+      "node_id": "n_0000",
+      "node_name": "target",
+      "status": null,
+      "detail": {
+        "from_name": "target",
+        "to_name": "abort",
+        "to_id": "n_0005"
+      }
+    },
+    {
+      "seq": 8,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.3498461,
+      "node_id": "n_0001",
+      "node_name": "container",
+      "status": null,
+      "detail": {
+        "from_name": "container",
+        "to_name": "grasp",
+        "to_id": "n_0002"
+      }
+    },
+    {
+      "seq": 9,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.3498504,
+      "node_id": "n_0001",
+      "node_name": "container",
+      "status": null,
+      "detail": {
+        "from_name": "container",
+        "to_name": "abort",
+        "to_id": "n_0005"
+      }
+    },
+    {
+      "seq": 10,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.3498545,
+      "node_id": "n_0002",
+      "node_name": "grasp",
+      "status": null,
+      "detail": {
+        "from_name": "grasp",
+        "to_name": "transport",
+        "to_id": "n_0003"
+      }
+    },
+    {
+      "seq": 11,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.349858,
+      "node_id": "n_0002",
+      "node_name": "grasp",
+      "status": null,
+      "detail": {
+        "from_name": "grasp",
+        "to_name": "abort",
+        "to_id": "n_0005"
+      }
+    },
+    {
+      "seq": 12,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.3498616,
+      "node_id": "n_0003",
+      "node_name": "transport",
+      "status": null,
+      "detail": {
+        "from_name": "transport",
+        "to_name": "done",
+        "to_id": "n_0004"
+      }
+    },
+    {
+      "seq": 13,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.349869,
+      "node_id": "n_0003",
+      "node_name": "transport",
+      "status": null,
+      "detail": {
+        "from_name": "transport",
+        "to_name": "abort",
+        "to_id": "n_0005"
+      }
+    },
+    {
+      "seq": 14,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.3498793,
+      "node_id": "n_0006",
+      "node_name": "target_sg.observe",
+      "status": null,
+      "detail": {
+        "node_type": "tool"
+      }
+    },
+    {
+      "seq": 15,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.3498917,
+      "node_id": "n_0007",
+      "node_name": "target_sg.perceive",
+      "status": null,
+      "detail": {
+        "node_type": "script"
+      }
+    },
+    {
+      "seq": 16,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.349899,
+      "node_id": "n_0008",
+      "node_name": "target_sg.filter_obb",
+      "status": null,
+      "detail": {
+        "node_type": "tool"
+      }
+    },
+    {
+      "seq": 17,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.3499043,
+      "node_id": "n_0009",
+      "node_name": "target_sg.found",
+      "status": null,
+      "detail": {
+        "node_type": "noop"
+      }
+    },
+    {
+      "seq": 18,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.349911,
+      "node_id": "n_0006",
+      "node_name": "target_sg.observe",
+      "status": null,
+      "detail": {
+        "from_name": "target_sg.observe",
+        "to_name": "target_sg.perceive",
+        "to_id": "n_0007"
+      }
+    },
+    {
+      "seq": 19,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.349915,
+      "node_id": "n_0007",
+      "node_name": "target_sg.perceive",
+      "status": null,
+      "detail": {
+        "from_name": "target_sg.perceive",
+        "to_name": "target_sg.filter_obb",
+        "to_id": "n_0008"
+      }
+    },
+    {
+      "seq": 20,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.3499193,
+      "node_id": "n_0008",
+      "node_name": "target_sg.filter_obb",
+      "status": null,
+      "detail": {
+        "from_name": "target_sg.filter_obb",
+        "to_name": "target_sg.found",
+        "to_id": "n_0009"
+      }
+    },
+    {
+      "seq": 21,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.349927,
+      "node_id": "n_0010",
+      "node_name": "container_sg.observe",
+      "status": null,
+      "detail": {
+        "node_type": "tool"
+      }
+    },
+    {
+      "seq": 22,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.349932,
+      "node_id": "n_0011",
+      "node_name": "container_sg.perceive",
+      "status": null,
+      "detail": {
+        "node_type": "script"
+      }
+    },
+    {
+      "seq": 23,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.349937,
+      "node_id": "n_0012",
+      "node_name": "container_sg.filter_obb",
+      "status": null,
+      "detail": {
+        "node_type": "tool"
+      }
+    },
+    {
+      "seq": 24,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.3499415,
+      "node_id": "n_0013",
+      "node_name": "container_sg.found",
+      "status": null,
+      "detail": {
+        "node_type": "noop"
+      }
+    },
+    {
+      "seq": 25,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.3499458,
+      "node_id": "n_0010",
+      "node_name": "container_sg.observe",
+      "status": null,
+      "detail": {
+        "from_name": "container_sg.observe",
+        "to_name": "container_sg.perceive",
+        "to_id": "n_0011"
+      }
+    },
+    {
+      "seq": 26,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.3499496,
+      "node_id": "n_0011",
+      "node_name": "container_sg.perceive",
+      "status": null,
+      "detail": {
+        "from_name": "container_sg.perceive",
+        "to_name": "container_sg.filter_obb",
+        "to_id": "n_0012"
+      }
+    },
+    {
+      "seq": 27,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.3499537,
+      "node_id": "n_0012",
+      "node_name": "container_sg.filter_obb",
+      "status": null,
+      "detail": {
+        "from_name": "container_sg.filter_obb",
+        "to_name": "container_sg.found",
+        "to_id": "n_0013"
+      }
+    },
+    {
+      "seq": 28,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.3499591,
+      "node_id": "n_0014",
+      "node_name": "grasp_sg.open",
+      "status": null,
+      "detail": {
+        "node_type": "tool"
+      }
+    },
+    {
+      "seq": 29,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.3499634,
+      "node_id": "n_0015",
+      "node_name": "grasp_sg.compute_grasp",
+      "status": null,
+      "detail": {
+        "node_type": "tool"
+      }
+    },
+    {
+      "seq": 30,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.3499682,
+      "node_id": "n_0016",
+      "node_name": "grasp_sg.compute_align",
+      "status": null,
+      "detail": {
+        "node_type": "script"
+      }
+    },
+    {
+      "seq": 31,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.3499727,
+      "node_id": "n_0017",
+      "node_name": "grasp_sg.rotate_align",
+      "status": null,
+      "detail": {
+        "node_type": "script"
+      }
+    },
+    {
+      "seq": 32,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.3499775,
+      "node_id": "n_0018",
+      "node_name": "grasp_sg.descend",
+      "status": null,
+      "detail": {
+        "node_type": "script"
+      }
+    },
+    {
+      "seq": 33,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.349982,
+      "node_id": "n_0019",
+      "node_name": "grasp_sg.close",
+      "status": null,
+      "detail": {
+        "node_type": "tool"
+      }
+    },
+    {
+      "seq": 34,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.3499866,
+      "node_id": "n_0020",
+      "node_name": "grasp_sg.grasped",
+      "status": null,
+      "detail": {
+        "node_type": "noop"
+      }
+    },
+    {
+      "seq": 35,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.3499901,
+      "node_id": "n_0014",
+      "node_name": "grasp_sg.open",
+      "status": null,
+      "detail": {
+        "from_name": "grasp_sg.open",
+        "to_name": "grasp_sg.compute_grasp",
+        "to_id": "n_0015"
+      }
+    },
+    {
+      "seq": 36,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.3499937,
+      "node_id": "n_0015",
+      "node_name": "grasp_sg.compute_grasp",
+      "status": null,
+      "detail": {
+        "from_name": "grasp_sg.compute_grasp",
+        "to_name": "grasp_sg.compute_align",
+        "to_id": "n_0016"
+      }
+    },
+    {
+      "seq": 37,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.349997,
+      "node_id": "n_0016",
+      "node_name": "grasp_sg.compute_align",
+      "status": null,
+      "detail": {
+        "from_name": "grasp_sg.compute_align",
+        "to_name": "grasp_sg.rotate_align",
+        "to_id": "n_0017"
+      }
+    },
+    {
+      "seq": 38,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.3500004,
+      "node_id": "n_0017",
+      "node_name": "grasp_sg.rotate_align",
+      "status": null,
+      "detail": {
+        "from_name": "grasp_sg.rotate_align",
+        "to_name": "grasp_sg.descend",
+        "to_id": "n_0018"
+      }
+    },
+    {
+      "seq": 39,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.350004,
+      "node_id": "n_0018",
+      "node_name": "grasp_sg.descend",
+      "status": null,
+      "detail": {
+        "from_name": "grasp_sg.descend",
+        "to_name": "grasp_sg.close",
+        "to_id": "n_0019"
+      }
+    },
+    {
+      "seq": 40,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.3500073,
+      "node_id": "n_0019",
+      "node_name": "grasp_sg.close",
+      "status": null,
+      "detail": {
+        "from_name": "grasp_sg.close",
+        "to_name": "grasp_sg.grasped",
+        "to_id": "n_0020"
+      }
+    },
+    {
+      "seq": 41,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.350014,
+      "node_id": "n_0021",
+      "node_name": "transport_sg.compute_drop",
+      "status": null,
+      "detail": {
+        "node_type": "script"
+      }
+    },
+    {
+      "seq": 42,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.3500216,
+      "node_id": "n_0022",
+      "node_name": "transport_sg.move_above",
+      "status": null,
+      "detail": {
+        "node_type": "script"
+      }
+    },
+    {
+      "seq": 43,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.3500261,
+      "node_id": "n_0023",
+      "node_name": "transport_sg.release",
+      "status": null,
+      "detail": {
+        "node_type": "script"
+      }
+    },
+    {
+      "seq": 44,
+      "event_type": "node_registered",
+      "timestamp": 1797395956.350031,
+      "node_id": "n_0024",
+      "node_name": "transport_sg.placed",
+      "status": null,
+      "detail": {
+        "node_type": "noop"
+      }
+    },
+    {
+      "seq": 45,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.3500345,
+      "node_id": "n_0021",
+      "node_name": "transport_sg.compute_drop",
+      "status": null,
+      "detail": {
+        "from_name": "transport_sg.compute_drop",
+        "to_name": "transport_sg.move_above",
+        "to_id": "n_0022"
+      }
+    },
+    {
+      "seq": 46,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.350038,
+      "node_id": "n_0022",
+      "node_name": "transport_sg.move_above",
+      "status": null,
+      "detail": {
+        "from_name": "transport_sg.move_above",
+        "to_name": "transport_sg.release",
+        "to_id": "n_0023"
+      }
+    },
+    {
+      "seq": 47,
+      "event_type": "edge_registered",
+      "timestamp": 1797395956.3500414,
+      "node_id": "n_0023",
+      "node_name": "transport_sg.release",
+      "status": null,
+      "detail": {
+        "from_name": "transport_sg.release",
+        "to_name": "transport_sg.placed",
+        "to_id": "n_0024"
+      }
+    },
+    {
+      "seq": 48,
+      "event_type": "node_started",
+      "timestamp": 1797395956.3583372,
+      "node_id": "n_0006",
+      "node_name": "target_sg.observe",
+      "status": "running",
+      "detail": {}
+    },
+    {
+      "seq": 49,
+      "event_type": "inputs_recorded",
+      "timestamp": 1797395956.3590841,
+      "node_id": "n_0006",
+      "node_name": "target_sg.observe",
+      "status": null,
+      "detail": {
+        "asset_count": 0,
+        "keys": []
+      }
+    },
+    {
+      "seq": 50,
+      "event_type": "output_recorded",
+      "timestamp": 1797395956.6474643,
+      "node_id": "n_0006",
+      "node_name": "target_sg.observe",
+      "status": null,
+      "detail": {
+        "asset_count": 4
+      }
+    },
+    {
+      "seq": 51,
+      "event_type": "node_finished",
+      "timestamp": 1797395956.647496,
+      "node_id": "n_0006",
+      "node_name": "target_sg.observe",
+      "status": "ok",
+      "detail": {
+        "success": true,
+        "duration_ms": 289.15
+      }
+    },
+    {
+      "seq": 52,
+      "event_type": "node_started",
+      "timestamp": 1797395956.650266,
+      "node_id": "n_0007",
+      "node_name": "target_sg.perceive",
+      "status": "running",
+      "detail": {}
+    },
+    {
+      "seq": 53,
+      "event_type": "inputs_recorded",
+      "timestamp": 1797395957.0509763,
+      "node_id": "n_0007",
+      "node_name": "target_sg.perceive",
+      "status": null,
+      "detail": {
+        "asset_count": 4,
+        "keys": [
+          "cameras",
+          "object_name"
+        ]
+      }
+    },
+    {
+      "seq": 54,
+      "event_type": "subcall_recorded",
+      "timestamp": 1797395978.2591066,
+      "node_id": "n_0007",
+      "node_name": "target_sg.perceive",
+      "status": null,
+      "detail": {
+        "seq": 0,
+        "tool": "grounding-dino.detect"
+      }
+    },
+    {
+      "seq": 55,
+      "event_type": "subcall_recorded",
+      "timestamp": 1797395979.1286492,
+      "node_id": "n_0007",
+      "node_name": "target_sg.perceive",
+      "status": null,
+      "detail": {
+        "seq": 1,
+        "tool": "vlm.query"
+      }
+    },
+    {
+      "seq": 56,
+      "event_type": "subcall_recorded",
+      "timestamp": 1797395979.6118824,
+      "node_id": "n_0007",
+      "node_name": "target_sg.perceive",
+      "status": null,
+      "detail": {
+        "seq": 2,
+        "tool": "vlm.query"
+      }
+    },
+    {
+      "seq": 57,
+      "event_type": "subcall_recorded",
+      "timestamp": 1797395980.0129588,
+      "node_id": "n_0007",
+      "node_name": "target_sg.perceive",
+      "status": null,
+      "detail": {
+        "seq": 3,
+        "tool": "vlm.query"
+      }
+    },
+    {
+      "seq": 58,
+      "event_type": "subcall_recorded",
+      "timestamp": 1797395980.4650135,
+      "node_id": "n_0007",
+      "node_name": "target_sg.perceive",
+      "status": null,
+      "detail": {
+        "seq": 4,
+        "tool": "vlm.query"
+      }
+    },
+    {
+      "seq": 59,
+      "event_type": "subcall_recorded",
+      "timestamp": 1797395980.847646,
+      "node_id": "n_0007",
+      "node_name": "target_sg.perceive",
+      "status": null,
+      "detail": {
+        "seq": 5,
+        "tool": "vlm.query"
+      }
+    },
+    {
+      "seq": 60,
+      "event_type": "subcall_recorded",
+      "timestamp": 1797395981.2567327,
+      "node_id": "n_0007",
+      "node_name": "target_sg.perceive",
+      "status": null,
+      "detail": {
+        "seq": 6,
+        "tool": "vlm.query"
+      }
+    },
+    {
+      "seq": 61,
+      "event_type": "node_finished",
+      "timestamp": 1797396008.119853,
+      "node_id": "n_0007",
+      "node_name": "target_sg.perceive",
+      "status": "error",
+      "detail": {
+        "success": false,
+        "duration_ms": 51469.5
+      }
+    },
+    {
+      "seq": 62,
+      "event_type": "error_recorded",
+      "timestamp": 1797396008.1199155,
+      "node_id": "n_0007",
+      "node_name": "target_sg.perceive",
+      "status": "error",
+      "detail": {
+        "error": "Node 'target_sg.perceive' failed: ToolRemoteError: : GatedRepoError: 403 Client Error. (Request ID: Root=1-6b221627-1239d6aa31b8ab4d4517fc7c;b047869c-49e3-409f-ba9a-5504fecf0bb4)\n\nCannot access gated repo for url https://hf-mirror.com/facebook/sam3/resolve/main/config.json.\nAccess to model facebook/sam3 is restricted and you are not in the authorized list. Visit https://huggingface.co/facebook/sam3 to ask for access."
+      }
+    },
+    {
+      "seq": 63,
+      "event_type": "subcall_recorded",
+      "timestamp": 1797396009.2786653,
+      "node_id": "",
+      "node_name": "abort.recovery",
+      "status": null,
+      "detail": {
+        "seq": 0,
+        "tool": "robot.open_gripper"
+      }
+    },
+    {
+      "seq": 64,
+      "event_type": "subcall_recorded",
+      "timestamp": 1797396011.202832,
+      "node_id": "",
+      "node_name": "abort.recovery",
+      "status": null,
+      "detail": {
+        "seq": 1,
+        "tool": "robot.go_home"
+      }
+    }
+  ]
+}

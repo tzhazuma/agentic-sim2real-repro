@@ -6,11 +6,14 @@
     "基线失败模式诊断（最差关系/区域）",
     "SimEX 差异/随机修订 + 沙盒验证 3 对照，3 seeds",
     "世界质量/多样性 scaling 与技能库 4 条件，3 seeds",
-    "真实训练评估、落盘 metrics 与报告绘图"
+    "真实训练评估、落盘 metrics 与报告绘图",
+    "148 服务器 GPU（RTX 5090，GPU0 共享）同配置 3 seeds 复跑核验，结果见 report_gpu.md / metrics_gpu.json；另跑较大 scale（epochs=220，N=100/200/400）见 metrics_gpu_scale.json"
   ],
   "notes": [
     "设备：cpu（本地 CPU），epochs=150，hidden=96",
-    "所有数字来自真实运行，未伪造；SSH 恢复后可用 run.sh 在 GPU 复跑"
+    "所有数字来自真实运行，未伪造；SSH 恢复后可用 run.sh 在 GPU 复跑",
+    "已 GPU 复跑（148 RTX 5090，device=cuda，同配置 epochs=150/hidden=96/seeds=0,1,2）：结果见 report_gpu.md；关键指标与 CPU 一致（base 19.3%，diff+沙盒 20.3%，filtered N=100 19.3%，five_failure_weighted 17.0%，标签错误率 0% vs 13.6%）",
+    "GPU 较大 scale（epochs=220，Ns=100/200/400，3 seeds，N_base=100/N_rev=60/rounds=2/per_skill=16）：结果见 metrics_gpu_scale.json；filtered N=100/200/400 默认成功率 20.7%/32.0%/43.3%，five_failure_weighted 18.0% vs five_balanced 16.0%"
   ],
   "metrics": [
     [

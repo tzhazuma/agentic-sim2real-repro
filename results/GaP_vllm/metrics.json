@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-16",
+  "host": "148 (10.19.138.148)",
+  "workdir_server": "/dev/shm/tangzh_other_official",
+  "local_results_dir": "C:\\Users\\tzh03\\Downloads\\复现结果\\GaP_vllm",
+  "driver": "NVIDIA 570.211.01, CUDA 12.8",
+  "vllm_18200": {
+    "status": "failed_not_running",
+    "model": "Qwen/Qwen3.5-4B snapshot 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "python": "/home/tangzh/agilex-experiments/qwen35-2b/venv/bin/python",
+    "vllm_version": "0.26.0",
+    "gpu": "CUDA_VISIBLE_DEVICES=2",
+    "port": 18200,
+    "pid": null,
+    "launch_pid_attempts": [1925008, 1943589, 1954742],
+    "log": "/dev/shm/tangzh_other_official/vllm_18200.log",
+    "attempts": [
+      {
+        "flags": "default",
+        "result": "failed",
+        "error": "ValueError: Found 1 <|image_pad|> tokens in the text but no images were passed. (multimodal encoder cache profiling)"
+      },
+      {
+        "flags": "--skip-mm-profiling",
+        "result": "failed",
+        "error": "FileNotFoundError: [Errno 2] No such file or directory: 'ninja' (flashinfer sampler JIT)"
+      },
+      {
+        "flags": "--skip-mm-profiling, VLLM_USE_FLASHINFER_SAMPLER=0",
+        "result": "failed",
+        "error": "CUDA driver version is insufficient for CUDA runtime version (CUDA graph memory profiling / flash_attn hardware_info)"
+      },
+      {
+        "flags": "--skip-mm-profiling, VLLM_USE_FLASHINFER_SAMPLER=0, --enforce-eager",
+        "result": "failed",
+        "error": "RuntimeError: do_init_device_vectors ... cudaGetDeviceCount failed: CUDA driver version is insufficient for CUDA runtime version"
+      }
+    ],
+    "root_cause": "vllm/_C_stable_libtorch.abi3.so links libcudart.so.13 (/usr/local/cuda-13.0); host driver 570.211.01 supports CUDA 12.8 only"
+  },
+  "fallback_vlm_endpoint": {
+    "status": "ok_in_use",
+    "url": "http://127.0.0.1:8000/v1",
+    "model": "qwen3-vl-4b-instruct",
+    "server_pid": 3290785,
+    "server_python": "/home/tangzh/venv314/bin/python",
+    "kind": "transformers (not vLLM)",
+    "checks": {
+      "models": "returned qwen3-vl-4b-instruct",
+      "text_chat": "OK",
+      "image_chat_1x1_png": "Red yes"
+    },
+    "gap_env": {
+      "GAP_VLM_BASE_URL": "http://127.0.0.1:8000/v1",
+      "GAP_VLM_MODEL": "qwen3-vl-4b-instruct",
+      "GAP_VLM_API_KEY": "local"
+    }
+  },
+  "uv_sync_quickstart": {
+    "status": "success",
+    "rc": 0,
+    "fixes": [
+      "uv pip install --python .venv/bin/python setuptools wheel (preinstall for no-build-isolation-package nvidia-curobo)",
+      "ln -sfn gap /dev/shm/tangzh_other_official/graph-as-policy (open-robot-skills uv.sources path)"
+    ],
+    "command": "cd /dev/shm/tangzh_other_official/gap && UV_CACHE_DIR=/dev/shm/tangzh_gap_uv UV_DEFAULT_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple uv sync --extra quickstart",
+    "resolved_packages": 240,
+    "key_packages": {
+      "torch": "2.9.1",
+      "nvidia-curobo": "0.8.0",
+      "mujoco": "3.6.0",
+      "viser": "1.0.30",
+      "libero": "0.2.0",
+      "robosuite": "1.4.0",
+      "cuda-core": "1.0.1"
+    },
+    "venv_size": "8.3G"
+  },
+  "bundle_venvs": {
+    "installed": ["geometry", "grounding-dino", "sam3", "vlm"],
+    "torch_pin_fix": "grounding-dino and sam3 default resolved torch 2.12.0+cu130 (cuda unavailable); downgraded to torch==2.9.1 torchvision==0.24.1 (cu128), cuda available True, device_count 4",
+    "curobo": "tools/curobo/.venv symlinked to gap/.venv (torch 2.9.1+cu128, nvidia-curobo 0.8.0)",
+    "runtime_env": "UV_NO_SYNC=1 + UV_CACHE_DIR=/dev/shm/tangzh_gap_uv to prevent re-sync"
+  },
+  "quickstart_runs": [
+    {
+      "run": "run3",
+      "command": "MUJOCO_GL=egl CUDA_VISIBLE_DEVICES=2 .venv/bin/gap run examples/libero_quickstart/graph --sim libero_object_all_variance/0 --no-video --trace-dir /dev/shm/tangzh_other_official/gap_trace_run3",
+      "result": "failure",
+      "exit": "failure",
+      "wall_s": 24.7,
+      "reward": 0.0,
+      "success": false,
+      "error": "OutOfMemoryError: CUDA out of memory (GPU2 29.15 GiB used by other PID 1965327 llama-server, 6.19 MiB free) during Grounding DINO detect",
+      "recovery_actions": ["robot.open_gripper OK", "robot.go_home OK"],
+      "log": "gap_quickstart_run3.log"
+    },
+    {
+      "run": "run4",
+      "command": "GAP_DINO_DEVICE=cpu GAP_SAM3_DEVICE=cpu HF_HUB_OFFLINE=0 MUJOCO_GL=egl CUDA_VISIBLE_DEVICES=2 timeout 180 .venv/bin/gap run examples/libero_quickstart/graph --sim libero_object_all_variance/0 --no-video --trace-dir /dev/shm/tangzh_other_official/gap_trace_run4",
+      "result": "failure_blocked_on_gated_sam3",
+      "exit": "failure",
+      "wall_s": 59.7,
+      "reward": 0.0,
+      "success": false,
+      "progress": [
+        "LIBERO env created (libero_object_all_variance task=0)",
+        "5 tool bundles booted: curobo 11, geometry 22, grounding-dino 1, sam3 6, vlm 2 tools",
+        "Grounding DINO CPU detect: 8 boxes -> containment-NMS 7 boxes",
+        "VLM tournament via local endpoint selected box 0 for 'blue and yellow alphabet soup can' (6 vlm.query calls in trace)",
+        "SAM3 sam3.segment_box -> GatedRepoError 403 facebook/sam3 config.json (restricted/not authorized)",
+        "segment_text fallback -> same 403",
+        "abort recovery open_gripper/go_home OK"
+      ],
+      "error": "GatedRepoError: 403 Client Error. Cannot access gated repo for url https://hf-mirror.com/facebook/sam3/resolve/main/config.json. Access to model facebook/sam3 is restricted and you are not in the authorized list.",
+      "recovery_actions": ["robot.open_gripper OK", "robot.go_home OK"],
+      "log": "gap_quickstart_run4.log",
+      "trace_dir": "gap_trace_run4"
+    }
+  ],
+  "trace_stats": {
+    "dag_trace_nodes": 25,
+    "dag_trace_events": 65,
+    "vlm_query_calls": 6
+  },
+  "static_validation_after_env_change": {
+    "graph_validate_only": {"rc": 0, "output": "OK: 0 errors, 0 warning(s)"},
+    "graph_planner_validate_only": {"rc": 0, "output": "OK: 0 errors, 1 warning(s)"},
+    "skills_check": {"rc": 0, "output": "43 bundle(s): 43 PASS, 0 WARN, 0 FAIL"},
+    "log": "gap_static_after_env.log"
+  },
+  "local_patches": [
+    "third_party/robosuite/robosuite/utils/log_utils.py: /tmp/robosuite.log -> /tmp/robosuite_{os.getuid()}.log (avoid other user's file)"
+  ],
+  "blockers": [
+    "facebook/sam3 is manual gated repo; local HF token not authorized; hf-mirror returns 403; no local SAM3 weights found",
+    "vLLM 0.26.0 in qwen35-2b venv built for CUDA 13 runtime, host driver 570 supports CUDA 12.8",
+    "GPU2 occupied by another user's llama-server PID 1965327 during runs (~29.15 GiB); not killed; DINO/SAM3 run on CPU as workaround"
+  ]
+}

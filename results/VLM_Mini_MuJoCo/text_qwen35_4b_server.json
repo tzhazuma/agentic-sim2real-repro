@@ -1,0 +1,950 @@
+{
+  "config": {
+    "base_url": "http://127.0.0.1:18200/v1",
+    "model": "Qwen3.5-4B",
+    "out": "/dev/shm/tangzh_vlm_mini/text_qwen35_4b_server.json",
+    "scenes": 15,
+    "seed": 20261216,
+    "n_proj": 20,
+    "n_select": 10,
+    "n_plan": 10,
+    "hit_px": 18.0,
+    "timeout": 90.0,
+    "max_tokens": 160,
+    "overlays_dir": ""
+  },
+  "model": "Qwen3.5-4B",
+  "endpoint": "http://127.0.0.1:18200/v1",
+  "analytic_projection_check_mean_px": 3.6016393115827414,
+  "queries": 40,
+  "projection": {
+    "n": 20,
+    "accuracy": 0.05,
+    "mean_latency_s": 5.08395,
+    "p50_latency_s": 6.0755,
+    "p95_latency_s": 6.1451,
+    "parse_rate": 1.0,
+    "mean_err_px": 176.13799999999998,
+    "median_err_px": 204.89499999999998
+  },
+  "selection": {
+    "n": 10,
+    "accuracy": 0.8,
+    "mean_latency_s": 0.3977,
+    "p50_latency_s": 0.394,
+    "p95_latency_s": 0.4124,
+    "parse_rate": 1.0
+  },
+  "planning": {
+    "n": 10,
+    "accuracy": 1.0,
+    "mean_latency_s": 2.4543999999999997,
+    "p50_latency_s": 2.2815000000000003,
+    "p95_latency_s": 2.8230999999999997,
+    "parse_rate": 1.0
+  },
+  "request_errors": 0,
+  "wall_time_s": 133.3051562309265,
+  "rows": [
+    {
+      "type": "projection",
+      "qid": 0,
+      "scene": 0,
+      "view": "perturb",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        131.81,
+        120.14
+      ],
+      "latency_s": 6.717,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(0.402, 0.958, 0.845), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(0.015, -0.136, 0.045)\n  - green sphere: center=(0.195, 0.020, 0.045)\n  - blue cylinder: center=(-0.117, 0.043, 0.045)\n\nTask: Estimate where the center of the blue cylinder projects into the 320x240 image. Return ONLY JSON with normalized 0-1000 image coordinates like {\"x\": 500, \"y\": 500}.",
+      "raw": "To estimate the projection of the blue cylinder's center into the image, we perform a perspective projection calculation.\n\n**1. Define Camera and Object Parameters:**\n*   **Camera Position ($C$):** $(0.402, 0.958, 0.845)$\n*   **Look-at Point ($L$):** $(0.000, 0.000, 0.045)$\n*   **Object (Blue Cylind",
+      "pred_xy": [
+        0.13,
+        0.23
+      ],
+      "err_px": 178.09,
+      "hit": false,
+      "parse_ok": true
+    },
+    {
+      "type": "projection",
+      "qid": 1,
+      "scene": 9,
+      "view": "perturb",
+      "target": "green_sphere",
+      "gt_xy": [
+        203.83,
+        123.74
+      ],
+      "latency_s": 6.115,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.138, 0.927, 0.877), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.138, -0.067, 0.045)\n  - green sphere: center=(0.190, 0.001, 0.045)\n  - blue cylinder: center=(-0.179, 0.078, 0.045)\n\nTask: Estimate where the center of the green sphere projects into the 320x240 image. Return ONLY JSON with normalized 0-1000 image coordinates like {\"x\": 500, \"y\": 500}.",
+      "raw": "To estimate the projection of the green sphere's center into the image, we perform a perspective projection calculation.\n\n**1. Define Coordinates:**\n*   **Camera Position ($C$):** $(-0.138, 0.927, 0.877)$\n*   **Look-at Point ($L$):** $(0.000, 0.000, 0.045)$\n*   **Object (Green Sphere) Center ($P$):*",
+      "pred_xy": [
+        0.0,
+        0.22
+      ],
+      "err_px": 238.33,
+      "hit": false,
+      "parse_ok": true
+    },
+    {
+      "type": "projection",
+      "qid": 2,
+      "scene": 11,
+      "view": "perturb",
+      "target": "red_cube",
+      "gt_xy": [
+        130.94,
+        127.63
+      ],
+      "latency_s": 0.953,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.323, 0.827, 0.856), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.089, -0.087, 0.045)\n  - green sphere: center=(0.136, 0.112, 0.045)\n  - blue cylinder: center=(-0.172, 0.096, 0.045)\n\nTask: Estimate where the center of the red cube projects into the 320x240 image. Return ONLY JSON with normalized 0-1000 image coordinates like {\"x\": 500, \"y\": 500}.",
+      "raw": "```json\n{\"x\": 512, \"y\": 512}\n```",
+      "pred_xy": [
+        163.84,
+        122.88
+      ],
+      "err_px": 33.24,
+      "hit": false,
+      "parse_ok": true
+    },
+    {
+      "type": "projection",
+      "qid": 3,
+      "scene": 12,
+      "view": "perturb",
+      "target": "green_sphere",
+      "gt_xy": [
+        151.5,
+        104.54
+      ],
+      "latency_s": 6.108,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(0.353, 0.942, 0.932), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.087, -0.028, 0.045)\n  - green sphere: center=(0.001, 0.118, 0.045)\n  - blue cylinder: center=(0.183, 0.114, 0.045)\n\nTask: Estimate where the center of the green sphere projects into the 320x240 image. Return ONLY JSON with normalized 0-1000 image coordinates like {\"x\": 500, \"y\": 500}.",
+      "raw": "To estimate the projected coordinates of the green sphere, we perform a perspective projection calculation based on the provided camera parameters and object positions.\n\n**1. Define Parameters:**\n*   **Camera Position ($C$):** $(0.353, 0.942, 0.932)$\n*   **Look-at Point ($L$):** $(0.000, 0.000, 0.04",
+      "pred_xy": [
+        0.11,
+        0.23
+      ],
+      "err_px": 183.85,
+      "hit": false,
+      "parse_ok": true
+    },
+    {
+      "type": "projection",
+      "qid": 4,
+      "scene": 14,
+      "view": "perturb",
+      "target": "red_cube",
+      "gt_xy": [
+        121.39,
+        112.54
+      ],
+      "latency_s": 6.108,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.054, 0.947, 0.552), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.151, 0.040, 0.045)\n  - green sphere: center=(0.034, -0.000, 0.045)\n  - blue cylinder: center=(-0.173, -0.115, 0.045)\n\nTask: Estimate where the center of the red cube projects into the 320x240 image. Return ONLY JSON with normalized 0-1000 image coordinates like {\"x\": 500, \"y\": 500}.",
+      "raw": "To estimate the projection of the red cube's center into the image, we perform a perspective projection calculation.\n\n**1. Define Coordinates:**\n*   **Camera Center ($C$):** $(-0.054, 0.947, 0.552)$\n*   **Object Center ($P$):** $(-0.151, 0.040, 0.045)$ (Red Cube)\n*   **Optical Axis:** The camera loo",
+      "pred_xy": [
+        0.0,
+        0.23
+      ],
+      "err_px": 165.38,
+      "hit": false,
+      "parse_ok": true
+    },
+    {
+      "type": "projection",
+      "qid": 5,
+      "scene": 5,
+      "view": "default",
+      "target": "green_sphere",
+      "gt_xy": [
+        204.01,
+        98.97
+      ],
+      "latency_s": 6.079,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(0.057, 0.910, 0.661), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.032, 0.056, 0.045)\n  - green sphere: center=(0.198, 0.143, 0.045)\n  - blue cylinder: center=(0.110, -0.020, 0.045)\n\nTask: Estimate where the center of the green sphere projects into the 320x240 image. Return ONLY JSON with normalized 0-1000 image coordinates like {\"x\": 500, \"y\": 500}.",
+      "raw": "To estimate the projected coordinates of the green sphere, we perform a perspective projection calculation based on the provided camera parameters and object positions.\n\n**1. Define Parameters:**\n*   **Camera Position ($C$):** $(0.057, 0.910, 0.661)$\n*   **Look-at Point ($L$):** $(0.000, 0.000, 0.04",
+      "pred_xy": [
+        0.02,
+        0.22
+      ],
+      "err_px": 226.64,
+      "hit": false,
+      "parse_ok": true
+    },
+    {
+      "type": "projection",
+      "qid": 6,
+      "scene": 4,
+      "view": "perturb",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        192.32,
+        121.37
+      ],
+      "latency_s": 6.066,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(0.400, 1.145, 0.569), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.053, 0.065, 0.045)\n  - green sphere: center=(-0.136, -0.044, 0.045)\n  - blue cylinder: center=(0.132, -0.068, 0.045)\n\nTask: Estimate where the center of the blue cylinder projects into the 320x240 image. Return ONLY JSON with normalized 0-1000 image coordinates like {\"x\": 500, \"y\": 500}.",
+      "raw": "To estimate the projection of the blue cylinder's center into the image, we perform a perspective projection calculation.\n\n**1. Define Camera and Object Parameters:**\n*   **Camera Position ($C$):** $(0.400, 1.145, 0.569)$\n*   **Look-at Point ($L$):** $(0.000, 0.000, 0.045)$\n*   **Object (Blue Cylind",
+      "pred_xy": [
+        0.13,
+        0.27
+      ],
+      "err_px": 227.16,
+      "hit": false,
+      "parse_ok": true
+    },
+    {
+      "type": "projection",
+      "qid": 7,
+      "scene": 2,
+      "view": "perturb",
+      "target": "red_cube",
+      "gt_xy": [
+        154.11,
+        122.29
+      ],
+      "latency_s": 0.945,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.189, 1.113, 0.678), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.015, -0.033, 0.045)\n  - green sphere: center=(0.195, -0.084, 0.045)\n  - blue cylinder: center=(0.066, -0.140, 0.045)\n\nTask: Estimate where the center of the red cube projects into the 320x240 image. Return ONLY JSON with normalized 0-1000 image coordinates like {\"x\": 500, \"y\": 500}.",
+      "raw": "```json\n{\"x\": 512, \"y\": 120}\n```",
+      "pred_xy": [
+        163.84,
+        28.8
+      ],
+      "err_px": 93.99,
+      "hit": false,
+      "parse_ok": true
+    },
+    {
+      "type": "projection",
+      "qid": 8,
+      "scene": 13,
+      "view": "perturb",
+      "target": "green_sphere",
+      "gt_xy": [
+        187.73,
+        108.87
+      ],
+      "latency_s": 6.078,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.461, 0.984, 0.702), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.138, 0.126, 0.045)\n  - green sphere: center=(0.078, 0.143, 0.045)\n  - blue cylinder: center=(-0.098, -0.110, 0.045)\n\nTask: Estimate where the center of the green sphere projects into the 320x240 image. Return ONLY JSON with normalized 0-1000 image coordinates like {\"x\": 500, \"y\": 500}.",
+      "raw": "To estimate the projection of the green sphere's center into the image, we perform a perspective projection calculation.\n\n**1. Define Camera and Object Parameters:**\n*   **Camera Position ($C$):** $(-0.461, 0.984, 0.702)$\n*   **Look-at Point ($L$):** $(0.000, 0.000, 0.045)$\n*   **Object (Green Spher",
+      "pred_xy": [
+        0.0,
+        0.24
+      ],
+      "err_px": 216.89,
+      "hit": false,
+      "parse_ok": true
+    },
+    {
+      "type": "projection",
+      "qid": 9,
+      "scene": 3,
+      "view": "default",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        170.25,
+        138.41
+      ],
+      "latency_s": 6.036,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(0.040, 0.922, 0.644), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(0.016, 0.095, 0.045)\n  - green sphere: center=(0.112, 0.007, 0.045)\n  - blue cylinder: center=(0.032, -0.121, 0.045)\n\nTask: Estimate where the center of the blue cylinder projects into the 320x240 image. Return ONLY JSON with normalized 0-1000 image coordinates like {\"x\": 500, \"y\": 500}.",
+      "raw": "To estimate the projected coordinates of the blue cylinder, we perform a perspective projection calculation based on the provided camera parameters and object positions.\n\n**1. Define Parameters:**\n*   **Camera Position ($C$):** $(0.040, 0.922, 0.644)$\n*   **Look-at Point ($L$):** $(0.000, 0.000, 0.0",
+      "pred_xy": [
+        0.01,
+        0.22
+      ],
+      "err_px": 219.26,
+      "hit": false,
+      "parse_ok": true
+    },
+    {
+      "type": "projection",
+      "qid": 10,
+      "scene": 10,
+      "view": "perturb",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        184.86,
+        116.65
+      ],
+      "latency_s": 6.093,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.206, 1.040, 0.818), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.188, -0.134, 0.045)\n  - green sphere: center=(0.065, -0.065, 0.045)\n  - blue cylinder: center=(0.109, 0.042, 0.045)\n\nTask: Estimate where the center of the blue cylinder projects into the 320x240 image. Return ONLY JSON with normalized 0-1000 image coordinates like {\"x\": 500, \"y\": 500}.",
+      "raw": "To estimate the projection of the blue cylinder's center onto the image plane, we perform a perspective projection calculation.\n\n**1. Define Camera and Object Parameters:**\n*   **Camera Position ($C$):** $(-0.206, 1.040, 0.818)$\n*   **Look-at Point ($L$):** $(0.000, 0.000, 0.045)$\n*   **Object Cente",
+      "pred_xy": [
+        0.0,
+        0.25
+      ],
+      "err_px": 218.45,
+      "hit": false,
+      "parse_ok": true
+    },
+    {
+      "type": "projection",
+      "qid": 11,
+      "scene": 11,
+      "view": "default",
+      "target": "green_sphere",
+      "gt_xy": [
+        192.47,
+        104.3
+      ],
+      "latency_s": 6.093,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(0.003, 0.916, 0.654), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.089, -0.087, 0.045)\n  - green sphere: center=(0.136, 0.112, 0.045)\n  - blue cylinder: center=(-0.172, 0.096, 0.045)\n\nTask: Estimate where the center of the green sphere projects into the 320x240 image. Return ONLY JSON with normalized 0-1000 image coordinates like {\"x\": 500, \"y\": 500}.",
+      "raw": "To estimate the projection of the green sphere's center into the image, we perform a perspective projection calculation.\n\n**1. Define Camera and Object Parameters:**\n*   **Camera Position ($C$):** $(0.003, 0.916, 0.654)$\n*   **Look-at Point ($L$):** $(0.000, 0.000, 0.045)$\n*   **Object (Green Sphere",
+      "pred_xy": [
+        0.0,
+        0.22
+      ],
+      "err_px": 218.81,
+      "hit": false,
+      "parse_ok": true
+    },
+    {
+      "type": "projection",
+      "qid": 12,
+      "scene": 14,
+      "view": "perturb",
+      "target": "red_cube",
+      "gt_xy": [
+        121.39,
+        112.54
+      ],
+      "latency_s": 6.065,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.054, 0.947, 0.552), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.151, 0.040, 0.045)\n  - green sphere: center=(0.034, -0.000, 0.045)\n  - blue cylinder: center=(-0.173, -0.115, 0.045)\n\nTask: Estimate where the center of the red cube projects into the 320x240 image. Return ONLY JSON with normalized 0-1000 image coordinates like {\"x\": 500, \"y\": 500}.",
+      "raw": "To estimate the projection of the red cube's center into the image, we perform a perspective projection calculation.\n\n**1. Define Coordinates:**\n*   **Camera Center ($C$):** $(-0.054, 0.947, 0.552)$\n*   **Object Center ($P$):** $(-0.151, 0.040, 0.045)$ (Red Cube)\n*   **Optical Axis:** The camera loo",
+      "pred_xy": [
+        0.0,
+        0.23
+      ],
+      "err_px": 165.38,
+      "hit": false,
+      "parse_ok": true
+    },
+    {
+      "type": "projection",
+      "qid": 13,
+      "scene": 11,
+      "view": "perturb",
+      "target": "green_sphere",
+      "gt_xy": [
+        198.55,
+        110.89
+      ],
+      "latency_s": 6.081,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.323, 0.827, 0.856), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.089, -0.087, 0.045)\n  - green sphere: center=(0.136, 0.112, 0.045)\n  - blue cylinder: center=(-0.172, 0.096, 0.045)\n\nTask: Estimate where the center of the green sphere projects into the 320x240 image. Return ONLY JSON with normalized 0-1000 image coordinates like {\"x\": 500, \"y\": 500}.",
+      "raw": "To estimate the projection of the green sphere's center into the image, we perform a perspective projection calculation.\n\n**1. Define Camera and Object Parameters:**\n*   **Camera Position ($C$):** $(-0.323, 0.827, 0.856)$\n*   **Look-at Point ($L$):** $(0.000, 0.000, 0.045)$\n*   **Object (Green Spher",
+      "pred_xy": [
+        0.0,
+        0.2
+      ],
+      "err_px": 227.32,
+      "hit": false,
+      "parse_ok": true
+    },
+    {
+      "type": "projection",
+      "qid": 14,
+      "scene": 10,
+      "view": "default",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        188.32,
+        112.61
+      ],
+      "latency_s": 6.035,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.000, 0.938, 0.619), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.188, -0.134, 0.045)\n  - green sphere: center=(0.065, -0.065, 0.045)\n  - blue cylinder: center=(0.109, 0.042, 0.045)\n\nTask: Estimate where the center of the blue cylinder projects into the 320x240 image. Return ONLY JSON with normalized 0-1000 image coordinates like {\"x\": 500, \"y\": 500}.",
+      "raw": "To estimate the projection of the blue cylinder's center onto the image plane, we perform a perspective projection calculation.\n\n**1. Define Camera and Object Parameters:**\n*   **Camera Position ($C$):** $(-0.000, 0.938, 0.619)$\n*   **Look-at Point ($L$):** $(0.000, 0.000, 0.045)$\n*   **Object (Blue",
+      "pred_xy": [
+        -0.0,
+        0.23
+      ],
+      "err_px": 219.3,
+      "hit": false,
+      "parse_ok": true
+    },
+    {
+      "type": "projection",
+      "qid": 15,
+      "scene": 6,
+      "view": "perturb",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        147.32,
+        124.77
+      ],
+      "latency_s": 6.06,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.512, 0.951, 0.515), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.166, -0.005, 0.045)\n  - green sphere: center=(0.083, -0.007, 0.045)\n  - blue cylinder: center=(-0.018, -0.067, 0.045)\n\nTask: Estimate where the center of the blue cylinder projects into the 320x240 image. Return ONLY JSON with normalized 0-1000 image coordinates like {\"x\": 500, \"y\": 500}.",
+      "raw": "To estimate the projected coordinates of the blue cylinder, we perform a perspective projection calculation based on the provided camera and object parameters.\n\n**1. Define Camera and Object Parameters:**\n*   **Camera Position ($C$):** $(-0.512, 0.951, 0.515)$\n*   **Look-at Point ($L$):** $(0.000, 0",
+      "pred_xy": [
+        0.0,
+        0.23
+      ],
+      "err_px": 192.9,
+      "hit": false,
+      "parse_ok": true
+    },
+    {
+      "type": "projection",
+      "qid": 16,
+      "scene": 3,
+      "view": "default",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        170.25,
+        138.41
+      ],
+      "latency_s": 6.085,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(0.040, 0.922, 0.644), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(0.016, 0.095, 0.045)\n  - green sphere: center=(0.112, 0.007, 0.045)\n  - blue cylinder: center=(0.032, -0.121, 0.045)\n\nTask: Estimate where the center of the blue cylinder projects into the 320x240 image. Return ONLY JSON with normalized 0-1000 image coordinates like {\"x\": 500, \"y\": 500}.",
+      "raw": "To estimate the projected coordinates of the blue cylinder, we perform a perspective projection calculation based on the provided camera parameters and object positions.\n\n**1. Define Parameters:**\n*   **Camera Position ($C$):** $(0.040, 0.922, 0.644)$\n*   **Look-at Point ($L$):** $(0.000, 0.000, 0.0",
+      "pred_xy": [
+        0.01,
+        0.22
+      ],
+      "err_px": 219.26,
+      "hit": false,
+      "parse_ok": true
+    },
+    {
+      "type": "projection",
+      "qid": 17,
+      "scene": 2,
+      "view": "default",
+      "target": "red_cube",
+      "gt_xy": [
+        155.4,
+        124.48
+      ],
+      "latency_s": 0.946,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(0.001, 0.927, 0.637), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.015, -0.033, 0.045)\n  - green sphere: center=(0.195, -0.084, 0.045)\n  - blue cylinder: center=(0.066, -0.140, 0.045)\n\nTask: Estimate where the center of the red cube projects into the 320x240 image. Return ONLY JSON with normalized 0-1000 image coordinates like {\"x\": 500, \"y\": 500}.",
+      "raw": "```json\n{\"x\": 500, \"y\": 500}\n```",
+      "pred_xy": [
+        160.0,
+        120.0
+      ],
+      "err_px": 6.43,
+      "hit": true,
+      "parse_ok": true
+    },
+    {
+      "type": "projection",
+      "qid": 18,
+      "scene": 0,
+      "view": "perturb",
+      "target": "blue_cylinder",
+      "gt_xy": [
+        131.81,
+        120.14
+      ],
+      "latency_s": 6.073,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(0.402, 0.958, 0.845), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(0.015, -0.136, 0.045)\n  - green sphere: center=(0.195, 0.020, 0.045)\n  - blue cylinder: center=(-0.117, 0.043, 0.045)\n\nTask: Estimate where the center of the blue cylinder projects into the 320x240 image. Return ONLY JSON with normalized 0-1000 image coordinates like {\"x\": 500, \"y\": 500}.",
+      "raw": "To estimate the projection of the blue cylinder's center into the image, we perform a perspective projection calculation.\n\n**1. Define Camera and Object Parameters:**\n*   **Camera Position ($C$):** $(0.402, 0.958, 0.845)$\n*   **Look-at Point ($L$):** $(0.000, 0.000, 0.045)$\n*   **Object (Blue Cylind",
+      "pred_xy": [
+        0.13,
+        0.23
+      ],
+      "err_px": 178.09,
+      "hit": false,
+      "parse_ok": true
+    },
+    {
+      "type": "projection",
+      "qid": 19,
+      "scene": 2,
+      "view": "perturb",
+      "target": "red_cube",
+      "gt_xy": [
+        154.11,
+        122.29
+      ],
+      "latency_s": 0.943,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.189, 1.113, 0.678), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.015, -0.033, 0.045)\n  - green sphere: center=(0.195, -0.084, 0.045)\n  - blue cylinder: center=(0.066, -0.140, 0.045)\n\nTask: Estimate where the center of the red cube projects into the 320x240 image. Return ONLY JSON with normalized 0-1000 image coordinates like {\"x\": 500, \"y\": 500}.",
+      "raw": "```json\n{\"x\": 512, \"y\": 120}\n```",
+      "pred_xy": [
+        163.84,
+        28.8
+      ],
+      "err_px": 93.99,
+      "hit": false,
+      "parse_ok": true
+    },
+    {
+      "type": "selection",
+      "qid": 0,
+      "scene": 6,
+      "view": "perturb",
+      "relation": "leftmost",
+      "gt_obj": "red_cube",
+      "gt_color": "red",
+      "pred_color": "blue",
+      "correct": false,
+      "parse_ok": true,
+      "latency_s": 0.408,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.512, 0.951, 0.515), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.166, -0.005, 0.045)\n  - green sphere: center=(0.083, -0.007, 0.045)\n  - blue cylinder: center=(-0.018, -0.067, 0.045)\n\nTask: Which object appears leftmost in the camera image? Answer ONLY JSON like {\"object\": \"red\"} using one of red/green/blue.",
+      "raw": "{\"object\": \"blue\"}"
+    },
+    {
+      "type": "selection",
+      "qid": 1,
+      "scene": 5,
+      "view": "default",
+      "relation": "rightmost",
+      "gt_obj": "green_sphere",
+      "gt_color": "green",
+      "pred_color": "green",
+      "correct": true,
+      "parse_ok": true,
+      "latency_s": 0.398,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(0.057, 0.910, 0.661), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.032, 0.056, 0.045)\n  - green sphere: center=(0.198, 0.143, 0.045)\n  - blue cylinder: center=(0.110, -0.020, 0.045)\n\nTask: Which object appears rightmost in the camera image? Answer ONLY JSON like {\"object\": \"red\"} using one of red/green/blue.",
+      "raw": "{\"object\": \"green\"}"
+    },
+    {
+      "type": "selection",
+      "qid": 2,
+      "scene": 3,
+      "view": "perturb",
+      "relation": "lowest",
+      "gt_obj": "blue_cylinder",
+      "gt_color": "blue",
+      "pred_color": "blue",
+      "correct": true,
+      "parse_ok": true,
+      "latency_s": 0.416,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(0.253, 0.917, 0.597), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(0.016, 0.095, 0.045)\n  - green sphere: center=(0.112, 0.007, 0.045)\n  - blue cylinder: center=(0.032, -0.121, 0.045)\n\nTask: Which object appears lowest in the camera image? Answer ONLY JSON like {\"object\": \"red\"} using one of red/green/blue.",
+      "raw": "{\"object\": \"blue\"}"
+    },
+    {
+      "type": "selection",
+      "qid": 3,
+      "scene": 5,
+      "view": "default",
+      "relation": "closest to the camera",
+      "gt_obj": "green_sphere",
+      "gt_color": "green",
+      "pred_color": "red",
+      "correct": false,
+      "parse_ok": true,
+      "latency_s": 0.397,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(0.057, 0.910, 0.661), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.032, 0.056, 0.045)\n  - green sphere: center=(0.198, 0.143, 0.045)\n  - blue cylinder: center=(0.110, -0.020, 0.045)\n\nTask: Which object appears closest to the camera in the camera image? Answer ONLY JSON like {\"object\": \"red\"} using one of red/green/blue.",
+      "raw": "{\"object\": \"red\"}"
+    },
+    {
+      "type": "selection",
+      "qid": 4,
+      "scene": 4,
+      "view": "perturb",
+      "relation": "leftmost",
+      "gt_obj": "green_sphere",
+      "gt_color": "green",
+      "pred_color": "green",
+      "correct": true,
+      "parse_ok": true,
+      "latency_s": 0.395,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(0.400, 1.145, 0.569), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.053, 0.065, 0.045)\n  - green sphere: center=(-0.136, -0.044, 0.045)\n  - blue cylinder: center=(0.132, -0.068, 0.045)\n\nTask: Which object appears leftmost in the camera image? Answer ONLY JSON like {\"object\": \"red\"} using one of red/green/blue.",
+      "raw": "{\"object\": \"green\"}"
+    },
+    {
+      "type": "selection",
+      "qid": 5,
+      "scene": 9,
+      "view": "perturb",
+      "relation": "rightmost",
+      "gt_obj": "green_sphere",
+      "gt_color": "green",
+      "pred_color": "green",
+      "correct": true,
+      "parse_ok": true,
+      "latency_s": 0.393,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.138, 0.927, 0.877), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.138, -0.067, 0.045)\n  - green sphere: center=(0.190, 0.001, 0.045)\n  - blue cylinder: center=(-0.179, 0.078, 0.045)\n\nTask: Which object appears rightmost in the camera image? Answer ONLY JSON like {\"object\": \"red\"} using one of red/green/blue.",
+      "raw": "{\"object\": \"green\"}"
+    },
+    {
+      "type": "selection",
+      "qid": 6,
+      "scene": 1,
+      "view": "perturb",
+      "relation": "lowest",
+      "gt_obj": "red_cube",
+      "gt_color": "red",
+      "pred_color": "red",
+      "correct": true,
+      "parse_ok": true,
+      "latency_s": 0.393,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(0.388, 0.879, 0.901), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.188, -0.138, 0.045)\n  - green sphere: center=(0.129, 0.022, 0.045)\n  - blue cylinder: center=(0.188, -0.078, 0.045)\n\nTask: Which object appears lowest in the camera image? Answer ONLY JSON like {\"object\": \"red\"} using one of red/green/blue.",
+      "raw": "{\"object\": \"red\"}"
+    },
+    {
+      "type": "selection",
+      "qid": 7,
+      "scene": 2,
+      "view": "perturb",
+      "relation": "closest to the camera",
+      "gt_obj": "red_cube",
+      "gt_color": "red",
+      "pred_color": "red",
+      "correct": true,
+      "parse_ok": true,
+      "latency_s": 0.393,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.189, 1.113, 0.678), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.015, -0.033, 0.045)\n  - green sphere: center=(0.195, -0.084, 0.045)\n  - blue cylinder: center=(0.066, -0.140, 0.045)\n\nTask: Which object appears closest to the camera in the camera image? Answer ONLY JSON like {\"object\": \"red\"} using one of red/green/blue.",
+      "raw": "{\"object\": \"red\"}"
+    },
+    {
+      "type": "selection",
+      "qid": 8,
+      "scene": 11,
+      "view": "default",
+      "relation": "leftmost",
+      "gt_obj": "blue_cylinder",
+      "gt_color": "blue",
+      "pred_color": "blue",
+      "correct": true,
+      "parse_ok": true,
+      "latency_s": 0.392,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(0.003, 0.916, 0.654), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.089, -0.087, 0.045)\n  - green sphere: center=(0.136, 0.112, 0.045)\n  - blue cylinder: center=(-0.172, 0.096, 0.045)\n\nTask: Which object appears leftmost in the camera image? Answer ONLY JSON like {\"object\": \"red\"} using one of red/green/blue.",
+      "raw": "{\"object\": \"blue\"}"
+    },
+    {
+      "type": "selection",
+      "qid": 9,
+      "scene": 5,
+      "view": "default",
+      "relation": "rightmost",
+      "gt_obj": "green_sphere",
+      "gt_color": "green",
+      "pred_color": "green",
+      "correct": true,
+      "parse_ok": true,
+      "latency_s": 0.392,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(0.057, 0.910, 0.661), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.032, 0.056, 0.045)\n  - green sphere: center=(0.198, 0.143, 0.045)\n  - blue cylinder: center=(0.110, -0.020, 0.045)\n\nTask: Which object appears rightmost in the camera image? Answer ONLY JSON like {\"object\": \"red\"} using one of red/green/blue.",
+      "raw": "{\"object\": \"green\"}"
+    },
+    {
+      "type": "planning",
+      "qid": 0,
+      "scene": 1,
+      "view": "default",
+      "target": "blue_cylinder",
+      "place_xy": [
+        -0.179,
+        -0.009
+      ],
+      "parsed": {
+        "target": "blue cylinder",
+        "place_xy": [
+          -0.179,
+          -0.009
+        ],
+        "actions": [
+          "move_to",
+          "grasp",
+          "lift",
+          "move_to_place",
+          "release"
+        ]
+      },
+      "target_ok": true,
+      "place_ok": true,
+      "actions_ok": true,
+      "correct": true,
+      "parse_ok": true,
+      "latency_s": 2.157,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.032, 0.949, 0.600), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.188, -0.138, 0.045)\n  - green sphere: center=(0.129, 0.022, 0.045)\n  - blue cylinder: center=(0.188, -0.078, 0.045)\n\nTask: Plan a pick-and-place: grasp the blue cylinder and place it at table position (x=-0.179, y=-0.009). Return ONLY JSON of the form {\"target\": \"<color>\", \"place_xy\": [x, y], \"actions\": [\"move_to\", \"grasp\", \"lift\", \"move_to_place\", \"release\"]}.",
+      "raw": "{\n\"target\": \"blue cylinder\",\n\"place_xy\": [-0.179, -0.009],\n\"actions\": [\"move_to\", \"grasp\", \"lift\", \"move_to_place\", \"release\"]\n}"
+    },
+    {
+      "type": "planning",
+      "qid": 1,
+      "scene": 5,
+      "view": "perturb",
+      "target": "blue_cylinder",
+      "place_xy": [
+        -0.168,
+        0.075
+      ],
+      "parsed": {
+        "target": "blue cylinder",
+        "place_xy": [
+          -0.168,
+          0.075
+        ],
+        "actions": [
+          "move_to",
+          "grasp",
+          "lift",
+          "move_to_place",
+          "release"
+        ]
+      },
+      "target_ok": true,
+      "place_ok": true,
+      "actions_ok": true,
+      "correct": true,
+      "parse_ok": true,
+      "latency_s": 2.8,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(0.388, 0.790, 0.527), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.032, 0.056, 0.045)\n  - green sphere: center=(0.198, 0.143, 0.045)\n  - blue cylinder: center=(0.110, -0.020, 0.045)\n\nTask: Plan a pick-and-place: grasp the blue cylinder and place it at table position (x=-0.168, y=0.075). Return ONLY JSON of the form {\"target\": \"<color>\", \"place_xy\": [x, y], \"actions\": [\"move_to\", \"grasp\", \"lift\", \"move_to_place\", \"release\"]}.",
+      "raw": "{\n  \"target\": \"blue cylinder\",\n  \"place_xy\": [-0.168, 0.075],\n  \"actions\": [\n    \"move_to\",\n    \"grasp\",\n    \"lift\",\n    \"move_to_place\",\n    \"release\"\n  ]\n}"
+    },
+    {
+      "type": "planning",
+      "qid": 2,
+      "scene": 1,
+      "view": "default",
+      "target": "green_sphere",
+      "place_xy": [
+        0.112,
+        -0.056
+      ],
+      "parsed": {
+        "target": "green sphere",
+        "place_xy": [
+          0.112,
+          -0.056
+        ],
+        "actions": [
+          "move_to",
+          "grasp",
+          "lift",
+          "move_to_place",
+          "release"
+        ]
+      },
+      "target_ok": true,
+      "place_ok": true,
+      "actions_ok": true,
+      "correct": true,
+      "parse_ok": true,
+      "latency_s": 2.234,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.032, 0.949, 0.600), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.188, -0.138, 0.045)\n  - green sphere: center=(0.129, 0.022, 0.045)\n  - blue cylinder: center=(0.188, -0.078, 0.045)\n\nTask: Plan a pick-and-place: grasp the green sphere and place it at table position (x=0.112, y=-0.056). Return ONLY JSON of the form {\"target\": \"<color>\", \"place_xy\": [x, y], \"actions\": [\"move_to\", \"grasp\", \"lift\", \"move_to_place\", \"release\"]}.",
+      "raw": "{\n  \"target\": \"green sphere\",\n  \"place_xy\": [0.112, -0.056],\n  \"actions\": [\"move_to\", \"grasp\", \"lift\", \"move_to_place\", \"release\"]\n}"
+    },
+    {
+      "type": "planning",
+      "qid": 3,
+      "scene": 3,
+      "view": "default",
+      "target": "green_sphere",
+      "place_xy": [
+        -0.021,
+        0.041
+      ],
+      "parsed": {
+        "target": "green sphere",
+        "place_xy": [
+          -0.021,
+          0.041
+        ],
+        "actions": [
+          "move_to",
+          "grasp",
+          "lift",
+          "move_to_place",
+          "release"
+        ]
+      },
+      "target_ok": true,
+      "place_ok": true,
+      "actions_ok": true,
+      "correct": true,
+      "parse_ok": true,
+      "latency_s": 2.293,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(0.040, 0.922, 0.644), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(0.016, 0.095, 0.045)\n  - green sphere: center=(0.112, 0.007, 0.045)\n  - blue cylinder: center=(0.032, -0.121, 0.045)\n\nTask: Plan a pick-and-place: grasp the green sphere and place it at table position (x=-0.021, y=0.041). Return ONLY JSON of the form {\"target\": \"<color>\", \"place_xy\": [x, y], \"actions\": [\"move_to\", \"grasp\", \"lift\", \"move_to_place\", \"release\"]}.",
+      "raw": "{\n  \"target\": \"green sphere\",\n  \"place_xy\": [-0.021, 0.041],\n  \"actions\": [\"move_to\", \"grasp\", \"lift\", \"move_to_place\", \"release\"]\n}"
+    },
+    {
+      "type": "planning",
+      "qid": 4,
+      "scene": 12,
+      "view": "default",
+      "target": "blue_cylinder",
+      "place_xy": [
+        -0.105,
+        0.031
+      ],
+      "parsed": {
+        "target": "blue cylinder",
+        "place_xy": [
+          -0.105,
+          0.031
+        ],
+        "actions": [
+          "move_to",
+          "grasp",
+          "lift",
+          "move_to_place",
+          "release"
+        ]
+      },
+      "target_ok": true,
+      "place_ok": true,
+      "actions_ok": true,
+      "correct": true,
+      "parse_ok": true,
+      "latency_s": 2.148,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.004, 0.924, 0.642), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.087, -0.028, 0.045)\n  - green sphere: center=(0.001, 0.118, 0.045)\n  - blue cylinder: center=(0.183, 0.114, 0.045)\n\nTask: Plan a pick-and-place: grasp the blue cylinder and place it at table position (x=-0.105, y=0.031). Return ONLY JSON of the form {\"target\": \"<color>\", \"place_xy\": [x, y], \"actions\": [\"move_to\", \"grasp\", \"lift\", \"move_to_place\", \"release\"]}.",
+      "raw": "{\n\"target\": \"blue cylinder\",\n\"place_xy\": [-0.105, 0.031],\n\"actions\": [\"move_to\", \"grasp\", \"lift\", \"move_to_place\", \"release\"]\n}"
+    },
+    {
+      "type": "planning",
+      "qid": 5,
+      "scene": 14,
+      "view": "perturb",
+      "target": "red_cube",
+      "place_xy": [
+        -0.013,
+        -0.081
+      ],
+      "parsed": {
+        "target": "red cube",
+        "place_xy": [
+          -0.013,
+          -0.081
+        ],
+        "actions": [
+          "move_to",
+          "grasp",
+          "lift",
+          "move_to_place",
+          "release"
+        ]
+      },
+      "target_ok": true,
+      "place_ok": true,
+      "actions_ok": true,
+      "correct": true,
+      "parse_ok": true,
+      "latency_s": 2.842,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.054, 0.947, 0.552), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.151, 0.040, 0.045)\n  - green sphere: center=(0.034, -0.000, 0.045)\n  - blue cylinder: center=(-0.173, -0.115, 0.045)\n\nTask: Plan a pick-and-place: grasp the red cube and place it at table position (x=-0.013, y=-0.081). Return ONLY JSON of the form {\"target\": \"<color>\", \"place_xy\": [x, y], \"actions\": [\"move_to\", \"grasp\", \"lift\", \"move_to_place\", \"release\"]}.",
+      "raw": "{\n  \"target\": \"red cube\",\n  \"place_xy\": [-0.013, -0.081],\n  \"actions\": [\n    \"move_to\",\n    \"grasp\",\n    \"lift\",\n    \"move_to_place\",\n    \"release\"\n  ]\n}"
+    },
+    {
+      "type": "planning",
+      "qid": 6,
+      "scene": 1,
+      "view": "default",
+      "target": "green_sphere",
+      "place_xy": [
+        -0.141,
+        -0.013
+      ],
+      "parsed": {
+        "target": "green sphere",
+        "place_xy": [
+          -0.141,
+          -0.013
+        ],
+        "actions": [
+          "move_to",
+          "grasp",
+          "lift",
+          "move_to_place",
+          "release"
+        ]
+      },
+      "target_ok": true,
+      "place_ok": true,
+      "actions_ok": true,
+      "correct": true,
+      "parse_ok": true,
+      "latency_s": 2.756,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.032, 0.949, 0.600), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.188, -0.138, 0.045)\n  - green sphere: center=(0.129, 0.022, 0.045)\n  - blue cylinder: center=(0.188, -0.078, 0.045)\n\nTask: Plan a pick-and-place: grasp the green sphere and place it at table position (x=-0.141, y=-0.013). Return ONLY JSON of the form {\"target\": \"<color>\", \"place_xy\": [x, y], \"actions\": [\"move_to\", \"grasp\", \"lift\", \"move_to_place\", \"release\"]}.",
+      "raw": "{\n  \"target\": \"green sphere\",\n  \"place_xy\": [-0.141, -0.013],\n  \"actions\": [\n    \"move_to\",\n    \"grasp\",\n    \"lift\",\n    \"move_to_place\",\n    \"release\"\n  ]\n}"
+    },
+    {
+      "type": "planning",
+      "qid": 7,
+      "scene": 11,
+      "view": "default",
+      "target": "red_cube",
+      "place_xy": [
+        -0.01,
+        0.093
+      ],
+      "parsed": {
+        "target": "red cube",
+        "place_xy": [
+          -0.01,
+          0.093
+        ],
+        "actions": [
+          "move_to",
+          "grasp",
+          "lift",
+          "move_to_place",
+          "release"
+        ]
+      },
+      "target_ok": true,
+      "place_ok": true,
+      "actions_ok": true,
+      "correct": true,
+      "parse_ok": true,
+      "latency_s": 2.27,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(0.003, 0.916, 0.654), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.089, -0.087, 0.045)\n  - green sphere: center=(0.136, 0.112, 0.045)\n  - blue cylinder: center=(-0.172, 0.096, 0.045)\n\nTask: Plan a pick-and-place: grasp the red cube and place it at table position (x=-0.010, y=0.093). Return ONLY JSON of the form {\"target\": \"<color>\", \"place_xy\": [x, y], \"actions\": [\"move_to\", \"grasp\", \"lift\", \"move_to_place\", \"release\"]}.",
+      "raw": "{\n  \"target\": \"red cube\",\n  \"place_xy\": [-0.010, 0.093],\n  \"actions\": [\"move_to\", \"grasp\", \"lift\", \"move_to_place\", \"release\"]\n}"
+    },
+    {
+      "type": "planning",
+      "qid": 8,
+      "scene": 1,
+      "view": "default",
+      "target": "blue_cylinder",
+      "place_xy": [
+        -0.009,
+        0.101
+      ],
+      "parsed": {
+        "target": "blue cylinder",
+        "place_xy": [
+          -0.009,
+          0.101
+        ],
+        "actions": [
+          "move_to",
+          "grasp",
+          "lift",
+          "move_to_place",
+          "release"
+        ]
+      },
+      "target_ok": true,
+      "place_ok": true,
+      "actions_ok": true,
+      "correct": true,
+      "parse_ok": true,
+      "latency_s": 2.26,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.032, 0.949, 0.600), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.188, -0.138, 0.045)\n  - green sphere: center=(0.129, 0.022, 0.045)\n  - blue cylinder: center=(0.188, -0.078, 0.045)\n\nTask: Plan a pick-and-place: grasp the blue cylinder and place it at table position (x=-0.009, y=0.101). Return ONLY JSON of the form {\"target\": \"<color>\", \"place_xy\": [x, y], \"actions\": [\"move_to\", \"grasp\", \"lift\", \"move_to_place\", \"release\"]}.",
+      "raw": "{\n  \"target\": \"blue cylinder\",\n  \"place_xy\": [-0.009, 0.101],\n  \"actions\": [\"move_to\", \"grasp\", \"lift\", \"move_to_place\", \"release\"]\n}"
+    },
+    {
+      "type": "planning",
+      "qid": 9,
+      "scene": 11,
+      "view": "perturb",
+      "target": "red_cube",
+      "place_xy": [
+        -0.087,
+        -0.086
+      ],
+      "parsed": {
+        "target": "red cube",
+        "place_xy": [
+          -0.087,
+          -0.086
+        ],
+        "actions": [
+          "move_to",
+          "grasp",
+          "lift",
+          "move_to_place",
+          "release"
+        ]
+      },
+      "target_ok": true,
+      "place_ok": true,
+      "actions_ok": true,
+      "correct": true,
+      "parse_ok": true,
+      "latency_s": 2.784,
+      "prompt": "You are the planning module of a robot arm observing a 320x240 tabletop camera image.\nCamera: lookat=(0.000, 0.000, 0.045), camera_position=(-0.323, 0.827, 0.856), vertical_fov=45.0 deg, image 320x240.\nObjects on the table (axis-aligned centers in metres):\n  - red cube: center=(-0.089, -0.087, 0.045)\n  - green sphere: center=(0.136, 0.112, 0.045)\n  - blue cylinder: center=(-0.172, 0.096, 0.045)\n\nTask: Plan a pick-and-place: grasp the red cube and place it at table position (x=-0.087, y=-0.086). Return ONLY JSON of the form {\"target\": \"<color>\", \"place_xy\": [x, y], \"actions\": [\"move_to\", \"grasp\", \"lift\", \"move_to_place\", \"release\"]}.",
+      "raw": "{\n  \"target\": \"red cube\",\n  \"place_xy\": [-0.087, -0.086],\n  \"actions\": [\n    \"move_to\",\n    \"grasp\",\n    \"lift\",\n    \"move_to_place\",\n    \"release\"\n  ]\n}"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "status": "completed",
+  "headline": "SPAR-9B spatial 全10任务×5试次 50/50 成功，P50 4.54s",
+  "steps": [
+    "在 148 GPU3 重新启动 tf_server.py（transformers BF16 shim，18080 端口，加载 10.1s，显存 18.82GB），确认 18080 空闲",
+    "用官方 eval_libero.py 跑 1 task × 1 trial 闭环 smoke：success，17 轮，p50 4635.94ms，墙钟 90s",
+    "按相同协议（fast、temperature=0、max-turns=35、camera_size=512、--no-uuid-image-cache）在 GPU3 跑 libero_spatial 全 10 任务 × 5 trials = 50 episodes",
+    "每任务独立输出 spatial5_t{id}.json，汇总成功率/轮数/物理步/延迟 P50/P95/解析错误/墙钟",
+    "调研官方 5090D megakernel：定位 configs/edge_5090d_9b.yaml、serve_5090d.sh、edge_5090d/kernels/nvfp4_9b/csrc、worker_ext/runner 与 build_9b 导出链路",
+    "尝试官方 vLLM 环境：检查 venv314、下载并分析 vllm 0.35 wheel、尝试 /dev/shm 隔离 venv 安装，记录阻塞并清理临时目录",
+    "结束后 kill GPU3 tf_server，释放 GPU3，归档新 JSON/日志并写中文报告与 slides_summary"
+  ],
+  "notes": [
+    "官方推理栈是 vLLM + SM120 megakernel + modelopt_mixed 导出 checkpoint；本机只有 transformers BF16 shim 与 BF16 权重，延迟数字 4.54s 非官方 5090D 延迟",
+    "RTX 5090 硬件本身满足 SM120 170SM 要求，但缺 SPAR 兼容 vLLM 环境（serve_5090d.sh 的 --mamba-cache-mode 在 upstream vllm 0.35 不存在且依赖 torch 2.14/flashinfer 下载过慢），且无 mixed_megakernel checkpoint，未能实跑 megakernel benchmark",
+    "新评测与之前 24/24 对比：spatial t0-3 的 trials 0-2 重复运行结果逐 episode 完全一致（成功/轮数/物理步），温度 0 下可复现"
+  ],
+  "metrics": [
+    [
+      "50/50 (100%)",
+      "spatial 成功率",
+      "teal",
+      "libero_spatial 全 10 任务 × 5 trials = 50 episodes；819 动作轮 0 解析错误"
+    ],
+    [
+      "4.54 s",
+      "单步 P50 延迟",
+      "orange",
+      "819 轮 P95 6.32s / 均值 4.59s，transformers BF16 shim（GPU3 RTX 5090）"
+    ],
+    [
+      "70.6 min",
+      "评测总墙钟",
+      "green",
+      "10 任务串行，每任务约 5.7–8.4 分钟；7240 物理执行步"
+    ],
+    [
+      "10/10 任务",
+      "覆盖任务数",
+      "purple",
+      "spatial 0–9 每任务 5/5；无失败、无提前终止"
+    ]
+  ],
+  "result_lines": [
+    "SPAR-9B-RL-LIBERO-Fast 在 148 GPU3 通过 tf_server.py 提供动作 JSON，18080 端口闭环正常；单 task×1 trial smoke 成功（17 轮，p50 4.64s，90s）。",
+    "官方 eval_libero.py 全量 libero_spatial 10 任务×5 trials：50/50 成功（100%），0 解析错误，819 动作轮 / 7240 物理步，总墙钟 4236s（70.6 min）。",
+    "动作推理延迟：819 轮 P50 4537.65 ms、P95 6318.98 ms、均值 4586.65 ms（transformers BF16 shim；非官方 vLLM）。",
+    "与上次 24/24 对比：重叠的 spatial t0-3 trials 0-2 成功/轮数/物理步逐项一致；本次把 spatial 补齐为全 10 任务×5 trials。",
+    "5090D megakernel 调研：代码与 sm_120a kernel 源在 repo 内，RTX 5090（SM120/170SM）硬件兼容；但缺 SPAR 适配的 vLLM 环境（--mamba-cache-mode 等在 vllm 0.35 缺失、依赖 torch2.14/flashinfer 下载受阻）和无 mixed_megakernel checkpoint，未能量化官方延迟。评测后 tf_server 已 kill，GPU3 已释放。"
+  ]
+}

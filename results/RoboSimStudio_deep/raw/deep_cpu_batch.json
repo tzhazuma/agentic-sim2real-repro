@@ -1,0 +1,50 @@
+{
+  "device": "cpu",
+  "part": "batch",
+  "started_at": "2026-12-16 12:04:29",
+  "errors": [],
+  "batch": {
+    "device": "cpu",
+    "batch": [
+      {
+        "num_worlds": 1,
+        "boxes_per_world": 1,
+        "steps": 2,
+        "warp_mempool_before_mib": null,
+        "smi_used_before_mib": null,
+        "build_s": 1.6635074536316097,
+        "platform": "cpu (asked for) \u00b7 CUDA graphs off \u00b7 renderer tiled (cpu is not a CUDA device)",
+        "sim_num_worlds": 1,
+        "warp_mempool_after_build_mib": null,
+        "smi_used_after_build_mib": null,
+        "run_s": 0.005706017836928368,
+        "run2_s": 0.00524534285068512,
+        "ms_per_step_total": 2.853008918464184,
+        "ms_per_step_per_world": 2.853008918464184,
+        "world_steps_per_s": 350.507141259942,
+        "world_steps_per_s_second": 381.2906147286007,
+        "sim_time_s": 0.08,
+        "finite": true,
+        "pos_box0_world0": [
+          0.0,
+          0.0,
+          0.024994805455207825
+        ],
+        "warp_mempool_after_run_mib": null,
+        "smi_used_after_run_mib": null
+      },
+      {
+        "num_worlds": 4,
+        "boxes_per_world": 1,
+        "steps": 2,
+        "warp_mempool_before_mib": null,
+        "smi_used_before_mib": null,
+        "error": "CannotReplicate(\"'mujoco' steps 1 world on a CPU (MuJoCo's C library, one world), and num_worlds=4 was asked for: build num_worlds=1 on a CPU, or build on a GPU\")"
+      }
+    ],
+    "errors": [
+      "num_worlds=4: CannotReplicate(\"'mujoco' steps 1 world on a CPU (MuJoCo's C library, one world), and num_worlds=4 was asked for: build num_worlds=1 on a CPU, or build on a GPU\")"
+    ]
+  },
+  "elapsed_s": 4.094122401904315
+}

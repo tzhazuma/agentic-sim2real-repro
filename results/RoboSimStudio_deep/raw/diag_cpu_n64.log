@@ -1,0 +1,14 @@
+Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)
+Warp 1.18.0 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     /home/tangzh/.cache/warp/1.18.0
+Module validate_and_correct_inertia_kernel_1ff2ac62 6ad45b8 load on device 'cpu' took 2.58 ms  (cached)
+Module newton._src.geometry.bvh 4a1c07f load on device 'cpu' took 0.43 ms  (cached)
+Module newton._src.solvers.mujoco.kernels 7f286e9 load on device 'cpu' took 0.61 ms  (cached)
+Module newton._src.sim.articulation 2e73608 load on device 'cpu' took 0.34 ms  (cached)
+[rss] cpu (asked for) · CUDA graphs off · renderer tiled (cpu is not a CUDA device)
+Module robosimstudio.core.readback 990015d load on device 'cpu' took 0.32 ms  (cached)
+RESULT {"mode": "diag", "device": "cpu", "n": 64, "yaw": true, "suppress": false, "flat_grid": false, "njmax": null, "build_s": 3.908145736902952, "run1_s": 0.384394237305969, "run2_s": 0.41437286185100675, "ms_per_step_run1": 3.84394237305969, "ms_per_step_run2": 4.1437286185100675, "pos0": [-0.26249998807907104, -0.26249998807907104, 0.02499544620513916], "sim_time": 4.000000000000003, "finite": true, "solver_path": null}

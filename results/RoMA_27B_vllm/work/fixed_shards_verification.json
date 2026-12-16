@@ -1,0 +1,102 @@
+{
+  "model-00001-of-00020.safetensors": {
+    "size": 1842957392,
+    "sha256_ok": true,
+    "source": "re-downloaded"
+  },
+  "model-00002-of-00020.safetensors": {
+    "size": 2952808408,
+    "sha256_ok": true,
+    "source": "re-downloaded"
+  },
+  "model-00003-of-00020.safetensors": {
+    "size": 2865898736,
+    "sha256_ok": true,
+    "source": "re-downloaded"
+  },
+  "model-00004-of-00020.safetensors": {
+    "size": 2980258776,
+    "sha256_ok": true,
+    "source": "re-downloaded"
+  },
+  "model-00005-of-00020.safetensors": {
+    "size": 2939299064,
+    "sha256_ok": true,
+    "source": "symlink-to-mount"
+  },
+  "model-00006-of-00020.safetensors": {
+    "size": 2981242136,
+    "sha256_ok": true,
+    "source": "symlink-to-mount"
+  },
+  "model-00007-of-00020.safetensors": {
+    "size": 2865795064,
+    "sha256_ok": true,
+    "source": "symlink-to-mount"
+  },
+  "model-00008-of-00020.safetensors": {
+    "size": 2865898776,
+    "sha256_ok": true,
+    "source": "symlink-to-mount"
+  },
+  "model-00009-of-00020.safetensors": {
+    "size": 2865898784,
+    "sha256_ok": true,
+    "source": "symlink-to-mount"
+  },
+  "model-00010-of-00020.safetensors": {
+    "size": 2981240864,
+    "sha256_ok": true,
+    "source": "symlink-to-mount"
+  },
+  "model-00011-of-00020.safetensors": {
+    "size": 2897355784,
+    "sha256_ok": true,
+    "source": "symlink-to-mount"
+  },
+  "model-00012-of-00020.safetensors": {
+    "size": 2865878032,
+    "sha256_ok": true,
+    "source": "symlink-to-mount"
+  },
+  "model-00013-of-00020.safetensors": {
+    "size": 2865898776,
+    "sha256_ok": true,
+    "source": "symlink-to-mount"
+  },
+  "model-00014-of-00020.safetensors": {
+    "size": 2865898792,
+    "sha256_ok": true,
+    "source": "symlink-to-mount"
+  },
+  "model-00015-of-00020.safetensors": {
+    "size": 2980258832,
+    "sha256_ok": true,
+    "source": "symlink-to-mount"
+  },
+  "model-00016-of-00020.safetensors": {
+    "size": 2939299088,
+    "sha256_ok": true,
+    "source": "symlink-to-mount"
+  },
+  "model-00017-of-00020.safetensors": {
+    "size": 2981242136,
+    "sha256_ok": true,
+    "source": "symlink-to-mount"
+  },
+  "model-00018-of-00020.safetensors": {
+    "size": 2865795072,
+    "sha256_ok": true,
+    "source": "symlink-to-mount"
+  },
+  "model-00019-of-00020.safetensors": {
+    "size": 1689349352,
+    "sha256_ok": true,
+    "source": "symlink-to-mount"
+  },
+  "model-00020-of-00020.safetensors": {
+    "size": 2542796928,
+    "sha256_ok": true,
+    "source": "symlink-to-mount"
+  }
+}

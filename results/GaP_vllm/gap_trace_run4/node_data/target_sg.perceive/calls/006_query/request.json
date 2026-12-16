@@ -1,0 +1,4 @@
+{
+  "prompt": "This image shows two zoomed-in object close-ups side by side, labeled A (left) and B (right). Each is a crop of one object from the same scene.\n\nExactly one of them is the \"blue and yellow alphabet soup can\". Which one is it \u2014 A or B? If neither is a clear match, pick the closer one.\n\nAnswer with just the letter (A or B).",
+  "image": "<ndarray shape=(396, 792, 3) dtype=uint8>"
+}
