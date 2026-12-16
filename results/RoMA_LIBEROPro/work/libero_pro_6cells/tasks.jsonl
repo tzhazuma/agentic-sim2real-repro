@@ -1,0 +1,6 @@
+{"spec": "libero_spatial_swap/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl", "seed": 1, "max_turns": 40, "cell": "libero_spatial_swap"}
+{"spec": "libero_spatial_task/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl", "seed": 1, "max_turns": 40, "cell": "libero_spatial_task"}
+{"spec": "libero_object_swap/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl", "seed": 1, "max_turns": 40, "cell": "libero_object_swap"}
+{"spec": "libero_object_task/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl", "seed": 1, "max_turns": 40, "cell": "libero_object_task"}
+{"spec": "libero_goal_swap/open_the_middle_drawer_of_the_cabinet.bddl", "seed": 1, "max_turns": 40, "cell": "libero_goal_swap"}
+{"spec": "libero_goal_task/open_the_middle_drawer_of_the_cabinet.bddl", "seed": 1, "max_turns": 40, "cell": "libero_goal_task"}

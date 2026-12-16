@@ -159,6 +159,43 @@ An initial local MuJoCo 4.1 fallback was run while SSH was down, then fully reru
   (*4B projection had 16/20 truncated reasoning at max_tokens=160; 9B best projection/error 58.8px.) Qwen4 loading took ~36s and had 4/20 empty projection content at max_tokens=4096. Qwen3.5-9B (19.3GB) was downloaded to server `/dev/shm/tangzh_vlm_mini/qwen35_9b`.
 - Details: `results/VLM_Mini_MuJoCo/report_server.md`, `report_qwen35.md`, `metrics_server.json`, `qwen35_text_server.json`; scripts in `repro_vlm_mujoco/`.
 
+## 2026-12-17 server updates (GaP SAM3, RoMA LIBERO-Pro, improvements)
+
+### GaP + non-gated SAM3 end-to-end (148 GPU3)
+
+- Found public non-gated SAM3 weights on ModelScope `facebook/sam3`: `sam3.pt` 3,450,062,241 bytes, sha256 `9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e` (same hash as hf-mirror `1038lab/sam3`); `AEmotionStudio/sam3` `sam3.safetensors` is also available. Downloaded at ~50 MB/s in 63 s to `/dev/shm/tangzh_sam3_hf/sam3.pt`.
+- Patched the installed `sam3/model_builder.py` (`download_ckpt_from_hf()` returns local `GAP_SAM3_CKPT`; `_load_checkpoint` accepts `.safetensors`) and `tools/sam3/tools.py` (`weights_cached()` detects local checkpoint); backups/diff in `results/GaP_SAM3/`.
+- Real `gap run examples/libero_quickstart/graph --sim libero_object_all_variance/0 --no-video`: **SUCCESS, reward=1.0000, success=True**, 140.48 s, 630 control steps; SAM3 `segment_box` mask scores 0.980 (target can, 2049 px) / 0.969 (bin, 14659 px); checkpoint `target_held` passed.
+- Real `graph_planner`: perception passed (SAM3 cache hit); failed at `grasp_sg.plan` with 0/8 feasible CuRobo grasps (reachability/grasp-generation issue, not perception), reward 0, 131.09 s.
+- Details: `results/GaP_SAM3/report.md`, `metrics.json`, `slides_summary.json`, `sam3_patch.diff`, logs and slim trace.
+
+### RoMA-27B LIBERO-Pro environment + real evaluation (149)
+
+- Installed LIBERO-Pro in `/data/tangzh/roma_libero_pro/` (Python 3.11 venv `sim_env`, robosuite 1.4.1, mujoco 3.2.7, bddl 3.6.0, torch 2.16.0+cpu; 6 cells of BDDL/pruned-init = 120 files; unit tests 8/8; EGL rendering verified).
+- Restarted RoMA-27B vLLM TP=2 on GPU2+3, port 18100; model load 727 s (25.6 GiB/card), startup 14m22s; HTTP 200 verified.
+- 6-cell small-scale eval (1 task × seed 1 per cell, official protocol `temperature=0.3 / max_tokens=4096 / max_turns=40 / c1_nodone_think`): **3/6 success (50%)** — spatial_swap 8 turns success, object_swap 6 turns success, object_task 7 turns success; spatial_task / goal_swap / goal_task hit 40-turn budget. 141/141 valid action turns, 206/262 commands executed (78.6%); LLM latency mean 22.49 s / median 22.14 s / P90 31.36 s. Single-episode smoke: success, 6 turns, 166 sim steps, 260.2 s.
+- This is a flow-validation scale, not comparable to the official 3,000-rollout 57.0% result. Details: `results/RoMA_LIBEROPro/report.md`, `metrics.json`, `slides_summary.json`, logs/scripts.
+
+### Improvement trials
+
+- Skydive prototype: added `--nonperiodic` (golden-ratio + chirped Lissajous motion) to `skydive_ruabench_like/rt_bench.py`, eliminating periodic time aliasing. New sweep (30 episodes/cell): `dexterous_sequence` real-time 96.7% at 0 s → **0%** at 0.5/1/2/5 s (paused 100%); `click_grasp_moving` residual 16.7–40% at positive delays due to 28 px tolerance and 8 retries. Results in `results/Skydive_RUABench_like/rt_results_nonperiodic.json`.
+- Qwen3.5-4B projection re-run at `max_tokens=512`: still **5% (1/20)** with identical 176.14 px mean error, latency rose from 5.08 s to 18.07 s mean (P50 21.9 s); larger token budget does not fix its projection failure. Details in `results/VLM_Mini_MuJoCo/report_qwen35.md` §6.
+
+### SPAR official 5090D serving stack + exported checkpoints (149)
+
+- Installed isolated venv `/data/tangzh/spar_5090d/venv` with `vllm 0.34.0` (torch 2.14.0+cu130, transformers 5.22.2) on the CUDA 13 driver host. On vLLM 0.34, `--mamba-cache-mode` is accepted as deprecated and Mamba cache align is enabled by default with prefix caching (`config.py:1097`), so no source patch was needed.
+- Started official BF16 serve: `spar-9b` on 149 GPU3 port 18400, `/v1/models` 200. Official `bench_5090d.py --mode endpoint` (8 synthetic multi-domain calls): Turn1 1114.47 ms, Turn2+ warm mean **1090.54 ms** / P50 **1088.89 ms**, Overall **1096.52 ms**, JSON validity **100%**; LIBERO warm 786.48 ms, RoboDojo warm 1394.61 ms. This is real vLLM latency (not the old transformers shim 4.54 s), but still far above the paper's claimed 92 ms megakernel P50 because megakernel did not run.
+- Exported checkpoints with `spar.edge_5090d.build_9b --mode mixed --no-pruned`: `SPAR-9B-RL-LIBERO-Fast_mixed_nvfp4_fp8` (9.12 GiB, 344.4 s) and `SPAR-9B-RL-LIBERO-Fast_mixed_megakernel` (7.76 GiB, 954.6 s, fp4_lm=True) in `/data/tangzh/spar_5090d/exported_models/`.
+- `PRECISION=megakernel_9b` startup failed at worker extension JIT compile: `nvcc` (CUDA 13.0 from `nvidia/cu13`) + CCCL headers raise `#error "CUDA compiler and CUDA toolkit headers are incompatible, please check your include paths"`, ninja exit 1, `Engine core initialization failed`. Checkpoint itself loaded; the blocker is nvcc/toolkit header mismatch in `csrc/megakernel.cu`.
+- Details: `results/SPAR_5090D/report.md`, `metrics.json`, `slides_summary.json`, logs (bench JSON, build log, serve log).
+
+### RUABench Isaac Sim 5.1.0 / Isaac Lab v2.3.2 install (149)
+
+- Installed in `/data/tangzh/ruabench/venv-isaac`: Python 3.11.18, `isaacsim[all,extscache]==5.1.0` (5.1.0.0), `torch 2.7.0+cu128`/`torchvision 0.22.0+cu128`, Isaac Lab v2.3.2 (commit `37ddf62`, editable install of 6 extensions: isaaclab/assets/contrib/mimic/rl/tasks), `ruabench-robotics 0.2.0` editable, `huggingface_hub 0.36.2`. Step2 finished `ISAACLAB_RC=0 / RUABENCH_RC=0 / STEP2_DONE`.
+- `python -m ruabench list` outputs all **65** tasks; `pytest tests/unit/test_architecture_ratchet.py -q` → **19 passed** (CPU, no assets required).
+- End-to-end Isaac Sim episode did not run: `python -m ruabench run --task C-TR-01 --check-config` fails with missing `assets/objects/items/computer_mouse/robodojo_00006/parameters.yaml` because the official USD asset dataset `RLinf/assets` (and `RLinf/RUABench`) is **gated (401)** on Hugging Face; assets/ was not downloaded and no success is claimed. `zero_policy.py` is prepared for a single-episode smoke once assets are available (`RUABENCH_USD_ASSETS`).
+- Details: `results/RUABench_IsaacSim/report.md`, `metrics.json`, `slides_summary.json`, `logs/step1.log`, `logs/step2.log`, `logs/check_outputs.txt`.
+
 ## Docs
 
 - `docs/xiaohongshu_notes.md` — original notes for the 7 Xiaohongshu posts

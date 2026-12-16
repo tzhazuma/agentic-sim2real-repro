@@ -1,0 +1,192 @@
+[1/6 246s] success turns=8 libero_spatial_swap/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl seed=1
+[2/6 414s] success turns=6 libero_object_swap/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl seed=1
+[3/6 606s] success turns=7 libero_object_task/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl seed=1
+[4/6 1034s] turn_budget turns=40 libero_spatial_task/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl seed=1
+[5/6 1486s] turn_budget turns=40 libero_goal_swap/open_the_middle_drawer_of_the_cabinet.bddl seed=1
+[6/6 1956s] turn_budget turns=40 libero_goal_task/open_the_middle_drawer_of_the_cabinet.bddl seed=1
+{
+  "episodes": 6,
+  "expected": 6,
+  "successes": 3,
+  "success_rate": 0.5,
+  "mean_turns": 23.5,
+  "errors": 0,
+  "results": [
+    {
+      "spec": "libero_spatial_swap/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+      "seed": 1,
+      "outcome": "success",
+      "success": true,
+      "turns": 8,
+      "llm_seconds": 217.839,
+      "total_seconds": 244.748,
+      "cell": "libero_spatial_swap"
+    },
+    {
+      "spec": "libero_object_swap/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+      "seed": 1,
+      "outcome": "success",
+      "success": true,
+      "turns": 6,
+      "llm_seconds": 148.27,
+      "total_seconds": 168.206,
+      "cell": "libero_object_swap"
+    },
+    {
+      "spec": "libero_object_task/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+      "seed": 1,
+      "outcome": "success",
+      "success": true,
+      "turns": 7,
+      "llm_seconds": 178.321,
+      "total_seconds": 191.905,
+      "cell": "libero_object_task"
+    },
+    {
+      "spec": "libero_spatial_task/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+      "seed": 1,
+      "outcome": "turn_budget",
+      "success": false,
+      "turns": 40,
+      "llm_seconds": 983.96,
+      "total_seconds": 1033.548,
+      "cell": "libero_spatial_task"
+    },
+    {
+      "spec": "libero_goal_swap/open_the_middle_drawer_of_the_cabinet.bddl",
+      "seed": 1,
+      "outcome": "turn_budget",
+      "success": false,
+      "turns": 40,
+      "llm_seconds": 808.709,
+      "total_seconds": 880.282,
+      "cell": "libero_goal_swap"
+    },
+    {
+      "spec": "libero_goal_task/open_the_middle_drawer_of_the_cabinet.bddl",
+      "seed": 1,
+      "outcome": "turn_budget",
+      "success": false,
+      "turns": 40,
+      "llm_seconds": 833.702,
+      "total_seconds": 922.543,
+      "cell": "libero_goal_task"
+    }
+  ],
+  "libero_pro": {
+    "overall": {
+      "episodes": 6,
+      "successes": 3,
+      "success_rate": 0.5,
+      "mean_turns": 23.5,
+      "mean_solved_turns": 7.0
+    },
+    "by_suite": {
+      "libero_spatial": {
+        "episodes": 2,
+        "successes": 1,
+        "success_rate": 0.5,
+        "mean_turns": 24.0,
+        "mean_solved_turns": 8.0
+      },
+      "libero_object": {
+        "episodes": 2,
+        "successes": 2,
+        "success_rate": 1.0,
+        "mean_turns": 6.5,
+        "mean_solved_turns": 6.5
+      },
+      "libero_goal": {
+        "episodes": 2,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_turns": 40.0,
+        "mean_solved_turns": 0.0
+      }
+    },
+    "by_perturbation": {
+      "swap": {
+        "episodes": 3,
+        "successes": 2,
+        "success_rate": 0.6666666666666666,
+        "mean_turns": 18.0,
+        "mean_solved_turns": 7.0
+      },
+      "task": {
+        "episodes": 3,
+        "successes": 1,
+        "success_rate": 0.3333333333333333,
+        "mean_turns": 29.0,
+        "mean_solved_turns": 7.0
+      }
+    },
+    "by_cell": {
+      "libero_goal_swap": {
+        "episodes": 1,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_turns": 40.0,
+        "mean_solved_turns": 0.0
+      },
+      "libero_goal_task": {
+        "episodes": 1,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_turns": 40.0,
+        "mean_solved_turns": 0.0
+      },
+      "libero_object_swap": {
+        "episodes": 1,
+        "successes": 1,
+        "success_rate": 1.0,
+        "mean_turns": 6.0,
+        "mean_solved_turns": 6.0
+      },
+      "libero_object_task": {
+        "episodes": 1,
+        "successes": 1,
+        "success_rate": 1.0,
+        "mean_turns": 7.0,
+        "mean_solved_turns": 7.0
+      },
+      "libero_spatial_swap": {
+        "episodes": 1,
+        "successes": 1,
+        "success_rate": 1.0,
+        "mean_turns": 8.0,
+        "mean_solved_turns": 8.0
+      },
+      "libero_spatial_task": {
+        "episodes": 1,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_turns": 40.0,
+        "mean_solved_turns": 0.0
+      }
+    }
+  }
+}
+### LIBERO-Pro Summary
+
+- **Overall**: **3/6 (50.00%)**, mean turns = 23.50 (solved = 7.00)
+- **Completeness**: 6/6 unique episodes (0 missing)
+
+| Suite | Solved | Success Rate | Mean Turns (All / Solved) |
+| --- | ---: | ---: | ---: |
+| `libero_spatial` | 1/2 | 50.00% | 24.00 / 8.00 |
+| `libero_object` | 2/2 | 100.00% | 6.50 / 6.50 |
+| `libero_goal` | 0/2 | 0.00% | 40.00 / 0.00 |
+
+| Perturbation | Solved | Success Rate | Mean Turns (All / Solved) |
+| --- | ---: | ---: | ---: |
+| `swap` | 2/3 | 66.67% | 18.00 / 7.00 |
+| `task` | 1/3 | 33.33% | 29.00 / 7.00 |
+
+| Cell | Solved | Success Rate | Mean Turns (All / Solved) |
+| --- | ---: | ---: | ---: |
+| `libero_goal_swap` | 0/1 | 0.00% | 40.00 / 0.00 |
+| `libero_goal_task` | 0/1 | 0.00% | 40.00 / 0.00 |
+| `libero_object_swap` | 1/1 | 100.00% | 6.00 / 6.00 |
+| `libero_object_task` | 1/1 | 100.00% | 7.00 / 7.00 |
+| `libero_spatial_swap` | 1/1 | 100.00% | 8.00 / 8.00 |
+| `libero_spatial_task` | 0/1 | 0.00% | 40.00 / 0.00 |

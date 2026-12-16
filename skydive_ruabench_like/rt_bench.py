@@ -62,15 +62,23 @@ class Obj:
             u = u - 2.0 if u > 1.0 else u
             x = self.base[0] + self.amplitude[0] * u
             y = self.base[1] + self.amplitude[1] * math.sin(3.0 * self.speed * t + self.phase)
+        elif self.motion == "lissajous":
+            # chirped golden-ratio frequency: breaks periodicity and keeps the
+            # target moving faster over time, removing turning-point aliasing
+            x = self.base[0] + self.amplitude[0] * math.cos(
+                self.phase + self.speed * t + 0.45 * t * t)
+            y = self.base[1] + self.amplitude[1] * math.sin(
+                1.3 * self.phase + self.speed * 1.618033988749895 * t + 0.30 * t * t)
         else:
             x, y = self.x, self.y
         return (x, y)
 
 
 class TaskEnv:
-    def __init__(self, task="click_grasp_moving", seed=0, mode="paused"):
+    def __init__(self, task="click_grasp_moving", seed=0, mode="paused", nonperiodic=False):
         self.task = task
         self.mode = mode
+        self.nonperiodic = nonperiodic
         self.rng = np.random.default_rng(seed)
         self.reset(seed)
 
@@ -88,11 +96,12 @@ class TaskEnv:
         self.misses = 0
         self.spawn = 0
 
+        motion = "lissajous" if self.nonperiodic else "orbit"
         if self.task == "click_grasp_moving":
             # one moving red object + static green bin
             ang = float(self.rng.uniform(0, 2 * math.pi))
             self.objects = [
-                Obj(W / 2, H / 2, 18, COLORS["object"], "object", "orbit",
+                Obj(W / 2, H / 2, 18, COLORS["object"], "object", motion,
                     speed=float(self.rng.uniform(1.5, 2.2)), phase=ang,
                     base=(W / 2, H / 2), amplitude=(150, 115)),
                 Obj(float(self.rng.uniform(80, W - 80)), float(self.rng.uniform(80, H - 80)),
@@ -102,14 +111,14 @@ class TaskEnv:
             # abstract a high-DoF dexterous hand: 3 sequentially moving contact
             # points must be clicked in order before the object can be placed.
             self.objects = [
-                Obj(W / 2, H / 2, 18, COLORS["object"], "object", "orbit",
+                Obj(W / 2, H / 2, 18, COLORS["object"], "object", motion,
                     speed=float(self.rng.uniform(1.8, 2.4)), phase=float(self.rng.uniform(0, 6.28)),
                     base=(W / 2, H / 2), amplitude=(145, 110)),
-                Obj(W / 2, H / 2, 12, COLORS["finger"], "finger0", "orbit",
+                Obj(W / 2, H / 2, 12, COLORS["finger"], "finger0", motion,
                     speed=2.7, phase=0.0, base=(W / 2, H / 2), amplitude=(145, 110)),
-                Obj(W / 2, H / 2, 12, COLORS["finger"], "finger1", "orbit",
+                Obj(W / 2, H / 2, 12, COLORS["finger"], "finger1", motion,
                     speed=2.7, phase=2.1, base=(W / 2, H / 2), amplitude=(145, 110)),
-                Obj(W / 2, H / 2, 12, COLORS["finger"], "finger2", "orbit",
+                Obj(W / 2, H / 2, 12, COLORS["finger"], "finger2", motion,
                     speed=2.7, phase=4.2, base=(W / 2, H / 2), amplitude=(145, 110)),
                 Obj(float(self.rng.uniform(80, W - 80)), float(self.rng.uniform(80, H - 80)),
                     30, COLORS["bin"], "bin", "fixed"),
@@ -423,10 +432,10 @@ class VLMAgent:
 
 
 def run_episode(task, seed, mode, agent, latency_s=0.0, use_real_timing=False,
-                max_actions=MAX_ACTIONS, save_frames=None):
+                max_actions=MAX_ACTIONS, save_frames=None, nonperiodic=False):
     """Run one episode.  For scripted latency sweeps, latency_s is simulated by
     advancing the environment clock; for a VLM call the real wall time is used."""
-    env = TaskEnv(task=task, seed=seed, mode=mode)
+    env = TaskEnv(task=task, seed=seed, mode=mode, nonperiodic=nonperiodic)
     act_wall = []
     sim_trace = []
     frames = []
@@ -489,6 +498,7 @@ def main():
     ap.add_argument("--vlm-model", default=os.environ.get("VLM_MODEL", "qwen3-vl-4b-instruct"))
     ap.add_argument("--vlm-trials", type=int, default=3)
     ap.add_argument("--save-frames", default="")
+    ap.add_argument("--nonperiodic", action="store_true")
     args = ap.parse_args()
 
     tasks = [x.strip() for x in args.tasks.split(",") if x.strip()]
@@ -505,7 +515,8 @@ def main():
                 frames = [] if (args.save_frames and lat in (0.0, 2.0)) else None
                 for ep in range(args.episodes):
                     r, fr = run_episode(task, seed=1000 + ep, mode=mode,
-                                        agent=ScriptedPixelAgent(), latency_s=lat)
+                                        agent=ScriptedPixelAgent(), latency_s=lat,
+                                        nonperiodic=args.nonperiodic)
                     res.append(r)
                     if frames is not None:
                         frames.extend(fr)
@@ -525,7 +536,8 @@ def main():
                 agent = VLMAgent(args.vlm_base_url, args.vlm_model)
                 res = []
                 for ep in range(args.vlm_trials):
-                    r, _ = run_episode(task, seed=2000 + ep, mode=mode, agent=agent)
+                    r, _ = run_episode(task, seed=2000 + ep, mode=mode, agent=agent,
+                                       nonperiodic=args.nonperiodic)
                     r["vlm_parse_errors"] = agent.parse_errors
                     res.append(r)
                 key = f"{task}|{mode}"

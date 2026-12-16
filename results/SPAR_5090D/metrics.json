@@ -1,0 +1,107 @@
+{
+  "project": "SPAR (manyuan97/spar) - SPAR-9B-RL-LIBERO-Fast vLLM 0.34.0 BF16 on RTX 5090 (149) + mixed checkpoint export",
+  "date": "2026-12-17",
+  "server": "10.19.138.149 (user-MD72-HB3-00), GPU3 RTX 5090, workdir /data/tangzh/spar_5090d",
+  "environment": {
+    "venv": "/data/tangzh/spar_5090d/venv (Python 3.12.3)",
+    "vllm": "0.34.0 (local wheel vllm-0.34.0-cp38-abi3-manylinux_2_28_x86_64.whl)",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.22.2",
+    "triton": "3.8.0",
+    "repo_commit": "5739060"
+  },
+  "bf16_service": {
+    "model": "/data/tangzh/spar_5090d/models/SPAR-9B-RL-LIBERO-Fast",
+    "served_name": "spar-9b",
+    "host": "127.0.0.1",
+    "port": 18400,
+    "gpu": "3",
+    "launcher": "repo/examples/serving/serve_5090d.sh (PRECISION=bf16, VLLM_BIN=/data/tangzh/spar_5090d/venv/bin/vllm)",
+    "quantization": "none",
+    "kv_cache_dtype": "auto",
+    "mamba_cache_mode": "align",
+    "max_model_len": 24576,
+    "tp": 1,
+    "models_endpoint": "/v1/models -> spar-9b",
+    "startup_time_s": null,
+    "startup_time_note": "BF16 服务日志被后续 megakernel 重试覆盖为同一路径 logs/vllm_spar-9b_gpu3_p18400.log，现存文件无 BF16 精确启动耗时，故记为 null，不臆造。",
+    "final_state": "no vLLM process, port 18400 free, GPU3 memory 18 MiB / 32607 MiB"
+  },
+  "benchmark": {
+    "script": "repo/examples/serving/bench_5090d.py --mode endpoint --base-url http://127.0.0.1:18400/v1 --model spar-9b --tag bf16_5090",
+    "n_calls": 8,
+    "turn1_cold_ms_mean": 1114.47,
+    "turn2_plus_warm_ms_mean": 1090.54,
+    "turn2_plus_warm_ms_p50": 1088.89,
+    "overall_ms_mean": 1096.52,
+    "json_valid_pct": 100.0,
+    "by_source": {
+      "libero": {
+        "turn1_ms_mean": 771.36,
+        "warm_turns_ms_mean": 786.48,
+        "warm_turns_ms_p50": 795.29,
+        "avg_completion_tokens": 54.0,
+        "json_valid_pct": 100.0
+      },
+      "robodojo": {
+        "turn1_ms_mean": 1457.57,
+        "warm_turns_ms_mean": 1394.61,
+        "warm_turns_ms_p50": 1396.17,
+        "avg_completion_tokens": 105.2,
+        "json_valid_pct": 100.0
+      }
+    },
+    "files": ["logs/bench_bf16.log", "logs/bench_bf16_5090.json"]
+  },
+  "exports": {
+    "mixed_nvfp4_fp8": {
+      "path": "/data/tangzh/spar_5090d/exported_models/SPAR-9B-RL-LIBERO-Fast_mixed_nvfp4_fp8",
+      "size": "9.12 GiB (du 9.2G)",
+      "safetensors_bytes": 9793648040,
+      "llm_layers": 32,
+      "vit_layers": 27,
+      "fp4_lm": false,
+      "export_time_s": 344.4
+    },
+    "mixed_megakernel": {
+      "path": "/data/tangzh/spar_5090d/exported_models/SPAR-9B-RL-LIBERO-Fast_mixed_megakernel",
+      "size": "7.76 GiB (du 7.8G)",
+      "safetensors_bytes": 8331540136,
+      "llm_layers": 32,
+      "vit_layers": 27,
+      "fp4_lm": true,
+      "export_time_s": 954.6
+    }
+  },
+  "megakernel": {
+    "status": "failed",
+    "error": "RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}",
+    "root_cause": "JIT build of 'spar_edge_5090d_nvfp4_9b' failed in ninja/nvcc: nvidia/cu13/include/cccl/cuda/std/__cccl/cuda_toolkit.h:41:8: #error \"CUDA compiler and CUDA toolkit headers are incompatible, please check your include paths\"; compilation of spar/edge_5090d/kernels/nvfp4_9b/csrc/megakernel.cu with -gencode=arch=compute_120a,code=sm_120a aborted, then EngineCore exited",
+    "timeline": {
+      "apiserver_start": "02:56:05",
+      "vllm_banner": "02:56:33",
+      "engine_init": "02:57:10",
+      "mm_warmup_done": "02:57:16 (16.310s)",
+      "failure": "02:59:11"
+    },
+    "evidence_log": "logs/vllm_spar-9b_gpu3_p18400.log",
+    "retry_fix_attempt": false
+  },
+  "disk_io_notes": [
+    "build_9b.log: Loading weights first shard 1/760 took 02:24 (144.75s/it), 3/760 at 03:14; full weights load ~3m48s; shared /data 1.8T at 82% (323G free) with other heavy jobs",
+    "Export times: mixed_nvfp4_fp8 344.4s (9.12 GiB), mixed_megakernel 954.6s (7.76 GiB)",
+    "install_vllm.log: Resolved 199 packages 41.15s, Prepared 3m39s, Installed 55.70s; first vllm import 207.3s"
+  ],
+  "cleanup": {
+    "own_processes": "none remaining; port 18400 free",
+    "gpu3_after": "18 MiB / 32607 MiB, 0% util",
+    "other_users_untouched": true
+  },
+  "metrics": [
+    ["1096.52 ms", "BF16 Overall 延迟(均值)", "teal", "vLLM 0.34.0 endpoint 模式，8 次调用，149 GPU3 RTX 5090 TP=1"],
+    ["1088.89 ms", "Warm P50 延迟", "orange", "Turn2+ 均值 1090.54 ms；Turn1 cold 1114.47 ms"],
+    ["100%", "JSON 有效率", "green", "8/8 调用返回合法动作 JSON；LIBERO warm 786.48 ms，RoboDojo warm 1394.61 ms"],
+    ["9.12 / 7.76 GiB", "混合 checkpoint 导出", "purple", "mixed_nvfp4_fp8 344.4s；mixed_megakernel 954.6s（fp4_lm=True）"],
+    ["失败 (JIT 编译)", "Megakernel 启动", "red", "spar_edge_5090d_nvfp4_9b 编译报 nvcc 与 CUDA toolkit/CCCL 头文件不兼容，Engine core initialization failed"]
+  ]
+}

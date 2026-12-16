@@ -1,0 +1,4 @@
+vllm 0.34.0 import 207.3
+W1217 01:31:07.105000 3233972 venv/lib/python3.12/site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1217 01:31:07.904000 3233972 venv/lib/python3.12/site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 01:31:07.905000 3233972 venv/lib/python3.12/site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead

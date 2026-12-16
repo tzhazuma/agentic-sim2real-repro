@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "headline": "149 RTX 5090 上 vLLM 0.34.0 BF16 跑通 SPAR-9B：Overall 1096.5ms、JSON 100%；导出 mixed_nvfp4_fp8/megakernel；megakernel 因 CUDA 头文件不兼容 JIT 编译失败",
+  "steps": [
+    "在 149 GPU3 用 vLLM 0.34.0（torch 2.14.0+cu130、transformers 5.22.2）启动 SPAR-9B-RL-LIBERO-Fast BF16 服务（端口 18400，served_name=spar-9b），/v1/models 校验通过",
+    "用官方 bench_5090d.py endpoint 模式跑 8 次合成多域 episode benchmark，结果落盘 bench_bf16_5090.json",
+    "用 9B 混合导出链路导出 SPAR-9B-RL-LIBERO-Fast_mixed_nvfp4_fp8（9.12GiB，344.4s）与 _mixed_megakernel（7.76GiB，954.6s，fp4_lm=True）",
+    "尝试启动 PRECISION=megakernel_9b 服务，定位失败根因为自定义 CUDA 扩展 JIT 编译报 CUDA compiler/toolkit headers incompatible，Engine core initialization failed",
+    "检查并确认 149 无残留自有 vLLM 进程、18400 端口空闲、GPU3 已释放；归档日志/结果写中文报告与 slides summary"
+  ],
+  "notes": [
+    "BF16 延迟数字为 vLLM 0.34.0 实测（非 transformers shim），benchmark 使用内置合成 episode，未做端到端 LIBERO 闭环评测",
+    "BF16 服务独立启动日志被 megakernel 重试覆盖，精确启动耗时未保留",
+    "共享 /data 磁盘（82% 已用）存在明显 IO 争用：权重首分片加载 2m24s，两次导出共约 16 分钟，vllm 首次 import 207.3s",
+    "megakernel 失败不在权重或模型，而在 csrc/megakernel.cu 的 nvcc/cu13 CCCL 头文件兼容性；后续需统一 nvcc 与 toolkit 头文件版本后再试"
+  ],
+  "metrics": [
+    ["1096.52 ms", "BF16 Overall 均值", "teal", "vLLM 0.34.0，endpoint 模式 8 次调用，149 GPU3 TP=1"],
+    ["1088.89 ms", "Warm P50 延迟", "orange", "Turn2+ 均值 1090.54ms；Turn1 cold 1114.47ms"],
+    ["100%", "JSON 有效率", "green", "LIBERO warm 786.48ms / RoboDojo warm 1394.61ms"],
+    ["9.12 / 7.76 GiB", "混合 checkpoint", "purple", "mixed_nvfp4_fp8 344.4s；mixed_megakernel 954.6s（fp4_lm=True）"],
+    ["失败 (JIT 编译)", "Megakernel 启动", "red", "nvcc 与 CUDA toolkit/CCCL 头文件不兼容，Engine core initialization failed"]
+  ],
+  "result_lines": [
+    "vLLM 0.34.0 在 149 节点 GPU3 成功启动 SPAR-9B-RL-LIBERO-Fast BF16 服务（端口 18400，/v1/models 返回 spar-9b）。",
+    "官方 bench_5090d.py 实测：Turn1 1114.47ms，Turn2+ warm 均值 1090.54ms / P50 1088.89ms，Overall 1096.52ms（8 calls），JSON 100%；LIBERO warm 786.48ms，RoboDojo warm 1394.61ms。",
+    "成功导出 mixed_nvfp4_fp8（9.12GiB，344.4s）与 mixed_megakernel（7.76GiB，954.6s，fp4_lm=True）checkpoint。",
+    "Megakernel 启动失败根因：spar_edge_5090d_nvfp4_9b 扩展 JIT 编译时 nvcc 报 CUDA compiler and CUDA toolkit headers are incompatible，导致 Engine core initialization failed（日志 37KB 已归档）。",
+    "受共享 /data 磁盘 IO 争用影响：权重首分片加载 2m24s、两次导出共约 16 分钟、vllm 首次 import 207.3s。",
+    "已确认无自有残留进程、18400 端口空闲、GPU3 显存释放至 18MiB；未触碰其他用户进程。"
+  ]
+}

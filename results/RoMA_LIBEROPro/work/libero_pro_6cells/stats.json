@@ -1,0 +1,203 @@
+{
+  "overall": {
+    "episodes": 6,
+    "successes": 3,
+    "success_rate": 0.5,
+    "errors": 0,
+    "mean_turns": 23.5,
+    "mean_solved_turns": 7
+  },
+  "episodes": [
+    {
+      "spec": "libero_spatial_swap/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+      "cell": "libero_spatial_swap",
+      "seed": 1,
+      "success": true,
+      "outcome": "success",
+      "turns": 8,
+      "valid_turns": 8,
+      "llm_seconds": 217.839,
+      "total_seconds": 244.748,
+      "reset_s": 106.53,
+      "sim_steps_total": 166,
+      "sim_step_s_sum": 5.51,
+      "sim_step_s_mean": 0.918,
+      "commands": 11,
+      "commands_ok": 11,
+      "sim_log": "06462492be5643b6b510d64522709f8a.jsonl",
+      "task": "pick the akita black bowl between the plate and the ramekin and place it on the plate"
+    },
+    {
+      "spec": "libero_object_swap/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+      "cell": "libero_object_swap",
+      "seed": 1,
+      "success": true,
+      "outcome": "success",
+      "turns": 6,
+      "valid_turns": 6,
+      "llm_seconds": 148.27,
+      "total_seconds": 168.206,
+      "reset_s": 12.09,
+      "sim_steps_total": 252,
+      "sim_step_s_sum": 5.87,
+      "sim_step_s_mean": 0.978,
+      "commands": 12,
+      "commands_ok": 12,
+      "sim_log": "27b8e2da67f248b5a5a968998bec17d0.jsonl",
+      "task": "pick the alphabet soup and place it in the basket"
+    },
+    {
+      "spec": "libero_object_task/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+      "cell": "libero_object_task",
+      "seed": 1,
+      "success": true,
+      "outcome": "success",
+      "turns": 7,
+      "valid_turns": 7,
+      "llm_seconds": 178.321,
+      "total_seconds": 191.905,
+      "reset_s": 7.22,
+      "sim_steps_total": 249,
+      "sim_step_s_sum": 6.15,
+      "sim_step_s_mean": 0.879,
+      "commands": 18,
+      "commands_ok": 17,
+      "sim_log": "3fa6925747b240b48c3f6aeda82e8252.jsonl",
+      "task": "pick the cream cheese and place it in the basket"
+    },
+    {
+      "spec": "libero_spatial_task/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+      "cell": "libero_spatial_task",
+      "seed": 1,
+      "success": false,
+      "outcome": "turn_budget",
+      "turns": 40,
+      "valid_turns": 40,
+      "llm_seconds": 983.96,
+      "total_seconds": 1033.548,
+      "reset_s": 5.18,
+      "sim_steps_total": 1033,
+      "sim_step_s_sum": 41.43,
+      "sim_step_s_mean": 1.036,
+      "commands": 71,
+      "commands_ok": 68,
+      "sim_log": "af9cb49dbe524b5fb571a76b1f6e743d.jsonl",
+      "task": "pick the akita black bowl not between the plate and the ramekin and place it on the plate"
+    },
+    {
+      "spec": "libero_goal_swap/open_the_middle_drawer_of_the_cabinet.bddl",
+      "cell": "libero_goal_swap",
+      "seed": 1,
+      "success": false,
+      "outcome": "turn_budget",
+      "turns": 40,
+      "valid_turns": 40,
+      "llm_seconds": 808.709,
+      "total_seconds": 880.282,
+      "reset_s": 26.47,
+      "sim_steps_total": 1093,
+      "sim_step_s_sum": 41.75,
+      "sim_step_s_mean": 1.044,
+      "commands": 74,
+      "commands_ok": 58,
+      "sim_log": "d4b097bdd89f4d1f90d08d544d30e743.jsonl",
+      "task": "open the middle layer of the drawer"
+    },
+    {
+      "spec": "libero_goal_task/open_the_middle_drawer_of_the_cabinet.bddl",
+      "cell": "libero_goal_task",
+      "seed": 1,
+      "success": false,
+      "outcome": "turn_budget",
+      "turns": 40,
+      "valid_turns": 40,
+      "llm_seconds": 833.702,
+      "total_seconds": 922.543,
+      "reset_s": 26.03,
+      "sim_steps_total": 2069,
+      "sim_step_s_sum": 59.68,
+      "sim_step_s_mean": 1.492,
+      "commands": 76,
+      "commands_ok": 40,
+      "sim_log": "be0f62cfc5af43a3aa297b8ebe68bc5c.jsonl",
+      "task": "open the bottom drawer of the cabinet"
+    }
+  ],
+  "latency": {
+    "per_turn_llm_seconds": {
+      "n": 141,
+      "mean": 22.488,
+      "median": 22.144,
+      "min": 7.87,
+      "max": 53.777,
+      "p90": 31.356,
+      "sum": 3170.802
+    },
+    "per_turn_sim_step_seconds": {
+      "n": 139,
+      "mean": 1.154,
+      "median": 0.81,
+      "min": 0.1,
+      "max": 5.47,
+      "p90": 2.66,
+      "sum": 160.39
+    },
+    "episode_total_seconds_solved": {
+      "n": 3,
+      "mean": 201.62,
+      "median": 191.905,
+      "min": 168.206,
+      "max": 244.748,
+      "p90": 191.905,
+      "sum": 604.859
+    },
+    "episode_total_seconds_all": {
+      "n": 6,
+      "mean": 573.539,
+      "median": 562.515,
+      "min": 168.206,
+      "max": 1033.548,
+      "p90": 922.543,
+      "sum": 3441.232
+    },
+    "episode_llm_seconds_all": {
+      "n": 6,
+      "mean": 528.467,
+      "median": 513.274,
+      "min": 148.27,
+      "max": 983.96,
+      "p90": 833.702,
+      "sum": 3170.801
+    }
+  },
+  "actions": {
+    "total_turns": 141,
+    "invalid_turns": 0,
+    "parser_valid_rate": 1.0,
+    "commands_total": 262,
+    "commands_ok": 206,
+    "commands_ok_rate": 0.7862595419847328
+  },
+  "smoke": {
+    "runner_log": {
+      "spec": "libero_spatial_swap/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+      "seed": 1,
+      "outcome": "success",
+      "success": true,
+      "turns": 6,
+      "llm_seconds": 148.148,
+      "total_seconds": 260.216
+    },
+    "episode_json_exists": true
+  },
+  "vllm_log_key_lines": [
+    "(APIServer pid=3148518) INFO 12-17 01:00:09 [startup.py:96] non-default args: {'model_tag': '/dev/shm/tangzh_roma_149/models/RoMA-27B_fixed', 'host': '127.0.0.1', 'port': 18100, 'model': '/dev/shm/tangzh_roma_149/models/RoMA-27B_fixed', 'trust_remote_code': True, 'dtype': 'bfloat16', 'max_model_len': 24576, 'enforce_eager': True, 'served_model_name': ['h-siyuan/RoMA-27B'], 'attention_backend': 'TRITON_ATTN', 'reasoning_parser': 'qwen3', 'tensor_parallel_size': 2, 'gpu_memory_utilization': 0.92, ",
+    "(APIServer pid=3148518) INFO 12-17 01:00:09 [model.py:2434] Using max model len 24576",
+    "(EngineCore pid=3150984) INFO 12-17 01:00:37 [core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='/dev/shm/tangzh_roma_149/models/RoMA-27B_fixed', speculative_config=None, tokenizer='/dev/shm/tangzh_roma_149/models/RoMA-27B_fixed', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=24576, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_par",
+    "(Worker_TP0 pid=3151691) INFO 12-17 01:12:57 [model_runner.py:461] Model loading took 25.6 GiB memory and 727.336625 seconds",
+    "(Worker_TP1 pid=3151693) INFO 12-17 01:12:57 [model_runner.py:461] Model loading took 25.6 GiB memory and 727.629293 seconds",
+    "(Worker_TP0 pid=3151691) INFO 12-17 01:13:25 [gpu_worker.py:866] Available KV cache memory: 1.82 GiB",
+    "(EngineCore pid=3150984) INFO 12-17 01:14:22 [kv_cache_utils.py:1218] GPU KV cache size: 37,809 tokens, Maximum concurrency for 24,576 tokens per request: 1.54x",
+    "INFO:     Application startup complete."
+  ]
+}

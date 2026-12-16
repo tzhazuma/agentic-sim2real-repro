@@ -1,0 +1,326 @@
++ export TMPDIR=/data/tangzh/tmp PIP_CACHE_DIR=/data/tangzh/pipcache HF_HOME=/data/tangzh/hf UV_CACHE_DIR=/data/tangzh/uvcache XDG_CACHE_HOME=/data/tangzh/cache
++ TMPDIR=/data/tangzh/tmp
++ PIP_CACHE_DIR=/data/tangzh/pipcache
++ HF_HOME=/data/tangzh/hf
++ UV_CACHE_DIR=/data/tangzh/uvcache
++ XDG_CACHE_HOME=/data/tangzh/cache
++ export TERM=xterm-256color OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y
++ TERM=xterm-256color
++ OMNI_KIT_ACCEPT_EULA=YES
++ ACCEPT_EULA=Y
++ source /data/tangzh/ruabench/venv-isaac/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ VIRTUAL_ENV=/data/tangzh/ruabench/venv-isaac
+++ export VIRTUAL_ENV
+++ _OLD_VIRTUAL_PATH=/home/tangzh/.local/bin:/home/tangzh/.local/bin:/home/tangzh/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/tangzh/.lmstudio/bin:/home/tangzh/.lmstudio/bin:/home/tangzh/.lmstudio/bin
+++ PATH=/data/tangzh/ruabench/venv-isaac/bin:/home/tangzh/.local/bin:/home/tangzh/.local/bin:/home/tangzh/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/tangzh/.lmstudio/bin:/home/tangzh/.lmstudio/bin:/home/tangzh/.lmstudio/bin
+++ export PATH
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(venv-isaac) '
+++ export PS1
+++ VIRTUAL_ENV_PROMPT='(venv-isaac) '
+++ export VIRTUAL_ENV_PROMPT
+++ hash -r
++ printf 'setuptools<81\n'
++ export PIP_BUILD_CONSTRAINT=/data/tangzh/ruabench/build-constraints.txt
++ PIP_BUILD_CONSTRAINT=/data/tangzh/ruabench/build-constraints.txt
++ export UV_BUILD_CONSTRAINT=/data/tangzh/ruabench/build-constraints.txt
++ UV_BUILD_CONSTRAINT=/data/tangzh/ruabench/build-constraints.txt
++ cd /data/tangzh/IsaacLab
++ ./isaaclab.sh -i none
+[3gH    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H   [INFO] cmake is already installed.
+[INFO] Installing extensions inside the Isaac Lab repository...
+	 module: /data/tangzh/IsaacLab/source/isaaclab
+Using Python 3.11.18 environment at: /data/tangzh/ruabench/venv-isaac
+Resolved 97 packages in 2m 07s
+   Building isaaclab @ file:///data/tangzh/IsaacLab/source/isaaclab
+   Building flatdict==4.0.1
+      Built isaaclab @ file:///data/tangzh/IsaacLab/source/isaaclab
+      Built flatdict==4.0.1
+Downloading tokenizers (3.1MiB)
+Downloading hf-xet (4.2MiB)
+Downloading lxml (5.0MiB)
+Downloading transformers (11.4MiB)
+Downloading onnx (8.5MiB)
+Downloading warp-lang (143.2MiB)
+Downloading cmeel-boost (33.1MiB)
+Downloading cmeel-assimp (13.8MiB)
+Downloading cmeel-zlib (1.0MiB)
+Downloading cmeel-octomap (1.1MiB)
+Downloading pin (5.9MiB)
+Downloading hpp-fcl (2.3MiB)
+Downloading cmeel-qhull (3.1MiB)
+Downloading pyglet (1.1MiB)
+Downloading eigenpy (4.5MiB)
+Downloading ml-dtypes (4.8MiB)
+ Downloaded cmeel-zlib
+ Downloaded cmeel-octomap
+ Downloaded pyglet
+ Downloaded hpp-fcl
+ Downloaded tokenizers
+ Downloaded cmeel-qhull
+ Downloaded hf-xet
+ Downloaded lxml
+ Downloaded eigenpy
+ Downloaded ml-dtypes
+ Downloaded pin
+ Downloaded onnx
+ Downloaded transformers
+ Downloaded cmeel-assimp
+ Downloaded cmeel-boost
+ Downloaded warp-lang
+Prepared 47 packages in 2m 10s
+Uninstalled 2 packages in 118ms
+Installed 52 packages in 664ms
+ + anytree==2.13.0
+ + cloudpickle==3.1.3
+ + cmeel==0.62.0
+ + cmeel-assimp==5.4.3.1
+ + cmeel-boost==1.83.0
+ + cmeel-console-bridge==1.0.2.3
+ + cmeel-octomap==1.10.0
+ + cmeel-qhull==8.0.2.1
+ + cmeel-tinyxml==2.6.2.3
+ + cmeel-urdfdom==3.1.1.1
+ + cmeel-zlib==1.3.2
+ + daqp==0.7.2
+ + dex-retargeting==0.4.6
+ + eigenpy==3.5.1
+ + einops==0.8.2
+ + farama-notifications==0.0.6
+ + flaky==3.8.1
+ + flatdict==4.0.1
+ + gymnasium==1.2.1
+ + hf-xet==1.8.2
+ + hidapi==0.14.0.post2
+ + hpp-fcl==2.4.4
+ + huggingface-hub==0.36.2
+ + iniconfig==2.3.1
+ + isaaclab==0.54.2 (from file:///data/tangzh/IsaacLab/source/isaaclab)
+ + junitparser==5.0.3
+ + loop-rate-limiters==1.2.0
+ + lxml==6.2.1
+ + ml-dtypes==0.5.4
+ + nlopt==2.7.1
+ + onnx==1.23.2
+ - packaging==23.0
+ + packaging==26.4
+ + pin==2.7.0
+ + pin-pink==3.1.0
+ + pluggy==1.7.0
+ + prettytable==3.3.0
+ + protobuf==7.37.0
+ + pyglet==1.5.31
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + pytest-mock==3.17.0
+ + pytransform3d==4.0.0
+ + qpsolvers==4.13.0
+ + quadprog==0.1.14
+ + regex==2026.12.10
+ + safetensors==0.8.0
+ - starlette==0.45.3
+ + starlette==0.49.1
+ + tokenizers==0.22.2
+ + tqdm==4.70.2
+ + transformers==4.57.6
+ + warp-lang==1.20.1
+ + wcwidth==0.9.6
+	 module: /data/tangzh/IsaacLab/source/isaaclab_mimic
+Using Python 3.11.18 environment at: /data/tangzh/ruabench/venv-isaac
+Resolved 23 packages in 12.59s
+   Building isaaclab-mimic @ file:///data/tangzh/IsaacLab/source/isaaclab_mimic
+      Built isaaclab-mimic @ file:///data/tangzh/IsaacLab/source/isaaclab_mimic
+Downloading jedi (4.7MiB)
+Downloading widgetsnbextension (2.1MiB)
+ Downloaded widgetsnbextension
+ Downloaded jedi
+Prepared 20 packages in 5.67s
+Uninstalled 1 package in 60ms
+Installed 20 packages in 121ms
+ + asttokens==3.0.2
+ + comm==0.2.3
+ + executing==2.3.0
+ + ipython==9.19.1
+ + ipython-pygments-lexers==1.2.0
+ + ipywidgets==8.1.5
+ + isaaclab-mimic==1.0.16 (from file:///data/tangzh/IsaacLab/source/isaaclab_mimic)
+ + jedi==0.20.2
+ + jupyterlab-widgets==3.0.17
+ + matplotlib-inline==0.2.2
+ + parso==0.8.8
+ + pexpect==4.9.0
+ + prompt-toolkit==3.0.53
+ - psutil==5.9.8
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.4
+ + stack-data==0.6.3
+ + tomli==2.5.0
+ + traitlets==5.16.1
+ + widgetsnbextension==4.0.16
+	 module: /data/tangzh/IsaacLab/source/isaaclab_tasks
+Using Python 3.11.18 environment at: /data/tangzh/ruabench/venv-isaac
+Resolved 39 packages in 17.42s
+   Building isaaclab-tasks @ file:///data/tangzh/IsaacLab/source/isaaclab_tasks
+      Built isaaclab-tasks @ file:///data/tangzh/IsaacLab/source/isaaclab_tasks
+Downloading grpcio (7.1MiB)
+Downloading tensorboard-data-server (6.3MiB)
+Downloading tensorboard (5.3MiB)
+ Downloaded tensorboard
+ Downloaded tensorboard-data-server
+ Downloaded grpcio
+Prepared 7 packages in 28.78s
+Installed 7 packages in 13ms
+ + absl-py==2.5.1
+ + grpcio==1.86.1
+ + isaaclab-tasks==0.11.12 (from file:///data/tangzh/IsaacLab/source/isaaclab_tasks)
+ + markdown==3.11.4
+ + tensorboard==2.22.0
+ + tensorboard-data-server==0.7.2
+ + werkzeug==3.1.9
+	 module: /data/tangzh/IsaacLab/source/isaaclab_assets
+Using Python 3.11.18 environment at: /data/tangzh/ruabench/venv-isaac
+Resolved 1 package in 1.17s
+   Building isaaclab-assets @ file:///data/tangzh/IsaacLab/source/isaaclab_assets
+      Built isaaclab-assets @ file:///data/tangzh/IsaacLab/source/isaaclab_assets
+Prepared 1 package in 328ms
+Installed 1 package in 1ms
+ + isaaclab-assets==0.2.4 (from file:///data/tangzh/IsaacLab/source/isaaclab_assets)
+	 module: /data/tangzh/IsaacLab/source/isaaclab_contrib
+Using Python 3.11.18 environment at: /data/tangzh/ruabench/venv-isaac
+Resolved 1 package in 901ms
+   Building isaaclab-contrib @ file:///data/tangzh/IsaacLab/source/isaaclab_contrib
+      Built isaaclab-contrib @ file:///data/tangzh/IsaacLab/source/isaaclab_contrib
+Prepared 1 package in 296ms
+Installed 1 package in 1ms
+ + isaaclab-contrib==0.0.2 (from file:///data/tangzh/IsaacLab/source/isaaclab_contrib)
+	 module: /data/tangzh/IsaacLab/source/isaaclab_rl
+Using Python 3.11.18 environment at: /data/tangzh/ruabench/venv-isaac
+Resolved 49 packages in 7.84s
+   Building isaaclab-rl @ file:///data/tangzh/IsaacLab/source/isaaclab_rl
+   Building antlr4-python3-runtime==4.9.3
+Downloading imageio-ffmpeg (64.8MiB)
+      Built isaaclab-rl @ file:///data/tangzh/IsaacLab/source/isaaclab_rl
+      Built antlr4-python3-runtime==4.9.3
+Downloading h5py (4.8MiB)
+ Downloaded h5py
+ Downloaded imageio-ffmpeg
+Prepared 10 packages in 3m 54s
+Uninstalled 1 package in 1ms
+Installed 11 packages in 242ms
+ + antlr4-python3-runtime==4.9.3
+ + decorator==5.3.2
+ + h5py==3.16.0
+ + hydra-core==1.3.8
+ + imageio-ffmpeg==0.8.2
+ + isaaclab-rl==0.4.7 (from file:///data/tangzh/IsaacLab/source/isaaclab_rl)
+ + moviepy==2.2.1
+ + omegaconf==2.3.1
+ - packaging==26.4
+ + packaging==23.2
+ + proglog==0.1.12
+ + python-dotenv==1.2.4
+[INFO] Installing extra requirements such as learning frameworks...
+[INFO] No rl-framework will be installed.
+Using Python 3.11.18 environment at: /data/tangzh/ruabench/venv-isaac
+Resolved 49 packages in 1.11s
+   Building isaaclab-rl @ file:///data/tangzh/IsaacLab/source/isaaclab_rl
+      Built isaaclab-rl @ file:///data/tangzh/IsaacLab/source/isaaclab_rl
+Prepared 1 package in 301ms
+Uninstalled 1 package in 1ms
+Installed 1 package in 1ms
+ ~ isaaclab-rl==0.4.7 (from file:///data/tangzh/IsaacLab/source/isaaclab_rl)
+warning: The package `isaaclab-rl @ file:///data/tangzh/IsaacLab/source/isaaclab_rl` does not have an extra named `none`
+Using Python 3.11.18 environment at: /data/tangzh/ruabench/venv-isaac
+Resolved 23 packages in 886ms
+   Building isaaclab-mimic @ file:///data/tangzh/IsaacLab/source/isaaclab_mimic
+      Built isaaclab-mimic @ file:///data/tangzh/IsaacLab/source/isaaclab_mimic
+Prepared 1 package in 293ms
+Uninstalled 1 package in 1ms
+Installed 1 package in 1ms
+ ~ isaaclab-mimic==1.0.16 (from file:///data/tangzh/IsaacLab/source/isaaclab_mimic)
+warning: The package `isaaclab-mimic @ file:///data/tangzh/IsaacLab/source/isaaclab_mimic` does not have an extra named `none`
+[INFO] Setting up vscode settings...
+[WARN] Could not find Isaac Sim VSCode settings: /data/tangzh/ruabench/venv-isaac/lib/python3.11/site-packages/isaacsim/.vscode/settings.json.
+	This will result in missing 'python.analysis.extraPaths' in the VSCode
+	settings, which limits the functionality of the Python language server.
+	However, it does not affect the functionality of the Isaac Lab project.
+	We are working on a fix for this issue with the Isaac Sim team.
++ echo ISAACLAB_RC=0
+ISAACLAB_RC=0
++ cd /data/tangzh/ruabench_src
++ python -m pip install -e . -i https://pypi.tuna.tsinghua.edu.cn/simple
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Obtaining file:///data/tangzh/ruabench_src
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Collecting omegaconf==2.3.0 (from ruabench-robotics==0.2.0)
+  Downloading omegaconf-2.3.0-py3-none-any.whl (79 kB)
+Requirement already satisfied: PyYAML<7,>=6.0.2 in /data/tangzh/ruabench/venv-isaac/lib/python3.11/site-packages (from ruabench-robotics==0.2.0) (6.0.2)
+Requirement already satisfied: scipy<2,>=1.11 in /data/tangzh/ruabench/venv-isaac/lib/python3.11/site-packages (from ruabench-robotics==0.2.0) (1.15.3)
+Requirement already satisfied: numpy<3,>=1.26 in /data/tangzh/ruabench/venv-isaac/lib/python3.11/site-packages (from ruabench-robotics==0.2.0) (1.26.0)
+Requirement already satisfied: opencv-python-headless==4.11.0.86 in /data/tangzh/ruabench/venv-isaac/lib/python3.11/site-packages (from ruabench-robotics==0.2.0) (4.11.0.86)
+Requirement already satisfied: antlr4-python3-runtime==4.9.* in /data/tangzh/ruabench/venv-isaac/lib/python3.11/site-packages (from omegaconf==2.3.0->ruabench-robotics==0.2.0) (4.9.3)
+Building wheels for collected packages: ruabench-robotics
+  Building editable for ruabench-robotics (pyproject.toml): started
+  Building editable for ruabench-robotics (pyproject.toml): finished with status 'done'
+  /data/tangzh/tmp/pip-build-env-gdkrsm25/overlay/lib/python3.11/site-packages/setuptools/command/editable_wheel.py:352: BuildBackendWarning: Editable installation.
+  !!
+  
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+  Created wheel for ruabench-robotics: filename=ruabench_robotics-0.2.0-0.editable-py3-none-any.whl size=22981 sha256=2cddd7eec1c6114c80b21a23791ae473243585786c74746d248d44bf3b7daa4e
+  Stored in directory: /data/tangzh/tmp/pip-ephem-wheel-cache-62xtdv4c/wheels/fc/f2/e7/762da397a9dff17f44f85e1e71443eec2acbf9577f78f7428e
+Successfully built ruabench-robotics
+Installing collected packages: omegaconf, ruabench-robotics
+  Attempting uninstall: omegaconf
+    Found existing installation: omegaconf 2.3.1
+    Uninstalling omegaconf-2.3.1:
+      Successfully uninstalled omegaconf-2.3.1
+
+Successfully installed omegaconf-2.3.0 ruabench-robotics-0.2.0
++ echo RUABENCH_RC=0
+RUABENCH_RC=0
++ python -m pip install 'huggingface_hub<1.0' -i https://pypi.tuna.tsinghua.edu.cn/simple
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Requirement already satisfied: huggingface_hub<1.0 in /data/tangzh/ruabench/venv-isaac/lib/python3.11/site-packages (0.36.2)
+Requirement already satisfied: filelock in /data/tangzh/ruabench/venv-isaac/lib/python3.11/site-packages (from huggingface_hub<1.0) (3.13.1)
+Requirement already satisfied: fsspec>=2023.5.0 in /data/tangzh/ruabench/venv-isaac/lib/python3.11/site-packages (from huggingface_hub<1.0) (2024.6.1)
+Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /data/tangzh/ruabench/venv-isaac/lib/python3.11/site-packages (from huggingface_hub<1.0) (1.8.2)
+Requirement already satisfied: packaging>=20.9 in /data/tangzh/ruabench/venv-isaac/lib/python3.11/site-packages (from huggingface_hub<1.0) (23.2)
+Requirement already satisfied: pyyaml>=5.1 in /data/tangzh/ruabench/venv-isaac/lib/python3.11/site-packages (from huggingface_hub<1.0) (6.0.2)
+Requirement already satisfied: requests in /data/tangzh/ruabench/venv-isaac/lib/python3.11/site-packages (from huggingface_hub<1.0) (2.32.3)
+Requirement already satisfied: tqdm>=4.42.1 in /data/tangzh/ruabench/venv-isaac/lib/python3.11/site-packages (from huggingface_hub<1.0) (4.70.2)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /data/tangzh/ruabench/venv-isaac/lib/python3.11/site-packages (from huggingface_hub<1.0) (4.12.2)
+Requirement already satisfied: charset-normalizer<4,>=2 in /data/tangzh/ruabench/venv-isaac/lib/python3.11/site-packages (from requests->huggingface_hub<1.0) (3.3.2)
+Requirement already satisfied: idna<4,>=2.5 in /data/tangzh/ruabench/venv-isaac/lib/python3.11/site-packages (from requests->huggingface_hub<1.0) (3.10)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /data/tangzh/ruabench/venv-isaac/lib/python3.11/site-packages (from requests->huggingface_hub<1.0) (2.8.1)
+Requirement already satisfied: certifi>=2017.4.17 in /data/tangzh/ruabench/venv-isaac/lib/python3.11/site-packages (from requests->huggingface_hub<1.0) (2026.11.20)
++ echo HFHUB_RC=0
+HFHUB_RC=0
++ python -m ruabench list
++ wc -l
+65
++ echo STEP2_DONE
+STEP2_DONE

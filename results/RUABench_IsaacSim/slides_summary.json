@@ -1,0 +1,29 @@
+{
+  "status": "partial",
+  "headline": "RUABench Isaac Sim 5.1.0 + Isaac Lab v2.3.2 + ruabench 0.2.0 安装成功；assets 资产 gated 未下载，--check-config 缺文件，未跑端到端",
+  "steps": [
+    "step1：uv Python 3.11.18 + venv-isaac，安装 isaacsim[all,extscache]==5.1.0（pypi.nvidia.com）与 torch 2.7.0+cu128 / torchvision 0.22.0+cu128，STEP1_DONE",
+    "step2：IsaacLab v2.3.2（commit 37ddf62）执行 ./isaaclab.sh -i none，uv 依次 editable 安装 source 下 6 个扩展（isaaclab/assets/contrib/mimic/rl/tasks），随后 pip install -e ruabench_src 与 huggingface_hub<1.0，03:14 完成 STEP2_DONE（RC 全 0）",
+    "验证：python -m ruabench list 输出 65 条任务；pytest tests/unit/test_architecture_ratchet.py 19 passed（12.76s 单测 CPU 可跑）",
+    "python -m ruabench run --task C-TR-01 --check-config 报 FileNotFoundError: /data/tangzh/ruabench_src/assets/objects/items/computer_mouse/robodojo_00006/parameters.yaml",
+    "资产核查：ruabench_src 下无 assets/；官方安装文档要求 huggingface-cli download RLinf/assets --repo-type dataset；此前 RLinf/assets 与 RLinf/RUABench 均 401 gated，当前 149 访问 huggingface.co HTTP 000",
+    "清理：确认 0 个 step2/isaaclab 残留进程；日志复制到本地 logs/"
+  ],
+  "notes": [
+    "assets/ 可通过 RUABENCH_USD_ASSETS 指向外部目录，待有权限下载 RLinf/assets 后执行 check-config 与零 GPU 冒烟",
+    "end-to-end 成功未伪造；当前仅证明 CLI/任务注册表与纯 CPU 单测可用"
+  ],
+  "metrics": [
+    ["5.1.0.0", "Isaac Sim 版本", "teal", "isaacsim[all,extscache] 安装成功，STEP1_DONE"],
+    ["v2.3.2", "Isaac Lab 版本", "green", "6 个扩展 editable 安装，ISAACLAB_RC=0"],
+    ["65", "注册任务数", "purple", "python -m ruabench list 输出 65 条"],
+    ["401 gated", "资产阻塞", "orange", "RLinf/assets 与 RLinf/RUABench 均为 gated；assets/ 缺失导致 --check-config FileNotFoundError"],
+    ["19 passed", "CPU 单测", "blue", "tests/unit/test_architecture_ratchet.py，无需资产/GPU"]
+  ],
+  "result_lines": [
+    "149 上 /data/tangzh/ruabench/venv-isaac：Python 3.11.18，isaacsim 5.1.0.0，isaaclab 0.54.2（v2.3.2, 37ddf62），torch 2.7.0+cu128，ruabench-robotics 0.2.0 editable，huggingface_hub 0.36.2。",
+    "step2_isaaclab.sh 于 03:14 自然结束，ISAACLAB_RC=0 / RUABENCH_RC=0 / HFHUB_RC=0 / STEP2_DONE；python -m ruabench list 输出 65 个任务。",
+    "python -m ruabench run --task C-TR-01 --check-config 失败：缺少 /data/tangzh/ruabench_src/assets/objects/items/computer_mouse/robodojo_00006/parameters.yaml，原因是 assets/ 未下载（RLinf/assets gated 401）。",
+    "CPU 单测 tests/unit/test_architecture_ratchet.py：19 passed；无资产端到端评测未运行。"
+  ]
+}

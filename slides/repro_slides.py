@@ -27,6 +27,14 @@ NEW_SUMMARY_SLIDES = [
      '真实 RGB 图像 2D grounding · Qwen3-VL-4B 本地端点 · Qwen3.5-4B / Qwen4 对照', 'orange'),
     ('Skydive_RUABench_like', '新增｜Skydive / RUABench 式实时测评',
      'Offline 暂停 vs Real-Time 连续运行 · CUA 键鼠动作接口 · 本地 VLM 与延迟扫描', 'red'),
+    ('GaP_SAM3', '复现 12｜GaP + 非 gated SAM3 端到端',
+     '公开镜像权重 + 本地加载补丁 · quickstart 首跑 reward=1.0 · graph_planner 感知通过', 'purple'),
+    ('RUABench_IsaacSim', '复现 13｜RUABench Isaac Sim 实跑',
+     '149 CUDA 13 环境安装 Isaac Sim 5.1 + Isaac Lab v2.3.2 · 任务运行与资产核查', 'teal'),
+    ('SPAR_5090D', '复现 14｜SPAR 官方 5090D 推理栈',
+     '149 CUDA 13 安装 vLLM 依赖 · megakernel checkpoint 来源/导出与真实延迟', 'orange'),
+    ('RoMA_LIBEROPro', '复现 15｜RoMA-27B × LIBERO-Pro',
+     '149 安装 LIBERO-Pro 6-cell 环境与任务数据 · 真实评估结果', 'green'),
 ]
 
 

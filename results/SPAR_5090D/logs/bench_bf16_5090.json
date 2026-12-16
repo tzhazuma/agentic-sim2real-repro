@@ -1,0 +1,393 @@
+{
+  "tag": "bf16_5090",
+  "mode": "endpoint",
+  "model": "spar-9b",
+  "base_url": "http://127.0.0.1:18400/v1",
+  "tp": 1,
+  "quantization": "none",
+  "kv_cache_dtype": "auto",
+  "mamba_cache_mode": "align",
+  "speculative_config": "",
+  "prefill_schema_prefix": true,
+  "img_scale": 1.0,
+  "n_calls": 8,
+  "turn1_cold_ms_mean": 1114.47,
+  "turn2_plus_warm_ms_mean": 1090.54,
+  "turn2_plus_warm_ms_p50": 1088.89,
+  "overall_ms_mean": 1096.52,
+  "json_valid_pct": 100.0,
+  "by_source": {
+    "libero": {
+      "turn1_ms_mean": 771.36,
+      "warm_turns_ms_mean": 786.48,
+      "warm_turns_ms_p50": 795.29,
+      "avg_completion_tokens": 54.0,
+      "json_valid_pct": 100.0
+    },
+    "robodojo": {
+      "turn1_ms_mean": 1457.57,
+      "warm_turns_ms_mean": 1394.61,
+      "warm_turns_ms_p50": 1396.17,
+      "avg_completion_tokens": 105.2,
+      "json_valid_pct": 100.0
+    }
+  },
+  "accuracy": {
+    "parse_rate": 1.0,
+    "json_valid_pct": 100.0
+  },
+  "records": [
+    {
+      "source": "libero",
+      "turn": 0,
+      "total_ms": 771.3622259907424,
+      "prep_ms": 16.681887209415436,
+      "ttft_ms": 215.14881821349263,
+      "decode_ms": 556.2134077772498,
+      "prompt_tokens": 1016,
+      "cached_tokens": 0,
+      "completion_tokens": 54,
+      "parse_ok": true,
+      "action": {
+        "arm": {
+          "x": 2.2,
+          "y": 0.2,
+          "z": -0.4,
+          "roll": 0.0,
+          "pitch": -0.02,
+          "yaw": 0.0
+        },
+        "gripper": {
+          "width": 0.0
+        }
+      },
+      "action_vec": [
+        -0.02,
+        0.0,
+        2.2,
+        0.2,
+        0.0,
+        -0.4,
+        0.0
+      ],
+      "raw_text": "```json\n{\"arm\": {\"x\": 2.2, \"y\": 0.2, \"z\": -0.4, \"roll\": 0, \"pitch\": -0.02, \"yaw\": 0}, \"gripper\": {\"width\": 0}}\n```"
+    },
+    {
+      "source": "libero",
+      "turn": 1,
+      "total_ms": 800.0702182762325,
+      "prep_ms": 17.174270004034042,
+      "ttft_ms": 241.2953982129693,
+      "decode_ms": 558.7748200632632,
+      "prompt_tokens": 1696,
+      "cached_tokens": 0,
+      "completion_tokens": 54,
+      "parse_ok": true,
+      "action": {
+        "arm": {
+          "x": 5.8,
+          "y": 3.8,
+          "z": -1.5,
+          "roll": 0.0,
+          "pitch": -0.03,
+          "yaw": 0.0
+        },
+        "gripper": {
+          "width": 0.0
+        }
+      },
+      "action_vec": [
+        -0.03,
+        0.0,
+        5.8,
+        3.8,
+        0.0,
+        -1.5,
+        0.0
+      ],
+      "raw_text": "```json\n{\"arm\": {\"x\": 5.8, \"y\": 3.8, \"z\": -1.5, \"roll\": 0, \"pitch\": -0.03, \"yaw\": 0}, \"gripper\": {\"width\": 0}}\n```"
+    },
+    {
+      "source": "libero",
+      "turn": 2,
+      "total_ms": 795.2934079803526,
+      "prep_ms": 18.413646146655083,
+      "ttft_ms": 235.2286302484572,
+      "decode_ms": 560.0647777318954,
+      "prompt_tokens": 2376,
+      "cached_tokens": 0,
+      "completion_tokens": 54,
+      "parse_ok": true,
+      "action": {
+        "arm": {
+          "x": 5.2,
+          "y": 3.8,
+          "z": -2.2,
+          "roll": 0.0,
+          "pitch": -0.02,
+          "yaw": 0.0
+        },
+        "gripper": {
+          "width": 0.0
+        }
+      },
+      "action_vec": [
+        -0.02,
+        0.0,
+        5.2,
+        3.8,
+        0.0,
+        -2.2,
+        0.0
+      ],
+      "raw_text": "```json\n{\"arm\": {\"x\": 5.2, \"y\": 3.8, \"z\": -2.2, \"roll\": 0, \"pitch\": -0.02, \"yaw\": 0}, \"gripper\": {\"width\": 0}}\n```"
+    },
+    {
+      "source": "libero",
+      "turn": 3,
+      "total_ms": 764.061938971281,
+      "prep_ms": 18.791072070598602,
+      "ttft_ms": 203.34599493071437,
+      "decode_ms": 560.7159440405667,
+      "prompt_tokens": 3056,
+      "cached_tokens": 0,
+      "completion_tokens": 54,
+      "parse_ok": true,
+      "action": {
+        "arm": {
+          "x": 4.5,
+          "y": 3.5,
+          "z": -3.2,
+          "roll": 0.0,
+          "pitch": -0.01,
+          "yaw": 0.0
+        },
+        "gripper": {
+          "width": 0.0
+        }
+      },
+      "action_vec": [
+        -0.01,
+        0.0,
+        4.5,
+        3.5,
+        0.0,
+        -3.2,
+        0.0
+      ],
+      "raw_text": "```json\n{\"arm\": {\"x\": 4.5, \"y\": 3.5, \"z\": -3.2, \"roll\": 0, \"pitch\": -0.01, \"yaw\": 0}, \"gripper\": {\"width\": 0}}\n```"
+    },
+    {
+      "source": "robodojo",
+      "turn": 0,
+      "total_ms": 1457.5721421279013,
+      "prep_ms": 24.449209216982126,
+      "ttft_ms": 281.2758358195424,
+      "decode_ms": 1176.296306308359,
+      "prompt_tokens": 1464,
+      "cached_tokens": 0,
+      "completion_tokens": 112,
+      "parse_ok": true,
+      "action": {
+        "left_arm": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "roll": 0.0,
+          "pitch": 0.0,
+          "yaw": 0.0
+        },
+        "right_arm": {
+          "x": 1.7,
+          "y": 0.9,
+          "z": -6.9,
+          "roll": 0.04,
+          "pitch": 0.01,
+          "yaw": 0.01
+        },
+        "left_gripper": {
+          "width": 0.0
+        },
+        "right_gripper": {
+          "width": 0.0
+        }
+      },
+      "action_vec": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.01,
+        0.04,
+        1.7,
+        0.9,
+        0.01,
+        -6.9,
+        0.0
+      ],
+      "raw_text": "```json\n{\"left_arm\": {\"x\": 0, \"y\": 0, \"z\": 0, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"right_arm\": {\"x\": 1.7, \"y\": 0.9, \"z\": -6.9, \"roll\": 0.04, \"pitch\": 0.01, \"yaw\": 0.01}, \"left_gripper\": {\"width\": 0}, \"right_gripper\": {\"width\": 0}}\n```"
+    },
+    {
+      "source": "robodojo",
+      "turn": 1,
+      "total_ms": 1377.7049779891968,
+      "prep_ms": 25.065795052796602,
+      "ttft_ms": 292.98160783946514,
+      "decode_ms": 1084.7233701497316,
+      "prompt_tokens": 2669,
+      "cached_tokens": 0,
+      "completion_tokens": 103,
+      "parse_ok": true,
+      "action": {
+        "left_arm": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "roll": 0.0,
+          "pitch": 0.0,
+          "yaw": 0.0
+        },
+        "right_arm": {
+          "x": 0.4,
+          "y": 0.2,
+          "z": -3.4,
+          "roll": 0.0,
+          "pitch": 0.0,
+          "yaw": 0.0
+        },
+        "left_gripper": {
+          "width": 0.0
+        },
+        "right_gripper": {
+          "width": 0.0
+        }
+      },
+      "action_vec": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.4,
+        0.2,
+        0.0,
+        -3.4,
+        0.0
+      ],
+      "raw_text": "```json\n{\"left_arm\": {\"x\": 0, \"y\": 0, \"z\": 0, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"right_arm\": {\"x\": 0.4, \"y\": 0.2, \"z\": -3.4, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"left_gripper\": {\"width\": 0}, \"right_gripper\": {\"width\": 0}}\n```"
+    },
+    {
+      "source": "robodojo",
+      "turn": 2,
+      "total_ms": 1396.1666943505406,
+      "prep_ms": 25.402989238500595,
+      "ttft_ms": 308.8695742189884,
+      "decode_ms": 1087.2971201315522,
+      "prompt_tokens": 3865,
+      "cached_tokens": 0,
+      "completion_tokens": 103,
+      "parse_ok": true,
+      "action": {
+        "left_arm": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "roll": 0.0,
+          "pitch": 0.0,
+          "yaw": 0.0
+        },
+        "right_arm": {
+          "x": 0.1,
+          "y": 0.1,
+          "z": -3.9,
+          "roll": 0.0,
+          "pitch": 0.0,
+          "yaw": 0.0
+        },
+        "left_gripper": {
+          "width": 0.0
+        },
+        "right_gripper": {
+          "width": 0.0
+        }
+      },
+      "action_vec": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.1,
+        0.0,
+        -3.9,
+        0.0
+      ],
+      "raw_text": "```json\n{\"left_arm\": {\"x\": 0, \"y\": 0, \"z\": 0, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"right_arm\": {\"x\": 0.1, \"y\": 0.1, \"z\": -3.9, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"left_gripper\": {\"width\": 0}, \"right_gripper\": {\"width\": 0}}\n```"
+    },
+    {
+      "source": "robodojo",
+      "turn": 3,
+      "total_ms": 1409.9680809304118,
+      "prep_ms": 27.937987819314003,
+      "ttft_ms": 322.4924369715154,
+      "decode_ms": 1087.4756439588964,
+      "prompt_tokens": 5061,
+      "cached_tokens": 0,
+      "completion_tokens": 103,
+      "parse_ok": true,
+      "action": {
+        "left_arm": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "roll": 0.0,
+          "pitch": 0.0,
+          "yaw": 0.0
+        },
+        "right_arm": {
+          "x": 0.1,
+          "y": 0.1,
+          "z": -4.1,
+          "roll": 0.0,
+          "pitch": 0.0,
+          "yaw": 0.0
+        },
+        "left_gripper": {
+          "width": 0.0
+        },
+        "right_gripper": {
+          "width": 0.0
+        }
+      },
+      "action_vec": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.1,
+        0.0,
+        -4.1,
+        0.0
+      ],
+      "raw_text": "```json\n{\"left_arm\": {\"x\": 0, \"y\": 0, \"z\": 0, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"right_arm\": {\"x\": 0.1, \"y\": 0.1, \"z\": -4.1, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"left_gripper\": {\"width\": 0}, \"right_gripper\": {\"width\": 0}}\n```"
+    }
+  ]
+}

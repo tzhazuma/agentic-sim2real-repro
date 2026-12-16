@@ -1,0 +1,31 @@
+{
+  "status": "done",
+  "headline": "LIBERO-Pro 环境安装成功，RoMA vLLM 服务复起，6-cell 小规模真实评估 3/6 成功",
+  "steps": [
+    "在 /data/tangzh/roma_libero_pro 建 Python 3.11 独立 venv，执行官方 install_libero_pro.sh：克隆 LIBERO-PRO eafdb80、下载 6 cell 共 120 个 BDDL/init 文件、安装 robosuite 1.4.1 等",
+    "修复 mujoco 枚举兼容问题（固定 mujoco==3.2.7）并加 src .pth，8/8 单测通过、EGL 渲染实测可用",
+    "RoMA vLLM 首次 GPU1,3 被他人 basalt 进程挤爆 OOM，换 GPU2,3 TP=2 启动成功（加载 727s，总启动 14m22s）",
+    "启动 LIBERO-Pro sim server（workers=2, EGL），跑通 1 episode smoke 与 6-cell × 1 task × seed 1 真实评估"
+  ],
+  "notes": [
+    "环境缺 libosmesa，改用 MUJOCO_GL=egl；editable 安装未暴露顶层 libero，需 .pth 指向 3rdparty/libero_pro/src",
+    "vLLM 启动受 16 个 sshfs 分片读取影响，单次加载 25.6GiB/卡耗时 727s",
+    "6-cell 结果仅每 cell 1 个任务 1 个初始状态，3/6=50%，不能等同官方 3000 rollout 的 57.0%",
+    "goals 两个任务及 spatial_task 均打到 40 turns 上限，命令执行成功率 78.6%",
+    "已停止自身 vLLM 与 sim server，GPU2/3 显存释放；未修改已有报告与 /dev/shm 原有环境"
+  ],
+  "metrics": [
+    ["8/8", "LIBERO-Pro 单元测试", "green", "tests/test_libero_pro.py 全部通过（2.29s）"],
+    ["3/6", "6-cell 真实成功率", "orange", "每 cell 1 任务 seed=1，spatial 1/2, object 2/2, goal 0/2"],
+    ["22.49s", "单回合平均 LLM 延迟", "teal", "141 回合，中位 22.14s，P90 31.36s"],
+    ["100%", "动作回复解析合法率", "purple", "141/141 valid；262 条命令 206 条执行成功"]
+  ],
+  "result_lines": [
+    "LIBERO-Pro 环境：Python 3.11.18 venv，robosuite 1.4.1 / mujoco 3.2.7 / bddl 3.6.0 / torch 2.16.0+cpu；6 cell 各 10 bddl + 10 pruned_init",
+    "单 episode smoke：libero_spatial_swap seed=1 success，6 turns，166 物理步，总耗时 260.2s（LLM 148.1s）",
+    "6-cell 评估：libero_spatial_swap success(8 turns)，libero_object_swap success(6)，libero_object_task success(7)；spatial_task/goal_swap/goal_task 均 40 turns turn_budget 失败",
+    "延迟与动作：LLM 单回合 mean 22.49s / median 22.14s / max 53.78s；sim step mean 1.15s；命令 ok 206/262",
+    "vLLM：GPU2,3 TP=2，端口 18100，Model loading 25.6GiB/卡 727s，KV 1.82GiB/37,809 tokens，HTTP 200 验证通过",
+    "已清理自身进程，端口 18100/8080 释放，GPU2/3 显存回到 826/18 MiB"
+  ]
+}

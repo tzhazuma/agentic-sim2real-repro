@@ -1,0 +1,16 @@
+# 149 /data/tangzh/ruabench/venv-isaac (Python 3.11.18)
+$ python -m ruabench list
+task 01: Pick the parcel from the conveyor and place it in the wire basket.
+...
+TOTAL=65
+
+$ python -m ruabench run --task C-TR-01 --check-config
+usage: __main__.py [-h] [--config ...] ...
+__main__.py: error: [Errno 2] No such file or directory: '/data/tangzh/ruabench_src/assets/objects/items/computer_mouse/robodojo_00006/parameters.yaml'
+
+$ curl HF
+HF_API=000, HF_ASSETS=000 (149 当前无法直连 huggingface.co；此前已确认 RLinf/assets 与 RLinf/RUABench 返回 401 gated)
+$ snapshot_download RLinf/RUABench
+LocalEntryNotFoundError ... (本地缓存无快照，且无法联网)
+$ pytest tests/unit/test_architecture_ratchet.py -q
+19 passed, 1 warning in 12.76s

@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-17",
+  "host": "148 (10.19.138.148)",
+  "workdir_server": "/dev/shm/tangzh_other_official",
+  "local_results_dir": "C:\\Users\\tzh03\\Downloads\\复现结果\\GaP_SAM3",
+  "sam3_weights": {
+    "source_primary": "https://modelscope.cn/models/facebook/sam3 (文件 sam3.pt, 公开非 gated)",
+    "source_mirror_verified": "hf-mirror.com/1038lab/sam3/sam3.pt (同一 sha256)",
+    "source_safetensors_available": "hf-mirror.com/AEmotionStudio/sam3/sam3.safetensors (3449860632 bytes, sha256 127037a7...7026)",
+    "server_path": "/dev/shm/tangzh_sam3_hf/sam3.pt",
+    "config_path": "/dev/shm/tangzh_sam3_hf/config.json",
+    "size_bytes": 3450062241,
+    "sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+    "config_sha256": "4616385e4b21f2e5e22c875b65679185cbccfa95de42542b9166f7dc3d57160f",
+    "download_time_s": 63,
+    "download_speed_mb_s": 50,
+    "format": "torch checkpoint (.pt), 3.45 GB, 与 ModelScope facebook/sam3 官方 sam3.pt 哈希一致"
+  },
+  "code_patches": {
+    "files": [
+      "/dev/shm/tangzh_other_official/open-robot-skills/tools/sam3/.venv/lib/python3.11/site-packages/sam3/model_builder.py",
+      "/dev/shm/tangzh_other_official/open-robot-skills/tools/sam3/tools.py"
+    ],
+    "change_summary": [
+      "model_builder.download_ckpt_from_hf(): 优先返回本地 GAP_SAM3_CKPT（默认 /dev/shm/tangzh_sam3_hf/sam3.pt），避免 gated HF 访问",
+      "model_builder._load_checkpoint(): 增加 .safetensors 分支（safetensors.torch.load_file），原 .pt 逻辑与 key 前缀处理不变",
+      "tools.weights_cached(): 本地 checkpoint 存在时直接返回 True"
+    ],
+    "diff_file": "sam3_patch.diff",
+    "backup_dir": "backup/"
+  },
+  "sam3_smoke_test": {
+    "python": "/dev/shm/tangzh_other_official/open-robot-skills/tools/sam3/.venv/bin/python",
+    "gpu": "CUDA_VISIBLE_DEVICES=3",
+    "load_ok": true,
+    "load_time_s": 19.8,
+    "params_m": 860.055224,
+    "missing_keys_reported": false
+  },
+  "quickstart_graph": {
+    "command": "CUDA_VISIBLE_DEVICES=3 .venv/bin/gap run examples/libero_quickstart/graph --sim libero_object_all_variance/0 --no-video --trace-dir /dev/shm/tangzh_other_official/gap_trace_sam3",
+    "script": "/dev/shm/tangzh_other_official/run_gap_sam3.sh",
+    "status": "success",
+    "exit": "success",
+    "reward": 1.0,
+    "success": true,
+    "wallclock_s": 140.48,
+    "control_s": 31.5,
+    "compute_s": 127.4,
+    "control_steps": 630,
+    "sam3_calls": [
+      {
+        "node": "target_sg.perceive",
+        "call": "007_segment_box",
+        "box": [525.98, 251.51, 573.07, 311.07],
+        "scores": [0.98046875, 0.96875, 0.8359375],
+        "mask_shape": [512, 800],
+        "mask_fg_pixels": 2049,
+        "node_output_score": 0.98046875,
+        "cloud_points": 2049
+      },
+      {
+        "node": "target_sg.perceive",
+        "call": "020_segment_box",
+        "box": [32.29, 78.03, 183.12, 180.44],
+        "scores": [0.98828125, 0.9765625, 0.890625],
+        "mask_shape": [512, 800],
+        "mask_fg_pixels": 9821
+      },
+      {
+        "node": "container_sg.perceive",
+        "call": "007_segment_box",
+        "box": [180.43, 238.34, 313.72, 370.47],
+        "scores": [0.96875, 0.9609375, 0.85546875],
+        "mask_shape": [512, 800],
+        "mask_fg_pixels": 14659,
+        "node_output_score": 0.96875,
+        "cloud_points": 19905
+      }
+    ],
+    "dino_vlm": {
+      "target": "VLM tournament selected box 0 from 7 detections; verify_pick rejected, exterior fallback",
+      "container": "VLM tournament selected box 3 for 'basket' from 7 detections; verify_pick True; wrist support fused 5246/12855 points, score=0.416"
+    },
+    "grasp_checkpoint": {
+      "name": "target_held",
+      "passed": true,
+      "resolved_body": "alphabet_soup"
+    },
+    "trace_server_dir": "/dev/shm/tangzh_other_official/gap_trace_sam3",
+    "trace_slim_local": "trace/gap_trace_sam3_slim.tar.gz"
+  },
+  "graph_planner": {
+    "validate_only": {
+      "command": ".venv/bin/gap run examples/libero_quickstart/graph_planner --validate-only",
+      "result": "OK: 0 errors, 1 warning(s)",
+      "warning": "subgraphs.grasp_sg.nodes.plan: union type hint for 'grasp_poses' must be T | None"
+    },
+    "real_run": {
+      "command": "CUDA_VISIBLE_DEVICES=3 .venv/bin/gap run examples/libero_quickstart/graph_planner --sim libero_object_all_variance/0 --no-video --trace-dir /dev/shm/tangzh_other_official/gap_trace_planner_sam3",
+      "script": "/dev/shm/tangzh_other_official/run_gap_planner_sam3.sh",
+      "status": "failure",
+      "reward": 0.0,
+      "success": false,
+      "wallclock_s": 131.09,
+      "perception": "cache HIT from previous run (target found=True score=0.980, container found=True score=0.969)",
+      "failure_node": "grasp_sg.plan",
+      "error": "PlanningFailed: plan_grasp: 0/8 candidate grasps had a feasible CuRobo plan (num_ik_seeds=128); target OBB correct, 属 grasp-generation/reachability 问题而非感知",
+      "trace_slim_local": "trace/gap_trace_planner_sam3_slim.tar.gz"
+    }
+  },
+  "preserved_services": {
+    "vlm_127_0_0_1_8000_pid": 3290785,
+    "vlm_alive_after_runs": true
+  },
+  "gpu_used": {
+    "CUDA_VISIBLE_DEVICES": 3,
+    "gpu_mem_used_before_mib": 4907,
+    "gpu_mem_used_after_mib": 5415
+  }
+}

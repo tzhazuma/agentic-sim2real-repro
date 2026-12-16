@@ -1,0 +1,95 @@
+{
+  "overall": {
+    "episodes": 6,
+    "successes": 3,
+    "success_rate": 0.5,
+    "mean_turns": 23.5,
+    "mean_solved_turns": 7.0
+  },
+  "by_suite": {
+    "libero_spatial": {
+      "episodes": 2,
+      "successes": 1,
+      "success_rate": 0.5,
+      "mean_turns": 24.0,
+      "mean_solved_turns": 8.0
+    },
+    "libero_object": {
+      "episodes": 2,
+      "successes": 2,
+      "success_rate": 1.0,
+      "mean_turns": 6.5,
+      "mean_solved_turns": 6.5
+    },
+    "libero_goal": {
+      "episodes": 2,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_turns": 40.0,
+      "mean_solved_turns": 0.0
+    }
+  },
+  "by_perturbation": {
+    "swap": {
+      "episodes": 3,
+      "successes": 2,
+      "success_rate": 0.6666666666666666,
+      "mean_turns": 18.0,
+      "mean_solved_turns": 7.0
+    },
+    "task": {
+      "episodes": 3,
+      "successes": 1,
+      "success_rate": 0.3333333333333333,
+      "mean_turns": 29.0,
+      "mean_solved_turns": 7.0
+    }
+  },
+  "by_cell": {
+    "libero_goal_swap": {
+      "episodes": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_turns": 40.0,
+      "mean_solved_turns": 0.0
+    },
+    "libero_goal_task": {
+      "episodes": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_turns": 40.0,
+      "mean_solved_turns": 0.0
+    },
+    "libero_object_swap": {
+      "episodes": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "mean_turns": 6.0,
+      "mean_solved_turns": 6.0
+    },
+    "libero_object_task": {
+      "episodes": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "mean_turns": 7.0,
+      "mean_solved_turns": 7.0
+    },
+    "libero_spatial_swap": {
+      "episodes": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "mean_turns": 8.0,
+      "mean_solved_turns": 8.0
+    },
+    "libero_spatial_task": {
+      "episodes": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_turns": 40.0,
+      "mean_solved_turns": 0.0
+    }
+  },
+  "expected": 6,
+  "missing": 0,
+  "complete": true
+}

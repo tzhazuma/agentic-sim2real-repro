@@ -1,0 +1,10 @@
+[BENCH] Using built-in synthetic multi-domain episodes (LIBERO + RoboDojo).
+
+=== SPAR 5090D BENCHMARK [bf16_5090] ===
+  Mode               : endpoint
+  Turn 1 (Cold) Mean : 1114.47 ms
+  Turn 2+ (Warm)     : 1090.54 ms (P50: 1088.89 ms)
+  Overall Mean       : 1096.52 ms (8 calls)
+  JSON Validity      : 100.00%
+  By Source          : {"libero": {"turn1_ms_mean": 771.36, "warm_turns_ms_mean": 786.48, "warm_turns_ms_p50": 795.29, "avg_completion_tokens": 54.0, "json_valid_pct": 100.0}, "robodojo": {"turn1_ms_mean": 1457.57, "warm_turns_ms_mean": 1394.61, "warm_turns_ms_p50": 1396.17, "avg_completion_tokens": 105.2, "json_valid_pct": 100.0}}
+

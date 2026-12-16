@@ -1,0 +1,383 @@
+== 1. Cloning LIBERO-PRO at eafdb809426b13153aa1e4c42d6601844217dfec ==
+Cloning into '/data/tangzh/roma_libero_pro/3rdparty/libero_pro/src'...
+Updating files:  18% (425/2288)Updating files:  19% (435/2288)Updating files:  20% (458/2288)Updating files:  21% (481/2288)Updating files:  22% (504/2288)Updating files:  23% (527/2288)Updating files:  24% (550/2288)Updating files:  25% (572/2288)Updating files:  25% (578/2288)Updating files:  26% (595/2288)Updating files:  27% (618/2288)Updating files:  28% (641/2288)Updating files:  28% (663/2288)Updating files:  29% (664/2288)Updating files:  30% (687/2288)Updating files:  31% (710/2288)Updating files:  32% (733/2288)Updating files:  33% (756/2288)Updating files:  34% (778/2288)Updating files:  35% (801/2288)Updating files:  36% (824/2288)Updating files:  37% (847/2288)Updating files:  38% (870/2288)Updating files:  39% (893/2288)Updating files:  40% (916/2288)Updating files:  41% (939/2288)Updating files:  42% (961/2288)Updating files:  43% (984/2288)Updating files:  44% (1007/2288)Updating files:  45% (1030/2288)Updating files:  46% (1053/2288)Updating files:  47% (1076/2288)Updating files:  48% (1099/2288)Updating files:  49% (1122/2288)Updating files:  50% (1144/2288)Updating files:  51% (1167/2288)Updating files:  52% (1190/2288)Updating files:  53% (1213/2288)Updating files:  54% (1236/2288)Updating files:  55% (1259/2288)Updating files:  56% (1282/2288)Updating files:  57% (1305/2288)Updating files:  58% (1328/2288)Updating files:  59% (1350/2288)Updating files:  60% (1373/2288)Updating files:  61% (1396/2288)Updating files:  62% (1419/2288)Updating files:  63% (1442/2288)Updating files:  64% (1465/2288)Updating files:  65% (1488/2288)Updating files:  66% (1511/2288)Updating files:  67% (1533/2288)Updating files:  68% (1556/2288)Updating files:  69% (1579/2288)Updating files:  70% (1602/2288)Updating files:  71% (1625/2288)Updating files:  72% (1648/2288)Updating files:  73% (1671/2288)Updating files:  74% (1694/2288)Updating files:  75% (1716/2288)Updating files:  76% (1739/2288)Updating files:  77% (1762/2288)Updating files:  78% (1785/2288)Updating files:  79% (1808/2288)Updating files:  80% (1831/2288)Updating files:  81% (1854/2288)Updating files:  82% (1877/2288)Updating files:  83% (1900/2288)Updating files:  84% (1922/2288)Updating files:  85% (1945/2288)Updating files:  86% (1968/2288)Updating files:  87% (1991/2288)Updating files:  88% (2014/2288)Updating files:  89% (2037/2288)Updating files:  90% (2060/2288)Updating files:  91% (2083/2288)Updating files:  92% (2105/2288)Updating files:  93% (2128/2288)Updating files:  94% (2151/2288)Updating files:  95% (2174/2288)Updating files:  96% (2197/2288)Updating files:  97% (2220/2288)Updating files:  98% (2243/2288)Updating files:  99% (2266/2288)Updating files: 100% (2288/2288)Updating files: 100% (2288/2288), done.
+From https://github.com/Zxy-MLlab/LIBERO-PRO
+ * branch            eafdb809426b13153aa1e4c42d6601844217dfec -> FETCH_HEAD
+Note: switching to 'eafdb809426b13153aa1e4c42d6601844217dfec'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at eafdb80 Add files via upload
+== 2. Installing simulator Python dependencies ==
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Requirement already satisfied: pip in /data/tangzh/roma_libero_pro/sim_env/lib/python3.11/site-packages (26.3.1)
+Looking in indexes: https://download.pytorch.org/whl/cpu
+Collecting torch
+  Downloading torch-2.16.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (29 kB)
+Collecting filelock (from torch)
+  Downloading filelock-4.6.1-py3-none-any.whl.metadata (2.3 kB)
+Collecting typing-extensions>=4.15.0 (from torch)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: setuptools>=77.0.3 in /data/tangzh/roma_libero_pro/sim_env/lib/python3.11/site-packages (from torch) (84.2.1)
+Collecting sympy>=1.13.3 (from torch)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx>=2.5.1 (from torch)
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting jinja2 (from torch)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec>=0.8.5 (from torch)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch)
+  Downloading markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading torch-2.16.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl (223.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 223.0/223.0 MB 34.7 MB/s  0:00:06
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 365.7 kB/s  0:00:05
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 727.0 kB/s  0:00:08
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 220.7 kB/s  0:00:01
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading filelock-4.6.1-py3-none-any.whl (250 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Installing collected packages: mpmath, typing-extensions, sympy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+
+Successfully installed MarkupSafe-3.0.3 filelock-4.6.1 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.6.1 sympy-1.14.0 torch-2.16.0+cpu typing-extensions-4.16.0
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Collecting numpy<2,>=1.26
+  Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 14.4 MB/s  0:00:01
+Collecting scipy>=1.11
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 39.8 MB/s  0:00:00
+Collecting Pillow>=10.0
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 14.5 MB/s  0:00:00
+Collecting robosuite==1.4.1
+  Downloading robosuite-1.4.1-py3-none-any.whl (193.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 193.5/193.5 MB 14.7 MB/s  0:00:13
+Collecting mujoco>=3.1
+  Downloading mujoco-4.1.0-py3-none-any.whl (108 kB)
+Collecting bddl>=3.5
+  Downloading bddl-3.6.0.tar.gz (2.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 1.0 MB/s  0:00:02
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting easydict
+  Downloading easydict-1.15-py3-none-any.whl (7.0 kB)
+Collecting h5py
+  Downloading h5py-3.16.0-cp311-cp311-manylinux_2_28_x86_64.whl (5.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.0/5.0 MB 8.4 MB/s  0:00:00
+Collecting imageio
+  Downloading imageio-2.38.2-py3-none-any.whl (328 kB)
+Collecting matplotlib
+  Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 14.3 MB/s  0:00:00
+Collecting gym<0.27,>=0.26
+  Downloading gym-0.26.2.tar.gz (721 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 721.7/721.7 kB 1.9 MB/s  0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting huggingface_hub>=0.24
+  Downloading huggingface_hub-2.7.0-py3-none-any.whl (869 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 870.0/870.0 kB 511.0 kB/s  0:00:01
+Collecting pyyaml
+  Downloading pyyaml-6.0.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.8/828.8 kB 5.3 MB/s  0:00:00
+Collecting numba>=0.49.1 (from robosuite==1.4.1)
+  Downloading numba-0.68.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 17.7 MB/s  0:00:00
+Collecting opencv-python (from robosuite==1.4.1)
+  Downloading opencv_python-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl (79.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.2/79.2 MB 31.9 MB/s  0:00:02
+Collecting pynput (from robosuite==1.4.1)
+  Downloading pynput-1.8.2-py2.py3-none-any.whl (92 kB)
+Collecting termcolor (from robosuite==1.4.1)
+  Downloading termcolor-3.4.0-py3-none-any.whl (11 kB)
+Collecting cloudpickle>=1.2.0 (from gym<0.27,>=0.26)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Collecting gym_notices>=0.0.4 (from gym<0.27,>=0.26)
+  Downloading gym_notices-0.1.0-py3-none-any.whl (3.3 kB)
+Collecting glfw (from mujoco>=3.1)
+  Downloading glfw-2.11.1-py2.py3-none-manylinux_2_28_x86_64.whl (248 kB)
+Collecting mujoco-core==4.1.0 (from mujoco>=3.1)
+  Downloading mujoco_core-4.1.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.6/9.6 MB 23.0 MB/s  0:00:00
+Collecting mujoco-studio==4.1.0 (from mujoco>=3.1)
+  Downloading mujoco_studio-4.1.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (8.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 16.5 MB/s  0:00:00
+Collecting pyopengl (from mujoco>=3.1)
+  Downloading pyopengl-4.0.0-py3-none-any.whl (3.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 11.5 MB/s  0:00:00
+Collecting mujoco-studio-wasm==4.1.0 (from mujoco-studio==4.1.0->mujoco>=3.1)
+  Downloading mujoco_studio_wasm-4.1.0-py3-none-any.whl (2.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.5/2.5 MB 17.5 MB/s  0:00:00
+Collecting websockets>=13 (from mujoco-studio==4.1.0->mujoco>=3.1)
+  Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+Collecting pytest (from bddl>=3.5)
+  Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+Requirement already satisfied: networkx in /data/tangzh/roma_libero_pro/sim_env/lib/python3.11/site-packages (from bddl>=3.5) (3.6.1)
+Collecting jupytext (from bddl>=3.5)
+  Downloading jupytext-1.19.8-py3-none-any.whl (234 kB)
+Collecting future (from bddl>=3.5)
+  Downloading future-1.0.0-py3-none-any.whl (491 kB)
+Collecting nltk~=3.7 (from bddl>=3.5)
+  Downloading nltk-3.10.4-py3-none-any.whl (1.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 12.0 MB/s  0:00:00
+Collecting defusedxml (from nltk~=3.7->bddl>=3.5)
+  Downloading defusedxml-0.7.1-py2.py3-none-any.whl (25 kB)
+Collecting click (from nltk~=3.7->bddl>=3.5)
+  Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Collecting joblib (from nltk~=3.7->bddl>=3.5)
+  Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+Collecting regex>=2021.8.3 (from nltk~=3.7->bddl>=3.5)
+  Downloading regex-2026.12.10-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (817 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 817.0/817.0 kB 468.5 kB/s  0:00:01
+Collecting tqdm (from nltk~=3.7->bddl>=3.5)
+  Downloading tqdm-4.70.2-py3-none-any.whl (80 kB)
+Collecting contourpy>=1.0.1 (from matplotlib)
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+Collecting cycler>=0.10 (from matplotlib)
+  Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Collecting fonttools>=4.28.2 (from matplotlib)
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 7.5 MB/s  0:00:00
+Collecting kiwisolver>=1.3.1 (from matplotlib)
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 1.7 MB/s  0:00:00
+Requirement already satisfied: packaging>=20.0 in /data/tangzh/roma_libero_pro/sim_env/lib/python3.11/site-packages (from matplotlib) (26.4)
+Collecting pyparsing>=3 (from matplotlib)
+  Downloading pyparsing-3.3.4-py3-none-any.whl (124 kB)
+Collecting python-dateutil>=2.7 (from matplotlib)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Requirement already satisfied: filelock>=3.10.0 in /data/tangzh/roma_libero_pro/sim_env/lib/python3.11/site-packages (from huggingface_hub>=0.24) (4.6.1)
+Requirement already satisfied: fsspec>=2023.5.0 in /data/tangzh/roma_libero_pro/sim_env/lib/python3.11/site-packages (from huggingface_hub>=0.24) (2026.9.0)
+Collecting hf-xet<2.0.0,>=1.8.0 (from huggingface_hub>=0.24)
+  Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 4.5 MB/s  0:00:00
+Collecting httpx2<3,>=2.0.0 (from huggingface_hub>=0.24)
+  Downloading httpx2-2.18.1-py3-none-any.whl (99 kB)
+Requirement already satisfied: typing-extensions>=4.1.0 in /data/tangzh/roma_libero_pro/sim_env/lib/python3.11/site-packages (from huggingface_hub>=0.24) (4.16.0)
+Collecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface_hub>=0.24)
+  Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+Collecting httpcore2==2.18.1 (from httpx2<3,>=2.0.0->huggingface_hub>=0.24)
+  Downloading httpcore2-2.18.1-py3-none-any.whl (87 kB)
+Collecting idna>=3.18 (from httpx2<3,>=2.0.0->huggingface_hub>=0.24)
+  Downloading idna-3.22-py3-none-any.whl (70 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface_hub>=0.24)
+  Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Collecting h11>=0.16 (from httpcore2==2.18.1->httpx2<3,>=2.0.0->huggingface_hub>=0.24)
+  Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Collecting llvmlite<0.51,>=0.50.0dev0 (from numba>=0.49.1->robosuite==1.4.1)
+  Downloading llvmlite-0.50.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (59.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.7/59.7 MB 10.5 MB/s  0:00:05
+Collecting tzdata (from python-dateutil>=2.7->matplotlib)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Collecting markdown-it-py>=1.0 (from jupytext->bddl>=3.5)
+  Downloading markdown_it_py-4.4.0-py3-none-any.whl (100 kB)
+Collecting mdit-py-plugins (from jupytext->bddl>=3.5)
+  Downloading mdit_py_plugins-0.7.0-py3-none-any.whl (72 kB)
+Collecting nbformat (from jupytext->bddl>=3.5)
+  Downloading nbformat-5.11.1-py3-none-any.whl (79 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=1.0->jupytext->bddl>=3.5)
+  Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Collecting fastjsonschema>=2.15 (from nbformat->jupytext->bddl>=3.5)
+  Downloading fastjsonschema-2.22.3-py3-none-any.whl (28 kB)
+Collecting jsonschema>=2.6 (from nbformat->jupytext->bddl>=3.5)
+  Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+Collecting jupyter-core!=5.0.*,>=4.12 (from nbformat->jupytext->bddl>=3.5)
+  Downloading jupyter_core-5.9.1-py3-none-any.whl (29 kB)
+Collecting traitlets>=5.1 (from nbformat->jupytext->bddl>=3.5)
+  Downloading traitlets-5.16.1-py3-none-any.whl (86 kB)
+Collecting attrs>=22.2.0 (from jsonschema>=2.6->nbformat->jupytext->bddl>=3.5)
+  Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=2.6->nbformat->jupytext->bddl>=3.5)
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Collecting referencing>=0.28.4 (from jsonschema>=2.6->nbformat->jupytext->bddl>=3.5)
+  Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Collecting rpds-py>=0.25.0 (from jsonschema>=2.6->nbformat->jupytext->bddl>=3.5)
+  Downloading rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (375 kB)
+Collecting platformdirs>=2.5 (from jupyter-core!=5.0.*,>=4.12->nbformat->jupytext->bddl>=3.5)
+  Downloading platformdirs-4.15.1-py3-none-any.whl (95 kB)
+Collecting opencv-python (from robosuite==1.4.1)
+  Downloading opencv_python-5.0.0.93-cp37-abi3-manylinux_2_28_x86_64.whl (73.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.8/73.8 MB 15.3 MB/s  0:00:04
+INFO: pip is looking at multiple versions of opencv-python to determine which version is compatible with other requirements. This could take a while.
+  Downloading opencv_python-4.14.0.94-cp37-abi3-manylinux_2_28_x86_64.whl (77.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 77.4/77.4 MB 13.2 MB/s  0:00:05
+  Downloading opencv_python-4.13.0.92-cp37-abi3-manylinux_2_28_x86_64.whl (72.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.9/72.9 MB 16.4 MB/s  0:00:04
+  Downloading opencv_python-4.13.0.90-cp37-abi3-manylinux_2_28_x86_64.whl (72.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.9/72.9 MB 15.6 MB/s  0:00:04
+  Downloading opencv_python-4.12.0.88-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (67.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.0/67.0 MB 14.2 MB/s  0:00:04
+  Downloading opencv_python-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (63.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.0/63.0 MB 17.7 MB/s  0:00:03
+Collecting six (from pynput->robosuite==1.4.1)
+  Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Collecting evdev>=1.3 (from pynput->robosuite==1.4.1)
+  Downloading evdev-2.0.0.tar.gz (33 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting python-xlib>=0.17 (from pynput->robosuite==1.4.1)
+  Downloading python_xlib-0.33-py2.py3-none-any.whl (182 kB)
+Collecting iniconfig>=2 (from pytest->bddl>=3.5)
+  Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Collecting pluggy<2,>=1.6 (from pytest->bddl>=3.5)
+  Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Collecting pygments>=2.15 (from pytest->bddl>=3.5)
+  Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 435.6 kB/s  0:00:02
+Building wheels for collected packages: gym, bddl, evdev
+  Building wheel for gym (pyproject.toml): started
+  Building wheel for gym (pyproject.toml): finished with status 'done'
+  Created wheel for gym: filename=gym-0.26.2-py3-none-any.whl size=827729 sha256=33807abbb360d55abf3c079a56f2ca99f375939ad70ed5b41a1d0827d2695878
+  Stored in directory: /data/tangzh/pipcache/wheels/cb/28/4c/6bfef9109191ad9634ff0a76b655d2e948e09e72e5acf10af0
+  Building wheel for bddl (pyproject.toml): started
+  Building wheel for bddl (pyproject.toml): finished with status 'done'
+  Created wheel for bddl: filename=bddl-3.6.0-py3-none-any.whl size=2859620 sha256=ac06548c6c3a3e5e64d4efcfb314be7c6956558340d46f4c3b8a27f280bc8ba3
+  Stored in directory: /data/tangzh/pipcache/wheels/96/60/06/14784dc6b19aa691275a5ae656e0ff7aad46e582bf59ed7e82
+  Building wheel for evdev (pyproject.toml): started
+  Building wheel for evdev (pyproject.toml): finished with status 'done'
+  Created wheel for evdev: filename=evdev-2.0.0-cp311-cp311-linux_x86_64.whl size=115573 sha256=ae8b5a82b8ac6b1dece93a14277e3ff44df0f7efab94d4db4501d7658d30ea8b
+  Stored in directory: /data/tangzh/pipcache/wheels/33/14/7b/f622fbccddb16bf660eb346e90b0c5449399036dfdb234982e
+Successfully built gym bddl evdev
+Installing collected packages: gym_notices, glfw, easydict, websockets, tzdata, truststore, traitlets, tqdm, termcolor, six, rpds-py, regex, pyyaml, pyparsing, pyopengl, pygments, pluggy, platformdirs, Pillow, numpy, mujoco-studio-wasm, mdurl, llvmlite, kiwisolver, iniconfig, idna, hf-xet, h11, future, fonttools, fastjsonschema, evdev, defusedxml, cycler, cloudpickle, click, attrs, scipy, referencing, python-xlib, python-dateutil, pytest, opencv-python, numba, mujoco-core, markdown-it-py, jupyter-core, joblib, imageio, httpcore2, h5py, gym, contourpy, anyio, pynput, nltk, mujoco-studio, mdit-py-plugins, matplotlib, jsonschema-specifications, httpx2, mujoco, jsonschema, huggingface_hub, robosuite, nbformat, jupytext, bddl
+
+Successfully installed Pillow-13.0.0 anyio-4.16.0 attrs-26.1.0 bddl-3.6.0 click-8.5.1 cloudpickle-3.1.3 contourpy-1.3.3 cycler-0.12.1 defusedxml-0.7.1 easydict-1.15 evdev-2.0.0 fastjsonschema-2.22.3 fonttools-4.69.1 future-1.0.0 glfw-2.11.1 gym-0.26.2 gym_notices-0.1.0 h11-0.16.0 h5py-3.16.0 hf-xet-1.8.2 httpcore2-2.18.1 httpx2-2.18.1 huggingface_hub-2.7.0 idna-3.22 imageio-2.38.2 iniconfig-2.3.1 joblib-1.6.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 jupyter-core-5.9.1 jupytext-1.19.8 kiwisolver-1.5.1 llvmlite-0.50.0 markdown-it-py-4.4.0 matplotlib-3.11.2 mdit-py-plugins-0.7.0 mdurl-0.1.2 mujoco-4.1.0 mujoco-core-4.1.0 mujoco-studio-4.1.0 mujoco-studio-wasm-4.1.0 nbformat-5.11.1 nltk-3.10.4 numba-0.68.1 numpy-1.26.4 opencv-python-4.11.0.86 platformdirs-4.15.1 pluggy-1.7.0 pygments-2.21.0 pynput-1.8.2 pyopengl-4.0.0 pyparsing-3.3.4 pytest-9.2.0 python-dateutil-4.0.0 python-xlib-0.33 pyyaml-6.0.5 referencing-0.37.0 regex-2026.12.10 robosuite-1.4.1 rpds-py-2026.9.1 scipy-1.17.1 six-1.17.0 termcolor-3.4.0 tqdm-4.70.2 traitlets-5.16.1 truststore-0.10.5 tzdata-2026.6 websockets-17.4
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Obtaining file:///data/tangzh/roma_libero_pro/3rdparty/libero_pro/src
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: libero
+  Building editable for libero (pyproject.toml): started
+  Building editable for libero (pyproject.toml): finished with status 'done'
+  /data/tangzh/tmp/pip-build-env-y3hrnbt6/overlay/lib/python3.11/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+  !!
+  
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+  Created wheel for libero: filename=libero-0.1.0-0.editable-py3-none-any.whl size=11540 sha256=e9ef8f1521a0db64b4bc190b7bc477b2380ef2c40788c5f7b1c07dfbb1d18efd
+  Stored in directory: /data/tangzh/tmp/pip-ephem-wheel-cache-izkyir8o/wheels/a8/4e/0d/0316399129de848051220368231b4e099444f04cea8a863e7b
+Successfully built libero
+Installing collected packages: libero
+Successfully installed libero-0.1.0
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Obtaining file:///data/tangzh/roma_libero_pro/repo
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  /data/tangzh/tmp/pip-build-env-wp9hkust/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+  
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+  
+          By 2027-Feb-18, you need to update your project and remove deprecated calls
+          or your builds will no longer be supported.
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    corresp(dist, value, root_dir)
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+  /data/tangzh/tmp/pip-build-env-wp9hkust/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+  
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+  
+          By 2027-Feb-18, you need to update your project and remove deprecated calls
+          or your builds will no longer be supported.
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    corresp(dist, value, root_dir)
+Building wheels for collected packages: roma-robotics
+  Building editable for roma-robotics (pyproject.toml): started
+  Building editable for roma-robotics (pyproject.toml): finished with status 'done'
+  /data/tangzh/tmp/pip-build-env-wp9hkust/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+  
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+  
+          By 2027-Feb-18, you need to update your project and remove deprecated calls
+          or your builds will no longer be supported.
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    corresp(dist, value, root_dir)
+  /data/tangzh/tmp/pip-build-env-wp9hkust/overlay/lib/python3.11/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+  !!
+  
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+  Created wheel for roma-robotics: filename=roma_robotics-0.1.0-0.editable-py3-none-any.whl size=13224 sha256=d1ff14d74ac9daece6b6316f275939367a79208bb32448c220ed086b2d2cd916
+  Stored in directory: /data/tangzh/tmp/pip-ephem-wheel-cache-_8okfw1i/wheels/06/02/5d/6b57e4139cb043ea4d1c97a76cd2b313af86d6f627b643d257
+Successfully built roma-robotics
+Installing collected packages: roma-robotics
+Successfully installed roma-robotics-0.1.0
+== 3. Downloading perturbed LIBERO-Pro 6-cell BDDL and init files ==
+Fetching 120 files:   0%|          | 0/120 [00:00<?, ?it/s]Fetching 120 files:   1%|          | 1/120 [00:00<01:35,  1.25it/s]Fetching 120 files:   2%|▏         | 2/120 [00:01<01:13,  1.60it/s]Fetching 120 files:   3%|▎         | 4/120 [00:01<00:31,  3.71it/s]Fetching 120 files:   6%|▌         | 7/120 [00:01<00:16,  6.74it/s]Fetching 120 files:   8%|▊         | 9/120 [00:01<00:16,  6.73it/s]Fetching 120 files:  10%|█         | 12/120 [00:02<00:11,  9.72it/s]Fetching 120 files:  12%|█▎        | 15/120 [00:02<00:08, 12.51it/s]Fetching 120 files:  14%|█▍        | 17/120 [00:02<00:10, 10.28it/s]Fetching 120 files:  17%|█▋        | 20/120 [00:02<00:07, 12.83it/s]Fetching 120 files:  18%|█▊        | 22/120 [00:03<00:11,  8.76it/s]Fetching 120 files:  20%|██        | 24/120 [00:03<00:09, 10.01it/s]Fetching 120 files:  22%|██▏       | 26/120 [00:03<00:09,  9.61it/s]Fetching 120 files:  24%|██▍       | 29/120 [00:03<00:07, 12.34it/s]Fetching 120 files:  26%|██▌       | 31/120 [00:03<00:07, 11.46it/s]Fetching 120 files:  28%|██▊       | 34/120 [00:03<00:06, 12.42it/s]Fetching 120 files:  31%|███       | 37/120 [00:04<00:05, 14.27it/s]Fetching 120 files:  32%|███▎      | 39/120 [00:04<00:06, 12.99it/s]Fetching 120 files:  34%|███▍      | 41/120 [00:04<00:05, 13.24it/s]Fetching 120 files:  36%|███▌      | 43/120 [00:04<00:05, 13.73it/s]Fetching 120 files:  38%|███▊      | 46/120 [00:04<00:05, 12.62it/s]Fetching 120 files:  41%|████      | 49/120 [00:04<00:04, 14.51it/s]Fetching 120 files:  42%|████▎     | 51/120 [00:05<00:04, 14.39it/s]Fetching 120 files:  45%|████▌     | 54/120 [00:05<00:05, 13.14it/s]Fetching 120 files:  48%|████▊     | 57/120 [00:05<00:04, 13.94it/s]Fetching 120 files:  49%|████▉     | 59/120 [00:05<00:04, 13.38it/s]Fetching 120 files:  51%|█████     | 61/120 [00:05<00:04, 12.19it/s]Fetching 120 files:  53%|█████▎    | 64/120 [00:06<00:03, 15.30it/s]Fetching 120 files:  55%|█████▌    | 66/120 [00:06<00:04, 13.25it/s]Fetching 120 files:  57%|█████▊    | 69/120 [00:06<00:03, 12.75it/s]Fetching 120 files:  60%|██████    | 72/120 [00:06<00:03, 15.37it/s]Fetching 120 files:  62%|██████▏   | 74/120 [00:06<00:03, 13.60it/s]Fetching 120 files:  64%|██████▍   | 77/120 [00:07<00:03, 13.20it/s]Fetching 120 files:  66%|██████▌   | 79/120 [00:07<00:02, 14.34it/s]Fetching 120 files:  68%|██████▊   | 81/120 [00:07<00:04,  8.85it/s]Fetching 120 files:  69%|██████▉   | 83/120 [00:07<00:03,  9.30it/s]Fetching 120 files:  71%|███████   | 85/120 [00:08<00:06,  5.55it/s]Fetching 120 files:  74%|███████▍  | 89/120 [00:08<00:03,  7.86it/s]Fetching 120 files:  77%|███████▋  | 92/120 [00:09<00:03,  8.86it/s]Fetching 120 files:  78%|███████▊  | 94/120 [00:09<00:02, 10.14it/s]Fetching 120 files:  81%|████████  | 97/120 [00:09<00:02, 11.14it/s]Fetching 120 files:  83%|████████▎ | 100/120 [00:09<00:01, 11.61it/s]Fetching 120 files:  85%|████████▌ | 102/120 [00:09<00:01, 12.29it/s]Fetching 120 files:  88%|████████▊ | 105/120 [00:09<00:01, 13.07it/s]Fetching 120 files:  90%|█████████ | 108/120 [00:10<00:00, 13.42it/s]Fetching 120 files:  92%|█████████▏| 110/120 [00:10<00:00, 13.10it/s]Fetching 120 files:  94%|█████████▍| 113/120 [00:10<00:00, 13.61it/s]Fetching 120 files:  97%|█████████▋| 116/120 [00:10<00:00, 14.16it/s]Fetching 120 files:  98%|█████████▊| 118/120 [00:10<00:00, 13.59it/s]Fetching 120 files: 100%|██████████| 120/120 [00:10<00:00, 10.99it/s]
+Installed 6 LIBERO-Pro cells into /data/tangzh/roma_libero_pro/3rdparty/libero_pro/src/libero/libero
+== 4. Writing LIBERO config to /data/tangzh/roma_libero_pro/3rdparty/libero_pro/etc/libero/config.yaml ==
+
+LIBERO-Pro installation complete.
+Export before starting the simulator server:
+  export LIBERO_CONFIG_PATH=/data/tangzh/roma_libero_pro/3rdparty/libero_pro/etc/libero
+  export LIBERO_PRO_BDDL_ROOT=/data/tangzh/roma_libero_pro/3rdparty/libero_pro/src/libero/libero/bddl_files

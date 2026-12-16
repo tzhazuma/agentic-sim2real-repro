@@ -1,0 +1,228 @@
+2026-12-17 00:57:28,069 [INFO] gap.envs.libero_env: Creating env: libero_object_all_variance task=0 (motion=closed_loop)
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+2026-12-17 00:57:28,218 [WARNING] robosuite_logs: No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+2026-12-17 00:57:28,219 [WARNING] robosuite_logs: It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /dev/shm/tangzh_other_official/gap/third_party/robosuite/robosuite/scripts/setup_macros.py (__init__.py:9)
+2026-12-17 00:57:28,219 [WARNING] robosuite_logs: To setup, run: python /dev/shm/tangzh_other_official/gap/third_party/robosuite/robosuite/scripts/setup_macros.py
+2026-12-17 00:57:28,341 [INFO] OpenGL.acceleratesupport: No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+2026-12-17 00:57:34,788 [INFO] gap.connector.sim: sim connector: env=libero key=libero suite=libero_object_all_variance task=0 render=False
+2026-12-17 00:57:35,157 [INFO] gap.runtime.tool_bundle_manager: [tool-bundle:curobo] booting
+2026-12-17 00:57:35,157 [INFO] gap_core.rpc.client: [tool-bundle:curobo] spawning: uv run --project /dev/shm/tangzh_other_official/open-robot-skills/tools/curobo -- python -m gap_core.rpc.server --bundle curobo
+2026-12-17 00:57:36,420 [INFO] gap.runtime.tool_bundle_manager: [tool-bundle:curobo] 11 tools registered
+2026-12-17 00:57:36,421 [INFO] gap.runtime.tool_bundle_manager: [tool-bundle:geometry] booting
+2026-12-17 00:57:36,421 [INFO] gap_core.rpc.client: [tool-bundle:geometry] spawning: uv run --project /dev/shm/tangzh_other_official/open-robot-skills/tools/geometry -- python -m gap_core.rpc.server --bundle geometry
+2026-12-17 00:57:36,877 [INFO] gap.runtime.tool_bundle_manager: [tool-bundle:geometry] 22 tools registered
+2026-12-17 00:57:36,877 [INFO] gap.runtime.tool_bundle_manager: [tool-bundle:grounding-dino] booting
+2026-12-17 00:57:36,877 [INFO] gap_core.rpc.client: [tool-bundle:grounding-dino] spawning: uv run --project /dev/shm/tangzh_other_official/open-robot-skills/tools/grounding-dino -- python -m gap_core.rpc.server --bundle grounding-dino
+2026-12-17 00:57:37,347 [INFO] gap.runtime.tool_bundle_manager: [tool-bundle:grounding-dino] 1 tools registered
+2026-12-17 00:57:37,347 [INFO] gap.runtime.tool_bundle_manager: [tool-bundle:sam3] booting
+2026-12-17 00:57:37,347 [INFO] gap_core.rpc.client: [tool-bundle:sam3] spawning: uv run --project /dev/shm/tangzh_other_official/open-robot-skills/tools/sam3 -- python -m gap_core.rpc.server --bundle sam3
+2026-12-17 00:57:37,816 [INFO] gap.runtime.tool_bundle_manager: [tool-bundle:sam3] 6 tools registered
+2026-12-17 00:57:37,816 [INFO] gap.runtime.tool_bundle_manager: [tool-bundle:vlm] booting
+2026-12-17 00:57:37,817 [INFO] gap_core.rpc.client: [tool-bundle:vlm] spawning: uv run --project /dev/shm/tangzh_other_official/open-robot-skills/tools/vlm -- python -m gap_core.rpc.server --bundle vlm
+2026-12-17 00:57:38,313 [INFO] gap.runtime.tool_bundle_manager: [tool-bundle:vlm] 2 tools registered
+2026-12-17 00:57:38,345 [INFO] gap.runtime.executor: --- Subgraph 'target_sg' ---
+2026-12-17 00:57:38,347 [INFO] gap.runtime.nodes: [target_sg.observe] invoking tool robot.get_observation
+2026-12-17 00:57:38,371 [INFO] gap.runtime.nodes: [target_sg.observe] tool robot.get_observation completed
+2026-12-17 00:57:38,976 [INFO] gap.runtime.nodes: [target_sg.perceive] running script scripts/target/perceive_dino_vlm.py
+2026-12-17 00:57:38,985 [INFO] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: perceiving-objects cache MISS key=0143993d75d7
+Loading weights:   0%|          | 0/1182 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 793/1182 [00:00<00:00, 7927.97it/s]Loading weights: 100%|██████████| 1182/1182 [00:00<00:00, 4503.80it/s]
+/dev/shm/tangzh_other_official/open-robot-skills/tools/grounding-dino/.venv/lib/python3.11/site-packages/transformers/models/grounding_dino/processing_grounding_dino.py:91: FutureWarning: The key `labels` is will return integer ids in `GroundingDinoProcessor.post_process_grounded_object_detection` output since v4.51.0. Use `text_labels` instead to retrieve string object names.
+  warnings.warn(self.message, FutureWarning)
+2026-12-17 00:57:59,835 [INFO] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: containment-NMS dropped 1 sub-region boxes (kept 7/8): 7<<3
+2026-12-17 00:58:02,591 [INFO] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: VLM tournament selected box 0 for 'blue and yellow alphabet soup can' from 7 detections
+/dev/shm/tangzh_other_official/open-robot-skills/tools/sam3/.venv/lib/python3.11/site-packages/sam3/model_builder.py:6: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+2026-12-17 00:58:31,476 [INFO] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: verify_pick('blue and yellow alphabet soup can'): answer=False text='NO. The can is primarily blue and orange with some yellow, but the label is not clearly readable as "alphabet soup" and the image is blurry.'
+2026-12-17 00:58:31,476 [WARNING] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: safe gate: exterior pick rejected by close-up verify for 'blue and yellow alphabet soup can' (object_description='') -> trying wrist fallback
+2026-12-17 00:58:31,851 [INFO] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: containment-NMS dropped 1 sub-region boxes (kept 11/12): 9<<8
+2026-12-17 00:58:34,883 [INFO] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: VLM tournament selected box 0 for 'blue and yellow alphabet soup can' from 8 detections
+2026-12-17 00:58:37,365 [INFO] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: verify_pick('blue and yellow alphabet soup can'): answer=False text='NO. The can is mostly gray with some blue and orange, not distinctly blue and yellow, and lacks visible alphabet soup branding.'
+2026-12-17 00:58:37,365 [INFO] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: safe gate: no verified pick; using conservative exterior fallback (1 result(s))
+2026-12-17 00:58:37,368 [INFO] gap.runtime.nodes: [target_sg.perceive] script completed with keys: ['found', 'cloud', 'mask', 'score']
+2026-12-17 00:58:37,379 [INFO] gap.runtime.nodes: [target_sg.filter_obb] invoking tool geometry.filter_and_compute_obb
+2026-12-17 00:58:42,901 [INFO] gap.runtime.nodes: [target_sg.filter_obb] tool geometry.filter_and_compute_obb completed
+2026-12-17 00:58:42,905 [INFO] gap.runtime.executor: --- Subgraph 'container_sg' ---
+2026-12-17 00:58:42,905 [INFO] gap.runtime.nodes: [container_sg.observe] invoking tool robot.get_observation
+2026-12-17 00:58:42,916 [INFO] gap.runtime.nodes: [container_sg.observe] tool robot.get_observation completed
+2026-12-17 00:58:43,558 [INFO] gap.runtime.nodes: [container_sg.perceive] running script scripts/container/perceive_dino_vlm.py
+2026-12-17 00:58:43,569 [INFO] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: perceiving-objects cache MISS key=49fdcd3d37d3
+2026-12-17 00:58:43,930 [INFO] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: containment-NMS dropped 1 sub-region boxes (kept 7/8): 7<<3
+2026-12-17 00:58:46,659 [INFO] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: VLM tournament selected box 3 for 'basket' from 7 detections
+2026-12-17 00:58:49,170 [INFO] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: verify_pick('basket'): answer=True text='YES\nIt is a woven, square-shaped container with a white fabric liner, typical of a basket used for storage or laundry.'
+2026-12-17 00:58:49,170 [INFO] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: safe gate: exterior pick verified for 'basket' -> exterior
+2026-12-17 00:58:50,348 [INFO] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: wrist-support intersection: 5246 points within 10mm
+2026-12-17 00:58:50,375 [INFO] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: wrist-support intersection: 5246 points within 10mm
+2026-12-17 00:58:50,404 [INFO] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: wrist-support: fusing wrist view 'robot0_eye_in_hand' (5246/12855 points after intersect filter, score=0.416)
+2026-12-17 00:58:50,411 [INFO] gap_skills.skills.perceiving-objects.scripts.perceive_dino_vlm: Multiview intersection: 5246 points within 10mm (views have 14659 and 5246 points)
+2026-12-17 00:58:50,413 [INFO] gap.runtime.nodes: [container_sg.perceive] script completed with keys: ['found', 'cloud', 'mask', 'score']
+2026-12-17 00:58:50,447 [INFO] gap.runtime.nodes: [container_sg.filter_obb] invoking tool geometry.filter_and_compute_obb
+2026-12-17 00:58:50,710 [INFO] gap.runtime.nodes: [container_sg.filter_obb] tool geometry.filter_and_compute_obb completed
+2026-12-17 00:58:50,715 [INFO] gap.runtime.executor: --- Subgraph 'grasp_sg' ---
+2026-12-17 00:58:50,715 [INFO] gap.runtime.nodes: [grasp_sg.open] invoking tool robot.open_gripper
+2026-12-17 00:58:51,429 [INFO] gap.connector.core: robot.open_gripper arm=0 settle=40 -> position=0.9987
+2026-12-17 00:58:51,429 [INFO] gap.runtime.nodes: [grasp_sg.open] tool robot.open_gripper completed
+2026-12-17 00:58:51,432 [INFO] gap.runtime.nodes: [grasp_sg.compute_grasp] invoking tool geometry.top_down_grasp_candidates
+2026-12-17 00:58:51,433 [INFO] gap.runtime.nodes: [grasp_sg.compute_grasp] tool geometry.top_down_grasp_candidates completed
+2026-12-17 00:58:51,438 [INFO] gap.runtime.nodes: [grasp_sg.compute_align] running script scripts/grasp/compute_align_pose.py
+2026-12-17 00:58:51,439 [INFO] gap.runtime.nodes: [grasp_sg.compute_align] script completed with keys: ['align_pose']
+2026-12-17 00:58:51,442 [INFO] gap.runtime.nodes: [grasp_sg.rotate_align] running script scripts/grasp/move_linear.py
+2026-12-17 00:58:51,447 [INFO] gap.connector.core: Connector.ik: using cuRobo backend (default; arm_dof=7)
+Warp DeprecationWarning: warp.config.quiet is deprecated; use warp.config.log_level = warp.LOG_WARNING to suppress the init banner.
+Warp DeprecationWarning: warp.config.verbose is deprecated; use warp.config.log_level = warp.LOG_DEBUG instead.
+2026-12-17 00:58:58,554 [INFO] curobo: CuRobo kernel backend: 'cuda_core'
+2026-12-17 00:58:58,555 [INFO] curobo: cuda.core backend initialized: sm_120
+2026-12-17 00:58:58,556 [INFO] curobo: Compiling kernel: curobo::kinematics::kinematics_fused_kernel<false, 13>
+2026-12-17 00:58:59,148 [INFO] curobo: Successfully compiled kernel: curobo::kinematics::kinematics_fused_kernel<false, 13>
+2026-12-17 00:58:59,215 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,216 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,217 [INFO] curobo: Initialized 3 costs for robot rollout
+2026-12-17 00:58:59,222 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,224 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,224 [INFO] curobo: Initialized 3 costs for robot rollout
+2026-12-17 00:58:59,229 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,230 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,231 [INFO] curobo: Initialized 1 costs for robot rollout
+2026-12-17 00:58:59,231 [INFO] curobo: Initialized 1 costs for robot rollout
+2026-12-17 00:58:59,236 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,237 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,237 [INFO] curobo: Initialized 1 costs for robot rollout
+2026-12-17 00:58:59,237 [INFO] curobo: Initialized 1 costs for robot rollout
+2026-12-17 00:58:59,243 [INFO] curobo: Updating state_seq buffer reference (created new tensor)
+2026-12-17 00:58:59,244 [INFO] curobo: Updating state_seq buffer reference (created new tensor)
+2026-12-17 00:58:59,253 [INFO] curobo: Seed IK Solver initialized for robot with 7 DOF
+2026-12-17 00:58:59,253 [INFO] curobo: Controlled links: ['panda_hand']
+2026-12-17 00:58:59,270 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,272 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,273 [INFO] curobo: Initialized 3 costs for robot rollout
+2026-12-17 00:58:59,283 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,285 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,286 [INFO] curobo: Initialized 3 costs for robot rollout
+2026-12-17 00:58:59,296 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,298 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,298 [INFO] curobo: Initialized 1 costs for robot rollout
+2026-12-17 00:58:59,299 [INFO] curobo: Initialized 1 costs for robot rollout
+2026-12-17 00:58:59,306 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,308 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,308 [INFO] curobo: Initialized 1 costs for robot rollout
+2026-12-17 00:58:59,309 [INFO] curobo: Initialized 1 costs for robot rollout
+2026-12-17 00:58:59,310 [INFO] curobo: Updating state_seq buffer reference (created new tensor)
+2026-12-17 00:58:59,311 [INFO] curobo: Updating state_seq buffer reference (created new tensor)
+2026-12-17 00:58:59,321 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,323 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,324 [INFO] curobo: Initialized 3 costs for robot rollout
+2026-12-17 00:58:59,329 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,330 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,331 [INFO] curobo: Initialized 3 costs for robot rollout
+2026-12-17 00:58:59,336 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,337 [INFO] curobo: Initialized 2 costs for robot rollout
+2026-12-17 00:58:59,338 [INFO] curobo: Initialized 3 costs for robot rollout
+2026-12-17 00:58:59,347 [INFO] curobo: Setting batch size to 1
+2026-12-17 00:58:59,352 [INFO] curobo: Setting batch size to 32
+2026-12-17 00:58:59,358 [INFO] curobo: Recording CUDA Graph for _compute_pose_error_and_jacobian
+2026-12-17 00:58:59,565 [INFO] curobo: Compiling kernel: curobo::kinematics::kinematics_fused_jacobian_kernel<false, 13>
+2026-12-17 00:59:00,214 [INFO] curobo: Successfully compiled kernel: curobo::kinematics::kinematics_fused_jacobian_kernel<false, 13>
+2026-12-17 00:59:03,668 [INFO] curobo: Compiling kernel: curobo::kinematics::kinematics_fused_backward_unified_kernel<float, float, 16, true, false>
+2026-12-17 00:59:04,023 [INFO] curobo: Successfully compiled kernel: curobo::kinematics::kinematics_fused_backward_unified_kernel<float, float, 16, true, false>
+2026-12-17 00:59:04,058 [INFO] curobo: Recording CUDA Graph for _levenberg_marquardt_step_inner_iterations_impl
+2026-12-17 00:59:34,903 [INFO] curobo: exploration_idx.shape != (num_problems, n_linesearch): torch.Size([1, 4]) != (32, 4)
+2026-12-17 00:59:34,903 [INFO] curobo: selected_idx.shape != (num_problems, n_linesearch): torch.Size([1, 4]) != (32, 4)
+2026-12-17 00:59:34,903 [INFO] curobo: exploration_idx.shape != (num_problems, n_linesearch): torch.Size([1, 4]) != (32, 4)
+2026-12-17 00:59:34,903 [INFO] curobo: selected_idx.shape != (num_problems, n_linesearch): torch.Size([1, 4]) != (32, 4)
+2026-12-17 00:59:34,903 [INFO] curobo: Updating state_seq buffer reference (created new tensor)
+2026-12-17 00:59:34,905 [INFO] curobo: Updating state_seq buffer reference (created new tensor)
+2026-12-17 00:59:34,906 [INFO] curobo: Updating state_seq buffer reference (created new tensor)
+2026-12-17 00:59:34,908 [INFO] curobo: Recording CUDA Graph for _compute_metrics_from_action_impl
+2026-12-17 00:59:35,177 [INFO] curobo: Updating state_seq buffer reference (created new tensor)
+2026-12-17 00:59:35,392 [INFO] curobo: Compiling kernel: curobo::geometry::self_collision::self_collision_max_distance_kernel<false>
+2026-12-17 00:59:35,667 [INFO] curobo: Successfully compiled kernel: curobo::geometry::self_collision::self_collision_max_distance_kernel<false>
+2026-12-17 00:59:36,008 [INFO] curobo: exploration_idx.shape != (num_problems, n_linesearch): torch.Size([1, 4]) != (4, 4)
+2026-12-17 00:59:36,008 [INFO] curobo: selected_idx.shape != (num_problems, n_linesearch): torch.Size([1, 4]) != (4, 4)
+2026-12-17 00:59:36,008 [INFO] curobo: exploration_idx.shape != (num_problems, n_linesearch): torch.Size([1, 4]) != (4, 4)
+2026-12-17 00:59:36,008 [INFO] curobo: selected_idx.shape != (num_problems, n_linesearch): torch.Size([1, 4]) != (4, 4)
+2026-12-17 00:59:36,008 [INFO] curobo: Updating state_seq buffer reference (created new tensor)
+2026-12-17 00:59:36,010 [INFO] curobo: Updating state_seq buffer reference (created new tensor)
+2026-12-17 00:59:36,011 [INFO] curobo: Updating state_seq buffer reference (created new tensor)
+2026-12-17 00:59:36,012 [INFO] curobo: Updating state_seq buffer reference (created new tensor)
+2026-12-17 00:59:36,014 [INFO] curobo: Compiling kernel: curobo::trajectory::bspline::interpolate_bspline_kernel<float, 3, (curobo::trajectory::bspline::BasisBackend)2>
+2026-12-17 00:59:36,197 [INFO] curobo: Successfully compiled kernel: curobo::trajectory::bspline::interpolate_bspline_kernel<float, 3, (curobo::trajectory::bspline::BasisBackend)2>
+2026-12-17 00:59:36,534 [INFO] curobo: Compiling kernel: curobo::trajectory::bspline::bspline_backward_kernel<3, float, (curobo::trajectory::bspline::BasisBackend)2>
+2026-12-17 00:59:36,748 [INFO] curobo: Successfully compiled kernel: curobo::trajectory::bspline::bspline_backward_kernel<3, float, (curobo::trajectory::bspline::BasisBackend)2>
+2026-12-17 00:59:36,751 [INFO] curobo: Compiling kernel: curobo::optimization::line_search::kernel_line_search<float, 4>
+2026-12-17 00:59:36,901 [INFO] curobo: Successfully compiled kernel: curobo::optimization::line_search::kernel_line_search<float, 4>
+2026-12-17 00:59:36,902 [INFO] curobo: Running optimizer 1/1: LBFGSOpt
+2026-12-17 00:59:36,902 [INFO] curobo: Recording CUDA Graph for _opt_iters
+2026-12-17 00:59:37,143 [INFO] curobo: Compiling kernel: curobo::optimization::kernel_lbfgs_step_shared_memory<float, false, 27>
+2026-12-17 00:59:37,383 [INFO] curobo: Successfully compiled kernel: curobo::optimization::kernel_lbfgs_step_shared_memory<float, false, 27>
+2026-12-17 00:59:38,061 [INFO] curobo: Recording CUDA Graph for _compute_metrics_from_action_impl
+2026-12-17 00:59:38,264 [INFO] curobo: Updating state_seq buffer reference (created new tensor)
+2026-12-17 00:59:38,344 [INFO] curobo: Compiling kernel: curobo::trajectory::bspline::interpolate_bspline_single_dt_kernel<float, 3, (curobo::trajectory::bspline::BasisBackend)2>
+2026-12-17 00:59:38,558 [INFO] curobo: Successfully compiled kernel: curobo::trajectory::bspline::interpolate_bspline_single_dt_kernel<float, 3, (curobo::trajectory::bspline::BasisBackend)2>
+2026-12-17 00:59:38,561 [INFO] curobo: Recording CUDA Graph for _compute_metrics_from_state_impl
+2026-12-17 00:59:38,838 [INFO] curobo: Running optimizer 1/1: LBFGSOpt
+2026-12-17 00:59:38,873 [INFO] gap_skills.tools.curobo._curobo_impl: [TIMING] v0.8 plan_directed_linear axes=['X', 'Y', 'Z'] mode=PROJECT_TO_TARGET orient=TARGET_AT_END plan_ms=39526.0 t=1797440378.873
+2026-12-17 00:59:40,647 [INFO] gap.connector.core: robot.execute_trajectory streamed 41 waypoints (subsample ignored)
+2026-12-17 00:59:40,682 [INFO] gap.runtime.nodes: [grasp_sg.rotate_align] script completed with keys: ['reached_pose']
+2026-12-17 00:59:40,685 [INFO] gap.runtime.nodes: [grasp_sg.descend] running script scripts/grasp/move_linear.py
+2026-12-17 00:59:40,726 [INFO] curobo: Running optimizer 1/1: LBFGSOpt
+2026-12-17 00:59:40,746 [INFO] curobo: Running optimizer 1/1: LBFGSOpt
+2026-12-17 00:59:40,767 [INFO] gap_skills.tools.curobo._curobo_impl: [TIMING] v0.8 plan_directed_linear axes=['X', 'Y', 'Z'] mode=PROJECT_TO_TARGET orient=TARGET_AT_END plan_ms=59.1 t=1797440380.768
+2026-12-17 00:59:41,623 [INFO] gap.connector.core: robot.execute_trajectory streamed 21 waypoints (subsample ignored)
+2026-12-17 00:59:41,654 [INFO] gap.runtime.nodes: [grasp_sg.descend] script completed with keys: ['reached_pose']
+2026-12-17 00:59:41,657 [INFO] gap.runtime.nodes: [grasp_sg.close] invoking tool robot.close_gripper
+2026-12-17 00:59:42,723 [INFO] gap.connector.core: robot.close_gripper arm=0 settle=60 -> position=0.7739
+2026-12-17 00:59:42,724 [INFO] gap.runtime.nodes: [grasp_sg.close] tool robot.close_gripper completed
+2026-12-17 00:59:42,752 [INFO] gap.runtime.executor: --- Subgraph 'transport_sg' ---
+2026-12-17 00:59:42,753 [INFO] gap.runtime.nodes: [transport_sg.compute_drop] running script scripts/transport/compute_drop_pose.py
+2026-12-17 00:59:42,763 [INFO] gap.runtime.nodes: [transport_sg.compute_drop] script completed with keys: ['drop_position', 'drop_pose', 'approach_pose']
+2026-12-17 00:59:42,766 [INFO] gap.runtime.nodes: [transport_sg.move_above] running script scripts/transport/waypoint_move.py
+2026-12-17 00:59:43,107 [INFO] curobo: Running optimizer 1/1: LBFGSOpt
+2026-12-17 00:59:43,128 [INFO] curobo: Running optimizer 1/1: LBFGSOpt
+2026-12-17 00:59:43,151 [INFO] gap_skills.tools.curobo._curobo_impl: [TIMING] v0.8 plan_directed_linear axes=['X', 'Y', 'Z'] mode=PROJECT_TO_TARGET orient=TARGET_AT_END plan_ms=64.9 t=1797440383.152
+2026-12-17 00:59:45,017 [INFO] gap.connector.core: robot.execute_trajectory streamed 41 waypoints (subsample ignored)
+2026-12-17 00:59:45,090 [INFO] curobo: Running optimizer 1/1: LBFGSOpt
+2026-12-17 00:59:45,112 [INFO] curobo: Running optimizer 1/1: LBFGSOpt
+2026-12-17 00:59:45,137 [INFO] gap_skills.tools.curobo._curobo_impl: [TIMING] v0.8 plan_directed_linear axes=['X', 'Y', 'Z'] mode=PROJECT_TO_TARGET orient=TARGET_AT_END plan_ms=66.4 t=1797440385.137
+2026-12-17 00:59:47,391 [INFO] gap.connector.core: robot.execute_trajectory streamed 41 waypoints (subsample ignored)
+2026-12-17 00:59:47,418 [INFO] gap.runtime.nodes: [transport_sg.move_above] script completed with keys: ['done']
+2026-12-17 00:59:47,422 [INFO] gap.runtime.nodes: [transport_sg.release] running script scripts/transport/descend_release.py
+2026-12-17 00:59:47,464 [INFO] curobo: Running optimizer 1/1: LBFGSOpt
+2026-12-17 00:59:47,484 [INFO] curobo: Running optimizer 1/1: LBFGSOpt
+2026-12-17 00:59:47,508 [INFO] gap_skills.tools.curobo._curobo_impl: [TIMING] v0.8 plan_directed_linear axes=['X', 'Y', 'Z'] mode=PROJECT_TO_TARGET orient=TARGET_AT_END plan_ms=63.1 t=1797440387.509
+2026-12-17 00:59:48,592 [INFO] gap.connector.core: robot.execute_trajectory streamed 21 waypoints (subsample ignored)
+2026-12-17 00:59:49,467 [INFO] gap.connector.core: robot.open_gripper arm=0 settle=60 -> position=0.9964
+2026-12-17 00:59:52,142 [INFO] gap.runtime.nodes: [transport_sg.release] script completed with keys: ['drop_position']
+2026-12-17 00:59:52,149 [INFO] gap.runtime.executor: DAG trace written to /dev/shm/tangzh_other_official/gap_trace_sam3
+2026-12-17 00:59:52,149 [INFO] gap.runtime.executor: Workflow terminated at end node 'done' (success)
+2026-12-17 00:59:52,150 [INFO] gap.runtime.tool_bundle_manager: ToolBundleManager: shutting down 5 tool bundles
+[plan_directed_linear] Creating MotionPlanner (v0.8, no collision) for franka.yml
+[plan_directed_linear] MotionPlanner ready (tool_frames=['panda_hand'])
+[plan_directed_linear] v0.8 | axes=['X', 'Y', 'Z'] orient=TARGET_AT_END hvw=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0] goal_pos=[0.6017000079154968, 0.2574000060558319, 0.32760000228881836] fk_pos=[0.4569999873638153, -0.0, 0.35760000348091125]
+[plan_directed_linear] v0.8 success=True status=N/A
+[plan_directed_linear] v0.8 trajectory shape: (41, 7)
+[plan_directed_linear] Reusing cached MotionPlanner for franka.yml
+[plan_directed_linear] v0.8 | axes=['X', 'Y', 'Z'] orient=TARGET_AT_END hvw=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0] goal_pos=[0.6017000079154968, 0.2574000060558319, 0.13760000467300415] fk_pos=[0.6014000177383423, 0.2556999921798706, 0.3278999924659729]
+[plan_directed_linear] v0.8 success=True status=N/A
+[plan_directed_linear] v0.8 trajectory shape: (21, 7)
+[plan_directed_linear] Reusing cached MotionPlanner for franka.yml
+[plan_directed_linear] v0.8 | axes=['X', 'Y', 'Z'] orient=TARGET_AT_END hvw=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0] goal_pos=[0.602400004863739, 0.25870001316070557, 0.44999998807907104] fk_pos=[0.602400004863739, 0.2587999999523163, 0.1412999927997589]
+[plan_directed_linear] v0.8 success=True status=N/A
+[plan_directed_linear] v0.8 trajectory shape: (41, 7)
+[plan_directed_linear] Reusing cached MotionPlanner for franka.yml
+[plan_directed_linear] v0.8 | axes=['X', 'Y', 'Z'] orient=TARGET_AT_END hvw=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0] goal_pos=[0.7167999744415283, -0.2282000035047531, 0.44999998807907104] fk_pos=[0.6031000018119812, 0.2587999999523163, 0.44690001010894775]
+[plan_directed_linear] v0.8 success=True status=N/A
+[plan_directed_linear] v0.8 trajectory shape: (41, 7)
+[plan_directed_linear] Reusing cached MotionPlanner for franka.yml
+[plan_directed_linear] v0.8 | axes=['X', 'Y', 'Z'] orient=TARGET_AT_END hvw=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0] goal_pos=[0.7167999744415283, -0.2282000035047531, 0.28839999437332153] fk_pos=[0.717199981212616, -0.22630000114440918, 0.44929999113082886]
+[plan_directed_linear] v0.8 success=True status=N/A
+[plan_directed_linear] v0.8 trajectory shape: (21, 7)
+SUCCESS (exit=success, 140.5s)
+reward: 1.0000  success=True
+sim wallclock: 140.48 s
+physical execution: 158.90 s  (control: 31.50 s @ 20.0 Hz × 630 steps; compute: 127.40 s)
+trace: /dev/shm/tangzh_other_official/gap_trace_sam3
+checkpoint: CheckpointResult(name='target_held', subgraph='grasp_sg', passed=True, eval_error=None, diagnostics={'resolved_body': 'alphabet_soup', 'contacts': ['gripper0_finger_joint1_tip', 'gripper0_finger_joint2_tip'], 'held_body': 'alphabet_soup', 'gripper_open_fraction': 0.7738804834340745, 'body_z': 0.038497957321046036}, eval_time_s=0.00015415390953421593)

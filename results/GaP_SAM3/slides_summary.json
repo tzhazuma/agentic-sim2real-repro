@@ -1,0 +1,57 @@
+{
+  "status": "success",
+  "headline": "下载到官方同哈希 SAM3 权重并本地加载，GaP quickstart 全程跑通，reward 1.0",
+  "steps": [
+    "验证 AEmotionStudio/1038lab 镜像与 ModelScope facebook/sam3 文件清单，选定 ModelScope sam3.pt（3.45GB，公开非 gated）",
+    "50MB/s 下载 63s 到 /dev/shm/tangzh_sam3_hf，sha256 9999e234...8c9e 与官方 sam3.pt 一致",
+    "备份并 patch sam3/model_builder.py 与 tools/sam3/tools.py：download_ckpt_from_hf 返回本地路径、_load_checkpoint 支持 safetensors、weights_cached 识别本地权重",
+    "GPU3 冒烟加载 SAM3 成功：19.8s，860.06M 参数，无 missing keys",
+    "gap run examples/libero_quickstart/graph：DINO(7框)+VLM+SAM3 segment_box(3次)+cuRobo，140.5s，reward 1.0000 success=True",
+    "gap run graph_planner：validate-only 0 errors/1 warning；真实运行感知缓存命中，卡在 grasp_sg.plan（CuRobo 0/8 候选可达性，非感知）"
+  ],
+  "notes": [
+    "SAM3 用 1038lab/AEmotionStudio/ModelScope 的官方 sam3.pt，避免 gated 403；.pt 哈希与 ModelScope facebook/sam3 的 sam3.pt 文件完全一致",
+    "首次 SAM3 段（target_sg.perceive）含模型加载约 29s，第二次 container_sg.perceive 复用已加载模型仅约 6.5s",
+    "SAM3 segment_box 返回 3 个候选 mask，选中 score 0.980（目标罐 2049 像素 / 罐云 2049 点）与 0.969（篮子 14659 像素 / 19905 点）",
+    "graph_planner 真实运行的失败点是 CuRobo 抓取可达性规划，非感知；DINO+VLM+SAM3 已通过并写入缓存",
+    "全程不改动已有 8000 VLM 服务（PID 3290785），仅使用 GPU3"
+  ],
+  "metrics": [
+    [
+      "1.0000",
+      "quickstart reward",
+      "green",
+      "libero_object_all_variance/0，success=True，140.5s"
+    ],
+    [
+      "9999e234",
+      "sam3.pt sha256 前缀",
+      "green",
+      "3.45GB，与官方 ModelScope facebook/sam3 sam3.pt 哈希一致"
+    ],
+    [
+      "19.8s",
+      "SAM3 本地加载耗时",
+      "blue",
+      "GPU3，860.06M 参数，无 missing keys"
+    ],
+    [
+      "0.980 / 0.969",
+      "SAM3 mask score",
+      "purple",
+      "目标罐 2049 像素；篮子 14659 像素（3 个候选 mask）"
+    ],
+    [
+      "0/8",
+      "graph_planner 抓取候选",
+      "orange",
+      "grasp_sg.plan CuRobo 可达性失败；感知已通过（缓存命中）"
+    ]
+  ],
+  "result_lines": [
+    "SAM3 权重来源：ModelScope facebook/sam3 的 sam3.pt（3450062241 字节，sha256 9999e234...8c9e），与 1038lab/sam3 镜像同哈希；AEmotionStudio/sam3 的 safetensors 也已确认可用。",
+    "通过 patch model_builder.py（download_ckpt_from_hf 返回本地 GAP_SAM3_CKPT，_load_checkpoint 增加 safetensors 分支）与 tools.py（weights_cached 本地检测）让 GaP 直接加载本地权重。",
+    "真实 gap run examples/libero_quickstart/graph 在 GPU3 上 SUCCESS：reward=1.0000，success=True，140.5s；SAM3 segment_box 给出 0.980/0.969 的 mask，后续抓取放置完成并满足 target_held 检查点。",
+    "graph_planner 真实运行 reward=0，失败在 grasp_sg.plan（0/8 抓取候选 CuRobo 不可达），属于抓取规划问题而非 SAM3 感知问题。"
+  ]
+}

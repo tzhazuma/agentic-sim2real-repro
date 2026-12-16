@@ -1,0 +1,40 @@
+{
+  "project": "RUABench (RLinf/RUABench) Isaac Sim 5.1.0 / Isaac Lab v2.3.2 环境安装",
+  "date": "2026-12-17",
+  "host": "10.19.138.149, /data/tangzh/ruabench/venv-isaac",
+  "env": {
+    "python": "3.11.18",
+    "isaacsim": "5.1.0.0",
+    "isaaclab": "0.54.2 (git v2.3.2, 37ddf62)",
+    "torch": "2.7.0+cu128",
+    "ruabench-robotics": "0.2.0 (editable /data/tangzh/ruabench_src)",
+    "huggingface_hub": "0.36.2"
+  },
+  "installation": {
+    "step1": "DONE (STEP1_DONE), isaacsim[all,extscache]==5.1.0 + torch 2.7.0+cu128",
+    "step2": "DONE (STEP2_DONE), ISAACLAB_RC=0, RUABENCH_RC=0, HFHUB_RC=0, ruabench list 65 tasks",
+    "step2_duration": "03:01 -> 03:14 CST (~13 min)，主要耗时 uv 安装 isaaclab_rl 依赖（imageio-ffmpeg 64.8MB 下载慢）"
+  },
+  "checks": {
+    "ruabench_list": {"ok": true, "tasks": 65},
+    "check_config": {
+      "ok": false,
+      "command": "python -m ruabench run --task C-TR-01 --check-config",
+      "error": "[Errno 2] No such file or directory: '/data/tangzh/ruabench_src/assets/objects/items/computer_mouse/robodojo_00006/parameters.yaml'",
+      "cause": "assets/ 未下载；官方要求 huggingface-cli download RLinf/assets --repo-type dataset"
+    },
+    "assets": {
+      "assets_dir_exists": false,
+      "hf_rlinf_assets": "401 gated (此前证据)",
+      "hf_rlinf_ruabench": "401 gated (此前证据)",
+      "hf_connect_now": "HTTP 000，149 当前无法直连 huggingface.co",
+      "snapshot_download": "LocalEntryNotFoundError"
+    },
+    "cpu_test": {
+      "command": "pytest tests/unit/test_architecture_ratchet.py -q",
+      "result": "19 passed, 1 warning in 12.76s"
+    },
+    "end_to_end": "未执行，资产缺失且 HF gated，无伪造成功率"
+  },
+  "cleanup": "step2 进程自然结束，残留进程数 0；未启动其他服务"
+}

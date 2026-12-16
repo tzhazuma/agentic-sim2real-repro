@@ -32,18 +32,18 @@ def slide_cover():
     add_text(s, 0.82, 3.55, 10.5, 0.7, '9 篇前沿论文 + RUABench：实验、复现与实时具身测评', size=18, color=RGBColor(0xD7, 0xE3, 0xF0))
     add_pill(s, 0.82, 4.55, 4.65, 0.42, 'Baseline  RoMA · arXiv:2611.41797', color=COL['teal'], fill=RGBColor(0x12, 0x3A, 0x40), size=11)
     add_pill(s, 5.62, 4.55, 4.5, 0.42, '5090 服务器 · WSL gh · 并行子智能体', color=RGBColor(0xFF, 0xD1, 0xA8), fill=RGBColor(0x3A, 0x2A, 0x22), size=11)
-    add_text(s, 0.82, 5.55, 9.5, 0.4, '2026-12-16  ·  数据来源：小红书 8 篇笔记 + arXiv / 项目主页核实', size=11, color=RGBColor(0x9F, 0xB0, 0xC7))
+    add_text(s, 0.82, 5.55, 9.5, 0.4, '2026-12-17  ·  数据来源：小红书 8 篇笔记 + arXiv / 项目主页核实', size=11, color=RGBColor(0x9F, 0xB0, 0xC7))
     add_text(s, 0.82, 6.25, 11.5, 0.35, REPO_URL, size=11, color=COL['teal'])
 
 
 # ---------------- 2. Overview ----------------
 def slide_overview():
-    s = add_base(prs, '本次工作总览：从论文阅读到可核对结果', '8 篇小红书笔记 → 9 篇核心论文 + RUABench → 9 份中文翻译 → 多条复现线 → 1 套 PPT（33 页）', next_page())
+    s = add_base(prs, '本次工作总览：从论文阅读到可核对结果', '8 篇小红书笔记 → 9 篇核心论文 + RUABench → 9 份中文翻译 → 多条复现线 → 1 套 PPT（37 页）', next_page())
     items = [
         ('01', '论文阅读与核实', '读取 8 篇小红书笔记，定位并核实 9 篇论文 + RUABench 的 arXiv/项目页/开源状态', COL['teal'], COL['teal_l']),
         ('02', '中文全文翻译', '9 篇论文逐节翻译为中文 Markdown，保存到 Downloads\\论文中文翻译（附原始 PDF）', COL['purple'], COL['purple_l']),
         ('03', '仿真复现', 'SPAR 官方评测；RoMA/RoboExpand mini 机制复现；SimEX/R2W2R 与实时具身原型', COL['orange'], COL['orange_l']),
-        ('04', '改进尝试 + PPT', '验证器/机制消融、Offline vs RealTime 实测；汇总为 33 页 PPT 与 GitHub 仓库', COL['green'], COL['green_l']),
+        ('04', '改进尝试 + PPT', '验证器/机制消融、Offline vs RealTime 实测；汇总为 37 页 PPT 与 GitHub 仓库', COL['green'], COL['green_l']),
     ]
     for i, (num, title, body, accent, fillc) in enumerate(items):
         x = 0.55 + (i % 2) * 6.25

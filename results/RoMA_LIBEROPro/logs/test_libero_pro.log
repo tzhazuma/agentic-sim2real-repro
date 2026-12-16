@@ -1,0 +1,19 @@
+test_command_grammar_and_canonical_formatting (tests.test_libero_pro.LiberoProProtocolTests.test_command_grammar_and_canonical_formatting) ... ok
+test_manifest_generation_and_summary_cli (tests.test_libero_pro.LiberoProProtocolTests.test_manifest_generation_and_summary_cli) ... ok
+test_reply_validation_nodone_and_think_extraction (tests.test_libero_pro.LiberoProProtocolTests.test_reply_validation_nodone_and_think_extraction) ... ok
+test_system_prompt_variants_and_floor_substitution (tests.test_libero_pro.LiberoProProtocolTests.test_system_prompt_variants_and_floor_substitution) ... ok
+test_turn_prompt_c1_omits_empty_blocks (tests.test_libero_pro.LiberoProProtocolTests.test_turn_prompt_c1_omits_empty_blocks) ... ok
+test_concurrent_eval_with_capacity_wait_resume_and_top_k (tests.test_libero_pro.LiberoProServerAndConcurrentEvalTests.test_concurrent_eval_with_capacity_wait_resume_and_top_k) ... [1/6 0s] success turns=1 libero_spatial_swap/task_0.bddl seed=1
+[2/6 0s] success turns=1 libero_spatial_swap/task_0.bddl seed=2
+[3/6 0s] success turns=1 libero_goal_swap/task_0.bddl seed=1
+[4/6 0s] turn_budget turns=2 libero_object_task/task_1.bddl seed=1
+[5/6 1s] success turns=1 libero_object_swap/task_0.bddl seed=1
+[6/6 1s] turn_budget turns=2 libero_spatial_task/task_1.bddl seed=1
+ok
+test_rejected_reply_does_not_burn_valid_turn_budget (tests.test_libero_pro.LiberoProServerAndConcurrentEvalTests.test_rejected_reply_does_not_burn_valid_turn_budget) ... ok
+test_server_capacity_429_keepalive_and_world_reuse (tests.test_libero_pro.LiberoProServerAndConcurrentEvalTests.test_server_capacity_429_keepalive_and_world_reuse) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.289s
+
+OK
