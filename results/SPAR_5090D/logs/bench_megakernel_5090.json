@@ -1,0 +1,569 @@
+{
+  "tag": "megakernel_5090",
+  "mode": "endpoint",
+  "model": "spar-9b",
+  "base_url": "http://127.0.0.1:18400/v1",
+  "tp": 1,
+  "quantization": "none",
+  "kv_cache_dtype": "auto",
+  "mamba_cache_mode": "align",
+  "speculative_config": "",
+  "prefill_schema_prefix": true,
+  "img_scale": 1.0,
+  "n_calls": 12,
+  "turn1_cold_ms_mean": 338.39,
+  "turn2_plus_warm_ms_mean": 336.24,
+  "turn2_plus_warm_ms_p50": 337.63,
+  "overall_ms_mean": 336.6,
+  "json_valid_pct": 100.0,
+  "by_source": {
+    "libero": {
+      "turn1_ms_mean": 280.38,
+      "warm_turns_ms_mean": 307.54,
+      "warm_turns_ms_p50": 305.82,
+      "avg_completion_tokens": 54.0,
+      "json_valid_pct": 100.0
+    },
+    "robodojo": {
+      "turn1_ms_mean": 396.4,
+      "warm_turns_ms_mean": 364.95,
+      "warm_turns_ms_p50": 366.32,
+      "avg_completion_tokens": 111.7,
+      "json_valid_pct": 100.0
+    }
+  },
+  "accuracy": {
+    "parse_rate": 1.0,
+    "json_valid_pct": 100.0
+  },
+  "records": [
+    {
+      "source": "libero",
+      "turn": 0,
+      "total_ms": 280.3806369192898,
+      "prep_ms": 15.58298896998167,
+      "ttft_ms": 224.46041833609343,
+      "decode_ms": 55.9202185831964,
+      "prompt_tokens": 1016,
+      "cached_tokens": 0,
+      "completion_tokens": 57,
+      "parse_ok": true,
+      "action": {
+        "arm": {
+          "x": 3.2,
+          "y": 0.7,
+          "z": -0.7,
+          "roll": -0.01,
+          "pitch": -0.03,
+          "yaw": 0.0
+        },
+        "gripper": {
+          "width": 0.0
+        }
+      },
+      "action_vec": [
+        -0.03,
+        -0.01,
+        3.2,
+        0.7,
+        0.0,
+        -0.7,
+        0.0
+      ],
+      "raw_text": "```json\n{\"arm\": {\"x\": 3.2, \"y\": 0.7, \"z\": -0.7, \"roll\": -0.01, \"pitch\": -0.03, \"yaw\": 0}, \"gripper\": {\"width\": 0}}\n```"
+    },
+    {
+      "source": "libero",
+      "turn": 1,
+      "total_ms": 305.815014988184,
+      "prep_ms": 17.52663590013981,
+      "ttft_ms": 233.90242271125317,
+      "decode_ms": 71.91259227693081,
+      "prompt_tokens": 1699,
+      "cached_tokens": 0,
+      "completion_tokens": 57,
+      "parse_ok": true,
+      "action": {
+        "arm": {
+          "x": 6.5,
+          "y": 3.5,
+          "z": -1.7,
+          "roll": -0.02,
+          "pitch": -0.03,
+          "yaw": 0.0
+        },
+        "gripper": {
+          "width": 0.0
+        }
+      },
+      "action_vec": [
+        -0.03,
+        -0.02,
+        6.5,
+        3.5,
+        0.0,
+        -1.7,
+        0.0
+      ],
+      "raw_text": "```json\n{\"arm\": {\"x\": 6.5, \"y\": 3.5, \"z\": -1.7, \"roll\": -0.02, \"pitch\": -0.03, \"yaw\": 0}, \"gripper\": {\"width\": 0}}\n```"
+    },
+    {
+      "source": "libero",
+      "turn": 2,
+      "total_ms": 303.17706707865,
+      "prep_ms": 18.290757201611996,
+      "ttft_ms": 239.06171089038253,
+      "decode_ms": 64.11535618826747,
+      "prompt_tokens": 2382,
+      "cached_tokens": 0,
+      "completion_tokens": 54,
+      "parse_ok": true,
+      "action": {
+        "arm": {
+          "x": 5.7,
+          "y": 3.7,
+          "z": -2.4,
+          "roll": 0.0,
+          "pitch": -0.01,
+          "yaw": 0.0
+        },
+        "gripper": {
+          "width": 0.0
+        }
+      },
+      "action_vec": [
+        -0.01,
+        0.0,
+        5.7,
+        3.7,
+        0.0,
+        -2.4,
+        0.0
+      ],
+      "raw_text": "```json\n{\"arm\": {\"x\": 5.7, \"y\": 3.7, \"z\": -2.4, \"roll\": 0, \"pitch\": -0.01, \"yaw\": 0}, \"gripper\": {\"width\": 0}}\n```"
+    },
+    {
+      "source": "libero",
+      "turn": 3,
+      "total_ms": 294.27094710990787,
+      "prep_ms": 18.269873224198818,
+      "ttft_ms": 239.68809004873037,
+      "decode_ms": 54.58285706117749,
+      "prompt_tokens": 3062,
+      "cached_tokens": 0,
+      "completion_tokens": 51,
+      "parse_ok": true,
+      "action": {
+        "arm": {
+          "x": 4.7,
+          "y": 3.2,
+          "z": -3.5,
+          "roll": 0.0,
+          "pitch": 0.0,
+          "yaw": 0.0
+        },
+        "gripper": {
+          "width": 0.0
+        }
+      },
+      "action_vec": [
+        0.0,
+        0.0,
+        4.7,
+        3.2,
+        0.0,
+        -3.5,
+        0.0
+      ],
+      "raw_text": "```json\n{\"arm\": {\"x\": 4.7, \"y\": 3.2, \"z\": -3.5, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"gripper\": {\"width\": 0}}\n```"
+    },
+    {
+      "source": "libero",
+      "turn": 4,
+      "total_ms": 313.8131368905306,
+      "prep_ms": 16.34544413536787,
+      "ttft_ms": 245.64850609749556,
+      "decode_ms": 68.16463079303503,
+      "prompt_tokens": 3739,
+      "cached_tokens": 0,
+      "completion_tokens": 51,
+      "parse_ok": true,
+      "action": {
+        "arm": {
+          "x": 3.7,
+          "y": 2.4,
+          "z": -4.7,
+          "roll": 0.0,
+          "pitch": 0.0,
+          "yaw": 0.0
+        },
+        "gripper": {
+          "width": 0.0
+        }
+      },
+      "action_vec": [
+        0.0,
+        0.0,
+        3.7,
+        2.4,
+        0.0,
+        -4.7,
+        0.0
+      ],
+      "raw_text": "```json\n{\"arm\": {\"x\": 3.7, \"y\": 2.4, \"z\": -4.7, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"gripper\": {\"width\": 0}}\n```"
+    },
+    {
+      "source": "libero",
+      "turn": 5,
+      "total_ms": 320.61957055702806,
+      "prep_ms": 16.875378787517548,
+      "ttft_ms": 252.984004560858,
+      "decode_ms": 67.63556599617004,
+      "prompt_tokens": 4416,
+      "cached_tokens": 0,
+      "completion_tokens": 54,
+      "parse_ok": true,
+      "action": {
+        "arm": {
+          "x": 2.5,
+          "y": 1.5,
+          "z": -6.7,
+          "roll": 0.0,
+          "pitch": 0.01,
+          "yaw": 0.0
+        },
+        "gripper": {
+          "width": 0.0
+        }
+      },
+      "action_vec": [
+        0.01,
+        0.0,
+        2.5,
+        1.5,
+        0.0,
+        -6.7,
+        0.0
+      ],
+      "raw_text": "```json\n{\"arm\": {\"x\": 2.5, \"y\": 1.5, \"z\": -6.7, \"roll\": 0, \"pitch\": 0.01, \"yaw\": 0}, \"gripper\": {\"width\": 0}}\n```"
+    },
+    {
+      "source": "robodojo",
+      "turn": 0,
+      "total_ms": 396.4039799757302,
+      "prep_ms": 25.142595637589693,
+      "ttft_ms": 275.05231089890003,
+      "decode_ms": 121.35166907683015,
+      "prompt_tokens": 1464,
+      "cached_tokens": 0,
+      "completion_tokens": 112,
+      "parse_ok": true,
+      "action": {
+        "left_arm": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "roll": 0.0,
+          "pitch": 0.0,
+          "yaw": 0.0
+        },
+        "right_arm": {
+          "x": 1.5,
+          "y": 0.2,
+          "z": -3.9,
+          "roll": 0.27,
+          "pitch": 0.02,
+          "yaw": 0.03
+        },
+        "left_gripper": {
+          "width": 0.0
+        },
+        "right_gripper": {
+          "width": 0.0
+        }
+      },
+      "action_vec": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.02,
+        0.27,
+        1.5,
+        0.2,
+        0.03,
+        -3.9,
+        0.0
+      ],
+      "raw_text": "```json\n{\"left_arm\": {\"x\": 0, \"y\": 0, \"z\": 0, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"right_arm\": {\"x\": 1.5, \"y\": 0.2, \"z\": -3.9, \"roll\": 0.27, \"pitch\": 0.02, \"yaw\": 0.03}, \"left_gripper\": {\"width\": 0}, \"right_gripper\": {\"width\": 0}}\n```"
+    },
+    {
+      "source": "robodojo",
+      "turn": 1,
+      "total_ms": 375.2449587918818,
+      "prep_ms": 24.276846554130316,
+      "ttft_ms": 275.1393518410623,
+      "decode_ms": 100.10560695081949,
+      "prompt_tokens": 2669,
+      "cached_tokens": 0,
+      "completion_tokens": 112,
+      "parse_ok": true,
+      "action": {
+        "left_arm": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "roll": 0.0,
+          "pitch": 0.0,
+          "yaw": 0.0
+        },
+        "right_arm": {
+          "x": 1.6,
+          "y": -0.3,
+          "z": -3.9,
+          "roll": 0.27,
+          "pitch": -0.01,
+          "yaw": 0.04
+        },
+        "left_gripper": {
+          "width": 0.0
+        },
+        "right_gripper": {
+          "width": 0.0
+        }
+      },
+      "action_vec": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.01,
+        0.27,
+        1.6,
+        -0.3,
+        0.04,
+        -3.9,
+        0.0
+      ],
+      "raw_text": "```json\n{\"left_arm\": {\"x\": 0, \"y\": 0, \"z\": 0, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"right_arm\": {\"x\": 1.6, \"y\": -0.3, \"z\": -3.9, \"roll\": 0.27, \"pitch\": -0.01, \"yaw\": 0.04}, \"left_gripper\": {\"width\": 0}, \"right_gripper\": {\"width\": 0}}\n```"
+    },
+    {
+      "source": "robodojo",
+      "turn": 2,
+      "total_ms": 366.31925078108907,
+      "prep_ms": 25.394913740456104,
+      "ttft_ms": 279.8789879307151,
+      "decode_ms": 86.44026285037398,
+      "prompt_tokens": 3874,
+      "cached_tokens": 0,
+      "completion_tokens": 112,
+      "parse_ok": true,
+      "action": {
+        "left_arm": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "roll": 0.0,
+          "pitch": 0.0,
+          "yaw": 0.0
+        },
+        "right_arm": {
+          "x": 1.6,
+          "y": -0.5,
+          "z": -3.9,
+          "roll": 0.27,
+          "pitch": -0.02,
+          "yaw": 0.04
+        },
+        "left_gripper": {
+          "width": 0.0
+        },
+        "right_gripper": {
+          "width": 0.0
+        }
+      },
+      "action_vec": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.02,
+        0.27,
+        1.6,
+        -0.5,
+        0.04,
+        -3.9,
+        0.0
+      ],
+      "raw_text": "```json\n{\"left_arm\": {\"x\": 0, \"y\": 0, \"z\": 0, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"right_arm\": {\"x\": 1.6, \"y\": -0.5, \"z\": -3.9, \"roll\": 0.27, \"pitch\": -0.02, \"yaw\": 0.04}, \"left_gripper\": {\"width\": 0}, \"right_gripper\": {\"width\": 0}}\n```"
+    },
+    {
+      "source": "robodojo",
+      "turn": 3,
+      "total_ms": 354.646525811404,
+      "prep_ms": 25.40831593796611,
+      "ttft_ms": 282.90750179439783,
+      "decode_ms": 71.73902401700616,
+      "prompt_tokens": 5079,
+      "cached_tokens": 0,
+      "completion_tokens": 112,
+      "parse_ok": true,
+      "action": {
+        "left_arm": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "roll": 0.0,
+          "pitch": 0.0,
+          "yaw": 0.0
+        },
+        "right_arm": {
+          "x": 1.6,
+          "y": -0.7,
+          "z": -3.9,
+          "roll": 0.27,
+          "pitch": -0.03,
+          "yaw": 0.03
+        },
+        "left_gripper": {
+          "width": 0.0
+        },
+        "right_gripper": {
+          "width": 0.0
+        }
+      },
+      "action_vec": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.03,
+        0.27,
+        1.6,
+        -0.7,
+        0.03,
+        -3.9,
+        0.0
+      ],
+      "raw_text": "```json\n{\"left_arm\": {\"x\": 0, \"y\": 0, \"z\": 0, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"right_arm\": {\"x\": 1.6, \"y\": -0.7, \"z\": -3.9, \"roll\": 0.27, \"pitch\": -0.03, \"yaw\": 0.03}, \"left_gripper\": {\"width\": 0}, \"right_gripper\": {\"width\": 0}}\n```"
+    },
+    {
+      "source": "robodojo",
+      "turn": 4,
+      "total_ms": 356.31293477490544,
+      "prep_ms": 27.430912014096975,
+      "ttft_ms": 289.2095549032092,
+      "decode_ms": 67.10337987169623,
+      "prompt_tokens": 6284,
+      "cached_tokens": 0,
+      "completion_tokens": 112,
+      "parse_ok": true,
+      "action": {
+        "left_arm": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "roll": 0.0,
+          "pitch": 0.0,
+          "yaw": 0.0
+        },
+        "right_arm": {
+          "x": 1.6,
+          "y": -0.9,
+          "z": -3.9,
+          "roll": 0.27,
+          "pitch": -0.03,
+          "yaw": 0.03
+        },
+        "left_gripper": {
+          "width": 0.0
+        },
+        "right_gripper": {
+          "width": 0.0
+        }
+      },
+      "action_vec": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.03,
+        0.27,
+        1.6,
+        -0.9,
+        0.03,
+        -3.9,
+        0.0
+      ],
+      "raw_text": "```json\n{\"left_arm\": {\"x\": 0, \"y\": 0, \"z\": 0, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"right_arm\": {\"x\": 1.6, \"y\": -0.9, \"z\": -3.9, \"roll\": 0.27, \"pitch\": -0.03, \"yaw\": 0.03}, \"left_gripper\": {\"width\": 0}, \"right_gripper\": {\"width\": 0}}\n```"
+    },
+    {
+      "source": "robodojo",
+      "turn": 5,
+      "total_ms": 372.20707163214684,
+      "prep_ms": 26.324684731662273,
+      "ttft_ms": 301.3284858316183,
+      "decode_ms": 70.87858580052853,
+      "prompt_tokens": 7489,
+      "cached_tokens": 0,
+      "completion_tokens": 110,
+      "parse_ok": true,
+      "action": {
+        "left_arm": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "roll": 0.0,
+          "pitch": 0.0,
+          "yaw": 0.0
+        },
+        "right_arm": {
+          "x": 1.6,
+          "y": -1.0,
+          "z": -3.9,
+          "roll": 0.27,
+          "pitch": -0.03,
+          "yaw": 0.03
+        },
+        "left_gripper": {
+          "width": 0.0
+        },
+        "right_gripper": {
+          "width": 0.0
+        }
+      },
+      "action_vec": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.03,
+        0.27,
+        1.6,
+        -1.0,
+        0.03,
+        -3.9,
+        0.0
+      ],
+      "raw_text": "```json\n{\"left_arm\": {\"x\": 0, \"y\": 0, \"z\": 0, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"right_arm\": {\"x\": 1.6, \"y\": -1, \"z\": -3.9, \"roll\": 0.27, \"pitch\": -0.03, \"yaw\": 0.03}, \"left_gripper\": {\"width\": 0}, \"right_gripper\": {\"width\": 0}}\n```"
+    }
+  ]
+}

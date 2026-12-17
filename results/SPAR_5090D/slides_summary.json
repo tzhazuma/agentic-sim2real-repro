@@ -1,32 +1,49 @@
 {
   "status": "completed",
-  "headline": "149 RTX 5090 上 vLLM 0.34.0 BF16 跑通 SPAR-9B：Overall 1096.5ms、JSON 100%；导出 mixed_nvfp4_fp8/megakernel；megakernel 因 CUDA 头文件不兼容 JIT 编译失败",
+  "headline": "149 RTX 5090 修复 CUDA 13 工具链后，SPAR-9B megakernel 服务启动成功：Overall 336.6ms、JSON 100%，比 BF16 1096.5ms 快约 3.3×",
   "steps": [
-    "在 149 GPU3 用 vLLM 0.34.0（torch 2.14.0+cu130、transformers 5.22.2）启动 SPAR-9B-RL-LIBERO-Fast BF16 服务（端口 18400，served_name=spar-9b），/v1/models 校验通过",
-    "用官方 bench_5090d.py endpoint 模式跑 8 次合成多域 episode benchmark，结果落盘 bench_bf16_5090.json",
-    "用 9B 混合导出链路导出 SPAR-9B-RL-LIBERO-Fast_mixed_nvfp4_fp8（9.12GiB，344.4s）与 _mixed_megakernel（7.76GiB，954.6s，fp4_lm=True）",
-    "尝试启动 PRECISION=megakernel_9b 服务，定位失败根因为自定义 CUDA 扩展 JIT 编译报 CUDA compiler/toolkit headers incompatible，Engine core initialization failed",
-    "检查并确认 149 无残留自有 vLLM 进程、18400 端口空闲、GPU3 已释放；归档日志/结果写中文报告与 slides summary"
+    "在 149 GPU3 用 vLLM 0.34.0 启动 SPAR-9B-RL-LIBERO-Fast BF16 服务并跑官方 bench_5090d.py（Overall 1096.52ms，JSON 100%）",
+    "用 build_9b.py --mode mixed 导出 mixed_nvfp4_fp8（9.12GiB）与 mixed_megakernel（7.76GiB，fp4_lm=True）checkpoint",
+    "定位 megakernel 编译失败根因：venv 内 CUDA 13 包混装（nvcc 13.0.88 vs nvvm/cicc 13.5.79 生成 PTX 9.5、CCCL 13.3.5），且 pip 包缺无版本号 .so 软链",
+    "对齐 nvvm/cccl/crt/nvjitlink 到 13.0 系列，补 libcudart.so/libcublas.so/lib64/libcuda.so 软链后，megakernel.cu 以 sm_120a 编译通过",
+    "megakernel 服务启动成功（模型 7.79GiB/6.8s，FlashInfer JIT 与 CUDA graph 完成），官方 benchmark：Overall 336.60ms、Warm P50 337.63ms、JSON 100%",
+    "benchmark 后停止服务，端口 18400 释放，GPU3 显存回到 16MiB"
   ],
   "notes": [
-    "BF16 延迟数字为 vLLM 0.34.0 实测（非 transformers shim），benchmark 使用内置合成 episode，未做端到端 LIBERO 闭环评测",
-    "BF16 服务独立启动日志被 megakernel 重试覆盖，精确启动耗时未保留",
-    "共享 /data 磁盘（82% 已用）存在明显 IO 争用：权重首分片加载 2m24s，两次导出共约 16 分钟，vllm 首次 import 207.3s",
-    "megakernel 失败不在权重或模型，而在 csrc/megakernel.cu 的 nvcc/cu13 CCCL 头文件兼容性；后续需统一 nvcc 与 toolkit 头文件版本后再试"
+    "megakernel 延迟为官方 bench_5090d.py 合成多域 episode 实测（endpoint 模式 12 次调用），非官方 5090D 92ms P50 声明；本机为 RTX 5090 非 5090D，且未启用视觉压缩等全部优化",
+    "BF16 与 megakernel 使用同机同协议，3.3× 加速是同环境对比；官方 92ms 未在本机复现",
+    "工具链修复属于环境层（包版本对齐 + 软链），未修改 SPAR 仓库代码"
   ],
   "metrics": [
-    ["1096.52 ms", "BF16 Overall 均值", "teal", "vLLM 0.34.0，endpoint 模式 8 次调用，149 GPU3 TP=1"],
-    ["1088.89 ms", "Warm P50 延迟", "orange", "Turn2+ 均值 1090.54ms；Turn1 cold 1114.47ms"],
-    ["100%", "JSON 有效率", "green", "LIBERO warm 786.48ms / RoboDojo warm 1394.61ms"],
-    ["9.12 / 7.76 GiB", "混合 checkpoint", "purple", "mixed_nvfp4_fp8 344.4s；mixed_megakernel 954.6s（fp4_lm=True）"],
-    ["失败 (JIT 编译)", "Megakernel 启动", "red", "nvcc 与 CUDA toolkit/CCCL 头文件不兼容，Engine core initialization failed"]
+    [
+      "336.60 ms",
+      "Megakernel Overall",
+      "teal",
+      "12 次调用，mixed_megakernel，149 GPU3"
+    ],
+    [
+      "337.63 ms",
+      "Megakernel Warm P50",
+      "orange",
+      "Turn1 cold 338.39ms"
+    ],
+    [
+      "3.3×",
+      "vs BF16 加速",
+      "green",
+      "BF16 Overall 1096.52ms → 336.60ms"
+    ],
+    [
+      "100%",
+      "JSON 有效率",
+      "purple",
+      "LIBERO warm 305.82ms / RoboDojo 366.32ms"
+    ]
   ],
   "result_lines": [
-    "vLLM 0.34.0 在 149 节点 GPU3 成功启动 SPAR-9B-RL-LIBERO-Fast BF16 服务（端口 18400，/v1/models 返回 spar-9b）。",
-    "官方 bench_5090d.py 实测：Turn1 1114.47ms，Turn2+ warm 均值 1090.54ms / P50 1088.89ms，Overall 1096.52ms（8 calls），JSON 100%；LIBERO warm 786.48ms，RoboDojo warm 1394.61ms。",
-    "成功导出 mixed_nvfp4_fp8（9.12GiB，344.4s）与 mixed_megakernel（7.76GiB，954.6s，fp4_lm=True）checkpoint。",
-    "Megakernel 启动失败根因：spar_edge_5090d_nvfp4_9b 扩展 JIT 编译时 nvcc 报 CUDA compiler and CUDA toolkit headers are incompatible，导致 Engine core initialization failed（日志 37KB 已归档）。",
-    "受共享 /data 磁盘 IO 争用影响：权重首分片加载 2m24s、两次导出共约 16 分钟、vllm 首次 import 207.3s。",
-    "已确认无自有残留进程、18400 端口空闲、GPU3 显存释放至 18MiB；未触碰其他用户进程。"
+    "vLLM 0.34.0 在 149 GPU3 成功启动 SPAR-9B BF16 与 megakernel 两套服务；官方 benchmark 实测 BF16 Overall 1096.52ms、megakernel Overall 336.60ms（12 次调用，JSON 100%）。",
+    "成功导出 mixed_nvfp4_fp8（9.12GiB，344.4s）与 mixed_megakernel（7.76GiB，954.6s）checkpoint。",
+    "megakernel 编译失败根因是 venv 内 CUDA 13 包版本混装与缺少无版本号 .so 软链；对齐 nvvm/cccl/crt/nvjitlink 到 13.0.88/13.0.85 并补软链后 sm_120a 编译通过。",
+    "megakernel 比同机 BF16 快约 3.3×；官方 5090D 92ms P50 未在本机（RTX 5090、合成 episode）复现。"
   ]
 }

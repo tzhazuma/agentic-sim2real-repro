@@ -51,7 +51,10 @@
         "json_valid_pct": 100.0
       }
     },
-    "files": ["logs/bench_bf16.log", "logs/bench_bf16_5090.json"]
+    "files": [
+      "logs/bench_bf16.log",
+      "logs/bench_bf16_5090.json"
+    ]
   },
   "exports": {
     "mixed_nvfp4_fp8": {
@@ -74,18 +77,592 @@
     }
   },
   "megakernel": {
-    "status": "failed",
-    "error": "RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}",
-    "root_cause": "JIT build of 'spar_edge_5090d_nvfp4_9b' failed in ninja/nvcc: nvidia/cu13/include/cccl/cuda/std/__cccl/cuda_toolkit.h:41:8: #error \"CUDA compiler and CUDA toolkit headers are incompatible, please check your include paths\"; compilation of spar/edge_5090d/kernels/nvfp4_9b/csrc/megakernel.cu with -gencode=arch=compute_120a,code=sm_120a aborted, then EngineCore exited",
-    "timeline": {
-      "apiserver_start": "02:56:05",
-      "vllm_banner": "02:56:33",
-      "engine_init": "02:57:10",
-      "mm_warmup_done": "02:57:16 (16.310s)",
-      "failure": "02:59:11"
+    "status": "success_after_toolchain_fix",
+    "fix_timeline": [
+      "发现 venv 内 CUDA 13 包版本混装：nvcc/ptxas 13.0.88，但 nvvm/cicc 13.5.79（生成 PTX 9.5）、CCCL 13.3.5、CRT/nvjitlink 13.5.79",
+      "对齐到 13.0 系列：uv pip install nvidia-nvvm==13.0.88 nvidia-cuda-cccl==13.0.85 nvidia-nvjitlink==13.0.88 nvidia-cuda-crt==13.0.88",
+      "链接错误 1：torch 扩展 -lcudart 找不到 → 在 nvidia/cu13/lib 创建 libcudart.so -> libcudart.so.13 软链",
+      "链接错误 2：flashinfer gemm.so -lcublas/-lcublasLt 找不到 → 创建 lib64 -> lib 软链，并为所有带版本号 .so.N 生成无版本号 .so 软链（含 libcuda.so -> /usr/lib/x86_64-linux-gnu/libcuda.so）",
+      "修复后 megakernel.cu 以 sm_120a 编译通过，模型加载 7.79 GiB / 6.76s，FlashInfer JIT（gemm/fp4_gemm/sampling/xqa 等）编译完成，CUDA graph 捕获完成"
+    ],
+    "service": {
+      "model_root": "/data/tangzh/spar_5090d/exported_models/SPAR-9B-RL-LIBERO-Fast_mixed_megakernel",
+      "port": 18400,
+      "gpu": "149 GPU3",
+      "served_name": "spar-9b",
+      "startup": "Application startup complete，/v1/models 200"
     },
-    "evidence_log": "logs/vllm_spar-9b_gpu3_p18400.log",
-    "retry_fix_attempt": false
+    "benchmark": {
+      "tag": "megakernel_5090",
+      "mode": "endpoint",
+      "model": "spar-9b",
+      "base_url": "http://127.0.0.1:18400/v1",
+      "tp": 1,
+      "quantization": "none",
+      "kv_cache_dtype": "auto",
+      "mamba_cache_mode": "align",
+      "speculative_config": "",
+      "prefill_schema_prefix": true,
+      "img_scale": 1.0,
+      "n_calls": 12,
+      "turn1_cold_ms_mean": 338.39,
+      "turn2_plus_warm_ms_mean": 336.24,
+      "turn2_plus_warm_ms_p50": 337.63,
+      "overall_ms_mean": 336.6,
+      "json_valid_pct": 100.0,
+      "by_source": {
+        "libero": {
+          "turn1_ms_mean": 280.38,
+          "warm_turns_ms_mean": 307.54,
+          "warm_turns_ms_p50": 305.82,
+          "avg_completion_tokens": 54.0,
+          "json_valid_pct": 100.0
+        },
+        "robodojo": {
+          "turn1_ms_mean": 396.4,
+          "warm_turns_ms_mean": 364.95,
+          "warm_turns_ms_p50": 366.32,
+          "avg_completion_tokens": 111.7,
+          "json_valid_pct": 100.0
+        }
+      },
+      "accuracy": {
+        "parse_rate": 1.0,
+        "json_valid_pct": 100.0
+      },
+      "records": [
+        {
+          "source": "libero",
+          "turn": 0,
+          "total_ms": 280.3806369192898,
+          "prep_ms": 15.58298896998167,
+          "ttft_ms": 224.46041833609343,
+          "decode_ms": 55.9202185831964,
+          "prompt_tokens": 1016,
+          "cached_tokens": 0,
+          "completion_tokens": 57,
+          "parse_ok": true,
+          "action": {
+            "arm": {
+              "x": 3.2,
+              "y": 0.7,
+              "z": -0.7,
+              "roll": -0.01,
+              "pitch": -0.03,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.0
+            }
+          },
+          "action_vec": [
+            -0.03,
+            -0.01,
+            3.2,
+            0.7,
+            0.0,
+            -0.7,
+            0.0
+          ],
+          "raw_text": "```json\n{\"arm\": {\"x\": 3.2, \"y\": 0.7, \"z\": -0.7, \"roll\": -0.01, \"pitch\": -0.03, \"yaw\": 0}, \"gripper\": {\"width\": 0}}\n```"
+        },
+        {
+          "source": "libero",
+          "turn": 1,
+          "total_ms": 305.815014988184,
+          "prep_ms": 17.52663590013981,
+          "ttft_ms": 233.90242271125317,
+          "decode_ms": 71.91259227693081,
+          "prompt_tokens": 1699,
+          "cached_tokens": 0,
+          "completion_tokens": 57,
+          "parse_ok": true,
+          "action": {
+            "arm": {
+              "x": 6.5,
+              "y": 3.5,
+              "z": -1.7,
+              "roll": -0.02,
+              "pitch": -0.03,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.0
+            }
+          },
+          "action_vec": [
+            -0.03,
+            -0.02,
+            6.5,
+            3.5,
+            0.0,
+            -1.7,
+            0.0
+          ],
+          "raw_text": "```json\n{\"arm\": {\"x\": 6.5, \"y\": 3.5, \"z\": -1.7, \"roll\": -0.02, \"pitch\": -0.03, \"yaw\": 0}, \"gripper\": {\"width\": 0}}\n```"
+        },
+        {
+          "source": "libero",
+          "turn": 2,
+          "total_ms": 303.17706707865,
+          "prep_ms": 18.290757201611996,
+          "ttft_ms": 239.06171089038253,
+          "decode_ms": 64.11535618826747,
+          "prompt_tokens": 2382,
+          "cached_tokens": 0,
+          "completion_tokens": 54,
+          "parse_ok": true,
+          "action": {
+            "arm": {
+              "x": 5.7,
+              "y": 3.7,
+              "z": -2.4,
+              "roll": 0.0,
+              "pitch": -0.01,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.0
+            }
+          },
+          "action_vec": [
+            -0.01,
+            0.0,
+            5.7,
+            3.7,
+            0.0,
+            -2.4,
+            0.0
+          ],
+          "raw_text": "```json\n{\"arm\": {\"x\": 5.7, \"y\": 3.7, \"z\": -2.4, \"roll\": 0, \"pitch\": -0.01, \"yaw\": 0}, \"gripper\": {\"width\": 0}}\n```"
+        },
+        {
+          "source": "libero",
+          "turn": 3,
+          "total_ms": 294.27094710990787,
+          "prep_ms": 18.269873224198818,
+          "ttft_ms": 239.68809004873037,
+          "decode_ms": 54.58285706117749,
+          "prompt_tokens": 3062,
+          "cached_tokens": 0,
+          "completion_tokens": 51,
+          "parse_ok": true,
+          "action": {
+            "arm": {
+              "x": 4.7,
+              "y": 3.2,
+              "z": -3.5,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.0
+            }
+          },
+          "action_vec": [
+            0.0,
+            0.0,
+            4.7,
+            3.2,
+            0.0,
+            -3.5,
+            0.0
+          ],
+          "raw_text": "```json\n{\"arm\": {\"x\": 4.7, \"y\": 3.2, \"z\": -3.5, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"gripper\": {\"width\": 0}}\n```"
+        },
+        {
+          "source": "libero",
+          "turn": 4,
+          "total_ms": 313.8131368905306,
+          "prep_ms": 16.34544413536787,
+          "ttft_ms": 245.64850609749556,
+          "decode_ms": 68.16463079303503,
+          "prompt_tokens": 3739,
+          "cached_tokens": 0,
+          "completion_tokens": 51,
+          "parse_ok": true,
+          "action": {
+            "arm": {
+              "x": 3.7,
+              "y": 2.4,
+              "z": -4.7,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.0
+            }
+          },
+          "action_vec": [
+            0.0,
+            0.0,
+            3.7,
+            2.4,
+            0.0,
+            -4.7,
+            0.0
+          ],
+          "raw_text": "```json\n{\"arm\": {\"x\": 3.7, \"y\": 2.4, \"z\": -4.7, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"gripper\": {\"width\": 0}}\n```"
+        },
+        {
+          "source": "libero",
+          "turn": 5,
+          "total_ms": 320.61957055702806,
+          "prep_ms": 16.875378787517548,
+          "ttft_ms": 252.984004560858,
+          "decode_ms": 67.63556599617004,
+          "prompt_tokens": 4416,
+          "cached_tokens": 0,
+          "completion_tokens": 54,
+          "parse_ok": true,
+          "action": {
+            "arm": {
+              "x": 2.5,
+              "y": 1.5,
+              "z": -6.7,
+              "roll": 0.0,
+              "pitch": 0.01,
+              "yaw": 0.0
+            },
+            "gripper": {
+              "width": 0.0
+            }
+          },
+          "action_vec": [
+            0.01,
+            0.0,
+            2.5,
+            1.5,
+            0.0,
+            -6.7,
+            0.0
+          ],
+          "raw_text": "```json\n{\"arm\": {\"x\": 2.5, \"y\": 1.5, \"z\": -6.7, \"roll\": 0, \"pitch\": 0.01, \"yaw\": 0}, \"gripper\": {\"width\": 0}}\n```"
+        },
+        {
+          "source": "robodojo",
+          "turn": 0,
+          "total_ms": 396.4039799757302,
+          "prep_ms": 25.142595637589693,
+          "ttft_ms": 275.05231089890003,
+          "decode_ms": 121.35166907683015,
+          "prompt_tokens": 1464,
+          "cached_tokens": 0,
+          "completion_tokens": 112,
+          "parse_ok": true,
+          "action": {
+            "left_arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "right_arm": {
+              "x": 1.5,
+              "y": 0.2,
+              "z": -3.9,
+              "roll": 0.27,
+              "pitch": 0.02,
+              "yaw": 0.03
+            },
+            "left_gripper": {
+              "width": 0.0
+            },
+            "right_gripper": {
+              "width": 0.0
+            }
+          },
+          "action_vec": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.02,
+            0.27,
+            1.5,
+            0.2,
+            0.03,
+            -3.9,
+            0.0
+          ],
+          "raw_text": "```json\n{\"left_arm\": {\"x\": 0, \"y\": 0, \"z\": 0, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"right_arm\": {\"x\": 1.5, \"y\": 0.2, \"z\": -3.9, \"roll\": 0.27, \"pitch\": 0.02, \"yaw\": 0.03}, \"left_gripper\": {\"width\": 0}, \"right_gripper\": {\"width\": 0}}\n```"
+        },
+        {
+          "source": "robodojo",
+          "turn": 1,
+          "total_ms": 375.2449587918818,
+          "prep_ms": 24.276846554130316,
+          "ttft_ms": 275.1393518410623,
+          "decode_ms": 100.10560695081949,
+          "prompt_tokens": 2669,
+          "cached_tokens": 0,
+          "completion_tokens": 112,
+          "parse_ok": true,
+          "action": {
+            "left_arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "right_arm": {
+              "x": 1.6,
+              "y": -0.3,
+              "z": -3.9,
+              "roll": 0.27,
+              "pitch": -0.01,
+              "yaw": 0.04
+            },
+            "left_gripper": {
+              "width": 0.0
+            },
+            "right_gripper": {
+              "width": 0.0
+            }
+          },
+          "action_vec": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.01,
+            0.27,
+            1.6,
+            -0.3,
+            0.04,
+            -3.9,
+            0.0
+          ],
+          "raw_text": "```json\n{\"left_arm\": {\"x\": 0, \"y\": 0, \"z\": 0, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"right_arm\": {\"x\": 1.6, \"y\": -0.3, \"z\": -3.9, \"roll\": 0.27, \"pitch\": -0.01, \"yaw\": 0.04}, \"left_gripper\": {\"width\": 0}, \"right_gripper\": {\"width\": 0}}\n```"
+        },
+        {
+          "source": "robodojo",
+          "turn": 2,
+          "total_ms": 366.31925078108907,
+          "prep_ms": 25.394913740456104,
+          "ttft_ms": 279.8789879307151,
+          "decode_ms": 86.44026285037398,
+          "prompt_tokens": 3874,
+          "cached_tokens": 0,
+          "completion_tokens": 112,
+          "parse_ok": true,
+          "action": {
+            "left_arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "right_arm": {
+              "x": 1.6,
+              "y": -0.5,
+              "z": -3.9,
+              "roll": 0.27,
+              "pitch": -0.02,
+              "yaw": 0.04
+            },
+            "left_gripper": {
+              "width": 0.0
+            },
+            "right_gripper": {
+              "width": 0.0
+            }
+          },
+          "action_vec": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.02,
+            0.27,
+            1.6,
+            -0.5,
+            0.04,
+            -3.9,
+            0.0
+          ],
+          "raw_text": "```json\n{\"left_arm\": {\"x\": 0, \"y\": 0, \"z\": 0, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"right_arm\": {\"x\": 1.6, \"y\": -0.5, \"z\": -3.9, \"roll\": 0.27, \"pitch\": -0.02, \"yaw\": 0.04}, \"left_gripper\": {\"width\": 0}, \"right_gripper\": {\"width\": 0}}\n```"
+        },
+        {
+          "source": "robodojo",
+          "turn": 3,
+          "total_ms": 354.646525811404,
+          "prep_ms": 25.40831593796611,
+          "ttft_ms": 282.90750179439783,
+          "decode_ms": 71.73902401700616,
+          "prompt_tokens": 5079,
+          "cached_tokens": 0,
+          "completion_tokens": 112,
+          "parse_ok": true,
+          "action": {
+            "left_arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "right_arm": {
+              "x": 1.6,
+              "y": -0.7,
+              "z": -3.9,
+              "roll": 0.27,
+              "pitch": -0.03,
+              "yaw": 0.03
+            },
+            "left_gripper": {
+              "width": 0.0
+            },
+            "right_gripper": {
+              "width": 0.0
+            }
+          },
+          "action_vec": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.03,
+            0.27,
+            1.6,
+            -0.7,
+            0.03,
+            -3.9,
+            0.0
+          ],
+          "raw_text": "```json\n{\"left_arm\": {\"x\": 0, \"y\": 0, \"z\": 0, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"right_arm\": {\"x\": 1.6, \"y\": -0.7, \"z\": -3.9, \"roll\": 0.27, \"pitch\": -0.03, \"yaw\": 0.03}, \"left_gripper\": {\"width\": 0}, \"right_gripper\": {\"width\": 0}}\n```"
+        },
+        {
+          "source": "robodojo",
+          "turn": 4,
+          "total_ms": 356.31293477490544,
+          "prep_ms": 27.430912014096975,
+          "ttft_ms": 289.2095549032092,
+          "decode_ms": 67.10337987169623,
+          "prompt_tokens": 6284,
+          "cached_tokens": 0,
+          "completion_tokens": 112,
+          "parse_ok": true,
+          "action": {
+            "left_arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "right_arm": {
+              "x": 1.6,
+              "y": -0.9,
+              "z": -3.9,
+              "roll": 0.27,
+              "pitch": -0.03,
+              "yaw": 0.03
+            },
+            "left_gripper": {
+              "width": 0.0
+            },
+            "right_gripper": {
+              "width": 0.0
+            }
+          },
+          "action_vec": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.03,
+            0.27,
+            1.6,
+            -0.9,
+            0.03,
+            -3.9,
+            0.0
+          ],
+          "raw_text": "```json\n{\"left_arm\": {\"x\": 0, \"y\": 0, \"z\": 0, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"right_arm\": {\"x\": 1.6, \"y\": -0.9, \"z\": -3.9, \"roll\": 0.27, \"pitch\": -0.03, \"yaw\": 0.03}, \"left_gripper\": {\"width\": 0}, \"right_gripper\": {\"width\": 0}}\n```"
+        },
+        {
+          "source": "robodojo",
+          "turn": 5,
+          "total_ms": 372.20707163214684,
+          "prep_ms": 26.324684731662273,
+          "ttft_ms": 301.3284858316183,
+          "decode_ms": 70.87858580052853,
+          "prompt_tokens": 7489,
+          "cached_tokens": 0,
+          "completion_tokens": 110,
+          "parse_ok": true,
+          "action": {
+            "left_arm": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "roll": 0.0,
+              "pitch": 0.0,
+              "yaw": 0.0
+            },
+            "right_arm": {
+              "x": 1.6,
+              "y": -1.0,
+              "z": -3.9,
+              "roll": 0.27,
+              "pitch": -0.03,
+              "yaw": 0.03
+            },
+            "left_gripper": {
+              "width": 0.0
+            },
+            "right_gripper": {
+              "width": 0.0
+            }
+          },
+          "action_vec": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.03,
+            0.27,
+            1.6,
+            -1.0,
+            0.03,
+            -3.9,
+            0.0
+          ],
+          "raw_text": "```json\n{\"left_arm\": {\"x\": 0, \"y\": 0, \"z\": 0, \"roll\": 0, \"pitch\": 0, \"yaw\": 0}, \"right_arm\": {\"x\": 1.6, \"y\": -1, \"z\": -3.9, \"roll\": 0.27, \"pitch\": -0.03, \"yaw\": 0.03}, \"left_gripper\": {\"width\": 0}, \"right_gripper\": {\"width\": 0}}\n```"
+        }
+      ]
+    },
+    "evidence_log": "logs/bench_megakernel.log",
+    "cleanup": "benchmark 完成后已停止 vLLM 服务，端口 18400 释放，GPU3 显存回到 16 MiB"
   },
   "disk_io_notes": [
     "build_9b.log: Loading weights first shard 1/760 took 02:24 (144.75s/it), 3/760 at 03:14; full weights load ~3m48s; shared /data 1.8T at 82% (323G free) with other heavy jobs",
@@ -98,10 +675,35 @@
     "other_users_untouched": true
   },
   "metrics": [
-    ["1096.52 ms", "BF16 Overall 延迟(均值)", "teal", "vLLM 0.34.0 endpoint 模式，8 次调用，149 GPU3 RTX 5090 TP=1"],
-    ["1088.89 ms", "Warm P50 延迟", "orange", "Turn2+ 均值 1090.54 ms；Turn1 cold 1114.47 ms"],
-    ["100%", "JSON 有效率", "green", "8/8 调用返回合法动作 JSON；LIBERO warm 786.48 ms，RoboDojo warm 1394.61 ms"],
-    ["9.12 / 7.76 GiB", "混合 checkpoint 导出", "purple", "mixed_nvfp4_fp8 344.4s；mixed_megakernel 954.6s（fp4_lm=True）"],
-    ["失败 (JIT 编译)", "Megakernel 启动", "red", "spar_edge_5090d_nvfp4_9b 编译报 nvcc 与 CUDA toolkit/CCCL 头文件不兼容，Engine core initialization failed"]
+    [
+      "336.60 ms",
+      "Megakernel Overall 延迟(均值)",
+      "teal",
+      "vLLM 0.34.0 endpoint，12 次调用，mixed_megakernel checkpoint，149 GPU3"
+    ],
+    [
+      "337.63 ms",
+      "Megakernel Warm P50",
+      "orange",
+      "Turn2+ 均值 336.24 ms；Turn1 cold 338.39 ms"
+    ],
+    [
+      "100%",
+      "Megakernel JSON 有效率",
+      "green",
+      "12/12 合法；LIBERO warm 305.82 ms，RoboDojo warm 366.32 ms"
+    ],
+    [
+      "1096.52 ms",
+      "BF16 Overall 延迟(均值)",
+      "purple",
+      "同机同协议对比：megakernel 比 BF16 快约 3.3×"
+    ],
+    [
+      "9.12 / 7.76 GiB",
+      "混合 checkpoint 导出",
+      "blue",
+      "mixed_nvfp4_fp8 344.4s；mixed_megakernel 954.6s（fp4_lm=True）"
+    ]
   ]
 }

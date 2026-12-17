@@ -186,7 +186,9 @@ An initial local MuJoCo 4.1 fallback was run while SSH was down, then fully reru
 - Installed isolated venv `/data/tangzh/spar_5090d/venv` with `vllm 0.34.0` (torch 2.14.0+cu130, transformers 5.22.2) on the CUDA 13 driver host. On vLLM 0.34, `--mamba-cache-mode` is accepted as deprecated and Mamba cache align is enabled by default with prefix caching (`config.py:1097`), so no source patch was needed.
 - Started official BF16 serve: `spar-9b` on 149 GPU3 port 18400, `/v1/models` 200. Official `bench_5090d.py --mode endpoint` (8 synthetic multi-domain calls): Turn1 1114.47 ms, Turn2+ warm mean **1090.54 ms** / P50 **1088.89 ms**, Overall **1096.52 ms**, JSON validity **100%**; LIBERO warm 786.48 ms, RoboDojo warm 1394.61 ms. This is real vLLM latency (not the old transformers shim 4.54 s), but still far above the paper's claimed 92 ms megakernel P50 because megakernel did not run.
 - Exported checkpoints with `spar.edge_5090d.build_9b --mode mixed --no-pruned`: `SPAR-9B-RL-LIBERO-Fast_mixed_nvfp4_fp8` (9.12 GiB, 344.4 s) and `SPAR-9B-RL-LIBERO-Fast_mixed_megakernel` (7.76 GiB, 954.6 s, fp4_lm=True) in `/data/tangzh/spar_5090d/exported_models/`.
-- `PRECISION=megakernel_9b` startup failed at worker extension JIT compile: `nvcc` (CUDA 13.0 from `nvidia/cu13`) + CCCL headers raise `#error "CUDA compiler and CUDA toolkit headers are incompatible, please check your include paths"`, ninja exit 1, `Engine core initialization failed`. Checkpoint itself loaded; the blocker is nvcc/toolkit header mismatch in `csrc/megakernel.cu`.
+- `PRECISION=megakernel_9b` initially failed at JIT compile: the venv mixed CUDA 13 pip packages (nvcc/ptxas 13.0.88 but nvvm/cicc 13.5.79 emitting PTX 9.5, CCCL 13.3.5, crt/nvjitlink 13.5.79) and pip wheels lacked unversioned `.so` symlinks (`libcudart.so`, `libcublas.so`, `lib64`). After aligning `nvidia-nvvm==13.0.88`, `nvidia-cuda-cccl==13.0.85`, `nvidia-nvjitlink==13.0.88`, `nvidia-cuda-crt==13.0.88` and adding the symlinks, `megakernel.cu` compiled for `sm_120a` and the service started.
+- Megakernel serve (149 GPU3, port 18400, `mixed_megakernel` checkpoint): official `bench_5090d.py --mode endpoint`, 12 calls — Turn1 338.39 ms, Turn2+ warm mean **336.24 ms** / P50 **337.63 ms**, Overall **336.60 ms**, JSON **100%**; LIBERO warm P50 305.82 ms, RoboDojo 366.32 ms. Same-host BF16 was 1096.52 ms, so megakernel is ~**3.3×** faster here. The paper's claimed 92 ms P50 on 5090D was not reproduced (RTX 5090, synthetic episodes, not all optimizations enabled).
+- Fix is environment-level (package alignment + symlinks); no SPAR repo code was modified. Server stopped after benchmark; port 18400 free, GPU3 back to 16 MiB.
 - Details: `results/SPAR_5090D/report.md`, `metrics.json`, `slides_summary.json`, logs (bench JSON, build log, serve log).
 
 ### RUABench Isaac Sim 5.1.0 / Isaac Lab v2.3.2 install (149)
@@ -195,6 +197,13 @@ An initial local MuJoCo 4.1 fallback was run while SSH was down, then fully reru
 - `python -m ruabench list` outputs all **65** tasks; `pytest tests/unit/test_architecture_ratchet.py -q` → **19 passed** (CPU, no assets required).
 - End-to-end Isaac Sim episode did not run: `python -m ruabench run --task C-TR-01 --check-config` fails with missing `assets/objects/items/computer_mouse/robodojo_00006/parameters.yaml` because the official USD asset dataset `RLinf/assets` (and `RLinf/RUABench`) is **gated (401)** on Hugging Face; assets/ was not downloaded and no success is claimed. `zero_policy.py` is prepared for a single-episode smoke once assets are available (`RUABENCH_USD_ASSETS`).
 - Details: `results/RUABench_IsaacSim/report.md`, `metrics.json`, `slides_summary.json`, `logs/step1.log`, `logs/step2.log`, `logs/check_outputs.txt`.
+
+### SuperServo mechanism-level mini reproduction (local, 2026-12-17)
+
+- Read the Xiaohongshu note (Jia Jindou Physical-AI, "全部零样本！具身智能的天，好像真要变了") and its tech report https://jiajindou.com/precise-control : SuperServo = Skydive (System 2) plans one 3D waypoint path, quintic-polynomial trajectory, 500 Hz computed-torque control + nonlinear disturbance observer (System 0), replacing JOG arrow-key control.
+- Built a **mechanism-level minimal reproduction** (numpy only, 3-DoF planar arm, 16-waypoint 768.9 mm socket path, 500 Hz): JOG baseline 82.88 s / 30 pauses / 31 plan submissions vs SuperServo-style 5.80 s / 2 pauses / 1 plan; 10 N side-push RMSE PD 4.934 mm, PD+FF 1.970 mm, CTC 2.070 mm, CTC+NDO **0.055 mm** (−97.4% vs CTC; report claims −93.7%); narrow 1 mm socket under sustained 10 N: only CTC+NDO passes (0.008 mm vs PD 2.046 mm).
+- Honest gaps documented: PD error much smaller than the report's 29.6 mm (shared gains, no deliberate detuning), ideal noiseless NDO, 5.80 s/2 pauses are design parameters not independent validation, no Skydive/LLM planning, no conveyor replay, no real robot.
+- Details: `results/SuperServo_mini/report.md`, `metrics.json`, `slides_summary.json`, `superservo_mini.py`, figures.
 
 ## Docs
 

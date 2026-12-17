@@ -139,3 +139,55 @@ RuntimeError: Engine core initialization failed. See root cause above. Failed co
 - Megakernel 失败于 JIT 编译的头文件兼容性；后续可尝试：统一 nvcc 与 CUDA toolkit/CCCL 头文件来源（例如使用系统匹配版本 CUDA、调整 include 顺序或升级/对齐 `nvidia-cuda-cccl` 与 nvcc 版本），确认 `megakernel.cu` 能以 `sm_120a` 独立编译后再重启 `PRECISION=megakernel_9b`。
 - 若需保留 BF16 精确启动耗时，下次启动前把 stdout 重定向到独立日志文件（不要复用 `vllm_spar-9b_gpu3_p18400.log`）。
 - 本次未做端到端 LIBERO 闭环评测，仅完成服务启动与延迟/JSON 有效性 benchmark；`mixed_nvfp4_fp8` checkpoint 已导出但未启动验证。
+
+## 6. 后续修复与 megakernel 成功（2026-12-17 下午）
+
+### 6.1 根因定位
+
+第 5 节的 JIT 编译失败不是 SPAR 代码问题，而是 venv 内 **CUDA 13 pip 包版本混装**：
+
+| 包 | 原版本 | 问题 |
+|---|---|---|
+| nvidia-cuda-nvcc / nvrtc | 13.0.88 | 正常 |
+| nvidia-nvvm（cicc） | **13.5.79** | 生成 PTX 9.5，而 ptxas 13.0 只支持 9.0 |
+| nvidia-cuda-cccl | **13.3.5.0.6** | 与 nvcc 13.0 头文件检查冲突 |
+| nvidia-cuda-crt / nvjitlink | **13.5.79** | 与 13.0 系列不一致 |
+
+另外 pip 包目录只有带版本号的 `libcudart.so.13`、`libcublas.so.13` 等，缺少链接器需要的无版本号 `libcudart.so`、`libcublas.so`、`libcublasLt.so` 与 `lib64` 目录，导致 `-lcudart` / `-lcublas` 链接失败。
+
+### 6.2 修复步骤
+
+```bash
+# 1) 对齐 CUDA 13 工具链到 13.0 系列
+uv pip install --python /data/tangzh/spar_5090d/venv/bin/python \
+  "nvidia-nvvm==13.0.88" "nvidia-cuda-cccl==13.0.85" \
+  "nvidia-nvjitlink==13.0.88" "nvidia-cuda-crt==13.0.88"
+
+# 2) 补链接器软链（nvidia/cu13/lib 下）
+ln -sf libcudart.so.13 libcudart.so
+ln -sf /usr/lib/x86_64-linux-gnu/libcuda.so libcuda.so
+ln -sfn lib lib64
+# 并为所有 lib*.so.N 生成无版本号软链（libcublas.so、libcublasLt.so 等）
+```
+
+未修改 SPAR 仓库任何代码；启动脚本额外设置 `CUDA_HOME=<venv>/nvidia/cu13` 与 `PATH` 前置 venv/bin、cu13/bin。
+
+### 6.3 修复后结果
+
+- `megakernel.cu` 以 `-gencode=arch=compute_120a,code=sm_120a` 编译通过；模型加载 **7.79 GiB / 6.76 s**；FlashInfer JIT（gemm、fp4_gemm_cutlass_sm120、sampling、xqa 等）与 CUDA graph 捕获完成；`Application startup complete`，`/v1/models` 返回 `spar-9b`（root 为 `mixed_megakernel` checkpoint）。
+- 官方 `bench_5090d.py --mode endpoint`（12 次调用，合成 LIBERO+RoboDojo episode）：
+
+| 指标 | BF16（第 3 节） | Megakernel（本次） |
+|---|---:|---:|
+| Turn1 Cold 均值 | 1114.47 ms | **338.39 ms** |
+| Turn2+ Warm 均值 / P50 | 1090.54 / 1088.89 ms | **336.24 / 337.63 ms** |
+| Overall 均值 | 1096.52 ms | **336.60 ms** |
+| JSON 有效率 | 100% | **100%** |
+| LIBERO warm P50 | 795.29 ms | **305.82 ms** |
+| RoboDojo warm P50 | 1396.17 ms | **366.32 ms** |
+
+同机同协议下 megakernel 比 BF16 快约 **3.3×**。官方声称的 5090D 92 ms P50 未在本机复现（本机为 RTX 5090 非 5090D，且使用合成 episode、未启用全部优化）。
+
+### 6.4 清理
+
+benchmark 完成后已停止 vLLM 服务：端口 18400 释放，GPU3 显存回到 16 MiB，未影响其他用户进程。原始日志与结果：`logs/bench_megakernel.log`、`logs/bench_megakernel_5090.json`、`logs/vllm_spar-9b_gpu3_p18400.log`（修复后启动日志）。
