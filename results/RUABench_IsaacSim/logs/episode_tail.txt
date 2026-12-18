@@ -1,0 +1,40 @@
+  "render_gpu_effective": 2
+}                                  |        |     |            | 31        |            |
+|---------------------------------------------------------------------------------------------|
+| 2   | NVIDIA GeForce RTX 5090          | Yes: 0 |     | 32853   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2b85      | 73447583.. |
+|     |                                  |        |     |            | b1        |            |
+|---------------------------------------------------------------------------------------------|
+| 3   | NVIDIA GeForce RTX 5090          |        |     | 32853   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2b85      | 00a125d9.. |
+|     |                                  |        |     |            | ca        |            |
+|=============================================================================================|
+| OS: 24.04.4 LTS (Noble Numbat) ubuntu, Version: 24.04.4, Kernel: 6.14.0-36-generic
+| Processor: Intel(R) Xeon(R) Gold 6330 CPU @ 2.00GHz
+| Cores: 56 | Logical Cores: 112
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 515549 | Free Memory: 199172
+| Total Page/Swap (MB): 8191 | Free Page/Swap: 0
+|---------------------------------------------------------------------------------------------|
+2026-12-18T18:32:33Z [41,456ms] [Warning] [gpu.foundation.plugin] CPU performance profile is set to powersave. This profile sets the CPU to the lowest frequency reducing performance.
+2026-12-18T18:32:33Z [41,472ms] [Warning] [gpu.foundation.plugin] IOMMU is enabled.
+2026-12-18T18:32:33Z [41,472ms] [Warning] [gpu.foundation.plugin] Detected IOMMU is enabled. Running CUDA peer-to-peer bandwidth and latency validation.
+Unidirectional P2P=Enabled Bandwidth (P2P Writes) Matrix (GB/s)
+   D\D     0 
+     0 1525.88 
+P2P=Enabled Latency (P2P Writes) Matrix (us)
+   GPU     0 
+     0   2.10 
+
+   CPU     0 
+     0   6.02 
+2026-12-18T18:32:41Z [49,645ms] [Warning] [omni.fabric.plugin] removePath called on non-existent path /World/envs/env_0/Static/Workcell/workroom/root/work_lamp_0_x2e_95/Contact 
+
+2026-12-18T18:32:45Z [54,120ms] [Warning] [rtx.neuraylib.plugin] [MDLC:COMPILER]   1.0   MDLC   comp warn : file:/data/tangzh/ruabench_assets/asset/materials/pbr/laminate_oak/Laminate_Oak.mdl(360,21): C302 conversion from 'float' to 'float2' must be explicit
+2026-12-18T18:32:45Z [54,120ms] [Warning] [rtx.neuraylib.plugin] [MDLC:COMPILER]   1.0   MDLC   comp warn : file:/data/tangzh/ruabench_assets/asset/materials/pbr/laminate_oak/Laminate_Oak.mdl(362,17): C302 conversion from 'float' to 'float2' must be explicit
+2026-12-18T18:32:45Z [54,120ms] [Warning] [rtx.neuraylib.plugin] [MDLC:COMPILER]   1.0   MDLC   comp warn : file:/data/tangzh/ruabench_assets/asset/materials/pbr/laminate_oak/Laminate_Oak.mdl(383,21): C302 conversion from 'float' to 'float2' must be explicit
+2026-12-18T18:32:45Z [54,120ms] [Warning] [rtx.neuraylib.plugin] [MDLC:COMPILER]   1.0   MDLC   comp warn : file:/data/tangzh/ruabench_assets/asset/materials/pbr/laminate_oak/Laminate_Oak.mdl(385,17): C302 conversion from 'float' to 'float2' must be explicit
+2026-12-18T18:32:45Z [54,120ms] [Warning] [rtx.neuraylib.plugin] [MDLC:COMPILER]   1.0   MDLC   comp warn : file:/data/tangzh/ruabench_assets/asset/materials/pbr/laminate_oak/Laminate_Oak.mdl(406,21): C302 conversion from 'float' to 'float2' must be explicit
+2026-12-18T18:32:45Z [54,120ms] [Warning] [rtx.neuraylib.plugin] [MDLC:COMPILER]   1.0   MDLC   comp warn : file:/data/tangzh/ruabench_assets/asset/materials/pbr/laminate_oak/Laminate_Oak.mdl(408,17): C302 conversion from 'float' to 'float2' must be explicit
++ echo RUABENCH_RUN_RC=0
+RUABENCH_RUN_RC=0

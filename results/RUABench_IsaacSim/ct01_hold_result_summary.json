@@ -1,0 +1,64 @@
+{
+  "task_id": "C-TR-01",
+  "seed": [
+    42
+  ],
+  "mode": "offline",
+  "valid": true,
+  "infrastructure_error": null,
+  "physics_hz": 200,
+  "control_hz": 20,
+  "camera_hz": 20,
+  "camera_views": [
+    "external",
+    "wrist"
+  ],
+  "camera_size": [
+    640,
+    480
+  ],
+  "physics_steps": 32000,
+  "max_env_steps": 32000,
+  "sim_time_s": 160.0,
+  "wall_time_s": 209.19582241214812,
+  "rtf": 0.7648336288703474,
+  "startup_and_execution_s": 440.49313297029585,
+  "outcome": "failure",
+  "task_result": {
+    "status": "failure",
+    "reason": "task_step_budget_exhausted",
+    "metrics": {
+      "subtask_target_intercepted": false,
+      "score_target_intercepted": 0,
+      "subtask_inside_supported": false,
+      "score_inside_supported": 0,
+      "subtask_released_stable": false,
+      "score_released_stable": 0,
+      "subtask_other_parcels_retained": false,
+      "score_other_parcels_retained": 0,
+      "subtask_finish": false,
+      "score_finish": 0,
+      "score_completion_adjustment": 0,
+      "inside": 0.0,
+      "basket_supported": 0.0,
+      "all_other_parcels_returned": 0.0,
+      "target_on_belt": 0.0
+    },
+    "score": 0
+  },
+  "device": "cpu",
+  "gpu_dynamics_enabled": false,
+  "render_gpu": {
+    "cuda_ordinal": 0,
+    "cuda_uuid": "GPU-73447583-7399-dd0f-3e8a-e183a8511999",
+    "pci_bus_id": "0000:B1:00.0",
+    "rtx_gpu_index": 2,
+    "nvml_uuid": "GPU-73447583-7399-dd0f-3e8a-e183a8511999"
+  },
+  "image_age": {
+    "count": 3200,
+    "mean": 0.04600199344349676,
+    "p95": 0.05675339512526989,
+    "max": 0.06362438900396228
+  }
+}

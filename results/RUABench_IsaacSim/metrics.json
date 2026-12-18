@@ -16,7 +16,10 @@
     "step2_duration": "03:01 -> 03:14 CST (~13 min)，主要耗时 uv 安装 isaaclab_rl 依赖（imageio-ffmpeg 64.8MB 下载慢）"
   },
   "checks": {
-    "ruabench_list": {"ok": true, "tasks": 65},
+    "ruabench_list": {
+      "ok": true,
+      "tasks": 65
+    },
     "check_config": {
       "ok": false,
       "command": "python -m ruabench run --task C-TR-01 --check-config",
@@ -36,5 +39,107 @@
     },
     "end_to_end": "未执行，资产缺失且 HF gated，无伪造成功率"
   },
-  "cleanup": "step2 进程自然结束，残留进程数 0；未启动其他服务"
+  "cleanup": "step2 进程自然结束，残留进程数 0；未启动其他服务",
+  "isaac_sim_run": {
+    "task_id": "C-TR-01",
+    "seed": [
+      42
+    ],
+    "mode": "offline",
+    "valid": true,
+    "infrastructure_error": null,
+    "physics_hz": 200,
+    "control_hz": 20,
+    "camera_hz": 20,
+    "camera_views": [
+      "external",
+      "wrist"
+    ],
+    "camera_size": [
+      640,
+      480
+    ],
+    "physics_steps": 32000,
+    "max_env_steps": 32000,
+    "sim_time_s": 160.0,
+    "wall_time_s": 209.19582241214812,
+    "rtf": 0.7648336288703474,
+    "startup_and_execution_s": 440.49313297029585,
+    "outcome": "failure",
+    "task_result": {
+      "status": "failure",
+      "reason": "task_step_budget_exhausted",
+      "metrics": {
+        "subtask_target_intercepted": false,
+        "score_target_intercepted": 0,
+        "subtask_inside_supported": false,
+        "score_inside_supported": 0,
+        "subtask_released_stable": false,
+        "score_released_stable": 0,
+        "subtask_other_parcels_retained": false,
+        "score_other_parcels_retained": 0,
+        "subtask_finish": false,
+        "score_finish": 0,
+        "score_completion_adjustment": 0,
+        "inside": 0.0,
+        "basket_supported": 0.0,
+        "all_other_parcels_returned": 0.0,
+        "target_on_belt": 0.0
+      },
+      "score": 0
+    },
+    "device": "cpu",
+    "gpu_dynamics_enabled": false,
+    "render_gpu": {
+      "cuda_ordinal": 0,
+      "cuda_uuid": "GPU-73447583-7399-dd0f-3e8a-e183a8511999",
+      "pci_bus_id": "0000:B1:00.0",
+      "rtx_gpu_index": 2,
+      "nvml_uuid": "GPU-73447583-7399-dd0f-3e8a-e183a8511999"
+    },
+    "image_age": {
+      "count": 3200,
+      "mean": 0.04600199344349676,
+      "p95": 0.05675339512526989,
+      "max": 0.06362438900396228
+    }
+  },
+  "assets": {
+    "downloaded_files": 9343,
+    "source": "hf-mirror RLinf/RUABench asset/**",
+    "gated": false,
+    "note": "RLinf/RUABench dataset is public; RLinf/assets is 404"
+  },
+  "metrics": [
+    [
+      "9343 files / 10.9GB",
+      "RUABench 资产下载",
+      "green",
+      "RLinf/RUABench asset/** 全部下载（公开数据集，无需申请）"
+    ],
+    [
+      "valid=true",
+      "Isaac Sim 真实 episode",
+      "green",
+      "C-TR-01 seed42 offline，zero_policy，失败原因 task_step_budget_exhausted"
+    ],
+    [
+      "32000 / 160s",
+      "物理步数 / 仿真时长",
+      "teal",
+      "200Hz 物理 / 20Hz 控制 / 20Hz 双相机 640×480；wall 209.2s，RTF 0.765"
+    ],
+    [
+      "440.5s",
+      "启动+执行总耗时",
+      "orange",
+      "149 GPU2 渲染；物理 device=cpu"
+    ],
+    [
+      "0",
+      "零策略任务分",
+      "purple",
+      "hold-pose 不动；仅验证环境/控制/评测链路通畅"
+    ]
+  ]
 }

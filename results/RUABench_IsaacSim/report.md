@@ -88,3 +88,30 @@ python -m pytest tests/unit/test_architecture_ratchet.py -q
 2. 校验资产：`cat "${RUABENCH_USD_ASSETS:-assets}/ASSET_VERSION.json"`。
 3. 重跑 `python -m ruabench run --task C-TR-01 --check-config`（零 GPU），确认 YAML 组合通过。
 4. 再验证 Isaac Sim 无头启动（接受 EULA）并跑 `zero_policy.py` 单 episode 冒烟（需 GPU 与资产）。
+
+
+## 5. 资产下载与 Isaac Sim 真实 episode 成功（2026-12-19 更新）
+
+### 5.1 权限核查与资产下载
+
+- 重新核查 Hugging Face：`RLinf/RUABench` 数据集实际为 **公开（gated=false，private=false）**，CC-BY-NC-4.0；`RLinf/assets` 是 404（旧文档名称），真实资产在 `RLinf/RUABench` 的 `asset/**` 下，共 9343 个文件、10.9GB（data/** 为 7.8TB 演示轨迹，未下载）。因此无需申请权限。
+- 通过 hf-mirror 用直接 curl + 文件列表缓存（3 workers、失败重试）把 `asset/**` 全部下载到 `/data/tangzh/ruabench_assets/asset`，最终 9343 个文件（`ASSET_VERSION.json`、licenses、materials、objects、scenes、tasks、robots 齐全）。
+- `python -m ruabench run --task C-TR-01 --check-config` 通过（解析出 workcell/room/object 等 YAML 路径，无缺失文件）。
+
+### 5.2 真实 Isaac Sim episode（C-TR-01，seed 42，offline）
+
+命令（149 服务器，GPU2，`RUABENCH_USD_ASSETS=/data/tangzh/ruabench_assets/asset`，`OMNI_KIT_ACCEPT_EULA=YES`）：
+
+```bash
+cd /data/tangzh/ruabench_src
+CUDA_VISIBLE_DEVICES=2 PYTHONPATH=/data/tangzh/ruabench_src   python -m ruabench eval --spec zero_policy --task C-TR-01 --scene warehouse --seed 42   --mode offline --output /data/tangzh/ruabench/runs/ct01_hold
+```
+
+实际结果（`ct01_hold_result_summary.json` / `ct01_hold_result.json`）：
+
+- **Isaac Sim 5.1.0 + Isaac Lab v2.3.2 成功启动并完成 1 个 episode**：`valid=true`、`infrastructure_error=null`、`outcome=failure`（零策略 hold-pose 未移动，按预期在步数预算耗尽时失败）；`reason=task_step_budget_exhausted`，score=0。
+- 协议参数实测：physics 200Hz / control 20Hz / camera 20Hz；双相机 `external` + `wrist`，640×480；物理步数 32000（max_env_steps=32000）；仿真时间 160.0s；wall_time 209.20s；RTF 0.7648；启动+执行总耗时 440.49s。
+- 渲染在 GPU2（renderer role RTX GPU index 2），物理动力学 device=cpu（`gpu_dynamics_enabled=false`）；图像年龄 mean 0.0460s / p95 0.0568s；产出 initial.png、final.png、review.mp4、wrist.mp4、events.jsonl 等。
+- 结束后服务已退出，GPU2 显存回到约 827MiB（他人常驻进程），未残留自有进程。
+
+> 说明：本次是“环境/渲染/控制/评测链路真实跑通”的零策略冒烟（零策略不是强策略），非任务成功或 Policy 能力评测；需要可行动策略（VLA/脚本策略等）才能评估成功率。
