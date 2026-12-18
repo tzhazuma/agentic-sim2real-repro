@@ -1,0 +1,3240 @@
+{
+  "pipeline": "p1_agentic_timebench",
+  "timestamp_utc": "2026-12-16T18:10:43Z",
+  "stage1_synthesis": {
+    "synthesizer_model": "qwen4-basalt",
+    "synthesizer_url": "http://127.0.0.1:18080/v1",
+    "max_repair_rounds": 3,
+    "n_total": 10,
+    "pass_at_1_count": 4,
+    "pass_at_1_rate": 0.4,
+    "pass_at_k_count": 7,
+    "pass_at_k_rate": 0.7,
+    "initially_failed_count": 6,
+    "repaired_count": 3,
+    "repair_recovery_rate": 0.5,
+    "records": [
+      {
+        "task_id": "t01_conveyor_intercept",
+        "category": "linear_conveyor",
+        "passed_stage1": false,
+        "pass_round": null,
+        "num_attempts": 4,
+        "attempts": [
+          {
+            "round": 0,
+            "llm_latency_s": 4.767,
+            "passed": false,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": true,
+              "egl_render_ok": true,
+              "warmup_ok": true,
+              "oracle_ok": false,
+              "error_stage": "oracle_solvability",
+              "error_detail": "ValueError: Offline oracle failed solvability check: SR=0.00, mean_score=75.0\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 406, in verify_stage1\n    raise ValueError(\nValueError: Offline oracle failed solvability check: SR=0.00, mean_score=75.0\n",
+              "warmup_stats": {
+                "steps": 100,
+                "max_qvel": 0.0491,
+                "min_contact_dist": 0.0,
+                "max_abs_xy": 0.2578,
+                "min_z": 0.032
+              },
+              "oracle_stats": {
+                "offline_sr": 0.0,
+                "offline_mean_score": 75.0,
+                "offline_mean_at_score": 0.9181,
+                "runs": [
+                  {
+                    "success": false,
+                    "score": 75,
+                    "at_score": 0.9023571428571427,
+                    "at_score_100": 90.23571428571428,
+                    "sim_t": 3.049999999999957,
+                    "wall_t": 3.049999999999997,
+                    "actions_taken": 10,
+                    "trace_events": 5
+                  },
+                  {
+                    "success": false,
+                    "score": 75,
+                    "at_score": 0.9250714285714287,
+                    "at_score_100": 92.50714285714287,
+                    "sim_t": 2.44999999999997,
+                    "wall_t": 2.4499999999999993,
+                    "actions_taken": 10,
+                    "trace_events": 5
+                  },
+                  {
+                    "success": false,
+                    "score": 75,
+                    "at_score": 0.9267857142857142,
+                    "at_score_100": 92.67857142857142,
+                    "sim_t": 2.299999999999973,
+                    "wall_t": 2.3,
+                    "actions_taken": 10,
+                    "trace_events": 5
+                  }
+                ],
+                "seed0_trace": [
+                  {
+                    "t_obs": 0.0,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.2442083687505733,
+                      "wy": 0.04889833645744687
+                    },
+                    "t_after": 0.5,
+                    "grasped": true,
+                    "score": 75,
+                    "tgt": [
+                      -0.244,
+                      0.049
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 0.5,
+                    "action": {
+                      "action": "release",
+                      "wx": 0.2,
+                      "wy": -0.14
+                    },
+                    "t_after": 1.4,
+                    "grasped": false,
+                    "score": 75,
+                    "tgt": [
+                      0.2,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 1.4,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.21096575238494156,
+                      "wy": -0.14
+                    },
+                    "t_after": 2.0,
+                    "grasped": false,
+                    "score": 75,
+                    "tgt": [
+                      0.2,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 2.0,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.1747462589298033,
+                      "wy": -0.14
+                    },
+                    "t_after": 2.15,
+                    "grasped": false,
+                    "score": 75,
+                    "tgt": [
+                      0.2,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 2.15,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.17115640371442525,
+                      "wy": -0.14
+                    },
+                    "t_after": 2.3,
+                    "grasped": false,
+                    "score": 75,
+                    "tgt": [
+                      0.2,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 2.3,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.16628329886071105,
+                      "wy": -0.14
+                    },
+                    "t_after": 2.45,
+                    "grasped": false,
+                    "score": 75,
+                    "tgt": [
+                      0.2,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "round": 1,
+            "llm_latency_s": 3.638,
+            "passed": false,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": true,
+              "egl_render_ok": true,
+              "warmup_ok": true,
+              "oracle_ok": false,
+              "error_stage": "oracle_solvability",
+              "error_detail": "ValueError: Offline oracle failed solvability check: SR=0.00, mean_score=75.0\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 406, in verify_stage1\n    raise ValueError(\nValueError: Offline oracle failed solvability check: SR=0.00, mean_score=75.0\n",
+              "warmup_stats": {
+                "steps": 100,
+                "max_qvel": 0.0491,
+                "min_contact_dist": 0.0,
+                "max_abs_xy": 0.2578,
+                "min_z": 0.032
+              },
+              "oracle_stats": {
+                "offline_sr": 0.0,
+                "offline_mean_score": 75.0,
+                "offline_mean_at_score": 0.9181,
+                "runs": [
+                  {
+                    "success": false,
+                    "score": 75,
+                    "at_score": 0.9023571428571427,
+                    "at_score_100": 90.23571428571428,
+                    "sim_t": 3.049999999999957,
+                    "wall_t": 3.049999999999997,
+                    "actions_taken": 10,
+                    "trace_events": 5
+                  },
+                  {
+                    "success": false,
+                    "score": 75,
+                    "at_score": 0.9250714285714287,
+                    "at_score_100": 92.50714285714287,
+                    "sim_t": 2.44999999999997,
+                    "wall_t": 2.4499999999999993,
+                    "actions_taken": 10,
+                    "trace_events": 5
+                  },
+                  {
+                    "success": false,
+                    "score": 75,
+                    "at_score": 0.9267857142857142,
+                    "at_score_100": 92.67857142857142,
+                    "sim_t": 2.299999999999973,
+                    "wall_t": 2.3,
+                    "actions_taken": 10,
+                    "trace_events": 5
+                  }
+                ],
+                "seed0_trace": [
+                  {
+                    "t_obs": 0.0,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.2442083687505733,
+                      "wy": 0.04889833645744687
+                    },
+                    "t_after": 0.5,
+                    "grasped": true,
+                    "score": 75,
+                    "tgt": [
+                      -0.244,
+                      0.049
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 0.5,
+                    "action": {
+                      "action": "release",
+                      "wx": 0.2,
+                      "wy": -0.14
+                    },
+                    "t_after": 1.4,
+                    "grasped": false,
+                    "score": 75,
+                    "tgt": [
+                      0.2,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 1.4,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.21096575238494156,
+                      "wy": -0.14
+                    },
+                    "t_after": 2.0,
+                    "grasped": false,
+                    "score": 75,
+                    "tgt": [
+                      0.2,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 2.0,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.1747462589298033,
+                      "wy": -0.14
+                    },
+                    "t_after": 2.15,
+                    "grasped": false,
+                    "score": 75,
+                    "tgt": [
+                      0.2,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 2.15,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.17115640371442525,
+                      "wy": -0.14
+                    },
+                    "t_after": 2.3,
+                    "grasped": false,
+                    "score": 75,
+                    "tgt": [
+                      0.2,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 2.3,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.16628329886071105,
+                      "wy": -0.14
+                    },
+                    "t_after": 2.45,
+                    "grasped": false,
+                    "score": 75,
+                    "tgt": [
+                      0.2,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "round": 2,
+            "llm_latency_s": 2.686,
+            "passed": false,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": true,
+              "egl_render_ok": true,
+              "warmup_ok": true,
+              "oracle_ok": false,
+              "error_stage": "oracle_solvability",
+              "error_detail": "ValueError: Offline oracle failed solvability check: SR=0.00, mean_score=75.0\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 406, in verify_stage1\n    raise ValueError(\nValueError: Offline oracle failed solvability check: SR=0.00, mean_score=75.0\n",
+              "warmup_stats": {
+                "steps": 100,
+                "max_qvel": 0.0491,
+                "min_contact_dist": 0.0,
+                "max_abs_xy": 0.2578,
+                "min_z": 0.032
+              },
+              "oracle_stats": {
+                "offline_sr": 0.0,
+                "offline_mean_score": 75.0,
+                "offline_mean_at_score": 0.9181,
+                "runs": [
+                  {
+                    "success": false,
+                    "score": 75,
+                    "at_score": 0.9023571428571427,
+                    "at_score_100": 90.23571428571428,
+                    "sim_t": 3.049999999999957,
+                    "wall_t": 3.049999999999997,
+                    "actions_taken": 10,
+                    "trace_events": 5
+                  },
+                  {
+                    "success": false,
+                    "score": 75,
+                    "at_score": 0.9250714285714287,
+                    "at_score_100": 92.50714285714287,
+                    "sim_t": 2.44999999999997,
+                    "wall_t": 2.4499999999999993,
+                    "actions_taken": 10,
+                    "trace_events": 5
+                  },
+                  {
+                    "success": false,
+                    "score": 75,
+                    "at_score": 0.9267857142857142,
+                    "at_score_100": 92.67857142857142,
+                    "sim_t": 2.299999999999973,
+                    "wall_t": 2.3,
+                    "actions_taken": 10,
+                    "trace_events": 5
+                  }
+                ],
+                "seed0_trace": [
+                  {
+                    "t_obs": 0.0,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.2442083687505733,
+                      "wy": 0.04889833645744687
+                    },
+                    "t_after": 0.5,
+                    "grasped": true,
+                    "score": 75,
+                    "tgt": [
+                      -0.244,
+                      0.049
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 0.5,
+                    "action": {
+                      "action": "release",
+                      "wx": 0.2,
+                      "wy": -0.14
+                    },
+                    "t_after": 1.4,
+                    "grasped": false,
+                    "score": 75,
+                    "tgt": [
+                      0.2,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 1.4,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.21096575238494156,
+                      "wy": -0.14
+                    },
+                    "t_after": 2.0,
+                    "grasped": false,
+                    "score": 75,
+                    "tgt": [
+                      0.2,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 2.0,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.1747462589298033,
+                      "wy": -0.14
+                    },
+                    "t_after": 2.15,
+                    "grasped": false,
+                    "score": 75,
+                    "tgt": [
+                      0.2,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 2.15,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.17115640371442525,
+                      "wy": -0.14
+                    },
+                    "t_after": 2.3,
+                    "grasped": false,
+                    "score": 75,
+                    "tgt": [
+                      0.2,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 2.3,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.16628329886071105,
+                      "wy": -0.14
+                    },
+                    "t_after": 2.45,
+                    "grasped": false,
+                    "score": 75,
+                    "tgt": [
+                      0.2,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "round": 3,
+            "llm_latency_s": 2.954,
+            "passed": false,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": true,
+              "egl_render_ok": true,
+              "warmup_ok": true,
+              "oracle_ok": false,
+              "error_stage": "oracle_solvability",
+              "error_detail": "ValueError: Offline oracle failed solvability check: SR=0.00, mean_score=75.0\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 406, in verify_stage1\n    raise ValueError(\nValueError: Offline oracle failed solvability check: SR=0.00, mean_score=75.0\n",
+              "warmup_stats": {
+                "steps": 100,
+                "max_qvel": 0.0491,
+                "min_contact_dist": 0.0,
+                "max_abs_xy": 0.2578,
+                "min_z": 0.032
+              },
+              "oracle_stats": {
+                "offline_sr": 0.0,
+                "offline_mean_score": 75.0,
+                "offline_mean_at_score": 0.9181,
+                "runs": [
+                  {
+                    "success": false,
+                    "score": 75,
+                    "at_score": 0.9023571428571427,
+                    "at_score_100": 90.23571428571428,
+                    "sim_t": 3.049999999999957,
+                    "wall_t": 3.049999999999997,
+                    "actions_taken": 10,
+                    "trace_events": 5
+                  },
+                  {
+                    "success": false,
+                    "score": 75,
+                    "at_score": 0.9250714285714287,
+                    "at_score_100": 92.50714285714287,
+                    "sim_t": 2.44999999999997,
+                    "wall_t": 2.4499999999999993,
+                    "actions_taken": 10,
+                    "trace_events": 5
+                  },
+                  {
+                    "success": false,
+                    "score": 75,
+                    "at_score": 0.9267857142857142,
+                    "at_score_100": 92.67857142857142,
+                    "sim_t": 2.299999999999973,
+                    "wall_t": 2.3,
+                    "actions_taken": 10,
+                    "trace_events": 5
+                  }
+                ],
+                "seed0_trace": [
+                  {
+                    "t_obs": 0.0,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.2442083687505733,
+                      "wy": 0.04889833645744687
+                    },
+                    "t_after": 0.5,
+                    "grasped": true,
+                    "score": 75,
+                    "tgt": [
+                      -0.244,
+                      0.049
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 0.5,
+                    "action": {
+                      "action": "release",
+                      "wx": 0.2,
+                      "wy": -0.14
+                    },
+                    "t_after": 1.4,
+                    "grasped": false,
+                    "score": 75,
+                    "tgt": [
+                      0.2,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 1.4,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.21096575238494156,
+                      "wy": -0.14
+                    },
+                    "t_after": 2.0,
+                    "grasped": false,
+                    "score": 75,
+                    "tgt": [
+                      0.2,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 2.0,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.1747462589298033,
+                      "wy": -0.14
+                    },
+                    "t_after": 2.15,
+                    "grasped": false,
+                    "score": 75,
+                    "tgt": [
+                      0.2,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 2.15,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.17115640371442525,
+                      "wy": -0.14
+                    },
+                    "t_after": 2.3,
+                    "grasped": false,
+                    "score": 75,
+                    "tgt": [
+                      0.2,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 2.3,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.16628329886071105,
+                      "wy": -0.14
+                    },
+                    "t_after": 2.45,
+                    "grasped": false,
+                    "score": 75,
+                    "tgt": [
+                      0.2,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.2,
+                      -0.14
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "t02_turntable_pick",
+        "category": "rotating_turntable",
+        "passed_stage1": true,
+        "pass_round": 1,
+        "num_attempts": 2,
+        "attempts": [
+          {
+            "round": 0,
+            "llm_latency_s": 5.678,
+            "passed": false,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": true,
+              "egl_render_ok": true,
+              "warmup_ok": true,
+              "oracle_ok": false,
+              "error_stage": "oracle_solvability",
+              "error_detail": "ValueError: Offline oracle failed solvability check: SR=0.00, mean_score=50.0\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 406, in verify_stage1\n    raise ValueError(\nValueError: Offline oracle failed solvability check: SR=0.00, mean_score=50.0\n",
+              "warmup_stats": {
+                "steps": 100,
+                "max_qvel": 0.0491,
+                "min_contact_dist": 0.0,
+                "max_abs_xy": 0.1052,
+                "min_z": 0.032
+              },
+              "oracle_stats": {
+                "offline_sr": 0.0,
+                "offline_mean_score": 50.0,
+                "offline_mean_at_score": 0.4792,
+                "runs": [
+                  {
+                    "success": false,
+                    "score": 50,
+                    "at_score": 0.48392857142857143,
+                    "at_score_100": 48.392857142857146,
+                    "sim_t": 2.9499999999999593,
+                    "wall_t": 2.9499999999999975,
+                    "actions_taken": 10,
+                    "trace_events": 4
+                  },
+                  {
+                    "success": false,
+                    "score": 50,
+                    "at_score": 0.4803571428571428,
+                    "at_score_100": 48.035714285714285,
+                    "sim_t": 3.049999999999957,
+                    "wall_t": 3.049999999999997,
+                    "actions_taken": 10,
+                    "trace_events": 4
+                  },
+                  {
+                    "success": false,
+                    "score": 50,
+                    "at_score": 0.4732142857142857,
+                    "at_score_100": 47.32142857142857,
+                    "sim_t": 3.199999999999954,
+                    "wall_t": 3.1999999999999966,
+                    "actions_taken": 10,
+                    "trace_events": 4
+                  }
+                ],
+                "seed0_trace": [
+                  {
+                    "t_obs": 0.0,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.07841730740906007,
+                      "wy": -0.07232610947850981
+                    },
+                    "t_after": 0.3,
+                    "grasped": true,
+                    "score": 50,
+                    "tgt": [
+                      -0.078,
+                      -0.072
+                    ],
+                    "bin": [
+                      0.24,
+                      0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 0.3,
+                    "action": {
+                      "action": "release",
+                      "wx": 0.010353000950691041,
+                      "wy": -0.06639777367073592
+                    },
+                    "t_after": 0.75,
+                    "grasped": false,
+                    "score": 50,
+                    "tgt": [
+                      0.01,
+                      -0.066
+                    ],
+                    "bin": [
+                      0.24,
+                      0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 0.75,
+                    "action": {
+                      "action": "grasp",
+                      "wx": 0.010323729630524872,
+                      "wy": -0.06641482648292382
+                    },
+                    "t_after": 0.9,
+                    "grasped": true,
+                    "score": 50,
+                    "tgt": [
+                      0.01,
+                      -0.066
+                    ],
+                    "bin": [
+                      0.24,
+                      0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 0.9,
+                    "action": {
+                      "action": "release",
+                      "wx": 0.0580736565234927,
+                      "wy": 0.000466492989942207
+                    },
+                    "t_after": 1.3,
+                    "grasped": false,
+                    "score": 50,
+                    "tgt": [
+                      0.059,
+                      0.006
+                    ],
+                    "bin": [
+                      0.24,
+                      0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 1.3,
+                    "action": {
+                      "action": "grasp",
+                      "wx": 0.059228685147347575,
+                      "wy": 0.007603708460649849
+                    },
+                    "t_after": 1.45,
+                    "grasped": true,
+                    "score": 50,
+                    "tgt": [
+                      0.059,
+                      0.008
+                    ],
+                    "bin": [
+                      0.24,
+                      0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 1.45,
+                    "action": {
+                      "action": "release",
+                      "wx": 0.045438973505097575,
+                      "wy": 0.07196327363047132
+                    },
+                    "t_after": 1.85,
+                    "grasped": false,
+                    "score": 50,
+                    "tgt": [
+                      0.032,
+                      0.09
+                    ],
+                    "bin": [
+                      0.24,
+                      0.14
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "round": 1,
+            "llm_latency_s": 4.008,
+            "passed": true,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": true,
+              "egl_render_ok": true,
+              "warmup_ok": true,
+              "oracle_ok": true,
+              "error_stage": null,
+              "error_detail": null,
+              "warmup_stats": {
+                "steps": 100,
+                "max_qvel": 0.0491,
+                "min_contact_dist": 0.0,
+                "max_abs_xy": 0.1052,
+                "min_z": 0.032
+              },
+              "oracle_stats": {
+                "offline_sr": 1.0,
+                "offline_mean_score": 100.0,
+                "offline_mean_at_score": 0.9202,
+                "runs": [
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9285714285714286,
+                    "at_score_100": 92.85714285714286,
+                    "sim_t": 0.8500000000000006,
+                    "wall_t": 0.8500000000000002,
+                    "actions_taken": 2,
+                    "trace_events": 5
+                  },
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9214285714285715,
+                    "at_score_100": 92.14285714285715,
+                    "sim_t": 0.9000000000000007,
+                    "wall_t": 0.9000000000000002,
+                    "actions_taken": 2,
+                    "trace_events": 5
+                  },
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9107142857142857,
+                    "at_score_100": 91.07142857142857,
+                    "sim_t": 0.9500000000000007,
+                    "wall_t": 0.9500000000000003,
+                    "actions_taken": 2,
+                    "trace_events": 5
+                  }
+                ],
+                "seed0_trace": [
+                  {
+                    "t_obs": 0.0,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.07841730740906007,
+                      "wy": -0.07232610947850981
+                    },
+                    "t_after": 0.3,
+                    "grasped": true,
+                    "score": 50,
+                    "tgt": [
+                      -0.078,
+                      -0.072
+                    ],
+                    "bin": [
+                      0.24,
+                      0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 0.3,
+                    "action": {
+                      "action": "release",
+                      "wx": 0.24,
+                      "wy": 0.14
+                    },
+                    "t_after": 0.85,
+                    "grasped": false,
+                    "score": 100,
+                    "tgt": [
+                      0.24,
+                      0.14
+                    ],
+                    "bin": [
+                      0.24,
+                      0.14
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "t03_chirped_nonperiodic",
+        "category": "chirped_nonperiodic",
+        "passed_stage1": true,
+        "pass_round": 0,
+        "num_attempts": 1,
+        "attempts": [
+          {
+            "round": 0,
+            "llm_latency_s": 7.074,
+            "passed": true,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": true,
+              "egl_render_ok": true,
+              "warmup_ok": true,
+              "oracle_ok": true,
+              "error_stage": null,
+              "error_detail": null,
+              "warmup_stats": {
+                "steps": 100,
+                "max_qvel": 0.0491,
+                "min_contact_dist": 0.0,
+                "max_abs_xy": 0.1174,
+                "min_z": 0.032
+              },
+              "oracle_stats": {
+                "offline_sr": 1.0,
+                "offline_mean_score": 100.0,
+                "offline_mean_at_score": 0.95,
+                "runs": [
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9589285714285715,
+                    "at_score_100": 95.89285714285715,
+                    "sim_t": 0.5000000000000003,
+                    "wall_t": 0.49999999999999994,
+                    "actions_taken": 2,
+                    "trace_events": 5
+                  },
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9571428571428572,
+                    "at_score_100": 95.71428571428572,
+                    "sim_t": 0.4500000000000003,
+                    "wall_t": 0.44999999999999996,
+                    "actions_taken": 2,
+                    "trace_events": 4
+                  },
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9339285714285713,
+                    "at_score_100": 93.39285714285714,
+                    "sim_t": 0.7000000000000005,
+                    "wall_t": 0.7000000000000001,
+                    "actions_taken": 2,
+                    "trace_events": 5
+                  }
+                ],
+                "seed0_trace": [
+                  {
+                    "t_obs": 0.0,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.08445037221446434,
+                      "wy": -0.07973003416933364
+                    },
+                    "t_after": 0.25,
+                    "grasped": true,
+                    "score": 50,
+                    "tgt": [
+                      -0.084,
+                      -0.08
+                    ],
+                    "bin": [
+                      -0.22,
+                      -0.15
+                    ]
+                  },
+                  {
+                    "t_obs": 0.25,
+                    "action": {
+                      "action": "release",
+                      "wx": -0.22,
+                      "wy": -0.15
+                    },
+                    "t_after": 0.5,
+                    "grasped": false,
+                    "score": 100,
+                    "tgt": [
+                      -0.22,
+                      -0.15
+                    ],
+                    "bin": [
+                      -0.22,
+                      -0.15
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "t04_thermal_anneal_deadline",
+        "category": "analytical_thermal_deadline",
+        "passed_stage1": true,
+        "pass_round": 0,
+        "num_attempts": 1,
+        "attempts": [
+          {
+            "round": 0,
+            "llm_latency_s": 5.912,
+            "passed": true,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": true,
+              "egl_render_ok": true,
+              "warmup_ok": true,
+              "oracle_ok": true,
+              "error_stage": null,
+              "error_detail": null,
+              "warmup_stats": {
+                "steps": 100,
+                "max_qvel": 0.0491,
+                "min_contact_dist": 0.0,
+                "max_abs_xy": 0.0817,
+                "min_z": 0.032
+              },
+              "oracle_stats": {
+                "offline_sr": 1.0,
+                "offline_mean_score": 100.0,
+                "offline_mean_at_score": 0.9359,
+                "runs": [
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9346153846153846,
+                    "at_score_100": 93.46153846153847,
+                    "sim_t": 0.8000000000000006,
+                    "wall_t": 0.8000000000000002,
+                    "actions_taken": 3,
+                    "trace_events": 5
+                  },
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9384615384615385,
+                    "at_score_100": 93.84615384615384,
+                    "sim_t": 0.7500000000000006,
+                    "wall_t": 0.7500000000000001,
+                    "actions_taken": 3,
+                    "trace_events": 5
+                  },
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9346153846153846,
+                    "at_score_100": 93.46153846153847,
+                    "sim_t": 0.7000000000000005,
+                    "wall_t": 0.7000000000000001,
+                    "actions_taken": 3,
+                    "trace_events": 5
+                  }
+                ],
+                "seed0_trace": [
+                  {
+                    "t_obs": 0.0,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.06997886036534612,
+                      "wy": -0.08007575537881254
+                    },
+                    "t_after": 0.25,
+                    "grasped": true,
+                    "score": 50,
+                    "tgt": [
+                      -0.07,
+                      -0.08
+                    ],
+                    "bin": [
+                      0.22,
+                      0.15
+                    ]
+                  },
+                  {
+                    "t_obs": 0.25,
+                    "action": {
+                      "action": "click_move",
+                      "wx": 0.22,
+                      "wy": 0.15
+                    },
+                    "t_after": 0.7,
+                    "grasped": true,
+                    "score": 75,
+                    "tgt": [
+                      0.22,
+                      0.15
+                    ],
+                    "bin": [
+                      0.22,
+                      0.15
+                    ]
+                  },
+                  {
+                    "t_obs": 0.7,
+                    "action": {
+                      "action": "release",
+                      "wx": 0.22,
+                      "wy": 0.15
+                    },
+                    "t_after": 0.8,
+                    "grasped": false,
+                    "score": 100,
+                    "tgt": [
+                      0.22,
+                      0.15
+                    ],
+                    "bin": [
+                      0.22,
+                      0.15
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "t05_moving_bin_transfer",
+        "category": "moving_bin_placement",
+        "passed_stage1": false,
+        "pass_round": null,
+        "num_attempts": 4,
+        "attempts": [
+          {
+            "round": 0,
+            "llm_latency_s": 7.762,
+            "passed": false,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": false,
+              "egl_render_ok": false,
+              "warmup_ok": false,
+              "oracle_ok": false,
+              "error_stage": "mjcf_or_render",
+              "error_detail": "IndexError: index 2 is out of bounds for axis 0 with size 2\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 315, in verify_stage1\n    env = DynamicTabletopEnv(spec, seed=0, render_rgb=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 313, in __init__\n    self.reset(seed)\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 388, in reset\n    self.step_fn(self.model, self.data, 0.0, self.physics_dt, self.env_state)\n  File \"<dynamic_step_code>\", line 16, in step_dynamics\nIndexError: index 2 is out of bounds for axis 0 with size 2\n",
+              "warmup_stats": {},
+              "oracle_stats": {}
+            }
+          },
+          {
+            "round": 1,
+            "llm_latency_s": 5.328,
+            "passed": false,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": false,
+              "egl_render_ok": false,
+              "warmup_ok": false,
+              "oracle_ok": false,
+              "error_stage": "mjcf_or_render",
+              "error_detail": "IndexError: index 2 is out of bounds for axis 0 with size 2\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 315, in verify_stage1\n    env = DynamicTabletopEnv(spec, seed=0, render_rgb=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 313, in __init__\n    self.reset(seed)\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 388, in reset\n    self.step_fn(self.model, self.data, 0.0, self.physics_dt, self.env_state)\n  File \"<dynamic_step_code>\", line 16, in step_dynamics\nIndexError: index 2 is out of bounds for axis 0 with size 2\n",
+              "warmup_stats": {},
+              "oracle_stats": {}
+            }
+          },
+          {
+            "round": 2,
+            "llm_latency_s": 2.573,
+            "passed": false,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": false,
+              "egl_render_ok": false,
+              "warmup_ok": false,
+              "oracle_ok": false,
+              "error_stage": "mjcf_or_render",
+              "error_detail": "IndexError: index 2 is out of bounds for axis 0 with size 2\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 315, in verify_stage1\n    env = DynamicTabletopEnv(spec, seed=0, render_rgb=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 313, in __init__\n    self.reset(seed)\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 388, in reset\n    self.step_fn(self.model, self.data, 0.0, self.physics_dt, self.env_state)\n  File \"<dynamic_step_code>\", line 16, in step_dynamics\nIndexError: index 2 is out of bounds for axis 0 with size 2\n",
+              "warmup_stats": {},
+              "oracle_stats": {}
+            }
+          },
+          {
+            "round": 3,
+            "llm_latency_s": 2.794,
+            "passed": false,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": false,
+              "egl_render_ok": false,
+              "warmup_ok": false,
+              "oracle_ok": false,
+              "error_stage": "mjcf_or_render",
+              "error_detail": "IndexError: index 2 is out of bounds for axis 0 with size 2\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 315, in verify_stage1\n    env = DynamicTabletopEnv(spec, seed=0, render_rgb=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 313, in __init__\n    self.reset(seed)\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 388, in reset\n    self.step_fn(self.model, self.data, 0.0, self.physics_dt, self.env_state)\n  File \"<dynamic_step_code>\", line 16, in step_dynamics\nIndexError: index 2 is out of bounds for axis 0 with size 2\n",
+              "warmup_stats": {},
+              "oracle_stats": {}
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "t06_oscillating_gate_slalom",
+        "category": "oscillating_gate",
+        "passed_stage1": false,
+        "pass_round": null,
+        "num_attempts": 4,
+        "attempts": [
+          {
+            "round": 0,
+            "llm_latency_s": 6.133,
+            "passed": false,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": false,
+              "egl_render_ok": false,
+              "warmup_ok": false,
+              "oracle_ok": false,
+              "error_stage": "mjcf_or_render",
+              "error_detail": "IndexError: index 3 is out of bounds for axis 0 with size 3\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 315, in verify_stage1\n    env = DynamicTabletopEnv(spec, seed=0, render_rgb=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 313, in __init__\n    self.reset(seed)\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 388, in reset\n    self.step_fn(self.model, self.data, 0.0, self.physics_dt, self.env_state)\n  File \"<dynamic_step_code>\", line 11, in step_dynamics\nIndexError: index 3 is out of bounds for axis 0 with size 3\n",
+              "warmup_stats": {},
+              "oracle_stats": {}
+            }
+          },
+          {
+            "round": 1,
+            "llm_latency_s": 2.446,
+            "passed": false,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": false,
+              "egl_render_ok": false,
+              "warmup_ok": false,
+              "oracle_ok": false,
+              "error_stage": "mjcf_or_render",
+              "error_detail": "IndexError: index 3 is out of bounds for axis 0 with size 3\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 315, in verify_stage1\n    env = DynamicTabletopEnv(spec, seed=0, render_rgb=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 313, in __init__\n    self.reset(seed)\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 388, in reset\n    self.step_fn(self.model, self.data, 0.0, self.physics_dt, self.env_state)\n  File \"<dynamic_step_code>\", line 11, in step_dynamics\nIndexError: index 3 is out of bounds for axis 0 with size 3\n",
+              "warmup_stats": {},
+              "oracle_stats": {}
+            }
+          },
+          {
+            "round": 2,
+            "llm_latency_s": 3.287,
+            "passed": false,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": false,
+              "egl_render_ok": false,
+              "warmup_ok": false,
+              "oracle_ok": false,
+              "error_stage": "mjcf_or_render",
+              "error_detail": "IndexError: index 3 is out of bounds for axis 0 with size 3\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 315, in verify_stage1\n    env = DynamicTabletopEnv(spec, seed=0, render_rgb=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 313, in __init__\n    self.reset(seed)\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 388, in reset\n    self.step_fn(self.model, self.data, 0.0, self.physics_dt, self.env_state)\n  File \"<dynamic_step_code>\", line 11, in step_dynamics\nIndexError: index 3 is out of bounds for axis 0 with size 3\n",
+              "warmup_stats": {},
+              "oracle_stats": {}
+            }
+          },
+          {
+            "round": 3,
+            "llm_latency_s": 2.422,
+            "passed": false,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": false,
+              "egl_render_ok": false,
+              "warmup_ok": false,
+              "oracle_ok": false,
+              "error_stage": "mjcf_or_render",
+              "error_detail": "IndexError: index 3 is out of bounds for axis 0 with size 3\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 315, in verify_stage1\n    env = DynamicTabletopEnv(spec, seed=0, render_rgb=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 313, in __init__\n    self.reset(seed)\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 388, in reset\n    self.step_fn(self.model, self.data, 0.0, self.physics_dt, self.env_state)\n  File \"<dynamic_step_code>\", line 11, in step_dynamics\nIndexError: index 3 is out of bounds for axis 0 with size 3\n",
+              "warmup_stats": {},
+              "oracle_stats": {}
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "t07_switch_relay_conveyor",
+        "category": "multi_stage_relay",
+        "passed_stage1": true,
+        "pass_round": 2,
+        "num_attempts": 3,
+        "attempts": [
+          {
+            "round": 0,
+            "llm_latency_s": 5.92,
+            "passed": false,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": false,
+              "egl_render_ok": false,
+              "warmup_ok": false,
+              "oracle_ok": false,
+              "error_stage": "mjcf_or_render",
+              "error_detail": "IndexError: index 3 is out of bounds for axis 0 with size 3\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 315, in verify_stage1\n    env = DynamicTabletopEnv(spec, seed=0, render_rgb=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 313, in __init__\n    self.reset(seed)\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 388, in reset\n    self.step_fn(self.model, self.data, 0.0, self.physics_dt, self.env_state)\n  File \"<dynamic_step_code>\", line 9, in step_dynamics\nIndexError: index 3 is out of bounds for axis 0 with size 3\n",
+              "warmup_stats": {},
+              "oracle_stats": {}
+            }
+          },
+          {
+            "round": 1,
+            "llm_latency_s": 3.187,
+            "passed": false,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": false,
+              "egl_render_ok": false,
+              "warmup_ok": false,
+              "oracle_ok": false,
+              "error_stage": "mjcf_or_render",
+              "error_detail": "ValueError: Required camera 'top_cam' missing from MJCF\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 322, in verify_stage1\n    raise ValueError(\"Required camera 'top_cam' missing from MJCF\")\nValueError: Required camera 'top_cam' missing from MJCF\n",
+              "warmup_stats": {},
+              "oracle_stats": {}
+            }
+          },
+          {
+            "round": 2,
+            "llm_latency_s": 2.553,
+            "passed": true,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": true,
+              "egl_render_ok": true,
+              "warmup_ok": true,
+              "oracle_ok": true,
+              "error_stage": null,
+              "error_detail": null,
+              "warmup_stats": {
+                "steps": 100,
+                "max_qvel": 0.0491,
+                "min_contact_dist": 0.0,
+                "max_abs_xy": 0.18,
+                "min_z": 0.032
+              },
+              "oracle_stats": {
+                "offline_sr": 1.0,
+                "offline_mean_score": 100.0,
+                "offline_mean_at_score": 0.9125,
+                "runs": [
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9038235294117646,
+                    "at_score_100": 90.38235294117646,
+                    "sim_t": 1.2999999999999943,
+                    "wall_t": 1.3000000000000005,
+                    "actions_taken": 4,
+                    "trace_events": 4
+                  },
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9117647058823529,
+                    "at_score_100": 91.17647058823529,
+                    "sim_t": 1.1999999999999964,
+                    "wall_t": 1.2000000000000004,
+                    "actions_taken": 4,
+                    "trace_events": 4
+                  },
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9217647058823529,
+                    "at_score_100": 92.17647058823529,
+                    "sim_t": 1.0000000000000007,
+                    "wall_t": 1.0000000000000002,
+                    "actions_taken": 4,
+                    "trace_events": 4
+                  }
+                ],
+                "seed0_trace": [
+                  {
+                    "t_obs": 0.0,
+                    "action": {
+                      "action": "click_move",
+                      "wx": -0.24065639841712896,
+                      "wy": -0.1
+                    },
+                    "t_after": 0.3,
+                    "grasped": false,
+                    "score": 15,
+                    "tgt": [
+                      -0.175,
+                      0.1
+                    ],
+                    "bin": [
+                      0.22,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 0.3,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.17814097656655972,
+                      "wy": 0.1
+                    },
+                    "t_after": 0.65,
+                    "grasped": true,
+                    "score": 65,
+                    "tgt": [
+                      -0.178,
+                      0.1
+                    ],
+                    "bin": [
+                      0.22,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 0.65,
+                    "action": {
+                      "action": "click_move",
+                      "wx": 0.22,
+                      "wy": -0.14
+                    },
+                    "t_after": 1.2,
+                    "grasped": true,
+                    "score": 65,
+                    "tgt": [
+                      0.22,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.22,
+                      -0.14
+                    ]
+                  },
+                  {
+                    "t_obs": 1.2,
+                    "action": {
+                      "action": "release",
+                      "wx": 0.22,
+                      "wy": -0.14
+                    },
+                    "t_after": 1.3,
+                    "grasped": false,
+                    "score": 100,
+                    "tgt": [
+                      0.22,
+                      -0.14
+                    ],
+                    "bin": [
+                      0.22,
+                      -0.14
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "t08_pendulum_rendezvous",
+        "category": "harmonic_pendulum",
+        "passed_stage1": true,
+        "pass_round": 1,
+        "num_attempts": 2,
+        "attempts": [
+          {
+            "round": 0,
+            "llm_latency_s": 4.336,
+            "passed": false,
+            "diag": {
+              "schema_ok": false,
+              "mjcf_ok": false,
+              "egl_render_ok": false,
+              "warmup_ok": false,
+              "oracle_ok": false,
+              "error_stage": "llm_or_json_parse",
+              "error_detail": "JSONDecodeError: Invalid control character at: line 17 column 2444 (char 5546)"
+            }
+          },
+          {
+            "round": 1,
+            "llm_latency_s": 2.024,
+            "passed": true,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": true,
+              "egl_render_ok": true,
+              "warmup_ok": true,
+              "oracle_ok": true,
+              "error_stage": null,
+              "error_detail": null,
+              "warmup_stats": {
+                "steps": 100,
+                "max_qvel": 0.0491,
+                "min_contact_dist": 0.0,
+                "max_abs_xy": 0.22,
+                "min_z": 0.032
+              },
+              "oracle_stats": {
+                "offline_sr": 1.0,
+                "offline_mean_score": 100.0,
+                "offline_mean_at_score": 0.9321,
+                "runs": [
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9178571428571428,
+                    "at_score_100": 91.78571428571428,
+                    "sim_t": 0.9500000000000007,
+                    "wall_t": 0.9500000000000003,
+                    "actions_taken": 2,
+                    "trace_events": 4
+                  },
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9446428571428571,
+                    "at_score_100": 94.46428571428571,
+                    "sim_t": 0.6500000000000005,
+                    "wall_t": 0.65,
+                    "actions_taken": 2,
+                    "trace_events": 4
+                  },
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9339285714285713,
+                    "at_score_100": 93.39285714285714,
+                    "sim_t": 0.7500000000000006,
+                    "wall_t": 0.7500000000000001,
+                    "actions_taken": 2,
+                    "trace_events": 4
+                  }
+                ],
+                "seed0_trace": [
+                  {
+                    "t_obs": 0.0,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.2184695090603849,
+                      "wy": 0.0705799678131174
+                    },
+                    "t_after": 0.5,
+                    "grasped": true,
+                    "score": 75,
+                    "tgt": [
+                      -0.218,
+                      0.071
+                    ],
+                    "bin": [
+                      0.0,
+                      -0.16
+                    ]
+                  },
+                  {
+                    "t_obs": 0.5,
+                    "action": {
+                      "action": "release",
+                      "wx": 0.0,
+                      "wy": -0.16
+                    },
+                    "t_after": 0.95,
+                    "grasped": false,
+                    "score": 100,
+                    "tgt": [
+                      0.0,
+                      -0.16
+                    ],
+                    "bin": [
+                      0.0,
+                      -0.16
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "t09_stress_quasi_static",
+        "category": "stress_quasi_static",
+        "passed_stage1": true,
+        "pass_round": 0,
+        "num_attempts": 1,
+        "attempts": [
+          {
+            "round": 0,
+            "llm_latency_s": 3.163,
+            "passed": true,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": true,
+              "egl_render_ok": true,
+              "warmup_ok": true,
+              "oracle_ok": true,
+              "error_stage": null,
+              "error_detail": null,
+              "warmup_stats": {
+                "steps": 100,
+                "max_qvel": 0.0491,
+                "min_contact_dist": 0.0,
+                "max_abs_xy": 0.12,
+                "min_z": 0.032
+              },
+              "oracle_stats": {
+                "offline_sr": 1.0,
+                "offline_mean_score": 100.0,
+                "offline_mean_at_score": 0.9325,
+                "runs": [
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9324999999999999,
+                    "at_score_100": 93.24999999999999,
+                    "sim_t": 1.0000000000000007,
+                    "wall_t": 1.0000000000000002,
+                    "actions_taken": 3,
+                    "trace_events": 5
+                  },
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9324999999999999,
+                    "at_score_100": 93.24999999999999,
+                    "sim_t": 1.0000000000000007,
+                    "wall_t": 1.0000000000000002,
+                    "actions_taken": 3,
+                    "trace_events": 5
+                  },
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9324999999999999,
+                    "at_score_100": 93.24999999999999,
+                    "sim_t": 1.0000000000000007,
+                    "wall_t": 1.0000000000000002,
+                    "actions_taken": 3,
+                    "trace_events": 5
+                  }
+                ],
+                "seed0_trace": [
+                  {
+                    "t_obs": 0.0,
+                    "action": {
+                      "action": "click_move",
+                      "wx": -0.11966336493648115,
+                      "wy": 0.08
+                    },
+                    "t_after": 0.35,
+                    "grasped": false,
+                    "score": 25,
+                    "tgt": [
+                      -0.12,
+                      0.08
+                    ],
+                    "bin": [
+                      0.18,
+                      -0.12
+                    ]
+                  },
+                  {
+                    "t_obs": 0.35,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.11965028576331233,
+                      "wy": 0.08
+                    },
+                    "t_after": 0.5,
+                    "grasped": true,
+                    "score": 50,
+                    "tgt": [
+                      -0.12,
+                      0.08
+                    ],
+                    "bin": [
+                      0.18,
+                      -0.12
+                    ]
+                  },
+                  {
+                    "t_obs": 0.5,
+                    "action": {
+                      "action": "release",
+                      "wx": 0.18,
+                      "wy": -0.12
+                    },
+                    "t_after": 1.0,
+                    "grasped": false,
+                    "score": 100,
+                    "tgt": [
+                      0.18,
+                      -0.12
+                    ],
+                    "bin": [
+                      0.18,
+                      -0.12
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "task_id": "t10_stress_wide_tolerance",
+        "category": "stress_wide_tolerance",
+        "passed_stage1": true,
+        "pass_round": 0,
+        "num_attempts": 1,
+        "attempts": [
+          {
+            "round": 0,
+            "llm_latency_s": 4.293,
+            "passed": true,
+            "diag": {
+              "schema_ok": true,
+              "mjcf_ok": true,
+              "egl_render_ok": true,
+              "warmup_ok": true,
+              "oracle_ok": true,
+              "error_stage": null,
+              "error_detail": null,
+              "warmup_stats": {
+                "steps": 100,
+                "max_qvel": 0.049,
+                "min_contact_dist": -0.0004,
+                "max_abs_xy": 0.0455,
+                "min_z": 0.0316
+              },
+              "oracle_stats": {
+                "offline_sr": 1.0,
+                "offline_mean_score": 100.0,
+                "offline_mean_at_score": 0.9801,
+                "runs": [
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9833333333333333,
+                    "at_score_100": 98.33333333333333,
+                    "sim_t": 0.30000000000000016,
+                    "wall_t": 0.3,
+                    "actions_taken": 1,
+                    "trace_events": 2
+                  },
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9805555555555555,
+                    "at_score_100": 98.05555555555556,
+                    "sim_t": 0.3500000000000002,
+                    "wall_t": 0.35,
+                    "actions_taken": 1,
+                    "trace_events": 2
+                  },
+                  {
+                    "success": true,
+                    "score": 100,
+                    "at_score": 0.9763888888888889,
+                    "at_score_100": 97.63888888888889,
+                    "sim_t": 0.40000000000000024,
+                    "wall_t": 0.39999999999999997,
+                    "actions_taken": 1,
+                    "trace_events": 3
+                  }
+                ],
+                "seed0_trace": [
+                  {
+                    "t_obs": 0.0,
+                    "action": {
+                      "action": "grasp",
+                      "wx": -0.036039297128060775,
+                      "wy": -0.04797050200399564
+                    },
+                    "t_after": 0.3,
+                    "grasped": true,
+                    "score": 100,
+                    "tgt": [
+                      -0.036,
+                      -0.048
+                    ],
+                    "bin": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "stage2_temporal_guard": {
+    "latencies_s": [
+      0.0,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "oracle_seeds_per_latency": 5,
+    "blind_seeds_per_latency": 10,
+    "n_stage1_valid": 7,
+    "n_accepted": 4,
+    "n_rejected": 3,
+    "acceptance_rate": 0.5714285714285714,
+    "accepted_task_ids": [
+      "t02_turntable_pick",
+      "t04_thermal_anneal_deadline",
+      "t07_switch_relay_conveyor",
+      "t08_pendulum_rendezvous"
+    ],
+    "rejected_summary": [
+      {
+        "task_id": "t03_chirped_nonperiodic",
+        "reasons": [
+          "non_monotonic_aliasing (sr@0.5=0.20, sr@2.0=0.60)"
+        ]
+      },
+      {
+        "task_id": "t09_stress_quasi_static",
+        "reasons": [
+          "trivial_latency_insensitive (sr_drop=0.00, rho_sr_curve=0.000, at_drop=0.450, rho_at_curve=-1.000)"
+        ]
+      },
+      {
+        "task_id": "t10_stress_wide_tolerance",
+        "reasons": [
+          "random_hit_high_tolerance (blind_mean_sr=1.00, blind_max_sr=1.00, blind_mean_score=100.0)",
+          "trivial_latency_insensitive (sr_drop=0.00, rho_sr_curve=0.000, at_drop=0.122, rho_at_curve=-1.000)"
+        ]
+      }
+    ],
+    "pooled_accepted_spearman": {
+      "sr_rho": -0.7214,
+      "sr_p": 0.0,
+      "score_rho": -0.6111,
+      "score_p": 0.0,
+      "at_score_rho": -0.759,
+      "at_score_p": 0.0
+    },
+    "accepted_mean_curve": {
+      "0.00": {
+        "latency_s": 0.0,
+        "mean_oracle_sr": 1.0,
+        "mean_oracle_score": 100.0,
+        "mean_oracle_at_score": 0.9233,
+        "mean_blind_sr": 0.025
+      },
+      "0.25": {
+        "latency_s": 0.25,
+        "mean_oracle_sr": 0.8,
+        "mean_oracle_score": 82.5,
+        "mean_oracle_at_score": 0.6907,
+        "mean_blind_sr": 0.05
+      },
+      "0.50": {
+        "latency_s": 0.5,
+        "mean_oracle_sr": 0.5,
+        "mean_oracle_score": 52.5,
+        "mean_oracle_at_score": 0.368,
+        "mean_blind_sr": 0.025
+      },
+      "1.00": {
+        "latency_s": 1.0,
+        "mean_oracle_sr": 0.25,
+        "mean_oracle_score": 34.75,
+        "mean_oracle_at_score": 0.1643,
+        "mean_blind_sr": 0.025
+      },
+      "2.00": {
+        "latency_s": 2.0,
+        "mean_oracle_sr": 0.0,
+        "mean_oracle_score": 23.75,
+        "mean_oracle_at_score": 0.1286,
+        "mean_blind_sr": 0.025
+      }
+    },
+    "tasks": [
+      {
+        "task_id": "t02_turntable_pick",
+        "category": "rotating_turntable",
+        "accepted": true,
+        "rejection_reasons": [],
+        "oracle_sweep": {
+          "0.00": {
+            "latency_s": 0.0,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.9236,
+            "mean_at_score_100": 92.36
+          },
+          "0.25": {
+            "latency_s": 0.25,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.8489,
+            "mean_at_score_100": 84.89
+          },
+          "0.50": {
+            "latency_s": 0.5,
+            "sr": 0.0,
+            "mean_score": 5.0,
+            "mean_at_score": 0.0454,
+            "mean_at_score_100": 4.54
+          },
+          "1.00": {
+            "latency_s": 1.0,
+            "sr": 0.0,
+            "mean_score": 0.0,
+            "mean_at_score": 0.0,
+            "mean_at_score_100": 0.0
+          },
+          "2.00": {
+            "latency_s": 2.0,
+            "sr": 0.0,
+            "mean_score": 25.0,
+            "mean_at_score": 0.1279,
+            "mean_at_score_100": 12.79
+          }
+        },
+        "blind_sweep": {
+          "0.00": {
+            "latency_s": 0.0,
+            "sr": 0.0,
+            "mean_score": 40.0,
+            "mean_at_score": 0.3096
+          },
+          "0.25": {
+            "latency_s": 0.25,
+            "sr": 0.0,
+            "mean_score": 40.0,
+            "mean_at_score": 0.2918
+          },
+          "0.50": {
+            "latency_s": 0.5,
+            "sr": 0.0,
+            "mean_score": 32.5,
+            "mean_at_score": 0.2063
+          },
+          "1.00": {
+            "latency_s": 1.0,
+            "sr": 0.0,
+            "mean_score": 32.5,
+            "mean_at_score": 0.1886
+          },
+          "2.00": {
+            "latency_s": 2.0,
+            "sr": 0.0,
+            "mean_score": 17.5,
+            "mean_at_score": 0.0605
+          }
+        },
+        "blind_mean_sr": 0.0,
+        "blind_max_sr": 0.0,
+        "blind_mean_score": 32.5,
+        "spearman": {
+          "episode_sr_rho": -0.866,
+          "episode_sr_p": 0.0,
+          "episode_score_rho": -0.6597,
+          "episode_score_p": 0.000202,
+          "episode_at_rho": -0.7032,
+          "episode_at_p": 4.2e-05,
+          "curve_sr_rho": -0.866,
+          "curve_sr_p": 0.062538,
+          "curve_at_rho": -0.7,
+          "curve_at_p": 0.219992
+        }
+      },
+      {
+        "task_id": "t03_chirped_nonperiodic",
+        "category": "chirped_nonperiodic",
+        "accepted": false,
+        "rejection_reasons": [
+          "non_monotonic_aliasing (sr@0.5=0.20, sr@2.0=0.60)"
+        ],
+        "oracle_sweep": {
+          "0.00": {
+            "latency_s": 0.0,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.9314,
+            "mean_at_score_100": 93.14
+          },
+          "0.25": {
+            "latency_s": 0.25,
+            "sr": 0.6,
+            "mean_score": 70.0,
+            "mean_at_score": 0.5768,
+            "mean_at_score_100": 57.68
+          },
+          "0.50": {
+            "latency_s": 0.5,
+            "sr": 0.2,
+            "mean_score": 30.0,
+            "mean_at_score": 0.1925,
+            "mean_at_score_100": 19.25
+          },
+          "1.00": {
+            "latency_s": 1.0,
+            "sr": 0.0,
+            "mean_score": 25.0,
+            "mean_at_score": 0.15,
+            "mean_at_score_100": 15.0
+          },
+          "2.00": {
+            "latency_s": 2.0,
+            "sr": 0.6,
+            "mean_score": 65.0,
+            "mean_at_score": 0.2961,
+            "mean_at_score_100": 29.61
+          }
+        },
+        "blind_sweep": {
+          "0.00": {
+            "latency_s": 0.0,
+            "sr": 0.1,
+            "mean_score": 50.0,
+            "mean_at_score": 0.4016
+          },
+          "0.25": {
+            "latency_s": 0.25,
+            "sr": 0.1,
+            "mean_score": 50.0,
+            "mean_at_score": 0.3398
+          },
+          "0.50": {
+            "latency_s": 0.5,
+            "sr": 0.0,
+            "mean_score": 55.0,
+            "mean_at_score": 0.3268
+          },
+          "1.00": {
+            "latency_s": 1.0,
+            "sr": 0.0,
+            "mean_score": 30.0,
+            "mean_at_score": 0.1438
+          },
+          "2.00": {
+            "latency_s": 2.0,
+            "sr": 0.0,
+            "mean_score": 25.0,
+            "mean_at_score": 0.107
+          }
+        },
+        "blind_mean_sr": 0.04,
+        "blind_max_sr": 0.1,
+        "blind_mean_score": 42.0,
+        "spearman": {
+          "episode_sr_rho": -0.3963,
+          "episode_sr_p": 0.049247,
+          "episode_score_rho": -0.3887,
+          "episode_score_p": 0.054348,
+          "episode_at_rho": -0.632,
+          "episode_at_p": 0.000478,
+          "curve_sr_rho": -0.5643,
+          "curve_sr_p": 0.366087,
+          "curve_at_rho": -0.7,
+          "curve_at_p": 0.219992
+        }
+      },
+      {
+        "task_id": "t04_thermal_anneal_deadline",
+        "category": "analytical_thermal_deadline",
+        "accepted": true,
+        "rejection_reasons": [],
+        "oracle_sweep": {
+          "0.00": {
+            "latency_s": 0.0,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.9346,
+            "mean_at_score_100": 93.46
+          },
+          "0.25": {
+            "latency_s": 0.25,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.8681,
+            "mean_at_score_100": 86.81
+          },
+          "0.50": {
+            "latency_s": 0.5,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.7846,
+            "mean_at_score_100": 78.46
+          },
+          "1.00": {
+            "latency_s": 1.0,
+            "sr": 0.6,
+            "mean_score": 70.0,
+            "mean_at_score": 0.4131,
+            "mean_at_score_100": 41.31
+          },
+          "2.00": {
+            "latency_s": 2.0,
+            "sr": 0.0,
+            "mean_score": 25.0,
+            "mean_at_score": 0.1419,
+            "mean_at_score_100": 14.19
+          }
+        },
+        "blind_sweep": {
+          "0.00": {
+            "latency_s": 0.0,
+            "sr": 0.0,
+            "mean_score": 37.5,
+            "mean_at_score": 0.3535
+          },
+          "0.25": {
+            "latency_s": 0.25,
+            "sr": 0.0,
+            "mean_score": 30.0,
+            "mean_at_score": 0.275
+          },
+          "0.50": {
+            "latency_s": 0.5,
+            "sr": 0.0,
+            "mean_score": 32.5,
+            "mean_at_score": 0.2862
+          },
+          "1.00": {
+            "latency_s": 1.0,
+            "sr": 0.0,
+            "mean_score": 30.0,
+            "mean_at_score": 0.2342
+          },
+          "2.00": {
+            "latency_s": 2.0,
+            "sr": 0.0,
+            "mean_score": 32.5,
+            "mean_at_score": 0.2058
+          }
+        },
+        "blind_mean_sr": 0.0,
+        "blind_max_sr": 0.0,
+        "blind_mean_score": 32.5,
+        "spearman": {
+          "episode_sr_rho": -0.7559,
+          "episode_sr_p": 4e-06,
+          "episode_score_rho": -0.7503,
+          "episode_score_p": 5e-06,
+          "episode_at_rho": -0.9733,
+          "episode_at_p": 0.0,
+          "curve_sr_rho": -0.8944,
+          "curve_sr_p": 0.04119,
+          "curve_at_rho": -1.0,
+          "curve_at_p": 0.0
+        }
+      },
+      {
+        "task_id": "t07_switch_relay_conveyor",
+        "category": "multi_stage_relay",
+        "accepted": true,
+        "rejection_reasons": [],
+        "oracle_sweep": {
+          "0.00": {
+            "latency_s": 0.0,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.9086,
+            "mean_at_score_100": 90.86
+          },
+          "0.25": {
+            "latency_s": 0.25,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.7834,
+            "mean_at_score_100": 78.34
+          },
+          "0.50": {
+            "latency_s": 0.5,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.5977,
+            "mean_at_score_100": 59.77
+          },
+          "1.00": {
+            "latency_s": 1.0,
+            "sr": 0.4,
+            "mean_score": 69.0,
+            "mean_at_score": 0.2443,
+            "mean_at_score_100": 24.43
+          },
+          "2.00": {
+            "latency_s": 2.0,
+            "sr": 0.0,
+            "mean_score": 20.0,
+            "mean_at_score": 0.1126,
+            "mean_at_score_100": 11.26
+          }
+        },
+        "blind_sweep": {
+          "0.00": {
+            "latency_s": 0.0,
+            "sr": 0.0,
+            "mean_score": 0.0,
+            "mean_at_score": 0.0
+          },
+          "0.25": {
+            "latency_s": 0.25,
+            "sr": 0.0,
+            "mean_score": 0.0,
+            "mean_at_score": 0.0
+          },
+          "0.50": {
+            "latency_s": 0.5,
+            "sr": 0.0,
+            "mean_score": 0.0,
+            "mean_at_score": 0.0
+          },
+          "1.00": {
+            "latency_s": 1.0,
+            "sr": 0.0,
+            "mean_score": 0.0,
+            "mean_at_score": 0.0
+          },
+          "2.00": {
+            "latency_s": 2.0,
+            "sr": 0.0,
+            "mean_score": 0.0,
+            "mean_at_score": 0.0
+          }
+        },
+        "blind_mean_sr": 0.0,
+        "blind_max_sr": 0.0,
+        "blind_mean_score": 0.0,
+        "spearman": {
+          "episode_sr_rho": -0.7882,
+          "episode_sr_p": 1e-06,
+          "episode_score_rho": -0.7955,
+          "episode_score_p": 0.0,
+          "episode_at_rho": -0.9735,
+          "episode_at_p": 0.0,
+          "curve_sr_rho": -0.8944,
+          "curve_sr_p": 0.04119,
+          "curve_at_rho": -1.0,
+          "curve_at_p": 0.0
+        }
+      },
+      {
+        "task_id": "t08_pendulum_rendezvous",
+        "category": "harmonic_pendulum",
+        "accepted": true,
+        "rejection_reasons": [],
+        "oracle_sweep": {
+          "0.00": {
+            "latency_s": 0.0,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.9264,
+            "mean_at_score_100": 92.64
+          },
+          "0.25": {
+            "latency_s": 0.25,
+            "sr": 0.2,
+            "mean_score": 30.0,
+            "mean_at_score": 0.2625,
+            "mean_at_score_100": 26.25
+          },
+          "0.50": {
+            "latency_s": 0.5,
+            "sr": 0.0,
+            "mean_score": 5.0,
+            "mean_at_score": 0.0443,
+            "mean_at_score_100": 4.43
+          },
+          "1.00": {
+            "latency_s": 1.0,
+            "sr": 0.0,
+            "mean_score": 0.0,
+            "mean_at_score": 0.0,
+            "mean_at_score_100": 0.0
+          },
+          "2.00": {
+            "latency_s": 2.0,
+            "sr": 0.0,
+            "mean_score": 25.0,
+            "mean_at_score": 0.1318,
+            "mean_at_score_100": 13.18
+          }
+        },
+        "blind_sweep": {
+          "0.00": {
+            "latency_s": 0.0,
+            "sr": 0.1,
+            "mean_score": 45.0,
+            "mean_at_score": 0.3082
+          },
+          "0.25": {
+            "latency_s": 0.25,
+            "sr": 0.2,
+            "mean_score": 65.0,
+            "mean_at_score": 0.3959
+          },
+          "0.50": {
+            "latency_s": 0.5,
+            "sr": 0.1,
+            "mean_score": 52.5,
+            "mean_at_score": 0.3279
+          },
+          "1.00": {
+            "latency_s": 1.0,
+            "sr": 0.1,
+            "mean_score": 37.5,
+            "mean_at_score": 0.2427
+          },
+          "2.00": {
+            "latency_s": 2.0,
+            "sr": 0.1,
+            "mean_score": 37.5,
+            "mean_at_score": 0.1645
+          }
+        },
+        "blind_mean_sr": 0.12,
+        "blind_max_sr": 0.2,
+        "blind_mean_score": 47.5,
+        "spearman": {
+          "episode_sr_rho": -0.7285,
+          "episode_sr_p": 1.4e-05,
+          "episode_score_rho": -0.4437,
+          "episode_score_p": 0.025301,
+          "episode_at_rho": -0.5253,
+          "episode_at_p": 0.006191,
+          "curve_sr_rho": -0.8944,
+          "curve_sr_p": 0.04119,
+          "curve_at_rho": -0.7,
+          "curve_at_p": 0.219992
+        }
+      },
+      {
+        "task_id": "t09_stress_quasi_static",
+        "category": "stress_quasi_static",
+        "accepted": false,
+        "rejection_reasons": [
+          "trivial_latency_insensitive (sr_drop=0.00, rho_sr_curve=0.000, at_drop=0.450, rho_at_curve=-1.000)"
+        ],
+        "oracle_sweep": {
+          "0.00": {
+            "latency_s": 0.0,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.9325,
+            "mean_at_score_100": 93.25
+          },
+          "0.25": {
+            "latency_s": 0.25,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.8762,
+            "mean_at_score_100": 87.62
+          },
+          "0.50": {
+            "latency_s": 0.5,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.82,
+            "mean_at_score_100": 82.0
+          },
+          "1.00": {
+            "latency_s": 1.0,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.7075,
+            "mean_at_score_100": 70.75
+          },
+          "2.00": {
+            "latency_s": 2.0,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.4825,
+            "mean_at_score_100": 48.25
+          }
+        },
+        "blind_sweep": {
+          "0.00": {
+            "latency_s": 0.0,
+            "sr": 0.0,
+            "mean_score": 50.0,
+            "mean_at_score": 0.4079
+          },
+          "0.25": {
+            "latency_s": 0.25,
+            "sr": 0.0,
+            "mean_score": 50.0,
+            "mean_at_score": 0.3379
+          },
+          "0.50": {
+            "latency_s": 0.5,
+            "sr": 0.0,
+            "mean_score": 50.0,
+            "mean_at_score": 0.2679
+          },
+          "1.00": {
+            "latency_s": 1.0,
+            "sr": 0.0,
+            "mean_score": 50.0,
+            "mean_at_score": 0.128
+          },
+          "2.00": {
+            "latency_s": 2.0,
+            "sr": 0.0,
+            "mean_score": 5.0,
+            "mean_at_score": 0.0273
+          }
+        },
+        "blind_mean_sr": 0.0,
+        "blind_max_sr": 0.0,
+        "blind_mean_score": 41.0,
+        "spearman": {
+          "episode_sr_rho": 0.0,
+          "episode_sr_p": 1.0,
+          "episode_score_rho": 0.0,
+          "episode_score_p": 1.0,
+          "episode_at_rho": -1.0,
+          "episode_at_p": 0.0,
+          "curve_sr_rho": 0.0,
+          "curve_sr_p": 1.0,
+          "curve_at_rho": -1.0,
+          "curve_at_p": 0.0
+        }
+      },
+      {
+        "task_id": "t10_stress_wide_tolerance",
+        "category": "stress_wide_tolerance",
+        "accepted": false,
+        "rejection_reasons": [
+          "random_hit_high_tolerance (blind_mean_sr=1.00, blind_max_sr=1.00, blind_mean_score=100.0)",
+          "trivial_latency_insensitive (sr_drop=0.00, rho_sr_curve=0.000, at_drop=0.122, rho_at_curve=-1.000)"
+        ],
+        "oracle_sweep": {
+          "0.00": {
+            "latency_s": 0.0,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.9797,
+            "mean_at_score_100": 97.97
+          },
+          "0.25": {
+            "latency_s": 0.25,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.9644,
+            "mean_at_score_100": 96.44
+          },
+          "0.50": {
+            "latency_s": 0.5,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.9492,
+            "mean_at_score_100": 94.92
+          },
+          "1.00": {
+            "latency_s": 1.0,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.9186,
+            "mean_at_score_100": 91.86
+          },
+          "2.00": {
+            "latency_s": 2.0,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.8575,
+            "mean_at_score_100": 85.75
+          }
+        },
+        "blind_sweep": {
+          "0.00": {
+            "latency_s": 0.0,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.9808
+          },
+          "0.25": {
+            "latency_s": 0.25,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.9656
+          },
+          "0.50": {
+            "latency_s": 0.5,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.9503
+          },
+          "1.00": {
+            "latency_s": 1.0,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.9197
+          },
+          "2.00": {
+            "latency_s": 2.0,
+            "sr": 1.0,
+            "mean_score": 100.0,
+            "mean_at_score": 0.8586
+          }
+        },
+        "blind_mean_sr": 1.0,
+        "blind_max_sr": 1.0,
+        "blind_mean_score": 100.0,
+        "spearman": {
+          "episode_sr_rho": 0.0,
+          "episode_sr_p": 1.0,
+          "episode_score_rho": 0.0,
+          "episode_score_p": 1.0,
+          "episode_at_rho": -0.9798,
+          "episode_at_p": 0.0,
+          "curve_sr_rho": 0.0,
+          "curve_sr_p": 1.0,
+          "curve_at_rho": -1.0,
+          "curve_at_p": 0.0
+        }
+      }
+    ]
+  },
+  "stage3_live_vlm_eval": {
+    "vlm_model": "qwen3-vl-4b-instruct",
+    "vlm_url": "http://10.19.138.148:8000/v1",
+    "episodes_per_task_per_mode": 5,
+    "n_tasks": 4,
+    "total_vlm_calls": 214,
+    "parse_failures": 0,
+    "parse_failure_rate": 0.0,
+    "latency_stats_s": {
+      "mean": 1.959,
+      "p50": 1.907,
+      "p95": 2.897
+    },
+    "overall": {
+      "oracle_offline": {
+        "sr": 1.0,
+        "score": 100.0,
+        "at_score": 0.9233,
+        "at_score_100": 92.33
+      },
+      "blind_adversary": {
+        "sr": 0.05,
+        "score": 33.75,
+        "at_score": 0.2658,
+        "at_score_100": 26.57
+      },
+      "vlm_offline": {
+        "sr": 0.45,
+        "score": 68.75,
+        "at_score": 0.6058,
+        "at_score_100": 60.58
+      },
+      "vlm_online_rt_1x": {
+        "sr": 0.05,
+        "score": 20.5,
+        "at_score": 0.1029,
+        "at_score_100": 10.29
+      }
+    },
+    "per_task": [
+      {
+        "task_id": "t02_turntable_pick",
+        "category": "rotating_turntable",
+        "oracle_offline": {
+          "sr": 1.0,
+          "score": 100.0,
+          "at_score": 0.9236,
+          "at_score_100": 92.36
+        },
+        "blind_adversary": {
+          "sr": 0.0,
+          "score": 40.0,
+          "at_score": 0.2896,
+          "at_score_100": 28.96
+        },
+        "vlm_offline": {
+          "sr": 1.0,
+          "score": 100.0,
+          "at_score": 0.8964,
+          "at_score_100": 89.64,
+          "mean_infer_s": 1.787,
+          "episodes": [
+            {
+              "success": true,
+              "score": 100,
+              "at_score": 0.9035714285714285,
+              "at_score_100": 90.35714285714285,
+              "sim_t": 1.0999999999999985,
+              "wall_t": 1.1000000000000003,
+              "actions_taken": 3,
+              "trace_events": 5,
+              "mean_infer_s": 1.60130825980256
+            },
+            {
+              "success": true,
+              "score": 100,
+              "at_score": 0.8785714285714284,
+              "at_score_100": 87.85714285714285,
+              "sim_t": 1.2999999999999943,
+              "wall_t": 1.3000000000000005,
+              "actions_taken": 3,
+              "trace_events": 5,
+              "mean_infer_s": 1.4864142347748082
+            },
+            {
+              "success": true,
+              "score": 100,
+              "at_score": 0.8482142857142857,
+              "at_score_100": 84.82142857142857,
+              "sim_t": 1.449999999999991,
+              "wall_t": 1.4500000000000006,
+              "actions_taken": 4,
+              "trace_events": 5,
+              "mean_infer_s": 1.8011700049974024
+            },
+            {
+              "success": true,
+              "score": 100,
+              "at_score": 0.9196428571428571,
+              "at_score_100": 91.96428571428571,
+              "sim_t": 0.8500000000000006,
+              "wall_t": 0.8500000000000002,
+              "actions_taken": 2,
+              "trace_events": 5,
+              "mean_infer_s": 2.05980689288117
+            },
+            {
+              "success": true,
+              "score": 100,
+              "at_score": 0.9321428571428572,
+              "at_score_100": 93.21428571428572,
+              "sim_t": 0.7500000000000006,
+              "wall_t": 0.7500000000000001,
+              "actions_taken": 2,
+              "trace_events": 5,
+              "mean_infer_s": 1.9869044381193817
+            }
+          ]
+        },
+        "vlm_online_rt_1x": {
+          "sr": 0.0,
+          "score": 25.0,
+          "at_score": 0.1008,
+          "at_score_100": 10.08,
+          "mean_infer_s": 3.007,
+          "episodes": [
+            {
+              "success": false,
+              "score": 25,
+              "at_score": 0.12776725419991136,
+              "at_score_100": 12.776725419991136,
+              "sim_t": 7.026145857639052,
+              "wall_t": 7.026145857639063,
+              "actions_taken": 2,
+              "trace_events": 3,
+              "mean_infer_s": 2.3540601008571684
+            },
+            {
+              "success": false,
+              "score": 25,
+              "at_score": 0.12753872359655335,
+              "at_score_100": 12.753872359655336,
+              "sim_t": 7.017674363292385,
+              "wall_t": 7.017674363292365,
+              "actions_taken": 2,
+              "trace_events": 3,
+              "mean_infer_s": 2.5055965948849916
+            },
+            {
+              "success": false,
+              "score": 25,
+              "at_score": 0.10818867896284368,
+              "at_score_100": 10.818867896284367,
+              "sim_t": 7.028676840846408,
+              "wall_t": 7.028676840846468,
+              "actions_taken": 1,
+              "trace_events": 3,
+              "mean_infer_s": 3.4861319684423506
+            },
+            {
+              "success": false,
+              "score": 25,
+              "at_score": 0.016223215251894598,
+              "at_score_100": 1.6223215251894598,
+              "sim_t": 7.044217317315767,
+              "wall_t": 7.0442173173158125,
+              "actions_taken": 1,
+              "trace_events": 3,
+              "mean_infer_s": 4.484847413608804
+            },
+            {
+              "success": false,
+              "score": 25,
+              "at_score": 0.12442364143645321,
+              "at_score_100": 12.442364143645321,
+              "sim_t": 7.021333586421035,
+              "wall_t": 7.0213335864212505,
+              "actions_taken": 2,
+              "trace_events": 3,
+              "mean_infer_s": 2.2059732476870217
+            }
+          ]
+        }
+      },
+      {
+        "task_id": "t04_thermal_anneal_deadline",
+        "category": "analytical_thermal_deadline",
+        "oracle_offline": {
+          "sr": 1.0,
+          "score": 100.0,
+          "at_score": 0.9346,
+          "at_score_100": 93.46
+        },
+        "blind_adversary": {
+          "sr": 0.0,
+          "score": 40.0,
+          "at_score": 0.3773,
+          "at_score_100": 37.73
+        },
+        "vlm_offline": {
+          "sr": 0.8,
+          "score": 85.0,
+          "at_score": 0.7446,
+          "at_score_100": 74.46,
+          "mean_infer_s": 2.102,
+          "episodes": [
+            {
+              "success": true,
+              "score": 100,
+              "at_score": 0.9288461538461538,
+              "at_score_100": 92.88461538461537,
+              "sim_t": 0.8500000000000006,
+              "wall_t": 0.8500000000000002,
+              "actions_taken": 2,
+              "trace_events": 5,
+              "mean_infer_s": 1.8216986658517271
+            },
+            {
+              "success": false,
+              "score": 25,
+              "at_score": 0.24615384615384617,
+              "at_score_100": 24.615384615384617,
+              "sim_t": 2.549999999999968,
+              "wall_t": 2.549999999999999,
+              "actions_taken": 10,
+              "trace_events": 3,
+              "mean_infer_s": 2.4009470156859605
+            },
+            {
+              "success": true,
+              "score": 100,
+              "at_score": 0.9288461538461538,
+              "at_score_100": 92.88461538461537,
+              "sim_t": 0.7500000000000006,
+              "wall_t": 0.7500000000000001,
+              "actions_taken": 2,
+              "trace_events": 5,
+              "mean_infer_s": 2.300543369492516
+            },
+            {
+              "success": true,
+              "score": 100,
+              "at_score": 0.8692307692307693,
+              "at_score_100": 86.92307692307692,
+              "sim_t": 1.2499999999999953,
+              "wall_t": 1.2500000000000004,
+              "actions_taken": 5,
+              "trace_events": 5,
+              "mean_infer_s": 2.2045456148684024
+            },
+            {
+              "success": true,
+              "score": 100,
+              "at_score": 0.75,
+              "at_score_100": 75.0,
+              "sim_t": 2.299999999999973,
+              "wall_t": 2.3,
+              "actions_taken": 8,
+              "trace_events": 5,
+              "mean_infer_s": 1.7827226727968082
+            }
+          ]
+        },
+        "vlm_online_rt_1x": {
+          "sr": 0.2,
+          "score": 30.0,
+          "at_score": 0.1424,
+          "at_score_100": 14.24,
+          "mean_infer_s": 1.675,
+          "episodes": [
+            {
+              "success": false,
+              "score": 0,
+              "at_score": 0.0,
+              "at_score_100": 0.0,
+              "sim_t": 3.5629299636173073,
+              "wall_t": 3.5629299636173526,
+              "actions_taken": 2,
+              "trace_events": 2,
+              "mean_infer_s": 1.520525766691814
+            },
+            {
+              "success": false,
+              "score": 0,
+              "at_score": 0.0,
+              "at_score_100": 0.0,
+              "sim_t": 3.561100649554234,
+              "wall_t": 3.561100649554282,
+              "actions_taken": 1,
+              "trace_events": 2,
+              "mean_infer_s": 2.1932825243566185
+            },
+            {
+              "success": true,
+              "score": 100,
+              "at_score": 0.39698460377537825,
+              "at_score_100": 39.69846037753783,
+              "sim_t": 5.505728205479673,
+              "wall_t": 5.505728205479685,
+              "actions_taken": 3,
+              "trace_events": 5,
+              "mean_infer_s": 1.4352427351598938
+            },
+            {
+              "success": false,
+              "score": 25,
+              "at_score": 0.18748617265015266,
+              "at_score_100": 18.748617265015266,
+              "sim_t": 3.5394905211869907,
+              "wall_t": 3.53949052118696,
+              "actions_taken": 1,
+              "trace_events": 3,
+              "mean_infer_s": 1.7165803497191519
+            },
+            {
+              "success": false,
+              "score": 25,
+              "at_score": 0.12733251715723726,
+              "at_score_100": 12.733251715723725,
+              "sim_t": 3.5386904044742025,
+              "wall_t": 3.538690404474199,
+              "actions_taken": 2,
+              "trace_events": 3,
+              "mean_infer_s": 1.51053538126871
+            }
+          ]
+        }
+      },
+      {
+        "task_id": "t07_switch_relay_conveyor",
+        "category": "multi_stage_relay",
+        "oracle_offline": {
+          "sr": 1.0,
+          "score": 100.0,
+          "at_score": 0.9086,
+          "at_score_100": 90.86
+        },
+        "blind_adversary": {
+          "sr": 0.0,
+          "score": 0.0,
+          "at_score": 0.0,
+          "at_score_100": 0.0
+        },
+        "vlm_offline": {
+          "sr": 0.0,
+          "score": 15.0,
+          "at_score": 0.138,
+          "at_score_100": 13.8,
+          "mean_infer_s": 2.105,
+          "episodes": [
+            {
+              "success": false,
+              "score": 15,
+              "at_score": 0.14470588235294116,
+              "at_score_100": 14.470588235294116,
+              "sim_t": 1.8499999999999825,
+              "wall_t": 1.850000000000001,
+              "actions_taken": 10,
+              "trace_events": 3,
+              "mean_infer_s": 1.727947151986882
+            },
+            {
+              "success": false,
+              "score": 15,
+              "at_score": 0.13588235294117648,
+              "at_score_100": 13.588235294117649,
+              "sim_t": 1.49999999999999,
+              "wall_t": 1.5000000000000007,
+              "actions_taken": 10,
+              "trace_events": 3,
+              "mean_infer_s": 2.0408125918358566
+            },
+            {
+              "success": false,
+              "score": 15,
+              "at_score": 0.14823529411764705,
+              "at_score_100": 14.823529411764705,
+              "sim_t": 1.8499999999999825,
+              "wall_t": 1.850000000000001,
+              "actions_taken": 10,
+              "trace_events": 3,
+              "mean_infer_s": 2.160890412237495
+            },
+            {
+              "success": false,
+              "score": 15,
+              "at_score": 0.1252941176470588,
+              "at_score_100": 12.52941176470588,
+              "sim_t": 2.7999999999999625,
+              "wall_t": 2.799999999999998,
+              "actions_taken": 10,
+              "trace_events": 3,
+              "mean_infer_s": 2.2929208093788476
+            },
+            {
+              "success": false,
+              "score": 15,
+              "at_score": 0.13588235294117648,
+              "at_score_100": 13.588235294117649,
+              "sim_t": 1.9499999999999804,
+              "wall_t": 1.950000000000001,
+              "actions_taken": 10,
+              "trace_events": 3,
+              "mean_infer_s": 2.3025853205937894
+            }
+          ]
+        },
+        "vlm_online_rt_1x": {
+          "sr": 0.0,
+          "score": 12.0,
+          "at_score": 0.0695,
+          "at_score_100": 6.95,
+          "mean_infer_s": 2.228,
+          "episodes": [
+            {
+              "success": false,
+              "score": 15,
+              "at_score": 0.11798800140016658,
+              "at_score_100": 11.798800140016658,
+              "sim_t": 8.523233363932608,
+              "wall_t": 8.523233363932619,
+              "actions_taken": 3,
+              "trace_events": 3,
+              "mean_infer_s": 2.154646481620148
+            },
+            {
+              "success": false,
+              "score": 15,
+              "at_score": 0.09772517308209314,
+              "at_score_100": 9.772517308209313,
+              "sim_t": 8.549940726595542,
+              "wall_t": 8.549940726595636,
+              "actions_taken": 3,
+              "trace_events": 3,
+              "mean_infer_s": 2.3620657104765996
+            },
+            {
+              "success": false,
+              "score": 15,
+              "at_score": 0.09452846755079015,
+              "at_score_100": 9.452846755079015,
+              "sim_t": 8.543711531457534,
+              "wall_t": 8.543711531457523,
+              "actions_taken": 3,
+              "trace_events": 3,
+              "mean_infer_s": 2.270118194981478
+            },
+            {
+              "success": false,
+              "score": 15,
+              "at_score": 0.037361518495222935,
+              "at_score_100": 3.7361518495222934,
+              "sim_t": 8.511557557881874,
+              "wall_t": 8.511557557881895,
+              "actions_taken": 3,
+              "trace_events": 3,
+              "mean_infer_s": 2.001538469688967
+            },
+            {
+              "success": false,
+              "score": 0,
+              "at_score": 0.0,
+              "at_score_100": 0.0,
+              "sim_t": 8.526575101856064,
+              "wall_t": 8.526575101856134,
+              "actions_taken": 3,
+              "trace_events": 2,
+              "mean_infer_s": 2.3537587429163978
+            }
+          ]
+        }
+      },
+      {
+        "task_id": "t08_pendulum_rendezvous",
+        "category": "harmonic_pendulum",
+        "oracle_offline": {
+          "sr": 1.0,
+          "score": 100.0,
+          "at_score": 0.9264,
+          "at_score_100": 92.64
+        },
+        "blind_adversary": {
+          "sr": 0.2,
+          "score": 55.0,
+          "at_score": 0.3961,
+          "at_score_100": 39.61
+        },
+        "vlm_offline": {
+          "sr": 0.0,
+          "score": 75.0,
+          "at_score": 0.6443,
+          "at_score_100": 64.43,
+          "mean_infer_s": 2.017,
+          "episodes": [
+            {
+              "success": false,
+              "score": 75,
+              "at_score": 0.5999999999999999,
+              "at_score_100": 59.999999999999986,
+              "sim_t": 3.5999999999999455,
+              "wall_t": 3.599999999999995,
+              "actions_taken": 10,
+              "trace_events": 4,
+              "mean_infer_s": 2.0932769554667177
+            },
+            {
+              "success": false,
+              "score": 75,
+              "at_score": 0.6571428571428571,
+              "at_score_100": 65.71428571428571,
+              "sim_t": 3.299999999999952,
+              "wall_t": 3.2999999999999963,
+              "actions_taken": 10,
+              "trace_events": 4,
+              "mean_infer_s": 2.3719790091272444
+            },
+            {
+              "success": false,
+              "score": 75,
+              "at_score": 0.6321428571428571,
+              "at_score_100": 63.21428571428571,
+              "sim_t": 3.349999999999951,
+              "wall_t": 3.349999999999996,
+              "actions_taken": 10,
+              "trace_events": 4,
+              "mean_infer_s": 2.2463941238820553
+            },
+            {
+              "success": false,
+              "score": 75,
+              "at_score": 0.6839285714285713,
+              "at_score_100": 68.39285714285714,
+              "sim_t": 3.999999999999937,
+              "wall_t": 3.999999999999994,
+              "actions_taken": 10,
+              "trace_events": 4,
+              "mean_infer_s": 1.488437808956951
+            },
+            {
+              "success": false,
+              "score": 75,
+              "at_score": 0.6482142857142856,
+              "at_score_100": 64.82142857142857,
+              "sim_t": 3.5499999999999465,
+              "wall_t": 3.5499999999999954,
+              "actions_taken": 10,
+              "trace_events": 4,
+              "mean_infer_s": 1.8843235730193555
+            }
+          ]
+        },
+        "vlm_online_rt_1x": {
+          "sr": 0.0,
+          "score": 15.0,
+          "at_score": 0.099,
+          "at_score_100": 9.9,
+          "mean_infer_s": 1.055,
+          "episodes": [
+            {
+              "success": false,
+              "score": 25,
+              "at_score": 0.14112343574590516,
+              "at_score_100": 14.112343574590517,
+              "sim_t": 7.033590443121848,
+              "wall_t": 7.033590443121867,
+              "actions_taken": 4,
+              "trace_events": 3,
+              "mean_infer_s": 1.1463166072964668
+            },
+            {
+              "success": false,
+              "score": 25,
+              "at_score": 0.14249815557517906,
+              "at_score_100": 14.249815557517906,
+              "sim_t": 7.0186551894062585,
+              "wall_t": 7.018655189406115,
+              "actions_taken": 4,
+              "trace_events": 3,
+              "mean_infer_s": 1.2577988711185752
+            },
+            {
+              "success": false,
+              "score": 0,
+              "at_score": 0.0,
+              "at_score_100": 0.0,
+              "sim_t": 7.016766917777898,
+              "wall_t": 7.016766917777957,
+              "actions_taken": 5,
+              "trace_events": 2,
+              "mean_infer_s": 0.8763471002845714
+            },
+            {
+              "success": false,
+              "score": 25,
+              "at_score": 0.21144118917374205,
+              "at_score_100": 21.144118917374204,
+              "sim_t": 7.024205399144232,
+              "wall_t": 7.024205399144243,
+              "actions_taken": 5,
+              "trace_events": 3,
+              "mean_infer_s": 0.877909039069588
+            },
+            {
+              "success": false,
+              "score": 0,
+              "at_score": 0.0,
+              "at_score_100": 0.0,
+              "sim_t": 7.037548709008862,
+              "wall_t": 7.037548709008842,
+              "actions_taken": 5,
+              "trace_events": 2,
+              "mean_infer_s": 1.1175097418017685
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

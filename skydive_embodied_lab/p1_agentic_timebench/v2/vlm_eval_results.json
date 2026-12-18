@@ -1,0 +1,1042 @@
+{
+  "vlm_model": "qwen3-vl-4b-instruct",
+  "vlm_url": "http://10.19.138.148:8000/v1",
+  "episodes_per_task_per_mode": 3,
+  "n_tasks": 10,
+  "total_vlm_calls": 357,
+  "parse_failures": 0,
+  "parse_failure_rate": 0.0,
+  "latency_stats_s": {
+    "mean": 2.144,
+    "p50": 1.968,
+    "p95": 3.782
+  },
+  "overall": {
+    "oracle_offline": {
+      "sr": 1.0,
+      "score": 100.0,
+      "at_score": 0.9194,
+      "at_score_100": 91.94
+    },
+    "blind_adversary": {
+      "sr": 0.0,
+      "score": 29.77,
+      "at_score": 0.2377,
+      "at_score_100": 23.77
+    },
+    "vlm_offline": {
+      "sr": 0.3,
+      "score": 56.67,
+      "at_score": 0.5125,
+      "at_score_100": 51.25
+    },
+    "vlm_online_rt_1x": {
+      "sr": 0.0333,
+      "score": 22.27,
+      "at_score": 0.1535,
+      "at_score_100": 15.35
+    }
+  },
+  "per_task": [
+    {
+      "task_id": "t01_conveyor_intercept",
+      "category": "linear_conveyor",
+      "oracle_offline": {
+        "sr": 1.0,
+        "score": 100.0,
+        "at_score": 0.9089,
+        "at_score_100": 90.89
+      },
+      "blind_adversary": {
+        "sr": 0.0,
+        "score": 33.33,
+        "at_score": 0.2613,
+        "at_score_100": 26.13
+      },
+      "vlm_offline": {
+        "sr": 1.0,
+        "score": 100.0,
+        "at_score": 0.8714,
+        "at_score_100": 87.14,
+        "mean_infer_s": 1.777,
+        "episodes": [
+          {
+            "success": true,
+            "score": 100,
+            "at_score": 0.9089285714285714,
+            "at_score_100": 90.89285714285714,
+            "sim_t": 1.1999999999999964,
+            "wall_t": 1.2000000000000004,
+            "actions_taken": 3,
+            "trace_events": 4,
+            "mean_infer_s": 1.3406258720594149
+          },
+          {
+            "success": true,
+            "score": 100,
+            "at_score": 0.8678571428571428,
+            "at_score_100": 86.78571428571428,
+            "sim_t": 1.449999999999991,
+            "wall_t": 1.4500000000000006,
+            "actions_taken": 3,
+            "trace_events": 4,
+            "mean_infer_s": 2.1761125288903713
+          },
+          {
+            "success": true,
+            "score": 100,
+            "at_score": 0.8375,
+            "at_score_100": 83.75,
+            "sim_t": 1.5999999999999879,
+            "wall_t": 1.6000000000000008,
+            "actions_taken": 4,
+            "trace_events": 4,
+            "mean_infer_s": 1.814534411416389
+          }
+        ]
+      },
+      "vlm_online_rt_1x": {
+        "sr": 0.0,
+        "score": 25.0,
+        "at_score": 0.1377,
+        "at_score_100": 13.77,
+        "mean_infer_s": 1.044,
+        "episodes": [
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.10411868510169102,
+            "at_score_100": 10.411868510169102,
+            "sim_t": 7.009579789731597,
+            "wall_t": 7.009579789731668,
+            "actions_taken": 4,
+            "trace_events": 3,
+            "mean_infer_s": 1.4773949474329129
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.1709627951368173,
+            "at_score_100": 17.09627951368173,
+            "sim_t": 7.02164026312527,
+            "wall_t": 7.021640263125301,
+            "actions_taken": 6,
+            "trace_events": 3,
+            "mean_infer_s": 0.8536067105208834
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.13793995988637434,
+            "at_score_100": 13.793995988637434,
+            "sim_t": 7.010668948572068,
+            "wall_t": 7.010668948572127,
+            "actions_taken": 6,
+            "trace_events": 3,
+            "mean_infer_s": 0.8017781580953548
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "t02_turntable_pick",
+      "category": "rotating_turntable",
+      "oracle_offline": {
+        "sr": 1.0,
+        "score": 100.0,
+        "at_score": 0.9315,
+        "at_score_100": 93.15
+      },
+      "blind_adversary": {
+        "sr": 0.0,
+        "score": 58.33,
+        "at_score": 0.3571,
+        "at_score_100": 35.71
+      },
+      "vlm_offline": {
+        "sr": 1.0,
+        "score": 100.0,
+        "at_score": 0.8988,
+        "at_score_100": 89.88,
+        "mean_infer_s": 1.047,
+        "episodes": [
+          {
+            "success": true,
+            "score": 100,
+            "at_score": 0.9357142857142857,
+            "at_score_100": 93.57142857142857,
+            "sim_t": 0.9000000000000007,
+            "wall_t": 0.9000000000000002,
+            "actions_taken": 2,
+            "trace_events": 4,
+            "mean_infer_s": 0.7997216966468841
+          },
+          {
+            "success": true,
+            "score": 100,
+            "at_score": 0.9,
+            "at_score_100": 90.0,
+            "sim_t": 1.2999999999999943,
+            "wall_t": 1.3000000000000005,
+            "actions_taken": 4,
+            "trace_events": 4,
+            "mean_infer_s": 0.9839606086025015
+          },
+          {
+            "success": true,
+            "score": 100,
+            "at_score": 0.8607142857142858,
+            "at_score_100": 86.07142857142858,
+            "sim_t": 1.549999999999989,
+            "wall_t": 1.5500000000000007,
+            "actions_taken": 4,
+            "trace_events": 4,
+            "mean_infer_s": 1.3558209150796756
+          }
+        ]
+      },
+      "vlm_online_rt_1x": {
+        "sr": 0.0,
+        "score": 0.0,
+        "at_score": 0.0,
+        "at_score_100": 0.0,
+        "mean_infer_s": 1.371,
+        "episodes": [
+          {
+            "success": false,
+            "score": 0,
+            "at_score": 0.0,
+            "at_score_100": 0.0,
+            "sim_t": 7.022118330427488,
+            "wall_t": 7.022118330427587,
+            "actions_taken": 4,
+            "trace_events": 2,
+            "mean_infer_s": 1.369053329899907
+          },
+          {
+            "success": false,
+            "score": 0,
+            "at_score": 0.0,
+            "at_score_100": 0.0,
+            "sim_t": 7.039394221454891,
+            "wall_t": 7.039394221454844,
+            "actions_taken": 4,
+            "trace_events": 2,
+            "mean_infer_s": 1.3723485553637147
+          },
+          {
+            "success": false,
+            "score": 0,
+            "at_score": 0.0,
+            "at_score_100": 0.0,
+            "sim_t": 7.034400877729048,
+            "wall_t": 7.034400877729046,
+            "actions_taken": 4,
+            "trace_events": 2,
+            "mean_infer_s": 1.3711002194322646
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "t03_chirped_nonperiodic",
+      "category": "chirped_nonperiodic",
+      "oracle_offline": {
+        "sr": 1.0,
+        "score": 100.0,
+        "at_score": 0.9226,
+        "at_score_100": 92.26
+      },
+      "blind_adversary": {
+        "sr": 0.0,
+        "score": 41.67,
+        "at_score": 0.3601,
+        "at_score_100": 36.01
+      },
+      "vlm_offline": {
+        "sr": 0.0,
+        "score": 41.67,
+        "at_score": 0.3607,
+        "at_score_100": 36.07,
+        "mean_infer_s": 1.613,
+        "episodes": [
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.20535714285714285,
+            "at_score_100": 20.535714285714285,
+            "sim_t": 1.5999999999999879,
+            "wall_t": 1.6000000000000008,
+            "actions_taken": 10,
+            "trace_events": 3,
+            "mean_infer_s": 1.618922279123217
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.2357142857142857,
+            "at_score_100": 23.57142857142857,
+            "sim_t": 1.7999999999999836,
+            "wall_t": 1.800000000000001,
+            "actions_taken": 10,
+            "trace_events": 3,
+            "mean_infer_s": 1.5026204623281956
+          },
+          {
+            "success": false,
+            "score": 75,
+            "at_score": 0.6410714285714285,
+            "at_score_100": 64.10714285714285,
+            "sim_t": 2.0999999999999774,
+            "wall_t": 2.1000000000000005,
+            "actions_taken": 10,
+            "trace_events": 4,
+            "mean_infer_s": 1.7170647397171706
+          }
+        ]
+      },
+      "vlm_online_rt_1x": {
+        "sr": 0.0,
+        "score": 25.0,
+        "at_score": 0.1699,
+        "at_score_100": 16.99,
+        "mean_infer_s": 1.772,
+        "episodes": [
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.16807605956814115,
+            "at_score_100": 16.807605956814115,
+            "sim_t": 7.001892881662707,
+            "wall_t": 7.001892881662686,
+            "actions_taken": 3,
+            "trace_events": 3,
+            "mean_infer_s": 1.8720849246019498
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.1536120892240433,
+            "at_score_100": 15.361208922404328,
+            "sim_t": 7.029795193082091,
+            "wall_t": 7.029795193082338,
+            "actions_taken": 3,
+            "trace_events": 3,
+            "mean_infer_s": 1.823587256949395
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.18795060867310637,
+            "at_score_100": 18.795060867310635,
+            "sim_t": 7.047461714269471,
+            "wall_t": 7.047461714269592,
+            "actions_taken": 3,
+            "trace_events": 3,
+            "mean_infer_s": 1.6217501939972863
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "t04_thermal_anneal_deadline",
+      "category": "analytical_thermal_deadline",
+      "oracle_offline": {
+        "sr": 1.0,
+        "score": 100.0,
+        "at_score": 0.909,
+        "at_score_100": 90.9
+      },
+      "blind_adversary": {
+        "sr": 0.0,
+        "score": 41.67,
+        "at_score": 0.3538,
+        "at_score_100": 35.38
+      },
+      "vlm_offline": {
+        "sr": 0.3333,
+        "score": 83.33,
+        "at_score": 0.7526,
+        "at_score_100": 75.26,
+        "mean_infer_s": 1.734,
+        "episodes": [
+          {
+            "success": false,
+            "score": 75,
+            "at_score": 0.6961538461538462,
+            "at_score_100": 69.61538461538463,
+            "sim_t": 3.84999999999994,
+            "wall_t": 3.8499999999999943,
+            "actions_taken": 10,
+            "trace_events": 4,
+            "mean_infer_s": 1.8772211794741451
+          },
+          {
+            "success": false,
+            "score": 75,
+            "at_score": 0.6961538461538462,
+            "at_score_100": 69.61538461538463,
+            "sim_t": 4.649999999999923,
+            "wall_t": 4.6499999999999915,
+            "actions_taken": 10,
+            "trace_events": 4,
+            "mean_infer_s": 1.7031764338724316
+          },
+          {
+            "success": true,
+            "score": 100,
+            "at_score": 0.8653846153846154,
+            "at_score_100": 86.53846153846155,
+            "sim_t": 1.1999999999999964,
+            "wall_t": 1.2000000000000004,
+            "actions_taken": 3,
+            "trace_events": 4,
+            "mean_infer_s": 1.6231005790953834
+          }
+        ]
+      },
+      "vlm_online_rt_1x": {
+        "sr": 0.0,
+        "score": 16.67,
+        "at_score": 0.1047,
+        "at_score_100": 10.47,
+        "mean_infer_s": 2.174,
+        "episodes": [
+          {
+            "success": false,
+            "score": 0,
+            "at_score": 0.0,
+            "at_score_100": 0.0,
+            "sim_t": 3.5286333510253396,
+            "wall_t": 3.5286333510253045,
+            "actions_taken": 1,
+            "trace_events": 2,
+            "mean_infer_s": 2.0630357759073377
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.16474526393442204,
+            "at_score_100": 16.474526393442204,
+            "sim_t": 3.5468362973510095,
+            "wall_t": 3.546836297350987,
+            "actions_taken": 1,
+            "trace_events": 3,
+            "mean_infer_s": 1.817293650470674
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.14950443135144614,
+            "at_score_100": 14.950443135144614,
+            "sim_t": 3.5580901680176833,
+            "wall_t": 3.558090168017699,
+            "actions_taken": 1,
+            "trace_events": 3,
+            "mean_infer_s": 2.6409930714871734
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "t05_moving_bin_transfer",
+      "category": "moving_bin_placement",
+      "oracle_offline": {
+        "sr": 1.0,
+        "score": 100.0,
+        "at_score": 0.9517,
+        "at_score_100": 95.17
+      },
+      "blind_adversary": {
+        "sr": 0.0,
+        "score": 25.0,
+        "at_score": 0.1378,
+        "at_score_100": 13.78
+      },
+      "vlm_offline": {
+        "sr": 0.6667,
+        "score": 91.67,
+        "at_score": 0.8406,
+        "at_score_100": 84.06,
+        "mean_infer_s": 2.276,
+        "episodes": [
+          {
+            "success": false,
+            "score": 75,
+            "at_score": 0.73,
+            "at_score_100": 73.0,
+            "sim_t": 4.149999999999934,
+            "wall_t": 4.149999999999993,
+            "actions_taken": 10,
+            "trace_events": 4,
+            "mean_infer_s": 1.7611101475544273
+          },
+          {
+            "success": true,
+            "score": 100,
+            "at_score": 0.95,
+            "at_score_100": 95.0,
+            "sim_t": 0.6000000000000004,
+            "wall_t": 0.6,
+            "actions_taken": 2,
+            "trace_events": 4,
+            "mean_infer_s": 2.0462921562138945
+          },
+          {
+            "success": true,
+            "score": 100,
+            "at_score": 0.8416666666666668,
+            "at_score_100": 84.16666666666669,
+            "sim_t": 3.5499999999999465,
+            "wall_t": 3.5499999999999954,
+            "actions_taken": 7,
+            "trace_events": 4,
+            "mean_infer_s": 3.020834852675242
+          }
+        ]
+      },
+      "vlm_online_rt_1x": {
+        "sr": 0.0,
+        "score": 25.0,
+        "at_score": 0.1007,
+        "at_score_100": 10.07,
+        "mean_infer_s": 3.066,
+        "episodes": [
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.09920956711284837,
+            "at_score_100": 9.920956711284838,
+            "sim_t": 7.539975766941844,
+            "wall_t": 7.53997576694168,
+            "actions_taken": 2,
+            "trace_events": 3,
+            "mean_infer_s": 2.802421447044859
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.0924438967582032,
+            "at_score_100": 9.24438967582032,
+            "sim_t": 7.546147907622538,
+            "wall_t": 7.546147907622744,
+            "actions_taken": 2,
+            "trace_events": 3,
+            "mean_infer_s": 2.7729510886905095
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.11033396084482457,
+            "at_score_100": 11.033396084482456,
+            "sim_t": 7.545570273083315,
+            "wall_t": 7.545570273083383,
+            "actions_taken": 2,
+            "trace_events": 3,
+            "mean_infer_s": 3.6222851385052004
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "t06_oscillating_gate_slalom",
+      "category": "oscillating_gate",
+      "oracle_offline": {
+        "sr": 1.0,
+        "score": 100.0,
+        "at_score": 0.9104,
+        "at_score_100": 91.04
+      },
+      "blind_adversary": {
+        "sr": 0.0,
+        "score": 25.0,
+        "at_score": 0.25,
+        "at_score_100": 25.0
+      },
+      "vlm_offline": {
+        "sr": 0.0,
+        "score": 25.0,
+        "at_score": 0.25,
+        "at_score_100": 25.0,
+        "mean_infer_s": 2.044,
+        "episodes": [
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.25,
+            "at_score_100": 25.0,
+            "sim_t": 2.9999999999999583,
+            "wall_t": 2.9999999999999973,
+            "actions_taken": 12,
+            "trace_events": 2,
+            "mean_infer_s": 2.51262656704057
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.25,
+            "at_score_100": 25.0,
+            "sim_t": 2.9999999999999583,
+            "wall_t": 2.9999999999999973,
+            "actions_taken": 12,
+            "trace_events": 2,
+            "mean_infer_s": 1.9441473754510905
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.25,
+            "at_score_100": 25.0,
+            "sim_t": 2.9999999999999583,
+            "wall_t": 2.9999999999999973,
+            "actions_taken": 12,
+            "trace_events": 2,
+            "mean_infer_s": 1.6745607731863856
+          }
+        ]
+      },
+      "vlm_online_rt_1x": {
+        "sr": 0.0,
+        "score": 25.0,
+        "at_score": 0.25,
+        "at_score_100": 25.0,
+        "mean_infer_s": 1.707,
+        "episodes": [
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.25,
+            "at_score_100": 25.0,
+            "sim_t": 8.010247726780342,
+            "wall_t": 8.010247726780205,
+            "actions_taken": 3,
+            "trace_events": 2,
+            "mean_infer_s": 1.9396757163340226
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.25,
+            "at_score_100": 25.0,
+            "sim_t": 8.048451586639711,
+            "wall_t": 8.04845158663976,
+            "actions_taken": 4,
+            "trace_events": 2,
+            "mean_infer_s": 1.5669304692186414
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.25,
+            "at_score_100": 25.0,
+            "sim_t": 8.005149936270096,
+            "wall_t": 8.00514993627023,
+            "actions_taken": 4,
+            "trace_events": 2,
+            "mean_infer_s": 1.6152865029871464
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "t07_switch_relay_conveyor",
+      "category": "multi_stage_relay",
+      "oracle_offline": {
+        "sr": 1.0,
+        "score": 100.0,
+        "at_score": 0.9377,
+        "at_score_100": 93.77
+      },
+      "blind_adversary": {
+        "sr": 0.0,
+        "score": 33.33,
+        "at_score": 0.2907,
+        "at_score_100": 29.07
+      },
+      "vlm_offline": {
+        "sr": 0.0,
+        "score": 25.0,
+        "at_score": 0.2382,
+        "at_score_100": 23.82,
+        "mean_infer_s": 1.976,
+        "episodes": [
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.24852941176470586,
+            "at_score_100": 24.852941176470587,
+            "sim_t": 0.8500000000000006,
+            "wall_t": 0.8500000000000002,
+            "actions_taken": 10,
+            "trace_events": 3,
+            "mean_infer_s": 1.9187432259786874
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.24852941176470586,
+            "at_score_100": 24.852941176470587,
+            "sim_t": 0.7500000000000006,
+            "wall_t": 0.7500000000000001,
+            "actions_taken": 10,
+            "trace_events": 3,
+            "mean_infer_s": 2.014643556578085
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.2176470588235294,
+            "at_score_100": 21.76470588235294,
+            "sim_t": 1.5999999999999879,
+            "wall_t": 1.6000000000000008,
+            "actions_taken": 10,
+            "trace_events": 3,
+            "mean_infer_s": 1.9949504085816443
+          }
+        ]
+      },
+      "vlm_online_rt_1x": {
+        "sr": 0.3333,
+        "score": 50.0,
+        "at_score": 0.3258,
+        "at_score_100": 32.58,
+        "mean_infer_s": 1.991,
+        "episodes": [
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.1322750776747884,
+            "at_score_100": 13.22750776747884,
+            "sim_t": 8.539620232613059,
+            "wall_t": 8.53962023261316,
+            "actions_taken": 3,
+            "trace_events": 3,
+            "mean_infer_s": 2.009041109820828
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.1386102067169679,
+            "at_score_100": 13.861020671696789,
+            "sim_t": 8.538757532901851,
+            "wall_t": 8.538757532901833,
+            "actions_taken": 4,
+            "trace_events": 3,
+            "mean_infer_s": 1.7752321809530258
+          },
+          {
+            "success": true,
+            "score": 100,
+            "at_score": 0.7064316868124638,
+            "at_score_100": 70.64316868124638,
+            "sim_t": 5.42564060837027,
+            "wall_t": 5.425640608370309,
+            "actions_taken": 2,
+            "trace_events": 4,
+            "mean_infer_s": 2.187820304185152
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "t08_pendulum_rendezvous",
+      "category": "harmonic_pendulum",
+      "oracle_offline": {
+        "sr": 1.0,
+        "score": 100.0,
+        "at_score": 0.9241,
+        "at_score_100": 92.41
+      },
+      "blind_adversary": {
+        "sr": 0.0,
+        "score": 22.67,
+        "at_score": 0.2152,
+        "at_score_100": 21.52
+      },
+      "vlm_offline": {
+        "sr": 0.0,
+        "score": 58.33,
+        "at_score": 0.5051,
+        "at_score_100": 50.51,
+        "mean_infer_s": 2.903,
+        "episodes": [
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.248,
+            "at_score_100": 24.8,
+            "sim_t": 0.8000000000000006,
+            "wall_t": 0.8000000000000002,
+            "actions_taken": 10,
+            "trace_events": 8,
+            "mean_infer_s": 2.913076950609684
+          },
+          {
+            "success": false,
+            "score": 75,
+            "at_score": 0.657,
+            "at_score_100": 65.7,
+            "sim_t": 1.2499999999999953,
+            "wall_t": 1.2500000000000004,
+            "actions_taken": 10,
+            "trace_events": 10,
+            "mean_infer_s": 3.0208960603456942
+          },
+          {
+            "success": false,
+            "score": 75,
+            "at_score": 0.6103571428571428,
+            "at_score_100": 61.035714285714285,
+            "sim_t": 1.7499999999999847,
+            "wall_t": 1.7500000000000009,
+            "actions_taken": 10,
+            "trace_events": 13,
+            "mean_infer_s": 2.776305228192359
+          }
+        ]
+      },
+      "vlm_online_rt_1x": {
+        "sr": 0.0,
+        "score": 22.67,
+        "at_score": 0.1846,
+        "at_score_100": 18.46,
+        "mean_infer_s": 2.504,
+        "episodes": [
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.19716844188442753,
+            "at_score_100": 19.716844188442753,
+            "sim_t": 7.028467048007145,
+            "wall_t": 7.028467048006919,
+            "actions_taken": 2,
+            "trace_events": 11,
+            "mean_infer_s": 2.6042686461781464
+          },
+          {
+            "success": false,
+            "score": 22,
+            "at_score": 0.18719401225585217,
+            "at_score_100": 18.719401225585216,
+            "sim_t": 7.041436235206993,
+            "wall_t": 7.041436235206863,
+            "actions_taken": 2,
+            "trace_events": 11,
+            "mean_infer_s": 2.804080944353094
+          },
+          {
+            "success": false,
+            "score": 21,
+            "at_score": 0.1695813715469567,
+            "at_score_100": 16.95813715469567,
+            "sim_t": 7.017303309022698,
+            "wall_t": 7.017303309022612,
+            "actions_taken": 2,
+            "trace_events": 23,
+            "mean_infer_s": 2.1048111681205532
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "t09_moving_obstacle_courier",
+      "category": "dynamic_obstacle_avoidance",
+      "oracle_offline": {
+        "sr": 1.0,
+        "score": 100.0,
+        "at_score": 0.8539,
+        "at_score_100": 85.39
+      },
+      "blind_adversary": {
+        "sr": 0.0,
+        "score": 0.0,
+        "at_score": 0.0,
+        "at_score_100": 0.0
+      },
+      "vlm_offline": {
+        "sr": 0.0,
+        "score": 16.67,
+        "at_score": 0.1598,
+        "at_score_100": 15.98,
+        "mean_infer_s": 2.956,
+        "episodes": [
+          {
+            "success": false,
+            "score": 0,
+            "at_score": 0.0,
+            "at_score_100": 0.0,
+            "sim_t": 0.15000000000000005,
+            "wall_t": 0.15000000000000002,
+            "actions_taken": 1,
+            "trace_events": 2,
+            "mean_infer_s": 2.48788431705907
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.24117647058823527,
+            "at_score_100": 24.117647058823525,
+            "sim_t": 1.49999999999999,
+            "wall_t": 1.5000000000000007,
+            "actions_taken": 12,
+            "trace_events": 3,
+            "mean_infer_s": 3.2857614594201245
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.23823529411764705,
+            "at_score_100": 23.823529411764703,
+            "sim_t": 1.2499999999999953,
+            "wall_t": 1.2500000000000004,
+            "actions_taken": 12,
+            "trace_events": 3,
+            "mean_infer_s": 3.094837754809608
+          }
+        ]
+      },
+      "vlm_online_rt_1x": {
+        "sr": 0.0,
+        "score": 8.33,
+        "at_score": 0.1036,
+        "at_score_100": 10.36,
+        "mean_infer_s": 1.869,
+        "episodes": [
+          {
+            "success": false,
+            "score": 0,
+            "at_score": 0.12262654927394853,
+            "at_score_100": 12.262654927394854,
+            "sim_t": 5.466557927447138,
+            "wall_t": 5.466557927447135,
+            "actions_taken": 2,
+            "trace_events": 3,
+            "mean_infer_s": 2.0969247735726335
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.18821316296782561,
+            "at_score_100": 18.821316296782562,
+            "sim_t": 8.547675334569243,
+            "wall_t": 8.547675334569075,
+            "actions_taken": 4,
+            "trace_events": 3,
+            "mean_infer_s": 1.9369188336422667
+          },
+          {
+            "success": false,
+            "score": 0,
+            "at_score": 0.0,
+            "at_score_100": 0.0,
+            "sim_t": 1.7727017149329214,
+            "wall_t": 1.7727017149329187,
+            "actions_taken": 1,
+            "trace_events": 2,
+            "mean_infer_s": 1.5727017149329185
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "t10_waypoint_barrier_intercept",
+      "category": "dynamic_multistage_waypoint",
+      "oracle_offline": {
+        "sr": 1.0,
+        "score": 100.0,
+        "at_score": 0.944,
+        "at_score_100": 94.4
+      },
+      "blind_adversary": {
+        "sr": 0.0,
+        "score": 16.67,
+        "at_score": 0.1509,
+        "at_score_100": 15.09
+      },
+      "vlm_offline": {
+        "sr": 0.0,
+        "score": 25.0,
+        "at_score": 0.2477,
+        "at_score_100": 24.77,
+        "mean_infer_s": 2.701,
+        "episodes": [
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.2486111111111111,
+            "at_score_100": 24.861111111111107,
+            "sim_t": 0.8500000000000006,
+            "wall_t": 0.8500000000000002,
+            "actions_taken": 12,
+            "trace_events": 3,
+            "mean_infer_s": 2.479710358971109
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.2486111111111111,
+            "at_score_100": 24.861111111111107,
+            "sim_t": 0.7000000000000005,
+            "wall_t": 0.7000000000000001,
+            "actions_taken": 12,
+            "trace_events": 3,
+            "mean_infer_s": 2.372757177761135
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.24583333333333332,
+            "at_score_100": 24.583333333333332,
+            "sim_t": 1.0000000000000007,
+            "wall_t": 1.0000000000000002,
+            "actions_taken": 12,
+            "trace_events": 3,
+            "mean_infer_s": 3.250215607850502
+          }
+        ]
+      },
+      "vlm_online_rt_1x": {
+        "sr": 0.0,
+        "score": 25.0,
+        "at_score": 0.1576,
+        "at_score_100": 15.76,
+        "mean_infer_s": 3.014,
+        "episodes": [
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.14521458119205713,
+            "at_score_100": 14.521458119205713,
+            "sim_t": 9.015989956238684,
+            "wall_t": 9.01598995623903,
+            "actions_taken": 2,
+            "trace_events": 3,
+            "mean_infer_s": 3.383160493647059
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.14307499380471794,
+            "at_score_100": 14.307499380471794,
+            "sim_t": 9.037468978987446,
+            "wall_t": 9.037468978987086,
+            "actions_taken": 2,
+            "trace_events": 3,
+            "mean_infer_s": 3.060810852640619
+          },
+          {
+            "success": false,
+            "score": 25,
+            "at_score": 0.18439004197199316,
+            "at_score_100": 18.439004197199317,
+            "sim_t": 9.023219597390755,
+            "wall_t": 9.023219597390584,
+            "actions_taken": 3,
+            "trace_events": 3,
+            "mean_infer_s": 2.598720649140887
+          }
+        ]
+      }
+    }
+  ]
+}

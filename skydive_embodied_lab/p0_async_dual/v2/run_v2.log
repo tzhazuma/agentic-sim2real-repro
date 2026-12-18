@@ -1,0 +1,152 @@
+[Endpoints] {'qwen3_vl_4b_148_8000': True, 'qwen4_basalt_127_18080': True, 'optional_127_18400': False}
+[RUABench Unit Test] {'passed': True, 'has_ruabench_pkg': False, 'steps_tested': 40, 'output_shape': [4, 8], 'p50_ms': 2.461, 'p95_ms': 6.341, 'max_ms': 14.57, 'live_s2_enabled': True, 's2_calls_completed': 0}
+[UITARS Check | conveyor_intercept   ] SR=0 Score=  0.0 AT01=0.0 s2_lat=2.218s
+[UITARS Check | lissajous_chirp_place] SR=0 Score=  0.0 AT01=0.0 s2_lat=2.768s
+[P1 | offline      | sync_vlm          | t02_turntable_pick          | s=0] SR=1 Score=100 AT01=0.9018 AT100=90.18 sim=1.10s vlm=3 basalt=0 intr=0
+[P1 | offline      | sync_vlm          | t02_turntable_pick          | s=1] SR=1 Score=100 AT01=0.8946 AT100=89.46 sim=1.15s vlm=3 basalt=0 intr=0
+[P1 | offline      | sync_vlm          | t02_turntable_pick          | s=2] SR=1 Score=100 AT01=0.9071 AT100=90.71 sim=0.95s vlm=2 basalt=0 intr=0
+[P1 | offline      | sync_vlm          | t02_turntable_pick          | s=3] SR=1 Score=100 AT01=0.9214 AT100=92.14 sim=0.80s vlm=2 basalt=0 intr=0
+[P1 | offline      | sync_vlm          | t02_turntable_pick          | s=4] SR=1 Score=100 AT01=0.9375 AT100=93.75 sim=0.70s vlm=2 basalt=0 intr=0
+[P1 | offline      | sync_vlm          | t04_thermal_anneal_deadline | s=0] SR=1 Score=100 AT01=0.7385 AT100=73.85 sim=3.30s vlm=9 basalt=0 intr=0
+[P1 | offline      | sync_vlm          | t04_thermal_anneal_deadline | s=1] SR=1 Score=100 AT01=0.6692 AT100=66.92 sim=3.30s vlm=7 basalt=0 intr=0
+[P1 | offline      | sync_vlm          | t04_thermal_anneal_deadline | s=2] SR=1 Score=100 AT01=0.9308 AT100=93.08 sim=0.70s vlm=2 basalt=0 intr=0
+[P1 | offline      | sync_vlm          | t04_thermal_anneal_deadline | s=3] SR=1 Score=100 AT01=0.9000 AT100=90.00 sim=0.95s vlm=3 basalt=0 intr=0
+[P1 | offline      | sync_vlm          | t04_thermal_anneal_deadline | s=4] SR=1 Score=100 AT01=0.9346 AT100=93.46 sim=0.75s vlm=2 basalt=0 intr=0
+[P1 | offline      | sync_vlm          | t07_switch_relay_conveyor   | s=0] SR=1 Score=100 AT01=0.8979 AT100=89.79 sim=1.35s vlm=3 basalt=0 intr=0
+[P1 | offline      | sync_vlm          | t07_switch_relay_conveyor   | s=1] SR=1 Score=100 AT01=0.8738 AT100=87.38 sim=1.60s vlm=4 basalt=0 intr=0
+[P1 | offline      | sync_vlm          | t07_switch_relay_conveyor   | s=2] SR=1 Score=100 AT01=0.8853 AT100=88.53 sim=1.35s vlm=4 basalt=0 intr=0
+[P1 | offline      | sync_vlm          | t07_switch_relay_conveyor   | s=3] SR=1 Score=100 AT01=0.9029 AT100=90.29 sim=1.15s vlm=3 basalt=0 intr=0
+[P1 | offline      | sync_vlm          | t07_switch_relay_conveyor   | s=4] SR=1 Score=100 AT01=0.8771 AT100=87.71 sim=1.40s vlm=4 basalt=0 intr=0
+[P1 | offline      | sync_vlm          | t08_pendulum_rendezvous     | s=0] SR=1 Score=100 AT01=0.7625 AT100=76.25 sim=2.40s vlm=9 basalt=0 intr=0
+[P1 | offline      | sync_vlm          | t08_pendulum_rendezvous     | s=1] SR=1 Score=100 AT01=0.9054 AT100=90.54 sim=0.95s vlm=3 basalt=0 intr=0
+[P1 | offline      | sync_vlm          | t08_pendulum_rendezvous     | s=2] SR=1 Score=100 AT01=0.8375 AT100=83.75 sim=1.65s vlm=5 basalt=0 intr=0
+[P1 | offline      | sync_vlm          | t08_pendulum_rendezvous     | s=3] SR=1 Score=100 AT01=0.8804 AT100=88.04 sim=1.20s vlm=3 basalt=0 intr=0
+[P1 | offline      | sync_vlm          | t08_pendulum_rendezvous     | s=4] SR=1 Score=100 AT01=0.8375 AT100=83.75 sim=1.50s vlm=4 basalt=0 intr=0
+[P1 | offline      | full_async_dual   | t02_turntable_pick          | s=0] SR=1 Score=100 AT01=0.9179 AT100=91.79 sim=0.95s vlm=1 basalt=0 intr=0
+[P1 | offline      | full_async_dual   | t02_turntable_pick          | s=1] SR=1 Score=100 AT01=0.9000 AT100=90.00 sim=1.10s vlm=1 basalt=0 intr=0
+[P1 | offline      | full_async_dual   | t02_turntable_pick          | s=2] SR=1 Score=100 AT01=0.8839 AT100=88.39 sim=1.20s vlm=1 basalt=0 intr=0
+[P1 | offline      | full_async_dual   | t02_turntable_pick          | s=3] SR=1 Score=100 AT01=0.8946 AT100=89.46 sim=1.05s vlm=1 basalt=0 intr=0
+[P1 | offline      | full_async_dual   | t02_turntable_pick          | s=4] SR=1 Score=100 AT01=0.9107 AT100=91.07 sim=0.90s vlm=1 basalt=0 intr=0
+[P1 | offline      | full_async_dual   | t04_thermal_anneal_deadline | s=0] SR=1 Score=100 AT01=0.9077 AT100=90.77 sim=1.00s vlm=1 basalt=0 intr=0
+[P1 | offline      | full_async_dual   | t04_thermal_anneal_deadline | s=1] SR=0 Score=  0 AT01=0.0000 AT100= 0.00 sim=3.55s vlm=1 basalt=0 intr=3
+[P1 | offline      | full_async_dual   | t04_thermal_anneal_deadline | s=2] SR=1 Score=100 AT01=0.9115 AT100=91.15 sim=0.90s vlm=1 basalt=0 intr=0
+[P1 | offline      | full_async_dual   | t04_thermal_anneal_deadline | s=3] SR=1 Score=100 AT01=0.9038 AT100=90.38 sim=0.90s vlm=1 basalt=0 intr=0
+[P1 | offline      | full_async_dual   | t04_thermal_anneal_deadline | s=4] SR=1 Score=100 AT01=0.9154 AT100=91.54 sim=0.90s vlm=1 basalt=0 intr=0
+[P1 | offline      | full_async_dual   | t07_switch_relay_conveyor   | s=0] SR=1 Score=100 AT01=0.8679 AT100=86.79 sim=1.70s vlm=1 basalt=0 intr=1
+[P1 | offline      | full_async_dual   | t07_switch_relay_conveyor   | s=1] SR=1 Score=100 AT01=0.8788 AT100=87.88 sim=1.60s vlm=1 basalt=0 intr=1
+[P1 | offline      | full_async_dual   | t07_switch_relay_conveyor   | s=2] SR=1 Score=100 AT01=0.8909 AT100=89.09 sim=1.35s vlm=2 basalt=0 intr=1
+[P1 | offline      | full_async_dual   | t07_switch_relay_conveyor   | s=3] SR=1 Score=100 AT01=0.8379 AT100=83.79 sim=1.90s vlm=2 basalt=0 intr=2
+[P1 | offline      | full_async_dual   | t07_switch_relay_conveyor   | s=4] SR=1 Score=100 AT01=0.8691 AT100=86.91 sim=1.55s vlm=2 basalt=0 intr=1
+[P1 | offline      | full_async_dual   | t08_pendulum_rendezvous     | s=0] SR=1 Score=100 AT01=0.8250 AT100=82.50 sim=1.75s vlm=1 basalt=0 intr=1
+[P1 | offline      | full_async_dual   | t08_pendulum_rendezvous     | s=1] SR=1 Score=100 AT01=0.9179 AT100=91.79 sim=0.95s vlm=1 basalt=0 intr=0
+[P1 | offline      | full_async_dual   | t08_pendulum_rendezvous     | s=2] SR=1 Score=100 AT01=0.8107 AT100=81.07 sim=2.05s vlm=1 basalt=0 intr=1
+[P1 | offline      | full_async_dual   | t08_pendulum_rendezvous     | s=3] SR=1 Score=100 AT01=0.8411 AT100=84.11 sim=1.65s vlm=1 basalt=0 intr=1
+[P1 | offline      | full_async_dual   | t08_pendulum_rendezvous     | s=4] SR=1 Score=100 AT01=0.8482 AT100=84.82 sim=1.70s vlm=1 basalt=0 intr=1
+[P1 | offline      | hetero_async_dual | t02_turntable_pick          | s=0] SR=1 Score=100 AT01=0.9179 AT100=91.79 sim=0.95s vlm=1 basalt=0 intr=0
+[P1 | offline      | hetero_async_dual | t02_turntable_pick          | s=1] SR=1 Score=100 AT01=0.9000 AT100=90.00 sim=1.10s vlm=1 basalt=0 intr=0
+[P1 | offline      | hetero_async_dual | t02_turntable_pick          | s=2] SR=1 Score=100 AT01=0.8839 AT100=88.39 sim=1.20s vlm=1 basalt=0 intr=0
+[P1 | offline      | hetero_async_dual | t02_turntable_pick          | s=3] SR=1 Score=100 AT01=0.8946 AT100=89.46 sim=1.05s vlm=1 basalt=0 intr=0
+[P1 | offline      | hetero_async_dual | t02_turntable_pick          | s=4] SR=1 Score=100 AT01=0.9107 AT100=91.07 sim=0.90s vlm=1 basalt=0 intr=0
+[P1 | offline      | hetero_async_dual | t04_thermal_anneal_deadline | s=0] SR=1 Score=100 AT01=0.9077 AT100=90.77 sim=1.00s vlm=1 basalt=0 intr=0
+[P1 | offline      | hetero_async_dual | t04_thermal_anneal_deadline | s=1] SR=0 Score=  0 AT01=0.0000 AT100= 0.00 sim=3.55s vlm=1 basalt=1 intr=3
+[P1 | offline      | hetero_async_dual | t04_thermal_anneal_deadline | s=2] SR=1 Score=100 AT01=0.9115 AT100=91.15 sim=0.90s vlm=1 basalt=0 intr=0
+[P1 | offline      | hetero_async_dual | t04_thermal_anneal_deadline | s=3] SR=1 Score=100 AT01=0.9038 AT100=90.38 sim=0.90s vlm=1 basalt=0 intr=0
+[P1 | offline      | hetero_async_dual | t04_thermal_anneal_deadline | s=4] SR=1 Score=100 AT01=0.9154 AT100=91.54 sim=0.90s vlm=1 basalt=0 intr=0
+[P1 | offline      | hetero_async_dual | t07_switch_relay_conveyor   | s=0] SR=1 Score=100 AT01=0.8679 AT100=86.79 sim=1.70s vlm=1 basalt=1 intr=1
+[P1 | offline      | hetero_async_dual | t07_switch_relay_conveyor   | s=1] SR=1 Score=100 AT01=0.8809 AT100=88.09 sim=1.55s vlm=1 basalt=2 intr=1
+[P1 | offline      | hetero_async_dual | t07_switch_relay_conveyor   | s=2] SR=1 Score=100 AT01=0.8909 AT100=89.09 sim=1.35s vlm=1 basalt=1 intr=1
+[P1 | offline      | hetero_async_dual | t07_switch_relay_conveyor   | s=3] SR=1 Score=100 AT01=0.8379 AT100=83.79 sim=1.90s vlm=1 basalt=1 intr=2
+[P1 | offline      | hetero_async_dual | t07_switch_relay_conveyor   | s=4] SR=1 Score=100 AT01=0.8691 AT100=86.91 sim=1.55s vlm=1 basalt=1 intr=1
+[P1 | offline      | hetero_async_dual | t08_pendulum_rendezvous     | s=0] SR=1 Score=100 AT01=0.8250 AT100=82.50 sim=1.75s vlm=1 basalt=0 intr=1
+[P1 | offline      | hetero_async_dual | t08_pendulum_rendezvous     | s=1] SR=1 Score=100 AT01=0.9179 AT100=91.79 sim=0.95s vlm=1 basalt=0 intr=0
+[P1 | offline      | hetero_async_dual | t08_pendulum_rendezvous     | s=2] SR=1 Score=100 AT01=0.8107 AT100=81.07 sim=2.05s vlm=1 basalt=0 intr=1
+[P1 | offline      | hetero_async_dual | t08_pendulum_rendezvous     | s=3] SR=1 Score=100 AT01=0.8411 AT100=84.11 sim=1.65s vlm=1 basalt=0 intr=1
+[P1 | offline      | hetero_async_dual | t08_pendulum_rendezvous     | s=4] SR=1 Score=100 AT01=0.8482 AT100=84.82 sim=1.70s vlm=1 basalt=0 intr=1
+[P1 | online_rt_1x | sync_vlm          | t02_turntable_pick          | s=0] SR=0 Score= 25 AT01=0.1250 AT100=12.50 sim=7.04s vlm=3 basalt=0 intr=0
+[P1 | online_rt_1x | sync_vlm          | t02_turntable_pick          | s=1] SR=0 Score= 25 AT01=0.1230 AT100=12.30 sim=7.03s vlm=3 basalt=0 intr=0
+[P1 | online_rt_1x | sync_vlm          | t02_turntable_pick          | s=2] SR=0 Score= 25 AT01=0.1165 AT100=11.65 sim=7.04s vlm=3 basalt=0 intr=0
+[P1 | online_rt_1x | sync_vlm          | t02_turntable_pick          | s=3] SR=0 Score= 25 AT01=0.1492 AT100=14.92 sim=7.00s vlm=3 basalt=0 intr=0
+[P1 | online_rt_1x | sync_vlm          | t02_turntable_pick          | s=4] SR=0 Score= 25 AT01=0.1287 AT100=12.87 sim=7.00s vlm=3 basalt=0 intr=0
+[P1 | online_rt_1x | sync_vlm          | t04_thermal_anneal_deadline | s=0] SR=0 Score=  0 AT01=0.0000 AT100= 0.00 sim=3.54s vlm=2 basalt=0 intr=0
+[P1 | online_rt_1x | sync_vlm          | t04_thermal_anneal_deadline | s=1] SR=0 Score=  0 AT01=0.0000 AT100= 0.00 sim=3.53s vlm=2 basalt=0 intr=0
+[P1 | online_rt_1x | sync_vlm          | t04_thermal_anneal_deadline | s=2] SR=0 Score= 25 AT01=0.1136 AT100=11.36 sim=3.55s vlm=2 basalt=0 intr=0
+[P1 | online_rt_1x | sync_vlm          | t04_thermal_anneal_deadline | s=3] SR=0 Score= 25 AT01=0.1430 AT100=14.30 sim=3.53s vlm=2 basalt=0 intr=0
+[P1 | online_rt_1x | sync_vlm          | t04_thermal_anneal_deadline | s=4] SR=0 Score= 25 AT01=0.1342 AT100=13.42 sim=3.56s vlm=2 basalt=0 intr=0
+[P1 | online_rt_1x | sync_vlm          | t07_switch_relay_conveyor   | s=0] SR=0 Score= 15 AT01=0.0853 AT100= 8.53 sim=8.53s vlm=3 basalt=0 intr=0
+[P1 | online_rt_1x | sync_vlm          | t07_switch_relay_conveyor   | s=1] SR=0 Score= 40 AT01=0.1037 AT100=10.37 sim=8.53s vlm=3 basalt=0 intr=0
+[P1 | online_rt_1x | sync_vlm          | t07_switch_relay_conveyor   | s=2] SR=0 Score= 65 AT01=0.1788 AT100=17.88 sim=8.55s vlm=3 basalt=0 intr=0
+[P1 | online_rt_1x | sync_vlm          | t07_switch_relay_conveyor   | s=3] SR=0 Score= 40 AT01=0.1080 AT100=10.80 sim=8.53s vlm=3 basalt=0 intr=0
+[P1 | online_rt_1x | sync_vlm          | t07_switch_relay_conveyor   | s=4] SR=0 Score= 65 AT01=0.1187 AT100=11.87 sim=8.53s vlm=3 basalt=0 intr=0
+[P1 | online_rt_1x | sync_vlm          | t08_pendulum_rendezvous     | s=0] SR=1 Score=100 AT01=0.4125 AT100=41.25 sim=6.61s vlm=2 basalt=0 intr=0
+[P1 | online_rt_1x | sync_vlm          | t08_pendulum_rendezvous     | s=1] SR=1 Score=100 AT01=0.4471 AT100=44.71 sim=6.28s vlm=2 basalt=0 intr=0
+[P1 | online_rt_1x | sync_vlm          | t08_pendulum_rendezvous     | s=2] SR=1 Score=100 AT01=0.4258 AT100=42.58 sim=6.42s vlm=2 basalt=0 intr=0
+[P1 | online_rt_1x | sync_vlm          | t08_pendulum_rendezvous     | s=3] SR=1 Score=100 AT01=0.4679 AT100=46.79 sim=5.78s vlm=2 basalt=0 intr=0
+[P1 | online_rt_1x | sync_vlm          | t08_pendulum_rendezvous     | s=4] SR=0 Score= 25 AT01=0.1849 AT100=18.49 sim=7.01s vlm=4 basalt=0 intr=0
+[P1 | online_rt_1x | full_async_dual   | t02_turntable_pick          | s=0] SR=1 Score=100 AT01=0.3982 AT100=39.82 sim=4.80s vlm=2 basalt=0 intr=4
+[P1 | online_rt_1x | full_async_dual   | t02_turntable_pick          | s=1] SR=1 Score=100 AT01=0.4196 AT100=41.96 sim=4.50s vlm=1 basalt=0 intr=2
+[P1 | online_rt_1x | full_async_dual   | t02_turntable_pick          | s=2] SR=1 Score=100 AT01=0.5000 AT100=50.00 sim=3.80s vlm=1 basalt=0 intr=2
+[P1 | online_rt_1x | full_async_dual   | t02_turntable_pick          | s=3] SR=1 Score=100 AT01=0.5607 AT100=56.07 sim=3.45s vlm=1 basalt=0 intr=2
+[P1 | online_rt_1x | full_async_dual   | t02_turntable_pick          | s=4] SR=1 Score=100 AT01=0.4857 AT100=48.57 sim=4.00s vlm=1 basalt=0 intr=1
+[P1 | online_rt_1x | full_async_dual   | t04_thermal_anneal_deadline | s=0] SR=0 Score=  0 AT01=0.0000 AT100= 0.00 sim=3.55s vlm=1 basalt=0 intr=2
+[P1 | online_rt_1x | full_async_dual   | t04_thermal_anneal_deadline | s=1] SR=0 Score=  0 AT01=0.0000 AT100= 0.00 sim=3.55s vlm=1 basalt=0 intr=2
+[P1 | online_rt_1x | full_async_dual   | t04_thermal_anneal_deadline | s=2] SR=0 Score=  0 AT01=0.0000 AT100= 0.00 sim=3.55s vlm=1 basalt=0 intr=1
+[P1 | online_rt_1x | full_async_dual   | t04_thermal_anneal_deadline | s=3] SR=0 Score=  0 AT01=0.0000 AT100= 0.00 sim=3.55s vlm=1 basalt=0 intr=2
+[P1 | online_rt_1x | full_async_dual   | t04_thermal_anneal_deadline | s=4] SR=1 Score=100 AT01=0.4654 AT100=46.54 sim=3.85s vlm=1 basalt=0 intr=1
+[P1 | online_rt_1x | full_async_dual   | t07_switch_relay_conveyor   | s=0] SR=1 Score=100 AT01=0.3621 AT100=36.21 sim=5.95s vlm=1 basalt=0 intr=2
+[P1 | online_rt_1x | full_async_dual   | t07_switch_relay_conveyor   | s=1] SR=1 Score=100 AT01=0.3359 AT100=33.59 sim=6.25s vlm=1 basalt=0 intr=2
+[P1 | online_rt_1x | full_async_dual   | t07_switch_relay_conveyor   | s=2] SR=1 Score=100 AT01=0.3759 AT100=37.59 sim=5.85s vlm=1 basalt=0 intr=2
+[P1 | online_rt_1x | full_async_dual   | t07_switch_relay_conveyor   | s=3] SR=1 Score=100 AT01=0.4650 AT100=46.50 sim=5.00s vlm=1 basalt=0 intr=2
+[P1 | online_rt_1x | full_async_dual   | t07_switch_relay_conveyor   | s=4] SR=1 Score=100 AT01=0.5091 AT100=50.91 sim=4.70s vlm=1 basalt=0 intr=2
+[P1 | online_rt_1x | full_async_dual   | t08_pendulum_rendezvous     | s=0] SR=1 Score=100 AT01=0.5071 AT100=50.71 sim=3.85s vlm=1 basalt=0 intr=2
+[P1 | online_rt_1x | full_async_dual   | t08_pendulum_rendezvous     | s=1] SR=1 Score=100 AT01=0.5250 AT100=52.50 sim=3.70s vlm=1 basalt=0 intr=1
+[P1 | online_rt_1x | full_async_dual   | t08_pendulum_rendezvous     | s=2] SR=1 Score=100 AT01=0.3429 AT100=34.29 sim=5.20s vlm=1 basalt=0 intr=3
+[P1 | online_rt_1x | full_async_dual   | t08_pendulum_rendezvous     | s=3] SR=1 Score=100 AT01=0.4821 AT100=48.21 sim=4.15s vlm=1 basalt=0 intr=2
+[P1 | online_rt_1x | full_async_dual   | t08_pendulum_rendezvous     | s=4] SR=1 Score=100 AT01=0.4821 AT100=48.21 sim=4.40s vlm=1 basalt=0 intr=3
+[P1 | online_rt_1x | hetero_async_dual | t02_turntable_pick          | s=0] SR=1 Score=100 AT01=0.3982 AT100=39.82 sim=4.80s vlm=1 basalt=3 intr=4
+[P1 | online_rt_1x | hetero_async_dual | t02_turntable_pick          | s=1] SR=1 Score=100 AT01=0.4661 AT100=46.61 sim=4.15s vlm=1 basalt=2 intr=2
+[P1 | online_rt_1x | hetero_async_dual | t02_turntable_pick          | s=2] SR=1 Score=100 AT01=0.4786 AT100=47.86 sim=3.95s vlm=1 basalt=2 intr=2
+[P1 | online_rt_1x | hetero_async_dual | t02_turntable_pick          | s=3] SR=1 Score=100 AT01=0.4821 AT100=48.21 sim=3.95s vlm=1 basalt=1 intr=1
+[P1 | online_rt_1x | hetero_async_dual | t02_turntable_pick          | s=4] SR=1 Score=100 AT01=0.5857 AT100=58.57 sim=3.35s vlm=1 basalt=3 intr=1
+[P1 | online_rt_1x | hetero_async_dual | t04_thermal_anneal_deadline | s=0] SR=0 Score= 25 AT01=0.1135 AT100=11.35 sim=3.55s vlm=1 basalt=2 intr=1
+[P1 | online_rt_1x | hetero_async_dual | t04_thermal_anneal_deadline | s=1] SR=0 Score=  0 AT01=0.0000 AT100= 0.00 sim=3.55s vlm=1 basalt=2 intr=1
+[P1 | online_rt_1x | hetero_async_dual | t04_thermal_anneal_deadline | s=2] SR=1 Score=100 AT01=0.4615 AT100=46.15 sim=3.90s vlm=1 basalt=1 intr=1
+[P1 | online_rt_1x | hetero_async_dual | t04_thermal_anneal_deadline | s=3] SR=1 Score=100 AT01=0.6462 AT100=64.62 sim=2.70s vlm=1 basalt=1 intr=1
+[P1 | online_rt_1x | hetero_async_dual | t04_thermal_anneal_deadline | s=4] SR=1 Score=100 AT01=0.4500 AT100=45.00 sim=3.95s vlm=1 basalt=2 intr=1
+[P1 | online_rt_1x | hetero_async_dual | t07_switch_relay_conveyor   | s=0] SR=1 Score=100 AT01=0.5229 AT100=52.29 sim=4.60s vlm=1 basalt=6 intr=2
+[P1 | online_rt_1x | hetero_async_dual | t07_switch_relay_conveyor   | s=1] SR=1 Score=100 AT01=0.5138 AT100=51.38 sim=4.55s vlm=1 basalt=2 intr=1
+[P1 | online_rt_1x | hetero_async_dual | t07_switch_relay_conveyor   | s=2] SR=1 Score=100 AT01=0.4418 AT100=44.18 sim=5.20s vlm=1 basalt=3 intr=1
+[P1 | online_rt_1x | hetero_async_dual | t07_switch_relay_conveyor   | s=3] SR=1 Score=100 AT01=0.3809 AT100=38.09 sim=5.80s vlm=1 basalt=4 intr=2
+[P1 | online_rt_1x | hetero_async_dual | t07_switch_relay_conveyor   | s=4] SR=1 Score=100 AT01=0.4326 AT100=43.26 sim=5.30s vlm=1 basalt=3 intr=1
+[P1 | online_rt_1x | hetero_async_dual | t08_pendulum_rendezvous     | s=0] SR=1 Score=100 AT01=0.2411 AT100=24.11 sim=5.85s vlm=1 basalt=4 intr=3
+[P1 | online_rt_1x | hetero_async_dual | t08_pendulum_rendezvous     | s=1] SR=1 Score=100 AT01=0.5321 AT100=53.21 sim=3.60s vlm=1 basalt=2 intr=1
+[P1 | online_rt_1x | hetero_async_dual | t08_pendulum_rendezvous     | s=2] SR=1 Score=100 AT01=0.3464 AT100=34.64 sim=5.15s vlm=1 basalt=4 intr=2
+[P1 | online_rt_1x | hetero_async_dual | t08_pendulum_rendezvous     | s=3] SR=1 Score=100 AT01=0.4286 AT100=42.86 sim=4.50s vlm=1 basalt=4 intr=2
+[P1 | online_rt_1x | hetero_async_dual | t08_pendulum_rendezvous     | s=4] SR=1 Score=100 AT01=0.6125 AT100=61.25 sim=3.20s vlm=1 basalt=1 intr=1
+[P0 2.4x | full_async_dual   | conveyor_intercept    | seed=100] SR=0 Score=  0.0 AT01=0.0 AT100=0.0 sim=9.00s wall=9.71s lag=1.790s vlm=5 basalt=0 intr=8
+[P0 2.4x | full_async_dual   | conveyor_intercept    | seed=101] SR=0 Score=  0.0 AT01=0.0 AT100=0.0 sim=9.00s wall=9.82s lag=2.250s vlm=4 basalt=0 intr=7
+[P0 2.4x | full_async_dual   | conveyor_intercept    | seed=102] SR=0 Score=  0.0 AT01=0.0 AT100=0.0 sim=9.00s wall=9.15s lag=2.250s vlm=4 basalt=0 intr=8
+[P0 2.4x | full_async_dual   | conveyor_intercept    | seed=103] SR=0 Score=  0.0 AT01=0.0 AT100=0.0 sim=9.00s wall=9.62s lag=2.250s vlm=4 basalt=0 intr=6
+[P0 2.4x | full_async_dual   | lissajous_chirp_place | seed=100] SR=1 Score=100.0 AT01=0.5243 AT100=52.43 sim=5.30s wall=6.54s lag=1.767s vlm=3 basalt=0 intr=2
+[P0 2.4x | full_async_dual   | lissajous_chirp_place | seed=101] SR=0 Score= 20.0 AT01=0.0721 AT100=7.21 sim=9.00s wall=9.80s lag=2.237s vlm=4 basalt=0 intr=4
+[P0 2.4x | full_async_dual   | lissajous_chirp_place | seed=102] SR=1 Score=100.0 AT01=0.5646 AT100=56.46 sim=4.85s wall=5.40s lag=2.425s vlm=2 basalt=0 intr=1
+[P0 2.4x | full_async_dual   | lissajous_chirp_place | seed=103] SR=1 Score=100.0 AT01=0.4916 AT100=49.16 sim=5.60s wall=7.56s lag=2.650s vlm=2 basalt=0 intr=2
+[P0 2.4x | hetero_async_dual | conveyor_intercept    | seed=100] SR=1 Score=100.0 AT01=0.4404 AT100=44.04 sim=6.00s wall=6.07s lag=0.317s vlm=1 basalt=17 intr=2
+[P0 2.4x | hetero_async_dual | conveyor_intercept    | seed=101] SR=1 Score=100.0 AT01=0.4327 AT100=43.27 sim=6.15s wall=6.22s lag=0.305s vlm=1 basalt=18 intr=2
+[P0 2.4x | hetero_async_dual | conveyor_intercept    | seed=102] SR=1 Score=100.0 AT01=0.461 AT100=46.1 sim=5.80s wall=5.90s lag=0.318s vlm=1 basalt=16 intr=2
+[P0 2.4x | hetero_async_dual | conveyor_intercept    | seed=103] SR=1 Score=100.0 AT01=0.4793 AT100=47.93 sim=5.65s wall=5.73s lag=0.331s vlm=1 basalt=15 intr=2
+[P0 2.4x | hetero_async_dual | lissajous_chirp_place | seed=100] SR=1 Score=100.0 AT01=0.5226 AT100=52.26 sim=5.35s wall=5.47s lag=0.230s vlm=1 basalt=21 intr=1
+[P0 2.4x | hetero_async_dual | lissajous_chirp_place | seed=101] SR=1 Score=100.0 AT01=0.192 AT100=19.2 sim=8.75s wall=8.83s lag=0.240s vlm=1 basalt=33 intr=3
+[P0 2.4x | hetero_async_dual | lissajous_chirp_place | seed=102] SR=1 Score=100.0 AT01=0.2154 AT100=21.54 sim=8.05s wall=8.15s lag=0.247s vlm=1 basalt=29 intr=2
+[P0 2.4x | hetero_async_dual | lissajous_chirp_place | seed=103] SR=1 Score=100.0 AT01=0.3459 AT100=34.59 sim=7.25s wall=7.34s lag=0.239s vlm=1 basalt=27 intr=2
+
+=== P1 CROSS-SUITE MACRO SUMMARY (ALL_P1_MACRO) ===
+offline      | full_async_dual   | SR= 95.00% | Score= 95.00 | AT[0,1]=0.8367 | AT[0-100]= 83.66 | S2=2.782s
+offline      | hetero_async_dual | SR= 95.00% | Score= 95.00 | AT[0,1]=0.8368 | AT[0-100]= 83.68 | S2=2.379s
+offline      | sync_vlm          | SR=100.00% | Score=100.00 | AT[0,1]=0.8698 | AT[0-100]= 86.98 | S2=2.855s
+online_rt_1x | full_async_dual   | SR= 80.00% | Score= 80.00 | AT[0,1]=0.3608 | AT[0-100]= 36.08 | S2=2.928s
+online_rt_1x | hetero_async_dual | SR= 90.00% | Score= 91.25 | AT[0,1]=0.4267 | AT[0-100]= 42.67 | S2=0.985s
+online_rt_1x | sync_vlm          | SR= 20.00% | Score= 42.50 | AT[0,1]=0.1783 | AT[0-100]= 17.83 | S2=2.861s
+
+=== P0 2.4x MACRO SUMMARY (ALL_P0_MACRO) ===
+full_async_dual   | SR= 37.50% | Score= 40.00 | AT[0,1]=0.2066 | AT[0-100]=20.66 | Lag=2.202s | S2=2.371s
+hetero_async_dual | SR=100.00% | Score=100.00 | AT[0,1]=0.3862 | AT[0-100]=38.62 | Lag=0.278s | S2=0.273s

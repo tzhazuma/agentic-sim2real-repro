@@ -1,0 +1,29 @@
+[1.0x    | full_async_dual    | conveyor_intercept    | seed=100] SR=0 Score=  0.0 AT01=0.0 sim=9.00s wall=9.38s vlm=1.86s intr=8 abort=4
+[1.0x    | full_async_dual    | conveyor_intercept    | seed=101] SR=0 Score=  0.0 AT01=0.0 sim=9.00s wall=9.88s vlm=1.64s intr=8 abort=5
+[1.0x    | full_async_dual    | conveyor_intercept    | seed=102] SR=0 Score=  0.0 AT01=0.0 sim=9.00s wall=10.96s vlm=1.73s intr=8 abort=4
+[1.0x    | full_async_dual    | conveyor_intercept    | seed=103] SR=1 Score=100.0 AT01=0.662 sim=3.95s wall=5.09s vlm=1.68s intr=1 abort=1
+[1.0x    | full_async_dual    | lissajous_chirp_place | seed=100] SR=1 Score=100.0 AT01=0.504 sim=5.35s wall=5.95s vlm=1.97s intr=1 abort=1
+[1.0x    | full_async_dual    | lissajous_chirp_place | seed=101] SR=1 Score=100.0 AT01=0.6551 sim=4.00s wall=4.71s vlm=1.56s intr=1 abort=1
+[1.0x    | full_async_dual    | lissajous_chirp_place | seed=102] SR=0 Score= 20.0 AT01=0.1465 sim=9.00s wall=9.76s vlm=1.62s intr=8 abort=5
+[1.0x    | full_async_dual    | lissajous_chirp_place | seed=103] SR=1 Score=100.0 AT01=0.6616 sim=4.00s wall=5.07s vlm=1.68s intr=1 abort=1
+[1.0x    | no_anticipation    | conveyor_intercept    | seed=100] SR=0 Score=  0.0 AT01=0.0 sim=9.00s wall=9.63s vlm=1.92s intr=8 abort=4
+[1.0x    | no_anticipation    | conveyor_intercept    | seed=101] SR=0 Score=  0.0 AT01=0.0 sim=9.00s wall=9.58s vlm=1.59s intr=8 abort=5
+[1.0x    | no_anticipation    | conveyor_intercept    | seed=102] SR=0 Score=  0.0 AT01=0.0 sim=9.00s wall=9.03s vlm=1.80s intr=8 abort=4
+[1.0x    | no_anticipation    | conveyor_intercept    | seed=103] SR=1 Score=100.0 AT01=0.5685 sim=4.75s wall=5.76s vlm=1.91s intr=1 abort=1
+[1.0x    | no_anticipation    | lissajous_chirp_place | seed=100] SR=0 Score=  0.0 AT01=0.0 sim=9.00s wall=9.67s vlm=1.60s intr=5 abort=5
+[1.0x    | no_anticipation    | lissajous_chirp_place | seed=101] SR=0 Score= 20.0 AT01=0.1543 sim=9.00s wall=10.18s vlm=1.69s intr=7 abort=4
+[1.0x    | no_anticipation    | lissajous_chirp_place | seed=102] SR=0 Score= 20.0 AT01=0.1365 sim=9.00s wall=9.97s vlm=1.99s intr=6 abort=3
+[1.0x    | no_anticipation    | lissajous_chirp_place | seed=103] SR=0 Score= 20.0 AT01=0.0832 sim=9.00s wall=9.68s vlm=1.93s intr=6 abort=4
+[1.0x    | no_interrupt       | conveyor_intercept    | seed=100] SR=0 Score=  0.0 AT01=0.0 sim=9.00s wall=9.12s vlm=1.80s intr=0 abort=0
+[1.0x    | no_interrupt       | conveyor_intercept    | seed=101] SR=0 Score=  0.0 AT01=0.0 sim=9.00s wall=9.43s vlm=1.86s intr=0 abort=0
+[1.0x    | no_interrupt       | conveyor_intercept    | seed=102] SR=0 Score=  0.0 AT01=0.0 sim=9.00s wall=10.47s vlm=1.71s intr=0 abort=0
+[1.0x    | no_interrupt       | conveyor_intercept    | seed=103] SR=1 Score=100.0 AT01=0.7043 sim=3.55s wall=4.58s vlm=1.50s intr=0 abort=0
+[1.0x    | no_interrupt       | lissajous_chirp_place | seed=100] SR=1 Score=100.0 AT01=0.5026 sim=5.40s wall=5.79s vlm=1.90s intr=0 abort=0
+[1.0x    | no_interrupt       | lissajous_chirp_place | seed=101] SR=0 Score= 20.0 AT01=0.1121 sim=9.00s wall=9.38s vlm=1.85s intr=0 abort=0
+[1.0x    | no_interrupt       | lissajous_chirp_place | seed=102] SR=0 Score= 20.0 AT01=0.1309 sim=9.00s wall=10.25s vlm=1.68s intr=0 abort=0
+[1.0x    | no_interrupt       | lissajous_chirp_place | seed=103] SR=0 Score= 20.0 AT01=0.1598 sim=9.00s wall=10.03s vlm=1.98s intr=0 abort=0
+
+=== MACRO SUMMARY (ALL_TASKS_MACRO) ===
+1.0x    | full_async_dual    | SR= 50.00% | Score= 52.50 | AT[0,1]=0.3286 | AT[0-100]=32.87 | VLM=1.716s | Intr=4.5
+1.0x    | no_anticipation    | SR= 12.50% | Score= 20.00 | AT[0,1]=0.1178 | AT[0-100]=11.78 | VLM=1.801s | Intr=6.1
+1.0x    | no_interrupt       | SR= 25.00% | Score= 32.50 | AT[0,1]=0.2012 | AT[0-100]=20.12 | VLM=1.785s | Intr=0.0

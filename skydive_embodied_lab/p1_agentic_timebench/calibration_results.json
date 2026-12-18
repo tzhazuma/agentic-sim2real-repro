@@ -1,0 +1,726 @@
+{
+  "latencies_s": [
+    0.0,
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "oracle_seeds_per_latency": 5,
+  "blind_seeds_per_latency": 10,
+  "n_stage1_valid": 7,
+  "n_accepted": 4,
+  "n_rejected": 3,
+  "acceptance_rate": 0.5714285714285714,
+  "accepted_task_ids": [
+    "t02_turntable_pick",
+    "t04_thermal_anneal_deadline",
+    "t07_switch_relay_conveyor",
+    "t08_pendulum_rendezvous"
+  ],
+  "rejected_summary": [
+    {
+      "task_id": "t03_chirped_nonperiodic",
+      "reasons": [
+        "non_monotonic_aliasing (sr@0.5=0.20, sr@2.0=0.60)"
+      ]
+    },
+    {
+      "task_id": "t09_stress_quasi_static",
+      "reasons": [
+        "trivial_latency_insensitive (sr_drop=0.00, rho_sr_curve=0.000, at_drop=0.450, rho_at_curve=-1.000)"
+      ]
+    },
+    {
+      "task_id": "t10_stress_wide_tolerance",
+      "reasons": [
+        "random_hit_high_tolerance (blind_mean_sr=1.00, blind_max_sr=1.00, blind_mean_score=100.0)",
+        "trivial_latency_insensitive (sr_drop=0.00, rho_sr_curve=0.000, at_drop=0.122, rho_at_curve=-1.000)"
+      ]
+    }
+  ],
+  "pooled_accepted_spearman": {
+    "sr_rho": -0.7214,
+    "sr_p": 0.0,
+    "score_rho": -0.6111,
+    "score_p": 0.0,
+    "at_score_rho": -0.759,
+    "at_score_p": 0.0
+  },
+  "accepted_mean_curve": {
+    "0.00": {
+      "latency_s": 0.0,
+      "mean_oracle_sr": 1.0,
+      "mean_oracle_score": 100.0,
+      "mean_oracle_at_score": 0.9233,
+      "mean_blind_sr": 0.025
+    },
+    "0.25": {
+      "latency_s": 0.25,
+      "mean_oracle_sr": 0.8,
+      "mean_oracle_score": 82.5,
+      "mean_oracle_at_score": 0.6907,
+      "mean_blind_sr": 0.05
+    },
+    "0.50": {
+      "latency_s": 0.5,
+      "mean_oracle_sr": 0.5,
+      "mean_oracle_score": 52.5,
+      "mean_oracle_at_score": 0.368,
+      "mean_blind_sr": 0.025
+    },
+    "1.00": {
+      "latency_s": 1.0,
+      "mean_oracle_sr": 0.25,
+      "mean_oracle_score": 34.75,
+      "mean_oracle_at_score": 0.1643,
+      "mean_blind_sr": 0.025
+    },
+    "2.00": {
+      "latency_s": 2.0,
+      "mean_oracle_sr": 0.0,
+      "mean_oracle_score": 23.75,
+      "mean_oracle_at_score": 0.1286,
+      "mean_blind_sr": 0.025
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "t02_turntable_pick",
+      "category": "rotating_turntable",
+      "accepted": true,
+      "rejection_reasons": [],
+      "oracle_sweep": {
+        "0.00": {
+          "latency_s": 0.0,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.9236,
+          "mean_at_score_100": 92.36
+        },
+        "0.25": {
+          "latency_s": 0.25,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.8489,
+          "mean_at_score_100": 84.89
+        },
+        "0.50": {
+          "latency_s": 0.5,
+          "sr": 0.0,
+          "mean_score": 5.0,
+          "mean_at_score": 0.0454,
+          "mean_at_score_100": 4.54
+        },
+        "1.00": {
+          "latency_s": 1.0,
+          "sr": 0.0,
+          "mean_score": 0.0,
+          "mean_at_score": 0.0,
+          "mean_at_score_100": 0.0
+        },
+        "2.00": {
+          "latency_s": 2.0,
+          "sr": 0.0,
+          "mean_score": 25.0,
+          "mean_at_score": 0.1279,
+          "mean_at_score_100": 12.79
+        }
+      },
+      "blind_sweep": {
+        "0.00": {
+          "latency_s": 0.0,
+          "sr": 0.0,
+          "mean_score": 40.0,
+          "mean_at_score": 0.3096
+        },
+        "0.25": {
+          "latency_s": 0.25,
+          "sr": 0.0,
+          "mean_score": 40.0,
+          "mean_at_score": 0.2918
+        },
+        "0.50": {
+          "latency_s": 0.5,
+          "sr": 0.0,
+          "mean_score": 32.5,
+          "mean_at_score": 0.2063
+        },
+        "1.00": {
+          "latency_s": 1.0,
+          "sr": 0.0,
+          "mean_score": 32.5,
+          "mean_at_score": 0.1886
+        },
+        "2.00": {
+          "latency_s": 2.0,
+          "sr": 0.0,
+          "mean_score": 17.5,
+          "mean_at_score": 0.0605
+        }
+      },
+      "blind_mean_sr": 0.0,
+      "blind_max_sr": 0.0,
+      "blind_mean_score": 32.5,
+      "spearman": {
+        "episode_sr_rho": -0.866,
+        "episode_sr_p": 0.0,
+        "episode_score_rho": -0.6597,
+        "episode_score_p": 0.000202,
+        "episode_at_rho": -0.7032,
+        "episode_at_p": 4.2e-05,
+        "curve_sr_rho": -0.866,
+        "curve_sr_p": 0.062538,
+        "curve_at_rho": -0.7,
+        "curve_at_p": 0.219992
+      }
+    },
+    {
+      "task_id": "t03_chirped_nonperiodic",
+      "category": "chirped_nonperiodic",
+      "accepted": false,
+      "rejection_reasons": [
+        "non_monotonic_aliasing (sr@0.5=0.20, sr@2.0=0.60)"
+      ],
+      "oracle_sweep": {
+        "0.00": {
+          "latency_s": 0.0,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.9314,
+          "mean_at_score_100": 93.14
+        },
+        "0.25": {
+          "latency_s": 0.25,
+          "sr": 0.6,
+          "mean_score": 70.0,
+          "mean_at_score": 0.5768,
+          "mean_at_score_100": 57.68
+        },
+        "0.50": {
+          "latency_s": 0.5,
+          "sr": 0.2,
+          "mean_score": 30.0,
+          "mean_at_score": 0.1925,
+          "mean_at_score_100": 19.25
+        },
+        "1.00": {
+          "latency_s": 1.0,
+          "sr": 0.0,
+          "mean_score": 25.0,
+          "mean_at_score": 0.15,
+          "mean_at_score_100": 15.0
+        },
+        "2.00": {
+          "latency_s": 2.0,
+          "sr": 0.6,
+          "mean_score": 65.0,
+          "mean_at_score": 0.2961,
+          "mean_at_score_100": 29.61
+        }
+      },
+      "blind_sweep": {
+        "0.00": {
+          "latency_s": 0.0,
+          "sr": 0.1,
+          "mean_score": 50.0,
+          "mean_at_score": 0.4016
+        },
+        "0.25": {
+          "latency_s": 0.25,
+          "sr": 0.1,
+          "mean_score": 50.0,
+          "mean_at_score": 0.3398
+        },
+        "0.50": {
+          "latency_s": 0.5,
+          "sr": 0.0,
+          "mean_score": 55.0,
+          "mean_at_score": 0.3268
+        },
+        "1.00": {
+          "latency_s": 1.0,
+          "sr": 0.0,
+          "mean_score": 30.0,
+          "mean_at_score": 0.1438
+        },
+        "2.00": {
+          "latency_s": 2.0,
+          "sr": 0.0,
+          "mean_score": 25.0,
+          "mean_at_score": 0.107
+        }
+      },
+      "blind_mean_sr": 0.04,
+      "blind_max_sr": 0.1,
+      "blind_mean_score": 42.0,
+      "spearman": {
+        "episode_sr_rho": -0.3963,
+        "episode_sr_p": 0.049247,
+        "episode_score_rho": -0.3887,
+        "episode_score_p": 0.054348,
+        "episode_at_rho": -0.632,
+        "episode_at_p": 0.000478,
+        "curve_sr_rho": -0.5643,
+        "curve_sr_p": 0.366087,
+        "curve_at_rho": -0.7,
+        "curve_at_p": 0.219992
+      }
+    },
+    {
+      "task_id": "t04_thermal_anneal_deadline",
+      "category": "analytical_thermal_deadline",
+      "accepted": true,
+      "rejection_reasons": [],
+      "oracle_sweep": {
+        "0.00": {
+          "latency_s": 0.0,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.9346,
+          "mean_at_score_100": 93.46
+        },
+        "0.25": {
+          "latency_s": 0.25,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.8681,
+          "mean_at_score_100": 86.81
+        },
+        "0.50": {
+          "latency_s": 0.5,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.7846,
+          "mean_at_score_100": 78.46
+        },
+        "1.00": {
+          "latency_s": 1.0,
+          "sr": 0.6,
+          "mean_score": 70.0,
+          "mean_at_score": 0.4131,
+          "mean_at_score_100": 41.31
+        },
+        "2.00": {
+          "latency_s": 2.0,
+          "sr": 0.0,
+          "mean_score": 25.0,
+          "mean_at_score": 0.1419,
+          "mean_at_score_100": 14.19
+        }
+      },
+      "blind_sweep": {
+        "0.00": {
+          "latency_s": 0.0,
+          "sr": 0.0,
+          "mean_score": 37.5,
+          "mean_at_score": 0.3535
+        },
+        "0.25": {
+          "latency_s": 0.25,
+          "sr": 0.0,
+          "mean_score": 30.0,
+          "mean_at_score": 0.275
+        },
+        "0.50": {
+          "latency_s": 0.5,
+          "sr": 0.0,
+          "mean_score": 32.5,
+          "mean_at_score": 0.2862
+        },
+        "1.00": {
+          "latency_s": 1.0,
+          "sr": 0.0,
+          "mean_score": 30.0,
+          "mean_at_score": 0.2342
+        },
+        "2.00": {
+          "latency_s": 2.0,
+          "sr": 0.0,
+          "mean_score": 32.5,
+          "mean_at_score": 0.2058
+        }
+      },
+      "blind_mean_sr": 0.0,
+      "blind_max_sr": 0.0,
+      "blind_mean_score": 32.5,
+      "spearman": {
+        "episode_sr_rho": -0.7559,
+        "episode_sr_p": 4e-06,
+        "episode_score_rho": -0.7503,
+        "episode_score_p": 5e-06,
+        "episode_at_rho": -0.9733,
+        "episode_at_p": 0.0,
+        "curve_sr_rho": -0.8944,
+        "curve_sr_p": 0.04119,
+        "curve_at_rho": -1.0,
+        "curve_at_p": 0.0
+      }
+    },
+    {
+      "task_id": "t07_switch_relay_conveyor",
+      "category": "multi_stage_relay",
+      "accepted": true,
+      "rejection_reasons": [],
+      "oracle_sweep": {
+        "0.00": {
+          "latency_s": 0.0,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.9086,
+          "mean_at_score_100": 90.86
+        },
+        "0.25": {
+          "latency_s": 0.25,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.7834,
+          "mean_at_score_100": 78.34
+        },
+        "0.50": {
+          "latency_s": 0.5,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.5977,
+          "mean_at_score_100": 59.77
+        },
+        "1.00": {
+          "latency_s": 1.0,
+          "sr": 0.4,
+          "mean_score": 69.0,
+          "mean_at_score": 0.2443,
+          "mean_at_score_100": 24.43
+        },
+        "2.00": {
+          "latency_s": 2.0,
+          "sr": 0.0,
+          "mean_score": 20.0,
+          "mean_at_score": 0.1126,
+          "mean_at_score_100": 11.26
+        }
+      },
+      "blind_sweep": {
+        "0.00": {
+          "latency_s": 0.0,
+          "sr": 0.0,
+          "mean_score": 0.0,
+          "mean_at_score": 0.0
+        },
+        "0.25": {
+          "latency_s": 0.25,
+          "sr": 0.0,
+          "mean_score": 0.0,
+          "mean_at_score": 0.0
+        },
+        "0.50": {
+          "latency_s": 0.5,
+          "sr": 0.0,
+          "mean_score": 0.0,
+          "mean_at_score": 0.0
+        },
+        "1.00": {
+          "latency_s": 1.0,
+          "sr": 0.0,
+          "mean_score": 0.0,
+          "mean_at_score": 0.0
+        },
+        "2.00": {
+          "latency_s": 2.0,
+          "sr": 0.0,
+          "mean_score": 0.0,
+          "mean_at_score": 0.0
+        }
+      },
+      "blind_mean_sr": 0.0,
+      "blind_max_sr": 0.0,
+      "blind_mean_score": 0.0,
+      "spearman": {
+        "episode_sr_rho": -0.7882,
+        "episode_sr_p": 1e-06,
+        "episode_score_rho": -0.7955,
+        "episode_score_p": 0.0,
+        "episode_at_rho": -0.9735,
+        "episode_at_p": 0.0,
+        "curve_sr_rho": -0.8944,
+        "curve_sr_p": 0.04119,
+        "curve_at_rho": -1.0,
+        "curve_at_p": 0.0
+      }
+    },
+    {
+      "task_id": "t08_pendulum_rendezvous",
+      "category": "harmonic_pendulum",
+      "accepted": true,
+      "rejection_reasons": [],
+      "oracle_sweep": {
+        "0.00": {
+          "latency_s": 0.0,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.9264,
+          "mean_at_score_100": 92.64
+        },
+        "0.25": {
+          "latency_s": 0.25,
+          "sr": 0.2,
+          "mean_score": 30.0,
+          "mean_at_score": 0.2625,
+          "mean_at_score_100": 26.25
+        },
+        "0.50": {
+          "latency_s": 0.5,
+          "sr": 0.0,
+          "mean_score": 5.0,
+          "mean_at_score": 0.0443,
+          "mean_at_score_100": 4.43
+        },
+        "1.00": {
+          "latency_s": 1.0,
+          "sr": 0.0,
+          "mean_score": 0.0,
+          "mean_at_score": 0.0,
+          "mean_at_score_100": 0.0
+        },
+        "2.00": {
+          "latency_s": 2.0,
+          "sr": 0.0,
+          "mean_score": 25.0,
+          "mean_at_score": 0.1318,
+          "mean_at_score_100": 13.18
+        }
+      },
+      "blind_sweep": {
+        "0.00": {
+          "latency_s": 0.0,
+          "sr": 0.1,
+          "mean_score": 45.0,
+          "mean_at_score": 0.3082
+        },
+        "0.25": {
+          "latency_s": 0.25,
+          "sr": 0.2,
+          "mean_score": 65.0,
+          "mean_at_score": 0.3959
+        },
+        "0.50": {
+          "latency_s": 0.5,
+          "sr": 0.1,
+          "mean_score": 52.5,
+          "mean_at_score": 0.3279
+        },
+        "1.00": {
+          "latency_s": 1.0,
+          "sr": 0.1,
+          "mean_score": 37.5,
+          "mean_at_score": 0.2427
+        },
+        "2.00": {
+          "latency_s": 2.0,
+          "sr": 0.1,
+          "mean_score": 37.5,
+          "mean_at_score": 0.1645
+        }
+      },
+      "blind_mean_sr": 0.12,
+      "blind_max_sr": 0.2,
+      "blind_mean_score": 47.5,
+      "spearman": {
+        "episode_sr_rho": -0.7285,
+        "episode_sr_p": 1.4e-05,
+        "episode_score_rho": -0.4437,
+        "episode_score_p": 0.025301,
+        "episode_at_rho": -0.5253,
+        "episode_at_p": 0.006191,
+        "curve_sr_rho": -0.8944,
+        "curve_sr_p": 0.04119,
+        "curve_at_rho": -0.7,
+        "curve_at_p": 0.219992
+      }
+    },
+    {
+      "task_id": "t09_stress_quasi_static",
+      "category": "stress_quasi_static",
+      "accepted": false,
+      "rejection_reasons": [
+        "trivial_latency_insensitive (sr_drop=0.00, rho_sr_curve=0.000, at_drop=0.450, rho_at_curve=-1.000)"
+      ],
+      "oracle_sweep": {
+        "0.00": {
+          "latency_s": 0.0,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.9325,
+          "mean_at_score_100": 93.25
+        },
+        "0.25": {
+          "latency_s": 0.25,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.8762,
+          "mean_at_score_100": 87.62
+        },
+        "0.50": {
+          "latency_s": 0.5,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.82,
+          "mean_at_score_100": 82.0
+        },
+        "1.00": {
+          "latency_s": 1.0,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.7075,
+          "mean_at_score_100": 70.75
+        },
+        "2.00": {
+          "latency_s": 2.0,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.4825,
+          "mean_at_score_100": 48.25
+        }
+      },
+      "blind_sweep": {
+        "0.00": {
+          "latency_s": 0.0,
+          "sr": 0.0,
+          "mean_score": 50.0,
+          "mean_at_score": 0.4079
+        },
+        "0.25": {
+          "latency_s": 0.25,
+          "sr": 0.0,
+          "mean_score": 50.0,
+          "mean_at_score": 0.3379
+        },
+        "0.50": {
+          "latency_s": 0.5,
+          "sr": 0.0,
+          "mean_score": 50.0,
+          "mean_at_score": 0.2679
+        },
+        "1.00": {
+          "latency_s": 1.0,
+          "sr": 0.0,
+          "mean_score": 50.0,
+          "mean_at_score": 0.128
+        },
+        "2.00": {
+          "latency_s": 2.0,
+          "sr": 0.0,
+          "mean_score": 5.0,
+          "mean_at_score": 0.0273
+        }
+      },
+      "blind_mean_sr": 0.0,
+      "blind_max_sr": 0.0,
+      "blind_mean_score": 41.0,
+      "spearman": {
+        "episode_sr_rho": 0.0,
+        "episode_sr_p": 1.0,
+        "episode_score_rho": 0.0,
+        "episode_score_p": 1.0,
+        "episode_at_rho": -1.0,
+        "episode_at_p": 0.0,
+        "curve_sr_rho": 0.0,
+        "curve_sr_p": 1.0,
+        "curve_at_rho": -1.0,
+        "curve_at_p": 0.0
+      }
+    },
+    {
+      "task_id": "t10_stress_wide_tolerance",
+      "category": "stress_wide_tolerance",
+      "accepted": false,
+      "rejection_reasons": [
+        "random_hit_high_tolerance (blind_mean_sr=1.00, blind_max_sr=1.00, blind_mean_score=100.0)",
+        "trivial_latency_insensitive (sr_drop=0.00, rho_sr_curve=0.000, at_drop=0.122, rho_at_curve=-1.000)"
+      ],
+      "oracle_sweep": {
+        "0.00": {
+          "latency_s": 0.0,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.9797,
+          "mean_at_score_100": 97.97
+        },
+        "0.25": {
+          "latency_s": 0.25,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.9644,
+          "mean_at_score_100": 96.44
+        },
+        "0.50": {
+          "latency_s": 0.5,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.9492,
+          "mean_at_score_100": 94.92
+        },
+        "1.00": {
+          "latency_s": 1.0,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.9186,
+          "mean_at_score_100": 91.86
+        },
+        "2.00": {
+          "latency_s": 2.0,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.8575,
+          "mean_at_score_100": 85.75
+        }
+      },
+      "blind_sweep": {
+        "0.00": {
+          "latency_s": 0.0,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.9808
+        },
+        "0.25": {
+          "latency_s": 0.25,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.9656
+        },
+        "0.50": {
+          "latency_s": 0.5,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.9503
+        },
+        "1.00": {
+          "latency_s": 1.0,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.9197
+        },
+        "2.00": {
+          "latency_s": 2.0,
+          "sr": 1.0,
+          "mean_score": 100.0,
+          "mean_at_score": 0.8586
+        }
+      },
+      "blind_mean_sr": 1.0,
+      "blind_max_sr": 1.0,
+      "blind_mean_score": 100.0,
+      "spearman": {
+        "episode_sr_rho": 0.0,
+        "episode_sr_p": 1.0,
+        "episode_score_rho": 0.0,
+        "episode_score_p": 1.0,
+        "episode_at_rho": -0.9798,
+        "episode_at_p": 0.0,
+        "curve_sr_rho": 0.0,
+        "curve_sr_p": 1.0,
+        "curve_at_rho": -1.0,
+        "curve_at_p": 0.0
+      }
+    }
+  ]
+}

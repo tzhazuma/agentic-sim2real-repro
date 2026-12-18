@@ -1,0 +1,1892 @@
+{
+  "synthesizer_model": "qwen4-basalt",
+  "synthesizer_url": "http://127.0.0.1:18080/v1",
+  "max_repair_rounds": 3,
+  "n_total": 10,
+  "pass_at_1_count": 4,
+  "pass_at_1_rate": 0.4,
+  "pass_at_k_count": 7,
+  "pass_at_k_rate": 0.7,
+  "initially_failed_count": 6,
+  "repaired_count": 3,
+  "repair_recovery_rate": 0.5,
+  "records": [
+    {
+      "task_id": "t01_conveyor_intercept",
+      "category": "linear_conveyor",
+      "passed_stage1": false,
+      "pass_round": null,
+      "num_attempts": 4,
+      "attempts": [
+        {
+          "round": 0,
+          "llm_latency_s": 4.767,
+          "passed": false,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": true,
+            "egl_render_ok": true,
+            "warmup_ok": true,
+            "oracle_ok": false,
+            "error_stage": "oracle_solvability",
+            "error_detail": "ValueError: Offline oracle failed solvability check: SR=0.00, mean_score=75.0\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 406, in verify_stage1\n    raise ValueError(\nValueError: Offline oracle failed solvability check: SR=0.00, mean_score=75.0\n",
+            "warmup_stats": {
+              "steps": 100,
+              "max_qvel": 0.0491,
+              "min_contact_dist": 0.0,
+              "max_abs_xy": 0.2578,
+              "min_z": 0.032
+            },
+            "oracle_stats": {
+              "offline_sr": 0.0,
+              "offline_mean_score": 75.0,
+              "offline_mean_at_score": 0.9181,
+              "runs": [
+                {
+                  "success": false,
+                  "score": 75,
+                  "at_score": 0.9023571428571427,
+                  "at_score_100": 90.23571428571428,
+                  "sim_t": 3.049999999999957,
+                  "wall_t": 3.049999999999997,
+                  "actions_taken": 10,
+                  "trace_events": 5
+                },
+                {
+                  "success": false,
+                  "score": 75,
+                  "at_score": 0.9250714285714287,
+                  "at_score_100": 92.50714285714287,
+                  "sim_t": 2.44999999999997,
+                  "wall_t": 2.4499999999999993,
+                  "actions_taken": 10,
+                  "trace_events": 5
+                },
+                {
+                  "success": false,
+                  "score": 75,
+                  "at_score": 0.9267857142857142,
+                  "at_score_100": 92.67857142857142,
+                  "sim_t": 2.299999999999973,
+                  "wall_t": 2.3,
+                  "actions_taken": 10,
+                  "trace_events": 5
+                }
+              ],
+              "seed0_trace": [
+                {
+                  "t_obs": 0.0,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.2442083687505733,
+                    "wy": 0.04889833645744687
+                  },
+                  "t_after": 0.5,
+                  "grasped": true,
+                  "score": 75,
+                  "tgt": [
+                    -0.244,
+                    0.049
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 0.5,
+                  "action": {
+                    "action": "release",
+                    "wx": 0.2,
+                    "wy": -0.14
+                  },
+                  "t_after": 1.4,
+                  "grasped": false,
+                  "score": 75,
+                  "tgt": [
+                    0.2,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 1.4,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.21096575238494156,
+                    "wy": -0.14
+                  },
+                  "t_after": 2.0,
+                  "grasped": false,
+                  "score": 75,
+                  "tgt": [
+                    0.2,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 2.0,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.1747462589298033,
+                    "wy": -0.14
+                  },
+                  "t_after": 2.15,
+                  "grasped": false,
+                  "score": 75,
+                  "tgt": [
+                    0.2,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 2.15,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.17115640371442525,
+                    "wy": -0.14
+                  },
+                  "t_after": 2.3,
+                  "grasped": false,
+                  "score": 75,
+                  "tgt": [
+                    0.2,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 2.3,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.16628329886071105,
+                    "wy": -0.14
+                  },
+                  "t_after": 2.45,
+                  "grasped": false,
+                  "score": 75,
+                  "tgt": [
+                    0.2,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "round": 1,
+          "llm_latency_s": 3.638,
+          "passed": false,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": true,
+            "egl_render_ok": true,
+            "warmup_ok": true,
+            "oracle_ok": false,
+            "error_stage": "oracle_solvability",
+            "error_detail": "ValueError: Offline oracle failed solvability check: SR=0.00, mean_score=75.0\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 406, in verify_stage1\n    raise ValueError(\nValueError: Offline oracle failed solvability check: SR=0.00, mean_score=75.0\n",
+            "warmup_stats": {
+              "steps": 100,
+              "max_qvel": 0.0491,
+              "min_contact_dist": 0.0,
+              "max_abs_xy": 0.2578,
+              "min_z": 0.032
+            },
+            "oracle_stats": {
+              "offline_sr": 0.0,
+              "offline_mean_score": 75.0,
+              "offline_mean_at_score": 0.9181,
+              "runs": [
+                {
+                  "success": false,
+                  "score": 75,
+                  "at_score": 0.9023571428571427,
+                  "at_score_100": 90.23571428571428,
+                  "sim_t": 3.049999999999957,
+                  "wall_t": 3.049999999999997,
+                  "actions_taken": 10,
+                  "trace_events": 5
+                },
+                {
+                  "success": false,
+                  "score": 75,
+                  "at_score": 0.9250714285714287,
+                  "at_score_100": 92.50714285714287,
+                  "sim_t": 2.44999999999997,
+                  "wall_t": 2.4499999999999993,
+                  "actions_taken": 10,
+                  "trace_events": 5
+                },
+                {
+                  "success": false,
+                  "score": 75,
+                  "at_score": 0.9267857142857142,
+                  "at_score_100": 92.67857142857142,
+                  "sim_t": 2.299999999999973,
+                  "wall_t": 2.3,
+                  "actions_taken": 10,
+                  "trace_events": 5
+                }
+              ],
+              "seed0_trace": [
+                {
+                  "t_obs": 0.0,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.2442083687505733,
+                    "wy": 0.04889833645744687
+                  },
+                  "t_after": 0.5,
+                  "grasped": true,
+                  "score": 75,
+                  "tgt": [
+                    -0.244,
+                    0.049
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 0.5,
+                  "action": {
+                    "action": "release",
+                    "wx": 0.2,
+                    "wy": -0.14
+                  },
+                  "t_after": 1.4,
+                  "grasped": false,
+                  "score": 75,
+                  "tgt": [
+                    0.2,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 1.4,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.21096575238494156,
+                    "wy": -0.14
+                  },
+                  "t_after": 2.0,
+                  "grasped": false,
+                  "score": 75,
+                  "tgt": [
+                    0.2,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 2.0,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.1747462589298033,
+                    "wy": -0.14
+                  },
+                  "t_after": 2.15,
+                  "grasped": false,
+                  "score": 75,
+                  "tgt": [
+                    0.2,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 2.15,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.17115640371442525,
+                    "wy": -0.14
+                  },
+                  "t_after": 2.3,
+                  "grasped": false,
+                  "score": 75,
+                  "tgt": [
+                    0.2,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 2.3,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.16628329886071105,
+                    "wy": -0.14
+                  },
+                  "t_after": 2.45,
+                  "grasped": false,
+                  "score": 75,
+                  "tgt": [
+                    0.2,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "round": 2,
+          "llm_latency_s": 2.686,
+          "passed": false,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": true,
+            "egl_render_ok": true,
+            "warmup_ok": true,
+            "oracle_ok": false,
+            "error_stage": "oracle_solvability",
+            "error_detail": "ValueError: Offline oracle failed solvability check: SR=0.00, mean_score=75.0\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 406, in verify_stage1\n    raise ValueError(\nValueError: Offline oracle failed solvability check: SR=0.00, mean_score=75.0\n",
+            "warmup_stats": {
+              "steps": 100,
+              "max_qvel": 0.0491,
+              "min_contact_dist": 0.0,
+              "max_abs_xy": 0.2578,
+              "min_z": 0.032
+            },
+            "oracle_stats": {
+              "offline_sr": 0.0,
+              "offline_mean_score": 75.0,
+              "offline_mean_at_score": 0.9181,
+              "runs": [
+                {
+                  "success": false,
+                  "score": 75,
+                  "at_score": 0.9023571428571427,
+                  "at_score_100": 90.23571428571428,
+                  "sim_t": 3.049999999999957,
+                  "wall_t": 3.049999999999997,
+                  "actions_taken": 10,
+                  "trace_events": 5
+                },
+                {
+                  "success": false,
+                  "score": 75,
+                  "at_score": 0.9250714285714287,
+                  "at_score_100": 92.50714285714287,
+                  "sim_t": 2.44999999999997,
+                  "wall_t": 2.4499999999999993,
+                  "actions_taken": 10,
+                  "trace_events": 5
+                },
+                {
+                  "success": false,
+                  "score": 75,
+                  "at_score": 0.9267857142857142,
+                  "at_score_100": 92.67857142857142,
+                  "sim_t": 2.299999999999973,
+                  "wall_t": 2.3,
+                  "actions_taken": 10,
+                  "trace_events": 5
+                }
+              ],
+              "seed0_trace": [
+                {
+                  "t_obs": 0.0,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.2442083687505733,
+                    "wy": 0.04889833645744687
+                  },
+                  "t_after": 0.5,
+                  "grasped": true,
+                  "score": 75,
+                  "tgt": [
+                    -0.244,
+                    0.049
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 0.5,
+                  "action": {
+                    "action": "release",
+                    "wx": 0.2,
+                    "wy": -0.14
+                  },
+                  "t_after": 1.4,
+                  "grasped": false,
+                  "score": 75,
+                  "tgt": [
+                    0.2,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 1.4,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.21096575238494156,
+                    "wy": -0.14
+                  },
+                  "t_after": 2.0,
+                  "grasped": false,
+                  "score": 75,
+                  "tgt": [
+                    0.2,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 2.0,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.1747462589298033,
+                    "wy": -0.14
+                  },
+                  "t_after": 2.15,
+                  "grasped": false,
+                  "score": 75,
+                  "tgt": [
+                    0.2,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 2.15,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.17115640371442525,
+                    "wy": -0.14
+                  },
+                  "t_after": 2.3,
+                  "grasped": false,
+                  "score": 75,
+                  "tgt": [
+                    0.2,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 2.3,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.16628329886071105,
+                    "wy": -0.14
+                  },
+                  "t_after": 2.45,
+                  "grasped": false,
+                  "score": 75,
+                  "tgt": [
+                    0.2,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "round": 3,
+          "llm_latency_s": 2.954,
+          "passed": false,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": true,
+            "egl_render_ok": true,
+            "warmup_ok": true,
+            "oracle_ok": false,
+            "error_stage": "oracle_solvability",
+            "error_detail": "ValueError: Offline oracle failed solvability check: SR=0.00, mean_score=75.0\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 406, in verify_stage1\n    raise ValueError(\nValueError: Offline oracle failed solvability check: SR=0.00, mean_score=75.0\n",
+            "warmup_stats": {
+              "steps": 100,
+              "max_qvel": 0.0491,
+              "min_contact_dist": 0.0,
+              "max_abs_xy": 0.2578,
+              "min_z": 0.032
+            },
+            "oracle_stats": {
+              "offline_sr": 0.0,
+              "offline_mean_score": 75.0,
+              "offline_mean_at_score": 0.9181,
+              "runs": [
+                {
+                  "success": false,
+                  "score": 75,
+                  "at_score": 0.9023571428571427,
+                  "at_score_100": 90.23571428571428,
+                  "sim_t": 3.049999999999957,
+                  "wall_t": 3.049999999999997,
+                  "actions_taken": 10,
+                  "trace_events": 5
+                },
+                {
+                  "success": false,
+                  "score": 75,
+                  "at_score": 0.9250714285714287,
+                  "at_score_100": 92.50714285714287,
+                  "sim_t": 2.44999999999997,
+                  "wall_t": 2.4499999999999993,
+                  "actions_taken": 10,
+                  "trace_events": 5
+                },
+                {
+                  "success": false,
+                  "score": 75,
+                  "at_score": 0.9267857142857142,
+                  "at_score_100": 92.67857142857142,
+                  "sim_t": 2.299999999999973,
+                  "wall_t": 2.3,
+                  "actions_taken": 10,
+                  "trace_events": 5
+                }
+              ],
+              "seed0_trace": [
+                {
+                  "t_obs": 0.0,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.2442083687505733,
+                    "wy": 0.04889833645744687
+                  },
+                  "t_after": 0.5,
+                  "grasped": true,
+                  "score": 75,
+                  "tgt": [
+                    -0.244,
+                    0.049
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 0.5,
+                  "action": {
+                    "action": "release",
+                    "wx": 0.2,
+                    "wy": -0.14
+                  },
+                  "t_after": 1.4,
+                  "grasped": false,
+                  "score": 75,
+                  "tgt": [
+                    0.2,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 1.4,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.21096575238494156,
+                    "wy": -0.14
+                  },
+                  "t_after": 2.0,
+                  "grasped": false,
+                  "score": 75,
+                  "tgt": [
+                    0.2,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 2.0,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.1747462589298033,
+                    "wy": -0.14
+                  },
+                  "t_after": 2.15,
+                  "grasped": false,
+                  "score": 75,
+                  "tgt": [
+                    0.2,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 2.15,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.17115640371442525,
+                    "wy": -0.14
+                  },
+                  "t_after": 2.3,
+                  "grasped": false,
+                  "score": 75,
+                  "tgt": [
+                    0.2,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 2.3,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.16628329886071105,
+                    "wy": -0.14
+                  },
+                  "t_after": 2.45,
+                  "grasped": false,
+                  "score": 75,
+                  "tgt": [
+                    0.2,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.2,
+                    -0.14
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "t02_turntable_pick",
+      "category": "rotating_turntable",
+      "passed_stage1": true,
+      "pass_round": 1,
+      "num_attempts": 2,
+      "attempts": [
+        {
+          "round": 0,
+          "llm_latency_s": 5.678,
+          "passed": false,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": true,
+            "egl_render_ok": true,
+            "warmup_ok": true,
+            "oracle_ok": false,
+            "error_stage": "oracle_solvability",
+            "error_detail": "ValueError: Offline oracle failed solvability check: SR=0.00, mean_score=50.0\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 406, in verify_stage1\n    raise ValueError(\nValueError: Offline oracle failed solvability check: SR=0.00, mean_score=50.0\n",
+            "warmup_stats": {
+              "steps": 100,
+              "max_qvel": 0.0491,
+              "min_contact_dist": 0.0,
+              "max_abs_xy": 0.1052,
+              "min_z": 0.032
+            },
+            "oracle_stats": {
+              "offline_sr": 0.0,
+              "offline_mean_score": 50.0,
+              "offline_mean_at_score": 0.4792,
+              "runs": [
+                {
+                  "success": false,
+                  "score": 50,
+                  "at_score": 0.48392857142857143,
+                  "at_score_100": 48.392857142857146,
+                  "sim_t": 2.9499999999999593,
+                  "wall_t": 2.9499999999999975,
+                  "actions_taken": 10,
+                  "trace_events": 4
+                },
+                {
+                  "success": false,
+                  "score": 50,
+                  "at_score": 0.4803571428571428,
+                  "at_score_100": 48.035714285714285,
+                  "sim_t": 3.049999999999957,
+                  "wall_t": 3.049999999999997,
+                  "actions_taken": 10,
+                  "trace_events": 4
+                },
+                {
+                  "success": false,
+                  "score": 50,
+                  "at_score": 0.4732142857142857,
+                  "at_score_100": 47.32142857142857,
+                  "sim_t": 3.199999999999954,
+                  "wall_t": 3.1999999999999966,
+                  "actions_taken": 10,
+                  "trace_events": 4
+                }
+              ],
+              "seed0_trace": [
+                {
+                  "t_obs": 0.0,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.07841730740906007,
+                    "wy": -0.07232610947850981
+                  },
+                  "t_after": 0.3,
+                  "grasped": true,
+                  "score": 50,
+                  "tgt": [
+                    -0.078,
+                    -0.072
+                  ],
+                  "bin": [
+                    0.24,
+                    0.14
+                  ]
+                },
+                {
+                  "t_obs": 0.3,
+                  "action": {
+                    "action": "release",
+                    "wx": 0.010353000950691041,
+                    "wy": -0.06639777367073592
+                  },
+                  "t_after": 0.75,
+                  "grasped": false,
+                  "score": 50,
+                  "tgt": [
+                    0.01,
+                    -0.066
+                  ],
+                  "bin": [
+                    0.24,
+                    0.14
+                  ]
+                },
+                {
+                  "t_obs": 0.75,
+                  "action": {
+                    "action": "grasp",
+                    "wx": 0.010323729630524872,
+                    "wy": -0.06641482648292382
+                  },
+                  "t_after": 0.9,
+                  "grasped": true,
+                  "score": 50,
+                  "tgt": [
+                    0.01,
+                    -0.066
+                  ],
+                  "bin": [
+                    0.24,
+                    0.14
+                  ]
+                },
+                {
+                  "t_obs": 0.9,
+                  "action": {
+                    "action": "release",
+                    "wx": 0.0580736565234927,
+                    "wy": 0.000466492989942207
+                  },
+                  "t_after": 1.3,
+                  "grasped": false,
+                  "score": 50,
+                  "tgt": [
+                    0.059,
+                    0.006
+                  ],
+                  "bin": [
+                    0.24,
+                    0.14
+                  ]
+                },
+                {
+                  "t_obs": 1.3,
+                  "action": {
+                    "action": "grasp",
+                    "wx": 0.059228685147347575,
+                    "wy": 0.007603708460649849
+                  },
+                  "t_after": 1.45,
+                  "grasped": true,
+                  "score": 50,
+                  "tgt": [
+                    0.059,
+                    0.008
+                  ],
+                  "bin": [
+                    0.24,
+                    0.14
+                  ]
+                },
+                {
+                  "t_obs": 1.45,
+                  "action": {
+                    "action": "release",
+                    "wx": 0.045438973505097575,
+                    "wy": 0.07196327363047132
+                  },
+                  "t_after": 1.85,
+                  "grasped": false,
+                  "score": 50,
+                  "tgt": [
+                    0.032,
+                    0.09
+                  ],
+                  "bin": [
+                    0.24,
+                    0.14
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "round": 1,
+          "llm_latency_s": 4.008,
+          "passed": true,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": true,
+            "egl_render_ok": true,
+            "warmup_ok": true,
+            "oracle_ok": true,
+            "error_stage": null,
+            "error_detail": null,
+            "warmup_stats": {
+              "steps": 100,
+              "max_qvel": 0.0491,
+              "min_contact_dist": 0.0,
+              "max_abs_xy": 0.1052,
+              "min_z": 0.032
+            },
+            "oracle_stats": {
+              "offline_sr": 1.0,
+              "offline_mean_score": 100.0,
+              "offline_mean_at_score": 0.9202,
+              "runs": [
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9285714285714286,
+                  "at_score_100": 92.85714285714286,
+                  "sim_t": 0.8500000000000006,
+                  "wall_t": 0.8500000000000002,
+                  "actions_taken": 2,
+                  "trace_events": 5
+                },
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9214285714285715,
+                  "at_score_100": 92.14285714285715,
+                  "sim_t": 0.9000000000000007,
+                  "wall_t": 0.9000000000000002,
+                  "actions_taken": 2,
+                  "trace_events": 5
+                },
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9107142857142857,
+                  "at_score_100": 91.07142857142857,
+                  "sim_t": 0.9500000000000007,
+                  "wall_t": 0.9500000000000003,
+                  "actions_taken": 2,
+                  "trace_events": 5
+                }
+              ],
+              "seed0_trace": [
+                {
+                  "t_obs": 0.0,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.07841730740906007,
+                    "wy": -0.07232610947850981
+                  },
+                  "t_after": 0.3,
+                  "grasped": true,
+                  "score": 50,
+                  "tgt": [
+                    -0.078,
+                    -0.072
+                  ],
+                  "bin": [
+                    0.24,
+                    0.14
+                  ]
+                },
+                {
+                  "t_obs": 0.3,
+                  "action": {
+                    "action": "release",
+                    "wx": 0.24,
+                    "wy": 0.14
+                  },
+                  "t_after": 0.85,
+                  "grasped": false,
+                  "score": 100,
+                  "tgt": [
+                    0.24,
+                    0.14
+                  ],
+                  "bin": [
+                    0.24,
+                    0.14
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "t03_chirped_nonperiodic",
+      "category": "chirped_nonperiodic",
+      "passed_stage1": true,
+      "pass_round": 0,
+      "num_attempts": 1,
+      "attempts": [
+        {
+          "round": 0,
+          "llm_latency_s": 7.074,
+          "passed": true,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": true,
+            "egl_render_ok": true,
+            "warmup_ok": true,
+            "oracle_ok": true,
+            "error_stage": null,
+            "error_detail": null,
+            "warmup_stats": {
+              "steps": 100,
+              "max_qvel": 0.0491,
+              "min_contact_dist": 0.0,
+              "max_abs_xy": 0.1174,
+              "min_z": 0.032
+            },
+            "oracle_stats": {
+              "offline_sr": 1.0,
+              "offline_mean_score": 100.0,
+              "offline_mean_at_score": 0.95,
+              "runs": [
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9589285714285715,
+                  "at_score_100": 95.89285714285715,
+                  "sim_t": 0.5000000000000003,
+                  "wall_t": 0.49999999999999994,
+                  "actions_taken": 2,
+                  "trace_events": 5
+                },
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9571428571428572,
+                  "at_score_100": 95.71428571428572,
+                  "sim_t": 0.4500000000000003,
+                  "wall_t": 0.44999999999999996,
+                  "actions_taken": 2,
+                  "trace_events": 4
+                },
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9339285714285713,
+                  "at_score_100": 93.39285714285714,
+                  "sim_t": 0.7000000000000005,
+                  "wall_t": 0.7000000000000001,
+                  "actions_taken": 2,
+                  "trace_events": 5
+                }
+              ],
+              "seed0_trace": [
+                {
+                  "t_obs": 0.0,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.08445037221446434,
+                    "wy": -0.07973003416933364
+                  },
+                  "t_after": 0.25,
+                  "grasped": true,
+                  "score": 50,
+                  "tgt": [
+                    -0.084,
+                    -0.08
+                  ],
+                  "bin": [
+                    -0.22,
+                    -0.15
+                  ]
+                },
+                {
+                  "t_obs": 0.25,
+                  "action": {
+                    "action": "release",
+                    "wx": -0.22,
+                    "wy": -0.15
+                  },
+                  "t_after": 0.5,
+                  "grasped": false,
+                  "score": 100,
+                  "tgt": [
+                    -0.22,
+                    -0.15
+                  ],
+                  "bin": [
+                    -0.22,
+                    -0.15
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "t04_thermal_anneal_deadline",
+      "category": "analytical_thermal_deadline",
+      "passed_stage1": true,
+      "pass_round": 0,
+      "num_attempts": 1,
+      "attempts": [
+        {
+          "round": 0,
+          "llm_latency_s": 5.912,
+          "passed": true,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": true,
+            "egl_render_ok": true,
+            "warmup_ok": true,
+            "oracle_ok": true,
+            "error_stage": null,
+            "error_detail": null,
+            "warmup_stats": {
+              "steps": 100,
+              "max_qvel": 0.0491,
+              "min_contact_dist": 0.0,
+              "max_abs_xy": 0.0817,
+              "min_z": 0.032
+            },
+            "oracle_stats": {
+              "offline_sr": 1.0,
+              "offline_mean_score": 100.0,
+              "offline_mean_at_score": 0.9359,
+              "runs": [
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9346153846153846,
+                  "at_score_100": 93.46153846153847,
+                  "sim_t": 0.8000000000000006,
+                  "wall_t": 0.8000000000000002,
+                  "actions_taken": 3,
+                  "trace_events": 5
+                },
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9384615384615385,
+                  "at_score_100": 93.84615384615384,
+                  "sim_t": 0.7500000000000006,
+                  "wall_t": 0.7500000000000001,
+                  "actions_taken": 3,
+                  "trace_events": 5
+                },
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9346153846153846,
+                  "at_score_100": 93.46153846153847,
+                  "sim_t": 0.7000000000000005,
+                  "wall_t": 0.7000000000000001,
+                  "actions_taken": 3,
+                  "trace_events": 5
+                }
+              ],
+              "seed0_trace": [
+                {
+                  "t_obs": 0.0,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.06997886036534612,
+                    "wy": -0.08007575537881254
+                  },
+                  "t_after": 0.25,
+                  "grasped": true,
+                  "score": 50,
+                  "tgt": [
+                    -0.07,
+                    -0.08
+                  ],
+                  "bin": [
+                    0.22,
+                    0.15
+                  ]
+                },
+                {
+                  "t_obs": 0.25,
+                  "action": {
+                    "action": "click_move",
+                    "wx": 0.22,
+                    "wy": 0.15
+                  },
+                  "t_after": 0.7,
+                  "grasped": true,
+                  "score": 75,
+                  "tgt": [
+                    0.22,
+                    0.15
+                  ],
+                  "bin": [
+                    0.22,
+                    0.15
+                  ]
+                },
+                {
+                  "t_obs": 0.7,
+                  "action": {
+                    "action": "release",
+                    "wx": 0.22,
+                    "wy": 0.15
+                  },
+                  "t_after": 0.8,
+                  "grasped": false,
+                  "score": 100,
+                  "tgt": [
+                    0.22,
+                    0.15
+                  ],
+                  "bin": [
+                    0.22,
+                    0.15
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "t05_moving_bin_transfer",
+      "category": "moving_bin_placement",
+      "passed_stage1": false,
+      "pass_round": null,
+      "num_attempts": 4,
+      "attempts": [
+        {
+          "round": 0,
+          "llm_latency_s": 7.762,
+          "passed": false,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": false,
+            "egl_render_ok": false,
+            "warmup_ok": false,
+            "oracle_ok": false,
+            "error_stage": "mjcf_or_render",
+            "error_detail": "IndexError: index 2 is out of bounds for axis 0 with size 2\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 315, in verify_stage1\n    env = DynamicTabletopEnv(spec, seed=0, render_rgb=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 313, in __init__\n    self.reset(seed)\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 388, in reset\n    self.step_fn(self.model, self.data, 0.0, self.physics_dt, self.env_state)\n  File \"<dynamic_step_code>\", line 16, in step_dynamics\nIndexError: index 2 is out of bounds for axis 0 with size 2\n",
+            "warmup_stats": {},
+            "oracle_stats": {}
+          }
+        },
+        {
+          "round": 1,
+          "llm_latency_s": 5.328,
+          "passed": false,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": false,
+            "egl_render_ok": false,
+            "warmup_ok": false,
+            "oracle_ok": false,
+            "error_stage": "mjcf_or_render",
+            "error_detail": "IndexError: index 2 is out of bounds for axis 0 with size 2\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 315, in verify_stage1\n    env = DynamicTabletopEnv(spec, seed=0, render_rgb=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 313, in __init__\n    self.reset(seed)\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 388, in reset\n    self.step_fn(self.model, self.data, 0.0, self.physics_dt, self.env_state)\n  File \"<dynamic_step_code>\", line 16, in step_dynamics\nIndexError: index 2 is out of bounds for axis 0 with size 2\n",
+            "warmup_stats": {},
+            "oracle_stats": {}
+          }
+        },
+        {
+          "round": 2,
+          "llm_latency_s": 2.573,
+          "passed": false,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": false,
+            "egl_render_ok": false,
+            "warmup_ok": false,
+            "oracle_ok": false,
+            "error_stage": "mjcf_or_render",
+            "error_detail": "IndexError: index 2 is out of bounds for axis 0 with size 2\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 315, in verify_stage1\n    env = DynamicTabletopEnv(spec, seed=0, render_rgb=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 313, in __init__\n    self.reset(seed)\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 388, in reset\n    self.step_fn(self.model, self.data, 0.0, self.physics_dt, self.env_state)\n  File \"<dynamic_step_code>\", line 16, in step_dynamics\nIndexError: index 2 is out of bounds for axis 0 with size 2\n",
+            "warmup_stats": {},
+            "oracle_stats": {}
+          }
+        },
+        {
+          "round": 3,
+          "llm_latency_s": 2.794,
+          "passed": false,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": false,
+            "egl_render_ok": false,
+            "warmup_ok": false,
+            "oracle_ok": false,
+            "error_stage": "mjcf_or_render",
+            "error_detail": "IndexError: index 2 is out of bounds for axis 0 with size 2\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 315, in verify_stage1\n    env = DynamicTabletopEnv(spec, seed=0, render_rgb=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 313, in __init__\n    self.reset(seed)\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 388, in reset\n    self.step_fn(self.model, self.data, 0.0, self.physics_dt, self.env_state)\n  File \"<dynamic_step_code>\", line 16, in step_dynamics\nIndexError: index 2 is out of bounds for axis 0 with size 2\n",
+            "warmup_stats": {},
+            "oracle_stats": {}
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "t06_oscillating_gate_slalom",
+      "category": "oscillating_gate",
+      "passed_stage1": false,
+      "pass_round": null,
+      "num_attempts": 4,
+      "attempts": [
+        {
+          "round": 0,
+          "llm_latency_s": 6.133,
+          "passed": false,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": false,
+            "egl_render_ok": false,
+            "warmup_ok": false,
+            "oracle_ok": false,
+            "error_stage": "mjcf_or_render",
+            "error_detail": "IndexError: index 3 is out of bounds for axis 0 with size 3\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 315, in verify_stage1\n    env = DynamicTabletopEnv(spec, seed=0, render_rgb=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 313, in __init__\n    self.reset(seed)\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 388, in reset\n    self.step_fn(self.model, self.data, 0.0, self.physics_dt, self.env_state)\n  File \"<dynamic_step_code>\", line 11, in step_dynamics\nIndexError: index 3 is out of bounds for axis 0 with size 3\n",
+            "warmup_stats": {},
+            "oracle_stats": {}
+          }
+        },
+        {
+          "round": 1,
+          "llm_latency_s": 2.446,
+          "passed": false,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": false,
+            "egl_render_ok": false,
+            "warmup_ok": false,
+            "oracle_ok": false,
+            "error_stage": "mjcf_or_render",
+            "error_detail": "IndexError: index 3 is out of bounds for axis 0 with size 3\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 315, in verify_stage1\n    env = DynamicTabletopEnv(spec, seed=0, render_rgb=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 313, in __init__\n    self.reset(seed)\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 388, in reset\n    self.step_fn(self.model, self.data, 0.0, self.physics_dt, self.env_state)\n  File \"<dynamic_step_code>\", line 11, in step_dynamics\nIndexError: index 3 is out of bounds for axis 0 with size 3\n",
+            "warmup_stats": {},
+            "oracle_stats": {}
+          }
+        },
+        {
+          "round": 2,
+          "llm_latency_s": 3.287,
+          "passed": false,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": false,
+            "egl_render_ok": false,
+            "warmup_ok": false,
+            "oracle_ok": false,
+            "error_stage": "mjcf_or_render",
+            "error_detail": "IndexError: index 3 is out of bounds for axis 0 with size 3\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 315, in verify_stage1\n    env = DynamicTabletopEnv(spec, seed=0, render_rgb=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 313, in __init__\n    self.reset(seed)\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 388, in reset\n    self.step_fn(self.model, self.data, 0.0, self.physics_dt, self.env_state)\n  File \"<dynamic_step_code>\", line 11, in step_dynamics\nIndexError: index 3 is out of bounds for axis 0 with size 3\n",
+            "warmup_stats": {},
+            "oracle_stats": {}
+          }
+        },
+        {
+          "round": 3,
+          "llm_latency_s": 2.422,
+          "passed": false,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": false,
+            "egl_render_ok": false,
+            "warmup_ok": false,
+            "oracle_ok": false,
+            "error_stage": "mjcf_or_render",
+            "error_detail": "IndexError: index 3 is out of bounds for axis 0 with size 3\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 315, in verify_stage1\n    env = DynamicTabletopEnv(spec, seed=0, render_rgb=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 313, in __init__\n    self.reset(seed)\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 388, in reset\n    self.step_fn(self.model, self.data, 0.0, self.physics_dt, self.env_state)\n  File \"<dynamic_step_code>\", line 11, in step_dynamics\nIndexError: index 3 is out of bounds for axis 0 with size 3\n",
+            "warmup_stats": {},
+            "oracle_stats": {}
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "t07_switch_relay_conveyor",
+      "category": "multi_stage_relay",
+      "passed_stage1": true,
+      "pass_round": 2,
+      "num_attempts": 3,
+      "attempts": [
+        {
+          "round": 0,
+          "llm_latency_s": 5.92,
+          "passed": false,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": false,
+            "egl_render_ok": false,
+            "warmup_ok": false,
+            "oracle_ok": false,
+            "error_stage": "mjcf_or_render",
+            "error_detail": "IndexError: index 3 is out of bounds for axis 0 with size 3\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 315, in verify_stage1\n    env = DynamicTabletopEnv(spec, seed=0, render_rgb=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 313, in __init__\n    self.reset(seed)\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/sim_engine.py\", line 388, in reset\n    self.step_fn(self.model, self.data, 0.0, self.physics_dt, self.env_state)\n  File \"<dynamic_step_code>\", line 9, in step_dynamics\nIndexError: index 3 is out of bounds for axis 0 with size 3\n",
+            "warmup_stats": {},
+            "oracle_stats": {}
+          }
+        },
+        {
+          "round": 1,
+          "llm_latency_s": 3.187,
+          "passed": false,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": false,
+            "egl_render_ok": false,
+            "warmup_ok": false,
+            "oracle_ok": false,
+            "error_stage": "mjcf_or_render",
+            "error_detail": "ValueError: Required camera 'top_cam' missing from MJCF\nTraceback (most recent call last):\n  File \"/data/tangzh/skydive_lab/p1_agentic_timebench/synthesizer.py\", line 322, in verify_stage1\n    raise ValueError(\"Required camera 'top_cam' missing from MJCF\")\nValueError: Required camera 'top_cam' missing from MJCF\n",
+            "warmup_stats": {},
+            "oracle_stats": {}
+          }
+        },
+        {
+          "round": 2,
+          "llm_latency_s": 2.553,
+          "passed": true,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": true,
+            "egl_render_ok": true,
+            "warmup_ok": true,
+            "oracle_ok": true,
+            "error_stage": null,
+            "error_detail": null,
+            "warmup_stats": {
+              "steps": 100,
+              "max_qvel": 0.0491,
+              "min_contact_dist": 0.0,
+              "max_abs_xy": 0.18,
+              "min_z": 0.032
+            },
+            "oracle_stats": {
+              "offline_sr": 1.0,
+              "offline_mean_score": 100.0,
+              "offline_mean_at_score": 0.9125,
+              "runs": [
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9038235294117646,
+                  "at_score_100": 90.38235294117646,
+                  "sim_t": 1.2999999999999943,
+                  "wall_t": 1.3000000000000005,
+                  "actions_taken": 4,
+                  "trace_events": 4
+                },
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9117647058823529,
+                  "at_score_100": 91.17647058823529,
+                  "sim_t": 1.1999999999999964,
+                  "wall_t": 1.2000000000000004,
+                  "actions_taken": 4,
+                  "trace_events": 4
+                },
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9217647058823529,
+                  "at_score_100": 92.17647058823529,
+                  "sim_t": 1.0000000000000007,
+                  "wall_t": 1.0000000000000002,
+                  "actions_taken": 4,
+                  "trace_events": 4
+                }
+              ],
+              "seed0_trace": [
+                {
+                  "t_obs": 0.0,
+                  "action": {
+                    "action": "click_move",
+                    "wx": -0.24065639841712896,
+                    "wy": -0.1
+                  },
+                  "t_after": 0.3,
+                  "grasped": false,
+                  "score": 15,
+                  "tgt": [
+                    -0.175,
+                    0.1
+                  ],
+                  "bin": [
+                    0.22,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 0.3,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.17814097656655972,
+                    "wy": 0.1
+                  },
+                  "t_after": 0.65,
+                  "grasped": true,
+                  "score": 65,
+                  "tgt": [
+                    -0.178,
+                    0.1
+                  ],
+                  "bin": [
+                    0.22,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 0.65,
+                  "action": {
+                    "action": "click_move",
+                    "wx": 0.22,
+                    "wy": -0.14
+                  },
+                  "t_after": 1.2,
+                  "grasped": true,
+                  "score": 65,
+                  "tgt": [
+                    0.22,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.22,
+                    -0.14
+                  ]
+                },
+                {
+                  "t_obs": 1.2,
+                  "action": {
+                    "action": "release",
+                    "wx": 0.22,
+                    "wy": -0.14
+                  },
+                  "t_after": 1.3,
+                  "grasped": false,
+                  "score": 100,
+                  "tgt": [
+                    0.22,
+                    -0.14
+                  ],
+                  "bin": [
+                    0.22,
+                    -0.14
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "t08_pendulum_rendezvous",
+      "category": "harmonic_pendulum",
+      "passed_stage1": true,
+      "pass_round": 1,
+      "num_attempts": 2,
+      "attempts": [
+        {
+          "round": 0,
+          "llm_latency_s": 4.336,
+          "passed": false,
+          "diag": {
+            "schema_ok": false,
+            "mjcf_ok": false,
+            "egl_render_ok": false,
+            "warmup_ok": false,
+            "oracle_ok": false,
+            "error_stage": "llm_or_json_parse",
+            "error_detail": "JSONDecodeError: Invalid control character at: line 17 column 2444 (char 5546)"
+          }
+        },
+        {
+          "round": 1,
+          "llm_latency_s": 2.024,
+          "passed": true,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": true,
+            "egl_render_ok": true,
+            "warmup_ok": true,
+            "oracle_ok": true,
+            "error_stage": null,
+            "error_detail": null,
+            "warmup_stats": {
+              "steps": 100,
+              "max_qvel": 0.0491,
+              "min_contact_dist": 0.0,
+              "max_abs_xy": 0.22,
+              "min_z": 0.032
+            },
+            "oracle_stats": {
+              "offline_sr": 1.0,
+              "offline_mean_score": 100.0,
+              "offline_mean_at_score": 0.9321,
+              "runs": [
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9178571428571428,
+                  "at_score_100": 91.78571428571428,
+                  "sim_t": 0.9500000000000007,
+                  "wall_t": 0.9500000000000003,
+                  "actions_taken": 2,
+                  "trace_events": 4
+                },
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9446428571428571,
+                  "at_score_100": 94.46428571428571,
+                  "sim_t": 0.6500000000000005,
+                  "wall_t": 0.65,
+                  "actions_taken": 2,
+                  "trace_events": 4
+                },
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9339285714285713,
+                  "at_score_100": 93.39285714285714,
+                  "sim_t": 0.7500000000000006,
+                  "wall_t": 0.7500000000000001,
+                  "actions_taken": 2,
+                  "trace_events": 4
+                }
+              ],
+              "seed0_trace": [
+                {
+                  "t_obs": 0.0,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.2184695090603849,
+                    "wy": 0.0705799678131174
+                  },
+                  "t_after": 0.5,
+                  "grasped": true,
+                  "score": 75,
+                  "tgt": [
+                    -0.218,
+                    0.071
+                  ],
+                  "bin": [
+                    0.0,
+                    -0.16
+                  ]
+                },
+                {
+                  "t_obs": 0.5,
+                  "action": {
+                    "action": "release",
+                    "wx": 0.0,
+                    "wy": -0.16
+                  },
+                  "t_after": 0.95,
+                  "grasped": false,
+                  "score": 100,
+                  "tgt": [
+                    0.0,
+                    -0.16
+                  ],
+                  "bin": [
+                    0.0,
+                    -0.16
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "t09_stress_quasi_static",
+      "category": "stress_quasi_static",
+      "passed_stage1": true,
+      "pass_round": 0,
+      "num_attempts": 1,
+      "attempts": [
+        {
+          "round": 0,
+          "llm_latency_s": 3.163,
+          "passed": true,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": true,
+            "egl_render_ok": true,
+            "warmup_ok": true,
+            "oracle_ok": true,
+            "error_stage": null,
+            "error_detail": null,
+            "warmup_stats": {
+              "steps": 100,
+              "max_qvel": 0.0491,
+              "min_contact_dist": 0.0,
+              "max_abs_xy": 0.12,
+              "min_z": 0.032
+            },
+            "oracle_stats": {
+              "offline_sr": 1.0,
+              "offline_mean_score": 100.0,
+              "offline_mean_at_score": 0.9325,
+              "runs": [
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9324999999999999,
+                  "at_score_100": 93.24999999999999,
+                  "sim_t": 1.0000000000000007,
+                  "wall_t": 1.0000000000000002,
+                  "actions_taken": 3,
+                  "trace_events": 5
+                },
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9324999999999999,
+                  "at_score_100": 93.24999999999999,
+                  "sim_t": 1.0000000000000007,
+                  "wall_t": 1.0000000000000002,
+                  "actions_taken": 3,
+                  "trace_events": 5
+                },
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9324999999999999,
+                  "at_score_100": 93.24999999999999,
+                  "sim_t": 1.0000000000000007,
+                  "wall_t": 1.0000000000000002,
+                  "actions_taken": 3,
+                  "trace_events": 5
+                }
+              ],
+              "seed0_trace": [
+                {
+                  "t_obs": 0.0,
+                  "action": {
+                    "action": "click_move",
+                    "wx": -0.11966336493648115,
+                    "wy": 0.08
+                  },
+                  "t_after": 0.35,
+                  "grasped": false,
+                  "score": 25,
+                  "tgt": [
+                    -0.12,
+                    0.08
+                  ],
+                  "bin": [
+                    0.18,
+                    -0.12
+                  ]
+                },
+                {
+                  "t_obs": 0.35,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.11965028576331233,
+                    "wy": 0.08
+                  },
+                  "t_after": 0.5,
+                  "grasped": true,
+                  "score": 50,
+                  "tgt": [
+                    -0.12,
+                    0.08
+                  ],
+                  "bin": [
+                    0.18,
+                    -0.12
+                  ]
+                },
+                {
+                  "t_obs": 0.5,
+                  "action": {
+                    "action": "release",
+                    "wx": 0.18,
+                    "wy": -0.12
+                  },
+                  "t_after": 1.0,
+                  "grasped": false,
+                  "score": 100,
+                  "tgt": [
+                    0.18,
+                    -0.12
+                  ],
+                  "bin": [
+                    0.18,
+                    -0.12
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "t10_stress_wide_tolerance",
+      "category": "stress_wide_tolerance",
+      "passed_stage1": true,
+      "pass_round": 0,
+      "num_attempts": 1,
+      "attempts": [
+        {
+          "round": 0,
+          "llm_latency_s": 4.293,
+          "passed": true,
+          "diag": {
+            "schema_ok": true,
+            "mjcf_ok": true,
+            "egl_render_ok": true,
+            "warmup_ok": true,
+            "oracle_ok": true,
+            "error_stage": null,
+            "error_detail": null,
+            "warmup_stats": {
+              "steps": 100,
+              "max_qvel": 0.049,
+              "min_contact_dist": -0.0004,
+              "max_abs_xy": 0.0455,
+              "min_z": 0.0316
+            },
+            "oracle_stats": {
+              "offline_sr": 1.0,
+              "offline_mean_score": 100.0,
+              "offline_mean_at_score": 0.9801,
+              "runs": [
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9833333333333333,
+                  "at_score_100": 98.33333333333333,
+                  "sim_t": 0.30000000000000016,
+                  "wall_t": 0.3,
+                  "actions_taken": 1,
+                  "trace_events": 2
+                },
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9805555555555555,
+                  "at_score_100": 98.05555555555556,
+                  "sim_t": 0.3500000000000002,
+                  "wall_t": 0.35,
+                  "actions_taken": 1,
+                  "trace_events": 2
+                },
+                {
+                  "success": true,
+                  "score": 100,
+                  "at_score": 0.9763888888888889,
+                  "at_score_100": 97.63888888888889,
+                  "sim_t": 0.40000000000000024,
+                  "wall_t": 0.39999999999999997,
+                  "actions_taken": 1,
+                  "trace_events": 3
+                }
+              ],
+              "seed0_trace": [
+                {
+                  "t_obs": 0.0,
+                  "action": {
+                    "action": "grasp",
+                    "wx": -0.036039297128060775,
+                    "wy": -0.04797050200399564
+                  },
+                  "t_after": 0.3,
+                  "grasped": true,
+                  "score": 100,
+                  "tgt": [
+                    -0.036,
+                    -0.048
+                  ],
+                  "bin": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

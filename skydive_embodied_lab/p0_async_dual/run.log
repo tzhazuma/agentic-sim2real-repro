@@ -1,0 +1,92 @@
+[offline | offline_sync_rua   | conveyor_intercept    | seed=100] SR=1 Score=100.0 AT01=None sim=6.20s wall=9.04s vlm=1.08s intr=0 abort=0
+[offline | offline_sync_rua   | conveyor_intercept    | seed=101] SR=0 Score= 20.0 AT01=None sim=9.00s wall=15.69s vlm=1.07s intr=0 abort=0
+[offline | offline_sync_rua   | conveyor_intercept    | seed=102] SR=0 Score= 20.0 AT01=None sim=9.00s wall=15.72s vlm=1.08s intr=0 abort=0
+[offline | offline_sync_rua   | conveyor_intercept    | seed=103] SR=1 Score=100.0 AT01=None sim=3.65s wall=4.60s vlm=1.10s intr=0 abort=0
+[offline | offline_sync_rua   | lissajous_chirp_place | seed=100] SR=1 Score=100.0 AT01=None sim=5.15s wall=8.48s vlm=1.35s intr=0 abort=0
+[offline | offline_sync_rua   | lissajous_chirp_place | seed=101] SR=0 Score= 20.0 AT01=None sim=9.00s wall=22.05s vlm=1.53s intr=0 abort=0
+[offline | offline_sync_rua   | lissajous_chirp_place | seed=102] SR=0 Score= 20.0 AT01=None sim=9.00s wall=22.83s vlm=1.58s intr=0 abort=0
+[offline | offline_sync_rua   | lissajous_chirp_place | seed=103] SR=1 Score=100.0 AT01=None sim=4.80s wall=8.67s vlm=1.39s intr=0 abort=0
+[offline | full_async_dual    | conveyor_intercept    | seed=100] SR=1 Score=100.0 AT01=None sim=2.50s wall=4.39s vlm=2.18s intr=0 abort=0
+[offline | full_async_dual    | conveyor_intercept    | seed=101] SR=1 Score=100.0 AT01=None sim=2.50s wall=4.50s vlm=2.35s intr=0 abort=0
+[offline | full_async_dual    | conveyor_intercept    | seed=102] SR=1 Score=100.0 AT01=None sim=2.45s wall=2.90s vlm=1.43s intr=0 abort=0
+[offline | full_async_dual    | conveyor_intercept    | seed=103] SR=1 Score=100.0 AT01=None sim=2.45s wall=3.58s vlm=1.44s intr=0 abort=0
+[offline | full_async_dual    | lissajous_chirp_place | seed=100] SR=1 Score=100.0 AT01=None sim=7.05s wall=3.40s vlm=1.68s intr=31 abort=1
+[offline | full_async_dual    | lissajous_chirp_place | seed=101] SR=1 Score=100.0 AT01=None sim=3.55s wall=3.23s vlm=1.59s intr=2 abort=1
+[offline | full_async_dual    | lissajous_chirp_place | seed=102] SR=1 Score=100.0 AT01=None sim=3.90s wall=3.51s vlm=1.73s intr=7 abort=1
+[offline | full_async_dual    | lissajous_chirp_place | seed=103] SR=1 Score=100.0 AT01=None sim=2.45s wall=3.21s vlm=1.58s intr=0 abort=0
+[0.25x   | online_sync_rua    | conveyor_intercept    | seed=100] SR=0 Score= 20.0 AT01=0.1689 sim=9.00s wall=36.42s vlm=1.67s intr=0 abort=0
+[0.25x   | online_sync_rua    | conveyor_intercept    | seed=101] SR=0 Score= 20.0 AT01=0.1689 sim=9.00s wall=35.81s vlm=1.61s intr=0 abort=0
+[0.25x   | online_sync_rua    | conveyor_intercept    | seed=102] SR=0 Score= 20.0 AT01=0.1677 sim=9.00s wall=35.81s vlm=1.57s intr=0 abort=0
+[0.25x   | online_sync_rua    | conveyor_intercept    | seed=103] SR=0 Score= 20.0 AT01=0.1722 sim=9.00s wall=36.03s vlm=1.42s intr=0 abort=0
+[0.25x   | online_sync_rua    | lissajous_chirp_place | seed=100] SR=0 Score= 20.0 AT01=0.1222 sim=9.00s wall=35.82s vlm=1.58s intr=0 abort=0
+[0.25x   | online_sync_rua    | lissajous_chirp_place | seed=101] SR=0 Score= 20.0 AT01=0.17 sim=9.00s wall=35.82s vlm=1.62s intr=0 abort=0
+[0.25x   | online_sync_rua    | lissajous_chirp_place | seed=102] SR=1 Score=100.0 AT01=0.3846 sim=7.30s wall=29.01s vlm=1.60s intr=0 abort=0
+[0.25x   | online_sync_rua    | lissajous_chirp_place | seed=103] SR=0 Score= 45.0 AT01=0.031 sim=9.00s wall=35.81s vlm=1.65s intr=0 abort=0
+[0.25x   | naive_async_dual   | conveyor_intercept    | seed=100] SR=0 Score= 45.0 AT01=0.1066 sim=9.00s wall=36.09s vlm=2.22s intr=0 abort=0
+[0.25x   | naive_async_dual   | conveyor_intercept    | seed=101] SR=0 Score= 20.0 AT01=0.1266 sim=9.00s wall=36.71s vlm=2.13s intr=0 abort=0
+[0.25x   | naive_async_dual   | conveyor_intercept    | seed=102] SR=0 Score= 45.0 AT01=0.1594 sim=9.00s wall=37.66s vlm=2.18s intr=0 abort=0
+[0.25x   | naive_async_dual   | conveyor_intercept    | seed=103] SR=0 Score= 20.0 AT01=0.1766 sim=9.00s wall=37.77s vlm=1.77s intr=0 abort=0
+[0.25x   | naive_async_dual   | lissajous_chirp_place | seed=100] SR=0 Score=  0.0 AT01=0.0 sim=9.00s wall=36.02s vlm=2.37s intr=0 abort=0
+[0.25x   | naive_async_dual   | lissajous_chirp_place | seed=101] SR=0 Score=  0.0 AT01=0.0 sim=9.00s wall=36.72s vlm=2.42s intr=0 abort=0
+[0.25x   | naive_async_dual   | lissajous_chirp_place | seed=102] SR=0 Score= 20.0 AT01=0.0755 sim=9.00s wall=37.12s vlm=2.29s intr=0 abort=0
+[0.25x   | naive_async_dual   | lissajous_chirp_place | seed=103] SR=0 Score= 20.0 AT01=0.0866 sim=9.00s wall=36.75s vlm=1.57s intr=0 abort=0
+[0.25x   | full_async_dual    | conveyor_intercept    | seed=100] SR=1 Score=100.0 AT01=0.7876 sim=2.85s wall=11.34s vlm=1.23s intr=0 abort=0
+[0.25x   | full_async_dual    | conveyor_intercept    | seed=101] SR=1 Score=100.0 AT01=0.7907 sim=2.80s wall=11.96s vlm=1.06s intr=0 abort=0
+[0.25x   | full_async_dual    | conveyor_intercept    | seed=102] SR=1 Score=100.0 AT01=0.7971 sim=2.80s wall=11.35s vlm=1.00s intr=0 abort=0
+[0.25x   | full_async_dual    | conveyor_intercept    | seed=103] SR=1 Score=100.0 AT01=0.7801 sim=2.95s wall=12.56s vlm=1.23s intr=0 abort=0
+[0.25x   | full_async_dual    | lissajous_chirp_place | seed=100] SR=1 Score=100.0 AT01=0.5826 sim=4.90s wall=19.86s vlm=1.79s intr=13 abort=5
+[0.25x   | full_async_dual    | lissajous_chirp_place | seed=101] SR=1 Score=100.0 AT01=0.7293 sim=3.35s wall=13.96s vlm=1.72s intr=1 abort=1
+[0.25x   | full_async_dual    | lissajous_chirp_place | seed=102] SR=1 Score=100.0 AT01=0.6884 sim=3.85s wall=15.87s vlm=1.57s intr=4 abort=3
+[0.25x   | full_async_dual    | lissajous_chirp_place | seed=103] SR=1 Score=100.0 AT01=0.7804 sim=2.90s wall=12.14s vlm=1.70s intr=0 abort=0
+[1.0x    | online_sync_rua    | conveyor_intercept    | seed=100] SR=0 Score= 45.0 AT01=0.1144 sim=9.00s wall=8.96s vlm=1.62s intr=0 abort=0
+[1.0x    | online_sync_rua    | conveyor_intercept    | seed=101] SR=0 Score= 20.0 AT01=0.0132 sim=9.00s wall=8.96s vlm=1.59s intr=0 abort=0
+[1.0x    | online_sync_rua    | conveyor_intercept    | seed=102] SR=0 Score= 45.0 AT01=0.1372 sim=9.00s wall=8.96s vlm=1.45s intr=0 abort=0
+[1.0x    | online_sync_rua    | conveyor_intercept    | seed=103] SR=0 Score=  0.0 AT01=0.0 sim=9.00s wall=10.18s vlm=1.51s intr=0 abort=0
+[1.0x    | online_sync_rua    | lissajous_chirp_place | seed=100] SR=0 Score= 20.0 AT01=0.1165 sim=9.00s wall=8.97s vlm=1.59s intr=0 abort=0
+[1.0x    | online_sync_rua    | lissajous_chirp_place | seed=101] SR=0 Score=  0.0 AT01=0.0 sim=9.00s wall=9.69s vlm=1.38s intr=0 abort=0
+[1.0x    | online_sync_rua    | lissajous_chirp_place | seed=102] SR=0 Score=  0.0 AT01=0.0 sim=9.00s wall=10.45s vlm=1.50s intr=0 abort=0
+[1.0x    | online_sync_rua    | lissajous_chirp_place | seed=103] SR=0 Score= 20.0 AT01=0.1265 sim=9.00s wall=9.27s vlm=1.31s intr=0 abort=0
+[1.0x    | naive_async_dual   | conveyor_intercept    | seed=100] SR=0 Score=  0.0 AT01=0.0 sim=9.00s wall=10.27s vlm=2.03s intr=0 abort=0
+[1.0x    | naive_async_dual   | conveyor_intercept    | seed=101] SR=0 Score=  0.0 AT01=0.0 sim=9.00s wall=9.70s vlm=1.91s intr=0 abort=0
+[1.0x    | naive_async_dual   | conveyor_intercept    | seed=102] SR=0 Score=  0.0 AT01=0.0 sim=9.00s wall=9.48s vlm=1.87s intr=0 abort=0
+[1.0x    | naive_async_dual   | conveyor_intercept    | seed=103] SR=0 Score=  0.0 AT01=0.0 sim=9.00s wall=10.18s vlm=1.67s intr=0 abort=0
+[1.0x    | naive_async_dual   | lissajous_chirp_place | seed=100] SR=0 Score= 20.0 AT01=0.0998 sim=9.00s wall=10.19s vlm=1.67s intr=0 abort=0
+[1.0x    | naive_async_dual   | lissajous_chirp_place | seed=101] SR=0 Score= 45.0 AT01=0.075 sim=9.00s wall=10.23s vlm=1.68s intr=0 abort=0
+[1.0x    | naive_async_dual   | lissajous_chirp_place | seed=102] SR=0 Score= 20.0 AT01=0.0698 sim=9.00s wall=9.63s vlm=1.57s intr=0 abort=0
+[1.0x    | naive_async_dual   | lissajous_chirp_place | seed=103] SR=0 Score= 20.0 AT01=0.0121 sim=9.00s wall=9.12s vlm=1.79s intr=0 abort=0
+[1.0x    | full_async_dual    | conveyor_intercept    | seed=100] SR=1 Score=100.0 AT01=0.5932 sim=4.55s wall=5.84s vlm=1.93s intr=1 abort=1
+[1.0x    | full_async_dual    | conveyor_intercept    | seed=101] SR=1 Score=100.0 AT01=0.6262 sim=4.25s wall=5.65s vlm=1.87s intr=1 abort=1
+[1.0x    | full_async_dual    | conveyor_intercept    | seed=102] SR=1 Score=100.0 AT01=0.5923 sim=4.60s wall=6.07s vlm=2.01s intr=1 abort=1
+[1.0x    | full_async_dual    | conveyor_intercept    | seed=103] SR=1 Score=100.0 AT01=0.5185 sim=5.40s wall=6.33s vlm=2.09s intr=7 abort=1
+[1.0x    | full_async_dual    | lissajous_chirp_place | seed=100] SR=1 Score=100.0 AT01=0.6413 sim=4.15s wall=5.08s vlm=1.68s intr=1 abort=1
+[1.0x    | full_async_dual    | lissajous_chirp_place | seed=101] SR=1 Score=100.0 AT01=0.6257 sim=4.30s wall=6.01s vlm=1.99s intr=1 abort=1
+[1.0x    | full_async_dual    | lissajous_chirp_place | seed=102] SR=1 Score=100.0 AT01=0.618 sim=4.45s wall=5.54s vlm=1.83s intr=4 abort=1
+[1.0x    | full_async_dual    | lissajous_chirp_place | seed=103] SR=0 Score= 45.0 AT01=0.2155 sim=9.00s wall=9.77s vlm=1.94s intr=34 abort=4
+[1.0x    | no_anticipation    | conveyor_intercept    | seed=100] SR=1 Score=100.0 AT01=0.621 sim=4.30s wall=5.41s vlm=1.79s intr=1 abort=1
+[1.0x    | no_anticipation    | conveyor_intercept    | seed=101] SR=1 Score=100.0 AT01=0.6085 sim=4.40s wall=5.86s vlm=1.94s intr=1 abort=1
+[1.0x    | no_anticipation    | conveyor_intercept    | seed=102] SR=1 Score=100.0 AT01=0.6013 sim=4.50s wall=5.68s vlm=1.88s intr=1 abort=1
+[1.0x    | no_anticipation    | conveyor_intercept    | seed=103] SR=1 Score=100.0 AT01=0.629 sim=4.25s wall=5.83s vlm=1.93s intr=1 abort=1
+[1.0x    | no_anticipation    | lissajous_chirp_place | seed=100] SR=1 Score=100.0 AT01=0.6035 sim=4.50s wall=5.91s vlm=1.96s intr=1 abort=1
+[1.0x    | no_anticipation    | lissajous_chirp_place | seed=101] SR=1 Score=100.0 AT01=0.5754 sim=4.75s wall=6.43s vlm=2.13s intr=1 abort=1
+[1.0x    | no_anticipation    | lissajous_chirp_place | seed=102] SR=1 Score=100.0 AT01=0.6599 sim=3.95s wall=5.63s vlm=1.86s intr=1 abort=1
+[1.0x    | no_anticipation    | lissajous_chirp_place | seed=103] SR=1 Score=100.0 AT01=0.6485 sim=4.05s wall=5.52s vlm=1.83s intr=1 abort=1
+[1.0x    | no_interrupt       | conveyor_intercept    | seed=100] SR=1 Score=100.0 AT01=0.6624 sim=3.95s wall=4.08s vlm=2.02s intr=0 abort=0
+[1.0x    | no_interrupt       | conveyor_intercept    | seed=101] SR=1 Score=100.0 AT01=0.6262 sim=4.25s wall=5.53s vlm=1.82s intr=0 abort=0
+[1.0x    | no_interrupt       | conveyor_intercept    | seed=102] SR=1 Score=100.0 AT01=0.6179 sim=4.35s wall=5.57s vlm=1.83s intr=0 abort=0
+[1.0x    | no_interrupt       | conveyor_intercept    | seed=103] SR=1 Score=100.0 AT01=0.6246 sim=4.30s wall=5.47s vlm=1.80s intr=0 abort=0
+[1.0x    | no_interrupt       | lissajous_chirp_place | seed=100] SR=1 Score=100.0 AT01=0.6143 sim=4.40s wall=5.49s vlm=1.80s intr=0 abort=0
+[1.0x    | no_interrupt       | lissajous_chirp_place | seed=101] SR=1 Score=100.0 AT01=0.6201 sim=4.35s wall=5.34s vlm=1.76s intr=0 abort=0
+[1.0x    | no_interrupt       | lissajous_chirp_place | seed=102] SR=1 Score=100.0 AT01=0.6235 sim=4.25s wall=6.03s vlm=1.98s intr=0 abort=0
+[1.0x    | no_interrupt       | lissajous_chirp_place | seed=103] SR=1 Score=100.0 AT01=0.6471 sim=4.05s wall=5.90s vlm=1.94s intr=0 abort=0
+
+=== MACRO SUMMARY (ALL_TASKS_MACRO) ===
+0.25x   | full_async_dual    | SR=100.00% | Score=100.00 | AT[0,1]=0.742 | AT[0-100]=74.2 | VLM=1.412s | Intr=2.2
+0.25x   | naive_async_dual   | SR=  0.00% | Score= 21.25 | AT[0,1]=0.0914 | AT[0-100]=9.14 | VLM=2.118s | Intr=0.0
+0.25x   | online_sync_rua    | SR= 12.50% | Score= 33.12 | AT[0,1]=0.1732 | AT[0-100]=17.32 | VLM=1.591s | Intr=0.0
+1.0x    | full_async_dual    | SR= 87.50% | Score= 93.12 | AT[0,1]=0.5538 | AT[0-100]=55.38 | VLM=1.919s | Intr=6.2
+1.0x    | naive_async_dual   | SR=  0.00% | Score= 13.12 | AT[0,1]=0.0321 | AT[0-100]=3.21 | VLM=1.773s | Intr=0.0
+1.0x    | no_anticipation    | SR=100.00% | Score=100.00 | AT[0,1]=0.6184 | AT[0-100]=61.84 | VLM=1.914s | Intr=1.0
+1.0x    | no_interrupt       | SR=100.00% | Score=100.00 | AT[0,1]=0.6295 | AT[0-100]=62.95 | VLM=1.869s | Intr=0.0
+1.0x    | online_sync_rua    | SR=  0.00% | Score= 18.75 | AT[0,1]=0.0635 | AT[0-100]=6.35 | VLM=1.494s | Intr=0.0
+offline | full_async_dual    | SR=100.00% | Score=100.00 | AT[0,1]=None | AT[0-100]=None | VLM=1.748s | Intr=5.0
+offline | offline_sync_rua   | SR= 50.00% | Score= 60.00 | AT[0,1]=None | AT[0-100]=None | VLM=1.273s | Intr=0.0
