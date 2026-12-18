@@ -39,6 +39,22 @@ from hetero_backends import (
     S2GroundingResult,
     S2QueryObservation,
 )
+import importlib.util
+import types
+
+if importlib.util.find_spec("openai") is None and "openai" not in sys.modules:
+    # `vlm_perception.py` imports `OpenAI` at module top level, while `hetero_backends.py`
+    # uses pure `urllib`. Provide a stub so this policy runs inside `venv-isaac` without pip changes.
+    _openai_stub = types.ModuleType("openai")
+    _openai_stub.OpenAI = None  # type: ignore[attr-defined]
+    sys.modules["openai"] = _openai_stub
+
+if importlib.util.find_spec("mujoco") is None and "mujoco" not in sys.modules:
+    # `vlm_perception.py` imports `PublicObservation` from `mjcf_env` (which imports `mujoco`),
+    # though `StateRingBuffer` and `TargetKalmanFilter` do not use MuJoCo at runtime.
+    _mujoco_stub = types.ModuleType("mujoco")
+    sys.modules["mujoco"] = _mujoco_stub
+
 from vlm_perception import StateRingBuffer, RingStateEntry, TargetKalmanFilter
 
 # Import RUABench PolicySpec / VLAAdapter if available (read-only), else provide exact contract shim.
