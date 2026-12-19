@@ -117,6 +117,17 @@ except Exception:
             return {"arms": pred} if isinstance(pred, dict) else {"actions": pred}
 
 
+PANDA_JOINT_LIMITS_RAD: List[Tuple[float, float]] = [
+    (-2.8973, 2.8973),
+    (-1.7628, 1.7628),
+    (-2.8973, 2.8973),
+    (-3.0718, -0.0698),
+    (-2.8973, 2.8973),
+    (-0.0175, 3.7525),
+    (-2.8973, 2.8973),
+]
+
+
 class RuabenchHeteroAsyncPolicy:
     """20 Hz RGB-D + proprioception Heterogeneous Async Dual-System policy.
 
@@ -137,7 +148,7 @@ class RuabenchHeteroAsyncPolicy:
         enable_live_s2: bool = True,
         max_joint_step_rad: float = 0.08,
         joint_limits: Tuple[float, float] = (-3.14159, 3.14159),
-        gripper_limits: Tuple[float, float] = (0.0, 0.085),
+        gripper_limits: Tuple[float, float] = (0.0, 0.08),
     ):
         self.chunk = int(chunk)
         self.control_hz = float(control_hz)
@@ -345,13 +356,25 @@ class RuabenchHeteroAsyncPolicy:
 
         # Convert extrapolated target direction into smooth bounded joint-space chunk
         rows: Dict[str, np.ndarray] = {}
-        j_lo, j_hi = self.joint_limits
+        j_lo_scalar, j_hi_scalar = self.joint_limits
         g_lo, g_hi = self.gripper_limits
         for arm_id, robot in observation["robots"].items():
             state = robot.get("state", {})
             positions = np.asarray([float(v) for v in robot["positions"]], dtype=np.float64)
             n_arm = len(positions)
             hands = tuple(state.get("hand_joint_names", ()))
+
+            # Use exact per-joint limits when Franka Panda (7-DoF) or provided in metadata
+            spec_limits = (observation.get("action_spec") or {}).get("joint_limits_rad")
+            if spec_limits is not None and len(spec_limits) == n_arm:
+                lo_arr = np.asarray([float(x[0]) for x in spec_limits], dtype=np.float64)
+                hi_arr = np.asarray([float(x[1]) for x in spec_limits], dtype=np.float64)
+            elif n_arm == 7:
+                lo_arr = np.asarray([x[0] for x in PANDA_JOINT_LIMITS_RAD], dtype=np.float64)
+                hi_arr = np.asarray([x[1] for x in PANDA_JOINT_LIMITS_RAD], dtype=np.float64)
+            else:
+                lo_arr = np.full(n_arm, j_lo_scalar, dtype=np.float64)
+                hi_arr = np.full(n_arm, j_hi_scalar, dtype=np.float64)
 
             # Smooth proportional nudge on first 2 joints toward extrapolated target offset
             delta_arm = np.zeros(n_arm, dtype=np.float64)
@@ -363,12 +386,12 @@ class RuabenchHeteroAsyncPolicy:
             chunk_rows = []
             for k in range(1, self.chunk + 1):
                 frac = k / self.chunk
-                q_cmd = np.clip(positions + frac * delta_arm, j_lo, j_hi)
+                q_cmd = np.clip(positions + frac * delta_arm, lo_arr, hi_arr)
                 if hands:
                     hand_pos = np.clip(
                         np.asarray([float(v) for v in state["hand_joint_pos"]], dtype=np.float64),
-                        j_lo,
-                        j_hi,
+                        j_lo_scalar,
+                        j_hi_scalar,
                     )
                     row = np.concatenate([q_cmd, hand_pos])
                 else:
