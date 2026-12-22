@@ -66,9 +66,11 @@ def build_mjcf(spec: SceneSpec) -> str:
         f'      <geom name="eef_g" type="sphere" size="{EEF_RADIUS}" rgba="0.15 0.15 0.18 1" contype="0" conaffinity="0"/>',
         "    </body>",
         "  </worldbody>",
-        '  <equality><weld name="grasp" body1="eef" body2="red_cube" active="false"/></equality>',
-        "</mujoco>",
     ]
+    tgt = spec.task.target
+    if any(o.name == tgt and o.kind != "plate" for o in spec.objects):
+        lines.append(f'  <equality><weld name="grasp" body1="eef" body2="{tgt}" active="false"/></equality>')
+    lines.append("</mujoco>")
     return "\n".join(lines)
 
 
@@ -89,7 +91,7 @@ class SimEnv:
         for o in spec.objects:
             if o.kind == "plate":
                 self.plate_ids[o.name] = int(self.model.body_mocapid[self.model.body(o.name).id])
-        self.weld_id = int(self.model.equality("grasp").id)
+        self.weld_id = int(self.model.equality("grasp").id) if self.model.neq > 0 else -1
         self._free_qadr = {}
         for o in spec.objects:
             if o.kind != "plate":
@@ -105,7 +107,8 @@ class SimEnv:
             else:
                 self.set_object_xy(o.name, o.xy, yaw_deg=o.yaw_deg)
         self.data.mocap_pos[self.eef_mid] = EEF_HOME
-        self.data.eq_active[self.weld_id] = 0
+        if self.weld_id >= 0:
+            self.data.eq_active[self.weld_id] = 0
         mujoco.mj_forward(self.model, self.data)
 
     def set_object_xy(self, name: str, xy, yaw_deg: float = 0.0) -> None:
@@ -129,6 +132,8 @@ class SimEnv:
         return np.array(self.data.mocap_pos[self.eef_mid], float)
 
     def grasp(self, on: bool) -> None:
+        if self.weld_id < 0:
+            return
         if on and not self.data.eq_active[self.weld_id]:
             # write the weld reference pose at activation time (model.eq_data defaults to qpos0)
             cube = self.obj_pos(self.spec.task.target)

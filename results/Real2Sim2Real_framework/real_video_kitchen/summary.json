@@ -1,0 +1,31 @@
+{
+  "image": "C:/Users/tzh03/AppData/Local/Temp/aloha_kitchen.png",
+  "n_objects": 2,
+  "palette": {
+    "obj_bowl": [
+      157,
+      94,
+      35
+    ],
+    "obj_cup": [
+      151,
+      94,
+      74
+    ]
+  },
+  "initial_residual_px": 5.250949002602864,
+  "final_residual_px": 1.993325534629694,
+  "initial_centroid_px": 0.574301504137716,
+  "final_centroid_px": 1.624472517198215,
+  "steps": 7,
+  "camera_pos_initial": [
+    0.0,
+    -0.55,
+    0.45
+  ],
+  "camera_pos_revised": [
+    -0.016677964294746616,
+    -0.5836293710787562,
+    0.5971807082282873
+  ]
+}

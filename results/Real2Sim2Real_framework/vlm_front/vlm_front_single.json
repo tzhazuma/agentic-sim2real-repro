@@ -1,0 +1,543 @@
+{
+  "run": {
+    "timestamp": "2026-12-23 01:20:05",
+    "frames_dir": "C:\\Users\\tzh03\\Downloads\\_vlm_smoke\\real_obs",
+    "n_frames": 3,
+    "images_sent": 2,
+    "endpoint": "http://10.19.138.148:8000/v1",
+    "model": "qwen3-vl-4b-instruct",
+    "max_repairs": 3,
+    "truth_available": true
+  },
+  "results": {
+    "pure": {
+      "mode": "pure",
+      "images": [
+        "frame_000.png",
+        "frame_002.png"
+      ],
+      "raw_responses": [
+        "{\"objects\":[{\"name\":\"red_cube\",\"kind\":\"cube\",\"color\":\"red\",\"half\":0.02,\"xy\":[0.07,0.05],\"z_rest\":0.02,\"movable\":true},{\"name\":\"blue_cube\",\"kind\":\"cube\",\"color\":\"blue\",\"half\":0.02,\"xy\":[-0.07,0.05],\"z_rest\":0.02,\"movable\":true},{\"name\":\"yellow_cyl\",\"kind\":\"cylinder\",\"color\":\"yellow\",\"half\":0.022,\"xy\":[-0.07,0.01],\"z_rest\":0.022,\"movable\":true},{\"name\":\"green_plate\",\"kind\":\"plate\",\"color\":\"green\",\"half\":0.055,\"xy\":[0.07,0.01],\"z_rest\":0.004,\"movable\":false}],\"task\":{\"target\":\"red_cube\",\"goal_region\":\"green_plate\"}}"
+      ],
+      "attempts": [
+        {
+          "attempt": 0,
+          "raw": "{\"objects\":[{\"name\":\"red_cube\",\"kind\":\"cube\",\"color\":\"red\",\"half\":0.02,\"xy\":[0.07,0.05],\"z_rest\":0.02,\"movable\":true},{\"name\":\"blue_cube\",\"kind\":\"cube\",\"color\":\"blue\",\"half\":0.02,\"xy\":[-0.07,0.05],\"z_rest\":0.02,\"movable\":true},{\"name\":\"yellow_cyl\",\"kind\":\"cylinder\",\"color\":\"yellow\",\"half\":0.022,\"xy\":[-0.07,0.01],\"z_rest\":0.022,\"movable\":true},{\"name\":\"green_plate\",\"kind\":\"plate\",\"color\":\"green\",\"half\":0.055,\"xy\":[0.07,0.01],\"z_rest\":0.004,\"movable\":false}],\"task\":{\"target\":\"red_cube\",\"goal_region\":\"green_plate\"}}",
+          "parse_ok": true,
+          "valid": true,
+          "errors": [],
+          "latency_s": 7.574
+        }
+      ],
+      "parse_ok": true,
+      "schema_valid": true,
+      "repair_attempts": 0,
+      "validator_errors": [],
+      "fallback": false,
+      "fallback_reason": null,
+      "llm_wall_s": 7.574,
+      "task": {
+        "kind": "pick_place",
+        "target": "red_cube",
+        "goal_region": "green_plate"
+      },
+      "vlm_object_count": 4,
+      "object_count": 4,
+      "spec_source": "vlm",
+      "position_delta_mm": {
+        "red": 21.706756988030598,
+        "blue": 20.20886881459713,
+        "yellow": 120.0218832733093,
+        "green": 97.20520592412643
+      },
+      "position_delta_mm_mean": 64.78567875001588,
+      "position_delta_mm_max": 120.0218832733093,
+      "centroid_delta_px": {
+        "red": 5.490659458064921,
+        "blue": 4.368848531295531,
+        "yellow": 32.77171288324254,
+        "green": 30.34934457446606
+      },
+      "centroid_delta_px_mean": 18.245141361767264,
+      "centroid_delta_px_max": 32.77171288324254,
+      "object_recall": 1.0,
+      "object_precision": 1.0,
+      "missing_colors": [],
+      "extra_colors": [],
+      "task_target_ok": true,
+      "task_goal_ok": true,
+      "task_agreement": true,
+      "vs_truth": {
+        "layout_error_mm": {
+          "red": 0.0,
+          "blue": 40.311288741492746,
+          "yellow": 110.67971810589327,
+          "green": 87.46427842267951
+        },
+        "layout_error_mm_mean": 59.61382131751638,
+        "layout_error_mm_max": 110.67971810589327,
+        "colors_matched": [
+          "blue",
+          "green",
+          "red",
+          "yellow"
+        ],
+        "task_ok": true
+      },
+      "scene": {
+        "objects": [
+          {
+            "name": "red_cube",
+            "kind": "cube",
+            "half": 0.02,
+            "color": "red",
+            "xy": [
+              0.07,
+              0.05
+            ],
+            "z_rest": 0.02,
+            "movable": true,
+            "yaw_deg": 0.0,
+            "h": 0.0
+          },
+          {
+            "name": "blue_cube",
+            "kind": "cube",
+            "half": 0.02,
+            "color": "blue",
+            "xy": [
+              -0.07,
+              0.05
+            ],
+            "z_rest": 0.02,
+            "movable": true,
+            "yaw_deg": 0.0,
+            "h": 0.0
+          },
+          {
+            "name": "yellow_cyl",
+            "kind": "cylinder",
+            "half": 0.022,
+            "color": "yellow",
+            "xy": [
+              -0.07,
+              0.01
+            ],
+            "z_rest": 0.022,
+            "movable": true,
+            "yaw_deg": 0.0,
+            "h": 0.022
+          },
+          {
+            "name": "green_plate",
+            "kind": "plate",
+            "half": 0.055,
+            "color": "green",
+            "xy": [
+              0.07,
+              0.01
+            ],
+            "z_rest": 0.004,
+            "movable": false,
+            "yaw_deg": 0.0,
+            "h": 0.004
+          }
+        ],
+        "camera": {
+          "pos": [
+            0.002257302210933931,
+            -0.596,
+            0.516678951367087
+          ],
+          "lookat": [
+            0.01,
+            -0.006,
+            0.02
+          ],
+          "fovy": 45.0,
+          "width": 320,
+          "height": 240
+        },
+        "task": {
+          "kind": "pick_place",
+          "target": "red_cube",
+          "goal_region": "green_plate"
+        },
+        "meta": {
+          "source": "vlm_pure",
+          "mode": "pure"
+        }
+      },
+      "baseline_scene": {
+        "objects": [
+          {
+            "name": "red_cube",
+            "kind": "cube",
+            "half": 0.02,
+            "color": "red",
+            "xy": [
+              0.07728250826164236,
+              0.029551323457090772
+            ],
+            "z_rest": 0.02,
+            "movable": true,
+            "yaw_deg": 0.0,
+            "h": 0.0
+          },
+          {
+            "name": "blue_cube",
+            "kind": "cube",
+            "half": 0.02,
+            "color": "blue",
+            "xy": [
+              -0.07521900473016861,
+              0.06952332882456458
+            ],
+            "z_rest": 0.02,
+            "movable": true,
+            "yaw_deg": 0.0,
+            "h": 0.0
+          },
+          {
+            "name": "yellow_cyl",
+            "kind": "cylinder",
+            "half": 0.022,
+            "color": "yellow",
+            "xy": [
+              -0.02850978732166374,
+              -0.10262244321794084
+            ],
+            "z_rest": 0.022,
+            "movable": true,
+            "yaw_deg": 0.0,
+            "h": 0.022
+          },
+          {
+            "name": "green_plate",
+            "kind": "plate",
+            "half": 0.055,
+            "color": "green",
+            "xy": [
+              0.11821489789868087,
+              -0.07440483208544169
+            ],
+            "z_rest": 0.004,
+            "movable": false,
+            "yaw_deg": 0.0,
+            "h": 0.004
+          }
+        ],
+        "camera": {
+          "pos": [
+            0.002257302210933931,
+            -0.596,
+            0.516678951367087
+          ],
+          "lookat": [
+            0.01,
+            -0.006,
+            0.02
+          ],
+          "fovy": 45.0,
+          "width": 320,
+          "height": 240
+        },
+        "task": {
+          "kind": "pick_place",
+          "target": "red_cube",
+          "goal_region": "green_plate"
+        },
+        "meta": {}
+      }
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "images": [
+        "frame_000.png",
+        "frame_002.png"
+      ],
+      "raw_responses": [
+        "{\"objects\":[{\"name\":\"red_cube\",\"kind\":\"cube\",\"color\":\"red\",\"movable\":true,\"role\":\"target\"},{\"name\":\"green_plate\",\"kind\":\"plate\",\"color\":\"green\",\"movable\":false,\"role\":\"goal_region\"},{\"name\":\"blue_cube\",\"kind\":\"cube\",\"color\":\"blue\",\"movable\":true,\"role\":\"other\"},{\"name\":\"yellow_cylinder\",\"kind\":\"cylinder\",\"color\":\"yellow\",\"movable\":true,\"role\":\"other\"}],\"task\":{\"target\":\"red_cube\",\"goal_region\":\"green_plate\"},\"relations\":[{\"a\":\"red_cube\",\"b\":\"green_plate\",\"rel\":\"left\"},{\"a\":\"blue_cube\",\"b\":\"green_plate\",\"rel\":\"left\"},{\"a\":\"yellow_cylinder\",\"b\":\"green_plate\",\"rel\":\"left\"},{\"a\":\"red_cube\",\"b\":\"blue_cube\",\"rel\":\"right\"}]}"
+      ],
+      "attempts": [
+        {
+          "attempt": 0,
+          "raw": "{\"objects\":[{\"name\":\"red_cube\",\"kind\":\"cube\",\"color\":\"red\",\"movable\":true,\"role\":\"target\"},{\"name\":\"green_plate\",\"kind\":\"plate\",\"color\":\"green\",\"movable\":false,\"role\":\"goal_region\"},{\"name\":\"blue_cube\",\"kind\":\"cube\",\"color\":\"blue\",\"movable\":true,\"role\":\"other\"},{\"name\":\"yellow_cylinder\",\"kind\":\"cylinder\",\"color\":\"yellow\",\"movable\":true,\"role\":\"other\"}],\"task\":{\"target\":\"red_cube\",\"goal_region\":\"green_plate\"},\"relations\":[{\"a\":\"red_cube\",\"b\":\"green_plate\",\"rel\":\"left\"},{\"a\":\"blue_cube\",\"b\":\"green_plate\",\"rel\":\"left\"},{\"a\":\"yellow_cylinder\",\"b\":\"green_plate\",\"rel\":\"left\"},{\"a\":\"red_cube\",\"b\":\"blue_cube\",\"rel\":\"right\"}]}",
+          "parse_ok": true,
+          "valid": true,
+          "errors": [],
+          "latency_s": 5.715
+        }
+      ],
+      "parse_ok": true,
+      "schema_valid": true,
+      "repair_attempts": 0,
+      "validator_errors": [],
+      "fallback": false,
+      "fallback_reason": null,
+      "llm_wall_s": 5.715,
+      "task": {
+        "kind": "pick_place",
+        "target": "red_cube",
+        "goal_region": "green_plate"
+      },
+      "vlm_task": {
+        "target": "red_cube",
+        "goal_region": "green_plate"
+      },
+      "vlm_object_count": 4,
+      "object_count": 4,
+      "geometry_sources": {
+        "red_cube": "blob_backproject",
+        "green_plate": "blob_backproject",
+        "blue_cube": "blob_backproject",
+        "yellow_cylinder": "blob_backproject"
+      },
+      "missing_blobs": [],
+      "relations_claimed": 4,
+      "relations_consistent": 4,
+      "relation_accuracy": 1.0,
+      "relations": [
+        {
+          "a": "red_cube",
+          "b": "green_plate",
+          "rel": "left",
+          "du_px": -18.9,
+          "dv_px": -33.3,
+          "ok": true
+        },
+        {
+          "a": "blue_cube",
+          "b": "green_plate",
+          "rel": "left",
+          "du_px": -73.7,
+          "dv_px": -41.6,
+          "ok": true
+        },
+        {
+          "a": "yellow_cylinder",
+          "b": "green_plate",
+          "rel": "left",
+          "du_px": -58.9,
+          "dv_px": 1.5,
+          "ok": true
+        },
+        {
+          "a": "red_cube",
+          "b": "blue_cube",
+          "rel": "right",
+          "du_px": 54.8,
+          "dv_px": 8.2,
+          "ok": true
+        }
+      ],
+      "spec_source": "vlm_semantics+perception_geometry",
+      "task_fallback": false,
+      "position_delta_mm": {
+        "red": 0.0,
+        "blue": 0.0,
+        "yellow": 0.0,
+        "green": 0.0
+      },
+      "position_delta_mm_mean": 0.0,
+      "position_delta_mm_max": 0.0,
+      "centroid_delta_px": {
+        "red": 2.842170943040401e-14,
+        "blue": 0.0,
+        "yellow": 0.0,
+        "green": 2.842170943040401e-14
+      },
+      "centroid_delta_px_mean": 1.4210854715202004e-14,
+      "centroid_delta_px_max": 2.842170943040401e-14,
+      "object_recall": 1.0,
+      "object_precision": 1.0,
+      "missing_colors": [],
+      "extra_colors": [],
+      "task_target_ok": true,
+      "task_goal_ok": true,
+      "task_agreement": true,
+      "vs_truth": {
+        "layout_error_mm": {
+          "red": 21.706756988030598,
+          "blue": 21.401055390782286,
+          "yellow": 10.011218768000681,
+          "green": 9.939136534644042
+        },
+        "layout_error_mm_mean": 15.764541920364401,
+        "layout_error_mm_max": 21.706756988030598,
+        "colors_matched": [
+          "blue",
+          "green",
+          "red",
+          "yellow"
+        ],
+        "task_ok": true
+      },
+      "scene": {
+        "objects": [
+          {
+            "name": "red_cube",
+            "kind": "cube",
+            "half": 0.02,
+            "color": "red",
+            "xy": [
+              0.07728250826164236,
+              0.029551323457090772
+            ],
+            "z_rest": 0.02,
+            "movable": true,
+            "yaw_deg": 0.0,
+            "h": 0.0
+          },
+          {
+            "name": "green_plate",
+            "kind": "plate",
+            "half": 0.055,
+            "color": "green",
+            "xy": [
+              0.11821489789868087,
+              -0.07440483208544169
+            ],
+            "z_rest": 0.004,
+            "movable": false,
+            "yaw_deg": 0.0,
+            "h": 0.004
+          },
+          {
+            "name": "blue_cube",
+            "kind": "cube",
+            "half": 0.02,
+            "color": "blue",
+            "xy": [
+              -0.07521900473016861,
+              0.06952332882456458
+            ],
+            "z_rest": 0.02,
+            "movable": true,
+            "yaw_deg": 0.0,
+            "h": 0.0
+          },
+          {
+            "name": "yellow_cylinder",
+            "kind": "cylinder",
+            "half": 0.022,
+            "color": "yellow",
+            "xy": [
+              -0.02850978732166374,
+              -0.10262244321794084
+            ],
+            "z_rest": 0.022,
+            "movable": true,
+            "yaw_deg": 0.0,
+            "h": 0.022
+          }
+        ],
+        "camera": {
+          "pos": [
+            0.002257302210933931,
+            -0.596,
+            0.516678951367087
+          ],
+          "lookat": [
+            0.01,
+            -0.006,
+            0.02
+          ],
+          "fovy": 45.0,
+          "width": 320,
+          "height": 240
+        },
+        "task": {
+          "kind": "pick_place",
+          "target": "red_cube",
+          "goal_region": "green_plate"
+        },
+        "meta": {
+          "mode": "hybrid",
+          "source": "vlm_semantics+perception_geometry"
+        }
+      },
+      "baseline_scene": {
+        "objects": [
+          {
+            "name": "red_cube",
+            "kind": "cube",
+            "half": 0.02,
+            "color": "red",
+            "xy": [
+              0.07728250826164236,
+              0.029551323457090772
+            ],
+            "z_rest": 0.02,
+            "movable": true,
+            "yaw_deg": 0.0,
+            "h": 0.0
+          },
+          {
+            "name": "blue_cube",
+            "kind": "cube",
+            "half": 0.02,
+            "color": "blue",
+            "xy": [
+              -0.07521900473016861,
+              0.06952332882456458
+            ],
+            "z_rest": 0.02,
+            "movable": true,
+            "yaw_deg": 0.0,
+            "h": 0.0
+          },
+          {
+            "name": "yellow_cyl",
+            "kind": "cylinder",
+            "half": 0.022,
+            "color": "yellow",
+            "xy": [
+              -0.02850978732166374,
+              -0.10262244321794084
+            ],
+            "z_rest": 0.022,
+            "movable": true,
+            "yaw_deg": 0.0,
+            "h": 0.022
+          },
+          {
+            "name": "green_plate",
+            "kind": "plate",
+            "half": 0.055,
+            "color": "green",
+            "xy": [
+              0.11821489789868087,
+              -0.07440483208544169
+            ],
+            "z_rest": 0.004,
+            "movable": false,
+            "yaw_deg": 0.0,
+            "h": 0.004
+          }
+        ],
+        "camera": {
+          "pos": [
+            0.002257302210933931,
+            -0.596,
+            0.516678951367087
+          ],
+          "lookat": [
+            0.01,
+            -0.006,
+            0.02
+          ],
+          "fovy": 45.0,
+          "width": 320,
+          "height": 240
+        },
+        "task": {
+          "kind": "pick_place",
+          "target": "red_cube",
+          "goal_region": "green_plate"
+        },
+        "meta": {}
+      }
+    }
+  }
+}

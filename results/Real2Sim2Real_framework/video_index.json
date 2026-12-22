@@ -1,0 +1,62 @@
+[
+  {
+    "name": "aloha_unleashed_kitchen_stack",
+    "source_url": "https://aloha-unleashed.github.io/assets/KitchenStack4x.mp4",
+    "license_or_attribution": "No explicit license stated on project page; academic research demo video from 'ALOHA Unleashed: A Simple Recipe for Robot Dexterity' (Google DeepMind, CoRL 2024). Attribute to the ALOHA Unleashed authors; research use.",
+    "task_text": "Random kitchen cleanup: dual-arm robot stacks bowls, cups and utensils on a tabletop and moves the stack to the table center (autonomous, 4x speed playback).",
+    "robot": "ALOHA 2 (dual-arm, two 6-DoF arms with parallel grippers, Google DeepMind ALOHA Unleashed setup)",
+    "fps": 1.998,
+    "n_frames": 60,
+    "camera_notes": "Single front-facing third-person camera (slightly handheld/unsteady) looking across a wooden tabletop; source 1280x720 -> frames 640x360; 30 s excerpt [0,30 s] of the 119 s source; 'AUTONOMOUS 4X SPEED' caption burnt into bottom-left.",
+    "has_calibration": false,
+    "notes": "Best stacking / pick-place match in the set: both arms and all tabletop objects stay in frame with limited occlusion. No camera intrinsics/extrinsics. Time in clip is 4x real time. Effective sampling 2.00 fps; clip duration 30.03 s; frames 640x360."
+  },
+  {
+    "name": "aloha_unleashed_gear_insert",
+    "source_url": "https://aloha-unleashed.github.io/assets/GearInsert1x.mp4",
+    "license_or_attribution": "No explicit license stated on project page; academic research demo video from 'ALOHA Unleashed: A Simple Recipe for Robot Dexterity' (Google DeepMind, CoRL 2024). Attribute to the ALOHA Unleashed authors; research use.",
+    "task_text": "Gear insertion: pick up a white gear and insert it onto a socket with millimeter precision (friction fit, teeth meshing) on a tabletop fixture board.",
+    "robot": "ALOHA 2 (dual-arm, Google DeepMind ALOHA Unleashed setup)",
+    "fps": 1.998,
+    "n_frames": 60,
+    "camera_notes": "Third-person front/oblique camera, slightly handheld, close view of the tabletop fixture board; source 1280x720 -> frames 640x360; 30 s excerpt [0,30 s] of the 62 s source at 1x speed; 'AUTONOMOUS 1X SPEED' caption burnt into bottom-left.",
+    "has_calibration": false,
+    "notes": "Precision pick-place with small deformable-free rigid parts; the active arm occludes part of the board while descending; a human leg is visible top-left in background. No camera calibration. Effective sampling 2.00 fps; clip duration 30.03 s; frames 640x360."
+  },
+  {
+    "name": "aloha_static_prep_tape_front",
+    "source_url": "https://tonyzhaozh.github.io/aloha/resources/robot_obs/prep_tape.mp4",
+    "license_or_attribution": "No explicit license stated on project page; academic research demo video from 'Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware' (Zhao et al., Stanford, RSS 2023). Attribute to the ALOHA authors; research use.",
+    "task_text": "Prepare tape: one arm holds the tape dispenser while the other gripper pulls/feeds a strip of tape from it (bimanual tape handover on a tabletop).",
+    "robot": "ALOHA (dual-arm ViperX 6-DoF arms with parallel grippers, Stanford ALOHA / ACT setup)",
+    "fps": 2.848,
+    "n_frames": 60,
+    "camera_notes": "Fixed front stationary camera, 640x480; cropped from the top-left quadrant of a 2x2 four-camera mosaic (other quadrants are wrist cameras, omitted). Full 21.0 s clip from 50 fps source; no camera motion.",
+    "has_calibration": false,
+    "notes": "Cleanest fixed-camera clip: ideal for 2D projection / background modelling in R2S2R. Both arms enter from left/right and occlude the tape dispenser during the transfer; includes a bimanual tape handover. Original mosaic also contains left/right wrist views. Effective sampling 2.85 fps; clip duration 21.07 s; frames 640x480."
+  },
+  {
+    "name": "aloha_static_open_cup_front",
+    "source_url": "https://tonyzhaozh.github.io/aloha/resources/robot_obs/open_cup.mp4",
+    "license_or_attribution": "No explicit license stated on project page; academic research demo video from 'Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware' (Zhao et al., Stanford, RSS 2023). Attribute to the ALOHA authors; research use.",
+    "task_text": "Open cup: one arm stabilizes a small plastic cup while the other gripper pulls open its hinged lid (tabletop).",
+    "robot": "ALOHA (dual-arm ViperX 6-DoF arms with parallel grippers, Stanford ALOHA / ACT setup)",
+    "fps": 3.0,
+    "n_frames": 36,
+    "camera_notes": "Fixed front stationary camera, 640x480; cropped top-left quadrant of the 2x2 mosaic (wrist-camera quadrants omitted). Full 12.0 s clip from 50 fps source; no camera motion.",
+    "has_calibration": false,
+    "notes": "Static camera and simple tabletop scene; arms converge at the center and occlude the cup lid at the moment of opening. Short clip (36 frames). Effective sampling 2.98 fps; clip duration 12.07 s; frames 640x480."
+  },
+  {
+    "name": "mobile_aloha_cook_shrimp",
+    "source_url": "https://mobile-aloha.github.io/resources/skills/cook_shrimp.mp4",
+    "license_or_attribution": "No explicit license stated on project page; academic research demo video from 'Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation' (Fu et al., Stanford, CoRL 2023). Attribute to the Mobile ALOHA authors; research use.",
+    "task_text": "Cook shrimp: pick a shrimp from a plate with one arm and place it in a frying pan, then pick up an oil bottle and pour oil into the pan while the other arm steadies the bottle (autonomous, real-time).",
+    "robot": "Mobile ALOHA (dual-arm ALOHA mounted on a wheeled mobile base, Stanford)",
+    "fps": 2.0,
+    "n_frames": 60,
+    "camera_notes": "Third-person camera mounted on the mobile base, slight panning/motion; kitchen counter + stove + pan in view; source 1280x720 -> frames 640x360; 30 s excerpt [0,30 s] of the 77 s source; captions 'Cook Shrimp (autonomous)' and 'Real-time' burnt into top-left / bottom-left.",
+    "has_calibration": false,
+    "notes": "Adds bimanual pick-place and two-arm bottle bracing on a non-lab surface; arms enter from the top-right and occlude the bottle/plate region during transfer; camera drifts slightly. No camera calibration. Effective sampling 2.00 fps; clip duration 30.00 s; frames 640x360."
+  }
+]

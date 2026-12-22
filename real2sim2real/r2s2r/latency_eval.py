@@ -25,16 +25,17 @@ def _plate_y(y0: float, amp: float, period: float, t: float) -> float:
 
 
 class Rollout:
-    def __init__(self, env: SimEnv, amp: float, period: float):
+    def __init__(self, env: SimEnv, amp: float, period: float, goal_name: str = "green_plate"):
         self.env = env
         self.amp = amp
         self.period = period
+        self.goal_name = goal_name
         self.t = 0.0
-        self.plate0 = env.get_plate_xy("green_plate").copy()
+        self.plate0 = env.get_plate_xy(goal_name).copy()
 
     def set_plate(self) -> None:
         y = _plate_y(self.plate0[1], self.amp, self.period, self.t)
-        self.env.set_plate_xy("green_plate", [self.plate0[0], y])
+        self.env.set_plate_xy(self.goal_name, [self.plate0[0], y])
 
     def advance(self, dt: float) -> None:
         """Advance sim by dt with the moving goal plate."""
@@ -46,19 +47,23 @@ class Rollout:
 
 
 def run_episode(env: SimEnv, protocol: str, t_think: float, seed: int, T_budget: float = 20.0,
-                amp: float = 0.09, period: float = 6.0, jitter: float = 0.006) -> dict:
+                amp: float = 0.09, period: float = 6.0, jitter: float = 0.006,
+                graph_factory=None, goal_name: str = "green_plate") -> dict:
     env.reset()
     rng = np.random.default_rng(seed)
     # paired initial jitter across protocols (same seed -> same jitter)
-    for name in ("red_cube", "blue_cube"):
+    names = [o.name for o in env.spec.objects if o.kind != "plate"]
+    if "red_cube" in names and "blue_cube" in names:  # keep the default scene's behaviour identical
+        names = ["red_cube", "blue_cube"]
+    for name in names:
         o = env.spec.obj(name)
         env.set_object_xy(name, [o.xy[0] + rng.normal(0, jitter), o.xy[1] + rng.normal(0, jitter)])
     env.set_eef([-0.16, -0.12, 0.14])
     env.grasp(False)
 
-    ro = Rollout(env, amp=amp, period=period)
+    ro = Rollout(env, amp=amp, period=period, goal_name=goal_name)
     ro.set_plate()
-    graph = make_pick_place_graph()
+    graph = (graph_factory or make_pick_place_graph)()
     ctx = {"env": env}
 
     rate = {"offline": 0.0, "rt_0.125": 0.125, "rt_0.25": 0.25, "rt_1.0": 1.0}.get(protocol)
@@ -111,11 +116,13 @@ def run_episode(env: SimEnv, protocol: str, t_think: float, seed: int, T_budget:
 
 def evaluate(env: SimEnv, protocols=("offline", "rt_0.25", "rt_1.0"),
              think_times=(0.05, 0.3, 0.9, 3.0), n_episodes: int = 6, seed: int = 0,
-             T_budget: float = 20.0, amp: float = 0.09, period: float = 6.0) -> list[dict]:
+             T_budget: float = 20.0, amp: float = 0.09, period: float = 6.0,
+             graph_factory=None, goal_name: str = "green_plate") -> list[dict]:
     rows = []
     for protocol in protocols:
         for t_think in think_times:
-            eps = [run_episode(env, protocol, t_think, seed=seed + k, T_budget=T_budget, amp=amp, period=period)
+            eps = [run_episode(env, protocol, t_think, seed=seed + k, T_budget=T_budget, amp=amp, period=period,
+                               graph_factory=graph_factory, goal_name=goal_name)
                    for k in range(n_episodes)]
             sr = float(np.mean([e["success"] for e in eps]))
             at = float(np.mean([e["at_score"] for e in eps]))

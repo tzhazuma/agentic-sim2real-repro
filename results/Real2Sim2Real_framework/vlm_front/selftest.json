@@ -1,0 +1,119 @@
+{
+  "test": "offline_contract",
+  "frames_dir": "C:/Users/tzh03/Downloads/_vlm_smoke/real_obs",
+  "camera": {
+    "pos": [
+      0.002257302210933931,
+      -0.596,
+      0.516678951367087
+    ],
+    "lookat": [
+      0.01,
+      -0.006,
+      0.02
+    ],
+    "fovy": 45.0,
+    "width": 320,
+    "height": 240
+  },
+  "n_checks": 19,
+  "n_passed": 19,
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "pure.valid_first_try",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "pure.no_repair",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "pure.object_count",
+      "ok": true,
+      "detail": "(4, 4)"
+    },
+    {
+      "name": "pure.images_attached",
+      "ok": true,
+      "detail": "['C:/Users/tzh03/Downloads/_vlm_smoke/real_obs\\\\frame_000.png', 'C:/Users/tzh03/Downloads/_vlm_smoke/real_obs\\\\frame_002.png']"
+    },
+    {
+      "name": "pure.delta_10mm",
+      "ok": true,
+      "detail": "{'red': 14.142135623730947, 'blue': 14.142135623730947, 'yellow': 14.142135623730947, 'green': 14.142135623730955}"
+    },
+    {
+      "name": "pure.task_agreement",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "pure.fenced_prose_parse",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "pure.repair_then_success",
+      "ok": true,
+      "detail": "(1, 2)"
+    },
+    {
+      "name": "pure.repair_feedback_sent",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "pure.fallback_after_3_repairs",
+      "ok": true,
+      "detail": "(True, 3, 4)"
+    },
+    {
+      "name": "pure.fallback_equals_rule_spec",
+      "ok": true,
+      "detail": "['red_cube', 'blue_cube', 'yellow_cyl', 'green_plate']"
+    },
+    {
+      "name": "pure.llm_error_fallback",
+      "ok": true,
+      "detail": "no schema-valid JSON after 1 repair attempt(s)"
+    },
+    {
+      "name": "hybrid.valid",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "hybrid.geometry_equals_blob_baseline",
+      "ok": true,
+      "detail": "{'red': 0.0, 'blue': 0.0, 'yellow': 0.0, 'green': 0.0}"
+    },
+    {
+      "name": "hybrid.centroid_delta_zero",
+      "ok": true,
+      "detail": "{'red': 2.842170943040401e-14, 'blue': 0.0, 'yellow': 0.0, 'green': 2.842170943040401e-14}"
+    },
+    {
+      "name": "hybrid.object_count",
+      "ok": true,
+      "detail": "(4, 4)"
+    },
+    {
+      "name": "hybrid.relation_accuracy",
+      "ok": true,
+      "detail": "1.0"
+    },
+    {
+      "name": "hybrid.repair_then_success",
+      "ok": true,
+      "detail": "(1, True)"
+    },
+    {
+      "name": "hybrid.unclaimed_blob_kept",
+      "ok": true,
+      "detail": "{'count': 4, 'unclaimed': ['green']}"
+    }
+  ]
+}
