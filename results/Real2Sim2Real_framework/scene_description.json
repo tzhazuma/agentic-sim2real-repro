@@ -1,0 +1,88 @@
+{
+  "text": "俯视桌面场景，共 4 个物体。\n- 红色立方体（4cm）位于桌面 (+0.08, +0.03) m。\n- 蓝色立方体（4cm）位于桌面 (-0.08, +0.07) m。\n- 黄色圆柱（半径2.2cm）位于桌面 (-0.03, -0.10) m。\n- 绿色圆盘（半径5.5cm）位于桌面 (+0.12, -0.07) m。\n空间关系：red_cube 在 blue_cube 的前右；red_cube 在 yellow_cyl 的后右；red_cube 在 green_plate 的后左；blue_cube 在 yellow_cyl 的后左。\n任务候选：把红色方块放到绿色圆盘上。",
+  "objects": [
+    {
+      "name": "red_cube",
+      "color": "red",
+      "kind": "cube",
+      "xy": [
+        0.07728250826164236,
+        0.029551323457090772
+      ],
+      "half": 0.02
+    },
+    {
+      "name": "blue_cube",
+      "color": "blue",
+      "kind": "cube",
+      "xy": [
+        -0.07521900473016861,
+        0.06952332882456458
+      ],
+      "half": 0.02
+    },
+    {
+      "name": "yellow_cyl",
+      "color": "yellow",
+      "kind": "cylinder",
+      "xy": [
+        -0.02850978732166374,
+        -0.10262244321794084
+      ],
+      "half": 0.022
+    },
+    {
+      "name": "green_plate",
+      "color": "green",
+      "kind": "plate",
+      "xy": [
+        0.11821489789868087,
+        -0.07440483208544169
+      ],
+      "half": 0.055
+    }
+  ],
+  "relations": [
+    {
+      "a": "red_cube",
+      "b": "blue_cube",
+      "rel": "前右"
+    },
+    {
+      "a": "red_cube",
+      "b": "yellow_cyl",
+      "rel": "后右"
+    },
+    {
+      "a": "red_cube",
+      "b": "green_plate",
+      "rel": "后左"
+    },
+    {
+      "a": "blue_cube",
+      "b": "yellow_cyl",
+      "rel": "后左"
+    },
+    {
+      "a": "blue_cube",
+      "b": "green_plate",
+      "rel": "后左"
+    },
+    {
+      "a": "yellow_cyl",
+      "b": "green_plate",
+      "rel": "前左"
+    }
+  ],
+  "task": {
+    "kind": "pick_place",
+    "target": "red_cube",
+    "goal_region": "green_plate"
+  },
+  "keyframes": [
+    "frame_000.png",
+    "frame_001.png",
+    "frame_002.png"
+  ],
+  "used_llm": false
+}

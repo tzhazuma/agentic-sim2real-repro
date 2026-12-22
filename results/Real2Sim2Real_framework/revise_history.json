@@ -1,0 +1,36 @@
+[
+  {
+    "iter": 0,
+    "stage": "init",
+    "residual_px": 2.662661207232821,
+    "accepted": null,
+    "note": "initial reconstruction from ingest",
+    "layout_err_mm": 15.764541920364403,
+    "cam_err_m": 0.026381811916545855
+  },
+  {
+    "iter": 1,
+    "stage": "camera",
+    "residual_px": 1.3007913343782347,
+    "accepted": true,
+    "note": "combined 2.66 -> 1.30px (centroid 0.54, size 1.53)",
+    "cam_delta": [
+      0.003213487627866425,
+      0.013252744680116396,
+      0.015264865880613822,
+      -0.0013982967003027741,
+      -0.007845422007459074
+    ],
+    "layout_err_mm": 15.764541920364403,
+    "cam_err_m": 0.02143287381005159
+  },
+  {
+    "iter": 1,
+    "stage": "layout",
+    "residual_px": 1.0390833726480593,
+    "accepted": true,
+    "note": "combined 1.30 -> 1.04px (centroid 0.25, size 1.58)",
+    "layout_err_mm": 15.495691877999715,
+    "cam_err_m": 0.02143287381005159
+  }
+]

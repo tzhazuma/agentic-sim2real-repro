@@ -19,6 +19,7 @@ Date: 2026-12-16
 - `repro_mini/` — lightweight 2.5D tabletop simulation benchmark reproducing RoMA (verified environment scaling, verifier filtering, camera-geometry closed-loop policy) and RoboExpand (single-demo -> layout/camera/visual expansion)
 - `repro_mini_v2/` — v2 improvement: multi-scale counterexample verifier + N=800 scaling point
 - `repro_mini_v3/` — mechanism experiments for SimEX (failure-mode-driven revision + sandbox verification) and Real2Worlds2Real (world quality/diversity scaling + skill library)
+- `real2sim2real/` — Phase-0 minimal Real2Sim2Real closed loop (agentic frames→text→SceneSpec → MuJoCo MJCF → verify → diff-revise → layout expand → latency-aware eval → RSI difficulty ladder); full report in `results/Real2Sim2Real_framework/report.md`
 - `skydive_ruabench_like/` — lightweight Offline-vs-RealTime CUA benchmark prototype (`rt_bench.py`) inspired by Skydive/RUABench
 - `results/` — reproduction reports, metrics and plots (mirrored under `C:\Users\tzh03\Downloads\复现结果\`)
 - `docs/` — Xiaohongshu notes, paper analysis (Markdown + JSON), literature review (33 papers) and translation index

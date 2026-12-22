@@ -1,0 +1,246 @@
+{
+  "task": "pick red cube -> green plate (MuJoCo, mocap EEF, delta-EEF interface)",
+  "realism": "stand-in real frames rendered from hidden true world + noise/blur; nominal calibration perturbed",
+  "real2sim": {
+    "initial_residual_px": 2.662661207232821,
+    "final_residual_px": 1.0390833726480593,
+    "initial_centroid_px": 1.9146189474585857,
+    "final_centroid_px": 0.2512250735881774,
+    "initial_size_px": 1.496084519548471,
+    "final_size_px": 1.5757165981197638,
+    "initial_layout_err_mm": 15.764541920364403,
+    "final_layout_err_mm": 15.495691877999715,
+    "initial_cam_err_mm": 26.381811916545853,
+    "final_cam_err_mm": 21.43287381005159,
+    "revision_steps": 3,
+    "accepted_steps": 2,
+    "rejected_steps": 0,
+    "initial_checks_ok": true,
+    "revised_checks_ok": true
+  },
+  "expansion": {
+    "layout_only": {
+      "requested": 16,
+      "generated": 16,
+      "attempts": 29,
+      "rejected_structural": 13,
+      "valid_rate": 0.5517241379310345,
+      "anchor_mean": 0.7395833333333333,
+      "anchor_min": 0.5,
+      "sigma": 0.06,
+      "camera_jitter": false
+    },
+    "layout_camera": {
+      "requested": 16,
+      "generated": 16,
+      "attempts": 21,
+      "rejected_structural": 5,
+      "valid_rate": 0.7619047619047619,
+      "anchor_mean": 0.8229166666666667,
+      "anchor_min": 0.5,
+      "sigma": 0.06,
+      "camera_jitter": true
+    }
+  },
+  "rsi": {
+    "generations": [
+      {
+        "gen": 0,
+        "difficulty": {
+          "amp": 0.09,
+          "period": 9.0,
+          "jitter": 0.006,
+          "goal_speed_mps": 0.0628
+        },
+        "sr": 1.0,
+        "at": 0.39499999999999813,
+        "failures": 0,
+        "reason": {
+          "timeout": 0,
+          "miss": 0
+        },
+        "action": "escalate: period 9.00->7.65s, speed 0.063->0.076m/s"
+      },
+      {
+        "gen": 1,
+        "difficulty": {
+          "amp": 0.0927,
+          "period": 7.6499999999999995,
+          "jitter": 0.0069,
+          "goal_speed_mps": 0.0761
+        },
+        "sr": 0.0,
+        "at": 0.0,
+        "failures": 4,
+        "reason": {
+          "timeout": 0,
+          "miss": 4
+        },
+        "action": "ease: period 7.65->8.80s (frontier back-off)"
+      },
+      {
+        "gen": 2,
+        "difficulty": {
+          "amp": 0.089919,
+          "period": 8.7975,
+          "jitter": 0.0069,
+          "goal_speed_mps": 0.0642
+        },
+        "sr": 1.0,
+        "at": 0.4037499999999983,
+        "failures": 0,
+        "reason": {
+          "timeout": 0,
+          "miss": 0
+        },
+        "action": "escalate: period 8.80->7.48s, speed 0.064->0.078m/s"
+      },
+      {
+        "gen": 3,
+        "difficulty": {
+          "amp": 0.09261657,
+          "period": 7.477874999999999,
+          "jitter": 0.007935,
+          "goal_speed_mps": 0.0778
+        },
+        "sr": 0.5,
+        "at": 0.2324999999999996,
+        "failures": 2,
+        "reason": {
+          "timeout": 0,
+          "miss": 2
+        },
+        "action": "hold (near frontier)"
+      },
+      {
+        "gen": 4,
+        "difficulty": {
+          "amp": 0.09261657,
+          "period": 7.477874999999999,
+          "jitter": 0.007935,
+          "goal_speed_mps": 0.0778
+        },
+        "sr": 0.25,
+        "at": 0.1162499999999998,
+        "failures": 3,
+        "reason": {
+          "timeout": 0,
+          "miss": 3
+        },
+        "action": "hold (near frontier)"
+      }
+    ],
+    "hard_cases": 9
+  },
+  "latency_eval": [
+    {
+      "protocol": "offline",
+      "t_think": 0.05,
+      "n": 6,
+      "success_rate": 1.0,
+      "at_score": 0.9183333333333333,
+      "mean_time_s": 1.6333333333333344,
+      "mean_final_dist_mm": 3.480331909159057
+    },
+    {
+      "protocol": "offline",
+      "t_think": 0.3,
+      "n": 6,
+      "success_rate": 1.0,
+      "at_score": 0.9183333333333333,
+      "mean_time_s": 1.6333333333333344,
+      "mean_final_dist_mm": 3.480331909159057
+    },
+    {
+      "protocol": "offline",
+      "t_think": 0.9,
+      "n": 6,
+      "success_rate": 1.0,
+      "at_score": 0.9183333333333333,
+      "mean_time_s": 1.6333333333333344,
+      "mean_final_dist_mm": 3.480331909159057
+    },
+    {
+      "protocol": "offline",
+      "t_think": 3.0,
+      "n": 6,
+      "success_rate": 1.0,
+      "at_score": 0.9183333333333333,
+      "mean_time_s": 1.6333333333333344,
+      "mean_final_dist_mm": 3.480331909159057
+    },
+    {
+      "protocol": "rt_0.25",
+      "t_think": 0.05,
+      "n": 6,
+      "success_rate": 1.0,
+      "at_score": 0.7850000000000003,
+      "mean_time_s": 4.299999999999993,
+      "mean_final_dist_mm": 12.981501709379053
+    },
+    {
+      "protocol": "rt_0.25",
+      "t_think": 0.3,
+      "n": 6,
+      "success_rate": 1.0,
+      "at_score": 0.7850000000000003,
+      "mean_time_s": 4.299999999999993,
+      "mean_final_dist_mm": 12.981501709379053
+    },
+    {
+      "protocol": "rt_0.25",
+      "t_think": 0.9,
+      "n": 6,
+      "success_rate": 0.8333333333333334,
+      "at_score": 0.49791666666666745,
+      "mean_time_s": 10.041666666666652,
+      "mean_final_dist_mm": 19.99941440849737
+    },
+    {
+      "protocol": "rt_0.25",
+      "t_think": 3.0,
+      "n": 6,
+      "success_rate": 0.0,
+      "at_score": 0.0,
+      "mean_time_s": 20.0,
+      "mean_final_dist_mm": null
+    },
+    {
+      "protocol": "rt_1.0",
+      "t_think": 0.05,
+      "n": 6,
+      "success_rate": 1.0,
+      "at_score": 0.7850000000000003,
+      "mean_time_s": 4.299999999999993,
+      "mean_final_dist_mm": 12.981501709379053
+    },
+    {
+      "protocol": "rt_1.0",
+      "t_think": 0.3,
+      "n": 6,
+      "success_rate": 0.16666666666666666,
+      "at_score": 0.048333333333332784,
+      "mean_time_s": 19.033333333333346,
+      "mean_final_dist_mm": 85.35949050013899
+    },
+    {
+      "protocol": "rt_1.0",
+      "t_think": 0.9,
+      "n": 6,
+      "success_rate": 0.0,
+      "at_score": 0.0,
+      "mean_time_s": 20.0,
+      "mean_final_dist_mm": null
+    },
+    {
+      "protocol": "rt_1.0",
+      "t_think": 3.0,
+      "n": 6,
+      "success_rate": 0.0,
+      "at_score": 0.0,
+      "mean_time_s": 20.0,
+      "mean_final_dist_mm": null
+    }
+  ],
+  "wall_time_s": 37.8
+}

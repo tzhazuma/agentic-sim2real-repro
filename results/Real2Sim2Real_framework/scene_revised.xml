@@ -1,0 +1,28 @@
+<mujoco model="r2s2r">
+  <option timestep="0.002" gravity="0 0 -9.81" />
+  <visual><global offwidth="320" offheight="240"/></visual>
+  <worldbody>
+    <light pos="0.2 -0.2 1.2" dir="-0.1 0.15 -1" diffuse="0.7 0.7 0.7" ambient="0.35 0.35 0.35"/>
+    <geom name="table" type="plane" size="0.7 0.7 0.01" rgba="0.86 0.86 0.88 1" friction="1 0.005 0.0001"/>
+    <camera name="ext" pos="0.005471 -0.582747 0.531944" xyaxes="0.999985 -0.005503 0.000000 0.003681 0.668900 0.743343" fovy="45.0"/>
+    <body name="red_cube" pos="0.077303 0.033128 0.020000">
+      <freejoint name="red_cube"/>
+      <geom name="red_cube_g" type="box" size="0.0200 0.0200 0.0200" rgba="0.850 0.200 0.200 1.000" mass="0.05" friction="1 0.005 0.0001"/>
+    </body>
+    <body name="blue_cube" pos="-0.075912 0.069547 0.020000">
+      <freejoint name="blue_cube"/>
+      <geom name="blue_cube_g" type="box" size="0.0200 0.0200 0.0200" rgba="0.200 0.450 0.850 1.000" mass="0.05" friction="1 0.005 0.0001"/>
+    </body>
+    <body name="yellow_cyl" pos="-0.028146 -0.101801 0.022000">
+      <freejoint name="yellow_cyl"/>
+      <geom name="yellow_cyl_g" type="cylinder" size="0.0220 0.0220" rgba="0.920 0.800 0.200 1.000" mass="0.05" friction="1 0.005 0.0001"/>
+    </body>
+    <body name="green_plate" mocap="true" pos="0.118133 -0.077649 0.004000">
+      <geom name="green_plate_g" type="cylinder" size="0.0550 0.0040" rgba="0.200 0.700 0.300 1.000" contype="0" conaffinity="0"/>
+    </body>
+    <body name="eef" mocap="true" pos="-0.160000 -0.120000 0.140000">
+      <geom name="eef_g" type="sphere" size="0.005" rgba="0.15 0.15 0.18 1" contype="0" conaffinity="0"/>
+    </body>
+  </worldbody>
+  <equality><weld name="grasp" body1="eef" body2="red_cube" active="false"/></equality>
+</mujoco>
