@@ -1,0 +1,65 @@
+[
+  {
+    "iter": 0,
+    "stage": "init",
+    "residual_px": 130.6664968012274,
+    "accepted": null,
+    "note": "objects=2"
+  },
+  {
+    "iter": 1,
+    "stage": "camera",
+    "residual_px": 130.6664968012274,
+    "accepted": false,
+    "note": "structural: [{'check': 'no_overlap', 'ok': False, 'detail': \"bad=[('cup', 'marker', 0.0472)]\"}]"
+  },
+  {
+    "iter": 1,
+    "stage": "layout",
+    "residual_px": 127.30734513745557,
+    "accepted": true,
+    "note": "130.67 -> 127.31px (cen 37.28, size 180.06)"
+  },
+  {
+    "iter": 2,
+    "stage": "camera",
+    "residual_px": 54.313975018658,
+    "accepted": true,
+    "note": "127.31 -> 54.31px (cen 25.01, size 58.62)"
+  },
+  {
+    "iter": 2,
+    "stage": "layout",
+    "residual_px": 49.93600733577556,
+    "accepted": true,
+    "note": "54.31 -> 49.94px (cen 20.69, size 58.50)"
+  },
+  {
+    "iter": 3,
+    "stage": "camera",
+    "residual_px": 43.55579405420568,
+    "accepted": true,
+    "note": "49.94 -> 43.56px (cen 21.30, size 44.52)"
+  },
+  {
+    "iter": 3,
+    "stage": "layout",
+    "residual_px": 41.73240778914192,
+    "accepted": true,
+    "note": "43.56 -> 41.73px (cen 19.47, size 44.53)"
+  },
+  {
+    "iter": 4,
+    "stage": "camera",
+    "residual_px": 39.05663356762011,
+    "accepted": true,
+    "note": "41.73 -> 39.06px (cen 19.99, size 38.13)"
+  },
+  {
+    "iter": 4,
+    "stage": "layout",
+    "residual_px": 38.070711312026624,
+    "accepted": true,
+    "note": "39.06 -> 38.07px (cen 19.09, size 37.97)"
+  }
+]

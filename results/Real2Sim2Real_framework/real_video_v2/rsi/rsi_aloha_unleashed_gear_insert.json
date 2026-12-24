@@ -1,0 +1,149 @@
+{
+  "clip": "aloha_unleashed_gear_insert",
+  "variant": "single_clean",
+  "target": "gear",
+  "goal": "socket",
+  "protocol": "rt_1.0",
+  "t_think": 0.05,
+  "n": 4,
+  "target_sr": 0.5,
+  "gens": [
+    {
+      "gen": 0,
+      "difficulty": {
+        "amp": 0.09,
+        "period": 9.0,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.0628
+      },
+      "sr": 1.0,
+      "at": 0.7475000000000006,
+      "failures": 0,
+      "reason": {
+        "timeout": 0,
+        "miss": 0,
+        "error": 0
+      },
+      "action": "escalate: period 9.00->7.65s, speed 0.063->0.076m/s",
+      "next_difficulty": {
+        "amp": 0.0927,
+        "period": 7.6499999999999995,
+        "jitter": 0.0069,
+        "goal_speed_mps": 0.0761
+      }
+    },
+    {
+      "gen": 1,
+      "difficulty": {
+        "amp": 0.0927,
+        "period": 7.6499999999999995,
+        "jitter": 0.0069,
+        "goal_speed_mps": 0.0761
+      },
+      "sr": 1.0,
+      "at": 0.7550000000000004,
+      "failures": 0,
+      "reason": {
+        "timeout": 0,
+        "miss": 0,
+        "error": 0
+      },
+      "action": "escalate: period 7.65->6.50s, speed 0.076->0.092m/s",
+      "next_difficulty": {
+        "amp": 0.09548100000000001,
+        "period": 6.5024999999999995,
+        "jitter": 0.007935,
+        "goal_speed_mps": 0.0923
+      }
+    },
+    {
+      "gen": 2,
+      "difficulty": {
+        "amp": 0.09548100000000001,
+        "period": 6.5024999999999995,
+        "jitter": 0.007935,
+        "goal_speed_mps": 0.0923
+      },
+      "sr": 1.0,
+      "at": 0.7562500000000004,
+      "failures": 0,
+      "reason": {
+        "timeout": 0,
+        "miss": 0,
+        "error": 0
+      },
+      "action": "escalate: period 6.50->5.53s, speed 0.092->0.112m/s",
+      "next_difficulty": {
+        "amp": 0.09834543000000001,
+        "period": 5.527125,
+        "jitter": 0.009125249999999998,
+        "goal_speed_mps": 0.1118
+      }
+    },
+    {
+      "gen": 3,
+      "difficulty": {
+        "amp": 0.09834543000000001,
+        "period": 5.527125,
+        "jitter": 0.009125249999999998,
+        "goal_speed_mps": 0.1118
+      },
+      "sr": 0.5,
+      "at": 0.3875000000000002,
+      "failures": 2,
+      "reason": {
+        "timeout": 0,
+        "miss": 2,
+        "error": 0
+      },
+      "action": "hold (near frontier)",
+      "next_difficulty": {
+        "amp": 0.09834543000000001,
+        "period": 5.527125,
+        "jitter": 0.009125249999999998,
+        "goal_speed_mps": 0.1118
+      }
+    }
+  ],
+  "hard_cases": [
+    {
+      "gen": 3,
+      "difficulty": {
+        "amp": 0.09834543000000001,
+        "period": 5.527125,
+        "jitter": 0.009125249999999998,
+        "goal_speed_mps": 0.1118
+      },
+      "episode": {
+        "protocol": "rt_1.0",
+        "t_think": 0.05,
+        "seed": 301,
+        "success": false,
+        "released": true,
+        "time": 20.0,
+        "at_score": 0.0,
+        "final_dist_mm": 46.72163332171014
+      }
+    },
+    {
+      "gen": 3,
+      "difficulty": {
+        "amp": 0.09834543000000001,
+        "period": 5.527125,
+        "jitter": 0.009125249999999998,
+        "goal_speed_mps": 0.1118
+      },
+      "episode": {
+        "protocol": "rt_1.0",
+        "t_think": 0.05,
+        "seed": 303,
+        "success": false,
+        "released": true,
+        "time": 20.0,
+        "at_score": 0.0,
+        "final_dist_mm": 42.19138500371893
+      }
+    }
+  ],
+  "elapsed_s": 26.56875705718994
+}

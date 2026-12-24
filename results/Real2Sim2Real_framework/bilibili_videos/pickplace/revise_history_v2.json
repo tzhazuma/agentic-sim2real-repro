@@ -1,0 +1,23 @@
+[
+  {
+    "iter": 0,
+    "stage": "init",
+    "residual_px": 3.140881821499513,
+    "accepted": null,
+    "note": "objects=2"
+  },
+  {
+    "iter": 1,
+    "stage": "camera",
+    "residual_px": 2.292762381728382,
+    "accepted": true,
+    "note": "3.14 -> 2.29px (cen 0.67, size 3.25)"
+  },
+  {
+    "iter": 1,
+    "stage": "layout",
+    "residual_px": 1.8123621489966693,
+    "accepted": true,
+    "note": "2.29 -> 1.81px (cen 0.25, size 3.13)"
+  }
+]

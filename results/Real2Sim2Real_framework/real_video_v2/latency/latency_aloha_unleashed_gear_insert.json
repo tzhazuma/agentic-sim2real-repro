@@ -1,0 +1,342 @@
+{
+  "clip": "aloha_unleashed_gear_insert",
+  "variant": "single_clean",
+  "target": "gear",
+  "goal": "socket",
+  "target_color": "obj_gear",
+  "goal_color": "obj_socket",
+  "target_half_m": 0.04474583941251198,
+  "goal_half_m": 0.04473580966990405,
+  "target_height_m": 0.08949167882502396,
+  "amp": 0.09,
+  "period": 6.0,
+  "n_episodes": 4,
+  "rows": [
+    {
+      "protocol": "offline",
+      "t_think": 0.05,
+      "n": 4,
+      "success_rate": 0.5,
+      "at_score": 0.43250000000000005,
+      "mean_time_s": 11.35,
+      "mean_final_dist_mm": 6.2122553062660435,
+      "release_rate": 0.5,
+      "n_errors": 2,
+      "episodes": [
+        {
+          "protocol": "offline",
+          "t_think": 0.05,
+          "seed": 0,
+          "success": true,
+          "released": true,
+          "time": 2.6999999999999984,
+          "at_score": 0.8650000000000001,
+          "final_dist_mm": 6.5999532239299565
+        },
+        {
+          "protocol": "offline",
+          "t_think": 0.05,
+          "seed": 1,
+          "success": false,
+          "released": false,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": NaN,
+          "error": "RuntimeError('policy node failed: ground: RuntimeError(\"target/goal not visible: [\\'obj_socket\\']\")')"
+        },
+        {
+          "protocol": "offline",
+          "t_think": 0.05,
+          "seed": 2,
+          "success": true,
+          "released": true,
+          "time": 2.6999999999999984,
+          "at_score": 0.8650000000000001,
+          "final_dist_mm": 5.8245573886021305
+        },
+        {
+          "protocol": "offline",
+          "t_think": 0.05,
+          "seed": 3,
+          "success": false,
+          "released": false,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": NaN,
+          "error": "RuntimeError('policy node failed: ground: RuntimeError(\"target/goal not visible: [\\'obj_socket\\']\")')"
+        }
+      ]
+    },
+    {
+      "protocol": "offline",
+      "t_think": 0.3,
+      "n": 4,
+      "success_rate": 0.5,
+      "at_score": 0.43250000000000005,
+      "mean_time_s": 11.35,
+      "mean_final_dist_mm": 6.2122553062660435,
+      "release_rate": 0.5,
+      "n_errors": 2,
+      "episodes": [
+        {
+          "protocol": "offline",
+          "t_think": 0.3,
+          "seed": 0,
+          "success": true,
+          "released": true,
+          "time": 2.6999999999999984,
+          "at_score": 0.8650000000000001,
+          "final_dist_mm": 6.5999532239299565
+        },
+        {
+          "protocol": "offline",
+          "t_think": 0.3,
+          "seed": 1,
+          "success": false,
+          "released": false,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": NaN,
+          "error": "RuntimeError('policy node failed: ground: RuntimeError(\"target/goal not visible: [\\'obj_socket\\']\")')"
+        },
+        {
+          "protocol": "offline",
+          "t_think": 0.3,
+          "seed": 2,
+          "success": true,
+          "released": true,
+          "time": 2.6999999999999984,
+          "at_score": 0.8650000000000001,
+          "final_dist_mm": 5.8245573886021305
+        },
+        {
+          "protocol": "offline",
+          "t_think": 0.3,
+          "seed": 3,
+          "success": false,
+          "released": false,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": NaN,
+          "error": "RuntimeError('policy node failed: ground: RuntimeError(\"target/goal not visible: [\\'obj_socket\\']\")')"
+        }
+      ]
+    },
+    {
+      "protocol": "offline",
+      "t_think": 0.9,
+      "n": 4,
+      "success_rate": 0.5,
+      "at_score": 0.43250000000000005,
+      "mean_time_s": 11.35,
+      "mean_final_dist_mm": 6.2122553062660435,
+      "release_rate": 0.5,
+      "n_errors": 2,
+      "episodes": [
+        {
+          "protocol": "offline",
+          "t_think": 0.9,
+          "seed": 0,
+          "success": true,
+          "released": true,
+          "time": 2.6999999999999984,
+          "at_score": 0.8650000000000001,
+          "final_dist_mm": 6.5999532239299565
+        },
+        {
+          "protocol": "offline",
+          "t_think": 0.9,
+          "seed": 1,
+          "success": false,
+          "released": false,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": NaN,
+          "error": "RuntimeError('policy node failed: ground: RuntimeError(\"target/goal not visible: [\\'obj_socket\\']\")')"
+        },
+        {
+          "protocol": "offline",
+          "t_think": 0.9,
+          "seed": 2,
+          "success": true,
+          "released": true,
+          "time": 2.6999999999999984,
+          "at_score": 0.8650000000000001,
+          "final_dist_mm": 5.8245573886021305
+        },
+        {
+          "protocol": "offline",
+          "t_think": 0.9,
+          "seed": 3,
+          "success": false,
+          "released": false,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": NaN,
+          "error": "RuntimeError('policy node failed: ground: RuntimeError(\"target/goal not visible: [\\'obj_socket\\']\")')"
+        }
+      ]
+    },
+    {
+      "protocol": "rt_1.0",
+      "t_think": 0.05,
+      "n": 4,
+      "success_rate": 0.75,
+      "at_score": 0.5712500000000004,
+      "mean_time_s": 8.574999999999992,
+      "mean_final_dist_mm": 30.831766589545328,
+      "release_rate": 1.0,
+      "n_errors": 0,
+      "episodes": [
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.05,
+          "seed": 0,
+          "success": true,
+          "released": true,
+          "time": 4.799999999999991,
+          "at_score": 0.7600000000000005,
+          "final_dist_mm": 29.716850599669574
+        },
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.05,
+          "seed": 1,
+          "success": true,
+          "released": true,
+          "time": 4.799999999999991,
+          "at_score": 0.7600000000000005,
+          "final_dist_mm": 29.214361770207358
+        },
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.05,
+          "seed": 2,
+          "success": true,
+          "released": true,
+          "time": 4.699999999999991,
+          "at_score": 0.7650000000000005,
+          "final_dist_mm": 24.312256014694327
+        },
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.05,
+          "seed": 3,
+          "success": false,
+          "released": true,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": 40.083597973610054
+        }
+      ]
+    },
+    {
+      "protocol": "rt_1.0",
+      "t_think": 0.3,
+      "n": 4,
+      "success_rate": 0.0,
+      "at_score": 0.0,
+      "mean_time_s": 20.0,
+      "mean_final_dist_mm": NaN,
+      "release_rate": 0.0,
+      "n_errors": 1,
+      "episodes": [
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.3,
+          "seed": 0,
+          "success": false,
+          "released": false,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": NaN
+        },
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.3,
+          "seed": 1,
+          "success": false,
+          "released": false,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": NaN
+        },
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.3,
+          "seed": 2,
+          "success": false,
+          "released": false,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": NaN
+        },
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.3,
+          "seed": 3,
+          "success": false,
+          "released": false,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": NaN,
+          "error": "RuntimeError('policy node failed: ground: RuntimeError(\"target/goal not visible: [\\'obj_socket\\']\")')"
+        }
+      ]
+    },
+    {
+      "protocol": "rt_1.0",
+      "t_think": 0.9,
+      "n": 4,
+      "success_rate": 0.0,
+      "at_score": 0.0,
+      "mean_time_s": 20.0,
+      "mean_final_dist_mm": NaN,
+      "release_rate": 0.0,
+      "n_errors": 0,
+      "episodes": [
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.9,
+          "seed": 0,
+          "success": false,
+          "released": false,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": NaN
+        },
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.9,
+          "seed": 1,
+          "success": false,
+          "released": false,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": NaN
+        },
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.9,
+          "seed": 2,
+          "success": false,
+          "released": false,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": NaN
+        },
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.9,
+          "seed": 3,
+          "success": false,
+          "released": false,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": NaN
+        }
+      ]
+    }
+  ],
+  "elapsed_s": 37.780362367630005
+}

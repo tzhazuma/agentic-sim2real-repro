@@ -1,0 +1,49 @@
+{
+  "config": {
+    "host": "127.0.0.1",
+    "port": 18093,
+    "policy": "scripted_oracle_pick_place (OSC_POSE delta, ground-truth object positions)",
+    "chunk_steps": 4,
+    "t_budget_sim_s": 20.0,
+    "n_episodes_per_condition": 4,
+    "seed_base": 0,
+    "protocols": [
+      "offline",
+      "rt_1.0"
+    ],
+    "think_seconds": [
+      0.1,
+      1.0
+    ],
+    "at_score_formula": "success * max(0, 1 - t_success / T_budget)"
+  },
+  "conditions": [
+    {
+      "protocol": "offline",
+      "think_seconds": 0.1,
+      "n": 4,
+      "successes": 4,
+      "at_sum": 2.5300000000000002,
+      "sr": 1.0,
+      "at_score": 0.6325000000000001
+    },
+    {
+      "protocol": "rt_1.0",
+      "think_seconds": 0.1,
+      "n": 4,
+      "successes": 4,
+      "at_sum": 1.795,
+      "sr": 1.0,
+      "at_score": 0.44875
+    },
+    {
+      "protocol": "rt_1.0",
+      "think_seconds": 1.0,
+      "n": 4,
+      "successes": 0,
+      "at_sum": 0.0,
+      "sr": 0.0,
+      "at_score": 0.0
+    }
+  ]
+}

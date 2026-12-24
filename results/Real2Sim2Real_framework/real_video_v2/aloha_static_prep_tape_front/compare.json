@@ -1,0 +1,364 @@
+{
+  "clip": "aloha_static_prep_tape_front",
+  "camera_stability": {
+    "camera_type": "fixed",
+    "median_cam_shift_px": 0.0,
+    "max_cam_shift_px": 0.0,
+    "median_bg_diff": 4.286452293395996
+  },
+  "selected_clean": [
+    42,
+    54,
+    24,
+    48
+  ],
+  "random": [
+    0,
+    6,
+    30,
+    36
+  ],
+  "variants": {
+    "single_first": {
+      "variant": "single_first",
+      "frames_used": [
+        0
+      ],
+      "reference_image": "frame_0000.png",
+      "n_objects": 1,
+      "objects": [
+        "dispenser"
+      ],
+      "requested_objects": [
+        "dispenser"
+      ],
+      "missing_objects": [],
+      "task_roles": {
+        "target_requested": "dispenser",
+        "goal_requested": "dispenser",
+        "target_used": "dispenser",
+        "goal_used": "dispenser",
+        "fallback": false
+      },
+      "palette": {
+        "obj_dispenser": [
+          121,
+          128,
+          135
+        ],
+        "bg_table": [
+          219,
+          219,
+          224
+        ]
+      },
+      "initial": {
+        "combined_px": 12.597210000153668,
+        "centroid_px": 1.0265271432503715,
+        "size_px": 23.141365713806593
+      },
+      "final": {
+        "combined_px": 2.518304636852862,
+        "centroid_px": 2.4089718361481487,
+        "size_px": 0.2186656014094268
+      },
+      "revise_steps": 9,
+      "revise_accepted": 3,
+      "stable_initial": true,
+      "stable_revised": true,
+      "camera_pos_initial": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "camera_pos_revised": [
+        0.007191031939043688,
+        -0.6600025512639814,
+        0.5599760859243719
+      ],
+      "layout_xy": {
+        "dispenser": [
+          -0.02637076981828073,
+          -0.10675586991678371
+        ]
+      },
+      "half_m": {
+        "dispenser": 0.04998188294747372
+      },
+      "cross_frame": {
+        "px_std": {
+          "dispenser": 3.3524913464149813
+        },
+        "px_std_mean": 3.3524913464149813,
+        "xy_spread_mm": {
+          "dispenser": 4.663538312392131
+        },
+        "xy_spread_mm_mean": 4.663538312392131,
+        "clean_frames": [
+          42,
+          54,
+          24,
+          48
+        ]
+      }
+    },
+    "single_clean": {
+      "variant": "single_clean",
+      "frames_used": [
+        42
+      ],
+      "reference_image": "frame_0042.png",
+      "n_objects": 1,
+      "objects": [
+        "dispenser"
+      ],
+      "requested_objects": [
+        "dispenser"
+      ],
+      "missing_objects": [],
+      "task_roles": {
+        "target_requested": "dispenser",
+        "goal_requested": "dispenser",
+        "target_used": "dispenser",
+        "goal_used": "dispenser",
+        "fallback": false
+      },
+      "palette": {
+        "obj_dispenser": [
+          121,
+          126,
+          129
+        ],
+        "bg_table": [
+          219,
+          219,
+          224
+        ]
+      },
+      "initial": {
+        "combined_px": 12.14392778306614,
+        "centroid_px": 0.9856612309694832,
+        "size_px": 22.31653310419331
+      },
+      "final": {
+        "combined_px": 2.347208144484054,
+        "centroid_px": 2.308971523408158,
+        "size_px": 0.07647324215179196
+      },
+      "revise_steps": 9,
+      "revise_accepted": 3,
+      "stable_initial": true,
+      "stable_revised": true,
+      "camera_pos_initial": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "camera_pos_revised": [
+        0.007113061711354579,
+        -0.6593800512593925,
+        0.5582584198492779
+      ],
+      "layout_xy": {
+        "dispenser": [
+          -0.026486532758769284,
+          -0.10346708172433922
+        ]
+      },
+      "half_m": {
+        "dispenser": 0.04908576098322556
+      },
+      "cross_frame": {
+        "px_std": {
+          "dispenser": 3.3524913464149813
+        },
+        "px_std_mean": 3.3524913464149813,
+        "xy_spread_mm": {
+          "dispenser": 4.66335993289875
+        },
+        "xy_spread_mm_mean": 4.66335993289875,
+        "clean_frames": [
+          42,
+          54,
+          24,
+          48
+        ]
+      }
+    },
+    "multi_clean": {
+      "variant": "multi_clean",
+      "frames_used": [
+        42,
+        54,
+        24,
+        48
+      ],
+      "reference_image": "frame_0042.png",
+      "n_objects": 1,
+      "objects": [
+        "dispenser"
+      ],
+      "requested_objects": [
+        "dispenser"
+      ],
+      "missing_objects": [],
+      "task_roles": {
+        "target_requested": "dispenser",
+        "goal_requested": "dispenser",
+        "target_used": "dispenser",
+        "goal_used": "dispenser",
+        "fallback": false
+      },
+      "palette": {
+        "obj_dispenser": [
+          117,
+          122,
+          126
+        ],
+        "bg_table": [
+          219,
+          219,
+          224
+        ]
+      },
+      "initial": {
+        "combined_px": 12.106311345498366,
+        "centroid_px": 0.9807419451814737,
+        "size_px": 22.251138800633782
+      },
+      "final": {
+        "combined_px": 2.3257975836078275,
+        "centroid_px": 2.2949217872473655,
+        "size_px": 0.06175159272092401
+      },
+      "revise_steps": 9,
+      "revise_accepted": 4,
+      "stable_initial": true,
+      "stable_revised": true,
+      "camera_pos_initial": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "camera_pos_revised": [
+        0.007153557645446864,
+        -0.65917596618565,
+        0.5588516690459047
+      ],
+      "layout_xy": {
+        "dispenser": [
+          -0.026557431479280025,
+          -0.10509786013262706
+        ]
+      },
+      "half_m": {
+        "dispenser": 0.0490173594963335
+      },
+      "cross_frame": {
+        "px_std": {
+          "dispenser": 3.3524913464149813
+        },
+        "px_std_mean": 3.3524913464149813,
+        "xy_spread_mm": {
+          "dispenser": 4.667020446321295
+        },
+        "xy_spread_mm_mean": 4.667020446321295,
+        "clean_frames": [
+          42,
+          54,
+          24,
+          48
+        ]
+      }
+    },
+    "multi_random": {
+      "variant": "multi_random",
+      "frames_used": [
+        0,
+        6,
+        30,
+        36
+      ],
+      "reference_image": "frame_0000.png",
+      "n_objects": 1,
+      "objects": [
+        "dispenser"
+      ],
+      "requested_objects": [
+        "dispenser"
+      ],
+      "missing_objects": [],
+      "task_roles": {
+        "target_requested": "dispenser",
+        "goal_requested": "dispenser",
+        "target_used": "dispenser",
+        "goal_used": "dispenser",
+        "fallback": false
+      },
+      "palette": {
+        "obj_dispenser": [
+          114,
+          119,
+          124
+        ],
+        "bg_table": [
+          219,
+          219,
+          224
+        ]
+      },
+      "initial": {
+        "combined_px": 12.713940282581447,
+        "centroid_px": 1.0841567385394908,
+        "size_px": 23.259567088083912
+      },
+      "final": {
+        "combined_px": 2.4769243998139565,
+        "centroid_px": 2.430855994324208,
+        "size_px": 0.09213681097949689
+      },
+      "revise_steps": 9,
+      "revise_accepted": 4,
+      "stable_initial": true,
+      "stable_revised": true,
+      "camera_pos_initial": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "camera_pos_revised": [
+        0.007246238134879544,
+        -0.6616910148080231,
+        0.5611796880114845
+      ],
+      "layout_xy": {
+        "dispenser": [
+          -0.026327407474393712,
+          -0.10571463455942981
+        ]
+      },
+      "half_m": {
+        "dispenser": 0.050059052136364204
+      },
+      "cross_frame": {
+        "px_std": {
+          "dispenser": 3.3524913464149813
+        },
+        "px_std_mean": 3.3524913464149813,
+        "xy_spread_mm": {
+          "dispenser": 4.674752808891047
+        },
+        "xy_spread_mm_mean": 4.674752808891047,
+        "clean_frames": [
+          42,
+          54,
+          24,
+          48
+        ]
+      }
+    }
+  },
+  "raw_px_spread_clean": {
+    "dispenser": 3.3524913464149813
+  }
+}

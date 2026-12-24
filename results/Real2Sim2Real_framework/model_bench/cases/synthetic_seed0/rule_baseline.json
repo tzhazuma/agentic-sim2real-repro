@@ -1,0 +1,25 @@
+{
+  "case_id": "synthetic_seed0",
+  "rule_initial": {
+    "layout_err_mm": 15.778397793483105,
+    "cam_err_mm": 26.381811916545853,
+    "lookat_err_mm": 11.661903789690601,
+    "residual_px": 2.6318260943014797,
+    "residual_centroid_px": 1.8980614423880522,
+    "residual_size_px": 1.4675293038268555,
+    "residual_n": 4,
+    "sim_stable": true
+  },
+  "rule_revise": {
+    "layout_err_mm": 15.509572300243075,
+    "cam_err_mm": 22.059978158317794,
+    "lookat_err_mm": 16.225298855244592,
+    "residual_px": 1.0164525931486041,
+    "residual_centroid_px": 0.2330586812399312,
+    "residual_size_px": 1.566787823817346,
+    "residual_n": 4,
+    "sim_stable": true,
+    "steps": 3,
+    "accepted": 2
+  }
+}

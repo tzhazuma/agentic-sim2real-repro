@@ -1,0 +1,37 @@
+[
+  {
+    "iter": 0,
+    "stage": "init",
+    "residual_px": 4.474939645813432,
+    "accepted": null,
+    "note": "objects=1"
+  },
+  {
+    "iter": 1,
+    "stage": "camera",
+    "residual_px": 2.2214303977589998,
+    "accepted": true,
+    "note": "4.47 -> 2.22px (cen 0.43, size 3.58)"
+  },
+  {
+    "iter": 1,
+    "stage": "layout",
+    "residual_px": 2.2214303977589998,
+    "accepted": false,
+    "note": "2.22 -> 2.29px (cen 0.51, size 3.56)"
+  },
+  {
+    "iter": 2,
+    "stage": "camera",
+    "residual_px": 1.5048715188606225,
+    "accepted": true,
+    "note": "2.22 -> 1.50px (cen 0.57, size 1.86)"
+  },
+  {
+    "iter": 2,
+    "stage": "layout",
+    "residual_px": 1.5048715188606225,
+    "accepted": false,
+    "note": "1.50 -> 1.53px (cen 0.61, size 1.84)"
+  }
+]

@@ -1,0 +1,358 @@
+{
+  "clip": "bilibili_ultraarm_dualarm_sort",
+  "variant": "multi_clean",
+  "target": "red_block",
+  "goal": "green_block",
+  "protocol": "rt_1.0",
+  "t_think": 0.05,
+  "n": 4,
+  "target_sr": 0.5,
+  "gens": [
+    {
+      "gen": 0,
+      "difficulty": {
+        "amp": 0.09,
+        "period": 9.0,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.0628
+      },
+      "sr": 0.0,
+      "at": 0.0,
+      "failures": 4,
+      "reason": {
+        "timeout": 0,
+        "miss": 4,
+        "error": 0
+      },
+      "action": "ease: period 9.00->10.35s (frontier back-off)",
+      "next_difficulty": {
+        "amp": 0.08729999999999999,
+        "period": 10.35,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.053
+      }
+    },
+    {
+      "gen": 1,
+      "difficulty": {
+        "amp": 0.08729999999999999,
+        "period": 10.35,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.053
+      },
+      "sr": 0.0,
+      "at": 0.0,
+      "failures": 4,
+      "reason": {
+        "timeout": 0,
+        "miss": 4,
+        "error": 0
+      },
+      "action": "ease: period 10.35->11.90s (frontier back-off)",
+      "next_difficulty": {
+        "amp": 0.08468099999999999,
+        "period": 11.902499999999998,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.0447
+      }
+    },
+    {
+      "gen": 2,
+      "difficulty": {
+        "amp": 0.08468099999999999,
+        "period": 11.902499999999998,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.0447
+      },
+      "sr": 0.0,
+      "at": 0.0,
+      "failures": 4,
+      "reason": {
+        "timeout": 0,
+        "miss": 4,
+        "error": 0
+      },
+      "action": "ease: period 11.90->12.00s (frontier back-off)",
+      "next_difficulty": {
+        "amp": 0.08214057,
+        "period": 12.0,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.043
+      }
+    },
+    {
+      "gen": 3,
+      "difficulty": {
+        "amp": 0.08214057,
+        "period": 12.0,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.043
+      },
+      "sr": 0.75,
+      "at": 0.5587500000000004,
+      "failures": 1,
+      "reason": {
+        "timeout": 0,
+        "miss": 1,
+        "error": 0
+      },
+      "action": "escalate: period 12.00->10.20s, speed 0.043->0.052m/s",
+      "next_difficulty": {
+        "amp": 0.0846047871,
+        "period": 10.2,
+        "jitter": 0.0069,
+        "goal_speed_mps": 0.0521
+      }
+    }
+  ],
+  "hard_cases": [
+    {
+      "gen": 0,
+      "difficulty": {
+        "amp": 0.09,
+        "period": 9.0,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.0628
+      },
+      "episode": {
+        "protocol": "rt_1.0",
+        "t_think": 0.05,
+        "seed": 0,
+        "success": false,
+        "released": true,
+        "time": 20.0,
+        "at_score": 0.0,
+        "final_dist_mm": 36.04429186293694
+      }
+    },
+    {
+      "gen": 0,
+      "difficulty": {
+        "amp": 0.09,
+        "period": 9.0,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.0628
+      },
+      "episode": {
+        "protocol": "rt_1.0",
+        "t_think": 0.05,
+        "seed": 1,
+        "success": false,
+        "released": true,
+        "time": 20.0,
+        "at_score": 0.0,
+        "final_dist_mm": 31.844222835367685
+      }
+    },
+    {
+      "gen": 0,
+      "difficulty": {
+        "amp": 0.09,
+        "period": 9.0,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.0628
+      },
+      "episode": {
+        "protocol": "rt_1.0",
+        "t_think": 0.05,
+        "seed": 2,
+        "success": false,
+        "released": true,
+        "time": 20.0,
+        "at_score": 0.0,
+        "final_dist_mm": 36.25021779594111
+      }
+    },
+    {
+      "gen": 0,
+      "difficulty": {
+        "amp": 0.09,
+        "period": 9.0,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.0628
+      },
+      "episode": {
+        "protocol": "rt_1.0",
+        "t_think": 0.05,
+        "seed": 3,
+        "success": false,
+        "released": true,
+        "time": 20.0,
+        "at_score": 0.0,
+        "final_dist_mm": 36.62809293199954
+      }
+    },
+    {
+      "gen": 1,
+      "difficulty": {
+        "amp": 0.08729999999999999,
+        "period": 10.35,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.053
+      },
+      "episode": {
+        "protocol": "rt_1.0",
+        "t_think": 0.05,
+        "seed": 100,
+        "success": false,
+        "released": true,
+        "time": 20.0,
+        "at_score": 0.0,
+        "final_dist_mm": 33.31856680752958
+      }
+    },
+    {
+      "gen": 1,
+      "difficulty": {
+        "amp": 0.08729999999999999,
+        "period": 10.35,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.053
+      },
+      "episode": {
+        "protocol": "rt_1.0",
+        "t_think": 0.05,
+        "seed": 101,
+        "success": false,
+        "released": true,
+        "time": 20.0,
+        "at_score": 0.0,
+        "final_dist_mm": 32.99673037099296
+      }
+    },
+    {
+      "gen": 1,
+      "difficulty": {
+        "amp": 0.08729999999999999,
+        "period": 10.35,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.053
+      },
+      "episode": {
+        "protocol": "rt_1.0",
+        "t_think": 0.05,
+        "seed": 102,
+        "success": false,
+        "released": true,
+        "time": 20.0,
+        "at_score": 0.0,
+        "final_dist_mm": 33.51870968537725
+      }
+    },
+    {
+      "gen": 1,
+      "difficulty": {
+        "amp": 0.08729999999999999,
+        "period": 10.35,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.053
+      },
+      "episode": {
+        "protocol": "rt_1.0",
+        "t_think": 0.05,
+        "seed": 103,
+        "success": false,
+        "released": true,
+        "time": 20.0,
+        "at_score": 0.0,
+        "final_dist_mm": 33.206758850935394
+      }
+    },
+    {
+      "gen": 2,
+      "difficulty": {
+        "amp": 0.08468099999999999,
+        "period": 11.902499999999998,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.0447
+      },
+      "episode": {
+        "protocol": "rt_1.0",
+        "t_think": 0.05,
+        "seed": 200,
+        "success": false,
+        "released": true,
+        "time": 20.0,
+        "at_score": 0.0,
+        "final_dist_mm": 26.867363986510355
+      }
+    },
+    {
+      "gen": 2,
+      "difficulty": {
+        "amp": 0.08468099999999999,
+        "period": 11.902499999999998,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.0447
+      },
+      "episode": {
+        "protocol": "rt_1.0",
+        "t_think": 0.05,
+        "seed": 201,
+        "success": false,
+        "released": true,
+        "time": 20.0,
+        "at_score": 0.0,
+        "final_dist_mm": 26.77710384273968
+      }
+    },
+    {
+      "gen": 2,
+      "difficulty": {
+        "amp": 0.08468099999999999,
+        "period": 11.902499999999998,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.0447
+      },
+      "episode": {
+        "protocol": "rt_1.0",
+        "t_think": 0.05,
+        "seed": 202,
+        "success": false,
+        "released": true,
+        "time": 20.0,
+        "at_score": 0.0,
+        "final_dist_mm": 26.390908375904367
+      }
+    },
+    {
+      "gen": 2,
+      "difficulty": {
+        "amp": 0.08468099999999999,
+        "period": 11.902499999999998,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.0447
+      },
+      "episode": {
+        "protocol": "rt_1.0",
+        "t_think": 0.05,
+        "seed": 203,
+        "success": false,
+        "released": true,
+        "time": 20.0,
+        "at_score": 0.0,
+        "final_dist_mm": 27.566123008129157
+      }
+    },
+    {
+      "gen": 3,
+      "difficulty": {
+        "amp": 0.08214057,
+        "period": 12.0,
+        "jitter": 0.006,
+        "goal_speed_mps": 0.043
+      },
+      "episode": {
+        "protocol": "rt_1.0",
+        "t_think": 0.05,
+        "seed": 303,
+        "success": false,
+        "released": true,
+        "time": 20.0,
+        "at_score": 0.0,
+        "final_dist_mm": 26.573639710184075
+      }
+    }
+  ],
+  "elapsed_s": 25.230101585388184
+}

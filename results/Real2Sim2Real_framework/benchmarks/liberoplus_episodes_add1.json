@@ -1,0 +1,243 @@
+{
+  "config": {
+    "host": "127.0.0.1",
+    "port": 18092,
+    "policy": "scripted_oracle_pick_place (OSC_POSE delta, ground-truth object positions)",
+    "chunk_steps": 4,
+    "t_budget_sim_s": 20.0,
+    "n_episodes_per_condition": 4,
+    "seed_base": 0,
+    "protocols": [
+      "offline",
+      "rt_1.0"
+    ],
+    "think_seconds": [
+      0.1,
+      1.0
+    ],
+    "at_score_formula": "success * max(0, 1 - t_success / T_budget)"
+  },
+  "rows": [
+    {
+      "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_add_1.bddl",
+      "protocol": "offline",
+      "rate": 0.0,
+      "think_seconds": 0.1,
+      "n": 4,
+      "sr": 1.0,
+      "at_score": 0.635,
+      "mean_success_sim_time": 7.3,
+      "episodes": [
+        {
+          "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_add_1.bddl",
+          "seed": 0,
+          "protocol": "offline",
+          "think_seconds": 0.1,
+          "success": true,
+          "sim_time_success": 7.3,
+          "sim_time_end": 7.3,
+          "steps": 146,
+          "decisions": 37,
+          "t_budget": 20.0,
+          "at_score": 0.635
+        },
+        {
+          "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_add_1.bddl",
+          "seed": 1,
+          "protocol": "offline",
+          "think_seconds": 0.1,
+          "success": true,
+          "sim_time_success": 7.3,
+          "sim_time_end": 7.3,
+          "steps": 146,
+          "decisions": 37,
+          "t_budget": 20.0,
+          "at_score": 0.635
+        },
+        {
+          "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_add_1.bddl",
+          "seed": 2,
+          "protocol": "offline",
+          "think_seconds": 0.1,
+          "success": true,
+          "sim_time_success": 7.3,
+          "sim_time_end": 7.3,
+          "steps": 146,
+          "decisions": 37,
+          "t_budget": 20.0,
+          "at_score": 0.635
+        },
+        {
+          "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_add_1.bddl",
+          "seed": 3,
+          "protocol": "offline",
+          "think_seconds": 0.1,
+          "success": true,
+          "sim_time_success": 7.3,
+          "sim_time_end": 7.3,
+          "steps": 146,
+          "decisions": 37,
+          "t_budget": 20.0,
+          "at_score": 0.635
+        }
+      ]
+    },
+    {
+      "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_add_1.bddl",
+      "protocol": "rt_1.0",
+      "rate": 1.0,
+      "think_seconds": 0.1,
+      "n": 4,
+      "sr": 1.0,
+      "at_score": 0.4525,
+      "mean_success_sim_time": 10.95,
+      "episodes": [
+        {
+          "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_add_1.bddl",
+          "seed": 0,
+          "protocol": "rt_1.0",
+          "think_seconds": 0.1,
+          "success": true,
+          "sim_time_success": 10.95,
+          "sim_time_end": 10.95,
+          "steps": 145,
+          "decisions": 37,
+          "t_budget": 20.0,
+          "at_score": 0.4525
+        },
+        {
+          "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_add_1.bddl",
+          "seed": 1,
+          "protocol": "rt_1.0",
+          "think_seconds": 0.1,
+          "success": true,
+          "sim_time_success": 10.95,
+          "sim_time_end": 10.95,
+          "steps": 145,
+          "decisions": 37,
+          "t_budget": 20.0,
+          "at_score": 0.4525
+        },
+        {
+          "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_add_1.bddl",
+          "seed": 2,
+          "protocol": "rt_1.0",
+          "think_seconds": 0.1,
+          "success": true,
+          "sim_time_success": 10.95,
+          "sim_time_end": 10.95,
+          "steps": 145,
+          "decisions": 37,
+          "t_budget": 20.0,
+          "at_score": 0.4525
+        },
+        {
+          "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_add_1.bddl",
+          "seed": 3,
+          "protocol": "rt_1.0",
+          "think_seconds": 0.1,
+          "success": true,
+          "sim_time_success": 10.95,
+          "sim_time_end": 10.95,
+          "steps": 145,
+          "decisions": 37,
+          "t_budget": 20.0,
+          "at_score": 0.4525
+        }
+      ]
+    },
+    {
+      "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_add_1.bddl",
+      "protocol": "rt_1.0",
+      "rate": 1.0,
+      "think_seconds": 1.0,
+      "n": 4,
+      "sr": 0.0,
+      "at_score": 0.0,
+      "mean_success_sim_time": null,
+      "episodes": [
+        {
+          "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_add_1.bddl",
+          "seed": 0,
+          "protocol": "rt_1.0",
+          "think_seconds": 1.0,
+          "success": false,
+          "sim_time_success": null,
+          "sim_time_end": 20.2,
+          "steps": 64,
+          "decisions": 17,
+          "t_budget": 20.0,
+          "at_score": 0.0
+        },
+        {
+          "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_add_1.bddl",
+          "seed": 1,
+          "protocol": "rt_1.0",
+          "think_seconds": 1.0,
+          "success": false,
+          "sim_time_success": null,
+          "sim_time_end": 20.2,
+          "steps": 64,
+          "decisions": 17,
+          "t_budget": 20.0,
+          "at_score": 0.0
+        },
+        {
+          "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_add_1.bddl",
+          "seed": 2,
+          "protocol": "rt_1.0",
+          "think_seconds": 1.0,
+          "success": false,
+          "sim_time_success": null,
+          "sim_time_end": 20.2,
+          "steps": 64,
+          "decisions": 17,
+          "t_budget": 20.0,
+          "at_score": 0.0
+        },
+        {
+          "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_add_1.bddl",
+          "seed": 3,
+          "protocol": "rt_1.0",
+          "think_seconds": 1.0,
+          "success": false,
+          "sim_time_success": null,
+          "sim_time_end": 20.2,
+          "steps": 64,
+          "decisions": 17,
+          "t_budget": 20.0,
+          "at_score": 0.0
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "protocol": "offline",
+      "think_seconds": 0.1,
+      "n": 4,
+      "successes": 4,
+      "at_sum": 2.54,
+      "sr": 1.0,
+      "at_score": 0.635
+    },
+    {
+      "protocol": "rt_1.0",
+      "think_seconds": 0.1,
+      "n": 4,
+      "successes": 4,
+      "at_sum": 1.81,
+      "sr": 1.0,
+      "at_score": 0.4525
+    },
+    {
+      "protocol": "rt_1.0",
+      "think_seconds": 1.0,
+      "n": 4,
+      "successes": 0,
+      "at_sum": 0.0,
+      "sr": 0.0,
+      "at_score": 0.0
+    }
+  ]
+}

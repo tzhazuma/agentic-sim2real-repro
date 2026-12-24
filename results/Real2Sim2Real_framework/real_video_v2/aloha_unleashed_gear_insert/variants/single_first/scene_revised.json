@@ -1,0 +1,91 @@
+{
+  "objects": [
+    {
+      "name": "gear",
+      "kind": "cylinder",
+      "half": 0.04254044512376295,
+      "color": "obj_gear",
+      "xy": [
+        -0.00585194748412417,
+        -0.1439292172660016
+      ],
+      "z_rest": 0.04254044512376295,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.04254044512376295
+    },
+    {
+      "name": "socket",
+      "kind": "cylinder",
+      "half": 0.04251504296279885,
+      "color": "obj_socket",
+      "xy": [
+        -0.005860791229562309,
+        -0.14391956056583305
+      ],
+      "z_rest": 0.04251504296279885,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.04251504296279885
+    },
+    {
+      "name": "blue_part",
+      "kind": "cylinder",
+      "half": 0.048182101705135025,
+      "color": "obj_blue_part",
+      "xy": [
+        0.1498678171515392,
+        0.0023500652985489756
+      ],
+      "z_rest": 0.048182101705135025,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.048182101705135025
+    }
+  ],
+  "camera": {
+    "pos": [
+      0.0,
+      -0.55,
+      0.45
+    ],
+    "lookat": [
+      0.0,
+      0.05,
+      0.02
+    ],
+    "fovy": 45.0,
+    "width": 640,
+    "height": 360
+  },
+  "task": {
+    "kind": "pick_place",
+    "target": "gear",
+    "goal_region": "socket"
+  },
+  "meta": {
+    "source": "open_vocab",
+    "palette": {
+      "obj_gear": [
+        153,
+        159,
+        159
+      ],
+      "obj_socket": [
+        153,
+        159,
+        160
+      ],
+      "obj_blue_part": [
+        37,
+        56,
+        94
+      ],
+      "bg_table": [
+        219,
+        219,
+        224
+      ]
+    }
+  }
+}

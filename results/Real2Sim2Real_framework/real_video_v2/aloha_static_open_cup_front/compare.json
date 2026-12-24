@@ -1,0 +1,421 @@
+{
+  "clip": "aloha_static_open_cup_front",
+  "camera_stability": {
+    "camera_type": "fixed",
+    "median_cam_shift_px": 0.0,
+    "max_cam_shift_px": 6.082762530298219,
+    "median_bg_diff": 2.6584317684173584
+  },
+  "selected_clean": [
+    27,
+    4,
+    19,
+    15
+  ],
+  "random": [
+    0,
+    4,
+    19,
+    23
+  ],
+  "variants": {
+    "single_first": {
+      "variant": "single_first",
+      "frames_used": [
+        0
+      ],
+      "reference_image": "frame_0000.png",
+      "n_objects": 2,
+      "objects": [
+        "cup",
+        "marker"
+      ],
+      "requested_objects": [
+        "cup",
+        "marker"
+      ],
+      "missing_objects": [],
+      "task_roles": {
+        "target_requested": "marker",
+        "goal_requested": "cup",
+        "target_used": "marker",
+        "goal_used": "cup",
+        "fallback": false
+      },
+      "palette": {
+        "obj_cup": [
+          205,
+          208,
+          205
+        ],
+        "obj_marker": [
+          207,
+          209,
+          210
+        ],
+        "bg_table": [
+          219,
+          219,
+          224
+        ]
+      },
+      "initial": {
+        "combined_px": 130.6664968012274,
+        "centroid_px": 39.82923635943063,
+        "size_px": 181.67452088359354
+      },
+      "final": {
+        "combined_px": 38.070711312026624,
+        "centroid_px": 19.085896417447962,
+        "size_px": 37.969629789157324
+      },
+      "revise_steps": 9,
+      "revise_accepted": 7,
+      "stable_initial": true,
+      "stable_revised": true,
+      "camera_pos_initial": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "camera_pos_revised": [
+        -1.0935145835440003,
+        -2.0437472841725914,
+        1.5109369068219165
+      ],
+      "layout_xy": {
+        "cup": [
+          0.10571638689191824,
+          -0.018371878573694926
+        ],
+        "marker": [
+          -0.10806041300791816,
+          0.3600684558355153
+        ]
+      },
+      "half_m": {
+        "cup": 0.021517684768895047,
+        "marker": 0.020613550885009706
+      },
+      "cross_frame": {
+        "px_std": {
+          "cup": 125.221346006777,
+          "marker": 95.72621710819188
+        },
+        "px_std_mean": 110.47378155748444,
+        "xy_spread_mm": {
+          "cup": 708.3014499303814,
+          "marker": 662.5707583342028
+        },
+        "xy_spread_mm_mean": 685.436104132292,
+        "clean_frames": [
+          27,
+          4,
+          19,
+          15
+        ]
+      }
+    },
+    "single_clean": {
+      "variant": "single_clean",
+      "frames_used": [
+        27
+      ],
+      "reference_image": "frame_0027.png",
+      "n_objects": 2,
+      "objects": [
+        "cup",
+        "marker"
+      ],
+      "requested_objects": [
+        "cup",
+        "marker"
+      ],
+      "missing_objects": [],
+      "task_roles": {
+        "target_requested": "marker",
+        "goal_requested": "cup",
+        "target_used": "marker",
+        "goal_used": "cup",
+        "fallback": false
+      },
+      "palette": {
+        "obj_cup": [
+          138,
+          140,
+          142
+        ],
+        "obj_marker": [
+          127,
+          127,
+          128
+        ],
+        "bg_table": [
+          219,
+          219,
+          224
+        ]
+      },
+      "initial": {
+        "combined_px": 159.14535226509815,
+        "centroid_px": 86.3116063030404,
+        "size_px": 145.6674919241155
+      },
+      "final": {
+        "combined_px": 159.14535226509815,
+        "centroid_px": 86.3116063030404,
+        "size_px": 145.6674919241155
+      },
+      "revise_steps": 9,
+      "revise_accepted": 0,
+      "stable_initial": true,
+      "stable_revised": true,
+      "camera_pos_initial": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "camera_pos_revised": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "layout_xy": {
+        "cup": [
+          0.0032535543087645223,
+          0.09390466665705843
+        ],
+        "marker": [
+          0.19883569170162715,
+          0.11112515914660559
+        ]
+      },
+      "half_m": {
+        "cup": 0.027377092396216166,
+        "marker": 0.11250426269933095
+      },
+      "cross_frame": {
+        "px_std": {
+          "cup": 125.221346006777,
+          "marker": 95.72621710819188
+        },
+        "px_std_mean": 110.47378155748444,
+        "xy_spread_mm": {
+          "cup": 171.1030908969816,
+          "marker": 110.56788916803409
+        },
+        "xy_spread_mm_mean": 140.83549003250783,
+        "clean_frames": [
+          27,
+          4,
+          19,
+          15
+        ]
+      }
+    },
+    "multi_clean": {
+      "variant": "multi_clean",
+      "frames_used": [
+        27,
+        4,
+        19,
+        15
+      ],
+      "reference_image": "frame_0027.png",
+      "n_objects": 2,
+      "objects": [
+        "cup",
+        "marker"
+      ],
+      "requested_objects": [
+        "cup",
+        "marker"
+      ],
+      "missing_objects": [],
+      "task_roles": {
+        "target_requested": "marker",
+        "goal_requested": "cup",
+        "target_used": "marker",
+        "goal_used": "cup",
+        "fallback": false
+      },
+      "palette": {
+        "obj_cup": [
+          153,
+          155,
+          155
+        ],
+        "obj_marker": [
+          126,
+          127,
+          127
+        ],
+        "bg_table": [
+          219,
+          219,
+          224
+        ]
+      },
+      "initial": {
+        "combined_px": 140.9075253907929,
+        "centroid_px": 75.16814677310126,
+        "size_px": 131.47875723538326
+      },
+      "final": {
+        "combined_px": 68.72764250966573,
+        "centroid_px": 39.44532446978014,
+        "size_px": 58.564636079771184
+      },
+      "revise_steps": 9,
+      "revise_accepted": 2,
+      "stable_initial": true,
+      "stable_revised": true,
+      "camera_pos_initial": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "camera_pos_revised": [
+        -0.5642172540994292,
+        -0.4849103567939019,
+        0.3775313014711529
+      ],
+      "layout_xy": {
+        "cup": [
+          0.026696000703687175,
+          0.09582805665059102
+        ],
+        "marker": [
+          0.19801283124331173,
+          -0.024052883748253318
+        ]
+      },
+      "half_m": {
+        "cup": 0.028579337984517984,
+        "marker": 0.10239951441861171
+      },
+      "cross_frame": {
+        "px_std": {
+          "cup": 125.221346006777,
+          "marker": 95.72621710819188
+        },
+        "px_std_mean": 110.47378155748444,
+        "xy_spread_mm": {
+          "cup": 182.77106176466177,
+          "marker": 129.71119770539883
+        },
+        "xy_spread_mm_mean": 156.2411297350303,
+        "clean_frames": [
+          27,
+          4,
+          19,
+          15
+        ]
+      }
+    },
+    "multi_random": {
+      "variant": "multi_random",
+      "frames_used": [
+        0,
+        4,
+        19,
+        23
+      ],
+      "reference_image": "frame_0000.png",
+      "n_objects": 2,
+      "objects": [
+        "cup",
+        "marker"
+      ],
+      "requested_objects": [
+        "cup",
+        "marker"
+      ],
+      "missing_objects": [],
+      "task_roles": {
+        "target_requested": "marker",
+        "goal_requested": "cup",
+        "target_used": "marker",
+        "goal_used": "cup",
+        "fallback": false
+      },
+      "palette": {
+        "obj_cup": [
+          193,
+          194,
+          193
+        ],
+        "obj_marker": [
+          149,
+          150,
+          150
+        ],
+        "bg_table": [
+          219,
+          219,
+          224
+        ]
+      },
+      "initial": {
+        "combined_px": 158.58044093946768,
+        "centroid_px": 72.52774835229212,
+        "size_px": 172.1053851743511
+      },
+      "final": {
+        "combined_px": 89.23918319910622,
+        "centroid_px": 41.19398757194871,
+        "size_px": 96.09039125431502
+      },
+      "revise_steps": 9,
+      "revise_accepted": 4,
+      "stable_initial": true,
+      "stable_revised": true,
+      "camera_pos_initial": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "camera_pos_revised": [
+        -0.4496309938462346,
+        -1.185815201262699,
+        1.2090061211834247
+      ],
+      "layout_xy": {
+        "cup": [
+          -0.017367081026936647,
+          0.5729704041706565
+        ],
+        "marker": [
+          0.08670382639445878,
+          -0.03966950662298715
+        ]
+      },
+      "half_m": {
+        "cup": 0.025403521346758134,
+        "marker": 0.10239951441861171
+      },
+      "cross_frame": {
+        "px_std": {
+          "cup": 125.221346006777,
+          "marker": 95.72621710819188
+        },
+        "px_std_mean": 110.47378155748444,
+        "xy_spread_mm": {
+          "cup": 390.77818167608945,
+          "marker": 294.8323116332974
+        },
+        "xy_spread_mm_mean": 342.8052466546934,
+        "clean_frames": [
+          27,
+          4,
+          19,
+          15
+        ]
+      }
+    }
+  },
+  "raw_px_spread_clean": {
+    "cup": 125.221346006777,
+    "marker": 95.72621710819188
+  }
+}

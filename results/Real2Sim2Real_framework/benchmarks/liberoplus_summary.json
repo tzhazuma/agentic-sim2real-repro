@@ -1,0 +1,308 @@
+{
+  "benchmark": "LIBERO-Plus (github.com/sylvestf/LIBERO-plus)",
+  "server_149": {
+    "repo": "/data/tangzh/LIBERO-plus-main",
+    "venv": "/data/tangzh/liberoplus_venv (Python 3.11.18)",
+    "assets": "/data/tangzh/LIBERO-plus-main/libero/libero/assets (9.5 GB, from HF Sylvest/LIBERO-plus assets.zip 6,395,849,578 bytes)",
+    "libero_config": "/data/tangzh/r2s2r_bench/liberoplus_cfg/config.yaml (LIBERO_CONFIG_PATH)",
+    "libs": {
+      "robosuite": "1.4.1",
+      "mujoco": "3.2.7",
+      "bddl": "3.6.0",
+      "numpy": "1.26.4",
+      "gym": "0.26.2",
+      "opencv-python": "4.11.0.86",
+      "torch": "not installed (pickle init loader used)"
+    },
+    "server_script": "/data/tangzh/r2s2r_bench/real2sim2real/server/bench_liberoplus_sim_server.py (local copy: repro/agentic-sim2real-repro/real2sim2real/server/bench_liberoplus_sim_server.py)",
+    "results_dir": "/data/tangzh/r2s2r_bench/results_liberoplus",
+    "servers_stopped": true
+  },
+  "policy": "scripted_oracle_pick_place (unchanged benchmarks.py; picks BDDL goal predicate object)",
+  "protocol_config": {
+    "protocols": [
+      "offline",
+      "rt_1.0"
+    ],
+    "think_seconds": [
+      0.1,
+      1.0
+    ],
+    "n_episodes_per_condition": 4,
+    "seed_base": 0,
+    "t_budget_sim_s": 20.0,
+    "chunk_steps": 4,
+    "control_dt": 0.05
+  },
+  "at_score_formula": "success * max(0, 1 - t_success / T_budget)",
+  "perturbation_dimensions_task_classification": {
+    "source": "libero/libero/benchmark/task_classification.json",
+    "suites": {
+      "libero_spatial": 2402,
+      "libero_object": 2518,
+      "libero_goal": 2591,
+      "libero_10": 2519,
+      "total": 10030
+    },
+    "dimensions": [
+      {
+        "name": "Background Textures",
+        "total": 1076,
+        "by_suite": {
+          "libero_spatial": 258,
+          "libero_object": 248,
+          "libero_goal": 281,
+          "libero_10": 289
+        },
+        "suffix": "_table_N"
+      },
+      {
+        "name": "Robot Initial States",
+        "total": 1550,
+        "by_suite": {
+          "libero_spatial": 350,
+          "libero_object": 398,
+          "libero_goal": 409,
+          "libero_10": 393
+        },
+        "suffix": "_view_..._initstate_N"
+      },
+      {
+        "name": "Camera Viewpoints",
+        "total": 1599,
+        "by_suite": {
+          "libero_spatial": 376,
+          "libero_object": 396,
+          "libero_goal": 408,
+          "libero_10": 419
+        },
+        "suffix": "_view_<h>_<v>_<scale>_<rot>_<vert>_initstate_N"
+      },
+      {
+        "name": "Language Instructions",
+        "total": 1537,
+        "by_suite": {
+          "libero_spatial": 390,
+          "libero_object": 354,
+          "libero_goal": 410,
+          "libero_10": 383
+        },
+        "suffix": "_language_N"
+      },
+      {
+        "name": "Sensor Noise",
+        "total": 1601,
+        "by_suite": {
+          "libero_spatial": 351,
+          "libero_object": 422,
+          "libero_goal": 379,
+          "libero_10": 449
+        },
+        "suffix": "..._noise_N"
+      },
+      {
+        "name": "Objects Layout",
+        "total": 1525,
+        "by_suite": {
+          "libero_spatial": 385,
+          "libero_object": 403,
+          "libero_goal": 425,
+          "libero_10": 312
+        },
+        "suffix": "_add_N"
+      },
+      {
+        "name": "Light Conditions",
+        "total": 1142,
+        "by_suite": {
+          "libero_spatial": 292,
+          "libero_object": 297,
+          "libero_goal": 279,
+          "libero_10": 274
+        },
+        "suffix": "_light_N"
+      }
+    ],
+    "composite_bddl_names": [
+      "_level1..5_sample1..4",
+      "_tb_N (combined table+background textures)"
+    ]
+  },
+  "results_per_task": {
+    "baseline": {
+      "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+      "perturbation": "baseline (no perturbation)",
+      "conditions": [
+        {
+          "protocol": "offline",
+          "think_seconds": 0.1,
+          "n": 4,
+          "successes": 4,
+          "at_sum": 2.5300000000000002,
+          "sr": 1.0,
+          "at_score": 0.6325000000000001
+        },
+        {
+          "protocol": "rt_1.0",
+          "think_seconds": 0.1,
+          "n": 4,
+          "successes": 4,
+          "at_sum": 1.795,
+          "sr": 1.0,
+          "at_score": 0.44875
+        },
+        {
+          "protocol": "rt_1.0",
+          "think_seconds": 1.0,
+          "n": 4,
+          "successes": 0,
+          "at_sum": 0.0,
+          "sr": 0.0,
+          "at_score": 0.0
+        }
+      ]
+    },
+    "add1": {
+      "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_add_1.bddl",
+      "perturbation": "Objects Layout (_add_1)",
+      "conditions": [
+        {
+          "protocol": "offline",
+          "think_seconds": 0.1,
+          "n": 4,
+          "successes": 4,
+          "at_sum": 2.54,
+          "sr": 1.0,
+          "at_score": 0.635
+        },
+        {
+          "protocol": "rt_1.0",
+          "think_seconds": 0.1,
+          "n": 4,
+          "successes": 4,
+          "at_sum": 1.81,
+          "sr": 1.0,
+          "at_score": 0.4525
+        },
+        {
+          "protocol": "rt_1.0",
+          "think_seconds": 1.0,
+          "n": 4,
+          "successes": 0,
+          "at_sum": 0.0,
+          "sr": 0.0,
+          "at_score": 0.0
+        }
+      ]
+    },
+    "light1": {
+      "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_light_1.bddl",
+      "perturbation": "Light Conditions (_light_1)",
+      "conditions": [
+        {
+          "protocol": "offline",
+          "think_seconds": 0.1,
+          "n": 4,
+          "successes": 4,
+          "at_sum": 2.5300000000000002,
+          "sr": 1.0,
+          "at_score": 0.6325000000000001
+        },
+        {
+          "protocol": "rt_1.0",
+          "think_seconds": 0.1,
+          "n": 4,
+          "successes": 4,
+          "at_sum": 1.795,
+          "sr": 1.0,
+          "at_score": 0.44875
+        },
+        {
+          "protocol": "rt_1.0",
+          "think_seconds": 1.0,
+          "n": 4,
+          "successes": 0,
+          "at_sum": 0.0,
+          "sr": 0.0,
+          "at_score": 0.0
+        }
+      ]
+    }
+  },
+  "results_aggregate_3_tasks": [
+    {
+      "protocol": "offline",
+      "think_seconds": 0.1,
+      "n": 12,
+      "sr": 1.0,
+      "at_score": 0.6333333333333334,
+      "mean_success_sim_time": 7.333333333333333
+    },
+    {
+      "protocol": "rt_1.0",
+      "think_seconds": 0.1,
+      "n": 12,
+      "sr": 1.0,
+      "at_score": 0.45,
+      "mean_success_sim_time": 11.0
+    },
+    {
+      "protocol": "rt_1.0",
+      "think_seconds": 1.0,
+      "n": 12,
+      "sr": 0.0,
+      "at_score": 0.0,
+      "mean_success_sim_time": null
+    }
+  ],
+  "comparison_libero_pro_same_policy": {
+    "task": "libero_object_swap/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+    "offline": {
+      "sr": 1.0,
+      "at_score": 0.682,
+      "mean_success_sim_time": 6.35
+    },
+    "rt_1.0_think0.1": {
+      "sr": 1.0,
+      "at_score": 0.525,
+      "mean_success_sim_time": 9.5
+    },
+    "rt_1.0_think1.0": {
+      "sr": 0.0,
+      "at_score": 0.0,
+      "mean_success_sim_time": null
+    }
+  },
+  "offline_smoke_extra_tasks": {
+    "note": "single seed=0 offline episode each, all SR=1.0 t*=7.3s",
+    "verified": [
+      "baseline",
+      "light_1",
+      "table_1",
+      "add_1",
+      "language_1"
+    ],
+    "failed": {
+      "view_0_0_100_0_0_initstate_1": "HTTP 500: bddl not found (virtual _view_/initstate names have no .bddl file; env_wrapper parses them from the path string)",
+      "view_0_0_100_2_4_initstate_0": "same"
+    }
+  },
+  "artifacts_local": {
+    "report": "LIBEROPLUS_RESULTS.md",
+    "episodes": [
+      "liberoplus_episodes_baseline.json",
+      "liberoplus_episodes_add1.json",
+      "liberoplus_episodes_light1.json"
+    ],
+    "summaries": [
+      "liberoplus_summary_baseline.json",
+      "liberoplus_summary_add1.json",
+      "liberoplus_summary_light1.json"
+    ],
+    "frames": [
+      "liberoplus_initial_baseline.png",
+      "liberoplus_initial_add1.png",
+      "liberoplus_initial_light1.png"
+    ]
+  }
+}

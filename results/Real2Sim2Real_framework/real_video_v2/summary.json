@@ -1,0 +1,593 @@
+{
+  "comparison": [
+    {
+      "clip": "aloha_static_open_cup_front",
+      "camera_type": "fixed",
+      "variant": "single_first",
+      "n_objects": 2,
+      "init_combined_px": 130.6664968012274,
+      "final_combined_px": 38.070711312026624,
+      "final_centroid_px": 19.085896417447962,
+      "final_size_px": 37.969629789157324,
+      "xy_spread_mm_mean": 685.436104132292
+    },
+    {
+      "clip": "aloha_static_open_cup_front",
+      "camera_type": "fixed",
+      "variant": "single_clean",
+      "n_objects": 2,
+      "init_combined_px": 159.14535226509815,
+      "final_combined_px": 159.14535226509815,
+      "final_centroid_px": 86.3116063030404,
+      "final_size_px": 145.6674919241155,
+      "xy_spread_mm_mean": 140.83549003250783
+    },
+    {
+      "clip": "aloha_static_open_cup_front",
+      "camera_type": "fixed",
+      "variant": "multi_clean",
+      "n_objects": 2,
+      "init_combined_px": 140.9075253907929,
+      "final_combined_px": 68.72764250966573,
+      "final_centroid_px": 39.44532446978014,
+      "final_size_px": 58.564636079771184,
+      "xy_spread_mm_mean": 156.2411297350303
+    },
+    {
+      "clip": "aloha_static_open_cup_front",
+      "camera_type": "fixed",
+      "variant": "multi_random",
+      "n_objects": 2,
+      "init_combined_px": 158.58044093946768,
+      "final_combined_px": 89.23918319910622,
+      "final_centroid_px": 41.19398757194871,
+      "final_size_px": 96.09039125431502,
+      "xy_spread_mm_mean": 342.8052466546934
+    },
+    {
+      "clip": "aloha_static_prep_tape_front",
+      "camera_type": "fixed",
+      "variant": "single_first",
+      "n_objects": 1,
+      "init_combined_px": 12.597210000153668,
+      "final_combined_px": 2.518304636852862,
+      "final_centroid_px": 2.4089718361481487,
+      "final_size_px": 0.2186656014094268,
+      "xy_spread_mm_mean": 4.663538312392131
+    },
+    {
+      "clip": "aloha_static_prep_tape_front",
+      "camera_type": "fixed",
+      "variant": "single_clean",
+      "n_objects": 1,
+      "init_combined_px": 12.14392778306614,
+      "final_combined_px": 2.347208144484054,
+      "final_centroid_px": 2.308971523408158,
+      "final_size_px": 0.07647324215179196,
+      "xy_spread_mm_mean": 4.66335993289875
+    },
+    {
+      "clip": "aloha_static_prep_tape_front",
+      "camera_type": "fixed",
+      "variant": "multi_clean",
+      "n_objects": 1,
+      "init_combined_px": 12.106311345498366,
+      "final_combined_px": 2.3257975836078275,
+      "final_centroid_px": 2.2949217872473655,
+      "final_size_px": 0.06175159272092401,
+      "xy_spread_mm_mean": 4.667020446321295
+    },
+    {
+      "clip": "aloha_static_prep_tape_front",
+      "camera_type": "fixed",
+      "variant": "multi_random",
+      "n_objects": 1,
+      "init_combined_px": 12.713940282581447,
+      "final_combined_px": 2.4769243998139565,
+      "final_centroid_px": 2.430855994324208,
+      "final_size_px": 0.09213681097949689,
+      "xy_spread_mm_mean": 4.674752808891047
+    },
+    {
+      "clip": "aloha_unleashed_gear_insert",
+      "camera_type": "handheld-ish",
+      "variant": "single_first",
+      "n_objects": 3,
+      "init_combined_px": 25.715988745998015,
+      "final_combined_px": 25.715988745998015,
+      "final_centroid_px": 16.375501519719894,
+      "final_size_px": 18.680974452556242,
+      "xy_spread_mm_mean": 35.85494895284905
+    },
+    {
+      "clip": "aloha_unleashed_gear_insert",
+      "camera_type": "handheld-ish",
+      "variant": "single_clean",
+      "n_objects": 3,
+      "init_combined_px": 7.588084513052268,
+      "final_combined_px": 6.027073730001502,
+      "final_centroid_px": 1.1464649535418003,
+      "final_size_px": 9.761217552919403,
+      "xy_spread_mm_mean": 37.282721679980426
+    },
+    {
+      "clip": "aloha_unleashed_gear_insert",
+      "camera_type": "handheld-ish",
+      "variant": "multi_clean",
+      "n_objects": 3,
+      "init_combined_px": 10.907094658458346,
+      "final_combined_px": 10.63843925244114,
+      "final_centroid_px": 1.2407747059548804,
+      "final_size_px": 18.79532909297252,
+      "xy_spread_mm_mean": 34.54341107876899
+    },
+    {
+      "clip": "aloha_unleashed_gear_insert",
+      "camera_type": "handheld-ish",
+      "variant": "multi_random",
+      "n_objects": 3,
+      "init_combined_px": 10.211192537515089,
+      "final_combined_px": 6.2420883636423214,
+      "final_centroid_px": 2.9367228248834203,
+      "final_size_px": 6.610731077517802,
+      "xy_spread_mm_mean": 38.58304268415287
+    },
+    {
+      "clip": "aloha_unleashed_kitchen_stack",
+      "camera_type": "handheld-ish",
+      "variant": "single_first",
+      "n_objects": 2,
+      "init_combined_px": 5.185492532463879,
+      "final_combined_px": 1.948501087072069,
+      "final_centroid_px": 1.460136565275259,
+      "final_size_px": 0.97672904359362,
+      "xy_spread_mm_mean": 61.346608012723934
+    },
+    {
+      "clip": "aloha_unleashed_kitchen_stack",
+      "camera_type": "handheld-ish",
+      "variant": "single_clean",
+      "n_objects": 2,
+      "init_combined_px": 4.547823170211392,
+      "final_combined_px": 2.8006476901363664,
+      "final_centroid_px": 1.3443591770491734,
+      "final_size_px": 2.912577026174386,
+      "xy_spread_mm_mean": 58.642721502351876
+    },
+    {
+      "clip": "aloha_unleashed_kitchen_stack",
+      "camera_type": "handheld-ish",
+      "variant": "multi_clean",
+      "n_objects": 2,
+      "init_combined_px": 4.199501256159959,
+      "final_combined_px": 2.0249153181457373,
+      "final_centroid_px": 1.201770108660517,
+      "final_size_px": 1.646290418970441,
+      "xy_spread_mm_mean": 59.96518447800622
+    },
+    {
+      "clip": "aloha_unleashed_kitchen_stack",
+      "camera_type": "handheld-ish",
+      "variant": "multi_random",
+      "n_objects": 2,
+      "init_combined_px": 4.431171894771256,
+      "final_combined_px": 1.944489975884642,
+      "final_centroid_px": 0.9589240658997019,
+      "final_size_px": 1.9711318199698802,
+      "xy_spread_mm_mean": 60.44123255202586
+    },
+    {
+      "clip": "mobile_aloha_cook_shrimp",
+      "camera_type": "mobile/panning",
+      "variant": "single_first",
+      "n_objects": 3,
+      "init_combined_px": 8.566565521046847,
+      "final_combined_px": 8.566565521046847,
+      "final_centroid_px": 3.407608945340307,
+      "final_size_px": 10.31791315141308,
+      "xy_spread_mm_mean": 51.03256868233181
+    },
+    {
+      "clip": "mobile_aloha_cook_shrimp",
+      "camera_type": "mobile/panning",
+      "variant": "single_clean",
+      "n_objects": 3,
+      "init_combined_px": 8.081943276973854,
+      "final_combined_px": 3.4269846209981893,
+      "final_centroid_px": 2.450323450778268,
+      "final_size_px": 1.9533223404398423,
+      "xy_spread_mm_mean": 49.72705433009754
+    },
+    {
+      "clip": "mobile_aloha_cook_shrimp",
+      "camera_type": "mobile/panning",
+      "variant": "multi_clean",
+      "n_objects": 3,
+      "init_combined_px": 9.121308634632742,
+      "final_combined_px": 3.7688050557155695,
+      "final_centroid_px": 2.587303213389234,
+      "final_size_px": 2.36300368465267,
+      "xy_spread_mm_mean": 50.698689994510005
+    },
+    {
+      "clip": "mobile_aloha_cook_shrimp",
+      "camera_type": "mobile/panning",
+      "variant": "multi_random",
+      "n_objects": 3,
+      "init_combined_px": 7.74171865492073,
+      "final_combined_px": 3.229704564807756,
+      "final_centroid_px": 2.582398985930068,
+      "final_size_px": 1.2946111577553765,
+      "xy_spread_mm_mean": 48.60743103304386
+    }
+  ],
+  "expansion": [
+    {
+      "clip": "aloha_static_open_cup_front",
+      "requested": 12,
+      "generated": 12,
+      "attempts": 12,
+      "rejected_structural": 0,
+      "valid_rate": 1.0,
+      "anchor_mean": 1.0,
+      "anchor_min": 1.0,
+      "sigma": 0.04,
+      "camera_jitter": false
+    },
+    {
+      "clip": "aloha_unleashed_gear_insert",
+      "requested": 12,
+      "generated": 12,
+      "attempts": 12,
+      "rejected_structural": 0,
+      "valid_rate": 1.0,
+      "anchor_mean": 1.0,
+      "anchor_min": 1.0,
+      "sigma": 0.04,
+      "camera_jitter": false
+    },
+    {
+      "clip": "aloha_unleashed_kitchen_stack",
+      "requested": 12,
+      "generated": 12,
+      "attempts": 14,
+      "rejected_structural": 2,
+      "valid_rate": 0.8571428571428571,
+      "anchor_mean": 1.0,
+      "anchor_min": 1.0,
+      "sigma": 0.04,
+      "camera_jitter": false
+    },
+    {
+      "clip": "mobile_aloha_cook_shrimp",
+      "requested": 12,
+      "generated": 12,
+      "attempts": 12,
+      "rejected_structural": 0,
+      "valid_rate": 1.0,
+      "anchor_mean": 0.8055555555555555,
+      "anchor_min": 0.6666666666666666,
+      "sigma": 0.04,
+      "camera_jitter": false
+    }
+  ],
+  "latency": [
+    {
+      "clip": "aloha_static_open_cup_front",
+      "target": "marker",
+      "goal": "cup",
+      "protocol": "offline",
+      "t_think": 0.05,
+      "n": 4,
+      "success_rate": 0.0,
+      "at_score": 0.0,
+      "mean_time_s": 20.0
+    },
+    {
+      "clip": "aloha_static_open_cup_front",
+      "target": "marker",
+      "goal": "cup",
+      "protocol": "offline",
+      "t_think": 0.3,
+      "n": 4,
+      "success_rate": 0.0,
+      "at_score": 0.0,
+      "mean_time_s": 20.0
+    },
+    {
+      "clip": "aloha_static_open_cup_front",
+      "target": "marker",
+      "goal": "cup",
+      "protocol": "offline",
+      "t_think": 0.9,
+      "n": 4,
+      "success_rate": 0.0,
+      "at_score": 0.0,
+      "mean_time_s": 20.0
+    },
+    {
+      "clip": "aloha_static_open_cup_front",
+      "target": "marker",
+      "goal": "cup",
+      "protocol": "rt_1.0",
+      "t_think": 0.05,
+      "n": 4,
+      "success_rate": 0.0,
+      "at_score": 0.0,
+      "mean_time_s": 20.0
+    },
+    {
+      "clip": "aloha_static_open_cup_front",
+      "target": "marker",
+      "goal": "cup",
+      "protocol": "rt_1.0",
+      "t_think": 0.3,
+      "n": 4,
+      "success_rate": 0.0,
+      "at_score": 0.0,
+      "mean_time_s": 20.0
+    },
+    {
+      "clip": "aloha_static_open_cup_front",
+      "target": "marker",
+      "goal": "cup",
+      "protocol": "rt_1.0",
+      "t_think": 0.9,
+      "n": 4,
+      "success_rate": 0.0,
+      "at_score": 0.0,
+      "mean_time_s": 20.0
+    },
+    {
+      "clip": "aloha_unleashed_gear_insert",
+      "target": "gear",
+      "goal": "socket",
+      "protocol": "offline",
+      "t_think": 0.05,
+      "n": 4,
+      "success_rate": 0.5,
+      "at_score": 0.43250000000000005,
+      "mean_time_s": 11.35
+    },
+    {
+      "clip": "aloha_unleashed_gear_insert",
+      "target": "gear",
+      "goal": "socket",
+      "protocol": "offline",
+      "t_think": 0.3,
+      "n": 4,
+      "success_rate": 0.5,
+      "at_score": 0.43250000000000005,
+      "mean_time_s": 11.35
+    },
+    {
+      "clip": "aloha_unleashed_gear_insert",
+      "target": "gear",
+      "goal": "socket",
+      "protocol": "offline",
+      "t_think": 0.9,
+      "n": 4,
+      "success_rate": 0.5,
+      "at_score": 0.43250000000000005,
+      "mean_time_s": 11.35
+    },
+    {
+      "clip": "aloha_unleashed_gear_insert",
+      "target": "gear",
+      "goal": "socket",
+      "protocol": "rt_1.0",
+      "t_think": 0.05,
+      "n": 4,
+      "success_rate": 0.75,
+      "at_score": 0.5712500000000004,
+      "mean_time_s": 8.574999999999992
+    },
+    {
+      "clip": "aloha_unleashed_gear_insert",
+      "target": "gear",
+      "goal": "socket",
+      "protocol": "rt_1.0",
+      "t_think": 0.3,
+      "n": 4,
+      "success_rate": 0.0,
+      "at_score": 0.0,
+      "mean_time_s": 20.0
+    },
+    {
+      "clip": "aloha_unleashed_gear_insert",
+      "target": "gear",
+      "goal": "socket",
+      "protocol": "rt_1.0",
+      "t_think": 0.9,
+      "n": 4,
+      "success_rate": 0.0,
+      "at_score": 0.0,
+      "mean_time_s": 20.0
+    },
+    {
+      "clip": "aloha_unleashed_kitchen_stack",
+      "target": "cup",
+      "goal": "bowl",
+      "protocol": "offline",
+      "t_think": 0.05,
+      "n": 4,
+      "success_rate": 1.0,
+      "at_score": 0.88375,
+      "mean_time_s": 2.3249999999999997
+    },
+    {
+      "clip": "aloha_unleashed_kitchen_stack",
+      "target": "cup",
+      "goal": "bowl",
+      "protocol": "offline",
+      "t_think": 0.3,
+      "n": 4,
+      "success_rate": 1.0,
+      "at_score": 0.88375,
+      "mean_time_s": 2.3249999999999997
+    },
+    {
+      "clip": "aloha_unleashed_kitchen_stack",
+      "target": "cup",
+      "goal": "bowl",
+      "protocol": "offline",
+      "t_think": 0.9,
+      "n": 4,
+      "success_rate": 1.0,
+      "at_score": 0.88375,
+      "mean_time_s": 2.3249999999999997
+    },
+    {
+      "clip": "aloha_unleashed_kitchen_stack",
+      "target": "cup",
+      "goal": "bowl",
+      "protocol": "rt_1.0",
+      "t_think": 0.05,
+      "n": 4,
+      "success_rate": 1.0,
+      "at_score": 0.7387500000000006,
+      "mean_time_s": 5.224999999999989
+    },
+    {
+      "clip": "aloha_unleashed_kitchen_stack",
+      "target": "cup",
+      "goal": "bowl",
+      "protocol": "rt_1.0",
+      "t_think": 0.3,
+      "n": 4,
+      "success_rate": 0.0,
+      "at_score": 0.0,
+      "mean_time_s": 20.0
+    },
+    {
+      "clip": "aloha_unleashed_kitchen_stack",
+      "target": "cup",
+      "goal": "bowl",
+      "protocol": "rt_1.0",
+      "t_think": 0.9,
+      "n": 4,
+      "success_rate": 0.0,
+      "at_score": 0.0,
+      "mean_time_s": 20.0
+    },
+    {
+      "clip": "mobile_aloha_cook_shrimp",
+      "target": "plate",
+      "goal": "pan",
+      "protocol": "offline",
+      "t_think": 0.05,
+      "n": 4,
+      "success_rate": 1.0,
+      "at_score": 0.896875,
+      "mean_time_s": 2.062500000000001
+    },
+    {
+      "clip": "mobile_aloha_cook_shrimp",
+      "target": "plate",
+      "goal": "pan",
+      "protocol": "offline",
+      "t_think": 0.3,
+      "n": 4,
+      "success_rate": 1.0,
+      "at_score": 0.896875,
+      "mean_time_s": 2.062500000000001
+    },
+    {
+      "clip": "mobile_aloha_cook_shrimp",
+      "target": "plate",
+      "goal": "pan",
+      "protocol": "offline",
+      "t_think": 0.9,
+      "n": 4,
+      "success_rate": 1.0,
+      "at_score": 0.896875,
+      "mean_time_s": 2.062500000000001
+    },
+    {
+      "clip": "mobile_aloha_cook_shrimp",
+      "target": "plate",
+      "goal": "pan",
+      "protocol": "rt_1.0",
+      "t_think": 0.05,
+      "n": 4,
+      "success_rate": 1.0,
+      "at_score": 0.7650000000000005,
+      "mean_time_s": 4.699999999999991
+    },
+    {
+      "clip": "mobile_aloha_cook_shrimp",
+      "target": "plate",
+      "goal": "pan",
+      "protocol": "rt_1.0",
+      "t_think": 0.3,
+      "n": 4,
+      "success_rate": 0.0,
+      "at_score": 0.0,
+      "mean_time_s": 20.0
+    },
+    {
+      "clip": "mobile_aloha_cook_shrimp",
+      "target": "plate",
+      "goal": "pan",
+      "protocol": "rt_1.0",
+      "t_think": 0.9,
+      "n": 4,
+      "success_rate": 0.0,
+      "at_score": 0.0,
+      "mean_time_s": 20.0
+    }
+  ],
+  "rsi": [
+    {
+      "clip": "aloha_unleashed_gear_insert",
+      "protocol": "rt_1.0",
+      "t_think": 0.05,
+      "sr_by_gen": [
+        1.0,
+        1.0,
+        1.0,
+        0.5
+      ],
+      "speed_by_gen": [
+        0.0628,
+        0.0761,
+        0.0923,
+        0.1118
+      ]
+    },
+    {
+      "clip": "aloha_unleashed_kitchen_stack",
+      "protocol": "rt_1.0",
+      "t_think": 0.05,
+      "sr_by_gen": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "speed_by_gen": [
+        0.0628,
+        0.0761,
+        0.0923,
+        0.1118
+      ]
+    },
+    {
+      "clip": "mobile_aloha_cook_shrimp",
+      "protocol": "rt_1.0",
+      "t_think": 0.05,
+      "sr_by_gen": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "speed_by_gen": [
+        0.0628,
+        0.0761,
+        0.0923,
+        0.1118
+      ]
+    }
+  ]
+}

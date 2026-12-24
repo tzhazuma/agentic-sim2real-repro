@@ -1,0 +1,53 @@
+{
+  "objects": [
+    {
+      "name": "red_tray",
+      "kind": "cylinder",
+      "half": 0.032000423139706094,
+      "color": "obj_red_tray",
+      "xy": [
+        0.0860829630774941,
+        -0.042702867504703645
+      ],
+      "z_rest": 0.032000423139706094,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.032000423139706094
+    }
+  ],
+  "camera": {
+    "pos": [
+      0.0,
+      -0.55,
+      0.45
+    ],
+    "lookat": [
+      0.0,
+      0.05,
+      0.02
+    ],
+    "fovy": 45.0,
+    "width": 640,
+    "height": 362
+  },
+  "task": {
+    "kind": "pick_place",
+    "target": "red_tray",
+    "goal_region": "red_tray"
+  },
+  "meta": {
+    "source": "open_vocab",
+    "palette": {
+      "obj_red_tray": [
+        105,
+        62,
+        64
+      ],
+      "bg_table": [
+        219,
+        219,
+        224
+      ]
+    }
+  }
+}

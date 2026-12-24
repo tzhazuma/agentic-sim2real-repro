@@ -1,0 +1,421 @@
+{
+  "clip": "aloha_unleashed_kitchen_stack",
+  "camera_stability": {
+    "camera_type": "handheld-ish",
+    "median_cam_shift_px": 1.8251407699364424,
+    "max_cam_shift_px": 6.082762530298219,
+    "median_bg_diff": 10.031274318695068
+  },
+  "selected_clean": [
+    6,
+    18,
+    36,
+    30
+  ],
+  "random": [
+    0,
+    6,
+    30,
+    36
+  ],
+  "variants": {
+    "single_first": {
+      "variant": "single_first",
+      "frames_used": [
+        0
+      ],
+      "reference_image": "frame_0000.png",
+      "n_objects": 2,
+      "objects": [
+        "bowl",
+        "cup"
+      ],
+      "requested_objects": [
+        "bowl",
+        "cup"
+      ],
+      "missing_objects": [],
+      "task_roles": {
+        "target_requested": "cup",
+        "goal_requested": "bowl",
+        "target_used": "cup",
+        "goal_used": "bowl",
+        "fallback": false
+      },
+      "palette": {
+        "obj_bowl": [
+          157,
+          94,
+          35
+        ],
+        "obj_cup": [
+          151,
+          94,
+          74
+        ],
+        "bg_table": [
+          219,
+          219,
+          224
+        ]
+      },
+      "initial": {
+        "combined_px": 5.185492532463879,
+        "centroid_px": 0.5938751664304553,
+        "size_px": 9.183234732066849
+      },
+      "final": {
+        "combined_px": 1.948501087072069,
+        "centroid_px": 1.460136565275259,
+        "size_px": 0.97672904359362
+      },
+      "revise_steps": 5,
+      "revise_accepted": 2,
+      "stable_initial": true,
+      "stable_revised": true,
+      "camera_pos_initial": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "camera_pos_revised": [
+        -0.014585704151034586,
+        -0.5826416627998919,
+        0.5818090262671616
+      ],
+      "layout_xy": {
+        "bowl": [
+          0.05597688314579577,
+          -0.1289238143788044
+        ],
+        "cup": [
+          0.06801264694921358,
+          0.11454282747874434
+        ]
+      },
+      "half_m": {
+        "bowl": 0.04244495187428307,
+        "cup": 0.02633837331645034
+      },
+      "cross_frame": {
+        "px_std": {
+          "bowl": 13.892685521013656,
+          "cup": 45.89786333991302
+        },
+        "px_std_mean": 29.89527443046334,
+        "xy_spread_mm": {
+          "bowl": 27.727796407838774,
+          "cup": 94.9654196176091
+        },
+        "xy_spread_mm_mean": 61.346608012723934,
+        "clean_frames": [
+          6,
+          18,
+          36,
+          30
+        ]
+      }
+    },
+    "single_clean": {
+      "variant": "single_clean",
+      "frames_used": [
+        6
+      ],
+      "reference_image": "frame_0006.png",
+      "n_objects": 2,
+      "objects": [
+        "bowl",
+        "cup"
+      ],
+      "requested_objects": [
+        "bowl",
+        "cup"
+      ],
+      "missing_objects": [],
+      "task_roles": {
+        "target_requested": "cup",
+        "goal_requested": "bowl",
+        "target_used": "cup",
+        "goal_used": "bowl",
+        "fallback": false
+      },
+      "palette": {
+        "obj_bowl": [
+          155,
+          100,
+          55
+        ],
+        "obj_cup": [
+          152,
+          96,
+          74
+        ],
+        "bg_table": [
+          219,
+          219,
+          224
+        ]
+      },
+      "initial": {
+        "combined_px": 4.547823170211392,
+        "centroid_px": 0.8062180810022308,
+        "size_px": 7.483210178418322
+      },
+      "final": {
+        "combined_px": 2.8006476901363664,
+        "centroid_px": 1.3443591770491734,
+        "size_px": 2.912577026174386
+      },
+      "revise_steps": 9,
+      "revise_accepted": 6,
+      "stable_initial": true,
+      "stable_revised": true,
+      "camera_pos_initial": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "camera_pos_revised": [
+        0.07214502997833344,
+        -0.5290006253936096,
+        0.5921603522153351
+      ],
+      "layout_xy": {
+        "bowl": [
+          -0.11564665399616024,
+          -0.006945437971286312
+        ],
+        "cup": [
+          0.06443596685687018,
+          0.12444523391830559
+        ]
+      },
+      "half_m": {
+        "bowl": 0.03791449011711544,
+        "cup": 0.027390161209635062
+      },
+      "cross_frame": {
+        "px_std": {
+          "bowl": 13.892685521013656,
+          "cup": 45.89786333991302
+        },
+        "px_std_mean": 29.89527443046334,
+        "xy_spread_mm": {
+          "bowl": 26.785481688319386,
+          "cup": 90.49996131638436
+        },
+        "xy_spread_mm_mean": 58.642721502351876,
+        "clean_frames": [
+          6,
+          18,
+          36,
+          30
+        ]
+      }
+    },
+    "multi_clean": {
+      "variant": "multi_clean",
+      "frames_used": [
+        6,
+        18,
+        36,
+        30
+      ],
+      "reference_image": "frame_0006.png",
+      "n_objects": 2,
+      "objects": [
+        "bowl",
+        "cup"
+      ],
+      "requested_objects": [
+        "bowl",
+        "cup"
+      ],
+      "missing_objects": [],
+      "task_roles": {
+        "target_requested": "cup",
+        "goal_requested": "bowl",
+        "target_used": "cup",
+        "goal_used": "bowl",
+        "fallback": false
+      },
+      "palette": {
+        "obj_bowl": [
+          152,
+          101,
+          61
+        ],
+        "obj_cup": [
+          142,
+          92,
+          61
+        ],
+        "bg_table": [
+          219,
+          219,
+          224
+        ]
+      },
+      "initial": {
+        "combined_px": 4.199501256159959,
+        "centroid_px": 0.7827136744001776,
+        "size_px": 6.833575163519562
+      },
+      "final": {
+        "combined_px": 2.0249153181457373,
+        "centroid_px": 1.201770108660517,
+        "size_px": 1.646290418970441
+      },
+      "revise_steps": 9,
+      "revise_accepted": 5,
+      "stable_initial": true,
+      "stable_revised": true,
+      "camera_pos_initial": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "camera_pos_revised": [
+        0.06152503387423259,
+        -0.5596981810209584,
+        0.5763100244205438
+      ],
+      "layout_xy": {
+        "bowl": [
+          -0.08852728822695245,
+          -0.02323137797514623
+        ],
+        "cup": [
+          -0.007963352622481762,
+          0.06804308439792936
+        ]
+      },
+      "half_m": {
+        "bowl": 0.032630422576989684,
+        "cup": 0.028946032839198804
+      },
+      "cross_frame": {
+        "px_std": {
+          "bowl": 13.892685521013656,
+          "cup": 45.89786333991302
+        },
+        "px_std_mean": 29.89527443046334,
+        "xy_spread_mm": {
+          "bowl": 27.737473832894228,
+          "cup": 92.19289512311822
+        },
+        "xy_spread_mm_mean": 59.96518447800622,
+        "clean_frames": [
+          6,
+          18,
+          36,
+          30
+        ]
+      }
+    },
+    "multi_random": {
+      "variant": "multi_random",
+      "frames_used": [
+        0,
+        6,
+        30,
+        36
+      ],
+      "reference_image": "frame_0000.png",
+      "n_objects": 2,
+      "objects": [
+        "bowl",
+        "cup"
+      ],
+      "requested_objects": [
+        "bowl",
+        "cup"
+      ],
+      "missing_objects": [],
+      "task_roles": {
+        "target_requested": "cup",
+        "goal_requested": "bowl",
+        "target_used": "cup",
+        "goal_used": "bowl",
+        "fallback": false
+      },
+      "palette": {
+        "obj_bowl": [
+          153,
+          99,
+          55
+        ],
+        "obj_cup": [
+          144,
+          93,
+          63
+        ],
+        "bg_table": [
+          219,
+          219,
+          224
+        ]
+      },
+      "initial": {
+        "combined_px": 4.431171894771256,
+        "centroid_px": 0.8047960547261994,
+        "size_px": 7.252751680090114
+      },
+      "final": {
+        "combined_px": 1.944489975884642,
+        "centroid_px": 0.9589240658997019,
+        "size_px": 1.9711318199698802
+      },
+      "revise_steps": 5,
+      "revise_accepted": 3,
+      "stable_initial": true,
+      "stable_revised": true,
+      "camera_pos_initial": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "camera_pos_revised": [
+        0.04019394417943056,
+        -0.5814682301997285,
+        0.552502468701741
+      ],
+      "layout_xy": {
+        "bowl": [
+          -0.06930021173407344,
+          -0.036785023252858075
+        ],
+        "cup": [
+          -0.008389540138362581,
+          0.07157653918548172
+        ]
+      },
+      "half_m": {
+        "bowl": 0.034283420105469434,
+        "cup": 0.028849076811784814
+      },
+      "cross_frame": {
+        "px_std": {
+          "bowl": 13.892685521013656,
+          "cup": 45.89786333991302
+        },
+        "px_std_mean": 29.89527443046334,
+        "xy_spread_mm": {
+          "bowl": 27.85785007944601,
+          "cup": 93.02461502460571
+        },
+        "xy_spread_mm_mean": 60.44123255202586,
+        "clean_frames": [
+          6,
+          18,
+          36,
+          30
+        ]
+      }
+    }
+  },
+  "raw_px_spread_clean": {
+    "bowl": 13.892685521013656,
+    "cup": 45.89786333991302
+  }
+}

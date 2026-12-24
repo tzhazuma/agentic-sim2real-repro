@@ -1,0 +1,65 @@
+[
+  {
+    "iter": 0,
+    "stage": "init",
+    "residual_px": 159.14535226509815,
+    "accepted": null,
+    "note": "objects=2"
+  },
+  {
+    "iter": 1,
+    "stage": "camera",
+    "residual_px": 159.14535226509815,
+    "accepted": false,
+    "note": "159.15 -> 170.78px (cen 99.76, size 142.05)"
+  },
+  {
+    "iter": 1,
+    "stage": "layout",
+    "residual_px": 159.14535226509815,
+    "accepted": false,
+    "note": "structural: [{'check': 'in_bounds', 'ok': False, 'detail': \"out=['marker']\"}]"
+  },
+  {
+    "iter": 2,
+    "stage": "camera",
+    "residual_px": 159.14535226509815,
+    "accepted": false,
+    "note": "159.15 -> 170.78px (cen 99.76, size 142.05)"
+  },
+  {
+    "iter": 2,
+    "stage": "layout",
+    "residual_px": 159.14535226509815,
+    "accepted": false,
+    "note": "structural: [{'check': 'in_bounds', 'ok': False, 'detail': \"out=['marker']\"}]"
+  },
+  {
+    "iter": 3,
+    "stage": "camera",
+    "residual_px": 159.14535226509815,
+    "accepted": false,
+    "note": "159.15 -> 170.78px (cen 99.76, size 142.05)"
+  },
+  {
+    "iter": 3,
+    "stage": "layout",
+    "residual_px": 159.14535226509815,
+    "accepted": false,
+    "note": "structural: [{'check': 'in_bounds', 'ok': False, 'detail': \"out=['marker']\"}]"
+  },
+  {
+    "iter": 4,
+    "stage": "camera",
+    "residual_px": 159.14535226509815,
+    "accepted": false,
+    "note": "159.15 -> 170.78px (cen 99.76, size 142.05)"
+  },
+  {
+    "iter": 4,
+    "stage": "layout",
+    "residual_px": 159.14535226509815,
+    "accepted": false,
+    "note": "structural: [{'check': 'in_bounds', 'ok': False, 'detail': \"out=['marker']\"}]"
+  }
+]

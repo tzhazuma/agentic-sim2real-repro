@@ -1,0 +1,274 @@
+{
+  "clips": {
+    "aloha_unleashed_kitchen_stack": {
+      "prompts": [
+        [
+          "bowl",
+          "bowl."
+        ],
+        [
+          "cup",
+          "cup."
+        ],
+        [
+          "plate",
+          "plate."
+        ],
+        [
+          "robot_arm",
+          "robot arm."
+        ]
+      ],
+      "objects": [
+        "bowl",
+        "cup"
+      ],
+      "target": "cup",
+      "goal": "bowl",
+      "frames": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48,
+        54
+      ],
+      "camera_type": "handheld-ish",
+      "note": "ALOHA Unleashed kitchen cleanup (4x). bowl/cup/plate are manipulated during the clip; target cup -> goal bowl as in v2. 'plate' is detected but excluded from modelling: its mean RGB is grey-green and aliases with the simulator's light-grey table."
+    },
+    "aloha_unleashed_gear_insert": {
+      "prompts": [
+        [
+          "gear",
+          "white gear."
+        ],
+        [
+          "socket",
+          "socket."
+        ],
+        [
+          "blue_part",
+          "blue object."
+        ],
+        [
+          "robot_arm",
+          "robot arm."
+        ]
+      ],
+      "objects": [
+        "gear",
+        "socket",
+        "blue_part"
+      ],
+      "target": "gear",
+      "goal": "socket",
+      "frames": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48,
+        54
+      ],
+      "camera_type": "handheld-ish",
+      "note": "Close-up gear insertion on fixture board. 'blue object.' sometimes latches the whole dark board (large area) and 'socket' sometimes latches the white gear; selection penalises low-confidence / oversized masks only via occlusion + missing, so check areas in features."
+    },
+    "aloha_static_prep_tape_front": {
+      "prompts": [
+        [
+          "dispenser",
+          "tape dispenser."
+        ],
+        [
+          "robot_arm",
+          "robot arm."
+        ]
+      ],
+      "objects": [
+        "dispenser"
+      ],
+      "target": "dispenser",
+      "goal": "dispenser",
+      "frames": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48,
+        54
+      ],
+      "camera_type": "fixed",
+      "note": "Fixed front camera. Only the tape dispenser segments reliably (tape/roll prompts return the same mask); one object -> keyframe/multi-frame analysis only, no pick-place task."
+    },
+    "aloha_static_open_cup_front": {
+      "prompts": [
+        [
+          "cup",
+          "cup."
+        ],
+        [
+          "marker",
+          "marker."
+        ],
+        [
+          "robot_arm",
+          "robot arm."
+        ]
+      ],
+      "objects": [
+        "cup",
+        "marker"
+      ],
+      "target": "marker",
+      "goal": "cup",
+      "frames": [
+        0,
+        4,
+        8,
+        12,
+        15,
+        19,
+        23,
+        27,
+        31,
+        35
+      ],
+      "camera_type": "fixed",
+      "note": "Fixed front camera, 36 frames. cup = round white object, marker = horizontal white bar; target marker -> goal cup."
+    },
+    "bilibili_mobile_aloha_pickplace_demo": {
+      "prompts": [
+        [
+          "red_tray",
+          "red tray."
+        ],
+        [
+          "robot_arm",
+          "robot arm."
+        ]
+      ],
+      "objects": [
+        "red_tray"
+      ],
+      "target": "red_tray",
+      "goal": "red_tray",
+      "frames": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48,
+        54
+      ],
+      "camera_type": "fixed overhead (new clip v2)",
+      "note": "NEW clip from r2s2r_data_v2. Overhead view of a green tabletop with a red tray and tiny purple/yellow blocks; DINO+SAM3 reliably segments only the red tray (tiny blocks latch the tray or the green table: yellow_block/green_table area ~30k-85k) -> 1 object, keyframe/multi-frame analysis only."
+    },
+    "bilibili_ultraarm_dualarm_sort": {
+      "prompts": [
+        [
+          "red_block",
+          "red block."
+        ],
+        [
+          "green_block",
+          "teal block."
+        ],
+        [
+          "robot_arm",
+          "robot arm."
+        ]
+      ],
+      "objects": [
+        "red_block",
+        "green_block"
+      ],
+      "target": "red_block",
+      "goal": "green_block",
+      "frames": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48,
+        54
+      ],
+      "camera_type": "fixed close-up (new clip v2)",
+      "note": "NEW clip from r2s2r_data_v2. White conveyor + red block + teal/green block; 'teal block.' segments the green block cleanly (the phrase 'green block.' latched a 30k-px background region). target red_block -> goal green_block."
+    },
+    "mobile_aloha_cook_shrimp": {
+      "prompts": [
+        [
+          "pan",
+          "pan."
+        ],
+        [
+          "plate",
+          "orange plate."
+        ],
+        [
+          "bottle",
+          "bottle."
+        ],
+        [
+          "robot_arm",
+          "robot arm."
+        ]
+      ],
+      "objects": [
+        "pan",
+        "plate",
+        "bottle"
+      ],
+      "target": "plate",
+      "goal": "pan",
+      "frames": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48,
+        54
+      ],
+      "camera_type": "mobile/panning",
+      "note": "Camera mounted on mobile base -> strong panning; pan on stove + orange plate + bottle. target plate -> goal pan."
+    }
+  },
+  "cam_prior": {
+    "pos": [
+      0.0,
+      -0.55,
+      0.45
+    ],
+    "lookat": [
+      0.0,
+      0.05,
+      0.02
+    ],
+    "fovy": 45.0
+  },
+  "K": 4
+}

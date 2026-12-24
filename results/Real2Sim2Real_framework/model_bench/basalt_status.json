@@ -1,0 +1,1 @@
+{"done": true, "n_done": 24, "total": 24, "models": {"qwen4-basalt": {"state": "done", "cold_load_s": 583.24, "error": null, "already_loaded": false}, "muse-glimmer-1.5": {"state": "done", "cold_load_s": 151.64, "error": null, "already_loaded": false}, "mistral-5-nano": {"state": "done", "cold_load_s": 457.77, "error": null, "already_loaded": false}}, "t0": 1798072903.7725284}

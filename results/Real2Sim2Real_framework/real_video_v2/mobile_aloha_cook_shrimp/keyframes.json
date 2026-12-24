@@ -1,0 +1,764 @@
+{
+  "clip": "mobile_aloha_cook_shrimp",
+  "requested_objects": [
+    "pan",
+    "plate",
+    "bottle"
+  ],
+  "prompts": [
+    {
+      "name": "pan",
+      "text": "pan."
+    },
+    {
+      "name": "plate",
+      "text": "orange plate."
+    },
+    {
+      "name": "bottle",
+      "text": "bottle."
+    },
+    {
+      "name": "robot_arm",
+      "text": "robot arm."
+    }
+  ],
+  "candidate_frames": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    30,
+    36,
+    42,
+    48,
+    54
+  ],
+  "K": 4,
+  "selected_clean": [
+    36,
+    30,
+    18,
+    24
+  ],
+  "random": [
+    0,
+    6,
+    30,
+    36
+  ],
+  "per_frame": {
+    "0": {
+      "pair_iou_max": 0.11431553320984696,
+      "pairs": [
+        [
+          "pan",
+          "plate",
+          0.0
+        ],
+        [
+          "pan",
+          "bottle",
+          0.04596625846304866
+        ],
+        [
+          "plate",
+          "bottle",
+          0.11431553320984696
+        ]
+      ],
+      "frame": 0,
+      "prev_frame": 1,
+      "arm_detected": true,
+      "arm_area": 31514.0,
+      "occlusion": {
+        "pan": 0.2312665353618088,
+        "plate": 0.8933249885563125,
+        "bottle": 0.22478718723372376
+      },
+      "mean_occlusion": 0.44979290371728164,
+      "valid_objects": [
+        "pan",
+        "plate",
+        "bottle"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "pan": 0.9453125,
+        "plate": 0.91796875,
+        "bottle": 0.93359375
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 11.803763389587402,
+      "bg_diff": 3.743323802947998,
+      "cam_shift_px": 1.0,
+      "cam_shift_peak": 0.25416988179239075,
+      "obj_uv": {
+        "pan": [
+          243.1179932735426,
+          244.98038116591928
+        ],
+        "plate": [
+          329.736797274276,
+          203.38074957410564
+        ],
+        "bottle": [
+          296.53992571959145,
+          197.56220984215412
+        ]
+      },
+      "obj_area": {
+        "pan": 3568.0,
+        "plate": 1174.0,
+        "bottle": 2154.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 1.026413926976185,
+      "motion_norm": 0.752014744560374,
+      "shift_norm": 0.3207149131818564
+    },
+    "6": {
+      "pair_iou_max": 0.12458810321526823,
+      "pairs": [
+        [
+          "pan",
+          "plate",
+          0.0
+        ],
+        [
+          "pan",
+          "bottle",
+          0.04081006509303718
+        ],
+        [
+          "plate",
+          "bottle",
+          0.12458810321526823
+        ]
+      ],
+      "frame": 6,
+      "prev_frame": 5,
+      "arm_detected": true,
+      "arm_area": 36388.0,
+      "occlusion": {
+        "pan": 0.19342977655840468,
+        "plate": 0.7185995628211007,
+        "bottle": 0.0
+      },
+      "mean_occlusion": 0.30400977979316846,
+      "valid_objects": [
+        "pan",
+        "plate",
+        "bottle"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "pan": 0.95703125,
+        "plate": 0.90625,
+        "bottle": 0.9140625
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 20.793437957763672,
+      "bg_diff": 7.851866722106934,
+      "cam_shift_px": 11.180339887498949,
+      "cam_shift_peak": 0.06845487224679159,
+      "obj_uv": {
+        "pan": [
+          255.72768206734534,
+          234.88743148003132
+        ],
+        "plate": [
+          355.1943262411348,
+          185.3078014184397
+        ],
+        "bottle": [
+          316.3679140422379,
+          178.51500555761393
+        ]
+      },
+      "obj_area": {
+        "pan": 5108.0,
+        "plate": 1410.0,
+        "bottle": 2699.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 1.4704693156542847,
+      "motion_norm": 1.3247446105310503,
+      "shift_norm": 3.0
+    },
+    "12": {
+      "pair_iou_max": 0.0,
+      "pairs": [
+        [
+          "pan",
+          "plate",
+          0.0
+        ],
+        [
+          "pan",
+          "bottle",
+          0.0
+        ],
+        [
+          "plate",
+          "bottle",
+          0.0
+        ]
+      ],
+      "frame": 12,
+      "prev_frame": 11,
+      "arm_detected": true,
+      "arm_area": 30739.0,
+      "occlusion": {
+        "pan": 0.0,
+        "plate": 0.3322628198671423,
+        "bottle": 0.9052264248857578
+      },
+      "mean_occlusion": 0.41249641491763334,
+      "valid_objects": [
+        "pan",
+        "plate",
+        "bottle"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "pan": 0.96484375,
+        "plate": 0.9609375,
+        "bottle": 0.9609375
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 18.941957473754883,
+      "bg_diff": 10.191946983337402,
+      "cam_shift_px": 7.211102550927978,
+      "cam_shift_peak": 0.17724384554067482,
+      "obj_uv": {
+        "pan": [
+          269.2553859323727,
+          228.77914110429447
+        ],
+        "plate": [
+          380.5994212484498,
+          166.24638280281107
+        ],
+        "bottle": [
+          297.29824561403507,
+          132.29625199362042
+        ]
+      },
+      "obj_area": {
+        "pan": 7009.0,
+        "plate": 2419.0,
+        "bottle": 2508.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 1.3226437006402312,
+      "motion_norm": 1.2067872627525758,
+      "shift_norm": 2.31270812856633
+    },
+    "18": {
+      "pair_iou_max": 0.0,
+      "pairs": [
+        [
+          "pan",
+          "plate",
+          0.0
+        ],
+        [
+          "pan",
+          "bottle",
+          0.0
+        ],
+        [
+          "plate",
+          "bottle",
+          0.0
+        ]
+      ],
+      "frame": 18,
+      "prev_frame": 17,
+      "arm_detected": true,
+      "arm_area": 18130.0,
+      "occlusion": {
+        "pan": 0.0,
+        "plate": 0.0,
+        "bottle": 0.0
+      },
+      "mean_occlusion": 0.0,
+      "valid_objects": [
+        "pan",
+        "plate",
+        "bottle"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "pan": 0.9609375,
+        "plate": 0.9609375,
+        "bottle": 0.96484375
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 15.458086013793945,
+      "bg_diff": 11.050602912902832,
+      "cam_shift_px": 3.0,
+      "cam_shift_peak": 0.22552144131968552,
+      "obj_uv": {
+        "pan": [
+          269.8546393153104,
+          220.78046461078657
+        ],
+        "plate": [
+          379.58223289315725,
+          157.9031612645058
+        ],
+        "bottle": [
+          281.23358129649307,
+          88.85398512221042
+        ]
+      },
+      "obj_area": {
+        "pan": 7361.0,
+        "plate": 2499.0,
+        "bottle": 4705.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 0.3893950886453843,
+      "motion_norm": 0.9848307036813522,
+      "shift_norm": 0.9621447395455692
+    },
+    "24": {
+      "pair_iou_max": 0.0,
+      "pairs": [
+        [
+          "pan",
+          "plate",
+          0.0
+        ],
+        [
+          "pan",
+          "bottle",
+          0.0
+        ],
+        [
+          "plate",
+          "bottle",
+          0.0
+        ]
+      ],
+      "frame": 24,
+      "prev_frame": 23,
+      "arm_detected": true,
+      "arm_area": 16577.0,
+      "occlusion": {
+        "pan": 0.0,
+        "plate": 0.0,
+        "bottle": 0.0
+      },
+      "mean_occlusion": 0.0,
+      "valid_objects": [
+        "pan",
+        "plate",
+        "bottle"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "pan": 0.94921875,
+        "plate": 0.953125,
+        "bottle": 0.93359375
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 18.088146209716797,
+      "bg_diff": 11.341971397399902,
+      "cam_shift_px": 5.0990195135927845,
+      "cam_shift_peak": 0.18622093598163883,
+      "obj_uv": {
+        "pan": [
+          246.47232372445526,
+          240.19380159696846
+        ],
+        "plate": [
+          344.51784964300714,
+          171.317513649727
+        ],
+        "bottle": [
+          277.8826754385965,
+          84.98190789473684
+        ]
+      },
+      "obj_area": {
+        "pan": 7389.0,
+        "plate": 2381.0,
+        "bottle": 1824.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 0.5575445532509933,
+      "motion_norm": 1.152391165640465,
+      "shift_norm": 1.6353316006145016
+    },
+    "30": {
+      "pair_iou_max": 0.0,
+      "pairs": [
+        [
+          "pan",
+          "plate",
+          0.0
+        ],
+        [
+          "pan",
+          "bottle",
+          0.0
+        ],
+        [
+          "plate",
+          "bottle",
+          0.0
+        ]
+      ],
+      "frame": 30,
+      "prev_frame": 29,
+      "arm_detected": true,
+      "arm_area": 17354.0,
+      "occlusion": {
+        "pan": 0.0,
+        "plate": 0.0,
+        "bottle": 0.0
+      },
+      "mean_occlusion": 0.0,
+      "valid_objects": [
+        "pan",
+        "plate",
+        "bottle"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "pan": 0.953125,
+        "plate": 0.94921875,
+        "bottle": 0.9453125
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 15.934284210205078,
+      "bg_diff": 10.415848731994629,
+      "cam_shift_px": 1.0,
+      "cam_shift_peak": 0.10344743798347059,
+      "obj_uv": {
+        "pan": [
+          259.10219981668195,
+          248.08524289642529
+        ],
+        "plate": [
+          355.18752930145337,
+          184.7599624941397
+        ],
+        "bottle": [
+          295.228515625,
+          103.01708984375
+        ]
+      },
+      "obj_area": {
+        "pan": 6546.0,
+        "plate": 2133.0,
+        "bottle": 2048.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 0.2671768164162033,
+      "motion_norm": 1.0151691688991598,
+      "shift_norm": 0.3207149131818564
+    },
+    "36": {
+      "pair_iou_max": 0.0,
+      "pairs": [
+        [
+          "pan",
+          "plate",
+          0.0
+        ],
+        [
+          "pan",
+          "bottle",
+          0.0
+        ],
+        [
+          "plate",
+          "bottle",
+          0.0
+        ]
+      ],
+      "frame": 36,
+      "prev_frame": 35,
+      "arm_detected": true,
+      "arm_area": 23572.0,
+      "occlusion": {
+        "pan": 0.0,
+        "plate": 0.18331850533807828,
+        "bottle": 0.0
+      },
+      "mean_occlusion": 0.06110616844602609,
+      "valid_objects": [
+        "pan",
+        "plate",
+        "bottle"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "pan": 0.95703125,
+        "plate": 0.953125,
+        "bottle": 0.9453125
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 8.427031517028809,
+      "bg_diff": 2.8356897830963135,
+      "cam_shift_px": 1.0,
+      "cam_shift_peak": 0.3901787124876332,
+      "obj_uv": {
+        "pan": [
+          271.1833996023857,
+          259.022365805169
+        ],
+        "plate": [
+          368.56903353057197,
+          199.12426035502958
+        ],
+        "bottle": [
+          313.56410256410254,
+          120.11538461538461
+        ]
+      },
+      "obj_area": {
+        "pan": 6036.0,
+        "plate": 2028.0,
+        "bottle": 1950.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 0.2631790395417779,
+      "motion_norm": 0.5368840211818374,
+      "shift_norm": 0.3207149131818564
+    },
+    "42": {
+      "pair_iou_max": 0.009981874059392902,
+      "pairs": [
+        [
+          "pan",
+          "plate",
+          0.0
+        ],
+        [
+          "pan",
+          "bottle",
+          0.0
+        ],
+        [
+          "plate",
+          "bottle",
+          0.009981874059392902
+        ]
+      ],
+      "frame": 42,
+      "prev_frame": 41,
+      "arm_detected": true,
+      "arm_area": 22407.0,
+      "occlusion": {
+        "pan": 0.0,
+        "plate": 0.12813157245210458,
+        "bottle": 0.0
+      },
+      "mean_occlusion": 0.04271052415070153,
+      "valid_objects": [
+        "pan",
+        "plate",
+        "bottle"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "pan": 0.9609375,
+        "plate": 0.9609375,
+        "bottle": 0.94921875
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 20.298545837402344,
+      "bg_diff": 9.315629959106445,
+      "cam_shift_px": 7.211102550927978,
+      "cam_shift_peak": 0.07664013788632018,
+      "obj_uv": {
+        "pan": [
+          283.75239176260743,
+          250.3831684773796
+        ],
+        "plate": [
+          345.71931884908986,
+          161.20434527304755
+        ],
+        "bottle": [
+          322.26538849646823,
+          110.20988900100909
+        ]
+      },
+      "obj_area": {
+        "pan": 6167.0,
+        "plate": 1703.0,
+        "bottle": 1982.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 0.797228692851149,
+      "motion_norm": 1.2932151602027957,
+      "shift_norm": 2.31270812856633
+    },
+    "48": {
+      "pair_iou_max": 0.0873581780171735,
+      "pairs": [
+        [
+          "pan",
+          "plate",
+          0.0873581780171735
+        ],
+        [
+          "pan",
+          "bottle",
+          0.0
+        ],
+        [
+          "plate",
+          "bottle",
+          0.0
+        ]
+      ],
+      "frame": 48,
+      "prev_frame": 47,
+      "arm_detected": true,
+      "arm_area": 8085.0,
+      "occlusion": {
+        "pan": 0.0,
+        "plate": 0.10835363227584964,
+        "bottle": 0.70445848616442
+      },
+      "mean_occlusion": 0.27093737281342317,
+      "valid_objects": [
+        "pan",
+        "plate",
+        "bottle"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "pan": 0.94140625,
+        "plate": 0.97265625,
+        "bottle": 0.9375
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 10.79544734954834,
+      "bg_diff": 6.94780969619751,
+      "cam_shift_px": 2.23606797749979,
+      "cam_shift_peak": 0.16073024524710733,
+      "obj_uv": {
+        "pan": [
+          299.8472814993505,
+          240.9523102616441
+        ],
+        "plate": [
+          298.82114564290066,
+          181.54737964655698
+        ],
+        "bottle": [
+          327.5976941747573,
+          89.17233009708738
+        ]
+      },
+      "obj_area": {
+        "pan": 5389.0,
+        "plate": 6564.0,
+        "bottle": 1648.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 0.7922189798377265,
+      "motion_norm": 0.6877751877123434,
+      "shift_norm": 0.7171403472725744
+    },
+    "54": {
+      "pair_iou_max": 0.0,
+      "pairs": [
+        [
+          "pan",
+          "plate",
+          0.0
+        ],
+        [
+          "pan",
+          "bottle",
+          0.0
+        ],
+        [
+          "plate",
+          "bottle",
+          0.0
+        ]
+      ],
+      "frame": 54,
+      "prev_frame": 53,
+      "arm_detected": true,
+      "arm_area": 4213.0,
+      "occlusion": {
+        "pan": 0.0,
+        "plate": 1.0,
+        "bottle": 0.2630823448857819
+      },
+      "mean_occlusion": 0.4210274482952607,
+      "valid_objects": [
+        "pan",
+        "plate",
+        "bottle"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "pan": 0.95703125,
+        "plate": 0.890625,
+        "bottle": 0.94921875
+      },
+      "lowconf_objects": [
+        "plate"
+      ],
+      "mean_abs_diff": 7.061462879180908,
+      "bg_diff": 5.546666145324707,
+      "cam_shift_px": 1.0,
+      "cam_shift_peak": 0.3883908370067599,
+      "obj_uv": {
+        "pan": [
+          286.4648891644706,
+          243.43001085103086
+        ],
+        "plate": [
+          356.8069705093834,
+          113.96246648793566
+        ],
+        "bottle": [
+          315.28318042813453,
+          99.79877675840979
+        ]
+      },
+      "obj_area": {
+        "pan": 6451.0,
+        "plate": 373.0,
+        "bottle": 1635.0
+      },
+      "area_outliers": [
+        "plate"
+      ],
+      "duplicate_objects": [],
+      "clean_score": 0.9856609536313962,
+      "motion_norm": 0.4498839927606694,
+      "shift_norm": 0.3207149131818564
+    }
+  },
+  "camera_stability": {
+    "camera_type": "mobile/panning",
+    "median_cam_shift_px": 2.618033988749895,
+    "max_cam_shift_px": 11.180339887498949,
+    "median_bg_diff": 8.58374834060669
+  },
+  "selection_rule": "clean_score = 1.5*mean_arm_occlusion + 1.2*missing_frac + 0.6*lowconf_frac + 0.25*(arm not detected) + 0.2*min(motion/median,3) + 0.2*min(cam_shift/median,3) + 1.2*max_pairwise_object_box_iou (avoid stacked/held-together configs); eligible frames require all requested objects detected with score>=0.45; lowest-K selected, frames spaced by 6 video frames (candidates)."
+}

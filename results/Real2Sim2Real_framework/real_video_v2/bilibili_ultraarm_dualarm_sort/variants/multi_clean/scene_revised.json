@@ -1,0 +1,72 @@
+{
+  "objects": [
+    {
+      "name": "red_block",
+      "kind": "cylinder",
+      "half": 0.030986107657291803,
+      "color": "obj_red_block",
+      "xy": [
+        -0.4119515518690301,
+        0.06101341088993128
+      ],
+      "z_rest": 0.030986107657291803,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.030986107657291803
+    },
+    {
+      "name": "green_block",
+      "kind": "cylinder",
+      "half": 0.03089581631603109,
+      "color": "obj_green_block",
+      "xy": [
+        -0.3308484528004643,
+        0.02485841622194498
+      ],
+      "z_rest": 0.03089581631603109,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.03089581631603109
+    }
+  ],
+  "camera": {
+    "pos": [
+      0.03608643046036203,
+      -0.6438247984978027,
+      0.5431125314167375
+    ],
+    "lookat": [
+      0.0573547162159562,
+      0.03565379533354866,
+      0.02
+    ],
+    "fovy": 45.0,
+    "width": 640,
+    "height": 360
+  },
+  "task": {
+    "kind": "pick_place",
+    "target": "red_block",
+    "goal_region": "green_block"
+  },
+  "meta": {
+    "source": "open_vocab",
+    "palette": {
+      "obj_red_block": [
+        186,
+        84,
+        85
+      ],
+      "obj_green_block": [
+        71,
+        159,
+        136
+      ],
+      "bg_table": [
+        219,
+        219,
+        224
+      ]
+    }
+  }
+}

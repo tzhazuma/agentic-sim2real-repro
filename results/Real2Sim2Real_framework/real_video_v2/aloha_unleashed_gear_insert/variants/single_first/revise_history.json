@@ -1,0 +1,65 @@
+[
+  {
+    "iter": 0,
+    "stage": "init",
+    "residual_px": 25.715988745998015,
+    "accepted": null,
+    "note": "objects=3"
+  },
+  {
+    "iter": 1,
+    "stage": "camera",
+    "residual_px": 25.715988745998015,
+    "accepted": false,
+    "note": "structural: [{'check': 'no_overlap', 'ok': False, 'detail': \"bad=[('gear', 'socket', 0.0)]\"}]"
+  },
+  {
+    "iter": 1,
+    "stage": "layout",
+    "residual_px": 25.715988745998015,
+    "accepted": false,
+    "note": "structural: [{'check': 'no_overlap', 'ok': False, 'detail': \"bad=[('gear', 'socket', 0.0476)]\"}]"
+  },
+  {
+    "iter": 2,
+    "stage": "camera",
+    "residual_px": 25.715988745998015,
+    "accepted": false,
+    "note": "structural: [{'check': 'no_overlap', 'ok': False, 'detail': \"bad=[('gear', 'socket', 0.0)]\"}]"
+  },
+  {
+    "iter": 2,
+    "stage": "layout",
+    "residual_px": 25.715988745998015,
+    "accepted": false,
+    "note": "structural: [{'check': 'no_overlap', 'ok': False, 'detail': \"bad=[('gear', 'socket', 0.0476)]\"}]"
+  },
+  {
+    "iter": 3,
+    "stage": "camera",
+    "residual_px": 25.715988745998015,
+    "accepted": false,
+    "note": "structural: [{'check': 'no_overlap', 'ok': False, 'detail': \"bad=[('gear', 'socket', 0.0)]\"}]"
+  },
+  {
+    "iter": 3,
+    "stage": "layout",
+    "residual_px": 25.715988745998015,
+    "accepted": false,
+    "note": "structural: [{'check': 'no_overlap', 'ok': False, 'detail': \"bad=[('gear', 'socket', 0.0476)]\"}]"
+  },
+  {
+    "iter": 4,
+    "stage": "camera",
+    "residual_px": 25.715988745998015,
+    "accepted": false,
+    "note": "structural: [{'check': 'no_overlap', 'ok': False, 'detail': \"bad=[('gear', 'socket', 0.0)]\"}]"
+  },
+  {
+    "iter": 4,
+    "stage": "layout",
+    "residual_px": 25.715988745998015,
+    "accepted": false,
+    "note": "structural: [{'check': 'no_overlap', 'ok': False, 'detail': \"bad=[('gear', 'socket', 0.0476)]\"}]"
+  }
+]

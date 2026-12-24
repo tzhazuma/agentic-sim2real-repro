@@ -1,0 +1,72 @@
+{
+  "objects": [
+    {
+      "name": "bowl",
+      "kind": "cylinder",
+      "half": 0.034283420105469434,
+      "color": "obj_bowl",
+      "xy": [
+        -0.0687328568345707,
+        -0.035774012516070264
+      ],
+      "z_rest": 0.034283420105469434,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.034283420105469434
+    },
+    {
+      "name": "cup",
+      "kind": "cylinder",
+      "half": 0.028849076811784814,
+      "color": "obj_cup",
+      "xy": [
+        -0.009074623812075348,
+        0.0696736442483249
+      ],
+      "z_rest": 0.028849076811784814,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.028849076811784814
+    }
+  ],
+  "camera": {
+    "pos": [
+      0.0,
+      -0.55,
+      0.45
+    ],
+    "lookat": [
+      0.0,
+      0.05,
+      0.02
+    ],
+    "fovy": 45.0,
+    "width": 640,
+    "height": 360
+  },
+  "task": {
+    "kind": "pick_place",
+    "target": "cup",
+    "goal_region": "bowl"
+  },
+  "meta": {
+    "source": "open_vocab",
+    "palette": {
+      "obj_bowl": [
+        153,
+        99,
+        55
+      ],
+      "obj_cup": [
+        144,
+        93,
+        63
+      ],
+      "bg_table": [
+        219,
+        219,
+        224
+      ]
+    }
+  }
+}

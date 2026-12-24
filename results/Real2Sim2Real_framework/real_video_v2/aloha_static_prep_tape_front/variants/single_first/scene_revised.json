@@ -1,0 +1,53 @@
+{
+  "objects": [
+    {
+      "name": "dispenser",
+      "kind": "cylinder",
+      "half": 0.04998188294747372,
+      "color": "obj_dispenser",
+      "xy": [
+        -0.02637076981828073,
+        -0.10675586991678371
+      ],
+      "z_rest": 0.04998188294747372,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.04998188294747372
+    }
+  ],
+  "camera": {
+    "pos": [
+      0.007191031939043688,
+      -0.6600025512639814,
+      0.5599760859243719
+    ],
+    "lookat": [
+      0.005629282318653375,
+      0.07249713116232152,
+      0.02
+    ],
+    "fovy": 45.0,
+    "width": 640,
+    "height": 480
+  },
+  "task": {
+    "kind": "pick_place",
+    "target": "dispenser",
+    "goal_region": "dispenser"
+  },
+  "meta": {
+    "source": "open_vocab",
+    "palette": {
+      "obj_dispenser": [
+        121,
+        128,
+        135
+      ],
+      "bg_table": [
+        219,
+        219,
+        224
+      ]
+    }
+  }
+}

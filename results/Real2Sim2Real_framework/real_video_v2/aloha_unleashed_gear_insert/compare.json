@@ -1,0 +1,478 @@
+{
+  "clip": "aloha_unleashed_gear_insert",
+  "camera_stability": {
+    "camera_type": "handheld-ish",
+    "median_cam_shift_px": 2.23606797749979,
+    "max_cam_shift_px": 12.083045973594572,
+    "median_bg_diff": 7.823728084564209
+  },
+  "selected_clean": [
+    18,
+    48,
+    54,
+    42
+  ],
+  "random": [
+    0,
+    6,
+    30,
+    36
+  ],
+  "variants": {
+    "single_first": {
+      "variant": "single_first",
+      "frames_used": [
+        0
+      ],
+      "reference_image": "frame_0000.png",
+      "n_objects": 3,
+      "objects": [
+        "gear",
+        "socket",
+        "blue_part"
+      ],
+      "requested_objects": [
+        "gear",
+        "socket",
+        "blue_part"
+      ],
+      "missing_objects": [],
+      "task_roles": {
+        "target_requested": "gear",
+        "goal_requested": "socket",
+        "target_used": "gear",
+        "goal_used": "socket",
+        "fallback": false
+      },
+      "palette": {
+        "obj_gear": [
+          153,
+          159,
+          159
+        ],
+        "obj_socket": [
+          153,
+          159,
+          160
+        ],
+        "obj_blue_part": [
+          37,
+          56,
+          94
+        ],
+        "bg_table": [
+          219,
+          219,
+          224
+        ]
+      },
+      "initial": {
+        "combined_px": 25.715988745998015,
+        "centroid_px": 16.375501519719894,
+        "size_px": 18.680974452556242
+      },
+      "final": {
+        "combined_px": 25.715988745998015,
+        "centroid_px": 16.375501519719894,
+        "size_px": 18.680974452556242
+      },
+      "revise_steps": 9,
+      "revise_accepted": 0,
+      "stable_initial": true,
+      "stable_revised": true,
+      "camera_pos_initial": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "camera_pos_revised": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "layout_xy": {
+        "gear": [
+          -0.00585194748412417,
+          -0.1439292172660016
+        ],
+        "socket": [
+          -0.005860791229562309,
+          -0.14391956056583305
+        ],
+        "blue_part": [
+          0.1498678171515392,
+          0.0023500652985489756
+        ]
+      },
+      "half_m": {
+        "gear": 0.04254044512376295,
+        "socket": 0.04251504296279885,
+        "blue_part": 0.048182101705135025
+      },
+      "cross_frame": {
+        "px_std": {
+          "gear": 26.5025148001697,
+          "socket": 16.38099928097579,
+          "blue_part": 22.29442444712799
+        },
+        "px_std_mean": 21.725979509424494,
+        "xy_spread_mm": {
+          "gear": 32.34205021132681,
+          "socket": 35.3901002474146,
+          "blue_part": 39.83269639980574
+        },
+        "xy_spread_mm_mean": 35.85494895284905,
+        "clean_frames": [
+          18,
+          48,
+          54,
+          42
+        ]
+      }
+    },
+    "single_clean": {
+      "variant": "single_clean",
+      "frames_used": [
+        18
+      ],
+      "reference_image": "frame_0018.png",
+      "n_objects": 3,
+      "objects": [
+        "gear",
+        "socket",
+        "blue_part"
+      ],
+      "requested_objects": [
+        "gear",
+        "socket",
+        "blue_part"
+      ],
+      "missing_objects": [],
+      "task_roles": {
+        "target_requested": "gear",
+        "goal_requested": "socket",
+        "target_used": "gear",
+        "goal_used": "socket",
+        "fallback": false
+      },
+      "palette": {
+        "obj_gear": [
+          162,
+          168,
+          168
+        ],
+        "obj_socket": [
+          42,
+          46,
+          50
+        ],
+        "obj_blue_part": [
+          42,
+          62,
+          102
+        ],
+        "bg_table": [
+          219,
+          219,
+          224
+        ]
+      },
+      "initial": {
+        "combined_px": 7.588084513052268,
+        "centroid_px": 1.0137287496394864,
+        "size_px": 13.148711526825563
+      },
+      "final": {
+        "combined_px": 6.027073730001502,
+        "centroid_px": 1.1464649535418003,
+        "size_px": 9.761217552919403
+      },
+      "revise_steps": 9,
+      "revise_accepted": 2,
+      "stable_initial": true,
+      "stable_revised": true,
+      "camera_pos_initial": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "camera_pos_revised": [
+        -0.011985772022387877,
+        -0.5617715070639246,
+        0.4924232969587598
+      ],
+      "layout_xy": {
+        "gear": [
+          0.03456705825099679,
+          -0.1521181634564816
+        ],
+        "socket": [
+          -0.29266527701377293,
+          0.3814816047137792
+        ],
+        "blue_part": [
+          0.21117425696324166,
+          0.003548258321247466
+        ]
+      },
+      "half_m": {
+        "gear": 0.04474583941251198,
+        "socket": 0.04473580966990405,
+        "blue_part": 0.05058972682527816
+      },
+      "cross_frame": {
+        "px_std": {
+          "gear": 26.5025148001697,
+          "socket": 16.38099928097579,
+          "blue_part": 22.29442444712799
+        },
+        "px_std_mean": 21.725979509424494,
+        "xy_spread_mm": {
+          "gear": 34.40709059436489,
+          "socket": 36.101279268907945,
+          "blue_part": 41.33979517666845
+        },
+        "xy_spread_mm_mean": 37.282721679980426,
+        "clean_frames": [
+          18,
+          48,
+          54,
+          42
+        ]
+      }
+    },
+    "multi_clean": {
+      "variant": "multi_clean",
+      "frames_used": [
+        18,
+        48,
+        54,
+        42
+      ],
+      "reference_image": "frame_0018.png",
+      "n_objects": 3,
+      "objects": [
+        "gear",
+        "socket",
+        "blue_part"
+      ],
+      "requested_objects": [
+        "gear",
+        "socket",
+        "blue_part"
+      ],
+      "missing_objects": [],
+      "task_roles": {
+        "target_requested": "gear",
+        "goal_requested": "socket",
+        "target_used": "gear",
+        "goal_used": "socket",
+        "fallback": false
+      },
+      "palette": {
+        "obj_gear": [
+          162,
+          167,
+          163
+        ],
+        "obj_socket": [
+          41,
+          43,
+          47
+        ],
+        "obj_blue_part": [
+          46,
+          65,
+          105
+        ],
+        "bg_table": [
+          219,
+          219,
+          224
+        ]
+      },
+      "initial": {
+        "combined_px": 10.907094658458346,
+        "centroid_px": 1.4086726229356412,
+        "size_px": 18.99684407104541
+      },
+      "final": {
+        "combined_px": 10.63843925244114,
+        "centroid_px": 1.2407747059548804,
+        "size_px": 18.79532909297252
+      },
+      "revise_steps": 9,
+      "revise_accepted": 1,
+      "stable_initial": true,
+      "stable_revised": true,
+      "camera_pos_initial": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "camera_pos_revised": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "layout_xy": {
+        "gear": [
+          0.10393108142826057,
+          -0.1858885789663755
+        ],
+        "socket": [
+          -0.362332563150502,
+          0.35171841193167447
+        ],
+        "blue_part": [
+          0.28418449893134784,
+          0.01983817437003083
+        ]
+      },
+      "half_m": {
+        "gear": 0.05600098772815103,
+        "socket": 0.05216569913915753,
+        "blue_part": 0.058474858033407746
+      },
+      "cross_frame": {
+        "px_std": {
+          "gear": 26.5025148001697,
+          "socket": 16.38099928097579,
+          "blue_part": 22.29442444712799
+        },
+        "px_std_mean": 21.725979509424494,
+        "xy_spread_mm": {
+          "gear": 30.908182195930202,
+          "socket": 34.26528455869062,
+          "blue_part": 38.456766481686145
+        },
+        "xy_spread_mm_mean": 34.54341107876899,
+        "clean_frames": [
+          18,
+          48,
+          54,
+          42
+        ]
+      }
+    },
+    "multi_random": {
+      "variant": "multi_random",
+      "frames_used": [
+        0,
+        6,
+        30,
+        36
+      ],
+      "reference_image": "frame_0000.png",
+      "n_objects": 3,
+      "objects": [
+        "gear",
+        "socket",
+        "blue_part"
+      ],
+      "requested_objects": [
+        "gear",
+        "socket",
+        "blue_part"
+      ],
+      "missing_objects": [],
+      "task_roles": {
+        "target_requested": "gear",
+        "goal_requested": "socket",
+        "target_used": "gear",
+        "goal_used": "socket",
+        "fallback": false
+      },
+      "palette": {
+        "obj_gear": [
+          160,
+          165,
+          165
+        ],
+        "obj_socket": [
+          101,
+          105,
+          107
+        ],
+        "obj_blue_part": [
+          52,
+          68,
+          103
+        ],
+        "bg_table": [
+          219,
+          219,
+          224
+        ]
+      },
+      "initial": {
+        "combined_px": 10.211192537515089,
+        "centroid_px": 1.4622221664276136,
+        "size_px": 17.49794074217495
+      },
+      "final": {
+        "combined_px": 6.2420883636423214,
+        "centroid_px": 2.9367228248834203,
+        "size_px": 6.610731077517802
+      },
+      "revise_steps": 9,
+      "revise_accepted": 8,
+      "stable_initial": true,
+      "stable_revised": true,
+      "camera_pos_initial": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "camera_pos_revised": [
+        -0.027126367950002027,
+        -0.5434895676354172,
+        0.5925191198460615
+      ],
+      "layout_xy": {
+        "gear": [
+          0.07778648418882521,
+          -0.1515388566000391
+        ],
+        "socket": [
+          -0.15222406984934037,
+          0.05619490115767093
+        ],
+        "blue_part": [
+          0.2421300753687134,
+          0.013713220324946793
+        ]
+      },
+      "half_m": {
+        "gear": 0.051713902284953664,
+        "socket": 0.04671741123062376,
+        "blue_part": 0.05877002095123127
+      },
+      "cross_frame": {
+        "px_std": {
+          "gear": 26.5025148001697,
+          "socket": 16.38099928097579,
+          "blue_part": 22.29442444712799
+        },
+        "px_std_mean": 21.725979509424494,
+        "xy_spread_mm": {
+          "gear": 37.792271145809394,
+          "socket": 35.799285029030976,
+          "blue_part": 42.157571877618246
+        },
+        "xy_spread_mm_mean": 38.58304268415287,
+        "clean_frames": [
+          18,
+          48,
+          54,
+          42
+        ]
+      }
+    }
+  },
+  "raw_px_spread_clean": {
+    "gear": 26.5025148001697,
+    "socket": 16.38099928097579,
+    "blue_part": 22.29442444712799
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "objects": [
+    {
+      "name": "pan",
+      "kind": "cylinder",
+      "half": 0.05507979060148416,
+      "color": "obj_pan",
+      "xy": [
+        -0.060745209919989815,
+        -0.16775322443799384
+      ],
+      "z_rest": 0.05507979060148416,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.05507979060148416
+    },
+    {
+      "name": "plate",
+      "kind": "cylinder",
+      "half": 0.03771170991838739,
+      "color": "obj_plate",
+      "xy": [
+        0.07452812456701072,
+        -0.0250913648195199
+      ],
+      "z_rest": 0.03771170991838739,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.03771170991838739
+    },
+    {
+      "name": "bottle",
+      "kind": "cylinder",
+      "half": 0.04859420660820648,
+      "color": "obj_bottle",
+      "xy": [
+        -0.012635063321842147,
+        0.211925437924126
+      ],
+      "z_rest": 0.04859420660820648,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.04859420660820648
+    }
+  ],
+  "camera": {
+    "pos": [
+      0.0,
+      -0.55,
+      0.45
+    ],
+    "lookat": [
+      0.0,
+      0.05,
+      0.02
+    ],
+    "fovy": 45.0,
+    "width": 640,
+    "height": 360
+  },
+  "task": {
+    "kind": "pick_place",
+    "target": "plate",
+    "goal_region": "pan"
+  },
+  "meta": {
+    "source": "open_vocab",
+    "palette": {
+      "obj_pan": [
+        142,
+        130,
+        111
+      ],
+      "obj_plate": [
+        228,
+        86,
+        35
+      ],
+      "obj_bottle": [
+        154,
+        146,
+        119
+      ],
+      "bg_table": [
+        219,
+        219,
+        224
+      ]
+    }
+  }
+}

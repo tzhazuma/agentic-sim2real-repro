@@ -1,0 +1,478 @@
+{
+  "clip": "mobile_aloha_cook_shrimp",
+  "camera_stability": {
+    "camera_type": "mobile/panning",
+    "median_cam_shift_px": 2.618033988749895,
+    "max_cam_shift_px": 11.180339887498949,
+    "median_bg_diff": 8.58374834060669
+  },
+  "selected_clean": [
+    36,
+    30,
+    18,
+    24
+  ],
+  "random": [
+    0,
+    6,
+    30,
+    36
+  ],
+  "variants": {
+    "single_first": {
+      "variant": "single_first",
+      "frames_used": [
+        0
+      ],
+      "reference_image": "frame_0000.png",
+      "n_objects": 3,
+      "objects": [
+        "pan",
+        "plate",
+        "bottle"
+      ],
+      "requested_objects": [
+        "pan",
+        "plate",
+        "bottle"
+      ],
+      "missing_objects": [],
+      "task_roles": {
+        "target_requested": "plate",
+        "goal_requested": "pan",
+        "target_used": "plate",
+        "goal_used": "pan",
+        "fallback": false
+      },
+      "palette": {
+        "obj_pan": [
+          130,
+          118,
+          104
+        ],
+        "obj_plate": [
+          225,
+          87,
+          40
+        ],
+        "obj_bottle": [
+          122,
+          100,
+          69
+        ],
+        "bg_table": [
+          219,
+          219,
+          224
+        ]
+      },
+      "initial": {
+        "combined_px": 8.566565521046847,
+        "centroid_px": 3.407608945340307,
+        "size_px": 10.31791315141308
+      },
+      "final": {
+        "combined_px": 8.566565521046847,
+        "centroid_px": 3.407608945340307,
+        "size_px": 10.31791315141308
+      },
+      "revise_steps": 9,
+      "revise_accepted": 0,
+      "stable_initial": true,
+      "stable_revised": true,
+      "camera_pos_initial": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "camera_pos_revised": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "layout_xy": {
+        "pan": [
+          -0.1020398388750818,
+          -0.13144021312536175
+        ],
+        "plate": [
+          0.015086683932683594,
+          -0.02381159737356764
+        ],
+        "bottle": [
+          -0.03605247702013263,
+          -0.02291288109823164
+        ]
+      },
+      "half_m": {
+        "pan": 0.04392749183186769,
+        "plate": 0.02832824845226158,
+        "bottle": 0.039050106355215664
+      },
+      "cross_frame": {
+        "px_std": {
+          "pan": 17.141874134426576,
+          "plate": 20.27610746176919,
+          "bottle": 19.69680779727098
+        },
+        "px_std_mean": 19.038263131155585,
+        "xy_spread_mm": {
+          "pan": 29.41357888431357,
+          "plate": 49.56437954539704,
+          "bottle": 74.1197476172848
+        },
+        "xy_spread_mm_mean": 51.03256868233181,
+        "clean_frames": [
+          36,
+          30,
+          18,
+          24
+        ]
+      }
+    },
+    "single_clean": {
+      "variant": "single_clean",
+      "frames_used": [
+        36
+      ],
+      "reference_image": "frame_0036.png",
+      "n_objects": 3,
+      "objects": [
+        "pan",
+        "plate",
+        "bottle"
+      ],
+      "requested_objects": [
+        "pan",
+        "plate",
+        "bottle"
+      ],
+      "missing_objects": [],
+      "task_roles": {
+        "target_requested": "plate",
+        "goal_requested": "pan",
+        "target_used": "plate",
+        "goal_used": "pan",
+        "fallback": false
+      },
+      "palette": {
+        "obj_pan": [
+          142,
+          130,
+          111
+        ],
+        "obj_plate": [
+          228,
+          86,
+          35
+        ],
+        "obj_bottle": [
+          154,
+          146,
+          119
+        ],
+        "bg_table": [
+          219,
+          219,
+          224
+        ]
+      },
+      "initial": {
+        "combined_px": 8.081943276973854,
+        "centroid_px": 0.8724508930466209,
+        "size_px": 14.418984767854468
+      },
+      "final": {
+        "combined_px": 3.4269846209981893,
+        "centroid_px": 2.450323450778268,
+        "size_px": 1.9533223404398423
+      },
+      "revise_steps": 9,
+      "revise_accepted": 7,
+      "stable_initial": true,
+      "stable_revised": true,
+      "camera_pos_initial": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "camera_pos_revised": [
+        0.021577253989746296,
+        -0.5826569076395419,
+        0.6081318901536892
+      ],
+      "layout_xy": {
+        "pan": [
+          -0.06753759609073579,
+          -0.1690828541884388
+        ],
+        "plate": [
+          0.08949006692853391,
+          -0.018211760684703725
+        ],
+        "bottle": [
+          -0.019765736265608392,
+          0.21244247174651165
+        ]
+      },
+      "half_m": {
+        "pan": 0.05507979060148416,
+        "plate": 0.03771170991838739,
+        "bottle": 0.04859420660820648
+      },
+      "cross_frame": {
+        "px_std": {
+          "pan": 17.141874134426576,
+          "plate": 20.27610746176919,
+          "bottle": 19.69680779727098
+        },
+        "px_std_mean": 19.038263131155585,
+        "xy_spread_mm": {
+          "pan": 32.34460176295625,
+          "plate": 50.39935781193405,
+          "bottle": 66.43720341540231
+        },
+        "xy_spread_mm_mean": 49.72705433009754,
+        "clean_frames": [
+          36,
+          30,
+          18,
+          24
+        ]
+      }
+    },
+    "multi_clean": {
+      "variant": "multi_clean",
+      "frames_used": [
+        36,
+        30,
+        18,
+        24
+      ],
+      "reference_image": "frame_0036.png",
+      "n_objects": 3,
+      "objects": [
+        "pan",
+        "plate",
+        "bottle"
+      ],
+      "requested_objects": [
+        "pan",
+        "plate",
+        "bottle"
+      ],
+      "missing_objects": [],
+      "task_roles": {
+        "target_requested": "plate",
+        "goal_requested": "pan",
+        "target_used": "plate",
+        "goal_used": "pan",
+        "fallback": false
+      },
+      "palette": {
+        "obj_pan": [
+          148,
+          134,
+          114
+        ],
+        "obj_plate": [
+          233,
+          89,
+          36
+        ],
+        "obj_bottle": [
+          145,
+          136,
+          104
+        ],
+        "bg_table": [
+          219,
+          219,
+          224
+        ]
+      },
+      "initial": {
+        "combined_px": 9.121308634632742,
+        "centroid_px": 0.991770851060609,
+        "size_px": 16.259075567144265
+      },
+      "final": {
+        "combined_px": 3.7688050557155695,
+        "centroid_px": 2.587303213389234,
+        "size_px": 2.36300368465267
+      },
+      "revise_steps": 9,
+      "revise_accepted": 7,
+      "stable_initial": true,
+      "stable_revised": true,
+      "camera_pos_initial": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "camera_pos_revised": [
+        0.02197627161601031,
+        -0.6020610056525241,
+        0.6148317106049458
+      ],
+      "layout_xy": {
+        "pan": [
+          -0.07833421108266399,
+          -0.14886816220255708
+        ],
+        "plate": [
+          0.08579424368722431,
+          0.032705919629670455
+        ],
+        "bottle": [
+          -0.07736340336901652,
+          0.3109778919673232
+        ]
+      },
+      "half_m": {
+        "pan": 0.06143420928033621,
+        "plate": 0.04247854568112345,
+        "bottle": 0.05442920928378249
+      },
+      "cross_frame": {
+        "px_std": {
+          "pan": 17.141874134426576,
+          "plate": 20.27610746176919,
+          "bottle": 19.69680779727098
+        },
+        "px_std_mean": 19.038263131155585,
+        "xy_spread_mm": {
+          "pan": 32.691087808670474,
+          "plate": 51.35224389198215,
+          "bottle": 68.05273828287737
+        },
+        "xy_spread_mm_mean": 50.698689994510005,
+        "clean_frames": [
+          36,
+          30,
+          18,
+          24
+        ]
+      }
+    },
+    "multi_random": {
+      "variant": "multi_random",
+      "frames_used": [
+        0,
+        6,
+        30,
+        36
+      ],
+      "reference_image": "frame_0000.png",
+      "n_objects": 3,
+      "objects": [
+        "pan",
+        "plate",
+        "bottle"
+      ],
+      "requested_objects": [
+        "pan",
+        "plate",
+        "bottle"
+      ],
+      "missing_objects": [],
+      "task_roles": {
+        "target_requested": "plate",
+        "goal_requested": "pan",
+        "target_used": "plate",
+        "goal_used": "pan",
+        "fallback": false
+      },
+      "palette": {
+        "obj_pan": [
+          139,
+          127,
+          110
+        ],
+        "obj_plate": [
+          223,
+          86,
+          38
+        ],
+        "obj_bottle": [
+          138,
+          122,
+          93
+        ],
+        "bg_table": [
+          219,
+          219,
+          224
+        ]
+      },
+      "initial": {
+        "combined_px": 7.74171865492073,
+        "centroid_px": 0.9138360972062273,
+        "size_px": 13.655765115429006
+      },
+      "final": {
+        "combined_px": 3.229704564807756,
+        "centroid_px": 2.582398985930068,
+        "size_px": 1.2946111577553765
+      },
+      "revise_steps": 9,
+      "revise_accepted": 7,
+      "stable_initial": true,
+      "stable_revised": true,
+      "camera_pos_initial": [
+        0.0,
+        -0.55,
+        0.45
+      ],
+      "camera_pos_revised": [
+        0.04486969177813534,
+        -0.5680782956837687,
+        0.6254465413044271
+      ],
+      "layout_xy": {
+        "pan": [
+          -0.08571277943613595,
+          -0.14655335426334817
+        ],
+        "plate": [
+          0.06884653986149776,
+          0.0019983080375941004
+        ],
+        "bottle": [
+          -0.03373456369751373,
+          0.10763975705741043
+        ]
+      },
+      "half_m": {
+        "pan": 0.05462162824985937,
+        "plate": 0.03531643001405019,
+        "bottle": 0.0451908303172508
+      },
+      "cross_frame": {
+        "px_std": {
+          "pan": 17.141874134426576,
+          "plate": 20.27610746176919,
+          "bottle": 19.69680779727098
+        },
+        "px_std_mean": 19.038263131155585,
+        "xy_spread_mm": {
+          "pan": 32.12312308368149,
+          "plate": 49.58471294286781,
+          "bottle": 64.11445707258228
+        },
+        "xy_spread_mm_mean": 48.60743103304386,
+        "clean_frames": [
+          36,
+          30,
+          18,
+          24
+        ]
+      }
+    }
+  },
+  "raw_px_spread_clean": {
+    "pan": 17.141874134426576,
+    "plate": 20.27610746176919,
+    "bottle": 19.69680779727098
+  }
+}

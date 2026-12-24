@@ -1,0 +1,65 @@
+[
+  {
+    "iter": 0,
+    "stage": "init",
+    "residual_px": 31.262848156378034,
+    "accepted": null,
+    "note": "objects=1"
+  },
+  {
+    "iter": 1,
+    "stage": "camera",
+    "residual_px": 7.6594621043154625,
+    "accepted": true,
+    "note": "31.26 -> 7.66px (cen 4.71, size 5.90)"
+  },
+  {
+    "iter": 1,
+    "stage": "layout",
+    "residual_px": 7.6594621043154625,
+    "accepted": false,
+    "note": "7.66 -> 8.05px (cen 5.24, size 5.63)"
+  },
+  {
+    "iter": 2,
+    "stage": "camera",
+    "residual_px": 5.666247810165741,
+    "accepted": true,
+    "note": "7.66 -> 5.67px (cen 5.16, size 1.02)"
+  },
+  {
+    "iter": 2,
+    "stage": "layout",
+    "residual_px": 5.666247810165741,
+    "accepted": false,
+    "note": "5.67 -> 5.75px (cen 5.27, size 0.96)"
+  },
+  {
+    "iter": 3,
+    "stage": "camera",
+    "residual_px": 5.3513777812228955,
+    "accepted": true,
+    "note": "5.67 -> 5.35px (cen 5.23, size 0.24)"
+  },
+  {
+    "iter": 3,
+    "stage": "layout",
+    "residual_px": 5.3513777812228955,
+    "accepted": false,
+    "note": "5.35 -> 5.35px (cen 5.24, size 0.24)"
+  },
+  {
+    "iter": 4,
+    "stage": "camera",
+    "residual_px": 5.297954122153481,
+    "accepted": true,
+    "note": "5.35 -> 5.30px (cen 5.25, size 0.10)"
+  },
+  {
+    "iter": 4,
+    "stage": "layout",
+    "residual_px": 5.297954122153481,
+    "accepted": false,
+    "note": "5.30 -> 5.30px (cen 5.25, size 0.11)"
+  }
+]

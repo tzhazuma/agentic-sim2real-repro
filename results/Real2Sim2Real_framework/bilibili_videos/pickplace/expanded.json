@@ -1,0 +1,819 @@
+{
+  "stats": {
+    "requested": 12,
+    "generated": 12,
+    "attempts": 18,
+    "rejected_structural": 6,
+    "valid_rate": 0.6666666666666666,
+    "anchor_mean": 1.0,
+    "anchor_min": 1.0,
+    "sigma": 0.03,
+    "camera_jitter": false
+  },
+  "envs": [
+    {
+      "objects": [
+        {
+          "name": "purple_cube",
+          "kind": "cylinder",
+          "half": 0.03617835179706524,
+          "color": "obj_purple_cube",
+          "xy": [
+            0.11995922998550701,
+            -0.11087187342281962
+          ],
+          "z_rest": 0.03617835179706524,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03617835179706524
+        },
+        {
+          "name": "red_bin",
+          "kind": "cylinder",
+          "half": 0.03635140775765447,
+          "color": "obj_red_bin",
+          "xy": [
+            0.17183940936586098,
+            -0.01947438117986588
+          ],
+          "z_rest": 0.03635140775765447,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03635140775765447
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.0,
+          -0.65,
+          0.55
+        ],
+        "lookat": [
+          0.0,
+          0.0,
+          0.02
+        ],
+        "fovy": 45.0,
+        "width": 640,
+        "height": 362
+      },
+      "task": {
+        "kind": "pick_place",
+        "target": "purple_cube",
+        "goal_region": "red_bin"
+      },
+      "meta": {
+        "source": "open_vocab",
+        "palette": {
+          "obj_purple_cube": [
+            118,
+            46,
+            57
+          ],
+          "obj_red_bin": [
+            117,
+            46,
+            57
+          ]
+        }
+      }
+    },
+    {
+      "objects": [
+        {
+          "name": "purple_cube",
+          "kind": "cylinder",
+          "half": 0.03617835179706524,
+          "color": "obj_purple_cube",
+          "xy": [
+            0.10011724215787188,
+            -0.09606087587679603
+          ],
+          "z_rest": 0.03617835179706524,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03617835179706524
+        },
+        {
+          "name": "red_bin",
+          "kind": "cylinder",
+          "half": 0.03635140775765447,
+          "color": "obj_red_bin",
+          "xy": [
+            0.19174673120646663,
+            0.005791044199420191
+          ],
+          "z_rest": 0.03635140775765447,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03635140775765447
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.0,
+          -0.65,
+          0.55
+        ],
+        "lookat": [
+          0.0,
+          0.0,
+          0.02
+        ],
+        "fovy": 45.0,
+        "width": 640,
+        "height": 362
+      },
+      "task": {
+        "kind": "pick_place",
+        "target": "purple_cube",
+        "goal_region": "red_bin"
+      },
+      "meta": {
+        "source": "open_vocab",
+        "palette": {
+          "obj_purple_cube": [
+            118,
+            46,
+            57
+          ],
+          "obj_red_bin": [
+            117,
+            46,
+            57
+          ]
+        }
+      }
+    },
+    {
+      "objects": [
+        {
+          "name": "purple_cube",
+          "kind": "cylinder",
+          "half": 0.03617835179706524,
+          "color": "obj_purple_cube",
+          "xy": [
+            0.09507526627849543,
+            -0.14487137165546216
+          ],
+          "z_rest": 0.03617835179706524,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03617835179706524
+        },
+        {
+          "name": "red_bin",
+          "kind": "cylinder",
+          "half": 0.03635140775765447,
+          "color": "obj_red_bin",
+          "xy": [
+            0.13392849597644194,
+            -0.021381605314039764
+          ],
+          "z_rest": 0.03635140775765447,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03635140775765447
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.0,
+          -0.65,
+          0.55
+        ],
+        "lookat": [
+          0.0,
+          0.0,
+          0.02
+        ],
+        "fovy": 45.0,
+        "width": 640,
+        "height": 362
+      },
+      "task": {
+        "kind": "pick_place",
+        "target": "purple_cube",
+        "goal_region": "red_bin"
+      },
+      "meta": {
+        "source": "open_vocab",
+        "palette": {
+          "obj_purple_cube": [
+            118,
+            46,
+            57
+          ],
+          "obj_red_bin": [
+            117,
+            46,
+            57
+          ]
+        }
+      }
+    },
+    {
+      "objects": [
+        {
+          "name": "purple_cube",
+          "kind": "cylinder",
+          "half": 0.03617835179706524,
+          "color": "obj_purple_cube",
+          "xy": [
+            0.04643640011354018,
+            -0.11347247744205693
+          ],
+          "z_rest": 0.03617835179706524,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03617835179706524
+        },
+        {
+          "name": "red_bin",
+          "kind": "cylinder",
+          "half": 0.03635140775765447,
+          "color": "obj_red_bin",
+          "xy": [
+            0.11524940143497056,
+            -0.04458940533556062
+          ],
+          "z_rest": 0.03635140775765447,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03635140775765447
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.0,
+          -0.65,
+          0.55
+        ],
+        "lookat": [
+          0.0,
+          0.0,
+          0.02
+        ],
+        "fovy": 45.0,
+        "width": 640,
+        "height": 362
+      },
+      "task": {
+        "kind": "pick_place",
+        "target": "purple_cube",
+        "goal_region": "red_bin"
+      },
+      "meta": {
+        "source": "open_vocab",
+        "palette": {
+          "obj_purple_cube": [
+            118,
+            46,
+            57
+          ],
+          "obj_red_bin": [
+            117,
+            46,
+            57
+          ]
+        }
+      }
+    },
+    {
+      "objects": [
+        {
+          "name": "purple_cube",
+          "kind": "cylinder",
+          "half": 0.03617835179706524,
+          "color": "obj_purple_cube",
+          "xy": [
+            0.09985955386698592,
+            -0.1163977322151552
+          ],
+          "z_rest": 0.03617835179706524,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03617835179706524
+        },
+        {
+          "name": "red_bin",
+          "kind": "cylinder",
+          "half": 0.03635140775765447,
+          "color": "obj_red_bin",
+          "xy": [
+            0.1649756459437865,
+            0.008654016388823255
+          ],
+          "z_rest": 0.03635140775765447,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03635140775765447
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.0,
+          -0.65,
+          0.55
+        ],
+        "lookat": [
+          0.0,
+          0.0,
+          0.02
+        ],
+        "fovy": 45.0,
+        "width": 640,
+        "height": 362
+      },
+      "task": {
+        "kind": "pick_place",
+        "target": "purple_cube",
+        "goal_region": "red_bin"
+      },
+      "meta": {
+        "source": "open_vocab",
+        "palette": {
+          "obj_purple_cube": [
+            118,
+            46,
+            57
+          ],
+          "obj_red_bin": [
+            117,
+            46,
+            57
+          ]
+        }
+      }
+    },
+    {
+      "objects": [
+        {
+          "name": "purple_cube",
+          "kind": "cylinder",
+          "half": 0.03617835179706524,
+          "color": "obj_purple_cube",
+          "xy": [
+            0.11141057305527087,
+            -0.09068335998350634
+          ],
+          "z_rest": 0.03617835179706524,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03617835179706524
+        },
+        {
+          "name": "red_bin",
+          "kind": "cylinder",
+          "half": 0.03635140775765447,
+          "color": "obj_red_bin",
+          "xy": [
+            0.15906650352775273,
+            -0.011960203423259432
+          ],
+          "z_rest": 0.03635140775765447,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03635140775765447
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.0,
+          -0.65,
+          0.55
+        ],
+        "lookat": [
+          0.0,
+          0.0,
+          0.02
+        ],
+        "fovy": 45.0,
+        "width": 640,
+        "height": 362
+      },
+      "task": {
+        "kind": "pick_place",
+        "target": "purple_cube",
+        "goal_region": "red_bin"
+      },
+      "meta": {
+        "source": "open_vocab",
+        "palette": {
+          "obj_purple_cube": [
+            118,
+            46,
+            57
+          ],
+          "obj_red_bin": [
+            117,
+            46,
+            57
+          ]
+        }
+      }
+    },
+    {
+      "objects": [
+        {
+          "name": "purple_cube",
+          "kind": "cylinder",
+          "half": 0.03617835179706524,
+          "color": "obj_purple_cube",
+          "xy": [
+            0.09657246507015502,
+            -0.11079713653486364
+          ],
+          "z_rest": 0.03617835179706524,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03617835179706524
+        },
+        {
+          "name": "red_bin",
+          "kind": "cylinder",
+          "half": 0.03635140775765447,
+          "color": "obj_red_bin",
+          "xy": [
+            0.1761459939544024,
+            0.022181549662165744
+          ],
+          "z_rest": 0.03635140775765447,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03635140775765447
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.0,
+          -0.65,
+          0.55
+        ],
+        "lookat": [
+          0.0,
+          0.0,
+          0.02
+        ],
+        "fovy": 45.0,
+        "width": 640,
+        "height": 362
+      },
+      "task": {
+        "kind": "pick_place",
+        "target": "purple_cube",
+        "goal_region": "red_bin"
+      },
+      "meta": {
+        "source": "open_vocab",
+        "palette": {
+          "obj_purple_cube": [
+            118,
+            46,
+            57
+          ],
+          "obj_red_bin": [
+            117,
+            46,
+            57
+          ]
+        }
+      }
+    },
+    {
+      "objects": [
+        {
+          "name": "purple_cube",
+          "kind": "cylinder",
+          "half": 0.03617835179706524,
+          "color": "obj_purple_cube",
+          "xy": [
+            0.07841535738958161,
+            -0.06149101428190869
+          ],
+          "z_rest": 0.03617835179706524,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03617835179706524
+        },
+        {
+          "name": "red_bin",
+          "kind": "cylinder",
+          "half": 0.03635140775765447,
+          "color": "obj_red_bin",
+          "xy": [
+            0.19300299256603165,
+            0.0008179573265557523
+          ],
+          "z_rest": 0.03635140775765447,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03635140775765447
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.0,
+          -0.65,
+          0.55
+        ],
+        "lookat": [
+          0.0,
+          0.0,
+          0.02
+        ],
+        "fovy": 45.0,
+        "width": 640,
+        "height": 362
+      },
+      "task": {
+        "kind": "pick_place",
+        "target": "purple_cube",
+        "goal_region": "red_bin"
+      },
+      "meta": {
+        "source": "open_vocab",
+        "palette": {
+          "obj_purple_cube": [
+            118,
+            46,
+            57
+          ],
+          "obj_red_bin": [
+            117,
+            46,
+            57
+          ]
+        }
+      }
+    },
+    {
+      "objects": [
+        {
+          "name": "purple_cube",
+          "kind": "cylinder",
+          "half": 0.03617835179706524,
+          "color": "obj_purple_cube",
+          "xy": [
+            0.12412099226258431,
+            -0.1163264119601734
+          ],
+          "z_rest": 0.03617835179706524,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03617835179706524
+        },
+        {
+          "name": "red_bin",
+          "kind": "cylinder",
+          "half": 0.03635140775765447,
+          "color": "obj_red_bin",
+          "xy": [
+            0.19636735035867126,
+            0.03618636479904187
+          ],
+          "z_rest": 0.03635140775765447,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03635140775765447
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.0,
+          -0.65,
+          0.55
+        ],
+        "lookat": [
+          0.0,
+          0.0,
+          0.02
+        ],
+        "fovy": 45.0,
+        "width": 640,
+        "height": 362
+      },
+      "task": {
+        "kind": "pick_place",
+        "target": "purple_cube",
+        "goal_region": "red_bin"
+      },
+      "meta": {
+        "source": "open_vocab",
+        "palette": {
+          "obj_purple_cube": [
+            118,
+            46,
+            57
+          ],
+          "obj_red_bin": [
+            117,
+            46,
+            57
+          ]
+        }
+      }
+    },
+    {
+      "objects": [
+        {
+          "name": "purple_cube",
+          "kind": "cylinder",
+          "half": 0.03617835179706524,
+          "color": "obj_purple_cube",
+          "xy": [
+            0.10309426593840856,
+            -0.1420027847572665
+          ],
+          "z_rest": 0.03617835179706524,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03617835179706524
+        },
+        {
+          "name": "red_bin",
+          "kind": "cylinder",
+          "half": 0.03635140775765447,
+          "color": "obj_red_bin",
+          "xy": [
+            0.2048077661664665,
+            -0.03749870654772163
+          ],
+          "z_rest": 0.03635140775765447,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03635140775765447
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.0,
+          -0.65,
+          0.55
+        ],
+        "lookat": [
+          0.0,
+          0.0,
+          0.02
+        ],
+        "fovy": 45.0,
+        "width": 640,
+        "height": 362
+      },
+      "task": {
+        "kind": "pick_place",
+        "target": "purple_cube",
+        "goal_region": "red_bin"
+      },
+      "meta": {
+        "source": "open_vocab",
+        "palette": {
+          "obj_purple_cube": [
+            118,
+            46,
+            57
+          ],
+          "obj_red_bin": [
+            117,
+            46,
+            57
+          ]
+        }
+      }
+    },
+    {
+      "objects": [
+        {
+          "name": "purple_cube",
+          "kind": "cylinder",
+          "half": 0.03617835179706524,
+          "color": "obj_purple_cube",
+          "xy": [
+            0.12605641223651126,
+            -0.11466590388829828
+          ],
+          "z_rest": 0.03617835179706524,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03617835179706524
+        },
+        {
+          "name": "red_bin",
+          "kind": "cylinder",
+          "half": 0.03635140775765447,
+          "color": "obj_red_bin",
+          "xy": [
+            0.20013091621662618,
+            0.016989444917998097
+          ],
+          "z_rest": 0.03635140775765447,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03635140775765447
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.0,
+          -0.65,
+          0.55
+        ],
+        "lookat": [
+          0.0,
+          0.0,
+          0.02
+        ],
+        "fovy": 45.0,
+        "width": 640,
+        "height": 362
+      },
+      "task": {
+        "kind": "pick_place",
+        "target": "purple_cube",
+        "goal_region": "red_bin"
+      },
+      "meta": {
+        "source": "open_vocab",
+        "palette": {
+          "obj_purple_cube": [
+            118,
+            46,
+            57
+          ],
+          "obj_red_bin": [
+            117,
+            46,
+            57
+          ]
+        }
+      }
+    },
+    {
+      "objects": [
+        {
+          "name": "purple_cube",
+          "kind": "cylinder",
+          "half": 0.03617835179706524,
+          "color": "obj_purple_cube",
+          "xy": [
+            0.13518790203745268,
+            -0.1730140239434801
+          ],
+          "z_rest": 0.03617835179706524,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03617835179706524
+        },
+        {
+          "name": "red_bin",
+          "kind": "cylinder",
+          "half": 0.03635140775765447,
+          "color": "obj_red_bin",
+          "xy": [
+            0.15418759908035912,
+            -0.002110798971161041
+          ],
+          "z_rest": 0.03635140775765447,
+          "movable": true,
+          "yaw_deg": 0.0,
+          "h": 0.03635140775765447
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.0,
+          -0.65,
+          0.55
+        ],
+        "lookat": [
+          0.0,
+          0.0,
+          0.02
+        ],
+        "fovy": 45.0,
+        "width": 640,
+        "height": 362
+      },
+      "task": {
+        "kind": "pick_place",
+        "target": "purple_cube",
+        "goal_region": "red_bin"
+      },
+      "meta": {
+        "source": "open_vocab",
+        "palette": {
+          "obj_purple_cube": [
+            118,
+            46,
+            57
+          ],
+          "obj_red_bin": [
+            117,
+            46,
+            57
+          ]
+        }
+      }
+    }
+  ]
+}

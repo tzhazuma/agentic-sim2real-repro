@@ -1,0 +1,779 @@
+{
+  "clip": "aloha_unleashed_gear_insert",
+  "requested_objects": [
+    "gear",
+    "socket",
+    "blue_part"
+  ],
+  "prompts": [
+    {
+      "name": "gear",
+      "text": "white gear."
+    },
+    {
+      "name": "socket",
+      "text": "socket."
+    },
+    {
+      "name": "blue_part",
+      "text": "blue object."
+    },
+    {
+      "name": "robot_arm",
+      "text": "robot arm."
+    }
+  ],
+  "candidate_frames": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    30,
+    36,
+    42,
+    48,
+    54
+  ],
+  "K": 4,
+  "selected_clean": [
+    18,
+    48,
+    54,
+    42
+  ],
+  "random": [
+    0,
+    6,
+    30,
+    36
+  ],
+  "per_frame": {
+    "0": {
+      "pair_iou_max": 0.9871856165846101,
+      "pairs": [
+        [
+          "gear",
+          "socket",
+          0.9871856165846101
+        ],
+        [
+          "gear",
+          "blue_part",
+          0.0
+        ],
+        [
+          "socket",
+          "blue_part",
+          0.0
+        ]
+      ],
+      "frame": 0,
+      "prev_frame": 1,
+      "arm_detected": true,
+      "arm_area": 7940.0,
+      "occlusion": {
+        "gear": 0.0,
+        "socket": 0.0,
+        "blue_part": 0.0
+      },
+      "mean_occlusion": 0.0,
+      "valid_objects": [
+        "gear",
+        "socket",
+        "blue_part"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "gear": 0.96875,
+        "socket": 0.96875,
+        "blue_part": 0.96875
+      },
+      "lowconf_objects": [
+        "gear",
+        "socket"
+      ],
+      "mean_abs_diff": 22.472070693969727,
+      "bg_diff": 20.594017028808594,
+      "cam_shift_px": 12.083045973594572,
+      "cam_shift_peak": 0.09336015234501312,
+      "obj_uv": {
+        "gear": [
+          315.51824188451593,
+          252.4854926745188
+        ],
+        "socket": [
+          315.51164797239,
+          252.49410411274087
+        ],
+        "blue_part": [
+          415.3496830163497,
+          183.08575241908576
+        ]
+      },
+      "obj_area": {
+        "gear": 3481.0,
+        "socket": 3477.0,
+        "blue_part": 2997.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [
+        "gear",
+        "socket"
+      ],
+      "clean_score": 2.6591868689956346,
+      "motion_norm": 2.3728206454705116,
+      "shift_norm": 3.0
+    },
+    "6": {
+      "pair_iou_max": 0.9842558677821838,
+      "pairs": [
+        [
+          "gear",
+          "socket",
+          0.9842558677821838
+        ],
+        [
+          "gear",
+          "blue_part",
+          0.047694265312178484
+        ],
+        [
+          "socket",
+          "blue_part",
+          0.04707394622068082
+        ]
+      ],
+      "frame": 6,
+      "prev_frame": 5,
+      "arm_detected": true,
+      "arm_area": 10467.0,
+      "occlusion": {
+        "gear": 0.0,
+        "socket": 0.0,
+        "blue_part": 0.05640341680017663
+      },
+      "mean_occlusion": 0.01880113893339221,
+      "valid_objects": [
+        "gear",
+        "socket",
+        "blue_part"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "gear": 0.96484375,
+        "socket": 0.96484375,
+        "blue_part": 0.94921875
+      },
+      "lowconf_objects": [
+        "blue_part",
+        "gear",
+        "socket"
+      ],
+      "mean_abs_diff": 9.09919261932373,
+      "bg_diff": 9.549442291259766,
+      "cam_shift_px": 2.23606797749979,
+      "cam_shift_peak": 0.4319864623129317,
+      "obj_uv": {
+        "gear": [
+          345.2542762318101,
+          256.23308654582587
+        ],
+        "socket": [
+          345.2373530914665,
+          256.2082268778743
+        ],
+        "blue_part": [
+          399.2837185468864,
+          255.44798942797811
+        ]
+      },
+      "obj_area": {
+        "gear": 3917.0,
+        "socket": 3914.0,
+        "blue_part": 74158.0
+      },
+      "area_outliers": [
+        "blue_part"
+      ],
+      "duplicate_objects": [
+        "gear",
+        "socket"
+      ],
+      "clean_score": 2.1649162708138454,
+      "motion_norm": 0.9607816030072397,
+      "shift_norm": 0.8172560023684432
+    },
+    "12": {
+      "pair_iou_max": 0.04732059648573717,
+      "pairs": [
+        [
+          "gear",
+          "socket",
+          0.0
+        ],
+        [
+          "gear",
+          "blue_part",
+          0.04732059648573717
+        ],
+        [
+          "socket",
+          "blue_part",
+          0.0020305905253584404
+        ]
+      ],
+      "frame": 12,
+      "prev_frame": 11,
+      "arm_detected": true,
+      "arm_area": 8903.0,
+      "occlusion": {
+        "gear": 0.0,
+        "socket": 0.7235769503414021,
+        "blue_part": 0.03310439711029687
+      },
+      "mean_occlusion": 0.252227115817233,
+      "valid_objects": [
+        "gear",
+        "socket",
+        "blue_part"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "gear": 0.96484375,
+        "socket": 0.93359375,
+        "blue_part": 0.95703125
+      },
+      "lowconf_objects": [
+        "blue_part"
+      ],
+      "mean_abs_diff": 9.842035293579102,
+      "bg_diff": 7.751140594482422,
+      "cam_shift_px": 1.4142135623730951,
+      "cam_shift_peak": 0.4102728688512562,
+      "obj_uv": {
+        "gear": [
+          346.84172476116703,
+          257.001032791118
+        ],
+        "socket": [
+          193.57037037037037,
+          87.3275720164609
+        ],
+        "blue_part": [
+          399.10735471748757,
+          255.7746342772782
+        ]
+      },
+      "obj_area": {
+        "gear": 3873.0,
+        "socket": 1215.0,
+        "blue_part": 74510.0
+      },
+      "area_outliers": [
+        "blue_part"
+      ],
+      "duplicate_objects": [],
+      "clean_score": 0.9463446426285103,
+      "motion_norm": 1.039218185813232,
+      "shift_norm": 0.5168780797856488
+    },
+    "18": {
+      "pair_iou_max": 0.0,
+      "pairs": [
+        [
+          "gear",
+          "socket",
+          0.0
+        ],
+        [
+          "gear",
+          "blue_part",
+          0.0
+        ],
+        [
+          "socket",
+          "blue_part",
+          0.0
+        ]
+      ],
+      "frame": 18,
+      "prev_frame": 17,
+      "arm_detected": true,
+      "arm_area": 14040.0,
+      "occlusion": {
+        "gear": 0.0,
+        "socket": 0.0,
+        "blue_part": 0.0
+      },
+      "mean_occlusion": 0.0,
+      "valid_objects": [
+        "gear",
+        "socket",
+        "blue_part"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "gear": 0.9609375,
+        "socket": 0.94140625,
+        "blue_part": 0.96875
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 5.484236240386963,
+      "bg_diff": 3.1229310035705566,
+      "cam_shift_px": 1.0,
+      "cam_shift_peak": 0.3332336856789533,
+      "obj_uv": {
+        "gear": [
+          349.0471337579618,
+          256.1424203821656
+        ],
+        "socket": [
+          193.27858293075684,
+          86.63607085346216
+        ],
+        "blue_part": [
+          450.8237617745366,
+          182.46642357945913
+        ]
+      },
+      "obj_area": {
+        "gear": 3925.0,
+        "socket": 1242.0,
+        "blue_part": 3291.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 0.18891344133118737,
+      "motion_norm": 0.5790792113928233,
+      "shift_norm": 0.3654879952631136
+    },
+    "24": {
+      "pair_iou_max": 0.0,
+      "pairs": [
+        [
+          "gear",
+          "socket",
+          0.0
+        ],
+        [
+          "gear",
+          "blue_part",
+          0.0
+        ],
+        [
+          "socket",
+          "blue_part",
+          0.0
+        ]
+      ],
+      "frame": 24,
+      "prev_frame": 23,
+      "arm_detected": true,
+      "arm_area": 14611.0,
+      "occlusion": {
+        "gear": 0.0,
+        "socket": 0.0,
+        "blue_part": 0.0
+      },
+      "mean_occlusion": 0.0,
+      "valid_objects": [
+        "gear",
+        "socket",
+        "blue_part"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "gear": 0.96484375,
+        "socket": 0.93359375,
+        "blue_part": 0.9609375
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 15.219483375549316,
+      "bg_diff": 10.997498512268066,
+      "cam_shift_px": 7.810249675906654,
+      "cam_shift_peak": 0.11912861770443968,
+      "obj_uv": {
+        "gear": [
+          428.3258949325895,
+          235.56376878971022
+        ],
+        "socket": [
+          182.7705601907032,
+          55.71275327771156
+        ],
+        "blue_part": [
+          524.8211842415664,
+          140.85987261146497
+        ]
+      },
+      "obj_area": {
+        "gear": 6453.0,
+        "socket": 1678.0,
+        "blue_part": 4239.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 0.8923148314583789,
+      "motion_norm": 1.6070216607403887,
+      "shift_norm": 2.8545524965515057
+    },
+    "30": {
+      "pair_iou_max": 0.0,
+      "pairs": [
+        [
+          "gear",
+          "socket",
+          0.0
+        ],
+        [
+          "gear",
+          "blue_part",
+          0.0
+        ],
+        [
+          "socket",
+          "blue_part",
+          0.0
+        ]
+      ],
+      "frame": 30,
+      "prev_frame": 29,
+      "arm_detected": true,
+      "arm_area": 16759.0,
+      "occlusion": {
+        "gear": 0.0,
+        "socket": 0.0,
+        "blue_part": 0.0
+      },
+      "mean_occlusion": 0.0,
+      "valid_objects": [
+        "gear",
+        "socket",
+        "blue_part"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "gear": 0.96875,
+        "socket": 0.94140625,
+        "blue_part": 0.96484375
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 12.514166831970215,
+      "bg_diff": 7.896315574645996,
+      "cam_shift_px": 6.4031242374328485,
+      "cam_shift_peak": 0.29350392153007027,
+      "obj_uv": {
+        "gear": [
+          425.76878360703387,
+          251.11379160005814
+        ],
+        "socket": [
+          165.7772675086108,
+          67.2979334098737
+        ],
+        "blue_part": [
+          518.0679886685552,
+          152.25212464589234
+        ]
+      },
+      "obj_area": {
+        "gear": 6881.0,
+        "socket": 1742.0,
+        "blue_part": 4236.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 0.7323265931601097,
+      "motion_norm": 1.321367924840564,
+      "shift_norm": 2.3402650409599848
+    },
+    "36": {
+      "pair_iou_max": 0.0,
+      "pairs": [
+        [
+          "gear",
+          "socket",
+          0.0
+        ],
+        [
+          "gear",
+          "blue_part",
+          0.0
+        ],
+        [
+          "socket",
+          "blue_part",
+          0.0
+        ]
+      ],
+      "frame": 36,
+      "prev_frame": 35,
+      "arm_detected": true,
+      "arm_area": 14789.0,
+      "occlusion": {
+        "gear": 0.0,
+        "socket": 0.0,
+        "blue_part": 0.0
+      },
+      "mean_occlusion": 0.0,
+      "valid_objects": [
+        "gear",
+        "socket",
+        "blue_part"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "gear": 0.96875,
+        "socket": 0.9375,
+        "blue_part": 0.96484375
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 17.51569938659668,
+      "bg_diff": 11.610286712646484,
+      "cam_shift_px": 4.47213595499958,
+      "cam_shift_peak": 0.3601313107123231,
+      "obj_uv": {
+        "gear": [
+          416.0656945279615,
+          262.6325917017438
+        ],
+        "socket": [
+          161.54688410017474,
+          81.33721607454864
+        ],
+        "blue_part": [
+          508.5008427642668,
+          164.1437515049362
+        ]
+      },
+      "obj_area": {
+        "gear": 6652.0,
+        "socket": 1717.0,
+        "blue_part": 4153.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 0.6967981145232931,
+      "motion_norm": 1.8494785678795784,
+      "shift_norm": 1.6345120047368864
+    },
+    "42": {
+      "pair_iou_max": 0.0,
+      "pairs": [
+        [
+          "gear",
+          "socket",
+          0.0
+        ],
+        [
+          "gear",
+          "blue_part",
+          0.0
+        ],
+        [
+          "socket",
+          "blue_part",
+          0.0
+        ]
+      ],
+      "frame": 42,
+      "prev_frame": 41,
+      "arm_detected": true,
+      "arm_area": 9583.0,
+      "occlusion": {
+        "gear": 0.0,
+        "socket": 0.0,
+        "blue_part": 0.0
+      },
+      "mean_occlusion": 0.0,
+      "valid_objects": [
+        "gear",
+        "socket",
+        "blue_part"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "gear": 0.96875,
+        "socket": 0.94140625,
+        "blue_part": 0.96875
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 6.679491996765137,
+      "bg_diff": 4.355868339538574,
+      "cam_shift_px": 2.23606797749979,
+      "cam_shift_peak": 0.39922576367442153,
+      "obj_uv": {
+        "gear": [
+          410.0650098499773,
+          268.28095165934235
+        ],
+        "socket": [
+          157.63530778164923,
+          87.45296167247386
+        ],
+        "blue_part": [
+          502.57880698351113,
+          169.0041222114452
+        ]
+      },
+      "obj_area": {
+        "gear": 6599.0,
+        "socket": 1722.0,
+        "blue_part": 4124.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 0.30450839744514924,
+      "motion_norm": 0.7052859848573027,
+      "shift_norm": 0.8172560023684432
+    },
+    "48": {
+      "pair_iou_max": 0.0,
+      "pairs": [
+        [
+          "gear",
+          "socket",
+          0.0
+        ],
+        [
+          "gear",
+          "blue_part",
+          0.0
+        ],
+        [
+          "socket",
+          "blue_part",
+          0.0
+        ]
+      ],
+      "frame": 48,
+      "prev_frame": 47,
+      "arm_detected": true,
+      "arm_area": 9858.0,
+      "occlusion": {
+        "gear": 0.0,
+        "socket": 0.0,
+        "blue_part": 0.0
+      },
+      "mean_occlusion": 0.0,
+      "valid_objects": [
+        "gear",
+        "socket",
+        "blue_part"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "gear": 0.96875,
+        "socket": 0.9296875,
+        "blue_part": 0.96484375
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 5.810442924499512,
+      "bg_diff": 3.425137519836426,
+      "cam_shift_px": 1.0,
+      "cam_shift_peak": 0.526171962542999,
+      "obj_uv": {
+        "gear": [
+          407.22741715842034,
+          272.24390981994253
+        ],
+        "socket": [
+          154.81760277938622,
+          90.27562246670527
+        ],
+        "blue_part": [
+          499.99805636540333,
+          172.35762876579204
+        ]
+      },
+      "obj_area": {
+        "gear": 6609.0,
+        "socket": 1727.0,
+        "blue_part": 4116.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 0.19580225870181306,
+      "motion_norm": 0.6135232982459516,
+      "shift_norm": 0.3654879952631136
+    },
+    "54": {
+      "pair_iou_max": 0.0,
+      "pairs": [
+        [
+          "gear",
+          "socket",
+          0.0
+        ],
+        [
+          "gear",
+          "blue_part",
+          0.0
+        ],
+        [
+          "socket",
+          "blue_part",
+          0.0
+        ]
+      ],
+      "frame": 54,
+      "prev_frame": 53,
+      "arm_detected": true,
+      "arm_area": 14775.0,
+      "occlusion": {
+        "gear": 0.0,
+        "socket": 0.0,
+        "blue_part": 0.0
+      },
+      "mean_occlusion": 0.0,
+      "valid_objects": [
+        "gear",
+        "socket",
+        "blue_part"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "gear": 0.96875,
+        "socket": 0.94140625,
+        "blue_part": 0.96484375
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 8.172218322753906,
+      "bg_diff": 4.0657124519348145,
+      "cam_shift_px": 1.0,
+      "cam_shift_peak": 0.3231946547609173,
+      "obj_uv": {
+        "gear": [
+          407.45137420718817,
+          272.4099969797644
+        ],
+        "socket": [
+          154.7704347826087,
+          90.39478260869565
+        ],
+        "blue_part": [
+          500.1916847957457,
+          172.48900169204737
+        ]
+      },
+      "obj_area": {
+        "gear": 6622.0,
+        "socket": 1725.0,
+        "blue_part": 4137.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 0.2456781201767967,
+      "motion_norm": 0.8629026056208697,
+      "shift_norm": 0.3654879952631136
+    }
+  },
+  "camera_stability": {
+    "camera_type": "handheld-ish",
+    "median_cam_shift_px": 2.23606797749979,
+    "max_cam_shift_px": 12.083045973594572,
+    "median_bg_diff": 7.823728084564209
+  },
+  "selection_rule": "clean_score = 1.5*mean_arm_occlusion + 1.2*missing_frac + 0.6*lowconf_frac + 0.25*(arm not detected) + 0.2*min(motion/median,3) + 0.2*min(cam_shift/median,3) + 1.2*max_pairwise_object_box_iou (avoid stacked/held-together configs); eligible frames require all requested objects detected with score>=0.45; lowest-K selected, frames spaced by 6 video frames (candidates)."
+}

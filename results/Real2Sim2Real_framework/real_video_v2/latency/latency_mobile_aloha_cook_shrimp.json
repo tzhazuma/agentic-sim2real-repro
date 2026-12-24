@@ -1,0 +1,335 @@
+{
+  "clip": "mobile_aloha_cook_shrimp",
+  "variant": "multi_clean",
+  "target": "plate",
+  "goal": "pan",
+  "target_color": "obj_plate",
+  "goal_color": "obj_pan",
+  "target_half_m": 0.04247854568112345,
+  "goal_half_m": 0.06143420928033621,
+  "target_height_m": 0.0849570913622469,
+  "amp": 0.09,
+  "period": 6.0,
+  "n_episodes": 4,
+  "rows": [
+    {
+      "protocol": "offline",
+      "t_think": 0.05,
+      "n": 4,
+      "success_rate": 1.0,
+      "at_score": 0.896875,
+      "mean_time_s": 2.062500000000001,
+      "mean_final_dist_mm": 3.3894836821569294,
+      "release_rate": 1.0,
+      "n_errors": 0,
+      "episodes": [
+        {
+          "protocol": "offline",
+          "t_think": 0.05,
+          "seed": 0,
+          "success": true,
+          "released": true,
+          "time": 2.0500000000000007,
+          "at_score": 0.8975,
+          "final_dist_mm": 3.3800344304817376
+        },
+        {
+          "protocol": "offline",
+          "t_think": 0.05,
+          "seed": 1,
+          "success": true,
+          "released": true,
+          "time": 2.1000000000000005,
+          "at_score": 0.895,
+          "final_dist_mm": 3.9341662400666744
+        },
+        {
+          "protocol": "offline",
+          "t_think": 0.05,
+          "seed": 2,
+          "success": true,
+          "released": true,
+          "time": 2.0500000000000007,
+          "at_score": 0.8975,
+          "final_dist_mm": 3.2046018187468444
+        },
+        {
+          "protocol": "offline",
+          "t_think": 0.05,
+          "seed": 3,
+          "success": true,
+          "released": true,
+          "time": 2.0500000000000007,
+          "at_score": 0.8975,
+          "final_dist_mm": 3.0391322393324627
+        }
+      ]
+    },
+    {
+      "protocol": "offline",
+      "t_think": 0.3,
+      "n": 4,
+      "success_rate": 1.0,
+      "at_score": 0.896875,
+      "mean_time_s": 2.062500000000001,
+      "mean_final_dist_mm": 3.3894836821569294,
+      "release_rate": 1.0,
+      "n_errors": 0,
+      "episodes": [
+        {
+          "protocol": "offline",
+          "t_think": 0.3,
+          "seed": 0,
+          "success": true,
+          "released": true,
+          "time": 2.0500000000000007,
+          "at_score": 0.8975,
+          "final_dist_mm": 3.3800344304817376
+        },
+        {
+          "protocol": "offline",
+          "t_think": 0.3,
+          "seed": 1,
+          "success": true,
+          "released": true,
+          "time": 2.1000000000000005,
+          "at_score": 0.895,
+          "final_dist_mm": 3.9341662400666744
+        },
+        {
+          "protocol": "offline",
+          "t_think": 0.3,
+          "seed": 2,
+          "success": true,
+          "released": true,
+          "time": 2.0500000000000007,
+          "at_score": 0.8975,
+          "final_dist_mm": 3.2046018187468444
+        },
+        {
+          "protocol": "offline",
+          "t_think": 0.3,
+          "seed": 3,
+          "success": true,
+          "released": true,
+          "time": 2.0500000000000007,
+          "at_score": 0.8975,
+          "final_dist_mm": 3.0391322393324627
+        }
+      ]
+    },
+    {
+      "protocol": "offline",
+      "t_think": 0.9,
+      "n": 4,
+      "success_rate": 1.0,
+      "at_score": 0.896875,
+      "mean_time_s": 2.062500000000001,
+      "mean_final_dist_mm": 3.3894836821569294,
+      "release_rate": 1.0,
+      "n_errors": 0,
+      "episodes": [
+        {
+          "protocol": "offline",
+          "t_think": 0.9,
+          "seed": 0,
+          "success": true,
+          "released": true,
+          "time": 2.0500000000000007,
+          "at_score": 0.8975,
+          "final_dist_mm": 3.3800344304817376
+        },
+        {
+          "protocol": "offline",
+          "t_think": 0.9,
+          "seed": 1,
+          "success": true,
+          "released": true,
+          "time": 2.1000000000000005,
+          "at_score": 0.895,
+          "final_dist_mm": 3.9341662400666744
+        },
+        {
+          "protocol": "offline",
+          "t_think": 0.9,
+          "seed": 2,
+          "success": true,
+          "released": true,
+          "time": 2.0500000000000007,
+          "at_score": 0.8975,
+          "final_dist_mm": 3.2046018187468444
+        },
+        {
+          "protocol": "offline",
+          "t_think": 0.9,
+          "seed": 3,
+          "success": true,
+          "released": true,
+          "time": 2.0500000000000007,
+          "at_score": 0.8975,
+          "final_dist_mm": 3.0391322393324627
+        }
+      ]
+    },
+    {
+      "protocol": "rt_1.0",
+      "t_think": 0.05,
+      "n": 4,
+      "success_rate": 1.0,
+      "at_score": 0.7650000000000005,
+      "mean_time_s": 4.699999999999991,
+      "mean_final_dist_mm": 13.365782515185298,
+      "release_rate": 1.0,
+      "n_errors": 0,
+      "episodes": [
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.05,
+          "seed": 0,
+          "success": true,
+          "released": true,
+          "time": 4.699999999999991,
+          "at_score": 0.7650000000000005,
+          "final_dist_mm": 13.252813903481544
+        },
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.05,
+          "seed": 1,
+          "success": true,
+          "released": true,
+          "time": 4.699999999999991,
+          "at_score": 0.7650000000000005,
+          "final_dist_mm": 12.688785467472366
+        },
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.05,
+          "seed": 2,
+          "success": true,
+          "released": true,
+          "time": 4.699999999999991,
+          "at_score": 0.7650000000000005,
+          "final_dist_mm": 13.515162407537723
+        },
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.05,
+          "seed": 3,
+          "success": true,
+          "released": true,
+          "time": 4.699999999999991,
+          "at_score": 0.7650000000000005,
+          "final_dist_mm": 14.00636828224956
+        }
+      ]
+    },
+    {
+      "protocol": "rt_1.0",
+      "t_think": 0.3,
+      "n": 4,
+      "success_rate": 0.0,
+      "at_score": 0.0,
+      "mean_time_s": 20.0,
+      "mean_final_dist_mm": 87.37639052512841,
+      "release_rate": 1.0,
+      "n_errors": 0,
+      "episodes": [
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.3,
+          "seed": 0,
+          "success": false,
+          "released": true,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": 87.54314866077823
+        },
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.3,
+          "seed": 1,
+          "success": false,
+          "released": true,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": 87.91820443450898
+        },
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.3,
+          "seed": 2,
+          "success": false,
+          "released": true,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": 87.33383702218919
+        },
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.3,
+          "seed": 3,
+          "success": false,
+          "released": true,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": 86.71037198303722
+        }
+      ]
+    },
+    {
+      "protocol": "rt_1.0",
+      "t_think": 0.9,
+      "n": 4,
+      "success_rate": 0.0,
+      "at_score": 0.0,
+      "mean_time_s": 20.0,
+      "mean_final_dist_mm": NaN,
+      "release_rate": 0.0,
+      "n_errors": 0,
+      "episodes": [
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.9,
+          "seed": 0,
+          "success": false,
+          "released": false,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": NaN
+        },
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.9,
+          "seed": 1,
+          "success": false,
+          "released": false,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": NaN
+        },
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.9,
+          "seed": 2,
+          "success": false,
+          "released": false,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": NaN
+        },
+        {
+          "protocol": "rt_1.0",
+          "t_think": 0.9,
+          "seed": 3,
+          "success": false,
+          "released": false,
+          "time": 20.0,
+          "at_score": 0.0,
+          "final_dist_mm": NaN
+        }
+      ]
+    }
+  ],
+  "elapsed_s": 30.038416862487793
+}

@@ -1,0 +1,72 @@
+{
+  "objects": [
+    {
+      "name": "cup",
+      "kind": "cylinder",
+      "half": 0.027377092396216166,
+      "color": "obj_cup",
+      "xy": [
+        0.0032535543087645223,
+        0.09390466665705843
+      ],
+      "z_rest": 0.027377092396216166,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.027377092396216166
+    },
+    {
+      "name": "marker",
+      "kind": "cylinder",
+      "half": 0.11250426269933095,
+      "color": "obj_marker",
+      "xy": [
+        0.19883569170162715,
+        0.11112515914660559
+      ],
+      "z_rest": 0.11250426269933095,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.11250426269933095
+    }
+  ],
+  "camera": {
+    "pos": [
+      0.0,
+      -0.55,
+      0.45
+    ],
+    "lookat": [
+      0.0,
+      0.05,
+      0.02
+    ],
+    "fovy": 45.0,
+    "width": 640,
+    "height": 480
+  },
+  "task": {
+    "kind": "pick_place",
+    "target": "marker",
+    "goal_region": "cup"
+  },
+  "meta": {
+    "source": "open_vocab",
+    "palette": {
+      "obj_cup": [
+        138,
+        140,
+        142
+      ],
+      "obj_marker": [
+        127,
+        127,
+        128
+      ],
+      "bg_table": [
+        219,
+        219,
+        224
+      ]
+    }
+  }
+}

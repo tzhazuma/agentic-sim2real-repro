@@ -1,0 +1,579 @@
+{
+  "clip": "aloha_unleashed_kitchen_stack",
+  "requested_objects": [
+    "bowl",
+    "cup"
+  ],
+  "prompts": [
+    {
+      "name": "bowl",
+      "text": "bowl."
+    },
+    {
+      "name": "cup",
+      "text": "cup."
+    },
+    {
+      "name": "plate",
+      "text": "plate."
+    },
+    {
+      "name": "robot_arm",
+      "text": "robot arm."
+    }
+  ],
+  "candidate_frames": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    30,
+    36,
+    42,
+    48,
+    54
+  ],
+  "K": 4,
+  "selected_clean": [
+    6,
+    18,
+    36,
+    30
+  ],
+  "random": [
+    0,
+    6,
+    30,
+    36
+  ],
+  "per_frame": {
+    "0": {
+      "pair_iou_max": 0.0,
+      "pairs": [
+        [
+          "bowl",
+          "cup",
+          0.0
+        ]
+      ],
+      "frame": 0,
+      "prev_frame": 1,
+      "arm_detected": true,
+      "arm_area": 19412.0,
+      "occlusion": {
+        "bowl": 0.17984934337957417,
+        "cup": 0.4587738571827589
+      },
+      "mean_occlusion": 0.31931160028116656,
+      "valid_objects": [
+        "bowl",
+        "cup"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "bowl": 0.97265625,
+        "cup": 0.94140625
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 22.58768653869629,
+      "bg_diff": 13.866433143615723,
+      "cam_shift_px": 2.23606797749979,
+      "cam_shift_peak": 0.08569787390443884,
+      "obj_uv": {
+        "bowl": [
+          361.96417820590005,
+          244.4587597832631
+        ],
+        "cup": [
+          357.55733333333336,
+          156.39333333333335
+        ]
+      },
+      "obj_area": {
+        "bowl": 3322.0,
+        "cup": 750.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 1.0898487095373586,
+      "motion_norm": 2.092715104607391,
+      "shift_norm": 0.9616914409706525
+    },
+    "6": {
+      "pair_iou_max": 0.0,
+      "pairs": [
+        [
+          "bowl",
+          "cup",
+          0.0
+        ]
+      ],
+      "frame": 6,
+      "prev_frame": 5,
+      "arm_detected": true,
+      "arm_area": 8381.0,
+      "occlusion": {
+        "bowl": 0.0,
+        "cup": 0.0
+      },
+      "mean_occlusion": 0.0,
+      "valid_objects": [
+        "bowl",
+        "cup"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "bowl": 0.95703125,
+        "cup": 0.92578125
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 10.263372421264648,
+      "bg_diff": 9.367218971252441,
+      "cam_shift_px": 1.4142135623730951,
+      "cam_shift_peak": 0.13680222817787444,
+      "obj_uv": {
+        "bowl": [
+          247.55220061412487,
+          191.30194472876153
+        ],
+        "cup": [
+          354.0050125313283,
+          154.06015037593986
+        ]
+      },
+      "obj_area": {
+        "bowl": 1954.0,
+        "cup": 798.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 0.3118226107436475,
+      "motion_norm": 0.950885981766911,
+      "shift_norm": 0.6082270719513264
+    },
+    "12": {
+      "pair_iou_max": 0.0,
+      "pairs": [
+        [
+          "bowl",
+          "cup",
+          0.0
+        ]
+      ],
+      "frame": 12,
+      "prev_frame": 11,
+      "arm_detected": true,
+      "arm_area": 7956.0,
+      "occlusion": {
+        "bowl": 0.0,
+        "cup": 1.0
+      },
+      "mean_occlusion": 0.5,
+      "valid_objects": [
+        "bowl",
+        "cup"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "bowl": 0.95703125,
+        "cup": 0.92578125
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 11.146462440490723,
+      "bg_diff": 7.7865800857543945,
+      "cam_shift_px": 1.4142135623730951,
+      "cam_shift_peak": 0.18895543516396895,
+      "obj_uv": {
+        "bowl": [
+          242.8935955622794,
+          187.88199697428138
+        ],
+        "cup": [
+          355.6230569948186,
+          151.86528497409327
+        ]
+      },
+      "obj_area": {
+        "bowl": 1983.0,
+        "cup": 772.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 1.0781860025305525,
+      "motion_norm": 1.0327029407014359,
+      "shift_norm": 0.6082270719513264
+    },
+    "18": {
+      "pair_iou_max": 0.0,
+      "pairs": [
+        [
+          "bowl",
+          "cup",
+          0.0
+        ]
+      ],
+      "frame": 18,
+      "prev_frame": 17,
+      "arm_detected": true,
+      "arm_area": 8917.0,
+      "occlusion": {
+        "bowl": 0.0,
+        "cup": 0.0
+      },
+      "mean_occlusion": 0.0,
+      "valid_objects": [
+        "bowl",
+        "cup"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "bowl": 0.91015625,
+        "cup": 0.92578125
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 10.440503120422363,
+      "bg_diff": 10.534460067749023,
+      "cam_shift_px": 1.4142135623730951,
+      "cam_shift_peak": 0.24931878002215768,
+      "obj_uv": {
+        "bowl": [
+          252.46270718232043,
+          195.79005524861878
+        ],
+        "cup": [
+          367.7354368932039,
+          158.74514563106797
+        ]
+      },
+      "obj_area": {
+        "bowl": 1448.0,
+        "cup": 824.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 0.3151047891905812,
+      "motion_norm": 0.9672968740015795,
+      "shift_norm": 0.6082270719513264
+    },
+    "24": {
+      "pair_iou_max": 0.0,
+      "pairs": [
+        [
+          "bowl",
+          "cup",
+          0.0
+        ]
+      ],
+      "frame": 24,
+      "prev_frame": 23,
+      "arm_detected": true,
+      "arm_area": 8333.0,
+      "occlusion": {
+        "bowl": 0.0,
+        "cup": 0.0
+      },
+      "mean_occlusion": 0.0,
+      "valid_objects": [
+        "bowl",
+        "cup"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "bowl": 0.8515625,
+        "cup": 0.8984375
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 25.270545959472656,
+      "bg_diff": 24.21717643737793,
+      "cam_shift_px": 4.123105625617661,
+      "cam_shift_peak": 0.06471443924158399,
+      "obj_uv": {
+        "bowl": [
+          275.6244813278008,
+          196.45539419087137
+        ],
+        "cup": [
+          241.5058309037901,
+          157.78279883381924
+        ]
+      },
+      "obj_area": {
+        "bowl": 1928.0,
+        "cup": 686.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 0.8229098768216146,
+      "motion_norm": 2.3412779852626753,
+      "shift_norm": 1.7732713988453979
+    },
+    "30": {
+      "pair_iou_max": 0.28758261990873657,
+      "pairs": [
+        [
+          "bowl",
+          "cup",
+          0.28758261990873657
+        ]
+      ],
+      "frame": 30,
+      "prev_frame": 29,
+      "arm_detected": true,
+      "arm_area": 9507.0,
+      "occlusion": {
+        "bowl": 0.0,
+        "cup": 0.21510265001653492
+      },
+      "mean_occlusion": 0.10755132500826746,
+      "valid_objects": [
+        "bowl",
+        "cup"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "bowl": 0.921875,
+        "cup": 0.91796875
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 10.105859756469727,
+      "bg_diff": 9.181087493896484,
+      "cam_shift_px": 1.0,
+      "cam_shift_peak": 0.09692128394852866,
+      "obj_uv": {
+        "bowl": [
+          274.22935779816515,
+          205.21428571428572
+        ],
+        "cup": [
+          272.98902027027026,
+          187.30067567567568
+        ]
+      },
+      "obj_area": {
+        "bowl": 1526.0,
+        "cup": 1184.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 0.7797009629864495,
+      "motion_norm": 0.9362926708398008,
+      "shift_norm": 0.4300814870780211
+    },
+    "36": {
+      "pair_iou_max": 0.28337822025371007,
+      "pairs": [
+        [
+          "bowl",
+          "cup",
+          0.28337822025371007
+        ]
+      ],
+      "frame": 36,
+      "prev_frame": 35,
+      "arm_detected": true,
+      "arm_area": 9605.0,
+      "occlusion": {
+        "bowl": 0.0,
+        "cup": 0.0
+      },
+      "mean_occlusion": 0.0,
+      "valid_objects": [
+        "bowl",
+        "cup"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "bowl": 0.92578125,
+        "cup": 0.9375
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 10.24096393585205,
+      "bg_diff": 9.528088569641113,
+      "cam_shift_px": 1.4142135623730951,
+      "cam_shift_peak": 0.21276965724609026,
+      "obj_uv": {
+        "bowl": [
+          275.2786458333333,
+          205.283203125
+        ],
+        "cup": [
+          275.465206185567,
+          181.96262886597938
+        ]
+      },
+      "obj_area": {
+        "bowl": 1536.0,
+        "cup": 1552.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 0.6514612525700119,
+      "motion_norm": 0.9488098693764729,
+      "shift_norm": 0.6082270719513264
+    },
+    "42": {
+      "pair_iou_max": 0.2897518426334357,
+      "pairs": [
+        [
+          "bowl",
+          "cup",
+          0.2897518426334357
+        ]
+      ],
+      "frame": 42,
+      "prev_frame": 41,
+      "arm_detected": true,
+      "arm_area": 21550.0,
+      "occlusion": {
+        "bowl": 0.0,
+        "cup": 0.0
+      },
+      "mean_occlusion": 0.0,
+      "valid_objects": [
+        "bowl",
+        "cup"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "bowl": 0.91015625,
+        "cup": 0.91796875
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 21.32120704650879,
+      "bg_diff": 12.761578559875488,
+      "cam_shift_px": 2.8284271247461903,
+      "cam_shift_peak": 0.14274073043429178,
+      "obj_uv": {
+        "bowl": [
+          283.15084134615387,
+          201.46454326923077
+        ],
+        "cup": [
+          282.86483023702755,
+          178.98206278026905
+        ]
+      },
+      "obj_area": {
+        "bowl": 1664.0,
+        "cup": 1561.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 0.9860685777408676,
+      "motion_norm": 1.9753776890010712,
+      "shift_norm": 1.2164541439026528
+    },
+    "48": {
+      "pair_iou_max": 0.2835527835870475,
+      "pairs": [
+        [
+          "bowl",
+          "cup",
+          0.2835527835870475
+        ]
+      ],
+      "frame": 48,
+      "prev_frame": 47,
+      "arm_detected": true,
+      "arm_area": 11907.0,
+      "occlusion": {
+        "bowl": 0.4406118106348603,
+        "cup": 0.4040081225044887
+      },
+      "mean_occlusion": 0.4223099665696745,
+      "valid_objects": [
+        "bowl",
+        "cup"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "bowl": 0.9140625,
+        "cup": 0.91796875
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 9.097417831420898,
+      "bg_diff": 6.493216037750244,
+      "cam_shift_px": 5.385164807134504,
+      "cam_shift_peak": 0.21031801513826842,
+      "obj_uv": {
+        "bowl": [
+          291.6276455026455,
+          203.75925925925927
+        ],
+        "cup": [
+          292.252094972067,
+          181.5782122905028
+        ]
+      },
+      "obj_area": {
+        "bowl": 1512.0,
+        "cup": 1432.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 1.6055126372037687,
+      "motion_norm": 0.8428620468113676,
+      "shift_norm": 2.316059688412632
+    },
+    "54": {
+      "pair_iou_max": 0.3469622984140313,
+      "pairs": [
+        [
+          "bowl",
+          "cup",
+          0.3469622984140313
+        ]
+      ],
+      "frame": 54,
+      "prev_frame": 53,
+      "arm_detected": true,
+      "arm_area": 17067.0,
+      "occlusion": {
+        "bowl": 0.9248400726489849,
+        "cup": 1.0
+      },
+      "mean_occlusion": 0.9624200363244925,
+      "valid_objects": [
+        "bowl",
+        "cup"
+      ],
+      "missing_objects": [],
+      "scores": {
+        "bowl": 0.890625,
+        "cup": 0.90234375
+      },
+      "lowconf_objects": [],
+      "mean_abs_diff": 26.42580795288086,
+      "bg_diff": 20.39348793029785,
+      "cam_shift_px": 6.082762530298219,
+      "cam_shift_peak": 0.10068055495495024,
+      "obj_uv": {
+        "bowl": [
+          302.21101389603706,
+          173.82501286670097
+        ],
+        "cup": [
+          297.08736942070277,
+          161.8803418803419
+        ]
+      },
+      "obj_area": {
+        "bowl": 1943.0,
+        "cup": 1053.0
+      },
+      "area_outliers": [],
+      "duplicate_objects": [],
+      "clean_score": 2.8728637769539263,
+      "motion_norm": 2.4483112672786267,
+      "shift_norm": 2.6160835545731245
+    }
+  },
+  "camera_stability": {
+    "camera_type": "handheld-ish",
+    "median_cam_shift_px": 1.8251407699364424,
+    "max_cam_shift_px": 6.082762530298219,
+    "median_bg_diff": 10.031274318695068
+  },
+  "selection_rule": "clean_score = 1.5*mean_arm_occlusion + 1.2*missing_frac + 0.6*lowconf_frac + 0.25*(arm not detected) + 0.2*min(motion/median,3) + 0.2*min(cam_shift/median,3) + 1.2*max_pairwise_object_box_iou (avoid stacked/held-together configs); eligible frames require all requested objects detected with score>=0.45; lowest-K selected, frames spaced by 6 video frames (candidates)."
+}

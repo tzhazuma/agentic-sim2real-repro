@@ -1,0 +1,65 @@
+[
+  {
+    "iter": 0,
+    "stage": "init",
+    "residual_px": 8.566565521046847,
+    "accepted": null,
+    "note": "objects=3"
+  },
+  {
+    "iter": 1,
+    "stage": "camera",
+    "residual_px": 8.566565521046847,
+    "accepted": false,
+    "note": "structural: [{'check': 'no_overlap', 'ok': False, 'detail': \"bad=[('plate', 'bottle', 0.0511)]\"}]"
+  },
+  {
+    "iter": 1,
+    "stage": "layout",
+    "residual_px": 8.566565521046847,
+    "accepted": false,
+    "note": "structural: [{'check': 'no_overlap', 'ok': False, 'detail': \"bad=[('plate', 'bottle', 0.0374)]\"}]"
+  },
+  {
+    "iter": 2,
+    "stage": "camera",
+    "residual_px": 8.566565521046847,
+    "accepted": false,
+    "note": "structural: [{'check': 'no_overlap', 'ok': False, 'detail': \"bad=[('plate', 'bottle', 0.0511)]\"}]"
+  },
+  {
+    "iter": 2,
+    "stage": "layout",
+    "residual_px": 8.566565521046847,
+    "accepted": false,
+    "note": "structural: [{'check': 'no_overlap', 'ok': False, 'detail': \"bad=[('plate', 'bottle', 0.0374)]\"}]"
+  },
+  {
+    "iter": 3,
+    "stage": "camera",
+    "residual_px": 8.566565521046847,
+    "accepted": false,
+    "note": "structural: [{'check': 'no_overlap', 'ok': False, 'detail': \"bad=[('plate', 'bottle', 0.0511)]\"}]"
+  },
+  {
+    "iter": 3,
+    "stage": "layout",
+    "residual_px": 8.566565521046847,
+    "accepted": false,
+    "note": "structural: [{'check': 'no_overlap', 'ok': False, 'detail': \"bad=[('plate', 'bottle', 0.0374)]\"}]"
+  },
+  {
+    "iter": 4,
+    "stage": "camera",
+    "residual_px": 8.566565521046847,
+    "accepted": false,
+    "note": "structural: [{'check': 'no_overlap', 'ok': False, 'detail': \"bad=[('plate', 'bottle', 0.0511)]\"}]"
+  },
+  {
+    "iter": 4,
+    "stage": "layout",
+    "residual_px": 8.566565521046847,
+    "accepted": false,
+    "note": "structural: [{'check': 'no_overlap', 'ok': False, 'detail': \"bad=[('plate', 'bottle', 0.0374)]\"}]"
+  }
+]
