@@ -1,0 +1,67 @@
+{
+  "objects": [
+    {
+      "name": "red_box",
+      "kind": "cylinder",
+      "half": 0.03649267379399168,
+      "color": "obj_red_box",
+      "xy": [
+        0.12493029932268701,
+        -0.09658300156636934
+      ],
+      "z_rest": 0.03649267379399168,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.03649267379399168
+    },
+    {
+      "name": "purple_card",
+      "kind": "cylinder",
+      "half": 0.011215890262343323,
+      "color": "obj_purple_card",
+      "xy": [
+        0.04662499544718676,
+        -0.10051709852428736
+      ],
+      "z_rest": 0.011215890262343323,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.011215890262343323
+    }
+  ],
+  "camera": {
+    "pos": [
+      0.0,
+      -0.65,
+      0.55
+    ],
+    "lookat": [
+      0.0,
+      0.0,
+      0.02
+    ],
+    "fovy": 45.0,
+    "width": 640,
+    "height": 362
+  },
+  "task": {
+    "kind": "pick_place",
+    "target": "red_box",
+    "goal_region": "purple_card"
+  },
+  "meta": {
+    "source": "open_vocab",
+    "palette": {
+      "obj_red_box": [
+        118,
+        44,
+        55
+      ],
+      "obj_purple_card": [
+        113,
+        93,
+        173
+      ]
+    }
+  }
+}

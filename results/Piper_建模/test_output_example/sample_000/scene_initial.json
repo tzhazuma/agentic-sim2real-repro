@@ -1,0 +1,181 @@
+{
+  "objects": [
+    {
+      "name": "white_fork",
+      "kind": "cylinder",
+      "half": 0.027290608329772276,
+      "color": "obj_white_fork",
+      "xy": [
+        -0.15565651871333938,
+        -0.2762623801665673
+      ],
+      "z_rest": 0.027290608329772276,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.027290608329772276
+    },
+    {
+      "name": "yellow_bowl",
+      "kind": "cylinder",
+      "half": 0.048855151059795744,
+      "color": "obj_yellow_bowl",
+      "xy": [
+        0.06479566581915838,
+        -0.19289846895148965
+      ],
+      "z_rest": 0.048855151059795744,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.048855151059795744
+    },
+    {
+      "name": "green_spoon",
+      "kind": "cylinder",
+      "half": 0.02285681713204483,
+      "color": "obj_green_spoon",
+      "xy": [
+        -0.18374674588162904,
+        -0.13143565553693648
+      ],
+      "z_rest": 0.02285681713204483,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.02285681713204483
+    },
+    {
+      "name": "pink_bowl",
+      "kind": "cylinder",
+      "half": 0.03976053240666999,
+      "color": "obj_pink_bowl",
+      "xy": [
+        -0.12387205911909632,
+        -0.05413269563798051
+      ],
+      "z_rest": 0.03976053240666999,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.03976053240666999
+    },
+    {
+      "name": "yellow_cup",
+      "kind": "cylinder",
+      "half": 0.033385853282197085,
+      "color": "obj_yellow_cup",
+      "xy": [
+        -0.009534875853083723,
+        -0.03557865408513672
+      ],
+      "z_rest": 0.033385853282197085,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.033385853282197085
+    },
+    {
+      "name": "green_cup",
+      "kind": "cylinder",
+      "half": 0.029074443842453022,
+      "color": "obj_green_cup",
+      "xy": [
+        -0.1989266791275658,
+        0.05739522015536136
+      ],
+      "z_rest": 0.029074443842453022,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.029074443842453022
+    },
+    {
+      "name": "white_spoon",
+      "kind": "cylinder",
+      "half": 0.019128199770880247,
+      "color": "obj_white_spoon",
+      "xy": [
+        0.08970955055378782,
+        -0.045036322161361775
+      ],
+      "z_rest": 0.019128199770880247,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.019128199770880247
+    },
+    {
+      "name": "pink_cup",
+      "kind": "cylinder",
+      "half": 0.029478845415931557,
+      "color": "obj_pink_cup",
+      "xy": [
+        0.07634301914277367,
+        0.0641947762452737
+      ],
+      "z_rest": 0.029478845415931557,
+      "movable": true,
+      "yaw_deg": 0.0,
+      "h": 0.029478845415931557
+    }
+  ],
+  "camera": {
+    "pos": [
+      0.0,
+      -0.65,
+      0.55
+    ],
+    "lookat": [
+      0.0,
+      0.0,
+      0.02
+    ],
+    "fovy": 45.0,
+    "width": 640,
+    "height": 360
+  },
+  "task": {
+    "kind": "pick_place",
+    "target": "white_fork",
+    "goal_region": "yellow_bowl"
+  },
+  "meta": {
+    "source": "open_vocab",
+    "palette": {
+      "obj_white_fork": [
+        192,
+        174,
+        159
+      ],
+      "obj_yellow_bowl": [
+        157,
+        94,
+        35
+      ],
+      "obj_green_spoon": [
+        138,
+        146,
+        122
+      ],
+      "obj_pink_bowl": [
+        206,
+        134,
+        110
+      ],
+      "obj_yellow_cup": [
+        159,
+        108,
+        45
+      ],
+      "obj_green_cup": [
+        150,
+        149,
+        126
+      ],
+      "obj_white_spoon": [
+        200,
+        179,
+        159
+      ],
+      "obj_pink_cup": [
+        151,
+        94,
+        74
+      ]
+    }
+  }
+}

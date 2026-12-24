@@ -1,0 +1,76 @@
+[
+  {
+    "frame": "C:\\Users\\tzh03\\Downloads\\复现结果\\Piper_建模\\_test_output\\sample_000\\input_frame.png",
+    "vlm_prompts": [
+      {
+        "name": "green_spoon",
+        "text": "green spoon."
+      },
+      {
+        "name": "white_spoon",
+        "text": "white spoon."
+      },
+      {
+        "name": "white_fork",
+        "text": "white fork."
+      },
+      {
+        "name": "pink_bowl",
+        "text": "pink bowl."
+      },
+      {
+        "name": "yellow_bowl",
+        "text": "yellow bowl."
+      },
+      {
+        "name": "green_cup",
+        "text": "green cup."
+      },
+      {
+        "name": "yellow_cup",
+        "text": "yellow cup."
+      },
+      {
+        "name": "pink_cup",
+        "text": "pink cup."
+      }
+    ],
+    "n_objects": 8,
+    "object_names": [
+      "white_fork",
+      "yellow_bowl",
+      "green_spoon",
+      "pink_bowl",
+      "yellow_cup",
+      "green_cup",
+      "white_spoon",
+      "pink_cup"
+    ],
+    "initial_residual_px": 42.748666556997186,
+    "final_residual_px": 41.98229078950825,
+    "final_centroid_px": 14.192005822881923,
+    "notes": []
+  },
+  {
+    "frame": "C:\\Users\\tzh03\\Downloads\\复现结果\\Piper_建模\\_test_output\\sample_001\\input_frame.png",
+    "vlm_prompts": [
+      {
+        "name": "red_box",
+        "text": "red box."
+      },
+      {
+        "name": "purple_card",
+        "text": "purple card."
+      }
+    ],
+    "n_objects": 2,
+    "object_names": [
+      "red_box",
+      "purple_card"
+    ],
+    "initial_residual_px": 3.2252717066846364,
+    "final_residual_px": 1.8174036801050648,
+    "final_centroid_px": 0.26678362055336546,
+    "notes": []
+  }
+]
