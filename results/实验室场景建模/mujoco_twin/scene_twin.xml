@@ -1,0 +1,41 @@
+<mujoco model="lab_piper_tabletop_twin">
+  <visual><global offwidth="1920" offheight="1080"/></visual>
+  <option timestep="0.002"/>
+  <worldbody>
+    <light pos="-0.2 -0.2 1.2" dir="0.1 0.1 -1" diffuse="0.8 0.8 0.8" ambient="0.35 0.35 0.35"/>
+    <light pos="0.4 0.3 0.9" dir="-0.2 -0.1 -1" diffuse="0.35 0.35 0.35"/>
+    <geom name="table" type="plane" size="1.5 1.5 0.01" rgba="0.20 0.56 0.49 1"/>
+    <geom name="board_bg" type="box" pos="0.0875 -0.0625 0.0002" size="0.105 0.080 0.0002" rgba="0.95 0.95 0.94 1" contype="0" conaffinity="0"/>
+    <geom name="mk_0" type="box" pos="0.03750 -0.01250 0.00120" size="0.0082 0.0082 0.0002" rgba="0.10 0.10 0.10 1" contype="0" conaffinity="0"/>
+    <geom name="mk_1" type="box" pos="0.08750 -0.01250 0.00120" size="0.0082 0.0082 0.0002" rgba="0.10 0.10 0.10 1" contype="0" conaffinity="0"/>
+    <geom name="mk_2" type="box" pos="0.13750 -0.01250 0.00120" size="0.0082 0.0082 0.0002" rgba="0.10 0.10 0.10 1" contype="0" conaffinity="0"/>
+    <geom name="mk_3" type="box" pos="0.01250 -0.03750 0.00120" size="0.0082 0.0082 0.0002" rgba="0.10 0.10 0.10 1" contype="0" conaffinity="0"/>
+    <geom name="mk_4" type="box" pos="0.06250 -0.03750 0.00120" size="0.0082 0.0082 0.0002" rgba="0.10 0.10 0.10 1" contype="0" conaffinity="0"/>
+    <geom name="mk_5" type="box" pos="0.11250 -0.03750 0.00120" size="0.0082 0.0082 0.0002" rgba="0.10 0.10 0.10 1" contype="0" conaffinity="0"/>
+    <geom name="mk_6" type="box" pos="0.16250 -0.03750 0.00120" size="0.0082 0.0082 0.0002" rgba="0.10 0.10 0.10 1" contype="0" conaffinity="0"/>
+    <geom name="mk_7" type="box" pos="0.03750 -0.06250 0.00120" size="0.0082 0.0082 0.0002" rgba="0.10 0.10 0.10 1" contype="0" conaffinity="0"/>
+    <geom name="mk_8" type="box" pos="0.08750 -0.06250 0.00120" size="0.0082 0.0082 0.0002" rgba="0.10 0.10 0.10 1" contype="0" conaffinity="0"/>
+    <geom name="mk_9" type="box" pos="0.13750 -0.06250 0.00120" size="0.0082 0.0082 0.0002" rgba="0.10 0.10 0.10 1" contype="0" conaffinity="0"/>
+    <geom name="mk_10" type="box" pos="0.01250 -0.08750 0.00120" size="0.0082 0.0082 0.0002" rgba="0.10 0.10 0.10 1" contype="0" conaffinity="0"/>
+    <geom name="mk_11" type="box" pos="0.06250 -0.08750 0.00120" size="0.0082 0.0082 0.0002" rgba="0.10 0.10 0.10 1" contype="0" conaffinity="0"/>
+    <geom name="mk_12" type="box" pos="0.11250 -0.08750 0.00120" size="0.0082 0.0082 0.0002" rgba="0.10 0.10 0.10 1" contype="0" conaffinity="0"/>
+    <geom name="mk_13" type="box" pos="0.16250 -0.08750 0.00120" size="0.0082 0.0082 0.0002" rgba="0.10 0.10 0.10 1" contype="0" conaffinity="0"/>
+    <geom name="mk_14" type="box" pos="0.03750 -0.11250 0.00120" size="0.0082 0.0082 0.0002" rgba="0.10 0.10 0.10 1" contype="0" conaffinity="0"/>
+    <geom name="mk_15" type="box" pos="0.08750 -0.11250 0.00120" size="0.0082 0.0082 0.0002" rgba="0.10 0.10 0.10 1" contype="0" conaffinity="0"/>
+    <geom name="mk_16" type="box" pos="0.13750 -0.11250 0.00120" size="0.0082 0.0082 0.0002" rgba="0.10 0.10 0.10 1" contype="0" conaffinity="0"/>
+    <body name="blue_bin" pos="0.07330 -0.10629 0" euler="0 0 -2.5157"><geom type="box" pos="0 0 0.0040" size="0.1000 0.0750 0.0040" rgba="0.100 0.320 0.850 1.0"/><geom type="box" pos="0.0960 0 0.0400" size="0.0040 0.0750 0.0400" rgba="0.100 0.320 0.850 1.0"/><geom type="box" pos="-0.0960 0 0.0400" size="0.0040 0.0750 0.0400" rgba="0.100 0.320 0.850 1.0"/><geom type="box" pos="0 0.0710 0.0400" size="0.1000 0.0040 0.0400" rgba="0.100 0.320 0.850 1.0"/><geom type="box" pos="0 -0.0710 0.0400" size="0.1000 0.0040 0.0400" rgba="0.100 0.320 0.850 1.0"/></body>
+    <body name="blue_cloth" pos="0.04562 -0.12527 0.05500" euler="0 0 -2.4185"><geom type="box" size="0.0750 0.0650 0.0175" rgba="0.160 0.420 0.900 1.0"/></body>
+    <body name="yellow_bag" pos="0.18143 -0.17454 0.01500" euler="0 0 -1.6767"><geom type="box" size="0.1100 0.0750 0.0150" rgba="0.950 0.880 0.100 1.0"/></body>
+    <body name="white_tray" pos="-0.06454 -0.01431 0.01200" euler="0 0 -1.7350"><geom type="box" size="0.0500 0.0450 0.0120" rgba="0.950 0.950 0.930 1.0"/></body>
+    <body name="yellow_puck" pos="-0.04633 -0.12802 0.01000"><geom type="cylinder" size="0.0210 0.0100" rgba="0.920 0.950 0.120 1.0"/></body>
+    <body name="blue_brick" pos="-0.04232 -0.20190 0" euler="0 0 2.9860"><geom type="box" pos="0 0 0.0090" size="0.0640 0.0160 0.0090" rgba="0.050 0.380 0.950 1.0"/><geom type="cylinder" pos="-0.0480 0 0.0250" size="0.0082 0.0070" rgba="0.050 0.380 0.950 1.0"/> <geom type="cylinder" pos="-0.0160 0 0.0250" size="0.0082 0.0070" rgba="0.050 0.380 0.950 1.0"/> <geom type="cylinder" pos="0.0160 0 0.0250" size="0.0082 0.0070" rgba="0.050 0.380 0.950 1.0"/> <geom type="cylinder" pos="0.0480 0 0.0250" size="0.0082 0.0070" rgba="0.050 0.380 0.950 1.0"/></body>
+    <body name="tool_bar" pos="0.08339 -0.22953 0.00600" euler="0 0 2.8768"><geom type="box" size="0.0750 0.0130 0.0060" rgba="0.840 0.930 0.930 1.0"/></body>
+    <body name="black_screw" pos="-0.04516 -0.23581 0.003" euler="0 0 -3.0707"><geom type="cylinder" pos="0 0 0" euler="0 1.5708 0" size="0.003 0.022" rgba="0.120 0.120 0.130 1.0"/><geom type="cylinder" pos="-0.022 0 0" euler="0 1.5708 0" size="0.005 0.003" rgba="0.120 0.120 0.130 1.0"/></body>
+    <body name="cup" pos="0.04037 -0.28415 0.04200"><geom type="cylinder" size="0.0370 0.0420" rgba="0.740 0.860 0.960 1.0"/></body>
+    <body name="red_bracket" pos="-0.03123 -0.31819 0"><geom type="box" pos="0 0 0.004" size="0.0300 0.0200 0.004" rgba="0.900 0.150 0.120 1.0"/><geom type="box" pos="-0.0220 0 0.0250" size="0.008 0.0200 0.0250" rgba="0.900 0.150 0.120 1.0"/></body>
+    <body name="hair_tie" pos="0.11328 -0.31702 0.01000"><geom type="cylinder" size="0.0400 0.0090" rgba="0.920 0.350 0.220 1.0"/></body>
+    <body name="black_stand" pos="0.06778 -0.34860 0"><geom type="box" pos="0 0 0.004" size="0.0350 0.0250 0.004" rgba="0.120 0.130 0.150 1.0"/><geom type="box" pos="-0.0270 0 0.0250" size="0.008 0.0250 0.0250" rgba="0.120 0.130 0.150 1.0"/></body>
+    <camera name="cam110" pos="-0.269557 -0.252017 0.497197" xyaxes="-0.038570 -0.996560 -0.073346 0.873117 -0.069309 0.482559" fovy="31.7119"/>
+    <camera name="cam092" pos="-0.329014 -0.316435 0.747630" xyaxes="0.091021 -0.975451 -0.200525 0.913160 0.001418 0.407598" fovy="22.8712"/>
+  </worldbody>
+</mujoco>

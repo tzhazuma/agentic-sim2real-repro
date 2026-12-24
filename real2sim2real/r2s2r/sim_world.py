@@ -139,7 +139,7 @@ class SimEnv:
             cube = self.obj_pos(self.spec.task.target)
             delta = cube - self.get_eef()
             self.model.eq_data[self.weld_id, 3:6] = delta
-            self.model.eq_data[self.weld_id, 7:11] = [1.0, 0.0, 0.0, 0.0]
+            self.model.eq_data[self.weld_id, 6:10] = [1.0, 0.0, 0.0, 0.0]
         self.data.eq_active[self.weld_id] = 1 if on else 0
 
     def obj_pos(self, name: str) -> np.ndarray:

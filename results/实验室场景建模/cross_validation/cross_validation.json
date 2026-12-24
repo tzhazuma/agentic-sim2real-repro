@@ -1,0 +1,466 @@
+{
+  "kimi_vs_gemini_medium": {
+    "p110": {
+      "kimi_n": 14,
+      "gemini_n": 14,
+      "matched_iou03": 14,
+      "matched_iou05": 14,
+      "mean_matched_iou": 0.893,
+      "mean_center_err_px": 7.4,
+      "kimi_only_ids": [],
+      "gemini_only_ids": []
+    },
+    "p092": {
+      "kimi_n": 12,
+      "gemini_n": 15,
+      "matched_iou03": 12,
+      "matched_iou05": 12,
+      "mean_matched_iou": 0.923,
+      "mean_center_err_px": 13.7,
+      "kimi_only_ids": [],
+      "gemini_only_ids": [
+        "aruco_board",
+        "orange_brick_in_basket",
+        "yellow_brick_in_basket"
+      ]
+    },
+    "p099": {
+      "kimi_n": 12,
+      "gemini_n": 15,
+      "matched_iou03": 12,
+      "matched_iou05": 12,
+      "mean_matched_iou": 0.947,
+      "mean_center_err_px": 4.9,
+      "kimi_only_ids": [],
+      "gemini_only_ids": [
+        "aruco_calibration_board",
+        "grey_cloth",
+        "human_hand"
+      ]
+    },
+    "p127": {
+      "kimi_n": 5,
+      "gemini_n": 10,
+      "matched_iou03": 5,
+      "matched_iou05": 4,
+      "mean_matched_iou": 0.799,
+      "mean_center_err_px": 41.5,
+      "kimi_only_ids": [],
+      "gemini_only_ids": [
+        "grey_cloth",
+        "black_cloth",
+        "yellow_labeled_bag",
+        "blue_cloth",
+        "robot_arm_right"
+      ]
+    },
+    "p167": {
+      "kimi_n": 7,
+      "gemini_n": 14,
+      "matched_iou03": 7,
+      "matched_iou05": 7,
+      "mean_matched_iou": 0.757,
+      "mean_center_err_px": 13.9,
+      "kimi_only_ids": [],
+      "gemini_only_ids": [
+        "red_sponge",
+        "table_depth_camera",
+        "overhead_camera",
+        "printed_papers",
+        "mouse_pad",
+        "plastic_bag_desk",
+        "white_laptop"
+      ]
+    }
+  },
+  "kimi_vs_dino_sam": {
+    "p110": {
+      "kimi_n": 14,
+      "dino_n": 5,
+      "dino_matched_iou03": 5,
+      "dino_matched_iou05": 5,
+      "mean_matched_iou": 0.885,
+      "mean_center_err_px": 23.8,
+      "dino_box_ids": [
+        "blue_cup",
+        "blue_lego_block",
+        "red_3d_printed_object",
+        "white_plastic_piece",
+        "black_3d_printed_object"
+      ],
+      "matched_id_pairs": [
+        [
+          "white_mold_tray",
+          "white_plastic_piece"
+        ],
+        [
+          "blue_brick_4x1",
+          "blue_lego_block"
+        ],
+        [
+          "lightblue_cup",
+          "blue_cup"
+        ],
+        [
+          "red_slot_bracket",
+          "red_3d_printed_object"
+        ],
+        [
+          "charuco_board",
+          "black_3d_printed_object"
+        ]
+      ]
+    },
+    "p092": {
+      "kimi_n": 12,
+      "dino_n": 5,
+      "dino_matched_iou03": 5,
+      "dino_matched_iou05": 5,
+      "mean_matched_iou": 0.951,
+      "mean_center_err_px": 14.1,
+      "dino_box_ids": [
+        "light_blue_cup",
+        "blue_lego_block",
+        "red_clamp",
+        "yellow_putty",
+        "blue_crate"
+      ],
+      "matched_id_pairs": [
+        [
+          "blue_bin",
+          "blue_crate"
+        ],
+        [
+          "yellow_puck",
+          "yellow_putty"
+        ],
+        [
+          "blue_brick_4x1",
+          "blue_lego_block"
+        ],
+        [
+          "lightblue_cup",
+          "light_blue_cup"
+        ],
+        [
+          "red_slot_bracket",
+          "red_clamp"
+        ]
+      ]
+    },
+    "p099": {
+      "kimi_n": 12,
+      "dino_n": 5,
+      "dino_matched_iou03": 5,
+      "dino_matched_iou05": 5,
+      "mean_matched_iou": 0.941,
+      "mean_center_err_px": 12.5,
+      "dino_box_ids": [
+        "white_cup",
+        "blue_lego_block",
+        "red_3d_printed_object",
+        "yellow_putty",
+        "light_blue_handle"
+      ],
+      "matched_id_pairs": [
+        [
+          "blue_cloth",
+          "light_blue_handle"
+        ],
+        [
+          "yellow_puck",
+          "yellow_putty"
+        ],
+        [
+          "blue_brick_4x1",
+          "blue_lego_block"
+        ],
+        [
+          "lightblue_cup",
+          "white_cup"
+        ],
+        [
+          "red_slot_bracket",
+          "red_3d_printed_object"
+        ]
+      ]
+    },
+    "p127": {
+      "kimi_n": 5,
+      "dino_n": 1,
+      "dino_matched_iou03": 1,
+      "dino_matched_iou05": 1,
+      "mean_matched_iou": 0.947,
+      "mean_center_err_px": 9.8,
+      "dino_box_ids": [
+        "blue_cup"
+      ],
+      "matched_id_pairs": [
+        [
+          "blue_bin",
+          "blue_cup"
+        ]
+      ]
+    },
+    "p167": {
+      "kimi_n": 7,
+      "dino_n": 5,
+      "dino_matched_iou03": 3,
+      "dino_matched_iou05": 3,
+      "mean_matched_iou": 0.939,
+      "mean_center_err_px": 11.3,
+      "dino_box_ids": [
+        "black_3d_printed_object",
+        "red_3d_printed_object",
+        "orange_3d_printed_object",
+        "robot_arm",
+        "yellow_3d_printed_object"
+      ],
+      "matched_id_pairs": [
+        [
+          "monitor",
+          "orange_3d_printed_object"
+        ],
+        [
+          "yellow_mesh_basket",
+          "yellow_3d_printed_object"
+        ],
+        [
+          "red_bracket_mat",
+          "red_3d_printed_object"
+        ]
+      ]
+    }
+  },
+  "gemini_low_vs_medium": {
+    "p110": {
+      "low_n": 13,
+      "medium_n": 14,
+      "matched_iou03": 13,
+      "mean_matched_iou": 0.96,
+      "mean_center_err_px": 2.8
+    },
+    "p099": {
+      "low_n": 14,
+      "medium_n": 15,
+      "matched_iou03": 14,
+      "mean_matched_iou": 0.959,
+      "mean_center_err_px": 3.9
+    },
+    "p167": {
+      "low_n": 9,
+      "medium_n": 14,
+      "matched_iou03": 8,
+      "mean_matched_iou": 0.849,
+      "mean_center_err_px": 6.0
+    }
+  },
+  "p167_arm_counts": {
+    "kimi": 4,
+    "gemini_medium": 4,
+    "gemini_low": 4,
+    "kimi_arm_wristcam": [
+      "slave_front_left_wristcam",
+      "slave_back_left"
+    ]
+  },
+  "p110_table_plane_position_diff_cm": [
+    {
+      "kimi_id": "blue_bin",
+      "gemini_id": "blue_bin",
+      "iou": 0.907,
+      "pos_diff_cm_at_est_height": 0.52,
+      "kimi_xy_cm": [
+        7.3,
+        10.6
+      ],
+      "gemini_xy_cm": [
+        7.8,
+        10.5
+      ]
+    },
+    {
+      "kimi_id": "blue_cloth",
+      "gemini_id": "blue_cloth",
+      "iou": 0.939,
+      "pos_diff_cm_at_est_height": 0.23,
+      "kimi_xy_cm": [
+        6.9,
+        11.5
+      ],
+      "gemini_xy_cm": [
+        7.0,
+        11.3
+      ]
+    },
+    {
+      "kimi_id": "yellow_clay_bag",
+      "gemini_id": "yellow_sand_bag",
+      "iou": 0.772,
+      "pos_diff_cm_at_est_height": 0.83,
+      "kimi_xy_cm": [
+        17.4,
+        17.5
+      ],
+      "gemini_xy_cm": [
+        16.9,
+        18.1
+      ]
+    },
+    {
+      "kimi_id": "white_mold_tray",
+      "gemini_id": "white_base_part",
+      "iou": 0.919,
+      "pos_diff_cm_at_est_height": 0.19,
+      "kimi_xy_cm": [
+        -6.5,
+        1.5
+      ],
+      "gemini_xy_cm": [
+        -6.5,
+        1.6
+      ]
+    },
+    {
+      "kimi_id": "yellow_puck",
+      "gemini_id": "yellow_disc",
+      "iou": 0.938,
+      "pos_diff_cm_at_est_height": 0.09,
+      "kimi_xy_cm": [
+        -4.6,
+        12.8
+      ],
+      "gemini_xy_cm": [
+        -4.6,
+        12.7
+      ]
+    },
+    {
+      "kimi_id": "blue_brick_4x1",
+      "gemini_id": "blue_brick",
+      "iou": 0.963,
+      "pos_diff_cm_at_est_height": 0.03,
+      "kimi_xy_cm": [
+        -4.1,
+        20.0
+      ],
+      "gemini_xy_cm": [
+        -4.1,
+        20.0
+      ]
+    },
+    {
+      "kimi_id": "lightblue_tool_bar",
+      "gemini_id": "white_tool_bar",
+      "iou": 0.942,
+      "pos_diff_cm_at_est_height": 0.13,
+      "kimi_xy_cm": [
+        8.4,
+        23.0
+      ],
+      "gemini_xy_cm": [
+        8.4,
+        23.1
+      ]
+    },
+    {
+      "kimi_id": "black_screw",
+      "gemini_id": "black_screw",
+      "iou": 0.8,
+      "pos_diff_cm_at_est_height": 0.17,
+      "kimi_xy_cm": [
+        -4.5,
+        23.6
+      ],
+      "gemini_xy_cm": [
+        -4.5,
+        23.4
+      ]
+    },
+    {
+      "kimi_id": "lightblue_cup",
+      "gemini_id": "light_blue_cup",
+      "iou": 0.972,
+      "pos_diff_cm_at_est_height": 0.04,
+      "kimi_xy_cm": [
+        3.6,
+        28.5
+      ],
+      "gemini_xy_cm": [
+        3.7,
+        28.5
+      ]
+    },
+    {
+      "kimi_id": "red_slot_bracket",
+      "gemini_id": "red_part",
+      "iou": 0.939,
+      "pos_diff_cm_at_est_height": 0.09,
+      "kimi_xy_cm": [
+        -2.7,
+        32.0
+      ],
+      "gemini_xy_cm": [
+        -2.6,
+        32.0
+      ]
+    },
+    {
+      "kimi_id": "orange_hair_tie",
+      "gemini_id": "red_spiral_band",
+      "iou": 0.808,
+      "pos_diff_cm_at_est_height": 0.35,
+      "kimi_xy_cm": [
+        11.1,
+        31.6
+      ],
+      "gemini_xy_cm": [
+        11.5,
+        31.7
+      ]
+    },
+    {
+      "kimi_id": "black_stand",
+      "gemini_id": "black_bracket",
+      "iou": 0.981,
+      "pos_diff_cm_at_est_height": 0.04,
+      "kimi_xy_cm": [
+        6.8,
+        34.9
+      ],
+      "gemini_xy_cm": [
+        6.7,
+        34.8
+      ]
+    },
+    {
+      "kimi_id": "charuco_board",
+      "gemini_id": "aruco_board",
+      "iou": 0.892,
+      "pos_diff_cm_at_est_height": 0.67,
+      "kimi_xy_cm": [
+        6.8,
+        5.0
+      ],
+      "gemini_xy_cm": [
+        7.3,
+        4.5
+      ]
+    },
+    {
+      "kimi_id": "grey_cloth",
+      "gemini_id": "grey_cloth",
+      "iou": 0.732,
+      "pos_diff_cm_at_est_height": 0.57,
+      "kimi_xy_cm": [
+        19.6,
+        3.9
+      ],
+      "gemini_xy_cm": [
+        20.1,
+        3.7
+      ]
+    }
+  ],
+  "p110_mean_position_diff_cm": 0.28
+}

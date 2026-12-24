@@ -1,0 +1,551 @@
+[
+  {
+    "protocol": "offline",
+    "t_think": 0.05,
+    "n": 5,
+    "sr": 1.0,
+    "at": 0.892,
+    "mean_t": 2.7,
+    "mean_dist_mm": 33.5,
+    "episodes": [
+      {
+        "protocol": "offline",
+        "t_think": 0.05,
+        "seed": 0,
+        "success": true,
+        "time": 2.7,
+        "at_score": 0.892,
+        "final_dist_mm": 33.5,
+        "released": true
+      },
+      {
+        "protocol": "offline",
+        "t_think": 0.05,
+        "seed": 1,
+        "success": true,
+        "time": 2.7,
+        "at_score": 0.892,
+        "final_dist_mm": 33.5,
+        "released": true
+      },
+      {
+        "protocol": "offline",
+        "t_think": 0.05,
+        "seed": 2,
+        "success": true,
+        "time": 2.7,
+        "at_score": 0.892,
+        "final_dist_mm": 33.5,
+        "released": true
+      },
+      {
+        "protocol": "offline",
+        "t_think": 0.05,
+        "seed": 3,
+        "success": true,
+        "time": 2.7,
+        "at_score": 0.892,
+        "final_dist_mm": 33.5,
+        "released": true
+      },
+      {
+        "protocol": "offline",
+        "t_think": 0.05,
+        "seed": 4,
+        "success": true,
+        "time": 2.7,
+        "at_score": 0.892,
+        "final_dist_mm": 33.5,
+        "released": true
+      }
+    ]
+  },
+  {
+    "protocol": "offline",
+    "t_think": 0.3,
+    "n": 5,
+    "sr": 1.0,
+    "at": 0.892,
+    "mean_t": 2.7,
+    "mean_dist_mm": 33.5,
+    "episodes": [
+      {
+        "protocol": "offline",
+        "t_think": 0.3,
+        "seed": 0,
+        "success": true,
+        "time": 2.7,
+        "at_score": 0.892,
+        "final_dist_mm": 33.5,
+        "released": true
+      },
+      {
+        "protocol": "offline",
+        "t_think": 0.3,
+        "seed": 1,
+        "success": true,
+        "time": 2.7,
+        "at_score": 0.892,
+        "final_dist_mm": 33.5,
+        "released": true
+      },
+      {
+        "protocol": "offline",
+        "t_think": 0.3,
+        "seed": 2,
+        "success": true,
+        "time": 2.7,
+        "at_score": 0.892,
+        "final_dist_mm": 33.5,
+        "released": true
+      },
+      {
+        "protocol": "offline",
+        "t_think": 0.3,
+        "seed": 3,
+        "success": true,
+        "time": 2.7,
+        "at_score": 0.892,
+        "final_dist_mm": 33.5,
+        "released": true
+      },
+      {
+        "protocol": "offline",
+        "t_think": 0.3,
+        "seed": 4,
+        "success": true,
+        "time": 2.7,
+        "at_score": 0.892,
+        "final_dist_mm": 33.5,
+        "released": true
+      }
+    ]
+  },
+  {
+    "protocol": "offline",
+    "t_think": 0.9,
+    "n": 5,
+    "sr": 1.0,
+    "at": 0.892,
+    "mean_t": 2.7,
+    "mean_dist_mm": 33.5,
+    "episodes": [
+      {
+        "protocol": "offline",
+        "t_think": 0.9,
+        "seed": 0,
+        "success": true,
+        "time": 2.7,
+        "at_score": 0.892,
+        "final_dist_mm": 33.5,
+        "released": true
+      },
+      {
+        "protocol": "offline",
+        "t_think": 0.9,
+        "seed": 1,
+        "success": true,
+        "time": 2.7,
+        "at_score": 0.892,
+        "final_dist_mm": 33.5,
+        "released": true
+      },
+      {
+        "protocol": "offline",
+        "t_think": 0.9,
+        "seed": 2,
+        "success": true,
+        "time": 2.7,
+        "at_score": 0.892,
+        "final_dist_mm": 33.5,
+        "released": true
+      },
+      {
+        "protocol": "offline",
+        "t_think": 0.9,
+        "seed": 3,
+        "success": true,
+        "time": 2.7,
+        "at_score": 0.892,
+        "final_dist_mm": 33.5,
+        "released": true
+      },
+      {
+        "protocol": "offline",
+        "t_think": 0.9,
+        "seed": 4,
+        "success": true,
+        "time": 2.7,
+        "at_score": 0.892,
+        "final_dist_mm": 33.5,
+        "released": true
+      }
+    ]
+  },
+  {
+    "protocol": "rt_0.25",
+    "t_think": 0.05,
+    "n": 5,
+    "sr": 1.0,
+    "at": 0.804,
+    "mean_t": 4.9,
+    "mean_dist_mm": 32.3,
+    "episodes": [
+      {
+        "protocol": "rt_0.25",
+        "t_think": 0.05,
+        "seed": 0,
+        "success": true,
+        "time": 4.9,
+        "at_score": 0.804,
+        "final_dist_mm": 32.3,
+        "released": true
+      },
+      {
+        "protocol": "rt_0.25",
+        "t_think": 0.05,
+        "seed": 1,
+        "success": true,
+        "time": 4.9,
+        "at_score": 0.804,
+        "final_dist_mm": 32.3,
+        "released": true
+      },
+      {
+        "protocol": "rt_0.25",
+        "t_think": 0.05,
+        "seed": 2,
+        "success": true,
+        "time": 4.9,
+        "at_score": 0.804,
+        "final_dist_mm": 32.3,
+        "released": true
+      },
+      {
+        "protocol": "rt_0.25",
+        "t_think": 0.05,
+        "seed": 3,
+        "success": true,
+        "time": 4.9,
+        "at_score": 0.804,
+        "final_dist_mm": 32.3,
+        "released": true
+      },
+      {
+        "protocol": "rt_0.25",
+        "t_think": 0.05,
+        "seed": 4,
+        "success": true,
+        "time": 4.9,
+        "at_score": 0.804,
+        "final_dist_mm": 32.3,
+        "released": true
+      }
+    ]
+  },
+  {
+    "protocol": "rt_0.25",
+    "t_think": 0.3,
+    "n": 5,
+    "sr": 1.0,
+    "at": 0.804,
+    "mean_t": 4.9,
+    "mean_dist_mm": 32.3,
+    "episodes": [
+      {
+        "protocol": "rt_0.25",
+        "t_think": 0.3,
+        "seed": 0,
+        "success": true,
+        "time": 4.9,
+        "at_score": 0.804,
+        "final_dist_mm": 32.3,
+        "released": true
+      },
+      {
+        "protocol": "rt_0.25",
+        "t_think": 0.3,
+        "seed": 1,
+        "success": true,
+        "time": 4.9,
+        "at_score": 0.804,
+        "final_dist_mm": 32.3,
+        "released": true
+      },
+      {
+        "protocol": "rt_0.25",
+        "t_think": 0.3,
+        "seed": 2,
+        "success": true,
+        "time": 4.9,
+        "at_score": 0.804,
+        "final_dist_mm": 32.3,
+        "released": true
+      },
+      {
+        "protocol": "rt_0.25",
+        "t_think": 0.3,
+        "seed": 3,
+        "success": true,
+        "time": 4.9,
+        "at_score": 0.804,
+        "final_dist_mm": 32.3,
+        "released": true
+      },
+      {
+        "protocol": "rt_0.25",
+        "t_think": 0.3,
+        "seed": 4,
+        "success": true,
+        "time": 4.9,
+        "at_score": 0.804,
+        "final_dist_mm": 32.3,
+        "released": true
+      }
+    ]
+  },
+  {
+    "protocol": "rt_0.25",
+    "t_think": 0.9,
+    "n": 5,
+    "sr": 1.0,
+    "at": 0.51,
+    "mean_t": 12.25,
+    "mean_dist_mm": 5.1,
+    "episodes": [
+      {
+        "protocol": "rt_0.25",
+        "t_think": 0.9,
+        "seed": 0,
+        "success": true,
+        "time": 12.25,
+        "at_score": 0.51,
+        "final_dist_mm": 5.1,
+        "released": true
+      },
+      {
+        "protocol": "rt_0.25",
+        "t_think": 0.9,
+        "seed": 1,
+        "success": true,
+        "time": 12.25,
+        "at_score": 0.51,
+        "final_dist_mm": 5.1,
+        "released": true
+      },
+      {
+        "protocol": "rt_0.25",
+        "t_think": 0.9,
+        "seed": 2,
+        "success": true,
+        "time": 12.25,
+        "at_score": 0.51,
+        "final_dist_mm": 5.1,
+        "released": true
+      },
+      {
+        "protocol": "rt_0.25",
+        "t_think": 0.9,
+        "seed": 3,
+        "success": true,
+        "time": 12.25,
+        "at_score": 0.51,
+        "final_dist_mm": 5.1,
+        "released": true
+      },
+      {
+        "protocol": "rt_0.25",
+        "t_think": 0.9,
+        "seed": 4,
+        "success": true,
+        "time": 12.25,
+        "at_score": 0.51,
+        "final_dist_mm": 5.1,
+        "released": true
+      }
+    ]
+  },
+  {
+    "protocol": "rt_1.0",
+    "t_think": 0.05,
+    "n": 5,
+    "sr": 1.0,
+    "at": 0.804,
+    "mean_t": 4.9,
+    "mean_dist_mm": 32.3,
+    "episodes": [
+      {
+        "protocol": "rt_1.0",
+        "t_think": 0.05,
+        "seed": 0,
+        "success": true,
+        "time": 4.9,
+        "at_score": 0.804,
+        "final_dist_mm": 32.3,
+        "released": true
+      },
+      {
+        "protocol": "rt_1.0",
+        "t_think": 0.05,
+        "seed": 1,
+        "success": true,
+        "time": 4.9,
+        "at_score": 0.804,
+        "final_dist_mm": 32.3,
+        "released": true
+      },
+      {
+        "protocol": "rt_1.0",
+        "t_think": 0.05,
+        "seed": 2,
+        "success": true,
+        "time": 4.9,
+        "at_score": 0.804,
+        "final_dist_mm": 32.3,
+        "released": true
+      },
+      {
+        "protocol": "rt_1.0",
+        "t_think": 0.05,
+        "seed": 3,
+        "success": true,
+        "time": 4.9,
+        "at_score": 0.804,
+        "final_dist_mm": 32.3,
+        "released": true
+      },
+      {
+        "protocol": "rt_1.0",
+        "t_think": 0.05,
+        "seed": 4,
+        "success": true,
+        "time": 4.9,
+        "at_score": 0.804,
+        "final_dist_mm": 32.3,
+        "released": true
+      }
+    ]
+  },
+  {
+    "protocol": "rt_1.0",
+    "t_think": 0.3,
+    "n": 5,
+    "sr": 0.0,
+    "at": 0.0,
+    "mean_t": 18.0,
+    "mean_dist_mm": 37.8,
+    "episodes": [
+      {
+        "protocol": "rt_1.0",
+        "t_think": 0.3,
+        "seed": 0,
+        "success": false,
+        "time": 18.0,
+        "at_score": 0.0,
+        "final_dist_mm": 37.8,
+        "released": true
+      },
+      {
+        "protocol": "rt_1.0",
+        "t_think": 0.3,
+        "seed": 1,
+        "success": false,
+        "time": 18.0,
+        "at_score": 0.0,
+        "final_dist_mm": 37.8,
+        "released": true
+      },
+      {
+        "protocol": "rt_1.0",
+        "t_think": 0.3,
+        "seed": 2,
+        "success": false,
+        "time": 18.0,
+        "at_score": 0.0,
+        "final_dist_mm": 37.8,
+        "released": true
+      },
+      {
+        "protocol": "rt_1.0",
+        "t_think": 0.3,
+        "seed": 3,
+        "success": false,
+        "time": 18.0,
+        "at_score": 0.0,
+        "final_dist_mm": 37.8,
+        "released": true
+      },
+      {
+        "protocol": "rt_1.0",
+        "t_think": 0.3,
+        "seed": 4,
+        "success": false,
+        "time": 18.0,
+        "at_score": 0.0,
+        "final_dist_mm": 37.8,
+        "released": true
+      }
+    ]
+  },
+  {
+    "protocol": "rt_1.0",
+    "t_think": 0.9,
+    "n": 5,
+    "sr": 0.0,
+    "at": 0.0,
+    "mean_t": 25.75,
+    "mean_dist_mm": 40.44,
+    "episodes": [
+      {
+        "protocol": "rt_1.0",
+        "t_think": 0.9,
+        "seed": 0,
+        "success": false,
+        "time": 25.75,
+        "at_score": 0.0,
+        "final_dist_mm": 38.5,
+        "released": false
+      },
+      {
+        "protocol": "rt_1.0",
+        "t_think": 0.9,
+        "seed": 1,
+        "success": false,
+        "time": 25.75,
+        "at_score": 0.0,
+        "final_dist_mm": 40.8,
+        "released": false
+      },
+      {
+        "protocol": "rt_1.0",
+        "t_think": 0.9,
+        "seed": 2,
+        "success": false,
+        "time": 25.75,
+        "at_score": 0.0,
+        "final_dist_mm": 40.9,
+        "released": false
+      },
+      {
+        "protocol": "rt_1.0",
+        "t_think": 0.9,
+        "seed": 3,
+        "success": false,
+        "time": 25.75,
+        "at_score": 0.0,
+        "final_dist_mm": 41.2,
+        "released": false
+      },
+      {
+        "protocol": "rt_1.0",
+        "t_think": 0.9,
+        "seed": 4,
+        "success": false,
+        "time": 25.75,
+        "at_score": 0.0,
+        "final_dist_mm": 40.8,
+        "released": false
+      }
+    ]
+  }
+]

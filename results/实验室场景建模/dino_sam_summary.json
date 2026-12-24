@@ -1,0 +1,1939 @@
+{
+ "generated_at": "2026-12-25 01:55:20",
+ "n_images": 21,
+ "n_succeeded": 21,
+ "failed": [],
+ "avg_object_count": 3.86,
+ "avg_nonarm_object_count": 3.57,
+ "results": {
+  "p092": {
+   "n_objects": 5,
+   "n_objects_nonarm": 5,
+   "object_names": [
+    "light_blue_cup",
+    "blue_lego_block",
+    "red_clamp",
+    "yellow_putty",
+    "blue_crate"
+   ],
+   "image_width": 1920,
+   "image_height": 1080,
+   "features_with_pixel_coords": {
+    "light_blue_cup": {
+     "u": 1517.53,
+     "v": 356.06,
+     "bbox": [
+      1395,
+      217,
+      1661,
+      509
+     ],
+     "area": 59154.0,
+     "score": 0.9308
+    },
+    "blue_lego_block": {
+     "u": 1187.45,
+     "v": 663.38,
+     "bbox": [
+      1068,
+      452,
+      1303,
+      876
+     ],
+     "area": 48259.0,
+     "score": 0.5683
+    },
+    "red_clamp": {
+     "u": 1656.62,
+     "v": 627.6,
+     "bbox": [
+      1560,
+      480,
+      1750,
+      759
+     ],
+     "area": 35331.0,
+     "score": 0.5621
+    },
+    "yellow_putty": {
+     "u": 978.45,
+     "v": 783.74,
+     "bbox": [
+      889,
+      695,
+      1068,
+      871
+     ],
+     "area": 25661.0,
+     "score": 0.5227
+    },
+    "blue_crate": {
+     "u": 851.46,
+     "v": 266.21,
+     "bbox": [
+      595,
+      106,
+      1141,
+      418
+     ],
+     "area": 49598.0,
+     "score": 0.4745
+    }
+   },
+   "n_objects_area_ge_150": 5,
+   "n_objects_nonarm_area_ge_150": 5,
+   "flags": [],
+   "vlm_prompts": [
+    {
+     "name": "blue_crate",
+     "text": "blue crate."
+    },
+    {
+     "name": "light_blue_cup",
+     "text": "light blue cup."
+    },
+    {
+     "name": "blue_lego_block",
+     "text": "blue lego block."
+    },
+    {
+     "name": "red_clamp",
+     "text": "red clamp."
+    },
+    {
+     "name": "yellow_putty",
+     "text": "yellow putty."
+    }
+   ],
+   "dropped_prompts": [],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\p092.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\p092.json",
+   "visual_crosscheck_note": ""
+  },
+  "p099": {
+   "n_objects": 5,
+   "n_objects_nonarm": 5,
+   "object_names": [
+    "white_cup",
+    "blue_lego_block",
+    "red_3d_printed_object",
+    "yellow_putty",
+    "light_blue_handle"
+   ],
+   "image_width": 1920,
+   "image_height": 1080,
+   "features_with_pixel_coords": {
+    "white_cup": {
+     "u": 1030.72,
+     "v": 320.26,
+     "bbox": [
+      910,
+      189,
+      1142,
+      466
+     ],
+     "area": 48909.0,
+     "score": 0.9007
+    },
+    "blue_lego_block": {
+     "u": 783.59,
+     "v": 677.21,
+     "bbox": [
+      677,
+      458,
+      885,
+      883
+     ],
+     "area": 55933.0,
+     "score": 0.6664
+    },
+    "red_3d_printed_object": {
+     "u": 1202.22,
+     "v": 550.01,
+     "bbox": [
+      1133,
+      407,
+      1279,
+      671
+     ],
+     "area": 27335.0,
+     "score": 0.5645
+    },
+    "yellow_putty": {
+     "u": 594.1,
+     "v": 825.68,
+     "bbox": [
+      498,
+      734,
+      689,
+      913
+     ],
+     "area": 26835.0,
+     "score": 0.5324
+    },
+    "light_blue_handle": {
+     "u": 455.23,
+     "v": 361.77,
+     "bbox": [
+      177,
+      184,
+      702,
+      577
+     ],
+     "area": 159304.0,
+     "score": 0.247
+    }
+   },
+   "n_objects_area_ge_150": 5,
+   "n_objects_nonarm_area_ge_150": 5,
+   "flags": [],
+   "vlm_prompts": [
+    {
+     "name": "blue_lego_block",
+     "text": "blue lego block."
+    },
+    {
+     "name": "white_cup",
+     "text": "white cup."
+    },
+    {
+     "name": "red_3d_printed_object",
+     "text": "red 3d printed object."
+    },
+    {
+     "name": "light_blue_handle",
+     "text": "light blue handle."
+    },
+    {
+     "name": "yellow_putty",
+     "text": "yellow putty."
+    }
+   ],
+   "dropped_prompts": [
+    {
+     "name": "blue_box_with_towel",
+     "text": "blue box with towel."
+    }
+   ],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\p099.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\p099.json",
+   "visual_crosscheck_note": ""
+  },
+  "p104": {
+   "n_objects": 5,
+   "n_objects_nonarm": 5,
+   "object_names": [
+    "blue_cup",
+    "yellow_sponge",
+    "blue_lego",
+    "red_block",
+    "black_clip"
+   ],
+   "image_width": 1920,
+   "image_height": 1080,
+   "features_with_pixel_coords": {
+    "blue_cup": {
+     "u": 391.3,
+     "v": 460.06,
+     "bbox": [
+      241,
+      317,
+      538,
+      603
+     ],
+     "area": 61389.0,
+     "score": 0.8948
+    },
+    "yellow_sponge": {
+     "u": 947.28,
+     "v": 605.75,
+     "bbox": [
+      854,
+      519,
+      1046,
+      679
+     ],
+     "area": 17581.0,
+     "score": 0.6329
+    },
+    "blue_lego": {
+     "u": 204.55,
+     "v": 882.67,
+     "bbox": [
+      84,
+      663,
+      312,
+      1079
+     ],
+     "area": 80248.0,
+     "score": 0.6257
+    },
+    "red_block": {
+     "u": 618.05,
+     "v": 646.71,
+     "bbox": [
+      555,
+      519,
+      713,
+      803
+     ],
+     "area": 21820.0,
+     "score": 0.5268
+    },
+    "black_clip": {
+     "u": 604.62,
+     "v": 317.37,
+     "bbox": [
+      476,
+      191,
+      731,
+      444
+     ],
+     "area": 31490.0,
+     "score": 0.3391
+    }
+   },
+   "n_objects_area_ge_150": 5,
+   "n_objects_nonarm_area_ge_150": 5,
+   "flags": [],
+   "vlm_prompts": [
+    {
+     "name": "blue_cup",
+     "text": "blue cup."
+    },
+    {
+     "name": "red_block",
+     "text": "red block."
+    },
+    {
+     "name": "blue_lego",
+     "text": "blue lego."
+    },
+    {
+     "name": "black_clip",
+     "text": "black clip."
+    },
+    {
+     "name": "yellow_sponge",
+     "text": "yellow sponge."
+    }
+   ],
+   "dropped_prompts": [],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\p104.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\p104.json",
+   "visual_crosscheck_note": "yellow_sponge is the yellow 3D-printed part held in hand; blue_cup, red_block, black_clip, blue_lego accurate."
+  },
+  "p110": {
+   "n_objects": 5,
+   "n_objects_nonarm": 5,
+   "object_names": [
+    "blue_cup",
+    "blue_lego_block",
+    "red_3d_printed_object",
+    "white_plastic_piece",
+    "black_3d_printed_object"
+   ],
+   "image_width": 1920,
+   "image_height": 1080,
+   "features_with_pixel_coords": {
+    "blue_cup": {
+     "u": 1145.9,
+     "v": 355.31,
+     "bbox": [
+      1035,
+      224,
+      1265,
+      503
+     ],
+     "area": 49049.0,
+     "score": 0.907
+    },
+    "blue_lego_block": {
+     "u": 877.64,
+     "v": 679.28,
+     "bbox": [
+      777,
+      460,
+      969,
+      888
+     ],
+     "area": 49418.0,
+     "score": 0.6475
+    },
+    "red_3d_printed_object": {
+     "u": 1291.24,
+     "v": 595.37,
+     "bbox": [
+      1214,
+      450,
+      1371,
+      706
+     ],
+     "area": 27623.0,
+     "score": 0.5696
+    },
+    "white_plastic_piece": {
+     "u": 226.03,
+     "v": 796.62,
+     "bbox": [
+      12,
+      625,
+      428,
+      968
+     ],
+     "area": 107467.0,
+     "score": 0.3553
+    },
+    "black_3d_printed_object": {
+     "u": 403.5,
+     "v": 484.49,
+     "bbox": [
+      218,
+      154,
+      679,
+      629
+     ],
+     "area": 78819.0,
+     "score": 0.3361
+    }
+   },
+   "n_objects_area_ge_150": 5,
+   "n_objects_nonarm_area_ge_150": 5,
+   "flags": [],
+   "vlm_prompts": [
+    {
+     "name": "blue_lego_block",
+     "text": "blue lego block."
+    },
+    {
+     "name": "white_plastic_piece",
+     "text": "white plastic piece."
+    },
+    {
+     "name": "blue_cup",
+     "text": "blue cup."
+    },
+    {
+     "name": "red_3d_printed_object",
+     "text": "red 3d printed object."
+    },
+    {
+     "name": "black_3d_printed_object",
+     "text": "black 3d printed object."
+    }
+   ],
+   "dropped_prompts": [
+    {
+     "name": "blue_towel",
+     "text": "blue towel."
+    }
+   ],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\p110.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\p110.json",
+   "visual_crosscheck_note": "Mismatch: black_3d_printed_object landed on the blue bin + ArUco board; white_plastic_piece on the white tray; blue_lego_block, blue_cup, red_3d_printed_object accurate."
+  },
+  "p127": {
+   "n_objects": 1,
+   "n_objects_nonarm": 1,
+   "object_names": [
+    "blue_cup"
+   ],
+   "image_width": 1920,
+   "image_height": 1080,
+   "features_with_pixel_coords": {
+    "blue_cup": {
+     "u": 435.19,
+     "v": 927.76,
+     "bbox": [
+      248,
+      762,
+      616,
+      1079
+     ],
+     "area": 71788.0,
+     "score": 0.2961
+    }
+   },
+   "n_objects_area_ge_150": 1,
+   "n_objects_nonarm_area_ge_150": 1,
+   "flags": [
+    "lt2_objects(total=1)",
+    "lt2_nonarm_objects(1)"
+   ],
+   "vlm_prompts": [
+    {
+     "name": "blue_cup",
+     "text": "blue cup."
+    }
+   ],
+   "dropped_prompts": [],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\p127.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\p127.json",
+   "visual_crosscheck_note": "Only 1 detection: blue_cup landed on the blue cloth; the white cup held in hand was missed."
+  },
+  "p132": {
+   "n_objects": 5,
+   "n_objects_nonarm": 5,
+   "object_names": [
+    "blue_cup",
+    "red_box",
+    "red_3d_printed_object",
+    "light_blue_block",
+    "black_clip"
+   ],
+   "image_width": 1920,
+   "image_height": 1080,
+   "features_with_pixel_coords": {
+    "blue_cup": {
+     "u": 951.6,
+     "v": 798.21,
+     "bbox": [
+      823,
+      663,
+      1086,
+      941
+     ],
+     "area": 57185.0,
+     "score": 0.9397
+    },
+    "red_box": {
+     "u": 1224.54,
+     "v": 985.05,
+     "bbox": [
+      1116,
+      875,
+      1335,
+      1079
+     ],
+     "area": 33144.0,
+     "score": 0.7515
+    },
+    "red_3d_printed_object": {
+     "u": 1088.84,
+     "v": 583.77,
+     "bbox": [
+      975,
+      477,
+      1200,
+      685
+     ],
+     "area": 33445.0,
+     "score": 0.1354
+    },
+    "light_blue_block": {
+     "u": 220.77,
+     "v": 790.62,
+     "bbox": [
+      0,
+      519,
+      444,
+      996
+     ],
+     "area": 57543.0,
+     "score": 0.2751
+    },
+    "black_clip": {
+     "u": 1256.04,
+     "v": 616.63,
+     "bbox": [
+      1137,
+      499,
+      1363,
+      745
+     ],
+     "area": 29993.0,
+     "score": 0.4753
+    }
+   },
+   "n_objects_area_ge_150": 5,
+   "n_objects_nonarm_area_ge_150": 5,
+   "flags": [],
+   "vlm_prompts": [
+    {
+     "name": "blue_cup",
+     "text": "blue cup."
+    },
+    {
+     "name": "red_3d_printed_object",
+     "text": "red 3d printed object."
+    },
+    {
+     "name": "black_clip",
+     "text": "black clip."
+    },
+    {
+     "name": "red_box",
+     "text": "red box."
+    },
+    {
+     "name": "light_blue_block",
+     "text": "light blue block."
+    }
+   ],
+   "dropped_prompts": [],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\p132.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\p132.json",
+   "visual_crosscheck_note": "light_blue_block landed on the blue plastic bin (with cloth) — color matches, shape label off; others accurate."
+  },
+  "p138": {
+   "n_objects": 4,
+   "n_objects_nonarm": 4,
+   "object_names": [
+    "yellow_putty_bag",
+    "black_plastic_piece",
+    "red_mesh_object",
+    "red_plastic_piece"
+   ],
+   "image_width": 1920,
+   "image_height": 1080,
+   "features_with_pixel_coords": {
+    "yellow_putty_bag": {
+     "u": 376.53,
+     "v": 397.86,
+     "bbox": [
+      136,
+      135,
+      673,
+      692
+     ],
+     "area": 158792.0,
+     "score": 0.7568
+    },
+    "black_plastic_piece": {
+     "u": 1173.5,
+     "v": 631.5,
+     "bbox": [
+      1052,
+      516,
+      1286,
+      758
+     ],
+     "area": 31715.0,
+     "score": 0.7546
+    },
+    "red_mesh_object": {
+     "u": 872.44,
+     "v": 524.96,
+     "bbox": [
+      662,
+      322,
+      1056,
+      742
+     ],
+     "area": 99274.0,
+     "score": 0.671
+    },
+    "red_plastic_piece": {
+     "u": 1152.09,
+     "v": 991.15,
+     "bbox": [
+      1045,
+      888,
+      1260,
+      1079
+     ],
+     "area": 30641.0,
+     "score": 0.5305
+    }
+   },
+   "n_objects_area_ge_150": 4,
+   "n_objects_nonarm_area_ge_150": 4,
+   "flags": [],
+   "vlm_prompts": [
+    {
+     "name": "red_mesh_object",
+     "text": "red mesh object."
+    },
+    {
+     "name": "black_plastic_piece",
+     "text": "black plastic piece."
+    },
+    {
+     "name": "red_plastic_piece",
+     "text": "red plastic piece."
+    },
+    {
+     "name": "yellow_putty_bag",
+     "text": "yellow putty bag."
+    }
+   ],
+   "dropped_prompts": [],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\p138.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\p138.json",
+   "visual_crosscheck_note": "yellow_putty_bag is the yellow bag on the table; others accurate."
+  },
+  "p144": {
+   "n_objects": 5,
+   "n_objects_nonarm": 5,
+   "object_names": [
+    "light_blue_cup",
+    "red_mesh_object",
+    "red_3d_printed_object",
+    "blue_lego_block",
+    "black_clamp"
+   ],
+   "image_width": 1920,
+   "image_height": 1080,
+   "features_with_pixel_coords": {
+    "light_blue_cup": {
+     "u": 482.81,
+     "v": 978.8,
+     "bbox": [
+      372,
+      856,
+      589,
+      1079
+     ],
+     "area": 35509.0,
+     "score": 0.1111
+    },
+    "red_mesh_object": {
+     "u": 1278.4,
+     "v": 678.71,
+     "bbox": [
+      998,
+      500,
+      1634,
+      843
+     ],
+     "area": 120486.0,
+     "score": 0.5991
+    },
+    "red_3d_printed_object": {
+     "u": 676.83,
+     "v": 667.38,
+     "bbox": [
+      556,
+      527,
+      797,
+      806
+     ],
+     "area": 51733.0,
+     "score": 0.1946
+    },
+    "blue_lego_block": {
+     "u": 112.3,
+     "v": 576.93,
+     "bbox": [
+      0,
+      374,
+      287,
+      829
+     ],
+     "area": 87308.0,
+     "score": 0.2676
+    },
+    "black_clamp": {
+     "u": 1775.63,
+     "v": 146.69,
+     "bbox": [
+      1627,
+      7,
+      1919,
+      265
+     ],
+     "area": 50078.0,
+     "score": 0.4045
+    }
+   },
+   "n_objects_area_ge_150": 5,
+   "n_objects_nonarm_area_ge_150": 5,
+   "flags": [],
+   "vlm_prompts": [
+    {
+     "name": "red_3d_printed_object",
+     "text": "red 3d printed object."
+    },
+    {
+     "name": "blue_lego_block",
+     "text": "blue lego block."
+    },
+    {
+     "name": "light_blue_cup",
+     "text": "light blue cup."
+    },
+    {
+     "name": "red_mesh_object",
+     "text": "red mesh object."
+    },
+    {
+     "name": "black_clamp",
+     "text": "black clamp."
+    }
+   ],
+   "dropped_prompts": [],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\p144.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\p144.json",
+   "visual_crosscheck_note": ""
+  },
+  "p149": {
+   "n_objects": 5,
+   "n_objects_nonarm": 5,
+   "object_names": [
+    "light_blue_cup",
+    "red_3d_printed_object",
+    "orange_mesh_object",
+    "blue_lego_block",
+    "black_clamp"
+   ],
+   "image_width": 1920,
+   "image_height": 1080,
+   "features_with_pixel_coords": {
+    "light_blue_cup": {
+     "u": 444.59,
+     "v": 691.1,
+     "bbox": [
+      319,
+      470,
+      552,
+      874
+     ],
+     "area": 66732.0,
+     "score": 0.8789
+    },
+    "red_3d_printed_object": {
+     "u": 1290.03,
+     "v": 572.52,
+     "bbox": [
+      981,
+      361,
+      1616,
+      792
+     ],
+     "area": 126588.0,
+     "score": 0.6264
+    },
+    "orange_mesh_object": {
+     "u": 672.5,
+     "v": 658.9,
+     "bbox": [
+      550,
+      517,
+      794,
+      799
+     ],
+     "area": 52526.0,
+     "score": 0.508
+    },
+    "blue_lego_block": {
+     "u": 477.53,
+     "v": 975.63,
+     "bbox": [
+      361,
+      849,
+      586,
+      1079
+     ],
+     "area": 37164.0,
+     "score": 0.5094
+    },
+    "black_clamp": {
+     "u": 901.82,
+     "v": 443.21,
+     "bbox": [
+      798,
+      332,
+      1005,
+      558
+     ],
+     "area": 25837.0,
+     "score": 0.4083
+    }
+   },
+   "n_objects_area_ge_150": 5,
+   "n_objects_nonarm_area_ge_150": 5,
+   "flags": [],
+   "vlm_prompts": [
+    {
+     "name": "red_3d_printed_object",
+     "text": "red 3d printed object."
+    },
+    {
+     "name": "blue_lego_block",
+     "text": "blue lego block."
+    },
+    {
+     "name": "light_blue_cup",
+     "text": "light blue cup."
+    },
+    {
+     "name": "orange_mesh_object",
+     "text": "orange mesh object."
+    },
+    {
+     "name": "black_clamp",
+     "text": "black clamp."
+    }
+   ],
+   "dropped_prompts": [],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\p149.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\p149.json",
+   "visual_crosscheck_note": ""
+  },
+  "p158": {
+   "n_objects": 1,
+   "n_objects_nonarm": 1,
+   "object_names": [
+    "yellow_mesh_basket"
+   ],
+   "image_width": 1920,
+   "image_height": 1080,
+   "features_with_pixel_coords": {
+    "yellow_mesh_basket": {
+     "u": 635.14,
+     "v": 944.36,
+     "bbox": [
+      558,
+      879,
+      740,
+      1023
+     ],
+     "area": 11770.0,
+     "score": 0.7665
+    }
+   },
+   "n_objects_area_ge_150": 1,
+   "n_objects_nonarm_area_ge_150": 1,
+   "flags": [
+    "lt2_objects(total=1)",
+    "lt2_nonarm_objects(1)"
+   ],
+   "vlm_prompts": [
+    {
+     "name": "yellow_mesh_basket",
+     "text": "yellow mesh basket."
+    }
+   ],
+   "dropped_prompts": [],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\p158.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\p158.json",
+   "visual_crosscheck_note": "Only 1 detection: yellow_mesh_basket on the yellow grid disc (also covers the red bracket in front). No robot arms proposed (VLM prompt list excluded them)."
+  },
+  "p160": {
+   "n_objects": 6,
+   "n_objects_nonarm": 5,
+   "object_names": [
+    "white_cup",
+    "blue_tray",
+    "robot_arm",
+    "red_stand",
+    "blue_brick",
+    "yellow_ball"
+   ],
+   "image_width": 1920,
+   "image_height": 1080,
+   "features_with_pixel_coords": {
+    "white_cup": {
+     "u": 715.31,
+     "v": 794.89,
+     "bbox": [
+      682,
+      762,
+      752,
+      828
+     ],
+     "area": 3673.0,
+     "score": 0.2356
+    },
+    "blue_tray": {
+     "u": 938.96,
+     "v": 616.96,
+     "bbox": [
+      307,
+      262,
+      1704,
+      1076
+     ],
+     "area": 176751.0,
+     "score": 0.3822
+    },
+    "robot_arm": {
+     "u": 1834.87,
+     "v": 489.77,
+     "bbox": [
+      1722,
+      411,
+      1919,
+      596
+     ],
+     "area": 24241.0,
+     "score": 0.2614
+    },
+    "red_stand": {
+     "u": 1072.17,
+     "v": 598.0,
+     "bbox": [
+      1026,
+      559,
+      1119,
+      640
+     ],
+     "area": 3911.0,
+     "score": 0.2101
+    },
+    "blue_brick": {
+     "u": 863.65,
+     "v": 707.32,
+     "bbox": [
+      825,
+      643,
+      904,
+      767
+     ],
+     "area": 6354.0,
+     "score": 0.215
+    },
+    "yellow_ball": {
+     "u": 815.22,
+     "v": 744.96,
+     "bbox": [
+      785,
+      716,
+      847,
+      773
+     ],
+     "area": 2982.0,
+     "score": 0.2798
+    }
+   },
+   "n_objects_area_ge_150": 6,
+   "n_objects_nonarm_area_ge_150": 5,
+   "flags": [],
+   "vlm_prompts": [
+    {
+     "name": "blue_brick",
+     "text": "blue brick."
+    },
+    {
+     "name": "red_stand",
+     "text": "red stand."
+    },
+    {
+     "name": "white_cup",
+     "text": "white cup."
+    },
+    {
+     "name": "yellow_ball",
+     "text": "yellow ball."
+    },
+    {
+     "name": "blue_tray",
+     "text": "blue tray."
+    },
+    {
+     "name": "robot_arm",
+     "text": "black robot arm."
+    }
+   ],
+   "dropped_prompts": [],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\p160.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\p160.json",
+   "visual_crosscheck_note": "Mismatch: blue_tray bbox spans the whole green table; robot_arm only covers the partial right-side arm; white_cup landed on the white square tray; blue_brick on the light-blue bottle; red_stand accurate."
+  },
+  "p167": {
+   "n_objects": 5,
+   "n_objects_nonarm": 4,
+   "object_names": [
+    "black_3d_printed_object",
+    "red_3d_printed_object",
+    "orange_3d_printed_object",
+    "robot_arm",
+    "yellow_3d_printed_object"
+   ],
+   "image_width": 1920,
+   "image_height": 1080,
+   "features_with_pixel_coords": {
+    "black_3d_printed_object": {
+     "u": 1269.29,
+     "v": 46.56,
+     "bbox": [
+      1128,
+      0,
+      1372,
+      126
+     ],
+     "area": 18724.0,
+     "score": 0.1357
+    },
+    "red_3d_printed_object": {
+     "u": 511.64,
+     "v": 879.44,
+     "bbox": [
+      450,
+      822,
+      574,
+      932
+     ],
+     "area": 6228.0,
+     "score": 0.449
+    },
+    "orange_3d_printed_object": {
+     "u": 1104.76,
+     "v": 183.82,
+     "bbox": [
+      944,
+      49,
+      1263,
+      330
+     ],
+     "area": 70212.0,
+     "score": 0.303
+    },
+    "robot_arm": {
+     "u": 1449.28,
+     "v": 608.7,
+     "bbox": [
+      1196,
+      301,
+      1803,
+      950
+     ],
+     "area": 139906.0,
+     "score": 0.3186
+    },
+    "yellow_3d_printed_object": {
+     "u": 402.42,
+     "v": 609.2,
+     "bbox": [
+      332,
+      558,
+      518,
+      671
+     ],
+     "area": 6676.0,
+     "score": 0.2828
+    }
+   },
+   "n_objects_area_ge_150": 5,
+   "n_objects_nonarm_area_ge_150": 4,
+   "flags": [],
+   "vlm_prompts": [
+    {
+     "name": "yellow_3d_printed_object",
+     "text": "yellow 3d printed object."
+    },
+    {
+     "name": "red_3d_printed_object",
+     "text": "red 3d printed object."
+    },
+    {
+     "name": "black_3d_printed_object",
+     "text": "black 3d printed object."
+    },
+    {
+     "name": "orange_3d_printed_object",
+     "text": "orange 3d printed object."
+    },
+    {
+     "name": "robot_arm",
+     "text": "black robot arm."
+    }
+   ],
+   "dropped_prompts": [],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\p167.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\p167.json",
+   "visual_crosscheck_note": "Mismatch: black_3d_printed_object and orange_3d_printed_object landed on the monitor screen; robot_arm bbox covers both right-desk arms plus chair; yellow_3d_printed_object covers yellow disc + red bracket near arm; red_3d_printed_object accurate."
+  },
+  "v0_a": {
+   "n_objects": 1,
+   "n_objects_nonarm": 1,
+   "object_names": [
+    "yellow_3d_printed_object"
+   ],
+   "image_width": 1280,
+   "image_height": 720,
+   "features_with_pixel_coords": {
+    "yellow_3d_printed_object": {
+     "u": 534.66,
+     "v": 229.42,
+     "bbox": [
+      406,
+      46,
+      679,
+      392
+     ],
+     "area": 64419.0,
+     "score": 0.5303
+    }
+   },
+   "n_objects_area_ge_150": 1,
+   "n_objects_nonarm_area_ge_150": 1,
+   "flags": [
+    "lt2_objects(total=1)",
+    "lt2_nonarm_objects(1)"
+   ],
+   "vlm_prompts": [
+    {
+     "name": "yellow_3d_printed_object",
+     "text": "yellow 3D printed object."
+    }
+   ],
+   "dropped_prompts": [],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\v0_a.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\v0_a.json",
+   "visual_crosscheck_note": "Only 1 detection: yellow 3D-printed part held in hand (other parts out of focus/occluded)."
+  },
+  "v0_b": {
+   "n_objects": 1,
+   "n_objects_nonarm": 1,
+   "object_names": [
+    "yellow_object"
+   ],
+   "image_width": 1280,
+   "image_height": 720,
+   "features_with_pixel_coords": {
+    "yellow_object": {
+     "u": 640.87,
+     "v": 383.53,
+     "bbox": [
+      488,
+      246,
+      792,
+      678
+     ],
+     "area": 36462.0,
+     "score": 0.7699
+    }
+   },
+   "n_objects_area_ge_150": 1,
+   "n_objects_nonarm_area_ge_150": 1,
+   "flags": [
+    "lt2_objects(total=1)",
+    "lt2_nonarm_objects(1)"
+   ],
+   "vlm_prompts": [
+    {
+     "name": "yellow_object",
+     "text": "yellow object."
+    }
+   ],
+   "dropped_prompts": [],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\v0_b.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\v0_b.json",
+   "visual_crosscheck_note": "Only 1 detection: yellow 3D-printed part held in hand."
+  },
+  "v1_a": {
+   "n_objects": 5,
+   "n_objects_nonarm": 4,
+   "object_names": [
+    "yellow_cup",
+    "red_block",
+    "robot_arm",
+    "blue_block",
+    "green_box"
+   ],
+   "image_width": 1280,
+   "image_height": 720,
+   "features_with_pixel_coords": {
+    "yellow_cup": {
+     "u": 426.13,
+     "v": 443.41,
+     "bbox": [
+      408,
+      429,
+      444,
+      458
+     ],
+     "area": 906.0,
+     "score": 0.4966
+    },
+    "red_block": {
+     "u": 614.25,
+     "v": 391.76,
+     "bbox": [
+      585,
+      372,
+      639,
+      416
+     ],
+     "area": 1465.0,
+     "score": 0.4089
+    },
+    "robot_arm": {
+     "u": 773.63,
+     "v": 225.0,
+     "bbox": [
+      730,
+      171,
+      822,
+      292
+     ],
+     "area": 4177.0,
+     "score": 0.3793
+    },
+    "blue_block": {
+     "u": 1174.55,
+     "v": 185.66,
+     "bbox": [
+      1064,
+      111,
+      1279,
+      261
+     ],
+     "area": 31301.0,
+     "score": 0.2452
+    },
+    "green_box": {
+     "u": 541.2,
+     "v": 470.85,
+     "bbox": [
+      254,
+      255,
+      1106,
+      719
+     ],
+     "area": 65617.0,
+     "score": 0.2711
+    }
+   },
+   "n_objects_area_ge_150": 5,
+   "n_objects_nonarm_area_ge_150": 4,
+   "flags": [],
+   "vlm_prompts": [
+    {
+     "name": "red_block",
+     "text": "red block."
+    },
+    {
+     "name": "blue_block",
+     "text": "blue block."
+    },
+    {
+     "name": "yellow_cup",
+     "text": "yellow cup."
+    },
+    {
+     "name": "green_box",
+     "text": "green box."
+    },
+    {
+     "name": "robot_arm",
+     "text": "black robot arm."
+    }
+   ],
+   "dropped_prompts": [],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\v1_a.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\v1_a.json",
+   "visual_crosscheck_note": "Mismatch: green_box bbox spans the whole green table; blue_block landed on the monitor screen; yellow_cup on the blue/yellow blocks; red_block and robot_arm accurate. The blue lego bar is not detected."
+  },
+  "v1_b": {
+   "n_objects": 3,
+   "n_objects_nonarm": 2,
+   "object_names": [
+    "black_mousepad",
+    "black_mouse",
+    "robot_arm"
+   ],
+   "image_width": 1280,
+   "image_height": 720,
+   "features_with_pixel_coords": {
+    "black_mousepad": {
+     "u": 656.62,
+     "v": 586.04,
+     "bbox": [
+      534,
+      504,
+      790,
+      665
+     ],
+     "area": 21667.0,
+     "score": 0.8671
+    },
+    "black_mouse": {
+     "u": 613.37,
+     "v": 578.38,
+     "bbox": [
+      570,
+      556,
+      658,
+      599
+     ],
+     "area": 3047.0,
+     "score": 0.7259
+    },
+    "robot_arm": {
+     "u": 388.49,
+     "v": 470.17,
+     "bbox": [
+      223,
+      356,
+      527,
+      609
+     ],
+     "area": 34742.0,
+     "score": 0.374
+    }
+   },
+   "n_objects_area_ge_150": 3,
+   "n_objects_nonarm_area_ge_150": 2,
+   "flags": [],
+   "vlm_prompts": [
+    {
+     "name": "black_mousepad",
+     "text": "black mousepad."
+    },
+    {
+     "name": "black_mouse",
+     "text": "black mouse."
+    },
+    {
+     "name": "robot_arm",
+     "text": "black robot arm."
+    }
+   ],
+   "dropped_prompts": [
+    {
+     "name": "black_keyboard",
+     "text": "black keyboard."
+    },
+    {
+     "name": "black_monitor",
+     "text": "black monitor."
+    }
+   ],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\v1_b.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\v1_b.json",
+   "visual_crosscheck_note": "black_mousepad/black_mouse are desk accessories (mousepad + mouse, not lab objects); robot_arm covers the near-left arm cluster only."
+  },
+  "v1_c": {
+   "n_objects": 2,
+   "n_objects_nonarm": 1,
+   "object_names": [
+    "yellow_basket",
+    "robot_arm"
+   ],
+   "image_width": 1280,
+   "image_height": 720,
+   "features_with_pixel_coords": {
+    "yellow_basket": {
+     "u": 572.13,
+     "v": 467.63,
+     "bbox": [
+      498,
+      423,
+      641,
+      515
+     ],
+     "area": 9776.0,
+     "score": 0.5564
+    },
+    "robot_arm": {
+     "u": 490.61,
+     "v": 577.03,
+     "bbox": [
+      355,
+      385,
+      634,
+      719
+     ],
+     "area": 43694.0,
+     "score": 0.4623
+    }
+   },
+   "n_objects_area_ge_150": 2,
+   "n_objects_nonarm_area_ge_150": 1,
+   "flags": [
+    "lt2_nonarm_objects(1)"
+   ],
+   "vlm_prompts": [
+    {
+     "name": "yellow_basket",
+     "text": "yellow basket."
+    },
+    {
+     "name": "robot_arm",
+     "text": "black robot arm."
+    }
+   ],
+   "dropped_prompts": [],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\v1_c.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\v1_c.json",
+   "visual_crosscheck_note": "Only 1 non-arm detection: robot_arm on the near arm + yellow_basket on the yellow grid disc. The far arm is not captured."
+  },
+  "v2_a": {
+   "n_objects": 2,
+   "n_objects_nonarm": 1,
+   "object_names": [
+    "gray_bag",
+    "robot_arm"
+   ],
+   "image_width": 1280,
+   "image_height": 725,
+   "features_with_pixel_coords": {
+    "gray_bag": {
+     "u": 869.63,
+     "v": 457.18,
+     "bbox": [
+      624,
+      245,
+      1119,
+      676
+     ],
+     "area": 133517.0,
+     "score": 0.6964
+    },
+    "robot_arm": {
+     "u": 344.75,
+     "v": 456.79,
+     "bbox": [
+      0,
+      212,
+      692,
+      646
+     ],
+     "area": 133328.0,
+     "score": 0.3828
+    }
+   },
+   "n_objects_area_ge_150": 2,
+   "n_objects_nonarm_area_ge_150": 1,
+   "flags": [
+    "lt2_nonarm_objects(1)"
+   ],
+   "vlm_prompts": [
+    {
+     "name": "gray_bag",
+     "text": "gray bag."
+    },
+    {
+     "name": "robot_arm",
+     "text": "black robot arm."
+    }
+   ],
+   "dropped_prompts": [],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\v2_a.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\v2_a.json",
+   "visual_crosscheck_note": "gray_bag is the gray tote bag on the desk; robot_arm on the left arm; only 1 non-arm object."
+  },
+  "v3_a": {
+   "n_objects": 6,
+   "n_objects_nonarm": 6,
+   "object_names": [
+    "white_cup",
+    "red_mesh",
+    "yellow_bowl",
+    "black_object",
+    "black_screw",
+    "blue_block"
+   ],
+   "image_width": 1280,
+   "image_height": 720,
+   "features_with_pixel_coords": {
+    "white_cup": {
+     "u": 607.0,
+     "v": 132.87,
+     "bbox": [
+      536,
+      49,
+      688,
+      245
+     ],
+     "area": 21218.0,
+     "score": 0.7323
+    },
+    "red_mesh": {
+     "u": 766.04,
+     "v": 174.96,
+     "bbox": [
+      686,
+      100,
+      848,
+      254
+     ],
+     "area": 20893.0,
+     "score": 0.6973
+    },
+    "yellow_bowl": {
+     "u": 439.1,
+     "v": 357.44,
+     "bbox": [
+      388,
+      290,
+      511,
+      433
+     ],
+     "area": 11346.0,
+     "score": 0.6347
+    },
+    "black_object": {
+     "u": 944.74,
+     "v": 71.3,
+     "bbox": [
+      862,
+      0,
+      1025,
+      157
+     ],
+     "area": 16696.0,
+     "score": 0.6063
+    },
+    "black_screw": {
+     "u": 764.63,
+     "v": 377.57,
+     "bbox": [
+      746,
+      328,
+      786,
+      419
+     ],
+     "area": 1678.0,
+     "score": 0.5771
+    },
+    "blue_block": {
+     "u": 312.61,
+     "v": 83.65,
+     "bbox": [
+      143,
+      0,
+      512,
+      210
+     ],
+     "area": 56079.0,
+     "score": 0.5309
+    }
+   },
+   "n_objects_area_ge_150": 6,
+   "n_objects_nonarm_area_ge_150": 6,
+   "flags": [],
+   "vlm_prompts": [
+    {
+     "name": "blue_block",
+     "text": "blue block."
+    },
+    {
+     "name": "white_cup",
+     "text": "white cup."
+    },
+    {
+     "name": "red_mesh",
+     "text": "red mesh."
+    },
+    {
+     "name": "black_screw",
+     "text": "black screw."
+    },
+    {
+     "name": "yellow_bowl",
+     "text": "yellow bowl."
+    },
+    {
+     "name": "black_object",
+     "text": "black object."
+    }
+   ],
+   "dropped_prompts": [],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\v3_a.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\v3_a.json",
+   "visual_crosscheck_note": "blue_block landed on the blue plastic bin (label says block); yellow_bowl on the yellow disc; white_cup, red_mesh, black_object, black_screw accurate. Blue lego bar not detected."
+  },
+  "v3_b": {
+   "n_objects": 5,
+   "n_objects_nonarm": 5,
+   "object_names": [
+    "blue_cup",
+    "red_object",
+    "yellow_bag",
+    "black_object",
+    "light_blue_object"
+   ],
+   "image_width": 1280,
+   "image_height": 720,
+   "features_with_pixel_coords": {
+    "blue_cup": {
+     "u": 655.32,
+     "v": 537.64,
+     "bbox": [
+      570,
+      458,
+      737,
+      620
+     ],
+     "area": 20102.0,
+     "score": 0.7919
+    },
+    "red_object": {
+     "u": 826.78,
+     "v": 655.71,
+     "bbox": [
+      764,
+      577,
+      893,
+      719
+     ],
+     "area": 13855.0,
+     "score": 0.7083
+    },
+    "yellow_bag": {
+     "u": 394.98,
+     "v": 226.69,
+     "bbox": [
+      255,
+      98,
+      563,
+      362
+     ],
+     "area": 45439.0,
+     "score": 0.5892
+    },
+    "black_object": {
+     "u": 866.42,
+     "v": 426.02,
+     "bbox": [
+      802,
+      354,
+      936,
+      505
+     ],
+     "area": 12224.0,
+     "score": 0.4962
+    },
+    "light_blue_object": {
+     "u": 486.38,
+     "v": 688.63,
+     "bbox": [
+      433,
+      647,
+      546,
+      719
+     ],
+     "area": 6479.0,
+     "score": 0.3352
+    }
+   },
+   "n_objects_area_ge_150": 5,
+   "n_objects_nonarm_area_ge_150": 5,
+   "flags": [],
+   "vlm_prompts": [
+    {
+     "name": "light_blue_object",
+     "text": "light blue object."
+    },
+    {
+     "name": "blue_cup",
+     "text": "blue cup."
+    },
+    {
+     "name": "red_object",
+     "text": "red object."
+    },
+    {
+     "name": "black_object",
+     "text": "black object."
+    },
+    {
+     "name": "yellow_bag",
+     "text": "yellow bag."
+    }
+   ],
+   "dropped_prompts": [],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\v3_b.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\v3_b.json",
+   "visual_crosscheck_note": ""
+  },
+  "v3_c": {
+   "n_objects": 4,
+   "n_objects_nonarm": 4,
+   "object_names": [
+    "blue_cup",
+    "blue_lego_stack",
+    "red_block",
+    "yellow_sphere"
+   ],
+   "image_width": 1280,
+   "image_height": 720,
+   "features_with_pixel_coords": {
+    "blue_cup": {
+     "u": 248.66,
+     "v": 269.0,
+     "bbox": [
+      148,
+      173,
+      346,
+      365
+     ],
+     "area": 27460.0,
+     "score": 0.8876
+    },
+    "blue_lego_stack": {
+     "u": 127.66,
+     "v": 562.12,
+     "bbox": [
+      51,
+      405,
+      197,
+      706
+     ],
+     "area": 38264.0,
+     "score": 0.6684
+    },
+    "red_block": {
+     "u": 409.19,
+     "v": 397.02,
+     "bbox": [
+      359,
+      307,
+      466,
+      494
+     ],
+     "area": 11947.0,
+     "score": 0.6273
+    },
+    "yellow_sphere": {
+     "u": 682.46,
+     "v": 355.5,
+     "bbox": [
+      622,
+      298,
+      737,
+      424
+     ],
+     "area": 10192.0,
+     "score": 0.5777
+    }
+   },
+   "n_objects_area_ge_150": 4,
+   "n_objects_nonarm_area_ge_150": 4,
+   "flags": [],
+   "vlm_prompts": [
+    {
+     "name": "yellow_sphere",
+     "text": "yellow sphere."
+    },
+    {
+     "name": "blue_cup",
+     "text": "blue cup."
+    },
+    {
+     "name": "red_block",
+     "text": "red block."
+    },
+    {
+     "name": "blue_lego_stack",
+     "text": "blue lego stack."
+    }
+   ],
+   "dropped_prompts": [],
+   "overlay_path": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\overlays\\v3_c.jpg",
+   "per_image_json": "C:\\Users\\tzh03\\lab_modeling_work\\det_out\\per_image\\v3_c.json",
+   "visual_crosscheck_note": ""
+  }
+ },
+ "quality": {
+  "objects_area_ge_150_total": 81,
+  "objects_area_ge_150_nonarm_total": 75,
+  "objects_area_ge_150_per_image": {
+   "p092": 5,
+   "p099": 5,
+   "p104": 5,
+   "p110": 5,
+   "p127": 1,
+   "p132": 5,
+   "p138": 4,
+   "p144": 5,
+   "p149": 5,
+   "p158": 1,
+   "p160": 6,
+   "p167": 5,
+   "v0_a": 1,
+   "v0_b": 1,
+   "v1_a": 5,
+   "v1_b": 3,
+   "v1_c": 2,
+   "v2_a": 2,
+   "v3_a": 6,
+   "v3_b": 5,
+   "v3_c": 4
+  },
+  "objects_area_ge_150_nonarm_per_image": {
+   "p092": 5,
+   "p099": 5,
+   "p104": 5,
+   "p110": 5,
+   "p127": 1,
+   "p132": 5,
+   "p138": 4,
+   "p144": 5,
+   "p149": 5,
+   "p158": 1,
+   "p160": 5,
+   "p167": 4,
+   "v0_a": 1,
+   "v0_b": 1,
+   "v1_a": 4,
+   "v1_b": 2,
+   "v1_c": 1,
+   "v2_a": 1,
+   "v3_a": 6,
+   "v3_b": 5,
+   "v3_c": 4
+  },
+  "flagged_lt2": [
+   {
+    "key": "p127",
+    "n_total": 1,
+    "n_nonarm": 1
+   },
+   {
+    "key": "p158",
+    "n_total": 1,
+    "n_nonarm": 1
+   },
+   {
+    "key": "v0_a",
+    "n_total": 1,
+    "n_nonarm": 1
+   },
+   {
+    "key": "v0_b",
+    "n_total": 1,
+    "n_nonarm": 1
+   },
+   {
+    "key": "v1_c",
+    "n_total": 2,
+    "n_nonarm": 1
+   },
+   {
+    "key": "v2_a",
+    "n_total": 2,
+    "n_nonarm": 1
+   }
+  ],
+  "flagged_overlap": [],
+  "flagged_keys": [
+   "p127",
+   "p158",
+   "v0_a",
+   "v0_b",
+   "v1_c",
+   "v2_a"
+  ],
+  "arm_keys": [
+   "p160",
+   "p167",
+   "v1_a",
+   "v1_b",
+   "v1_c",
+   "v2_a"
+  ],
+  "iou_threshold": 0.6,
+  "min_area_px": 150
+ },
+ "visual_crosscheck_notes": {
+  "p160": "Mismatch: blue_tray bbox spans the whole green table; robot_arm only covers the partial right-side arm; white_cup landed on the white square tray; blue_brick on the light-blue bottle; red_stand accurate.",
+  "p167": "Mismatch: black_3d_printed_object and orange_3d_printed_object landed on the monitor screen; robot_arm bbox covers both right-desk arms plus chair; yellow_3d_printed_object covers yellow disc + red bracket near arm; red_3d_printed_object accurate.",
+  "v1_a": "Mismatch: green_box bbox spans the whole green table; blue_block landed on the monitor screen; yellow_cup on the blue/yellow blocks; red_block and robot_arm accurate. The blue lego bar is not detected.",
+  "v1_b": "black_mousepad/black_mouse are desk accessories (mousepad + mouse, not lab objects); robot_arm covers the near-left arm cluster only.",
+  "v1_c": "Only 1 non-arm detection: robot_arm on the near arm + yellow_basket on the yellow grid disc. The far arm is not captured.",
+  "p127": "Only 1 detection: blue_cup landed on the blue cloth; the white cup held in hand was missed.",
+  "p158": "Only 1 detection: yellow_mesh_basket on the yellow grid disc (also covers the red bracket in front). No robot arms proposed (VLM prompt list excluded them).",
+  "v2_a": "gray_bag is the gray tote bag on the desk; robot_arm on the left arm; only 1 non-arm object.",
+  "v0_a": "Only 1 detection: yellow 3D-printed part held in hand (other parts out of focus/occluded).",
+  "v0_b": "Only 1 detection: yellow 3D-printed part held in hand.",
+  "p110": "Mismatch: black_3d_printed_object landed on the blue bin + ArUco board; white_plastic_piece on the white tray; blue_lego_block, blue_cup, red_3d_printed_object accurate.",
+  "v3_a": "blue_block landed on the blue plastic bin (label says block); yellow_bowl on the yellow disc; white_cup, red_mesh, black_object, black_screw accurate. Blue lego bar not detected.",
+  "p132": "light_blue_block landed on the blue plastic bin (with cloth) — color matches, shape label off; others accurate.",
+  "p104": "yellow_sponge is the yellow 3D-printed part held in hand; blue_cup, red_block, black_clip, blue_lego accurate.",
+  "p138": "yellow_putty_bag is the yellow bag on the table; others accurate."
+ }
+}
