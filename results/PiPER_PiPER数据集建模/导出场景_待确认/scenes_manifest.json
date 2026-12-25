@@ -1,0 +1,435 @@
+{
+  "说明": {
+    "坐标系": "桌面为 z=0 平面；世界 X 指向顶视图右方，世界 Y 指向顶视图上（远离桌前沿白墙方向）；左右臂 base_link 底面贴在桌面 z=0 上。",
+    "比例尺": "相机顶视高度 cz=1.05m, fovy=31.0°, 桌面上约 1.21 mm/px。此比例尺与双臂基座间距为近似初值（±15%），请用户确认实物尺寸后可直接修改 manifest 中 view 的 cz（改 cz 即等比改比例尺）或改物体尺寸。",
+    "场景包含": "每场景 XML 含：绿色桌垫、上方白墙背景、真实网格的左右 PiPER 六自由度机械臂（含位置执行器和夹指内摩擦垫）、以及按任务重建的三维物体/容器（空心容器带四壁或圆环壁，橙盒含独立带把手盒盖）。",
+    "待用户确认重点": [
+      "1) 桌面在画面里覆盖的实际物理宽/高是多少厘米（对应像素比例尺是否准确）；",
+      "2) 左右机械臂基座在桌面上的实际间距与朝向（当前左臂在 x=-0.42m 朝 +X，右臂在 x=+0.42m 朝 -X，y=0.05m）；",
+      "3) 各容器/积木/织物的实际长宽高与颜色形状是否符合实物（尤其白袋暂按刚性敞口盒近似、毛巾和T恤暂按薄板刚体近似初始形貌）。"
+    ]
+  },
+  "view": {
+    "cz": 1.05,
+    "fovy_deg": 31.0,
+    "cam_yaw": 0.0,
+    "bxL": -0.5,
+    "byL": 0.0,
+    "yawL": 0.0,
+    "bxR": 0.6,
+    "byR": 0.0,
+    "yawR": 180.0
+  },
+  "tasks": {
+    "01_fold_towel": {
+      "task_dir_on_server": "fold_the_towel",
+      "key": "towel",
+      "xml_file": "01_fold_towel.xml",
+      "task_text_en": "fold_the_towel",
+      "objects": [
+        {
+          "id": "blue_towel",
+          "role": "target(毛巾,刚体薄板近似初始态)",
+          "pos_m": [
+            0.1046,
+            0.0586,
+            0.002
+          ],
+          "size_m": [
+            0.255,
+            0.2309,
+            0.004
+          ],
+          "note": "柔性布料在MuJoCo中先用薄盒表示初始外形"
+        }
+      ],
+      "s0_joint_angles_deg_L": [
+        -6.13,
+        27.6,
+        -42.09,
+        -12.67,
+        48.47,
+        12.47
+      ],
+      "s0_joint_angles_deg_R": [
+        14.05,
+        32.6,
+        -38.72,
+        9.86,
+        39.06,
+        -5.69
+      ],
+      "preview_comparison_jpg": "预览对比图/01_fold_towel_对比.jpg"
+    },
+    "02_fold_tshirt": {
+      "task_dir_on_server": "fold_tshirt",
+      "key": "tshirt",
+      "xml_file": "02_fold_tshirt.xml",
+      "task_text_en": "fold_tshirt",
+      "objects": [
+        {
+          "id": "grey_tshirt",
+          "role": "target(T恤,复合薄板近似)",
+          "pos_m": [
+            0.0338,
+            -0.0272,
+            0.002
+          ],
+          "size_m": [
+            0.5826,
+            0.5234,
+            0.004
+          ],
+          "note": ""
+        }
+      ],
+      "s0_joint_angles_deg_L": [
+        -5.93,
+        48.12,
+        -56.54,
+        -3.83,
+        69.77,
+        -8.22
+      ],
+      "s0_joint_angles_deg_R": [
+        14.24,
+        58.19,
+        -58.62,
+        3.12,
+        63.52,
+        7.55
+      ],
+      "preview_comparison_jpg": "预览对比图/02_fold_tshirt_对比.jpg"
+    },
+    "03_hand_blue_box": {
+      "task_dir_on_server": "hand_blue_box",
+      "key": "handbox",
+      "xml_file": "03_hand_blue_box.xml",
+      "task_text_en": "hand_blue_box",
+      "objects": [
+        {
+          "id": "blue_box",
+          "role": "target(敞口蓝塑料盒)",
+          "pos_m": [
+            -0.0372,
+            -0.0273,
+            0.0225
+          ],
+          "size_m": [
+            0.1161,
+            0.1684,
+            0.045
+          ],
+          "note": "像素框 [238.0, 191.0, 338.0, 336.0]，尺寸随相机比例尺缩放"
+        }
+      ],
+      "s0_joint_angles_deg_L": [
+        -4.42,
+        49.13,
+        -50.35,
+        -32.43,
+        51.03,
+        22.74
+      ],
+      "s0_joint_angles_deg_R": [
+        5.64,
+        0.26,
+        -1.5,
+        11.04,
+        8.67,
+        -12.17
+      ],
+      "preview_comparison_jpg": "预览对比图/03_hand_blue_box_对比.jpg"
+    },
+    "04_move_basket_together": {
+      "task_dir_on_server": "move_basket_together",
+      "key": "movebasket",
+      "xml_file": "04_move_basket_together.xml",
+      "task_text_en": "move_basket_together",
+      "objects": [
+        {
+          "id": "yellow_basket",
+          "role": "target(圆形藤编空心篮)",
+          "pos_m": [
+            -0.1451,
+            -0.0074,
+            0.0325
+          ],
+          "size_m": [
+            0.1946,
+            0.1946,
+            0.065
+          ],
+          "note": ""
+        }
+      ],
+      "s0_joint_angles_deg_L": [
+        -3.66,
+        28.5,
+        -37.59,
+        -7.31,
+        42.79,
+        -0.37
+      ],
+      "s0_joint_angles_deg_R": [
+        9.98,
+        37.9,
+        -37.44,
+        9.31,
+        22.46,
+        3.5
+      ],
+      "preview_comparison_jpg": "预览对比图/04_move_basket_together_对比.jpg"
+    },
+    "05_put_block_in_bag": {
+      "task_dir_on_server": "put_block_in_bag",
+      "key": "bag",
+      "xml_file": "05_put_block_in_bag.xml",
+      "task_text_en": "put_block_in_bag",
+      "objects": [
+        {
+          "id": "white_bag",
+          "role": "goal_container(白袋,敞口刚性盒近似)",
+          "pos_m": [
+            -0.1508,
+            0.0566,
+            0.03
+          ],
+          "size_m": [
+            0.3535,
+            0.302,
+            0.06
+          ],
+          "note": "真实白袋为柔性袋且左臂撑开；导出场景用刚性敞口盒近似几何尺寸，袋面卡通印花未贴图"
+        },
+        {
+          "id": "blue_block",
+          "role": "target(蓝积木,盒形近似)",
+          "pos_m": [
+            0.2481,
+            -0.0897,
+            0.0175
+          ],
+          "size_m": [
+            0.0856,
+            0.0786,
+            0.035
+          ],
+          "note": "实际略呈T/凸字异形块，尺寸取像素外接框"
+        }
+      ],
+      "s0_joint_angles_deg_L": [
+        -8.05,
+        40.69,
+        -49.83,
+        -7.78,
+        55.6,
+        7.86
+      ],
+      "s0_joint_angles_deg_R": [
+        2.65,
+        33.9,
+        -42.82,
+        9.2,
+        53.35,
+        -1.54
+      ],
+      "preview_comparison_jpg": "预览对比图/05_put_block_in_bag_对比.jpg"
+    },
+    "06_put_block_in_box": {
+      "task_dir_on_server": "put_block_in_box",
+      "key": "box",
+      "xml_file": "06_put_block_in_box.xml",
+      "task_text_en": "put_block_in_box",
+      "objects": [
+        {
+          "id": "orange_box_body",
+          "role": "goal_container(橙盒身)",
+          "pos_m": [
+            -0.019,
+            0.0686,
+            0.034
+          ],
+          "size_m": [
+            0.2188,
+            0.1851,
+            0.068
+          ],
+          "note": ""
+        },
+        {
+          "id": "orange_box_lid",
+          "role": "可分离盒盖(带把手)",
+          "pos_m": [
+            -0.019,
+            0.0686,
+            0.0785
+          ],
+          "size_m": [
+            0.2091,
+            0.1765,
+            0.026
+          ],
+          "note": "s0初始盖在盒身上；episode中左臂把盖移到左上"
+        },
+        {
+          "id": "red_block",
+          "role": "target(红色积木)",
+          "pos_m": [
+            0.2195,
+            0.0272,
+            0.025
+          ],
+          "size_m": [
+            0.0485,
+            0.0751,
+            0.05
+          ],
+          "note": ""
+        }
+      ],
+      "s0_joint_angles_deg_L": [
+        -8.03,
+        52.99,
+        -57.05,
+        -9.88,
+        59.57,
+        19.76
+      ],
+      "s0_joint_angles_deg_R": [
+        -5.07,
+        41.42,
+        -45.2,
+        23.9,
+        47.05,
+        -19.45
+      ],
+      "preview_comparison_jpg": "预览对比图/06_put_block_in_box_对比.jpg"
+    },
+    "07_put_block_inside_basket": {
+      "task_dir_on_server": "put_block_inside_basket",
+      "key": "basket2",
+      "xml_file": "07_put_block_inside_basket.xml",
+      "task_text_en": "put_block_inside_basket",
+      "objects": [
+        {
+          "id": "white_basket",
+          "role": "goal_container(大白塑料篮)",
+          "pos_m": [
+            0.0708,
+            0.0104,
+            0.05
+          ],
+          "size_m": [
+            0.3304,
+            0.3897,
+            0.1
+          ],
+          "note": ""
+        },
+        {
+          "id": "yellow_block",
+          "role": "target_left(黄积木)",
+          "pos_m": [
+            -0.2066,
+            0.0152,
+            0.0257
+          ],
+          "size_m": [
+            0.0467,
+            0.056,
+            0.0514
+          ],
+          "note": ""
+        },
+        {
+          "id": "orange_block",
+          "role": "target_right(橙积木)",
+          "pos_m": [
+            0.3157,
+            -0.0111,
+            0.0275
+          ],
+          "size_m": [
+            0.0595,
+            0.0572,
+            0.055
+          ],
+          "note": ""
+        }
+      ],
+      "s0_joint_angles_deg_L": [
+        -3.98,
+        14.95,
+        -20.34,
+        -7.31,
+        16.22,
+        -5.48
+      ],
+      "s0_joint_angles_deg_R": [
+        1.03,
+        16.05,
+        -17.53,
+        15.84,
+        10.74,
+        -16.63
+      ],
+      "preview_comparison_jpg": "预览对比图/07_put_block_inside_basket_对比.jpg"
+    },
+    "08_put_bread_in_basket": {
+      "task_dir_on_server": "put_bread_inside_the_basket_new",
+      "key": "bread",
+      "xml_file": "08_put_bread_in_basket.xml",
+      "task_text_en": "put_bread_inside_the_basket_new",
+      "objects": [
+        {
+          "id": "yellow_basket",
+          "role": "goal_container(黄藤篮)",
+          "pos_m": [
+            0.0137,
+            -0.0193,
+            0.0325
+          ],
+          "size_m": [
+            0.198,
+            0.198,
+            0.065
+          ],
+          "note": ""
+        },
+        {
+          "id": "bread",
+          "role": "target(面包,长方块近似外廓)",
+          "pos_m": [
+            0.234,
+            0.0388,
+            0.024
+          ],
+          "size_m": [
+            0.1006,
+            0.0614,
+            0.048
+          ],
+          "note": "按像素主成分方向旋转 139.1°"
+        }
+      ],
+      "s0_joint_angles_deg_L": [
+        -5.3,
+        16.11,
+        -28.27,
+        -13.4,
+        17.94,
+        -2.65
+      ],
+      "s0_joint_angles_deg_R": [
+        3.93,
+        20.03,
+        -24.4,
+        17.25,
+        7.67,
+        -10.48
+      ],
+      "preview_comparison_jpg": "预览对比图/08_put_bread_in_basket_对比.jpg"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "sigma_px": 0.0,
+    "strategy": "deep_grasp_slow_lift_aligned_jaw",
+    "n": 20,
+    "bread_in_basket_rate": 0.5,
+    "mean_basket_displacement_m": 0.0
+  },
+  {
+    "sigma_px": 9.7,
+    "strategy": "deep_grasp_slow_lift_aligned_jaw",
+    "n": 20,
+    "bread_in_basket_rate": 0.5,
+    "mean_basket_displacement_m": 0.0005
+  }
+]

@@ -1,0 +1,1206 @@
+{
+  "E1_basket2_perception_noise_ablation": [
+    {
+      "sigma_px": 0.0,
+      "sigma_mm_approx": 0.0,
+      "mode": "single_perception",
+      "n": 20,
+      "both_success_rate": 0.9,
+      "mean_blocks_in_out_of_2": 1.9,
+      "yellow_in_rate": 1.0,
+      "orange_in_rate": 0.9,
+      "mean_sim_duration_s": 11.35
+    },
+    {
+      "sigma_px": 0.0,
+      "sigma_mm_approx": 0.0,
+      "mode": "hover_reobserve",
+      "n": 20,
+      "both_success_rate": 0.9,
+      "mean_blocks_in_out_of_2": 1.9,
+      "yellow_in_rate": 1.0,
+      "orange_in_rate": 0.9,
+      "mean_sim_duration_s": 11.35
+    },
+    {
+      "sigma_px": 3.8,
+      "sigma_mm_approx": 4.5,
+      "mode": "single_perception",
+      "n": 20,
+      "both_success_rate": 0.8,
+      "mean_blocks_in_out_of_2": 1.8,
+      "yellow_in_rate": 1.0,
+      "orange_in_rate": 0.8,
+      "mean_sim_duration_s": 11.37
+    },
+    {
+      "sigma_px": 3.8,
+      "sigma_mm_approx": 4.5,
+      "mode": "hover_reobserve",
+      "n": 20,
+      "both_success_rate": 0.9,
+      "mean_blocks_in_out_of_2": 1.9,
+      "yellow_in_rate": 1.0,
+      "orange_in_rate": 0.9,
+      "mean_sim_duration_s": 12.35
+    },
+    {
+      "sigma_px": 9.7,
+      "sigma_mm_approx": 11.5,
+      "mode": "single_perception",
+      "n": 20,
+      "both_success_rate": 0.7,
+      "mean_blocks_in_out_of_2": 1.7,
+      "yellow_in_rate": 1.0,
+      "orange_in_rate": 0.7,
+      "mean_sim_duration_s": 11.39
+    },
+    {
+      "sigma_px": 9.7,
+      "sigma_mm_approx": 11.5,
+      "mode": "hover_reobserve",
+      "n": 20,
+      "both_success_rate": 0.8,
+      "mean_blocks_in_out_of_2": 1.8,
+      "yellow_in_rate": 1.0,
+      "orange_in_rate": 0.8,
+      "mean_sim_duration_s": 12.33
+    },
+    {
+      "sigma_px": 20.0,
+      "sigma_mm_approx": 23.8,
+      "mode": "single_perception",
+      "n": 20,
+      "both_success_rate": 0.2,
+      "mean_blocks_in_out_of_2": 0.85,
+      "yellow_in_rate": 0.6,
+      "orange_in_rate": 0.25,
+      "mean_sim_duration_s": 11.39
+    },
+    {
+      "sigma_px": 20.0,
+      "sigma_mm_approx": 23.8,
+      "mode": "hover_reobserve",
+      "n": 20,
+      "both_success_rate": 0.75,
+      "mean_blocks_in_out_of_2": 1.75,
+      "yellow_in_rate": 1.0,
+      "orange_in_rate": 0.75,
+      "mean_sim_duration_s": 12.33
+    }
+  ],
+  "E2_bread_left_stabilize_ablation": [
+    {
+      "sigma_px": 0.0,
+      "left_stabilize": false,
+      "n": 20,
+      "bread_in_basket_rate": 0.0,
+      "mean_basket_displacement_m": 0.0,
+      "max_basket_displacement_m": 0.0
+    },
+    {
+      "sigma_px": 0.0,
+      "left_stabilize": true,
+      "n": 20,
+      "bread_in_basket_rate": 0.0,
+      "mean_basket_displacement_m": 0.1086,
+      "max_basket_displacement_m": 0.1136
+    },
+    {
+      "sigma_px": 9.7,
+      "left_stabilize": false,
+      "n": 20,
+      "bread_in_basket_rate": 0.0,
+      "mean_basket_displacement_m": 0.0,
+      "max_basket_displacement_m": 0.0
+    },
+    {
+      "sigma_px": 9.7,
+      "left_stabilize": true,
+      "n": 20,
+      "bread_in_basket_rate": 0.0,
+      "mean_basket_displacement_m": 0.0634,
+      "max_basket_displacement_m": 0.1135
+    }
+  ],
+  "E3_handbox_strategy_comparison": {
+    "note": "蓝盒为空心盒，机械臂最大开口7cm小于盒宽，因此抓一侧盒壁（4mm）搬运。比较0.80m基座间距下三种策略，以及1.1m间距（导出默认基座）对交接工作空间的影响。",
+    "bases_0.80m_spacing": {
+      "single_arm_direct": {
+        "success_rate": 0.0,
+        "mean_final_dist_err_m": 0.208,
+        "mean_sim_time_s": 5.02,
+        "L_ik_err_to_target_m_first": 0.042,
+        "trials": [
+          {
+            "success": false,
+            "final_xy": [
+              -0.038,
+              -0.034
+            ],
+            "target_xy": [
+              0.169,
+              -0.031
+            ],
+            "dist_err_m": 0.207,
+            "sim_time_s": 5.04,
+            "L_ik_err_to_target_m": 0.042
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.038,
+              -0.034
+            ],
+            "target_xy": [
+              0.178,
+              -0.021
+            ],
+            "dist_err_m": 0.217,
+            "sim_time_s": 5.01,
+            "L_ik_err_to_target_m": 0.035
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.038,
+              -0.034
+            ],
+            "target_xy": [
+              0.163,
+              -0.027
+            ],
+            "dist_err_m": 0.201,
+            "sim_time_s": 5.01,
+            "L_ik_err_to_target_m": 0.049
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.038,
+              -0.034
+            ],
+            "target_xy": [
+              0.161,
+              -0.02
+            ],
+            "dist_err_m": 0.2,
+            "sim_time_s": 5.01,
+            "L_ik_err_to_target_m": 0.05
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.038,
+              -0.034
+            ],
+            "target_xy": [
+              0.177,
+              -0.017
+            ],
+            "dist_err_m": 0.216,
+            "sim_time_s": 5.01,
+            "L_ik_err_to_target_m": 0.039
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.038,
+              -0.034
+            ],
+            "target_xy": [
+              0.162,
+              -0.018
+            ],
+            "dist_err_m": 0.201,
+            "sim_time_s": 5.01,
+            "L_ik_err_to_target_m": 0.05
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.038,
+              -0.034
+            ],
+            "target_xy": [
+              0.161,
+              -0.031
+            ],
+            "dist_err_m": 0.199,
+            "sim_time_s": 5.01,
+            "L_ik_err_to_target_m": 0.05
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.038,
+              -0.034
+            ],
+            "target_xy": [
+              0.169,
+              -0.018
+            ],
+            "dist_err_m": 0.208,
+            "sim_time_s": 5.01,
+            "L_ik_err_to_target_m": 0.042
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.038,
+              -0.034
+            ],
+            "target_xy": [
+              0.177,
+              -0.018
+            ],
+            "dist_err_m": 0.216,
+            "sim_time_s": 5.01,
+            "L_ik_err_to_target_m": 0.04
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.038,
+              -0.034
+            ],
+            "target_xy": [
+              0.177,
+              -0.032
+            ],
+            "dist_err_m": 0.215,
+            "sim_time_s": 5.04,
+            "L_ik_err_to_target_m": 0.034
+          }
+        ]
+      },
+      "table_relay": {
+        "success_rate": 0.0,
+        "mean_final_dist_err_m": 0.249,
+        "mean_sim_time_s": 9.85,
+        "L_ik_err_to_target_m_first": 0.042,
+        "trials": [
+          {
+            "success": false,
+            "final_xy": [
+              -0.079,
+              -0.005
+            ],
+            "target_xy": [
+              0.169,
+              -0.031
+            ],
+            "dist_err_m": 0.249,
+            "sim_time_s": 9.84,
+            "L_ik_err_to_target_m": 0.042
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.079,
+              -0.005
+            ],
+            "target_xy": [
+              0.178,
+              -0.021
+            ],
+            "dist_err_m": 0.257,
+            "sim_time_s": 9.87,
+            "L_ik_err_to_target_m": 0.035
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.079,
+              -0.005
+            ],
+            "target_xy": [
+              0.163,
+              -0.027
+            ],
+            "dist_err_m": 0.243,
+            "sim_time_s": 9.84,
+            "L_ik_err_to_target_m": 0.049
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.079,
+              -0.005
+            ],
+            "target_xy": [
+              0.161,
+              -0.02
+            ],
+            "dist_err_m": 0.24,
+            "sim_time_s": 9.84,
+            "L_ik_err_to_target_m": 0.05
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.079,
+              -0.005
+            ],
+            "target_xy": [
+              0.177,
+              -0.017
+            ],
+            "dist_err_m": 0.256,
+            "sim_time_s": 9.87,
+            "L_ik_err_to_target_m": 0.039
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.079,
+              -0.005
+            ],
+            "target_xy": [
+              0.162,
+              -0.018
+            ],
+            "dist_err_m": 0.241,
+            "sim_time_s": 9.84,
+            "L_ik_err_to_target_m": 0.05
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.079,
+              -0.005
+            ],
+            "target_xy": [
+              0.161,
+              -0.031
+            ],
+            "dist_err_m": 0.241,
+            "sim_time_s": 9.84,
+            "L_ik_err_to_target_m": 0.05
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.079,
+              -0.005
+            ],
+            "target_xy": [
+              0.169,
+              -0.018
+            ],
+            "dist_err_m": 0.248,
+            "sim_time_s": 9.84,
+            "L_ik_err_to_target_m": 0.042
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.079,
+              -0.005
+            ],
+            "target_xy": [
+              0.177,
+              -0.018
+            ],
+            "dist_err_m": 0.256,
+            "sim_time_s": 9.87,
+            "L_ik_err_to_target_m": 0.04
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.079,
+              -0.005
+            ],
+            "target_xy": [
+              0.177,
+              -0.032
+            ],
+            "dist_err_m": 0.257,
+            "sim_time_s": 9.87,
+            "L_ik_err_to_target_m": 0.034
+          }
+        ]
+      },
+      "midair_handoff": {
+        "success_rate": 1.0,
+        "mean_final_dist_err_m": 0.049,
+        "mean_sim_time_s": 9.2,
+        "L_ik_err_to_target_m_first": 0.042,
+        "trials": [
+          {
+            "success": true,
+            "final_xy": [
+              0.152,
+              0.012
+            ],
+            "target_xy": [
+              0.169,
+              -0.031
+            ],
+            "dist_err_m": 0.046,
+            "sim_time_s": 9.18,
+            "L_ik_err_to_target_m": 0.042
+          },
+          {
+            "success": true,
+            "final_xy": [
+              0.161,
+              0.025
+            ],
+            "target_xy": [
+              0.178,
+              -0.021
+            ],
+            "dist_err_m": 0.049,
+            "sim_time_s": 9.21,
+            "L_ik_err_to_target_m": 0.035
+          },
+          {
+            "success": true,
+            "final_xy": [
+              0.145,
+              0.016
+            ],
+            "target_xy": [
+              0.163,
+              -0.027
+            ],
+            "dist_err_m": 0.047,
+            "sim_time_s": 9.18,
+            "L_ik_err_to_target_m": 0.049
+          },
+          {
+            "success": true,
+            "final_xy": [
+              0.132,
+              0.024
+            ],
+            "target_xy": [
+              0.161,
+              -0.02
+            ],
+            "dist_err_m": 0.052,
+            "sim_time_s": 9.18,
+            "L_ik_err_to_target_m": 0.05
+          },
+          {
+            "success": true,
+            "final_xy": [
+              0.155,
+              0.028
+            ],
+            "target_xy": [
+              0.177,
+              -0.017
+            ],
+            "dist_err_m": 0.05,
+            "sim_time_s": 9.21,
+            "L_ik_err_to_target_m": 0.039
+          },
+          {
+            "success": true,
+            "final_xy": [
+              0.14,
+              0.027
+            ],
+            "target_xy": [
+              0.162,
+              -0.018
+            ],
+            "dist_err_m": 0.051,
+            "sim_time_s": 9.18,
+            "L_ik_err_to_target_m": 0.05
+          },
+          {
+            "success": true,
+            "final_xy": [
+              0.141,
+              0.012
+            ],
+            "target_xy": [
+              0.161,
+              -0.031
+            ],
+            "dist_err_m": 0.047,
+            "sim_time_s": 9.18,
+            "L_ik_err_to_target_m": 0.05
+          },
+          {
+            "success": true,
+            "final_xy": [
+              0.149,
+              0.028
+            ],
+            "target_xy": [
+              0.169,
+              -0.018
+            ],
+            "dist_err_m": 0.05,
+            "sim_time_s": 9.21,
+            "L_ik_err_to_target_m": 0.042
+          },
+          {
+            "success": true,
+            "final_xy": [
+              0.152,
+              0.024
+            ],
+            "target_xy": [
+              0.177,
+              -0.018
+            ],
+            "dist_err_m": 0.049,
+            "sim_time_s": 9.21,
+            "L_ik_err_to_target_m": 0.04
+          },
+          {
+            "success": true,
+            "final_xy": [
+              0.161,
+              0.01
+            ],
+            "target_xy": [
+              0.177,
+              -0.032
+            ],
+            "dist_err_m": 0.045,
+            "sim_time_s": 9.21,
+            "L_ik_err_to_target_m": 0.034
+          }
+        ]
+      }
+    },
+    "bases_1.10m_spacing_exported": {
+      "single_arm_direct": {
+        "success_rate": 0.0,
+        "mean_final_dist_err_m": 0.173,
+        "mean_sim_time_s": 4.74,
+        "L_ik_err_to_target_m_first": 0.043,
+        "trials": [
+          {
+            "success": false,
+            "final_xy": [
+              -0.001,
+              -0.024
+            ],
+            "target_xy": [
+              0.169,
+              -0.031
+            ],
+            "dist_err_m": 0.169,
+            "sim_time_s": 4.74,
+            "L_ik_err_to_target_m": 0.043
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.006,
+              -0.027
+            ],
+            "target_xy": [
+              0.178,
+              -0.021
+            ],
+            "dist_err_m": 0.184,
+            "sim_time_s": 4.74,
+            "L_ik_err_to_target_m": 0.052
+          },
+          {
+            "success": false,
+            "final_xy": [
+              0.002,
+              -0.029
+            ],
+            "target_xy": [
+              0.163,
+              -0.027
+            ],
+            "dist_err_m": 0.161,
+            "sim_time_s": 4.74,
+            "L_ik_err_to_target_m": 0.038
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.007,
+              -0.031
+            ],
+            "target_xy": [
+              0.161,
+              -0.02
+            ],
+            "dist_err_m": 0.169,
+            "sim_time_s": 4.74,
+            "L_ik_err_to_target_m": 0.037
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.007,
+              -0.031
+            ],
+            "target_xy": [
+              0.177,
+              -0.017
+            ],
+            "dist_err_m": 0.185,
+            "sim_time_s": 4.74,
+            "L_ik_err_to_target_m": 0.05
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.009,
+              -0.036
+            ],
+            "target_xy": [
+              0.162,
+              -0.018
+            ],
+            "dist_err_m": 0.172,
+            "sim_time_s": 4.74,
+            "L_ik_err_to_target_m": 0.038
+          },
+          {
+            "success": false,
+            "final_xy": [
+              0.003,
+              -0.026
+            ],
+            "target_xy": [
+              0.161,
+              -0.031
+            ],
+            "dist_err_m": 0.157,
+            "sim_time_s": 4.74,
+            "L_ik_err_to_target_m": 0.037
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.005,
+              -0.033
+            ],
+            "target_xy": [
+              0.169,
+              -0.018
+            ],
+            "dist_err_m": 0.175,
+            "sim_time_s": 4.74,
+            "L_ik_err_to_target_m": 0.043
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.007,
+              -0.03
+            ],
+            "target_xy": [
+              0.177,
+              -0.018
+            ],
+            "dist_err_m": 0.184,
+            "sim_time_s": 4.74,
+            "L_ik_err_to_target_m": 0.05
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.001,
+              -0.021
+            ],
+            "target_xy": [
+              0.177,
+              -0.032
+            ],
+            "dist_err_m": 0.178,
+            "sim_time_s": 4.74,
+            "L_ik_err_to_target_m": 0.051
+          }
+        ]
+      },
+      "table_relay": {
+        "success_rate": 0.0,
+        "mean_final_dist_err_m": 0.371,
+        "mean_sim_time_s": 10.0,
+        "L_ik_err_to_target_m_first": 0.043,
+        "trials": [
+          {
+            "success": false,
+            "final_xy": [
+              -0.199,
+              -0.065
+            ],
+            "target_xy": [
+              0.169,
+              -0.031
+            ],
+            "dist_err_m": 0.37,
+            "sim_time_s": 9.99,
+            "L_ik_err_to_target_m": 0.043
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.199,
+              -0.065
+            ],
+            "target_xy": [
+              0.178,
+              -0.021
+            ],
+            "dist_err_m": 0.38,
+            "sim_time_s": 10.02,
+            "L_ik_err_to_target_m": 0.052
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.199,
+              -0.065
+            ],
+            "target_xy": [
+              0.163,
+              -0.027
+            ],
+            "dist_err_m": 0.364,
+            "sim_time_s": 9.99,
+            "L_ik_err_to_target_m": 0.038
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.199,
+              -0.065
+            ],
+            "target_xy": [
+              0.161,
+              -0.02
+            ],
+            "dist_err_m": 0.363,
+            "sim_time_s": 9.99,
+            "L_ik_err_to_target_m": 0.037
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.199,
+              -0.065
+            ],
+            "target_xy": [
+              0.177,
+              -0.017
+            ],
+            "dist_err_m": 0.379,
+            "sim_time_s": 10.02,
+            "L_ik_err_to_target_m": 0.05
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.199,
+              -0.065
+            ],
+            "target_xy": [
+              0.162,
+              -0.018
+            ],
+            "dist_err_m": 0.364,
+            "sim_time_s": 9.99,
+            "L_ik_err_to_target_m": 0.038
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.199,
+              -0.065
+            ],
+            "target_xy": [
+              0.161,
+              -0.031
+            ],
+            "dist_err_m": 0.362,
+            "sim_time_s": 9.96,
+            "L_ik_err_to_target_m": 0.037
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.199,
+              -0.065
+            ],
+            "target_xy": [
+              0.169,
+              -0.018
+            ],
+            "dist_err_m": 0.371,
+            "sim_time_s": 9.99,
+            "L_ik_err_to_target_m": 0.043
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.199,
+              -0.065
+            ],
+            "target_xy": [
+              0.177,
+              -0.018
+            ],
+            "dist_err_m": 0.379,
+            "sim_time_s": 10.02,
+            "L_ik_err_to_target_m": 0.05
+          },
+          {
+            "success": false,
+            "final_xy": [
+              -0.199,
+              -0.065
+            ],
+            "target_xy": [
+              0.177,
+              -0.032
+            ],
+            "dist_err_m": 0.377,
+            "sim_time_s": 9.99,
+            "L_ik_err_to_target_m": 0.051
+          }
+        ]
+      },
+      "midair_handoff": {
+        "success_rate": 0.0,
+        "mean_final_dist_err_m": 0.156,
+        "mean_sim_time_s": 9.11,
+        "L_ik_err_to_target_m_first": 0.043,
+        "trials": [
+          {
+            "success": false,
+            "final_xy": [
+              0.015,
+              -0.041
+            ],
+            "target_xy": [
+              0.169,
+              -0.031
+            ],
+            "dist_err_m": 0.154,
+            "sim_time_s": 9.12,
+            "L_ik_err_to_target_m": 0.043
+          },
+          {
+            "success": false,
+            "final_xy": [
+              0.015,
+              -0.041
+            ],
+            "target_xy": [
+              0.178,
+              -0.021
+            ],
+            "dist_err_m": 0.165,
+            "sim_time_s": 9.12,
+            "L_ik_err_to_target_m": 0.052
+          },
+          {
+            "success": false,
+            "final_xy": [
+              0.015,
+              -0.041
+            ],
+            "target_xy": [
+              0.163,
+              -0.027
+            ],
+            "dist_err_m": 0.149,
+            "sim_time_s": 9.09,
+            "L_ik_err_to_target_m": 0.038
+          },
+          {
+            "success": false,
+            "final_xy": [
+              0.015,
+              -0.041
+            ],
+            "target_xy": [
+              0.161,
+              -0.02
+            ],
+            "dist_err_m": 0.148,
+            "sim_time_s": 9.09,
+            "L_ik_err_to_target_m": 0.037
+          },
+          {
+            "success": false,
+            "final_xy": [
+              0.015,
+              -0.041
+            ],
+            "target_xy": [
+              0.177,
+              -0.017
+            ],
+            "dist_err_m": 0.164,
+            "sim_time_s": 9.12,
+            "L_ik_err_to_target_m": 0.05
+          },
+          {
+            "success": false,
+            "final_xy": [
+              0.015,
+              -0.041
+            ],
+            "target_xy": [
+              0.162,
+              -0.018
+            ],
+            "dist_err_m": 0.149,
+            "sim_time_s": 9.09,
+            "L_ik_err_to_target_m": 0.038
+          },
+          {
+            "success": false,
+            "final_xy": [
+              0.015,
+              -0.041
+            ],
+            "target_xy": [
+              0.161,
+              -0.031
+            ],
+            "dist_err_m": 0.146,
+            "sim_time_s": 9.09,
+            "L_ik_err_to_target_m": 0.037
+          },
+          {
+            "success": false,
+            "final_xy": [
+              0.015,
+              -0.041
+            ],
+            "target_xy": [
+              0.169,
+              -0.018
+            ],
+            "dist_err_m": 0.156,
+            "sim_time_s": 9.12,
+            "L_ik_err_to_target_m": 0.043
+          },
+          {
+            "success": false,
+            "final_xy": [
+              0.015,
+              -0.041
+            ],
+            "target_xy": [
+              0.177,
+              -0.018
+            ],
+            "dist_err_m": 0.164,
+            "sim_time_s": 9.12,
+            "L_ik_err_to_target_m": 0.05
+          },
+          {
+            "success": false,
+            "final_xy": [
+              0.015,
+              -0.041
+            ],
+            "target_xy": [
+              0.177,
+              -0.032
+            ],
+            "dist_err_m": 0.162,
+            "sim_time_s": 9.12,
+            "L_ik_err_to_target_m": 0.051
+          }
+        ]
+      }
+    }
+  },
+  "E4_open_loop_joint_trajectory_replay": [
+    {
+      "fid": "01_fold_towel",
+      "obj": "blue_towel",
+      "sim_px_disp": [
+        12.4,
+        -2.3
+      ],
+      "real_px_disp": [
+        21.9,
+        -42.8
+      ],
+      "disp_error_px": 41.6,
+      "mean_joint_track_err_deg": 0.73
+    },
+    {
+      "fid": "02_fold_tshirt",
+      "obj": "grey_tshirt",
+      "sim_px_disp": [
+        1.1,
+        -7.9
+      ],
+      "real_px_disp": [
+        -80.4,
+        -68.4
+      ],
+      "disp_error_px": 101.5,
+      "mean_joint_track_err_deg": 0.69
+    },
+    {
+      "fid": "03_hand_blue_box",
+      "obj": "blue_box",
+      "sim_px_disp": [
+        -2.0,
+        -1.2
+      ],
+      "real_px_disp": [
+        205.9,
+        -11.0
+      ],
+      "disp_error_px": 208.1,
+      "mean_joint_track_err_deg": 0.85
+    },
+    {
+      "fid": "04_move_basket_together",
+      "obj": "yellow_basket",
+      "sim_px_disp": [
+        4.7,
+        0.0
+      ],
+      "real_px_disp": [
+        288.1,
+        7.7
+      ],
+      "disp_error_px": 283.5,
+      "mean_joint_track_err_deg": 0.73
+    },
+    {
+      "fid": "05_put_block_in_bag",
+      "obj": "white_bag",
+      "sim_px_disp": [
+        12.9,
+        6.3
+      ],
+      "real_px_disp": [
+        -29.8,
+        -23.3
+      ],
+      "disp_error_px": 52.0,
+      "mean_joint_track_err_deg": 0.79
+    },
+    {
+      "fid": "05_put_block_in_bag",
+      "obj": "blue_block",
+      "sim_px_disp": [
+        3.4,
+        3.1
+      ],
+      "real_px_disp": [
+        -384.4,
+        -164.9
+      ],
+      "disp_error_px": 422.6,
+      "mean_joint_track_err_deg": 0.79
+    },
+    {
+      "fid": "06_put_block_in_box",
+      "obj": "orange_box",
+      "sim_px_disp": [
+        -0.5,
+        5.7
+      ],
+      "real_px_disp": [
+        3.0,
+        23.4
+      ],
+      "disp_error_px": 18.1,
+      "mean_joint_track_err_deg": 0.81
+    },
+    {
+      "fid": "06_put_block_in_box",
+      "obj": "red_block",
+      "sim_px_disp": [
+        0.5,
+        -1.4
+      ],
+      "real_px_disp": [
+        -416.2,
+        -139.9
+      ],
+      "disp_error_px": 439.1,
+      "mean_joint_track_err_deg": 0.81
+    },
+    {
+      "fid": "07_put_block_inside_basket",
+      "obj": "white_basket",
+      "sim_px_disp": [
+        -3.1,
+        -5.5
+      ],
+      "real_px_disp": [
+        -10.5,
+        5.8
+      ],
+      "disp_error_px": 13.5,
+      "mean_joint_track_err_deg": 0.82
+    },
+    {
+      "fid": "07_put_block_inside_basket",
+      "obj": "yellow_block",
+      "sim_px_disp": [
+        -3.4,
+        -0.1
+      ],
+      "real_px_disp": [
+        221.9,
+        10.5
+      ],
+      "disp_error_px": 225.5,
+      "mean_joint_track_err_deg": 0.82
+    },
+    {
+      "fid": "07_put_block_inside_basket",
+      "obj": "orange_block",
+      "sim_px_disp": [
+        8.4,
+        160.5
+      ],
+      "real_px_disp": [
+        -147.9,
+        -69.3
+      ],
+      "disp_error_px": 277.9,
+      "mean_joint_track_err_deg": 0.82
+    },
+    {
+      "fid": "08_put_bread_in_basket",
+      "obj": "yellow_basket",
+      "sim_px_disp": [
+        0.3,
+        -0.6
+      ],
+      "real_px_disp": [
+        9.5,
+        -10.2
+      ],
+      "disp_error_px": 13.3,
+      "mean_joint_track_err_deg": 0.76
+    },
+    {
+      "fid": "08_put_bread_in_basket",
+      "obj": "bread",
+      "sim_px_disp": [
+        5.5,
+        -6.5
+      ],
+      "real_px_disp": [
+        -163.5,
+        9.7
+      ],
+      "disp_error_px": 169.8,
+      "mean_joint_track_err_deg": 0.76
+    }
+  ],
+  "total_wall_time_s": 230.5
+}

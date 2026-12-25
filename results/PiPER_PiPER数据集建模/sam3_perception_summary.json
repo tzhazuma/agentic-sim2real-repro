@@ -1,0 +1,2002 @@
+{
+ "generated_at": "2026-12-25 16:57:49",
+ "method": "Grounding DINO (open-vocab boxes) + SAM3 (box->mask) via r2s2r open_vocab.perceive_candidates on server 148",
+ "timestamps": {
+  "s0": "10% of episode",
+  "s1": "35%",
+  "s2": "65%",
+  "s3": "90%"
+ },
+ "image_size": [
+  640,
+  480
+ ],
+ "coord_note": "u=column (px, 0=left..639=right), v=row (px, 0=top..479=bottom); bbox=[x1,y1,x2,y2] in px; centroid = SAM3 mask centroid",
+ "raw_per_frame": "per_frame/<task>__<tag>.json (assigned + all raw DINO top-K candidates per prompt)",
+ "caveats": [
+  "put_block_in_box: at s3 DINO+SAM3 did not segment the red block inside the box; the assigned red_block box is the detached lid at top-left (bad assignment, score 0.186). s0-s2 red_block are valid. The s3 red_block displacement and s3 container metrics are marked reliable=false.",
+  "put_block_in_bag: at s3 DINO+SAM3 matched 'blue block.' to the printed blue logo on the white bag at (146,149) (bad assignment, score 0.286) instead of the real blue block (visibly in the bag at the gripper, ~(287,205)). Only the s3 blue_block sample is affected; the s3 displacement and s3 container metrics are marked reliable=false.",
+  "put_block_inside_basket: at s2 the yellow_block/orange_block labels are swapped (yellow block is the one held by the left gripper over the basket at (310.7,141.5); orange block is still at the right edge (582.4,262.1)). s0, s1, s3 are correct; s0->s3 displacements are unaffected.",
+  "put_block_in_bag: white_bag bbox is clipped at the left image edge (x1=0) at all timestamps, so its centre/diag come from the clipped bbox.",
+  "fold_the_towel / fold_tshirt: centroid displacement is small relative to the object because the object is folded in place; area/sqrt_area shrinkage (towel 34452->10122 px^2, tshirt 165724->32986 px^2) is the stronger signal of folding.",
+  "scores below 0.35 are flagged low_score: most are partially occluded/small objects (block under gripper) that were visually verified correct; the two that are wrong are also flagged bad_assignment.",
+  "put_block_in_bag true block motion: s0 (530.7,314.3) -> visual s3 estimate ~(287,205), i.e. ~(-244,-109) px (left/up), ends inside white_bag bbox."
+ ],
+ "frame_status": {
+  "fold_the_towel__s0": "ok",
+  "fold_the_towel__s1": "ok",
+  "fold_the_towel__s2": "ok",
+  "fold_the_towel__s3": "ok",
+  "fold_tshirt__s0": "ok",
+  "fold_tshirt__s1": "ok",
+  "fold_tshirt__s2": "ok",
+  "fold_tshirt__s3": "ok",
+  "hand_blue_box__s0": "ok",
+  "hand_blue_box__s1": "ok",
+  "hand_blue_box__s2": "ok",
+  "hand_blue_box__s3": "ok",
+  "move_basket_together__s0": "ok",
+  "move_basket_together__s1": "ok",
+  "move_basket_together__s2": "ok",
+  "move_basket_together__s3": "ok",
+  "put_block_in_bag__s0": "ok",
+  "put_block_in_bag__s1": "ok",
+  "put_block_in_bag__s2": "ok",
+  "put_block_in_bag__s3": "ok",
+  "put_block_in_box__s0": "ok",
+  "put_block_in_box__s1": "ok",
+  "put_block_in_box__s2": "ok",
+  "put_block_in_box__s3": "ok",
+  "put_block_inside_basket__s0": "ok",
+  "put_block_inside_basket__s1": "ok",
+  "put_block_inside_basket__s2": "ok",
+  "put_block_inside_basket__s3": "ok",
+  "put_bread_inside_the_basket_new__s0": "ok",
+  "put_bread_inside_the_basket_new__s1": "ok",
+  "put_bread_inside_the_basket_new__s2": "ok",
+  "put_bread_inside_the_basket_new__s3": "ok"
+ },
+ "tasks": {
+  "fold_the_towel": {
+   "prompts": [
+    "blue_towel"
+   ],
+   "target": "blue_towel",
+   "container": null,
+   "secondary_targets": [],
+   "tracks": {
+    "blue_towel": {
+     "s0": {
+      "u": 396.4869673748984,
+      "v": 192.46603970741901,
+      "area": 34452.0,
+      "sqrt_area": 185.61249957909624,
+      "bbox": [
+       301.0,
+       96.0,
+       512.0,
+       287.0
+      ],
+      "mean_rgb": [
+       16.879658655520725,
+       98.6291942412632,
+       164.67200743062813
+      ],
+      "score": 0.8812316656112671,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s1": {
+      "u": 396.09485651955026,
+      "v": 177.32597751300554,
+      "area": 23836.0,
+      "sqrt_area": 154.38911878756224,
+      "bbox": [
+       305.0,
+       94.0,
+       492.0,
+       287.0
+      ],
+      "mean_rgb": [
+       27.80839906024501,
+       96.1913911730156,
+       158.58239637523073
+      ],
+      "score": 0.8630759716033936,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s2": {
+      "u": 401.88675324675324,
+      "v": 151.30112554112554,
+      "area": 11550.0,
+      "sqrt_area": 107.47092630102338,
+      "bbox": [
+       305.0,
+       99.0,
+       494.0,
+       192.0
+      ],
+      "mean_rgb": [
+       12.258961038961038,
+       75.21212121212122,
+       135.00554112554113
+      ],
+      "score": 0.7127292156219482,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s3": {
+      "u": 418.354870578937,
+      "v": 149.6727919383521,
+      "area": 10122.0,
+      "sqrt_area": 100.60815076324582,
+      "bbox": [
+       306.0,
+       104.0,
+       492.0,
+       188.0
+      ],
+      "mean_rgb": [
+       55.99891325824936,
+       96.74313376803003,
+       161.37018375815057
+      ],
+      "score": 0.8376885652542114,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     }
+    }
+   },
+   "displacement": {
+    "s0": {
+     "u": 396.5,
+     "v": 192.5
+    },
+    "s3": {
+     "u": 418.4,
+     "v": 149.7
+    },
+    "dx_px": 21.9,
+    "dy_px": -42.8,
+    "dist_px": 48.1,
+    "direction": "up",
+    "direction_detail": "predominantly up (-v), toward right (+u)",
+    "angle_deg_image": -62.9,
+    "reliable": true
+   },
+   "all_displacements": {
+    "blue_towel": {
+     "s0": {
+      "u": 396.5,
+      "v": 192.5
+     },
+     "s3": {
+      "u": 418.4,
+      "v": 149.7
+     },
+     "dx_px": 21.9,
+     "dy_px": -42.8,
+     "dist_px": 48.1,
+     "direction": "up",
+     "direction_detail": "predominantly up (-v), toward right (+u)",
+     "angle_deg_image": -62.9,
+     "reliable": true
+    }
+   },
+   "container_metrics": null,
+   "frames_ok": 4,
+   "frames_expected": 4,
+   "quality_flags": []
+  },
+  "fold_tshirt": {
+   "prompts": [
+    "grey_tshirt"
+   ],
+   "target": "grey_tshirt",
+   "container": null,
+   "secondary_targets": [],
+   "tracks": {
+    "grey_tshirt": {
+     "s0": {
+      "u": 347.8779597402911,
+      "v": 274.7725857449736,
+      "area": 165724.0,
+      "sqrt_area": 407.09212716533835,
+      "bbox": [
+       107.0,
+       46.0,
+       589.0,
+       479.0
+      ],
+      "mean_rgb": [
+       116.57736960247158,
+       120.39083657164925,
+       120.92848350269122
+      ],
+      "score": 0.8514537811279297,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s1": {
+      "u": 348.41128456969506,
+      "v": 261.32563657798505,
+      "area": 133173.0,
+      "sqrt_area": 364.9287601710778,
+      "bbox": [
+       140.0,
+       56.0,
+       573.0,
+       436.0
+      ],
+      "mean_rgb": [
+       115.2970797383854,
+       121.84250561299963,
+       121.38402679221764
+      ],
+      "score": 0.8311548233032227,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s2": {
+      "u": 321.04272614014667,
+      "v": 211.301635929171,
+      "area": 48963.0,
+      "sqrt_area": 221.27584594799316,
+      "bbox": [
+       104.0,
+       124.0,
+       532.0,
+       280.0
+      ],
+      "mean_rgb": [
+       132.0599840696036,
+       125.73247145803974,
+       128.84698650001022
+      ],
+      "score": 0.7657572031021118,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s3": {
+      "u": 267.4410355908567,
+      "v": 206.41605529618627,
+      "area": 32986.0,
+      "sqrt_area": 181.62048342629197,
+      "bbox": [
+       118.0,
+       48.0,
+       413.0,
+       285.0
+      ],
+      "mean_rgb": [
+       138.82401624931788,
+       128.20924028375674,
+       132.16740435336203
+      ],
+      "score": 0.3714984059333801,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     }
+    }
+   },
+   "displacement": {
+    "s0": {
+     "u": 347.9,
+     "v": 274.8
+    },
+    "s3": {
+     "u": 267.4,
+     "v": 206.4
+    },
+    "dx_px": -80.4,
+    "dy_px": -68.4,
+    "dist_px": 105.6,
+    "direction": "left",
+    "direction_detail": "predominantly left (-u), up ( -v)",
+    "angle_deg_image": -139.6,
+    "reliable": true
+   },
+   "all_displacements": {
+    "grey_tshirt": {
+     "s0": {
+      "u": 347.9,
+      "v": 274.8
+     },
+     "s3": {
+      "u": 267.4,
+      "v": 206.4
+     },
+     "dx_px": -80.4,
+     "dy_px": -68.4,
+     "dist_px": 105.6,
+     "direction": "left",
+     "direction_detail": "predominantly left (-u), up ( -v)",
+     "angle_deg_image": -139.6,
+     "reliable": true
+    }
+   },
+   "container_metrics": null,
+   "frames_ok": 4,
+   "frames_expected": 4,
+   "quality_flags": []
+  },
+  "hand_blue_box": {
+   "prompts": [
+    "blue_box"
+   ],
+   "target": "blue_box",
+   "container": null,
+   "secondary_targets": [],
+   "tracks": {
+    "blue_box": {
+     "s0": {
+      "u": 290.40771390571894,
+      "v": 264.3571745234225,
+      "area": 13534.0,
+      "sqrt_area": 116.33572108342304,
+      "bbox": [
+       238.0,
+       191.0,
+       338.0,
+       336.0
+      ],
+      "mean_rgb": [
+       2.7928919757647406,
+       74.67762671789568,
+       161.0250480271908
+      ],
+      "score": 0.9306074380874634,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s1": {
+      "u": 285.6971646751043,
+      "v": 205.54493388955666,
+      "area": 14143.0,
+      "sqrt_area": 118.9243456992722,
+      "bbox": [
+       209.0,
+       114.0,
+       355.0,
+       289.0
+      ],
+      "mean_rgb": [
+       6.571095241462207,
+       65.36095594993989,
+       147.8201937354168
+      ],
+      "score": 0.8729039430618286,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s2": {
+      "u": 394.7975385856956,
+      "v": 160.5800464037123,
+      "area": 9913.0,
+      "sqrt_area": 99.56404973684026,
+      "bbox": [
+       338.0,
+       60.0,
+       447.0,
+       237.0
+      ],
+      "mean_rgb": [
+       13.992232422072027,
+       60.01967113890851,
+       134.6064763441945
+      ],
+      "score": 0.6744886636734009,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s3": {
+      "u": 496.34165824993113,
+      "v": 253.3144798457442,
+      "area": 10891.0,
+      "sqrt_area": 104.3599540053559,
+      "bbox": [
+       441.0,
+       177.0,
+       562.0,
+       323.0
+      ],
+      "mean_rgb": [
+       15.428610779542742,
+       61.36277660453585,
+       140.00477458451934
+      ],
+      "score": 0.8881702423095703,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     }
+    }
+   },
+   "displacement": {
+    "s0": {
+     "u": 290.4,
+     "v": 264.4
+    },
+    "s3": {
+     "u": 496.3,
+     "v": 253.3
+    },
+    "dx_px": 205.9,
+    "dy_px": -11.0,
+    "dist_px": 206.2,
+    "direction": "right",
+    "direction_detail": "predominantly right (+u), up ( -v)",
+    "angle_deg_image": -3.1,
+    "reliable": true
+   },
+   "all_displacements": {
+    "blue_box": {
+     "s0": {
+      "u": 290.4,
+      "v": 264.4
+     },
+     "s3": {
+      "u": 496.3,
+      "v": 253.3
+     },
+     "dx_px": 205.9,
+     "dy_px": -11.0,
+     "dist_px": 206.2,
+     "direction": "right",
+     "direction_detail": "predominantly right (+u), up ( -v)",
+     "angle_deg_image": -3.1,
+     "reliable": true
+    }
+   },
+   "container_metrics": null,
+   "frames_ok": 4,
+   "frames_expected": 4,
+   "quality_flags": []
+  },
+  "move_basket_together": {
+   "prompts": [
+    "yellow_basket"
+   ],
+   "target": "yellow_basket",
+   "container": null,
+   "secondary_targets": [],
+   "tracks": {
+    "yellow_basket": {
+     "s0": {
+      "u": 192.14687527467697,
+      "v": 246.27111716621255,
+      "area": 22754.0,
+      "sqrt_area": 150.84429057806597,
+      "bbox": [
+       101.0,
+       167.0,
+       284.0,
+       326.0
+      ],
+      "mean_rgb": [
+       215.32332776654656,
+       159.1057835984882,
+       82.91597081831766
+      ],
+      "score": 0.8576759696006775,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s1": {
+      "u": 197.67879960143017,
+      "v": 251.7642576636774,
+      "area": 17061.0,
+      "sqrt_area": 130.61776295741709,
+      "bbox": [
+       104.0,
+       167.0,
+       284.0,
+       326.0
+      ],
+      "mean_rgb": [
+       199.6030713322783,
+       146.4668542289432,
+       74.64158021217983
+      ],
+      "score": 0.8810768723487854,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s2": {
+      "u": 405.06774308159964,
+      "v": 191.53006197939283,
+      "area": 25331.0,
+      "sqrt_area": 159.15715503865982,
+      "bbox": [
+       301.0,
+       89.0,
+       500.0,
+       287.0
+      ],
+      "mean_rgb": [
+       201.42524969405076,
+       153.9812877501875,
+       81.68410248312344
+      ],
+      "score": 0.8668137192726135,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s3": {
+      "u": 480.2465145357924,
+      "v": 253.93623007189746,
+      "area": 15995.0,
+      "sqrt_area": 126.47134062703692,
+      "bbox": [
+       387.0,
+       170.0,
+       566.0,
+       327.0
+      ],
+      "mean_rgb": [
+       186.91822444513912,
+       135.13166614567052,
+       64.46827133479212
+      ],
+      "score": 0.8447993993759155,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     }
+    }
+   },
+   "displacement": {
+    "s0": {
+     "u": 192.1,
+     "v": 246.3
+    },
+    "s3": {
+     "u": 480.2,
+     "v": 253.9
+    },
+    "dx_px": 288.1,
+    "dy_px": 7.7,
+    "dist_px": 288.2,
+    "direction": "right",
+    "direction_detail": "predominantly right (+u), down ( +v)",
+    "angle_deg_image": 1.5,
+    "reliable": true
+   },
+   "all_displacements": {
+    "yellow_basket": {
+     "s0": {
+      "u": 192.1,
+      "v": 246.3
+     },
+     "s3": {
+      "u": 480.2,
+      "v": 253.9
+     },
+     "dx_px": 288.1,
+     "dy_px": 7.7,
+     "dist_px": 288.2,
+     "direction": "right",
+     "direction_detail": "predominantly right (+u), down ( +v)",
+     "angle_deg_image": 1.5,
+     "reliable": true
+    }
+   },
+   "container_metrics": null,
+   "frames_ok": 4,
+   "frames_expected": 4,
+   "quality_flags": []
+  },
+  "put_block_in_bag": {
+   "prompts": [
+    "white_bag",
+    "blue_block"
+   ],
+   "target": "blue_block",
+   "container": "white_bag",
+   "secondary_targets": [],
+   "tracks": {
+    "white_bag": {
+     "s0": {
+      "u": 179.19719617491413,
+      "v": 185.6414910407576,
+      "area": 64626.0,
+      "sqrt_area": 254.21644321325874,
+      "bbox": [
+       0.0,
+       31.0,
+       371.0,
+       348.0
+      ],
+      "mean_rgb": [
+       206.91582335283013,
+       208.74798068888683,
+       211.6292668585399
+      ],
+      "score": 0.8885852098464966,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s1": {
+      "u": 212.86155429747814,
+      "v": 216.26404921206773,
+      "area": 40803.0,
+      "sqrt_area": 201.9975247373096,
+      "bbox": [
+       0.0,
+       30.0,
+       372.0,
+       348.0
+      ],
+      "mean_rgb": [
+       220.03058598632452,
+       216.41158738328065,
+       218.18920177437934
+      ],
+      "score": 0.896612823009491,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s2": {
+      "u": 174.17168886978942,
+      "v": 168.9232316287065,
+      "area": 58175.0,
+      "sqrt_area": 241.19494190384674,
+      "bbox": [
+       0.0,
+       17.0,
+       347.0,
+       281.0
+      ],
+      "mean_rgb": [
+       212.13019338203696,
+       209.87563386334335,
+       211.2226385904598
+      ],
+      "score": 0.8998844027519226,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s3": {
+      "u": 149.3632555356074,
+      "v": 162.3838149842667,
+      "area": 51801.0,
+      "sqrt_area": 227.59833039809408,
+      "bbox": [
+       0.0,
+       2.0,
+       331.0,
+       271.0
+      ],
+      "mean_rgb": [
+       213.56132121001525,
+       211.69732244551264,
+       213.1638964498755
+      ],
+      "score": 0.8759724497795105,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     }
+    },
+    "blue_block": {
+     "s0": {
+      "u": 530.7170518425984,
+      "v": 314.28138663335415,
+      "area": 3202.0,
+      "sqrt_area": 56.586217403180434,
+      "bbox": [
+       495.0,
+       283.0,
+       568.0,
+       350.0
+      ],
+      "mean_rgb": [
+       1.8953778888194879,
+       85.74609618988133,
+       155.41286695815114
+      ],
+      "score": 0.4933028519153595,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s1": {
+      "u": 530.7563905143209,
+      "v": 314.32275947028023,
+      "area": 3247.0,
+      "sqrt_area": 56.9824534396335,
+      "bbox": [
+       495.0,
+       283.0,
+       568.0,
+       350.0
+      ],
+      "mean_rgb": [
+       2.4037573144441025,
+       90.26270403449338,
+       159.9633507853403
+      ],
+      "score": 0.5045481324195862,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s2": {
+      "u": 410.31564245810057,
+      "v": 215.7094972067039,
+      "area": 716.0,
+      "sqrt_area": 26.758176320519304,
+      "bbox": [
+       389.0,
+       188.0,
+       433.0,
+       263.0
+      ],
+      "mean_rgb": [
+       6.75,
+       68.54888268156425,
+       117.04608938547486
+      ],
+      "score": 0.1928856372833252,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": [
+       "low_score"
+      ]
+     },
+     "s3": {
+      "u": 146.36485355648534,
+      "v": 149.36569037656903,
+      "area": 2390.0,
+      "sqrt_area": 48.88762624632127,
+      "bbox": [
+       117.0,
+       112.0,
+       177.0,
+       191.0
+      ],
+      "mean_rgb": [
+       111.28410041841005,
+       136.23347280334727,
+       167.67740585774058
+      ],
+      "score": 0.28618142008781433,
+      "color_matched": true,
+      "source": "assigned",
+      "assignment_note": "assignment error: assigned region (146,149) bbox [117,112,177,191] (score 0.286) is the printed blue cartoon logo on the white bag, not the blue block. No raw DINO candidate covers the real blue block; visually it is inside the bag at the gripper tips at roughly (287,205).",
+      "flags": [
+       "low_score",
+       "bad_assignment"
+      ]
+     }
+    }
+   },
+   "displacement": {
+    "s0": {
+     "u": 530.7,
+     "v": 314.3
+    },
+    "s3": {
+     "u": 146.4,
+     "v": 149.4
+    },
+    "dx_px": -384.4,
+    "dy_px": -164.9,
+    "dist_px": 418.2,
+    "direction": "left",
+    "direction_detail": "predominantly left (-u), up ( -v)",
+    "angle_deg_image": -156.8,
+    "reliable": false,
+    "unreliable_endpoints": [
+     "s3"
+    ],
+    "note": "assignment error: assigned region (146,149) bbox [117,112,177,191] (score 0.286) is the printed blue cartoon logo on the white bag, not the blue block. No raw DINO candidate covers the real blue block; visually it is inside the bag at the gripper tips at roughly (287,205)."
+   },
+   "all_displacements": {
+    "white_bag": {
+     "s0": {
+      "u": 179.2,
+      "v": 185.6
+     },
+     "s3": {
+      "u": 149.4,
+      "v": 162.4
+     },
+     "dx_px": -29.8,
+     "dy_px": -23.3,
+     "dist_px": 37.8,
+     "direction": "left",
+     "direction_detail": "predominantly left (-u), up ( -v)",
+     "angle_deg_image": -142.1,
+     "reliable": true
+    },
+    "blue_block": {
+     "s0": {
+      "u": 530.7,
+      "v": 314.3
+     },
+     "s3": {
+      "u": 146.4,
+      "v": 149.4
+     },
+     "dx_px": -384.4,
+     "dy_px": -164.9,
+     "dist_px": 418.2,
+     "direction": "left",
+     "direction_detail": "predominantly left (-u), up ( -v)",
+     "angle_deg_image": -156.8,
+     "reliable": false,
+     "unreliable_endpoints": [
+      "s3"
+     ],
+     "note": "assignment error: assigned region (146,149) bbox [117,112,177,191] (score 0.286) is the printed blue cartoon logo on the white bag, not the blue block. No raw DINO candidate covers the real blue block; visually it is inside the bag at the gripper tips at roughly (287,205)."
+    }
+   },
+   "container_metrics": {
+    "container": "white_bag",
+    "target": "blue_block",
+    "s0": {
+     "container_bbox": [
+      0.0,
+      31.0,
+      371.0,
+      348.0
+     ],
+     "container_center": [
+      185.5,
+      189.5
+     ],
+     "container_diag_px": 488.0,
+     "target_center": [
+      530.7,
+      314.3
+     ],
+     "distance_px": 367.1,
+     "norm_dist": 0.7522,
+     "inside_bbox": false
+    },
+    "s3": {
+     "container_bbox": [
+      0.0,
+      2.0,
+      331.0,
+      271.0
+     ],
+     "container_center": [
+      165.5,
+      136.5
+     ],
+     "container_diag_px": 426.5,
+     "target_center": [
+      146.4,
+      149.4
+     ],
+     "distance_px": 23.1,
+     "norm_dist": 0.0541,
+     "inside_bbox": true
+    },
+    "norm_dist_delta": -0.6981,
+    "norm_dist_reduced": true,
+    "inside_bbox_s3": true,
+    "inside_bbox_s0": false,
+    "moved_closer": true,
+    "per_tag_inside": {
+     "s0": false,
+     "s1": false,
+     "s2": false,
+     "s3": true
+    },
+    "per_tag_norm_dist": {
+     "s0": 0.7522,
+     "s1": 0.7496,
+     "s2": 0.5643,
+     "s3": 0.0541
+    },
+    "s0_reliable": true,
+    "s3_reliable": false,
+    "reliable": false,
+    "note": "s3 target sample is a bad assignment (see quality_flags): s3 norm_dist / inside_bbox_s3 and the s0->s3 displacement are invalid; s0 value is valid.",
+    "s3_visual_check": "real blue block is visibly inside the white bag at the gripper tips, ~(287,205) (visual estimate)",
+    "note_bbox_clip": "white_bag bbox is clipped by the left image edge (x1=0) at all timestamps; container centre/diag are computed from the clipped bbox."
+   },
+   "frames_ok": 4,
+   "frames_expected": 4,
+   "quality_flags": [
+    {
+     "tag": "s2",
+     "object": "blue_block",
+     "flag": "low_score",
+     "score": 0.193
+    },
+    {
+     "tag": "s3",
+     "object": "blue_block",
+     "flag": "bad_assignment",
+     "note": "assignment error: assigned region (146,149) bbox [117,112,177,191] (score 0.286) is the printed blue cartoon logo on the white bag, not the blue block. No raw DINO candidate covers the real blue block; visually it is inside the bag at the gripper tips at roughly (287,205)."
+    }
+   ]
+  },
+  "put_block_in_box": {
+   "prompts": [
+    "orange_box",
+    "red_block"
+   ],
+   "target": "red_block",
+   "container": "orange_box",
+   "secondary_targets": [],
+   "tracks": {
+    "orange_box": {
+     "s0": {
+      "u": 304.34511873350925,
+      "v": 176.14525945470535,
+      "area": 28425.0,
+      "sqrt_area": 168.59715300087365,
+      "bbox": [
+       194.0,
+       82.0,
+       412.0,
+       275.0
+      ],
+      "mean_rgb": [
+       226.20995602462622,
+       158.78888302550573,
+       100.25245382585751
+      ],
+      "score": 0.8354585766792297,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s1": {
+      "u": 309.5322926596759,
+      "v": 180.43144264378773,
+      "area": 25176.0,
+      "sqrt_area": 158.66946776238962,
+      "bbox": [
+       193.0,
+       82.0,
+       412.0,
+       275.0
+      ],
+      "mean_rgb": [
+       231.1590800762631,
+       160.02982999682237,
+       106.09584524944391
+      ],
+      "score": 0.8169653415679932,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s2": {
+      "u": 322.6248099847988,
+      "v": 191.21909752780223,
+      "area": 24998.0,
+      "sqrt_area": 158.10755832660246,
+      "bbox": [
+       210.0,
+       98.0,
+       421.0,
+       287.0
+      ],
+      "mean_rgb": [
+       219.73081846547723,
+       97.73389871189696,
+       33.07544603568285
+      ],
+      "score": 0.7473419308662415,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s3": {
+      "u": 307.3108070371405,
+      "v": 199.52592385739553,
+      "area": 21486.0,
+      "sqrt_area": 146.58103560829417,
+      "bbox": [
+       210.0,
+       98.0,
+       421.0,
+       287.0
+      ],
+      "mean_rgb": [
+       216.75514288373824,
+       99.42604486642465,
+       35.70915945266685
+      ],
+      "score": 0.7376534938812256,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     }
+    },
+    "red_block": {
+     "s0": {
+      "u": 510.3189884649512,
+      "v": 217.7209405501331,
+      "area": 2254.0,
+      "sqrt_area": 47.47630988187688,
+      "bbox": [
+       489.0,
+       184.0,
+       531.0,
+       249.0
+      ],
+      "mean_rgb": [
+       195.28970718722272,
+       30.205856255545697,
+       17.93655723158829
+      ],
+      "score": 0.4499644339084625,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s1": {
+      "u": 508.1111898016997,
+      "v": 227.6359773371105,
+      "area": 1412.0,
+      "sqrt_area": 37.57658845611187,
+      "bbox": [
+       489.0,
+       191.0,
+       531.0,
+       249.0
+      ],
+      "mean_rgb": [
+       174.01770538243625,
+       28.704674220963174,
+       20.229461756373937
+      ],
+      "score": 0.3947131335735321,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s2": {
+      "u": 512.2416998671979,
+      "v": 227.0557768924303,
+      "area": 1506.0,
+      "sqrt_area": 38.80721582386451,
+      "bbox": [
+       492.0,
+       204.0,
+       531.0,
+       249.0
+      ],
+      "mean_rgb": [
+       174.8512616201859,
+       31.335325365205843,
+       19.53784860557769
+      ],
+      "score": 0.3360499143600464,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": [
+       "low_score"
+      ]
+     },
+     "s3": {
+      "u": 94.14720895768154,
+      "v": 77.82213074263132,
+      "area": 30365.0,
+      "sqrt_area": 174.25555945220228,
+      "bbox": [
+       0.0,
+       0.0,
+       213.0,
+       191.0
+      ],
+      "mean_rgb": [
+       194.0806849991767,
+       137.28858883583072,
+       91.27544870739338
+      ],
+      "score": 0.18564274907112122,
+      "color_matched": true,
+      "source": "assigned",
+      "assignment_note": "assignment error: assigned box [0,0,213,191] (score 0.186) is the detached orange box lid at top-left, not the red block. Raw DINO top-1 for 'red block.' (0.689) is the orange box itself (dropped as duplicate of orange_box) and no candidate box covers the red block, which is visibly inside the box near the gripper.",
+      "flags": [
+       "low_score",
+       "bad_assignment"
+      ]
+     }
+    }
+   },
+   "displacement": {
+    "s0": {
+     "u": 510.3,
+     "v": 217.7
+    },
+    "s3": {
+     "u": 94.1,
+     "v": 77.8
+    },
+    "dx_px": -416.2,
+    "dy_px": -139.9,
+    "dist_px": 439.1,
+    "direction": "left",
+    "direction_detail": "predominantly left (-u), up ( -v)",
+    "angle_deg_image": -161.4,
+    "reliable": false,
+    "unreliable_endpoints": [
+     "s3"
+    ],
+    "note": "assignment error: assigned box [0,0,213,191] (score 0.186) is the detached orange box lid at top-left, not the red block. Raw DINO top-1 for 'red block.' (0.689) is the orange box itself (dropped as duplicate of orange_box) and no candidate box covers the red block, which is visibly inside the box near the gripper."
+   },
+   "all_displacements": {
+    "orange_box": {
+     "s0": {
+      "u": 304.3,
+      "v": 176.1
+     },
+     "s3": {
+      "u": 307.3,
+      "v": 199.5
+     },
+     "dx_px": 3.0,
+     "dy_px": 23.4,
+     "dist_px": 23.6,
+     "direction": "down",
+     "direction_detail": "predominantly down (+v), toward right (+u)",
+     "angle_deg_image": 82.8,
+     "reliable": true
+    },
+    "red_block": {
+     "s0": {
+      "u": 510.3,
+      "v": 217.7
+     },
+     "s3": {
+      "u": 94.1,
+      "v": 77.8
+     },
+     "dx_px": -416.2,
+     "dy_px": -139.9,
+     "dist_px": 439.1,
+     "direction": "left",
+     "direction_detail": "predominantly left (-u), up ( -v)",
+     "angle_deg_image": -161.4,
+     "reliable": false,
+     "unreliable_endpoints": [
+      "s3"
+     ],
+     "note": "assignment error: assigned box [0,0,213,191] (score 0.186) is the detached orange box lid at top-left, not the red block. Raw DINO top-1 for 'red block.' (0.689) is the orange box itself (dropped as duplicate of orange_box) and no candidate box covers the red block, which is visibly inside the box near the gripper."
+    }
+   },
+   "container_metrics": {
+    "container": "orange_box",
+    "target": "red_block",
+    "s0": {
+     "container_bbox": [
+      194.0,
+      82.0,
+      412.0,
+      275.0
+     ],
+     "container_center": [
+      303.0,
+      178.5
+     ],
+     "container_diag_px": 291.2,
+     "target_center": [
+      510.3,
+      217.7
+     ],
+     "distance_px": 211.0,
+     "norm_dist": 0.7247,
+     "inside_bbox": false
+    },
+    "s3": {
+     "container_bbox": [
+      210.0,
+      98.0,
+      421.0,
+      287.0
+     ],
+     "container_center": [
+      315.5,
+      192.5
+     ],
+     "container_diag_px": 283.3,
+     "target_center": [
+      94.1,
+      77.8
+     ],
+     "distance_px": 249.3,
+     "norm_dist": 0.8801,
+     "inside_bbox": false
+    },
+    "norm_dist_delta": 0.1554,
+    "norm_dist_reduced": false,
+    "inside_bbox_s3": false,
+    "inside_bbox_s0": false,
+    "moved_closer": false,
+    "per_tag_inside": {
+     "s0": false,
+     "s1": false,
+     "s2": false,
+     "s3": false
+    },
+    "per_tag_norm_dist": {
+     "s0": 0.7247,
+     "s1": 0.7242,
+     "s2": 0.7052,
+     "s3": 0.8801
+    },
+    "s0_reliable": true,
+    "s3_reliable": false,
+    "reliable": false,
+    "note": "s3 target sample is a bad assignment (see quality_flags): s3 norm_dist / inside_bbox_s3 and the s0->s3 displacement are invalid; s0 value is valid.",
+    "s3_visual_check": "real red block is visibly inside the orange box under the gripper, ~(350,180) (visual estimate)"
+   },
+   "frames_ok": 4,
+   "frames_expected": 4,
+   "quality_flags": [
+    {
+     "tag": "s2",
+     "object": "red_block",
+     "flag": "low_score",
+     "score": 0.336
+    },
+    {
+     "tag": "s3",
+     "object": "red_block",
+     "flag": "bad_assignment",
+     "note": "assignment error: assigned box [0,0,213,191] (score 0.186) is the detached orange box lid at top-left, not the red block. Raw DINO top-1 for 'red block.' (0.689) is the orange box itself (dropped as duplicate of orange_box) and no candidate box covers the red block, which is visibly inside the box near the gripper."
+    }
+   ]
+  },
+  "put_block_inside_basket": {
+   "prompts": [
+    "white_basket",
+    "yellow_block",
+    "orange_block"
+   ],
+   "target": "yellow_block",
+   "container": "white_basket",
+   "secondary_targets": [
+    "orange_block"
+   ],
+   "tracks": {
+    "white_basket": {
+     "s0": {
+      "u": 383.14647589112263,
+      "v": 236.628740750442,
+      "area": 91626.0,
+      "sqrt_area": 302.69786916990347,
+      "bbox": [
+       234.0,
+       53.0,
+       535.0,
+       408.0
+      ],
+      "mean_rgb": [
+       187.7115011023072,
+       189.22153100648288,
+       186.16208281492152
+      ],
+      "score": 0.9030921459197998,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s1": {
+      "u": 383.19388411198656,
+      "v": 236.52644369612364,
+      "area": 91761.0,
+      "sqrt_area": 302.92078172353905,
+      "bbox": [
+       234.0,
+       53.0,
+       535.0,
+       408.0
+      ],
+      "mean_rgb": [
+       183.59330216540795,
+       185.5958849620209,
+       182.5846274561088
+      ],
+      "score": 0.8893579244613647,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s2": {
+      "u": 390.5484381224662,
+      "v": 243.57427413118364,
+      "area": 85346.0,
+      "sqrt_area": 292.14037721615955,
+      "bbox": [
+       234.0,
+       53.0,
+       535.0,
+       408.0
+      ],
+      "mean_rgb": [
+       187.31987439364468,
+       188.8375084948328,
+       185.18570290347526
+      ],
+      "score": 0.8686337471008301,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s3": {
+      "u": 372.6546277364983,
+      "v": 242.44505809604547,
+      "area": 80212.0,
+      "sqrt_area": 283.2172311142103,
+      "bbox": [
+       234.0,
+       53.0,
+       535.0,
+       408.0
+      ],
+      "mean_rgb": [
+       186.24805515384233,
+       188.9610656759587,
+       185.0495437091707
+      ],
+      "score": 0.8752815127372742,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     }
+    },
+    "yellow_block": {
+     "s0": {
+      "u": 143.61124694376528,
+      "v": 226.84718826405867,
+      "area": 1636.0,
+      "sqrt_area": 40.44749683231337,
+      "bbox": [
+       123.0,
+       203.0,
+       163.0,
+       251.0
+      ],
+      "mean_rgb": [
+       171.979217603912,
+       137.83557457212714,
+       49.17114914425428
+      ],
+      "score": 0.551375687122345,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s1": {
+      "u": 151.61832061068702,
+      "v": 238.45801526717557,
+      "area": 655.0,
+      "sqrt_area": 25.592967784139454,
+      "bbox": [
+       135.0,
+       218.0,
+       164.0,
+       251.0
+      ],
+      "mean_rgb": [
+       119.01068702290077,
+       101.09312977099236,
+       38.36030534351145
+      ],
+      "score": 0.42405247688293457,
+      "color_matched": false,
+      "source": "assigned",
+      "flags": []
+     },
+     "s2": {
+      "u": 582.3576537911301,
+      "v": 262.12017167381975,
+      "area": 699.0,
+      "sqrt_area": 26.43860813280457,
+      "bbox": [
+       566.0,
+       247.0,
+       605.0,
+       274.0
+      ],
+      "mean_rgb": [
+       116.30472103004291,
+       58.03004291845494,
+       17.815450643776824
+      ],
+      "score": 0.4082387089729309,
+      "color_matched": false,
+      "source": "assigned",
+      "assignment_note": "label swap: object at (582,262) bbox [566,247,605,274] is the orange block still at the right edge (being picked), not the yellow block.",
+      "flags": [
+       "bad_assignment"
+      ]
+     },
+     "s3": {
+      "u": 365.4788888888889,
+      "v": 237.36277777777778,
+      "area": 1800.0,
+      "sqrt_area": 42.42640687119285,
+      "bbox": [
+       339.0,
+       217.0,
+       393.0,
+       259.0
+      ],
+      "mean_rgb": [
+       208.12944444444443,
+       172.95777777777778,
+       79.61833333333334
+      ],
+      "score": 0.5528383255004883,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     }
+    },
+    "orange_block": {
+     "s0": {
+      "u": 589.64,
+      "v": 249.23,
+      "area": 1900.0,
+      "sqrt_area": 43.58898943540674,
+      "bbox": [
+       565.0,
+       225.0,
+       616.0,
+       274.0
+      ],
+      "mean_rgb": [
+       169.15947368421052,
+       84.18842105263158,
+       25.147894736842105
+      ],
+      "score": 0.6966947913169861,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s1": {
+      "u": 589.6746284501062,
+      "v": 249.45753715498938,
+      "area": 1884.0,
+      "sqrt_area": 43.40506882842141,
+      "bbox": [
+       565.0,
+       226.0,
+       616.0,
+       274.0
+      ],
+      "mean_rgb": [
+       155.68949044585986,
+       74.42409766454352,
+       20.24203821656051
+      ],
+      "score": 0.6175811290740967,
+      "color_matched": false,
+      "source": "assigned",
+      "flags": []
+     },
+     "s2": {
+      "u": 310.6767895878525,
+      "v": 141.51952277657267,
+      "area": 922.0,
+      "sqrt_area": 30.364452901377952,
+      "bbox": [
+       279.0,
+       100.0,
+       332.0,
+       168.0
+      ],
+      "mean_rgb": [
+       166.06073752711498,
+       138.79284164859,
+       80.46312364425162
+      ],
+      "score": 0.23087570071220398,
+      "color_matched": true,
+      "source": "assigned",
+      "assignment_note": "label swap: object at (310.7,141.5) bbox [279,100,332,168] (raw yellow_block candidate 0.240) is the yellow block held by the left gripper over the basket, not the orange block.",
+      "flags": [
+       "low_score",
+       "bad_assignment"
+      ]
+     },
+     "s3": {
+      "u": 441.72936802973976,
+      "v": 179.9263940520446,
+      "area": 1345.0,
+      "sqrt_area": 36.6742416417845,
+      "bbox": [
+       413.0,
+       157.0,
+       475.0,
+       208.0
+      ],
+      "mean_rgb": [
+       182.51524163568774,
+       102.37992565055762,
+       54.084758364312265
+      ],
+      "score": 0.4323067367076874,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     }
+    }
+   },
+   "displacement": {
+    "s0": {
+     "u": 143.6,
+     "v": 226.8
+    },
+    "s3": {
+     "u": 365.5,
+     "v": 237.4
+    },
+    "dx_px": 221.9,
+    "dy_px": 10.5,
+    "dist_px": 222.1,
+    "direction": "right",
+    "direction_detail": "predominantly right (+u), down ( +v)",
+    "angle_deg_image": 2.7,
+    "reliable": true
+   },
+   "all_displacements": {
+    "white_basket": {
+     "s0": {
+      "u": 383.1,
+      "v": 236.6
+     },
+     "s3": {
+      "u": 372.7,
+      "v": 242.4
+     },
+     "dx_px": -10.5,
+     "dy_px": 5.8,
+     "dist_px": 12.0,
+     "direction": "left",
+     "direction_detail": "predominantly left (-u), down ( +v)",
+     "angle_deg_image": 151.0,
+     "reliable": true
+    },
+    "yellow_block": {
+     "s0": {
+      "u": 143.6,
+      "v": 226.8
+     },
+     "s3": {
+      "u": 365.5,
+      "v": 237.4
+     },
+     "dx_px": 221.9,
+     "dy_px": 10.5,
+     "dist_px": 222.1,
+     "direction": "right",
+     "direction_detail": "predominantly right (+u), down ( +v)",
+     "angle_deg_image": 2.7,
+     "reliable": true
+    },
+    "orange_block": {
+     "s0": {
+      "u": 589.6,
+      "v": 249.2
+     },
+     "s3": {
+      "u": 441.7,
+      "v": 179.9
+     },
+     "dx_px": -147.9,
+     "dy_px": -69.3,
+     "dist_px": 163.3,
+     "direction": "left",
+     "direction_detail": "predominantly left (-u), up ( -v)",
+     "angle_deg_image": -154.9,
+     "reliable": true
+    }
+   },
+   "container_metrics": {
+    "container": "white_basket",
+    "target": "yellow_block",
+    "s0": {
+     "container_bbox": [
+      234.0,
+      53.0,
+      535.0,
+      408.0
+     ],
+     "container_center": [
+      384.5,
+      230.5
+     ],
+     "container_diag_px": 465.4,
+     "target_center": [
+      143.6,
+      226.8
+     ],
+     "distance_px": 240.9,
+     "norm_dist": 0.5176,
+     "inside_bbox": false
+    },
+    "s3": {
+     "container_bbox": [
+      234.0,
+      53.0,
+      535.0,
+      408.0
+     ],
+     "container_center": [
+      384.5,
+      230.5
+     ],
+     "container_diag_px": 465.4,
+     "target_center": [
+      365.5,
+      237.4
+     ],
+     "distance_px": 20.2,
+     "norm_dist": 0.0434,
+     "inside_bbox": true
+    },
+    "norm_dist_delta": -0.4742,
+    "norm_dist_reduced": true,
+    "inside_bbox_s3": true,
+    "inside_bbox_s0": false,
+    "moved_closer": true,
+    "per_tag_inside": {
+     "s0": false,
+     "s1": false,
+     "s2": false,
+     "s3": true
+    },
+    "per_tag_norm_dist": {
+     "s0": 0.5176,
+     "s1": 0.5006,
+     "s2": 0.4305,
+     "s3": 0.0434
+    },
+    "s0_reliable": true,
+    "s3_reliable": true,
+    "reliable": true
+   },
+   "frames_ok": 4,
+   "frames_expected": 4,
+   "quality_flags": [
+    {
+     "tag": "s2",
+     "object": "yellow_block",
+     "flag": "bad_assignment",
+     "note": "label swap: object at (582,262) bbox [566,247,605,274] is the orange block still at the right edge (being picked), not the yellow block."
+    },
+    {
+     "tag": "s2",
+     "object": "orange_block",
+     "flag": "bad_assignment",
+     "note": "label swap: object at (310.7,141.5) bbox [279,100,332,168] (raw yellow_block candidate 0.240) is the yellow block held by the left gripper over the basket, not the orange block."
+    }
+   ]
+  },
+  "put_bread_inside_the_basket_new": {
+   "prompts": [
+    "yellow_basket",
+    "bread"
+   ],
+   "target": "bread",
+   "container": "yellow_basket",
+   "secondary_targets": [],
+   "tracks": {
+    "yellow_basket": {
+     "s0": {
+      "u": 331.2963671923765,
+      "v": 256.9436977237735,
+      "area": 24031.0,
+      "sqrt_area": 155.0193536304419,
+      "bbox": [
+       240.0,
+       175.0,
+       424.0,
+       339.0
+      ],
+      "mean_rgb": [
+       209.36860721567976,
+       156.0088635512463,
+       81.60667471183055
+      ],
+      "score": 0.8901338577270508,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s1": {
+      "u": 334.44315334773216,
+      "v": 257.8123110151188,
+      "area": 23150.0,
+      "sqrt_area": 152.1512405470294,
+      "bbox": [
+       242.0,
+       175.0,
+       424.0,
+       339.0
+      ],
+      "mean_rgb": [
+       206.46596112311016,
+       153.85974082073434,
+       80.37792656587473
+      ],
+      "score": 0.862794816493988,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s2": {
+      "u": 361.6006815911628,
+      "v": 230.4806980433633,
+      "area": 34038.0,
+      "sqrt_area": 184.49390233826156,
+      "bbox": [
+       247.0,
+       126.0,
+       468.0,
+       330.0
+      ],
+      "mean_rgb": [
+       208.25612550678653,
+       160.1688994653035,
+       86.07247781890828
+      ],
+      "score": 0.8339945077896118,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s3": {
+      "u": 340.80836945943554,
+      "v": 246.69384234274088,
+      "area": 22606.0,
+      "sqrt_area": 150.35291816256844,
+      "bbox": [
+       243.0,
+       131.0,
+       461.0,
+       337.0
+      ],
+      "mean_rgb": [
+       204.72356896399185,
+       150.84234274086526,
+       80.03587543130142
+      ],
+      "score": 0.8642231822013855,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     }
+    },
+    "bread": {
+     "s0": {
+      "u": 517.7413103012428,
+      "v": 212.82072888139876,
+      "area": 4747.0,
+      "sqrt_area": 68.89847603539573,
+      "bbox": [
+       476.0,
+       168.0,
+       561.0,
+       256.0
+      ],
+      "mean_rgb": [
+       234.48830840530863,
+       172.9353275753107,
+       94.33010322308827
+      ],
+      "score": 0.7114686369895935,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s1": {
+      "u": 516.7202033036849,
+      "v": 217.5928843710292,
+      "area": 3935.0,
+      "sqrt_area": 62.72957835024878,
+      "bbox": [
+       476.0,
+       168.0,
+       561.0,
+       256.0
+      ],
+      "mean_rgb": [
+       230.21321473951716,
+       169.2007623888183,
+       94.95476493011437
+      ],
+      "score": 0.6806856393814087,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s2": {
+      "u": 542.9155313351498,
+      "v": 125.83678474114441,
+      "area": 3670.0,
+      "sqrt_area": 60.58052492344384,
+      "bbox": [
+       503.0,
+       79.0,
+       606.0,
+       191.0
+      ],
+      "mean_rgb": [
+       216.3724795640327,
+       158.15640326975478,
+       85.50136239782016
+      ],
+      "score": 0.4766276180744171,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     },
+     "s3": {
+      "u": 354.2578552604906,
+      "v": 222.5519967565376,
+      "area": 4933.0,
+      "sqrt_area": 70.2353187506115,
+      "bbox": [
+       312.0,
+       172.0,
+       407.0,
+       273.0
+      ],
+      "mean_rgb": [
+       244.26211230488548,
+       170.44455706466653,
+       86.16561929860126
+      ],
+      "score": 0.5348610877990723,
+      "color_matched": true,
+      "source": "assigned",
+      "flags": []
+     }
+    }
+   },
+   "displacement": {
+    "s0": {
+     "u": 517.7,
+     "v": 212.8
+    },
+    "s3": {
+     "u": 354.3,
+     "v": 222.6
+    },
+    "dx_px": -163.5,
+    "dy_px": 9.7,
+    "dist_px": 163.8,
+    "direction": "left",
+    "direction_detail": "predominantly left (-u), down ( +v)",
+    "angle_deg_image": 176.6,
+    "reliable": true
+   },
+   "all_displacements": {
+    "yellow_basket": {
+     "s0": {
+      "u": 331.3,
+      "v": 256.9
+     },
+     "s3": {
+      "u": 340.8,
+      "v": 246.7
+     },
+     "dx_px": 9.5,
+     "dy_px": -10.2,
+     "dist_px": 14.0,
+     "direction": "up",
+     "direction_detail": "predominantly up (-v), toward right (+u)",
+     "angle_deg_image": -47.1,
+     "reliable": true
+    },
+    "bread": {
+     "s0": {
+      "u": 517.7,
+      "v": 212.8
+     },
+     "s3": {
+      "u": 354.3,
+      "v": 222.6
+     },
+     "dx_px": -163.5,
+     "dy_px": 9.7,
+     "dist_px": 163.8,
+     "direction": "left",
+     "direction_detail": "predominantly left (-u), down ( +v)",
+     "angle_deg_image": 176.6,
+     "reliable": true
+    }
+   },
+   "container_metrics": {
+    "container": "yellow_basket",
+    "target": "bread",
+    "s0": {
+     "container_bbox": [
+      240.0,
+      175.0,
+      424.0,
+      339.0
+     ],
+     "container_center": [
+      332.0,
+      257.0
+     ],
+     "container_diag_px": 246.5,
+     "target_center": [
+      517.7,
+      212.8
+     ],
+     "distance_px": 190.9,
+     "norm_dist": 0.7746,
+     "inside_bbox": false
+    },
+    "s3": {
+     "container_bbox": [
+      243.0,
+      131.0,
+      461.0,
+      337.0
+     ],
+     "container_center": [
+      352.0,
+      234.0
+     ],
+     "container_diag_px": 299.9,
+     "target_center": [
+      354.3,
+      222.6
+     ],
+     "distance_px": 11.7,
+     "norm_dist": 0.0389,
+     "inside_bbox": true
+    },
+    "norm_dist_delta": -0.7357,
+    "norm_dist_reduced": true,
+    "inside_bbox_s3": true,
+    "inside_bbox_s0": false,
+    "moved_closer": true,
+    "per_tag_inside": {
+     "s0": false,
+     "s1": false,
+     "s2": false,
+     "s3": true
+    },
+    "per_tag_norm_dist": {
+     "s0": 0.7746,
+     "s1": 0.767,
+     "s2": 0.7039,
+     "s3": 0.0389
+    },
+    "s0_reliable": true,
+    "s3_reliable": true,
+    "reliable": true
+   },
+   "frames_ok": 4,
+   "frames_expected": 4,
+   "quality_flags": []
+  }
+ }
+}

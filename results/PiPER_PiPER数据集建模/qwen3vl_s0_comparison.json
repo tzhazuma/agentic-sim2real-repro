@@ -1,0 +1,474 @@
+{
+  "summary": {
+    "model": "qwen3-vl-4b-instruct on 148:8000",
+    "n_expected_objs": 13,
+    "mean_best_iou_per_gt_obj": 0.908,
+    "n_detected_iou_ge_0.3": 13,
+    "n_detected_iou_ge_0.5": 13,
+    "mean_center_err_px_of_matched": 4.4,
+    "mean_latency_s": 28.13,
+    "total_wall_s_parallel": 76.9,
+    "per_obj": [
+      {
+        "key": "towel",
+        "obj": "blue_towel",
+        "qwen_best_iou": 0.948,
+        "qwen_center_err_px": 9.2
+      },
+      {
+        "key": "tshirt",
+        "obj": "grey_tshirt",
+        "qwen_best_iou": 0.993,
+        "qwen_center_err_px": 12.5
+      },
+      {
+        "key": "handbox",
+        "obj": "blue_box",
+        "qwen_best_iou": 0.964,
+        "qwen_center_err_px": 3.0
+      },
+      {
+        "key": "movebasket",
+        "obj": "yellow_basket",
+        "qwen_best_iou": 0.942,
+        "qwen_center_err_px": 0.7
+      },
+      {
+        "key": "bag",
+        "obj": "white_bag",
+        "qwen_best_iou": 0.976,
+        "qwen_center_err_px": 8.4
+      },
+      {
+        "key": "bag",
+        "obj": "blue_block",
+        "qwen_best_iou": 0.779,
+        "qwen_center_err_px": 1.2
+      },
+      {
+        "key": "box",
+        "obj": "orange_box",
+        "qwen_best_iou": 0.96,
+        "qwen_center_err_px": 4.0
+      },
+      {
+        "key": "box",
+        "obj": "red_block",
+        "qwen_best_iou": 0.714,
+        "qwen_center_err_px": 6.5
+      },
+      {
+        "key": "basket2",
+        "obj": "yellow_block",
+        "qwen_best_iou": 0.85,
+        "qwen_center_err_px": 0.4
+      },
+      {
+        "key": "basket2",
+        "obj": "orange_block",
+        "qwen_best_iou": 0.864,
+        "qwen_center_err_px": 2.4
+      },
+      {
+        "key": "basket2",
+        "obj": "white_basket",
+        "qwen_best_iou": 0.974,
+        "qwen_center_err_px": 5.3
+      },
+      {
+        "key": "bread",
+        "obj": "yellow_basket",
+        "qwen_best_iou": 0.939,
+        "qwen_center_err_px": 0.8
+      },
+      {
+        "key": "bread",
+        "obj": "bread",
+        "qwen_best_iou": 0.897,
+        "qwen_center_err_px": 2.7
+      }
+    ]
+  },
+  "responses": {
+    "towel": {
+      "latency_s": 6.78,
+      "ok": true,
+      "raw": "{\n  \"scene_summary_zh\": \"一张蓝色毛巾平放在绿色桌面上，准备折叠。\",\n  \"arms_visible\": {\n    \"left\": true,\n    \"right\": false\n  },\n  \"objects\": [\n    {\n      \"id\": \"blue_towel\",\n      \"role\": \"target\",\n      \"color_en\": \"blue\",\n      \"bbox_1000\": [464, 193, 803, 601],\n      \"center_1000\": [634, 347],\n      \"size_est_cm\": [18.0, 18.0, 0.5]\n    }\n  ],\n  \"expected_goal_state_zh\": \"将蓝色毛巾从底部对折到顶部，使其长度减半。\"\n}",
+      "parsed": {
+        "scene_summary_zh": "一张蓝色毛巾平放在绿色桌面上，准备折叠。",
+        "arms_visible": {
+          "left": true,
+          "right": false
+        },
+        "objects": [
+          {
+            "id": "blue_towel",
+            "role": "target",
+            "color_en": "blue",
+            "bbox_1000": [
+              464,
+              193,
+              803,
+              601
+            ],
+            "center_1000": [
+              634,
+              347
+            ],
+            "size_est_cm": [
+              18.0,
+              18.0,
+              0.5
+            ]
+          }
+        ],
+        "expected_goal_state_zh": "将蓝色毛巾从底部对折到顶部，使其长度减半。"
+      }
+    },
+    "tshirt": {
+      "latency_s": 18.72,
+      "ok": true,
+      "raw": "{\n  \"scene_summary_zh\": \"一张灰色T恤平铺在绿色桌面上，准备折叠。\",\n  \"arms_visible\": {\n    \"left\": true,\n    \"right\": false\n  },\n  \"objects\": [\n    {\n      \"id\": \"grey_tshirt\",\n      \"role\": \"target\",\n      \"color_en\": \"grey\",\n      \"bbox_1000\": [166, 95, 917, 998],\n      \"center_1000\": [542, 500],\n      \"size_est_cm\": [45, 35, 0.1]\n    }\n  ],\n  \"expected_goal_state_zh\": \"将灰色T恤对折两次，折叠成一个紧凑的矩形。\"\n}",
+      "parsed": {
+        "scene_summary_zh": "一张灰色T恤平铺在绿色桌面上，准备折叠。",
+        "arms_visible": {
+          "left": true,
+          "right": false
+        },
+        "objects": [
+          {
+            "id": "grey_tshirt",
+            "role": "target",
+            "color_en": "grey",
+            "bbox_1000": [
+              166,
+              95,
+              917,
+              998
+            ],
+            "center_1000": [
+              542,
+              500
+            ],
+            "size_est_cm": [
+              45,
+              35,
+              0.1
+            ]
+          }
+        ],
+        "expected_goal_state_zh": "将灰色T恤对折两次，折叠成一个紧凑的矩形。"
+      }
+    },
+    "handbox": {
+      "latency_s": 13.32,
+      "ok": true,
+      "raw": "{\n    \"scene_summary_zh\": \"桌上有一个蓝色盒子，左侧有机械臂可见，右侧无机械臂可见。\",\n    \"arms_visible\": {\n        \"left\": true,\n        \"right\": false\n    },\n    \"objects\": [\n        {\n            \"id\": \"blue_box\",\n            \"role\": \"target\",\n            \"color_en\": \"blue\",\n            \"bbox_1000\": [370, 394, 530, 700],\n            \"center_1000\": [450, 547],\n            \"size_est_cm\": [\n                10.0,\n                5.0,\n                3.0\n            ]\n        }\n    ],\n    \"expected_goal_state_zh\": \"用左夹爪拿起蓝色盒子，传递给右夹爪，然后放在桌子上。\"\n}",
+      "parsed": {
+        "scene_summary_zh": "桌上有一个蓝色盒子，左侧有机械臂可见，右侧无机械臂可见。",
+        "arms_visible": {
+          "left": true,
+          "right": false
+        },
+        "objects": [
+          {
+            "id": "blue_box",
+            "role": "target",
+            "color_en": "blue",
+            "bbox_1000": [
+              370,
+              394,
+              530,
+              700
+            ],
+            "center_1000": [
+              450,
+              547
+            ],
+            "size_est_cm": [
+              10.0,
+              5.0,
+              3.0
+            ]
+          }
+        ],
+        "expected_goal_state_zh": "用左夹爪拿起蓝色盒子，传递给右夹爪，然后放在桌子上。"
+      }
+    },
+    "movebasket": {
+      "latency_s": 25.65,
+      "ok": true,
+      "raw": "{\n  \"scene_summary_zh\": \"一个黄色的篮子放在绿色的桌面上，左侧可见机器人手臂的一部分。\",\n  \"arms_visible\": {\n    \"left\": true,\n    \"right\": false\n  },\n  \"objects\": [\n    {\n      \"id\": \"yellow_basket\",\n      \"role\": \"target\",\n      \"color_en\": \"yellow\",\n      \"bbox_1000\": [154, 341, 448, 683],\n      \"center_1000\": [301, 512],\n      \"size_est_cm\": [22, 15, 8]\n    }\n  ],\n  \"expected_goal_state_zh\": \"两个机械臂从篮子的两侧抓取它并将其向右移动。\"\n}",
+      "parsed": {
+        "scene_summary_zh": "一个黄色的篮子放在绿色的桌面上，左侧可见机器人手臂的一部分。",
+        "arms_visible": {
+          "left": true,
+          "right": false
+        },
+        "objects": [
+          {
+            "id": "yellow_basket",
+            "role": "target",
+            "color_en": "yellow",
+            "bbox_1000": [
+              154,
+              341,
+              448,
+              683
+            ],
+            "center_1000": [
+              301,
+              512
+            ],
+            "size_est_cm": [
+              22,
+              15,
+              8
+            ]
+          }
+        ],
+        "expected_goal_state_zh": "两个机械臂从篮子的两侧抓取它并将其向右移动。"
+      }
+    },
+    "bag": {
+      "latency_s": 28.79,
+      "ok": true,
+      "raw": "{\n  \"scene_summary_zh\": \"桌面上有一个白色的袋子和一个蓝色的积木块，袋子上印有卡通图案，积木块位于袋子右侧。\",\n  \"arms_visible\": {\n    \"left\": true,\n    \"right\": false\n  },\n  \"objects\": [\n    {\n      \"id\": \"white_bag\",\n      \"role\": \"goal_container\",\n      \"color_en\": \"white\",\n      \"bbox_1000\": [0, 58, 584, 730],\n      \"center_1000\": [293, 394],\n      \"size_est_cm\": [35, 30, 20]\n    },\n    {\n      \"id\": \"blue_block\",\n      \"role\": \"target\",\n      \"color_en\": \"blue\",\n      \"bbox_1000\": [760, 584, 900, 730],\n      \"center_1000\": [830, 658],\n      \"size_est_cm\": [10, 5, 5]\n    }\n  ],\n  \"expected_goal_state_zh\": \"左夹爪将白色袋子打开，右夹爪将蓝色积木块放入袋中。\"\n}",
+      "parsed": {
+        "scene_summary_zh": "桌面上有一个白色的袋子和一个蓝色的积木块，袋子上印有卡通图案，积木块位于袋子右侧。",
+        "arms_visible": {
+          "left": true,
+          "right": false
+        },
+        "objects": [
+          {
+            "id": "white_bag",
+            "role": "goal_container",
+            "color_en": "white",
+            "bbox_1000": [
+              0,
+              58,
+              584,
+              730
+            ],
+            "center_1000": [
+              293,
+              394
+            ],
+            "size_est_cm": [
+              35,
+              30,
+              20
+            ]
+          },
+          {
+            "id": "blue_block",
+            "role": "target",
+            "color_en": "blue",
+            "bbox_1000": [
+              760,
+              584,
+              900,
+              730
+            ],
+            "center_1000": [
+              830,
+              658
+            ],
+            "size_est_cm": [
+              10,
+              5,
+              5
+            ]
+          }
+        ],
+        "expected_goal_state_zh": "左夹爪将白色袋子打开，右夹爪将蓝色积木块放入袋中。"
+      }
+    },
+    "box": {
+      "latency_s": 34.85,
+      "ok": true,
+      "raw": "{\n    \"scene_summary_zh\": \"桌面上有一个橙色盒子和一个红色积木块，机器人手臂在左侧可见，但未执行任务。\",\n    \"arms_visible\": {\n        \"left\": true,\n        \"right\": false\n    },\n    \"objects\": [\n        {\n            \"id\": \"orange_box\",\n            \"role\": \"goal_container\",\n            \"color_en\": \"orange\",\n            \"bbox_1000\": [300, 170, 648, 580],\n            \"center_1000\": [474, 325],\n            \"size_est_cm\": [\n                18.0,\n                12.0,\n                10.0\n            ]\n        },\n        {\n            \"id\": \"red_block\",\n            \"role\": \"target\",\n            \"color_en\": \"red\",\n            \"bbox_1000\": [768, 375, 845, 520],\n            \"center_1000\": [807, 448],\n            \"size_est_cm\": [\n                3.0,\n                3.0,\n                3.0\n            ]\n        }\n    ],\n    \"expected_goal_state_zh\": \"左夹爪打开橙色盒子的盖子，右夹爪将红色积木块放入盒子内。\"\n}",
+      "parsed": {
+        "scene_summary_zh": "桌面上有一个橙色盒子和一个红色积木块，机器人手臂在左侧可见，但未执行任务。",
+        "arms_visible": {
+          "left": true,
+          "right": false
+        },
+        "objects": [
+          {
+            "id": "orange_box",
+            "role": "goal_container",
+            "color_en": "orange",
+            "bbox_1000": [
+              300,
+              170,
+              648,
+              580
+            ],
+            "center_1000": [
+              474,
+              325
+            ],
+            "size_est_cm": [
+              18.0,
+              12.0,
+              10.0
+            ]
+          },
+          {
+            "id": "red_block",
+            "role": "target",
+            "color_en": "red",
+            "bbox_1000": [
+              768,
+              375,
+              845,
+              520
+            ],
+            "center_1000": [
+              807,
+              448
+            ],
+            "size_est_cm": [
+              3.0,
+              3.0,
+              3.0
+            ]
+          }
+        ],
+        "expected_goal_state_zh": "左夹爪打开橙色盒子的盖子，右夹爪将红色积木块放入盒子内。"
+      }
+    },
+    "basket2": {
+      "latency_s": 45.78,
+      "ok": true,
+      "raw": "{\n  \"scene_summary_zh\": \"桌面上有一个白色的篮子，旁边有两个积木块，一个黄色，一个橙色。\",\n  \"arms_visible\": {\n    \"left\": true,\n    \"right\": false\n  },\n  \"objects\": [\n    {\n      \"id\": \"yellow_block\",\n      \"role\": \"target\",\n      \"color_en\": \"yellow\",\n      \"bbox_1000\": [190, 420, 260, 525],\n      \"center_1000\": [225, 473],\n      \"size_est_cm\": [\n        2.0,\n        2.0,\n        2.0\n      ]\n    },\n    {\n      \"id\": \"orange_block\",\n      \"role\": \"target\",\n      \"color_en\": \"orange\",\n      \"bbox_1000\": [880, 473, 960, 575],\n      \"center_1000\": [920, 524],\n      \"size_est_cm\": [\n        2.0,\n        2.0,\n        2.0\n      ]\n    },\n    {\n      \"id\": \"white_basket\",\n      \"role\": \"goal_container\",\n      \"color_en\": \"white\",\n      \"bbox_1000\": [362, 107, 838, 857],\n      \"center_1000\": [599, 481],\n      \"size_est_cm\": [\n        35.0,\n        25.0,\n        15.0\n      ]\n    }\n  ],\n  \"expected_goal_state_zh\": \"黄色积木块和橙色积木块都被放入白色的篮子中。\"\n}",
+      "parsed": {
+        "scene_summary_zh": "桌面上有一个白色的篮子，旁边有两个积木块，一个黄色，一个橙色。",
+        "arms_visible": {
+          "left": true,
+          "right": false
+        },
+        "objects": [
+          {
+            "id": "yellow_block",
+            "role": "target",
+            "color_en": "yellow",
+            "bbox_1000": [
+              190,
+              420,
+              260,
+              525
+            ],
+            "center_1000": [
+              225,
+              473
+            ],
+            "size_est_cm": [
+              2.0,
+              2.0,
+              2.0
+            ]
+          },
+          {
+            "id": "orange_block",
+            "role": "target",
+            "color_en": "orange",
+            "bbox_1000": [
+              880,
+              473,
+              960,
+              575
+            ],
+            "center_1000": [
+              920,
+              524
+            ],
+            "size_est_cm": [
+              2.0,
+              2.0,
+              2.0
+            ]
+          },
+          {
+            "id": "white_basket",
+            "role": "goal_container",
+            "color_en": "white",
+            "bbox_1000": [
+              362,
+              107,
+              838,
+              857
+            ],
+            "center_1000": [
+              599,
+              481
+            ],
+            "size_est_cm": [
+              35.0,
+              25.0,
+              15.0
+            ]
+          }
+        ],
+        "expected_goal_state_zh": "黄色积木块和橙色积木块都被放入白色的篮子中。"
+      }
+    },
+    "bread": {
+      "latency_s": 51.18,
+      "ok": true,
+      "raw": "{\n  \"scene_summary_zh\": \"俯视图显示一个黄色的篮子和一块面包放在绿色桌面上，机器人手臂未在画面中可见。\",\n  \"arms_visible\": {\n    \"left\": false,\n    \"right\": false\n  },\n  \"objects\": [\n    {\n      \"id\": \"yellow_basket\",\n      \"role\": \"goal_container\",\n      \"color_en\": \"yellow\",\n      \"bbox_1000\": [367, 360, 666, 710],\n      \"center_1000\": [517, 535],\n      \"size_est_cm\": [25, 18, 8]\n    },\n    {\n      \"id\": \"bread\",\n      \"role\": \"target\",\n      \"color_en\": \"golden\",\n      \"bbox_1000\": [738, 341, 878, 535],\n      \"center_1000\": [808, 438],\n      \"size_est_cm\": [10, 3, 5]\n    }\n  ],\n  \"expected_goal_state_zh\": \"用左手夹住黄色篮子，用右手将面包放入篮子中。\"\n}",
+      "parsed": {
+        "scene_summary_zh": "俯视图显示一个黄色的篮子和一块面包放在绿色桌面上，机器人手臂未在画面中可见。",
+        "arms_visible": {
+          "left": false,
+          "right": false
+        },
+        "objects": [
+          {
+            "id": "yellow_basket",
+            "role": "goal_container",
+            "color_en": "yellow",
+            "bbox_1000": [
+              367,
+              360,
+              666,
+              710
+            ],
+            "center_1000": [
+              517,
+              535
+            ],
+            "size_est_cm": [
+              25,
+              18,
+              8
+            ]
+          },
+          {
+            "id": "bread",
+            "role": "target",
+            "color_en": "golden",
+            "bbox_1000": [
+              738,
+              341,
+              878,
+              535
+            ],
+            "center_1000": [
+              808,
+              438
+            ],
+            "size_est_cm": [
+              10,
+              3,
+              5
+            ]
+          }
+        ],
+        "expected_goal_state_zh": "用左手夹住黄色篮子，用右手将面包放入篮子中。"
+      }
+    }
+  }
+}

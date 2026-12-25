@@ -1,0 +1,1177 @@
+{
+  "medium": {
+    "towel_s0": {
+      "scene_summary_zh": "绿色ESD垫子桌面中偏右平放着一块蓝色方形毛巾，画面左侧可见左机械臂的黑色夹爪及白色线缆，右侧机械臂不在画面内。",
+      "arms_visible": {
+        "left": true,
+        "right": false
+      },
+      "objects": [
+        {
+          "id": "blue_towel",
+          "role": "target",
+          "color_en": "blue",
+          "shape_zh": "方形柔软扁平布料，平铺在桌面上，右侧中下部有轻微深色印迹",
+          "bbox_1000": [
+            468,
+            190,
+            802,
+            600
+          ],
+          "center_1000": [
+            635,
+            395
+          ],
+          "size_est_cm": [
+            30,
+            30,
+            0.5
+          ]
+        }
+      ],
+      "phase_observation_zh": "起始摆放阶段：蓝色毛巾完全展开平铺在桌面上，左机械臂夹爪位于画面左侧尚未接触毛巾，右机械臂未进入画面。",
+      "expected_goal_state_zh": "双臂协作将蓝色毛巾的底边向上翻折至顶边，使毛巾在桌面上平整对折成长方形。"
+    },
+    "towel_s2": {
+      "scene_summary_zh": "绿色防静电桌面上左右两侧各有一条带有腕部相机的 PiPER 机械臂，双臂夹爪正同时捏住并提起一条蓝色毛巾。",
+      "arms_visible": {
+        "left": true,
+        "right": true
+      },
+      "objects": [
+        {
+          "id": "blue_towel",
+          "role": "target",
+          "color_en": "blue",
+          "shape_zh": "柔软长方形毛巾，目前上缘被双臂夹爪提起略呈弧形弯折，下缘平贴桌面",
+          "bbox_1000": [
+            475,
+            202,
+            774,
+            402
+          ],
+          "center_1000": [
+            625,
+            302
+          ],
+          "size_est_cm": [
+            26,
+            18,
+            6
+          ]
+        }
+      ],
+      "phase_observation_zh": "折叠中（双臂夹爪已抓住蓝色毛巾并提起一侧边缘，正在进行对折操作）",
+      "expected_goal_state_zh": "蓝色毛巾应平整地铺在绿色桌面中央并完成对折，原底边与顶边对齐重合，双臂夹爪松开并抬离毛巾"
+    },
+    "tshirt_s0": {
+      "scene_summary_zh": "绿色ESD垫子桌面中央平铺着一件灰色短袖T恤，画面左右边缘分别可见一只黑色机械臂夹爪，左侧有一根白色弧形线缆。",
+      "arms_visible": {
+        "left": true,
+        "right": true
+      },
+      "objects": [
+        {
+          "id": "grey_tshirt",
+          "role": "target",
+          "color_en": "grey",
+          "shape_zh": "平铺展开的短袖T恤，领口朝上，下摆延伸至画面底边",
+          "bbox_1000": [
+            165,
+            92,
+            922,
+            1000
+          ],
+          "center_1000": [
+            544,
+            546
+          ],
+          "size_est_cm": [
+            65,
+            55,
+            1
+          ]
+        },
+        {
+          "id": "white_cable",
+          "role": "obstacle_or_other",
+          "color_en": "white",
+          "shape_zh": "左侧边缘呈弧形弯曲的细长线缆",
+          "bbox_1000": [
+            0,
+            235,
+            151,
+            988
+          ],
+          "center_1000": [
+            75,
+            611
+          ],
+          "size_est_cm": [
+            40,
+            1,
+            1
+          ]
+        }
+      ],
+      "phase_observation_zh": "起始摆放阶段：灰色T恤平铺在桌面中央，左右机械臂均停留在两侧待命，尚未开始抓取或折叠。",
+      "expected_goal_state_zh": "灰色T恤被双臂先对折一次，再对折一次，最终整齐折叠成一个紧凑的矩形，平放在绿色ESD垫子桌面中央。"
+    },
+    "tshirt_s2": {
+      "scene_summary_zh": "绿色ESD桌垫中央有一件已初步横向对折的灰色T恤，左右两侧各有一条黑色PiPER机械臂位于T恤上方左右两侧，左臂正靠近或夹持左上角，右臂悬停在右上角上方。",
+      "arms_visible": {
+        "left": true,
+        "right": true
+      },
+      "objects": [
+        {
+          "id": "grey_tshirt",
+          "role": "target",
+          "color_en": "grey",
+          "shape_zh": "已对折一次的横向长条形褶皱织物，左右两端略有露出的衣袖折叠边缘",
+          "bbox_1000": [
+            160,
+            245,
+            835,
+            580
+          ],
+          "center_1000": [
+            498,
+            413
+          ],
+          "size_est_cm": [
+            50,
+            24,
+            3
+          ]
+        }
+      ],
+      "phase_observation_zh": "折叠中（灰色T恤已完成第一次对折成横向长方形，左机械臂夹爪正捏持/接触其左上角，右机械臂夹爪悬停在右上方准备配合进行第二次对折）",
+      "expected_goal_state_zh": "灰色T恤被两次对折成紧凑整齐的小长方形，平放在绿色ESD桌垫中央，双臂夹爪松开并退回两侧上方安全位置。"
+    },
+    "handbox_s0": {
+      "scene_summary_zh": "绿色 ESD 垫子桌面中央放置一个蓝色长方形塑料盒，左侧黑色机械臂夹爪张开正在接近盒子，右下角边缘略微露出右侧机械臂。",
+      "arms_visible": {
+        "left": true,
+        "right": true
+      },
+      "objects": [
+        {
+          "id": "blue_box",
+          "role": "target",
+          "color_en": "blue",
+          "shape_zh": "长方形敞口塑料零件盒",
+          "bbox_1000": [
+            372,
+            396,
+            532,
+            706
+          ],
+          "center_1000": [
+            452,
+            551
+          ],
+          "size_est_cm": [
+            16,
+            10,
+            7
+          ]
+        }
+      ],
+      "phase_observation_zh": "起始摆放/准备抓取阶段，蓝色盒子静止置于桌面，左臂夹爪从左侧张开靠近，尚未接触盒子。",
+      "expected_goal_state_zh": "蓝色盒子经左臂抓起并交接给右臂后，由右臂平稳放置在绿色桌面上。"
+    },
+    "handbox_s2": {
+      "scene_summary_zh": "绿色ESD垫子桌面上方，左右两侧的黑色PiPER机械臂正在空中交接一个蓝色塑料盒子。",
+      "arms_visible": {
+        "left": true,
+        "right": true
+      },
+      "objects": [
+        {
+          "id": "blue_box",
+          "role": "target",
+          "color_en": "blue",
+          "shape_zh": "敞口长方体塑料盒",
+          "bbox_1000": [
+            527,
+            123,
+            701,
+            499
+          ],
+          "center_1000": [
+            614,
+            311
+          ],
+          "size_est_cm": [
+            14,
+            10,
+            7
+          ]
+        }
+      ],
+      "phase_observation_zh": "交接（左臂夹爪正握持蓝色盒子上部，右臂夹爪正靠近并夹持盒子右侧/下部以接过物体）",
+      "expected_goal_state_zh": "蓝色盒子由右臂夹爪接过后平稳放置在绿色ESD垫子桌面上，夹爪松开。"
+    },
+    "movebasket_s0": {
+      "scene_summary_zh": "绿色 ESD 垫桌面的中左侧放着一个黄色圆形编织篮，画面左边缘可见左机械臂的黑色夹爪和白色线缆，右机械臂未进入画面。",
+      "arms_visible": {
+        "left": true,
+        "right": false
+      },
+      "objects": [
+        {
+          "id": "yellow_basket",
+          "role": "target",
+          "color_en": "yellow",
+          "shape_zh": "圆形浅口编织篮，边缘带镂空花边",
+          "bbox_1000": [
+            156,
+            348,
+            445,
+            681
+          ],
+          "center_1000": [
+            300,
+            515
+          ],
+          "size_est_cm": [
+            22,
+            22,
+            6
+          ]
+        }
+      ],
+      "phase_observation_zh": "起始摆放（黄色编织篮静置于桌面左侧，左夹爪已出现在画面左缘准备靠近，右夹爪尚未入镜）。",
+      "expected_goal_state_zh": "双臂夹爪从相对两侧协同抓起黄色编织篮，平稳移动至桌面右侧并轻放在绿色垫面上。"
+    },
+    "movebasket_s2": {
+      "scene_summary_zh": "绿色ESD垫子桌面中央偏右有一个黄色圆形编织篮，左右两侧黑色PiPER机械臂的夹爪正从篮子相对两侧靠近/夹持它。",
+      "arms_visible": {
+        "left": true,
+        "right": true
+      },
+      "objects": [
+        {
+          "id": "yellow_basket",
+          "role": "target",
+          "color_en": "yellow",
+          "shape_zh": "圆形镂空编织篮",
+          "bbox_1000": [
+            470,
+            185,
+            785,
+            598
+          ],
+          "center_1000": [
+            628,
+            392
+          ],
+          "size_est_cm": [
+            22,
+            22,
+            8
+          ]
+        }
+      ],
+      "phase_observation_zh": "抓取中（左右双臂夹爪已伸至黄色篮子相对两侧上方/边缘准备夹持抬起）",
+      "expected_goal_state_zh": "黄色篮子被双臂从两侧共同抓起、平移至桌面右侧并平稳放下"
+    },
+    "bag_s0": {
+      "scene_summary_zh": "绿色ESD垫子桌面上左侧平放着一个印有机器人图案的白色手提袋，右侧放着一个蓝色积木块，画面左边缘可见黑色左机械臂夹爪（及一根白色线缆），右机械臂未入镜。",
+      "arms_visible": {
+        "left": true,
+        "right": false
+      },
+      "objects": [
+        {
+          "id": "white_bag",
+          "role": "goal_container",
+          "color_en": "white",
+          "shape_zh": "带提手的扁平长方形手提袋，袋面印有蓝色机器人图案和文字，袋口朝向右下",
+          "bbox_1000": [
+            0,
+            58,
+            585,
+            730
+          ],
+          "center_1000": [
+            293,
+            394
+          ],
+          "size_est_cm": [
+            30,
+            25,
+            2
+          ]
+        },
+        {
+          "id": "blue_block",
+          "role": "target",
+          "color_en": "blue",
+          "shape_zh": "带两个凸起圆点和底部凹槽的塑料积木块，侧躺在桌面上",
+          "bbox_1000": [
+            772,
+            580,
+            890,
+            735
+          ],
+          "center_1000": [
+            831,
+            658
+          ],
+          "size_est_cm": [
+            6,
+            3,
+            3
+          ]
+        }
+      ],
+      "phase_observation_zh": "起始摆放阶段，白色手提袋仍平躺在桌面上尚未被提起撑开，蓝色积木块静止在右侧，左机械臂夹爪刚出现在画面左侧靠近袋子的位置，右机械臂尚未出现。",
+      "expected_goal_state_zh": "左机械臂夹爪提起白色手提袋并撑开袋口，右机械臂夹爪抓起蓝色积木块并将其放入白色手提袋内部。"
+    },
+    "bag_s2": {
+      "scene_summary_zh": "绿色ESD垫子桌面上，左上角可见黑色左机械臂末端正提起并撑开一只印有图案的白色手提袋，右侧黑色机械臂夹爪正夹着一个蓝色方块移向袋口。",
+      "arms_visible": {
+        "left": true,
+        "right": true
+      },
+      "objects": [
+        {
+          "id": "white_bag",
+          "role": "goal_container",
+          "color_en": "white",
+          "shape_zh": "柔软敞口手提布袋（印有蓝色卡通机器人图案，袋口朝右张开）",
+          "bbox_1000": [
+            0,
+            0,
+            545,
+            592
+          ],
+          "center_1000": [
+            272,
+            296
+          ],
+          "size_est_cm": [
+            35,
+            30,
+            15
+          ]
+        },
+        {
+          "id": "blue_block",
+          "role": "target",
+          "color_en": "blue",
+          "shape_zh": "被右侧夹爪夹持的蓝色小方块",
+          "bbox_1000": [
+            605,
+            405,
+            685,
+            550
+          ],
+          "center_1000": [
+            645,
+            478
+          ],
+          "size_est_cm": [
+            5,
+            5,
+            5
+          ]
+        }
+      ],
+      "phase_observation_zh": "运送中（左臂已提起白色袋子并保持袋口敞开，右臂已抓取蓝色方块并正移向袋口准备放入）",
+      "expected_goal_state_zh": "蓝色方块被稳妥放入白色手提袋内部"
+    },
+    "box_s0": {
+      "scene_summary_zh": "绿色ESD垫桌面上中央偏左放置着一个盖合的橙色带盖塑料收纳盒，右侧放置着一块红色双凸粒积木，左侧有一条黑色PiPER机械臂末端夹爪入画，右侧未见机械臂。",
+      "arms_visible": {
+        "left": true,
+        "right": false
+      },
+      "objects": [
+        {
+          "id": "orange_box",
+          "role": "goal_container",
+          "color_en": "orange",
+          "shape_zh": "带两侧提手、顶盖把手及盖合盒盖的圆角长方体塑料收纳盒（把手旁贴有少量白色胶带）",
+          "bbox_1000": [
+            301,
+            169,
+            646,
+            576
+          ],
+          "center_1000": [
+            474,
+            373
+          ],
+          "size_est_cm": [
+            18,
+            12,
+            11
+          ]
+        },
+        {
+          "id": "red_block",
+          "role": "target",
+          "color_en": "red",
+          "shape_zh": "顶部带有两个圆形凸粒的长方体塑料积木",
+          "bbox_1000": [
+            764,
+            382,
+            833,
+            522
+          ],
+          "center_1000": [
+            799,
+            452
+          ],
+          "size_est_cm": [
+            6.4,
+            3.2,
+            3.2
+          ]
+        }
+      ],
+      "phase_observation_zh": "起始摆放阶段：橙色盒子盖子处于关闭状态，红色积木平放在右侧桌面上，左侧机械臂已进入画面准备靠近开盖，右侧机械臂尚未入画。",
+      "expected_goal_state_zh": "左臂打开橙色盒子的盒盖，右臂抓取红色积木并将其放入打开的橙色盒子内部。"
+    },
+    "box_s2": {
+      "scene_summary_zh": "绿色ESD垫桌面上放着一个已打开的橙色长方形收纳盒，左机械臂正抓起橙色盒盖悬空，右机械臂正在靠近桌面右侧的红色积木。",
+      "arms_visible": {
+        "left": true,
+        "right": true
+      },
+      "objects": [
+        {
+          "id": "orange_box",
+          "role": "goal_container",
+          "color_en": "orange",
+          "shape_zh": "带双侧提手的长方形塑料收纳盒（盒口朝上已打开）",
+          "bbox_1000": [
+            327,
+            200,
+            662,
+            600
+          ],
+          "center_1000": [
+            495,
+            400
+          ],
+          "size_est_cm": [
+            18,
+            12,
+            9
+          ]
+        },
+        {
+          "id": "orange_box_lid",
+          "role": "obstacle_or_other",
+          "color_en": "orange",
+          "shape_zh": "带白色卡扣的长方形塑料盒盖（被左夹爪提起悬空）",
+          "bbox_1000": [
+            195,
+            0,
+            580,
+            378
+          ],
+          "center_1000": [
+            388,
+            189
+          ],
+          "size_est_cm": [
+            18,
+            12,
+            2
+          ]
+        },
+        {
+          "id": "red_block",
+          "role": "target",
+          "color_en": "red",
+          "shape_zh": "顶部带凸点的小型红色塑料积木",
+          "bbox_1000": [
+            768,
+            416,
+            832,
+            521
+          ],
+          "center_1000": [
+            800,
+            469
+          ],
+          "size_est_cm": [
+            3,
+            3,
+            4
+          ]
+        }
+      ],
+      "phase_observation_zh": "抓取中（左夹爪已打开并举起橙色盒盖，右夹爪正在接近并准备抓取红色积木）",
+      "expected_goal_state_zh": "橙色盒盖保持打开，红色积木被放入橙色收纳盒内部"
+    },
+    "basket2_s0": {
+      "scene_summary_zh": "绿色防静电垫桌面上中央放着一个较大的白色镂空收纳筐，左右两侧各摆放一个黄色和橙色的积木块，画面左侧边缘可见黑色机械臂夹爪。",
+      "arms_visible": {
+        "left": true,
+        "right": false
+      },
+      "objects": [
+        {
+          "id": "yellow_block",
+          "role": "target",
+          "color_en": "yellow",
+          "shape_zh": "2x2大颗粒积木块（长方体）",
+          "bbox_1000": [
+            193,
+            423,
+            256,
+            523
+          ],
+          "center_1000": [
+            225,
+            473
+          ],
+          "size_est_cm": [
+            3.2,
+            3.2,
+            3.8
+          ]
+        },
+        {
+          "id": "orange_block",
+          "role": "target",
+          "color_en": "orange",
+          "shape_zh": "2x2大颗粒积木块（长方体）",
+          "bbox_1000": [
+            882,
+            469,
+            964,
+            571
+          ],
+          "center_1000": [
+            923,
+            520
+          ],
+          "size_est_cm": [
+            3.2,
+            3.2,
+            3.8
+          ]
+        },
+        {
+          "id": "white_basket",
+          "role": "goal_container",
+          "color_en": "white",
+          "shape_zh": "长方形镂空塑料收纳筐",
+          "bbox_1000": [
+            364,
+            108,
+            840,
+            855
+          ],
+          "center_1000": [
+            602,
+            482
+          ],
+          "size_est_cm": [
+            32,
+            23,
+            13
+          ]
+        }
+      ],
+      "phase_observation_zh": "起始摆放阶段，黄色积木块和橙色积木块均位于白色收纳筐两侧的桌面上，尚未被抓取，左侧机械臂夹爪出现在画面左边缘。",
+      "expected_goal_state_zh": "黄色积木块由左夹爪抓取并放入中央的白色收纳筐内，橙色积木块由右夹爪抓取并放入同一个白色收纳筐内，两个积木块均位于白色收纳筐内部。"
+    },
+    "basket2_s2": {
+      "scene_summary_zh": "绿色ESD桌垫中央放置一个白色镂空大篮子，左侧机械臂夹着黄色方块悬停在篮子上方，右侧机械臂正在桌垫右侧夹取或接近橙色方块。",
+      "arms_visible": {
+        "left": true,
+        "right": true
+      },
+      "objects": [
+        {
+          "id": "yellow_block",
+          "role": "target",
+          "color_en": "yellow",
+          "shape_zh": "正方体木块/积木",
+          "bbox_1000": [
+            436,
+            210,
+            520,
+            353
+          ],
+          "center_1000": [
+            478,
+            282
+          ],
+          "size_est_cm": [
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "id": "orange_block",
+          "role": "target",
+          "color_en": "orange",
+          "shape_zh": "正方体木块/积木",
+          "bbox_1000": [
+            886,
+            515,
+            941,
+            572
+          ],
+          "center_1000": [
+            914,
+            544
+          ],
+          "size_est_cm": [
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "id": "white_basket",
+          "role": "goal_container",
+          "color_en": "white",
+          "shape_zh": "长方形镂空塑料收纳篮",
+          "bbox_1000": [
+            364,
+            108,
+            838,
+            854
+          ],
+          "center_1000": [
+            601,
+            481
+          ],
+          "size_est_cm": [
+            30,
+            22,
+            12
+          ]
+        }
+      ],
+      "phase_observation_zh": "抓取与搬运中：左臂已抓起黄色方块并移动至白色篮子左上方准备放入，右臂正在桌面右侧接近并抓取橙色方块。",
+      "expected_goal_state_zh": "黄色方块和橙色方块均应被放入中央的白色大篮子内。"
+    },
+    "bread_s0": {
+      "scene_summary_zh": "绿色ESD垫子桌面中央有一个圆形编织篮，右侧放着一块长条形面包，画面左边缘露出左侧机械臂夹爪前端。",
+      "arms_visible": {
+        "left": true,
+        "right": false
+      },
+      "objects": [
+        {
+          "id": "wicker_basket",
+          "role": "goal_container",
+          "color_en": "yellow",
+          "shape_zh": "圆形镂空编织篮",
+          "bbox_1000": [
+            375,
+            363,
+            663,
+            708
+          ],
+          "center_1000": [
+            519,
+            536
+          ],
+          "size_est_cm": [
+            20,
+            20,
+            7
+          ]
+        },
+        {
+          "id": "bread",
+          "role": "target",
+          "color_en": "brown",
+          "shape_zh": "长条形表面带棱纹的面包",
+          "bbox_1000": [
+            745,
+            348,
+            878,
+            535
+          ],
+          "center_1000": [
+            812,
+            442
+          ],
+          "size_est_cm": [
+            12,
+            6,
+            5
+          ]
+        }
+      ],
+      "phase_observation_zh": "起始摆放阶段，面包位于篮子右侧，左臂夹爪仅从左侧边缘探出，右臂尚未进入画面。",
+      "expected_goal_state_zh": "左臂夹爪扶住编织篮，右臂夹爪将面包夹起并放入编织篮内。"
+    },
+    "bread_s2": {
+      "scene_summary_zh": "绿色ESD桌面中央放着一个圆形编织篮，左侧黑色PiPER机械臂夹住篮子左边缘，右侧机械臂抓起一块面包悬停在右上侧。",
+      "arms_visible": {
+        "left": true,
+        "right": true
+      },
+      "objects": [
+        {
+          "id": "basket",
+          "role": "goal_container",
+          "color_en": "yellow",
+          "shape_zh": "圆形镂空编织藤篮",
+          "bbox_1000": [
+            385,
+            262,
+            735,
+            695
+          ],
+          "center_1000": [
+            560,
+            478
+          ],
+          "size_est_cm": [
+            22,
+            22,
+            7
+          ]
+        },
+        {
+          "id": "bread",
+          "role": "target",
+          "color_en": "yellow",
+          "shape_zh": "微弯曲长条形面包",
+          "bbox_1000": [
+            785,
+            160,
+            950,
+            400
+          ],
+          "center_1000": [
+            868,
+            280
+          ],
+          "size_est_cm": [
+            12,
+            6,
+            5
+          ]
+        }
+      ],
+      "phase_observation_zh": "抓取与搬运中：左臂已夹持固定编织篮左边缘，右臂已抓起面包并悬停在桌面右上方，准备将其移入篮中。",
+      "expected_goal_state_zh": "面包被右臂完全放入桌面中央的编织篮内，左臂稳定扶住篮子后双方准备复位。"
+    }
+  },
+  "low": {
+    "towel_s0": {
+      "scene_summary_zh": "绿色ESD垫子桌面中右上方平铺着一块蓝色方形毛巾，画面左侧边缘可见黑色机械臂夹爪及白色线缆。",
+      "arms_visible": {
+        "left": true,
+        "right": false
+      },
+      "objects": [
+        {
+          "id": "blue_towel",
+          "role": "target",
+          "color_en": "blue",
+          "shape_zh": "平铺的正方形布状毛巾，边缘有缝边且表面略有褶皱",
+          "bbox_1000": [
+            467,
+            194,
+            805,
+            600
+          ],
+          "center_1000": [
+            636,
+            397
+          ],
+          "size_est_cm": [
+            30,
+            30,
+            0.5
+          ]
+        }
+      ],
+      "phase_observation_zh": "起始摆放阶段：蓝色毛巾平整铺开在桌面上，左侧夹爪停留在左下边缘尚未接触毛巾，右侧夹爪未进入画面。",
+      "expected_goal_state_zh": "双手夹爪将蓝色毛巾的底边抓起并折向顶边对齐，使其沿水平方向对折成矩形并平整放置在桌面上。"
+    },
+    "tshirt_s0": {
+      "scene_summary_zh": "绿色ESD垫子桌面中央平铺着一件灰色短袖T恤，左右两侧边缘分别可见黑色机械臂夹爪。",
+      "arms_visible": {
+        "left": true,
+        "right": true
+      },
+      "objects": [
+        {
+          "id": "grey_tshirt",
+          "role": "target",
+          "color_en": "grey",
+          "shape_zh": "平铺展开的短袖T恤",
+          "bbox_1000": [
+            165,
+            90,
+            922,
+            1000
+          ],
+          "center_1000": [
+            544,
+            545
+          ],
+          "size_est_cm": [
+            65,
+            50,
+            1
+          ]
+        }
+      ],
+      "phase_observation_zh": "起始摆放，灰色T恤平铺在桌面中央，双臂尚未抓取。",
+      "expected_goal_state_zh": "灰色T恤被对折再对折，叠成一个紧凑的矩形放在桌面中央。"
+    },
+    "handbox_s0": {
+      "scene_summary_zh": "绿色ESD垫子桌面中央摆放着一个蓝色长方形塑料盒，左侧黑色机械臂夹爪正张开朝向蓝盒，右下角边缘隐约可见右侧机械臂一角。",
+      "arms_visible": {
+        "left": true,
+        "right": true
+      },
+      "objects": [
+        {
+          "id": "blue_box",
+          "role": "target",
+          "color_en": "blue",
+          "shape_zh": "长方形开放式塑料盒",
+          "bbox_1000": [
+            372,
+            396,
+            531,
+            704
+          ],
+          "center_1000": [
+            451,
+            550
+          ],
+          "size_est_cm": [
+            18,
+            11,
+            7
+          ]
+        }
+      ],
+      "phase_observation_zh": "抓取中（左臂夹爪张开并靠近桌面上的蓝色塑料盒，准备抓取）",
+      "expected_goal_state_zh": "蓝色塑料盒被左臂抓起、交接给右臂后，由右臂平稳放置在绿色ESD桌面上"
+    },
+    "movebasket_s0": {
+      "scene_summary_zh": "绿色ESD垫子桌面左侧放置着一个黄色圆形编织篮，左侧黑色机械臂夹爪局部入镜并靠近篮子边缘，右侧机械臂未出现在画面中。",
+      "arms_visible": {
+        "left": true,
+        "right": false
+      },
+      "objects": [
+        {
+          "id": "yellow_basket",
+          "role": "target",
+          "color_en": "yellow",
+          "shape_zh": "圆形镂空花边编织浅篮",
+          "bbox_1000": [
+            156,
+            346,
+            445,
+            681
+          ],
+          "center_1000": [
+            300,
+            513
+          ],
+          "size_est_cm": [
+            22,
+            22,
+            6
+          ]
+        }
+      ],
+      "phase_observation_zh": "起始摆放阶段，黄色篮子位于桌面偏左位置，左臂夹爪处于画面左边缘尚未抓取，右臂未入镜。",
+      "expected_goal_state_zh": "黄色编织篮被双臂夹爪从相对两侧共同抬起、移动到桌面右侧并轻放平置于桌面上。"
+    },
+    "bag_s0": {
+      "scene_summary_zh": "绿色ESD垫桌面上左侧平放着一个印有蓝色机器人图案的白色手提袋，右侧放着一个蓝色积木块，画面最左侧可见黑色左机械臂夹爪。",
+      "arms_visible": {
+        "left": true,
+        "right": false
+      },
+      "objects": [
+        {
+          "id": "white_bag",
+          "role": "goal_container",
+          "color_en": "white",
+          "shape_zh": "扁平长方形手提布袋，带白色提手，平铺斜放于桌面左侧",
+          "bbox_1000": [
+            0,
+            62,
+            584,
+            730
+          ],
+          "center_1000": [
+            292,
+            396
+          ],
+          "size_est_cm": [
+            30,
+            22,
+            1
+          ]
+        },
+        {
+          "id": "blue_block",
+          "role": "target",
+          "color_en": "blue",
+          "shape_zh": "长方体塑料积木块，侧面有两个凸起，平躺于桌面右侧",
+          "bbox_1000": [
+            772,
+            582,
+            891,
+            734
+          ],
+          "center_1000": [
+            831,
+            658
+          ],
+          "size_est_cm": [
+            6,
+            3,
+            3
+          ]
+        }
+      ],
+      "phase_observation_zh": "起始摆放阶段（左夹爪已靠近白色袋子上方准备抓取，右侧机械臂尚未进入画面，蓝色积木仍位于桌面右侧）",
+      "expected_goal_state_zh": "左夹爪将白色袋子提起并撑开袋口，右夹爪抓起蓝色积木块并放入白色袋子内部。"
+    },
+    "box_s0": {
+      "scene_summary_zh": "绿色ESD垫桌面上摆放着一个盖子闭合的橙色带提手收纳盒和一个红色积木，画面左侧可见黑色机械臂夹爪正伸向桌面，右侧机械臂未入镜。",
+      "arms_visible": {
+        "left": true,
+        "right": false
+      },
+      "objects": [
+        {
+          "id": "orange_box",
+          "role": "goal_container",
+          "color_en": "orange",
+          "shape_zh": "带盖、顶提手和两侧提手的圆角长方体塑料收纳盒",
+          "bbox_1000": [
+            301,
+            170,
+            646,
+            575
+          ],
+          "center_1000": [
+            474,
+            373
+          ],
+          "size_est_cm": [
+            20,
+            13,
+            12
+          ]
+        },
+        {
+          "id": "red_block",
+          "role": "target",
+          "color_en": "red",
+          "shape_zh": "顶部带有两个圆形凸起的长方体塑料积木",
+          "bbox_1000": [
+            763,
+            381,
+            832,
+            520
+          ],
+          "center_1000": [
+            798,
+            450
+          ],
+          "size_est_cm": [
+            6,
+            3,
+            4
+          ]
+        }
+      ],
+      "phase_observation_zh": "起始摆放阶段，橙色收纳盒盖子处于闭合状态，红色积木位于盒子右侧，左机械臂刚进入画面左侧准备操作。",
+      "expected_goal_state_zh": "橙色收纳盒的盖子被左机械臂打开，红色积木被右机械臂抓起并放入橙色收纳盒内部。"
+    },
+    "basket2_s0": {
+      "scene_summary_zh": "绿色ESD垫子桌面中央放着一个大型白色镂空收纳篮，左右两侧各有一个黄色和橙色的积木块，画面最左边缘可见左侧机械臂夹爪。",
+      "arms_visible": {
+        "left": true,
+        "right": false
+      },
+      "objects": [
+        {
+          "id": "yellow_block",
+          "role": "target",
+          "color_en": "yellow",
+          "shape_zh": "顶部带凸点的长方体积木块",
+          "bbox_1000": [
+            192,
+            422,
+            256,
+            524
+          ],
+          "center_1000": [
+            224,
+            473
+          ],
+          "size_est_cm": [
+            3.2,
+            3.2,
+            5.0
+          ]
+        },
+        {
+          "id": "orange_block",
+          "role": "target",
+          "color_en": "orange",
+          "shape_zh": "顶部带凸点的长方体积木块",
+          "bbox_1000": [
+            882,
+            469,
+            965,
+            571
+          ],
+          "center_1000": [
+            924,
+            520
+          ],
+          "size_est_cm": [
+            3.2,
+            3.2,
+            5.0
+          ]
+        },
+        {
+          "id": "white_basket",
+          "role": "goal_container",
+          "color_en": "white",
+          "shape_zh": "大型长方形镂空塑料收纳篮",
+          "bbox_1000": [
+            365,
+            108,
+            839,
+            853
+          ],
+          "center_1000": [
+            602,
+            481
+          ],
+          "size_est_cm": [
+            32.0,
+            22.0,
+            14.0
+          ]
+        }
+      ],
+      "phase_observation_zh": "起始摆放阶段：黄色积木在篮子左侧，橙色积木在篮子右侧，白色收纳篮内部为空，左臂夹爪仅在画面最左侧边缘露出一部分。",
+      "expected_goal_state_zh": "黄色积木和橙色积木均被分别抓取并放入中央的大型白色收纳篮内。"
+    },
+    "bread_s0": {
+      "scene_summary_zh": "绿色ESD垫子桌面中央放着一个圆形编织浅篮，右侧放着一块面包，画面最左侧边缘可见左机械臂夹爪。",
+      "arms_visible": {
+        "left": true,
+        "right": false
+      },
+      "objects": [
+        {
+          "id": "basket",
+          "role": "goal_container",
+          "color_en": "yellow",
+          "shape_zh": "圆形镂空编织浅篮",
+          "bbox_1000": [
+            375,
+            365,
+            664,
+            710
+          ],
+          "center_1000": [
+            520,
+            538
+          ],
+          "size_est_cm": [
+            20,
+            20,
+            6
+          ]
+        },
+        {
+          "id": "bread",
+          "role": "target",
+          "color_en": "brown",
+          "shape_zh": "椭圆形带条纹的面包",
+          "bbox_1000": [
+            744,
+            348,
+            878,
+            535
+          ],
+          "center_1000": [
+            811,
+            442
+          ],
+          "size_est_cm": [
+            11,
+            7,
+            5
+          ]
+        }
+      ],
+      "phase_observation_zh": "起始摆放阶段，编织篮与面包分置桌面中央与右侧，尚未开始抓取。",
+      "expected_goal_state_zh": "左夹爪稳住编织篮，右夹爪将面包放入编织篮内。"
+    }
+  },
+  "stats": {
+    "gemini-helium-medium": {
+      "total": 16,
+      "valid": 16,
+      "valid_keys": [
+        "towel_s0",
+        "towel_s2",
+        "tshirt_s0",
+        "tshirt_s2",
+        "handbox_s0",
+        "handbox_s2",
+        "movebasket_s0",
+        "movebasket_s2",
+        "bag_s0",
+        "bag_s2",
+        "box_s0",
+        "box_s2",
+        "basket2_s0",
+        "basket2_s2",
+        "bread_s0",
+        "bread_s2"
+      ],
+      "failed_keys": [],
+      "mean_latency_s": 20.01,
+      "min_latency_s": 15.43,
+      "max_latency_s": 27.45
+    },
+    "gemini-helium-low": {
+      "total": 8,
+      "valid": 8,
+      "valid_keys": [
+        "towel_s0",
+        "tshirt_s0",
+        "handbox_s0",
+        "movebasket_s0",
+        "bag_s0",
+        "box_s0",
+        "basket2_s0",
+        "bread_s0"
+      ],
+      "failed_keys": [],
+      "mean_latency_s": 18.46,
+      "min_latency_s": 14.46,
+      "max_latency_s": 27.12
+    }
+  }
+}

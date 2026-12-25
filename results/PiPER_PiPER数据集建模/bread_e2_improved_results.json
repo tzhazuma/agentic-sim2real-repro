@@ -1,0 +1,54 @@
+{
+  "note": "所有组使用相同随机种子(2000+seed)与初始位置扰动。改进点：1) 夹爪开合方向(jaw_angle)对齐面包短轴(原基线固定沿世界X，面包X向投影宽11.6cm>7cm开口)；2) 参考官方MJCF夹爪ctrlrange=0.0475m将开口上限提到0.04m(8cm)；3) 左臂跨骑篮沿两侧保持适度张开(3.6cm间隙)轻扶而不硬挤。",
+  "results": [
+    {
+      "sigma_px": 0.0,
+      "strategy": "baseline_X_jaw",
+      "n": 20,
+      "bread_in_basket_rate": 0.0,
+      "mean_basket_displacement_m": 0.0,
+      "max_basket_displacement_m": 0.0
+    },
+    {
+      "sigma_px": 0.0,
+      "strategy": "aligned_jaw_only",
+      "n": 20,
+      "bread_in_basket_rate": 0.5,
+      "mean_basket_displacement_m": 0.0,
+      "max_basket_displacement_m": 0.0001
+    },
+    {
+      "sigma_px": 0.0,
+      "strategy": "aligned_jaw_plus_left_rim_support",
+      "n": 20,
+      "bread_in_basket_rate": 0.45,
+      "mean_basket_displacement_m": 0.0073,
+      "max_basket_displacement_m": 0.0283
+    },
+    {
+      "sigma_px": 9.7,
+      "strategy": "baseline_X_jaw",
+      "n": 20,
+      "bread_in_basket_rate": 0.0,
+      "mean_basket_displacement_m": 0.0,
+      "max_basket_displacement_m": 0.0
+    },
+    {
+      "sigma_px": 9.7,
+      "strategy": "aligned_jaw_only",
+      "n": 20,
+      "bread_in_basket_rate": 0.5,
+      "mean_basket_displacement_m": 0.0006,
+      "max_basket_displacement_m": 0.0111
+    },
+    {
+      "sigma_px": 9.7,
+      "strategy": "aligned_jaw_plus_left_rim_support",
+      "n": 20,
+      "bread_in_basket_rate": 0.45,
+      "mean_basket_displacement_m": 0.0026,
+      "max_basket_displacement_m": 0.0331
+    }
+  ],
+  "wall_time_s": 71.8
+}
