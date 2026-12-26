@@ -1,0 +1,103 @@
+{
+  "index": 93,
+  "key": "video2_f0",
+  "media_type": "video_frame",
+  "input_file": "vid_2_3054efae_f0.jpg",
+  "image_size": [
+    1920,
+    1088
+  ],
+  "photo_number": null,
+  "video": "3054efaeee1b483d620673d429a6163c.mp4",
+  "video_idx": 2,
+  "frame_idx": 0,
+  "t_s": 0.05,
+  "video_duration_s": 11.21,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 23.04,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 23.33,
+      "model_latency_s": 23.04,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "tabletop_layout",
+    "view_angle": {
+      "type": "oblique",
+      "pitch_deg": 50
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "机械臂夹黄色物体置于绿垫篮旁",
+    "keywords": [
+      "green_mat",
+      "robot_arm",
+      "red_camera_mount",
+      "yellow_basket",
+      "yellow_object",
+      "pick_and_place",
+      "tabletop_layout"
+    ],
+    "arms_visible": {
+      "count": 2,
+      "mount_red": true
+    },
+    "objects": [
+      {
+        "id": "yellow_basket",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "镂空圆形塑料篮",
+        "bbox_1000": [
+          261,
+          260,
+          449,
+          502
+        ],
+        "size_est_cm": [
+          18,
+          18,
+          7
+        ],
+        "pos_xy_cm": [
+          -15,
+          6
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "yellow_held_object",
+        "role": "target",
+        "held": true,
+        "color_en": "yellow",
+        "shape_zh": "黄色不规则3D件",
+        "bbox_1000": [
+          536,
+          65,
+          632,
+          174
+        ],
+        "size_est_cm": [
+          10,
+          6,
+          5
+        ],
+        "pos_xy_cm": [
+          12,
+          22
+        ],
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "黄色物体放入黄色篮中"
+  },
+  "cluster_id": "C01",
+  "is_scene_representative": false
+}

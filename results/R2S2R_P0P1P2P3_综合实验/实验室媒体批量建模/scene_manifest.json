@@ -1,0 +1,5164 @@
+[
+  {
+    "scene_id": "C01_photo_124",
+    "cluster_id": "C01",
+    "rep_rank": 1,
+    "source_key": "photo_124",
+    "source_file": "微信图片_20261225012155_124_2.jpg",
+    "media_type": "photo",
+    "image_size": [
+      3840,
+      2160
+    ],
+    "scene_summary_zh": "绿垫桌面散放蓝盒水杯粘土及零件",
+    "vlm_scene_type": "tabletop_layout",
+    "effective_scene_type": "tabletop_layout",
+    "view_angle": {
+      "type": "top_down",
+      "pitch_deg": 75
+    },
+    "mapping_mode": "pixel_backprojection_topdown",
+    "xml": "scenes/C01_photo_124.xml",
+    "compare_image": "previews/compare_C01_photo_124.jpg",
+    "mapping_mode_note": "接近正俯拍(pitch>=70°)：沿用 model_new_media.py 的像素反投影 (cz=1.05m, fovy=31°) 将 bbox 中心投到桌面平面；topcam 相机即按原图正俯视参数重建",
+    "layout": {
+      "workspace_m": {
+        "camera_cz": 1.05,
+        "fovy_deg": 31.0,
+        "note": "global px -> table plane via top-down pinhole model"
+      },
+      "scale_applied": 1.0,
+      "nudged_pairs": 0,
+      "fallback_bbox_count": 0,
+      "note": "objects mapped by binary top-down pinhole back-projection (same as model_new_media.py); camera height 1.05m, fovy 31deg"
+    },
+    "objects": [
+      {
+        "name": "blue_bin",
+        "src_id": "blue_bin",
+        "role": "goal_container",
+        "held": false,
+        "color": "blue",
+        "shape_zh": "蓝色塑料收纳盒",
+        "kind": "hollow_box",
+        "sx": 0.2,
+        "sy": 0.13,
+        "sz": 0.06,
+        "bbox_1000": [
+          327,
+          588,
+          610,
+          922
+        ],
+        "size_est_cm_gemini": [
+          20,
+          13,
+          6
+        ],
+        "raw_pos_xy_cm": [
+          -3,
+          -16
+        ],
+        "raw_pos_confidence": "high",
+        "pos_source": "pixel_backprojection_topdown",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.0307,
+        "y": -0.14,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "light_blue_cup",
+        "src_id": "light_blue_cup",
+        "role": "goal_container",
+        "held": false,
+        "color": "lightblue",
+        "shape_zh": "浅蓝色塑料杯",
+        "kind": "cup",
+        "sx": 0.08,
+        "sy": 0.08,
+        "sz": 0.09,
+        "bbox_1000": [
+          753,
+          634,
+          906,
+          902
+        ],
+        "size_est_cm_gemini": [
+          8,
+          8,
+          9
+        ],
+        "raw_pos_xy_cm": [
+          24,
+          -18
+        ],
+        "raw_pos_confidence": "high",
+        "pos_source": "pixel_backprojection_topdown",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.3119,
+        "y": -0.1427,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "light_blue_slotted_bar",
+        "src_id": "light_blue_slotted_bar",
+        "role": "target",
+        "held": false,
+        "color": "lightblue",
+        "shape_zh": "带缺口浅蓝长条",
+        "kind": "box",
+        "sx": 0.14,
+        "sy": 0.04,
+        "sz": 0.02,
+        "bbox_1000": [
+          650,
+          480,
+          738,
+          868
+        ],
+        "size_est_cm_gemini": [
+          18,
+          4,
+          2
+        ],
+        "raw_pos_xy_cm": [
+          13,
+          -10
+        ],
+        "raw_pos_confidence": "high",
+        "pos_source": "pixel_backprojection_topdown",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.197,
+        "y": -0.0994,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "orange_foam_net",
+        "src_id": "orange_foam_net",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "orange",
+        "shape_zh": "橙色水果网套",
+        "kind": "ring_mesh",
+        "sx": 0.11,
+        "sy": 0.11,
+        "sz": 0.03,
+        "bbox_1000": [
+          792,
+          533,
+          932,
+          681
+        ],
+        "size_est_cm_gemini": [
+          11,
+          7,
+          3
+        ],
+        "raw_pos_xy_cm": [
+          26,
+          -6
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "pixel_backprojection_topdown",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.3641,
+        "y": -0.0605,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "yellow_clay_bag",
+        "src_id": "yellow_clay_bag",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "yellow",
+        "shape_zh": "袋装黄色轻粘土",
+        "kind": "bag",
+        "sx": 0.26,
+        "sy": 0.2,
+        "sz": 0.05,
+        "bbox_1000": [
+          399,
+          108,
+          811,
+          596
+        ],
+        "size_est_cm_gemini": [
+          26,
+          20,
+          5
+        ],
+        "raw_pos_xy_cm": [
+          2,
+          10
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "pixel_backprojection_topdown",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.1035,
+        "y": 0.0821,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "grey_cloth",
+        "src_id": "grey_cloth",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "grey",
+        "shape_zh": "折叠灰色布料",
+        "kind": "cloth",
+        "sx": 0.25,
+        "sy": 0.2,
+        "sz": 0.012,
+        "bbox_1000": [
+          220,
+          0,
+          718,
+          412
+        ],
+        "size_est_cm_gemini": [
+          25,
+          20,
+          3
+        ],
+        "raw_pos_xy_cm": [
+          -4,
+          24
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "pixel_backprojection_topdown",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.0317,
+        "y": 0.1693,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "black_bracket",
+        "src_id": "black_bracket",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "black",
+        "shape_zh": "黑色塑料支架",
+        "kind": "u_bracket",
+        "sx": 0.11,
+        "sy": 0.06,
+        "sz": 0.04,
+        "bbox_1000": [
+          890,
+          598,
+          1000,
+          779
+        ],
+        "size_est_cm_gemini": [
+          12,
+          6,
+          4
+        ],
+        "raw_pos_xy_cm": [
+          35,
+          -12
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "pixel_backprojection_topdown",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.4432,
+        "y": -0.1056,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "red_part",
+        "src_id": "red_part",
+        "role": "target",
+        "held": false,
+        "color": "red",
+        "shape_zh": "红色塑料件一角",
+        "kind": "box",
+        "sx": 0.06,
+        "sy": 0.06,
+        "sz": 0.04,
+        "bbox_1000": [
+          858,
+          922,
+          954,
+          1000
+        ],
+        "size_est_cm_gemini": [
+          6,
+          6,
+          4
+        ],
+        "raw_pos_xy_cm": [
+          30,
+          -28
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "pixel_backprojection_topdown",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.4043,
+        "y": -0.2583,
+        "z_bottom": 0.0
+      }
+    ],
+    "xml_load_ok": true,
+    "nbody": 27,
+    "ngeom": 84,
+    "render_stats": {
+      "render_mean_rgb": [
+        90.5,
+        144.9,
+        124.5
+      ],
+      "render_std_rgb": [
+        85.9,
+        58.3,
+        60.3
+      ]
+    }
+  },
+  {
+    "scene_id": "C01_photo_092",
+    "cluster_id": "C01",
+    "rep_rank": 2,
+    "source_key": "photo_092",
+    "source_file": "微信图片_20261225012155_92_2.jpg",
+    "media_type": "photo",
+    "image_size": [
+      3840,
+      2160
+    ],
+    "scene_summary_zh": "绿垫桌面散放蓝盒杯子积木与零件",
+    "vlm_scene_type": "tabletop_layout",
+    "effective_scene_type": "tabletop_layout",
+    "view_angle": {
+      "type": "oblique",
+      "pitch_deg": 70
+    },
+    "mapping_mode": "vlm_spatial_layout_approx",
+    "xml": "scenes/C01_photo_092.xml",
+    "compare_image": "previews/compare_C01_photo_092.jpg",
+    "viewcam": {
+      "pitch_deg_used": 70.0,
+      "distance_m": 1.05,
+      "yaw_deg_assumed": 0.0,
+      "target": [
+        0.0,
+        0.0,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        -0.3591,
+        1.0167
+      ],
+      "note": "按 VLM 估计的俯仰角绕桌子正面(假设 yaw=0)摆放的近似斜视相机；原图真实偏航角未估计"
+    },
+    "mapping_mode_note": "斜视/手持/近似俯拍：采用 VLM 空间布局近似 (pos_xy_cm 归一化到 0.72x0.52m 子工作区，缺失时用 bbox 中心映射)，物体尺寸用 VLM size_est_cm 并按类别截断",
+    "layout": {
+      "workspace_m": {
+        "width": 0.72,
+        "depth": 0.52,
+        "half_x": 0.36,
+        "half_y": 0.26,
+        "note": "object positions estimated by Gemini as pos_xy_cm relative to mat center, uniformly rescaled to fit 0.72 x 0.52 m inner workspace; missing pos falls back to bbox-center mapping"
+      },
+      "scale_applied": 1.0,
+      "nudged_pairs": 0,
+      "fallback_bbox_count": 0
+    },
+    "objects": [
+      {
+        "name": "blue_parts_bin",
+        "src_id": "blue_parts_bin",
+        "role": "goal_container",
+        "held": false,
+        "color": "blue",
+        "shape_zh": "蓝色塑料收纳盒",
+        "kind": "hollow_box",
+        "sx": 0.22,
+        "sy": 0.15,
+        "sz": 0.1,
+        "bbox_1000": [
+          329,
+          102,
+          596,
+          405
+        ],
+        "size_est_cm_gemini": [
+          22,
+          15,
+          10
+        ],
+        "raw_pos_xy_cm": [
+          -15,
+          18
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.15,
+        "y": 0.18,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "light_blue_cup",
+        "src_id": "light_blue_cup",
+        "role": "goal_container",
+        "held": false,
+        "color": "lightblue",
+        "shape_zh": "浅蓝塑料圆杯",
+        "kind": "cup",
+        "sx": 0.08,
+        "sy": 0.08,
+        "sz": 0.09,
+        "bbox_1000": [
+          726,
+          200,
+          865,
+          472
+        ],
+        "size_est_cm_gemini": [
+          8,
+          8,
+          9
+        ],
+        "raw_pos_xy_cm": [
+          18,
+          12
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.18,
+        "y": 0.12,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "blue_block",
+        "src_id": "blue_block",
+        "role": "target",
+        "held": false,
+        "color": "blue",
+        "shape_zh": "蓝色四凸点积木",
+        "kind": "box",
+        "sx": 0.13,
+        "sy": 0.04,
+        "sz": 0.03,
+        "bbox_1000": [
+          555,
+          417,
+          680,
+          813
+        ],
+        "size_est_cm_gemini": [
+          13,
+          4,
+          3
+        ],
+        "raw_pos_xy_cm": [
+          0,
+          -12
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0,
+        "y": -0.12,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "yellow_clay_disc",
+        "src_id": "yellow_clay_disc",
+        "role": "target",
+        "held": false,
+        "color": "yellow",
+        "shape_zh": "黄色橡皮泥圆盘",
+        "kind": "cylinder",
+        "sx": 0.06,
+        "sy": 0.06,
+        "sz": 0.02,
+        "bbox_1000": [
+          463,
+          646,
+          557,
+          807
+        ],
+        "size_est_cm_gemini": [
+          6,
+          6,
+          2
+        ],
+        "raw_pos_xy_cm": [
+          -10,
+          -18
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.1,
+        "y": -0.18,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "red_3d_part",
+        "src_id": "red_3d_part",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "red",
+        "shape_zh": "红色3D打印件",
+        "kind": "box",
+        "sx": 0.1,
+        "sy": 0.06,
+        "sz": 0.05,
+        "bbox_1000": [
+          812,
+          443,
+          909,
+          703
+        ],
+        "size_est_cm_gemini": [
+          10,
+          6,
+          5
+        ],
+        "raw_pos_xy_cm": [
+          24,
+          -8
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.24,
+        "y": -0.08,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "light_blue_strip",
+        "src_id": "light_blue_strip",
+        "role": "tool",
+        "held": false,
+        "color": "lightblue",
+        "shape_zh": "浅蓝开槽长条",
+        "kind": "box",
+        "sx": 0.14,
+        "sy": 0.04,
+        "sz": 0.015,
+        "bbox_1000": [
+          634,
+          104,
+          722,
+          443
+        ],
+        "size_est_cm_gemini": [
+          18,
+          4,
+          1
+        ],
+        "raw_pos_xy_cm": [
+          6,
+          18
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.06,
+        "y": 0.18,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "black_screw",
+        "src_id": "black_screw",
+        "role": "tool",
+        "held": false,
+        "color": "black",
+        "shape_zh": "黑色长螺丝",
+        "kind": "screw",
+        "sx": 0.06,
+        "sy": 0.008,
+        "sz": 0.008,
+        "bbox_1000": [
+          652,
+          626,
+          717,
+          732
+        ],
+        "size_est_cm_gemini": [
+          6,
+          1,
+          1
+        ],
+        "raw_pos_xy_cm": [
+          7,
+          -16
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.07,
+        "y": -0.16,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "orange_mesh_ring",
+        "src_id": "orange_mesh_ring",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "orange",
+        "shape_zh": "橙色网状圆环",
+        "kind": "ring_mesh",
+        "sx": 0.08,
+        "sy": 0.08,
+        "sz": 0.03,
+        "bbox_1000": [
+          776,
+          138,
+          904,
+          249
+        ],
+        "size_est_cm_gemini": [
+          8,
+          6,
+          3
+        ],
+        "raw_pos_xy_cm": [
+          22,
+          26
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.22,
+        "y": 0.26,
+        "z_bottom": 0.0
+      }
+    ],
+    "xml_load_ok": true,
+    "nbody": 27,
+    "ngeom": 81,
+    "render_stats": {
+      "render_mean_rgb": [
+        70.1,
+        133.8,
+        134.0
+      ],
+      "render_std_rgb": [
+        70.7,
+        48.6,
+        51.2
+      ]
+    }
+  },
+  {
+    "scene_id": "C02_photo_165",
+    "cluster_id": "C02",
+    "rep_rank": 1,
+    "source_key": "photo_165",
+    "source_file": "微信图片_20261225012155_165_2.jpg",
+    "media_type": "photo",
+    "image_size": [
+      3840,
+      2160
+    ],
+    "scene_summary_zh": "多台PiPER机械臂与工位全景",
+    "vlm_scene_type": "lab_panorama",
+    "effective_scene_type": "lab_panorama",
+    "view_angle": {
+      "type": "panorama",
+      "pitch_deg": 20
+    },
+    "mapping_mode": "custom_lab_panorama_layout_vlm_approx",
+    "xml": "scenes/C02_photo_165.xml",
+    "compare_image": "previews/compare_C02_photo_165.jpg",
+    "mapping_mode_note": "实验室工位全景为定制三维布局：左侧绿垫桌(白桌腿)+右侧木桌+4台 PiPER 机械臂(2+2)+显示器+键盘+立杆相机；物体位置由 VLM pos_xy_cm 归一化映射至左侧绿垫桌面 0.48x0.28m 区域",
+    "layout": {
+      "green_table_center": [
+        -0.5,
+        0.0,
+        0.76
+      ],
+      "wood_desk_center": [
+        0.45,
+        0.0,
+        0.76
+      ],
+      "arms": "4 PiPER (green table A1/A2, wood desk A3/A4)",
+      "objects_region_m": [
+        0.48,
+        0.28
+      ]
+    },
+    "objects": [
+      {
+        "name": "clear_plastic_bag",
+        "src_id": "clear_plastic_bag",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "clear",
+        "shape_zh": "透明小塑料袋",
+        "kind": "bag",
+        "sx": 0.12,
+        "sy": 0.08,
+        "sz": 0.012,
+        "bbox_1000": [
+          254,
+          447,
+          320,
+          502
+        ],
+        "size_est_cm_gemini": [
+          12,
+          8,
+          1
+        ],
+        "raw_pos_xy_cm": [
+          -15,
+          15
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)->pano_region",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.572,
+        "y": 0.0582,
+        "z_bottom": 0.765,
+        "layout_region": "green_mat_left_table"
+      },
+      {
+        "name": "white_sensor_box",
+        "src_id": "white_sensor_box",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "white",
+        "shape_zh": "白色扁方盒",
+        "kind": "hollow_box",
+        "sx": 0.1,
+        "sy": 0.08,
+        "sz": 0.03,
+        "bbox_1000": [
+          0,
+          567,
+          44,
+          637
+        ],
+        "size_est_cm_gemini": [
+          10,
+          8,
+          3
+        ],
+        "raw_pos_xy_cm": [
+          -50,
+          -10
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)->pano_region",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.74,
+        "y": -0.0388,
+        "z_bottom": 0.765,
+        "layout_region": "green_mat_left_table"
+      }
+    ],
+    "xml_load_ok": true,
+    "nbody": 39,
+    "ngeom": 82,
+    "render_stats": {
+      "render_mean_rgb": [
+        138.5,
+        143.5,
+        137.6
+      ],
+      "render_std_rgb": [
+        61.7,
+        51.0,
+        51.8
+      ]
+    }
+  },
+  {
+    "scene_id": "C02_photo_158",
+    "cluster_id": "C02",
+    "rep_rank": 2,
+    "source_key": "photo_158",
+    "source_file": "微信图片_20261225012155_158_2.jpg",
+    "media_type": "photo",
+    "image_size": [
+      3840,
+      2160
+    ],
+    "scene_summary_zh": "双臂实验工位抓黄物放入黄篮",
+    "vlm_scene_type": "lab_panorama",
+    "effective_scene_type": "lab_panorama",
+    "view_angle": {
+      "type": "panorama",
+      "pitch_deg": 40
+    },
+    "mapping_mode": "custom_lab_panorama_layout_vlm_approx",
+    "xml": "scenes/C02_photo_158.xml",
+    "compare_image": "previews/compare_C02_photo_158.jpg",
+    "mapping_mode_note": "实验室工位全景为定制三维布局：左侧绿垫桌(白桌腿)+右侧木桌+4台 PiPER 机械臂(2+2)+显示器+键盘+立杆相机；物体位置由 VLM pos_xy_cm 归一化映射至左侧绿垫桌面 0.48x0.28m 区域",
+    "layout": {
+      "green_table_center": [
+        -0.5,
+        0.0,
+        0.76
+      ],
+      "wood_desk_center": [
+        0.45,
+        0.0,
+        0.76
+      ],
+      "arms": "4 PiPER (green table A1/A2, wood desk A3/A4)",
+      "objects_region_m": [
+        0.48,
+        0.28
+      ]
+    },
+    "objects": [
+      {
+        "name": "yellow_object",
+        "src_id": "yellow_object",
+        "role": "target",
+        "held": false,
+        "color": "yellow",
+        "shape_zh": "黄色软质小物体",
+        "kind": "ellipsoid",
+        "sx": 0.08,
+        "sy": 0.07,
+        "sz": 0.04,
+        "bbox_1000": [
+          329,
+          683,
+          371,
+          745
+        ],
+        "size_est_cm_gemini": [
+          8,
+          7,
+          4
+        ],
+        "raw_pos_xy_cm": [
+          -18,
+          -5
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "held_placed_on_mat",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.48,
+        "y": -0.077,
+        "z_bottom": 0.765,
+        "layout_region": "green_mat_left_table"
+      },
+      {
+        "name": "yellow_basket",
+        "src_id": "yellow_basket",
+        "role": "goal_container",
+        "held": false,
+        "color": "yellow",
+        "shape_zh": "黄色镂空塑料篮",
+        "kind": "round_container",
+        "sx": 0.13,
+        "sy": 0.13,
+        "sz": 0.06,
+        "bbox_1000": [
+          291,
+          813,
+          383,
+          948
+        ],
+        "size_est_cm_gemini": [
+          16,
+          13,
+          6
+        ],
+        "raw_pos_xy_cm": [
+          -18,
+          -32
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)->pano_region",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.5975,
+        "y": -0.14,
+        "z_bottom": 0.765,
+        "layout_region": "green_mat_left_table"
+      }
+    ],
+    "xml_load_ok": true,
+    "nbody": 39,
+    "ngeom": 94,
+    "render_stats": {
+      "render_mean_rgb": [
+        138.7,
+        143.5,
+        137.2
+      ],
+      "render_std_rgb": [
+        61.8,
+        51.0,
+        52.2
+      ]
+    }
+  },
+  {
+    "scene_id": "C03_photo_087",
+    "cluster_id": "C03",
+    "rep_rank": 1,
+    "source_key": "photo_087",
+    "source_file": "微信图片_20261225012155_87_2.jpg",
+    "media_type": "photo",
+    "image_size": [
+      3840,
+      2160
+    ],
+    "scene_summary_zh": "手持倒扣黄色编织篮与机械臂夹面包",
+    "vlm_scene_type": "handheld_closeup",
+    "effective_scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 45
+    },
+    "mapping_mode": "vlm_spatial_layout_approx",
+    "xml": "scenes/C03_photo_087.xml",
+    "compare_image": "previews/compare_C03_photo_087.jpg",
+    "viewcam": {
+      "pitch_deg_used": 45.0,
+      "distance_m": 0.95,
+      "yaw_deg_assumed": 0.0,
+      "target": [
+        0.0,
+        -0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        -0.6718,
+        0.7318
+      ],
+      "note": "按 VLM 估计的俯仰角绕桌子正面(假设 yaw=0)摆放的近似斜视相机；原图真实偏航角未估计"
+    },
+    "mapping_mode_note": "斜视/手持/近似俯拍：采用 VLM 空间布局近似 (pos_xy_cm 归一化到 0.72x0.52m 子工作区，缺失时用 bbox 中心映射)，物体尺寸用 VLM size_est_cm 并按类别截断",
+    "layout": {
+      "workspace_m": {
+        "width": 0.72,
+        "depth": 0.52,
+        "half_x": 0.36,
+        "half_y": 0.26,
+        "note": "object positions estimated by Gemini as pos_xy_cm relative to mat center, uniformly rescaled to fit 0.72 x 0.52 m inner workspace; missing pos falls back to bbox-center mapping"
+      },
+      "scale_applied": 1.0,
+      "nudged_pairs": 0,
+      "fallback_bbox_count": 0
+    },
+    "objects": [
+      {
+        "name": "yellow_woven_basket",
+        "src_id": "yellow_woven_basket",
+        "role": "held_object",
+        "held": true,
+        "color": "yellow",
+        "shape_zh": "黄色编织篮",
+        "kind": "round_container",
+        "sx": 0.2,
+        "sy": 0.2,
+        "sz": 0.08,
+        "bbox_1000": [
+          286,
+          312,
+          695,
+          911
+        ],
+        "size_est_cm_gemini": [
+          20,
+          20,
+          8
+        ],
+        "raw_pos_xy_cm": null,
+        "raw_pos_confidence": "low",
+        "pos_source": "held_floating_foreground",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0,
+        "y": -0.215,
+        "z_bottom": 0.1
+      },
+      {
+        "name": "yellow_bread",
+        "src_id": "yellow_bread",
+        "role": "target",
+        "held": true,
+        "color": "yellow",
+        "shape_zh": "黄色面包块",
+        "kind": "ellipsoid",
+        "sx": 0.08,
+        "sy": 0.05,
+        "sz": 0.04,
+        "bbox_1000": [
+          682,
+          231,
+          826,
+          401
+        ],
+        "size_est_cm_gemini": [
+          8,
+          5,
+          4
+        ],
+        "raw_pos_xy_cm": [
+          22,
+          12
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "held_floating_foreground",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.14,
+        "y": -0.215,
+        "z_bottom": 0.1
+      }
+    ],
+    "xml_load_ok": true,
+    "nbody": 21,
+    "ngeom": 56,
+    "render_stats": {
+      "render_mean_rgb": [
+        76.0,
+        139.7,
+        122.5
+      ],
+      "render_std_rgb": [
+        76.5,
+        50.3,
+        47.0
+      ]
+    }
+  },
+  {
+    "scene_id": "C03_photo_104",
+    "cluster_id": "C03",
+    "rep_rank": 2,
+    "source_key": "photo_104",
+    "source_file": "微信图片_20261225012155_104_2.jpg",
+    "media_type": "photo",
+    "image_size": [
+      3840,
+      2160
+    ],
+    "scene_summary_zh": "手持黄色软泥特写，绿垫桌面有杯子和积木",
+    "vlm_scene_type": "handheld_closeup",
+    "effective_scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 68
+    },
+    "mapping_mode": "vlm_spatial_layout_approx",
+    "xml": "scenes/C03_photo_104.xml",
+    "compare_image": "previews/compare_C03_photo_104.jpg",
+    "viewcam": {
+      "pitch_deg_used": 68.0,
+      "distance_m": 0.95,
+      "yaw_deg_assumed": 0.0,
+      "target": [
+        0.0,
+        -0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        -0.3559,
+        0.9408
+      ],
+      "note": "按 VLM 估计的俯仰角绕桌子正面(假设 yaw=0)摆放的近似斜视相机；原图真实偏航角未估计"
+    },
+    "mapping_mode_note": "斜视/手持/近似俯拍：采用 VLM 空间布局近似 (pos_xy_cm 归一化到 0.72x0.52m 子工作区，缺失时用 bbox 中心映射)，物体尺寸用 VLM size_est_cm 并按类别截断",
+    "layout": {
+      "workspace_m": {
+        "width": 0.72,
+        "depth": 0.52,
+        "half_x": 0.36,
+        "half_y": 0.26,
+        "note": "object positions estimated by Gemini as pos_xy_cm relative to mat center, uniformly rescaled to fit 0.72 x 0.52 m inner workspace; missing pos falls back to bbox-center mapping"
+      },
+      "scale_applied": 1.0,
+      "nudged_pairs": 2,
+      "fallback_bbox_count": 0
+    },
+    "objects": [
+      {
+        "name": "yellow_clay_piece",
+        "src_id": "yellow_clay_piece",
+        "role": "held_object",
+        "held": true,
+        "color": "yellow",
+        "shape_zh": "不规则软泥块",
+        "kind": "ellipsoid",
+        "sx": 0.07,
+        "sy": 0.04,
+        "sz": 0.04,
+        "bbox_1000": [
+          445,
+          478,
+          546,
+          632
+        ],
+        "size_est_cm_gemini": [
+          7,
+          4,
+          4
+        ],
+        "raw_pos_xy_cm": null,
+        "raw_pos_confidence": "low",
+        "pos_source": "held_floating_foreground",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0,
+        "y": -0.215,
+        "z_bottom": 0.1
+      },
+      {
+        "name": "light_blue_cup",
+        "src_id": "light_blue_cup",
+        "role": "goal_container",
+        "held": false,
+        "color": "lightblue",
+        "shape_zh": "圆筒塑料杯",
+        "kind": "cup",
+        "sx": 0.08,
+        "sy": 0.08,
+        "sz": 0.1,
+        "bbox_1000": [
+          125,
+          293,
+          281,
+          561
+        ],
+        "size_est_cm_gemini": [
+          8,
+          8,
+          10
+        ],
+        "raw_pos_xy_cm": [
+          -26,
+          4
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": true,
+        "x": -0.2555,
+        "y": 0.04,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "red_bracket",
+        "src_id": "red_bracket",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "red",
+        "shape_zh": "红色支架件",
+        "kind": "u_bracket",
+        "sx": 0.1,
+        "sy": 0.06,
+        "sz": 0.05,
+        "bbox_1000": [
+          289,
+          478,
+          373,
+          744
+        ],
+        "size_est_cm_gemini": [
+          10,
+          6,
+          5
+        ],
+        "raw_pos_xy_cm": [
+          -16,
+          -10
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.16,
+        "y": -0.1,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "black_bracket",
+        "src_id": "black_bracket",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "black",
+        "shape_zh": "黑色支架件",
+        "kind": "u_bracket",
+        "sx": 0.1,
+        "sy": 0.07,
+        "sz": 0.05,
+        "bbox_1000": [
+          250,
+          174,
+          382,
+          414
+        ],
+        "size_est_cm_gemini": [
+          10,
+          7,
+          5
+        ],
+        "raw_pos_xy_cm": [
+          -16,
+          12
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": true,
+        "x": -0.1565,
+        "y": 0.1177,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "orange_mesh_ring",
+        "src_id": "orange_mesh_ring",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "orange",
+        "shape_zh": "橙色网格环",
+        "kind": "ring_mesh",
+        "sx": 0.1,
+        "sy": 0.1,
+        "sz": 0.02,
+        "bbox_1000": [
+          178,
+          181,
+          301,
+          316
+        ],
+        "size_est_cm_gemini": [
+          10,
+          7,
+          2
+        ],
+        "raw_pos_xy_cm": [
+          -22,
+          16
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": true,
+        "x": -0.2235,
+        "y": 0.1623,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "white_bar_part",
+        "src_id": "white_bar_part",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "white",
+        "shape_zh": "白色开槽长条",
+        "kind": "box",
+        "sx": 0.14,
+        "sy": 0.04,
+        "sz": 0.03,
+        "bbox_1000": [
+          98,
+          244,
+          154,
+          615
+        ],
+        "size_est_cm_gemini": [
+          15,
+          4,
+          3
+        ],
+        "raw_pos_xy_cm": [
+          -33,
+          4
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": true,
+        "x": -0.3345,
+        "y": 0.04,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "blue_block_bar",
+        "src_id": "blue_block_bar",
+        "role": "target",
+        "held": false,
+        "color": "blue",
+        "shape_zh": "四粒蓝色积木",
+        "kind": "box",
+        "sx": 0.14,
+        "sy": 0.05,
+        "sz": 0.05,
+        "bbox_1000": [
+          41,
+          612,
+          161,
+          1000
+        ],
+        "size_est_cm_gemini": [
+          16,
+          5,
+          5
+        ],
+        "raw_pos_xy_cm": [
+          -34,
+          -22
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.34,
+        "y": -0.22,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "black_screw",
+        "src_id": "black_screw",
+        "role": "tool",
+        "held": false,
+        "color": "black",
+        "shape_zh": "黑色内六角螺钉",
+        "kind": "screw",
+        "sx": 0.06,
+        "sy": 0.008,
+        "sz": 0.008,
+        "bbox_1000": [
+          169,
+          726,
+          207,
+          860
+        ],
+        "size_est_cm_gemini": [
+          6,
+          1,
+          1
+        ],
+        "raw_pos_xy_cm": [
+          -26,
+          -20
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.26,
+        "y": -0.2,
+        "z_bottom": 0.0
+      }
+    ],
+    "xml_load_ok": true,
+    "nbody": 27,
+    "ngeom": 83,
+    "render_stats": {
+      "render_mean_rgb": [
+        70.4,
+        133.7,
+        128.4
+      ],
+      "render_std_rgb": [
+        70.6,
+        47.7,
+        48.6
+      ]
+    }
+  },
+  {
+    "scene_id": "C04_photo_117",
+    "cluster_id": "C04",
+    "rep_rank": 1,
+    "source_key": "photo_117",
+    "source_file": "微信图片_20261225012155_117_2.jpg",
+    "media_type": "photo",
+    "image_size": [
+      3840,
+      2160
+    ],
+    "scene_summary_zh": "手持蓝色积木俯拍绿垫桌面多物",
+    "vlm_scene_type": "handheld_closeup",
+    "effective_scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 55
+    },
+    "mapping_mode": "vlm_spatial_layout_approx",
+    "xml": "scenes/C04_photo_117.xml",
+    "compare_image": "previews/compare_C04_photo_117.jpg",
+    "viewcam": {
+      "pitch_deg_used": 55.0,
+      "distance_m": 0.95,
+      "yaw_deg_assumed": 0.0,
+      "target": [
+        0.0,
+        -0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        -0.5449,
+        0.8382
+      ],
+      "note": "按 VLM 估计的俯仰角绕桌子正面(假设 yaw=0)摆放的近似斜视相机；原图真实偏航角未估计"
+    },
+    "mapping_mode_note": "斜视/手持/近似俯拍：采用 VLM 空间布局近似 (pos_xy_cm 归一化到 0.72x0.52m 子工作区，缺失时用 bbox 中心映射)，物体尺寸用 VLM size_est_cm 并按类别截断",
+    "layout": {
+      "workspace_m": {
+        "width": 0.72,
+        "depth": 0.52,
+        "half_x": 0.36,
+        "half_y": 0.26,
+        "note": "object positions estimated by Gemini as pos_xy_cm relative to mat center, uniformly rescaled to fit 0.72 x 0.52 m inner workspace; missing pos falls back to bbox-center mapping"
+      },
+      "scale_applied": 1.0,
+      "nudged_pairs": 0,
+      "fallback_bbox_count": 0
+    },
+    "objects": [
+      {
+        "name": "blue_block",
+        "src_id": "blue_block",
+        "role": "held_object",
+        "held": true,
+        "color": "blue",
+        "shape_zh": "四凸点大号积木块",
+        "kind": "box",
+        "sx": 0.13,
+        "sy": 0.06,
+        "sz": 0.05,
+        "bbox_1000": [
+          348,
+          438,
+          556,
+          887
+        ],
+        "size_est_cm_gemini": [
+          13,
+          6,
+          5
+        ],
+        "raw_pos_xy_cm": null,
+        "raw_pos_confidence": "low",
+        "pos_source": "held_floating_foreground",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0,
+        "y": -0.215,
+        "z_bottom": 0.1
+      },
+      {
+        "name": "blue_box",
+        "src_id": "blue_box",
+        "role": "goal_container",
+        "held": false,
+        "color": "blue",
+        "shape_zh": "蓝色塑料收纳盒",
+        "kind": "hollow_box",
+        "sx": 0.16,
+        "sy": 0.12,
+        "sz": 0.08,
+        "bbox_1000": [
+          295,
+          412,
+          500,
+          625
+        ],
+        "size_est_cm_gemini": [
+          16,
+          12,
+          8
+        ],
+        "raw_pos_xy_cm": [
+          -15,
+          -2
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.15,
+        "y": -0.02,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "light_blue_cup",
+        "src_id": "light_blue_cup",
+        "role": "goal_container",
+        "held": false,
+        "color": "white",
+        "shape_zh": "浅蓝白塑料杯",
+        "kind": "cup",
+        "sx": 0.07,
+        "sy": 0.07,
+        "sz": 0.09,
+        "bbox_1000": [
+          585,
+          458,
+          680,
+          665
+        ],
+        "size_est_cm_gemini": [
+          7,
+          7,
+          9
+        ],
+        "raw_pos_xy_cm": [
+          8,
+          -5
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.08,
+        "y": -0.05,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "red_bracket",
+        "src_id": "red_bracket",
+        "role": "target",
+        "held": false,
+        "color": "red",
+        "shape_zh": "红色L形打印件",
+        "kind": "u_bracket",
+        "sx": 0.06,
+        "sy": 0.05,
+        "sz": 0.06,
+        "bbox_1000": [
+          662,
+          612,
+          727,
+          805
+        ],
+        "size_est_cm_gemini": [
+          6,
+          5,
+          6
+        ],
+        "raw_pos_xy_cm": [
+          13,
+          -18
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.13,
+        "y": -0.18,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "black_bracket",
+        "src_id": "black_bracket",
+        "role": "target",
+        "held": false,
+        "color": "black",
+        "shape_zh": "黑色支架打印件",
+        "kind": "u_bracket",
+        "sx": 0.07,
+        "sy": 0.06,
+        "sz": 0.06,
+        "bbox_1000": [
+          675,
+          436,
+          762,
+          598
+        ],
+        "size_est_cm_gemini": [
+          7,
+          6,
+          6
+        ],
+        "raw_pos_xy_cm": [
+          15,
+          -2
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.15,
+        "y": -0.02,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "white_hook_bar",
+        "src_id": "white_hook_bar",
+        "role": "target",
+        "held": false,
+        "color": "lightblue",
+        "shape_zh": "浅白带槽长条",
+        "kind": "box",
+        "sx": 0.14,
+        "sy": 0.03,
+        "sz": 0.02,
+        "bbox_1000": [
+          530,
+          418,
+          592,
+          654
+        ],
+        "size_est_cm_gemini": [
+          14,
+          3,
+          2
+        ],
+        "raw_pos_xy_cm": [
+          1,
+          -4
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.01,
+        "y": -0.04,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "orange_rope_ring",
+        "src_id": "orange_rope_ring",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "orange",
+        "shape_zh": "橙色编织圆环",
+        "kind": "ring_mesh",
+        "sx": 0.06,
+        "sy": 0.06,
+        "sz": 0.012,
+        "bbox_1000": [
+          629,
+          418,
+          713,
+          485
+        ],
+        "size_est_cm_gemini": [
+          6,
+          6,
+          1
+        ],
+        "raw_pos_xy_cm": [
+          11,
+          3
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.11,
+        "y": 0.03,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "black_bolt",
+        "src_id": "black_bolt",
+        "role": "tool",
+        "held": false,
+        "color": "black",
+        "shape_zh": "黑色内六角螺栓",
+        "kind": "screw",
+        "sx": 0.06,
+        "sy": 0.008,
+        "sz": 0.008,
+        "bbox_1000": [
+          561,
+          743,
+          579,
+          842
+        ],
+        "size_est_cm_gemini": [
+          5,
+          1,
+          1
+        ],
+        "raw_pos_xy_cm": [
+          2,
+          -22
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.02,
+        "y": -0.22,
+        "z_bottom": 0.0
+      }
+    ],
+    "xml_load_ok": true,
+    "nbody": 27,
+    "ngeom": 87,
+    "render_stats": {
+      "render_mean_rgb": [
+        67.0,
+        133.0,
+        133.1
+      ],
+      "render_std_rgb": [
+        68.1,
+        46.7,
+        51.9
+      ]
+    }
+  },
+  {
+    "scene_id": "C04_photo_095",
+    "cluster_id": "C04",
+    "rep_rank": 2,
+    "source_key": "photo_095",
+    "source_file": "微信图片_20261225012155_95_2.jpg",
+    "media_type": "photo",
+    "image_size": [
+      3840,
+      2160
+    ],
+    "scene_summary_zh": "手持黑色长螺栓展示，背景绿垫桌面有积木与杯子",
+    "vlm_scene_type": "handheld_closeup",
+    "effective_scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 35
+    },
+    "mapping_mode": "vlm_spatial_layout_approx",
+    "xml": "scenes/C04_photo_095.xml",
+    "compare_image": "previews/compare_C04_photo_095.jpg",
+    "viewcam": {
+      "pitch_deg_used": 35.0,
+      "distance_m": 0.95,
+      "yaw_deg_assumed": 0.0,
+      "target": [
+        0.0,
+        -0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        -0.7782,
+        0.6049
+      ],
+      "note": "按 VLM 估计的俯仰角绕桌子正面(假设 yaw=0)摆放的近似斜视相机；原图真实偏航角未估计"
+    },
+    "mapping_mode_note": "斜视/手持/近似俯拍：采用 VLM 空间布局近似 (pos_xy_cm 归一化到 0.72x0.52m 子工作区，缺失时用 bbox 中心映射)，物体尺寸用 VLM size_est_cm 并按类别截断",
+    "layout": {
+      "workspace_m": {
+        "width": 0.72,
+        "depth": 0.52,
+        "half_x": 0.36,
+        "half_y": 0.26,
+        "note": "object positions estimated by Gemini as pos_xy_cm relative to mat center, uniformly rescaled to fit 0.72 x 0.52 m inner workspace; missing pos falls back to bbox-center mapping"
+      },
+      "scale_applied": 1.0,
+      "nudged_pairs": 1,
+      "fallback_bbox_count": 0
+    },
+    "objects": [
+      {
+        "name": "black_bolt",
+        "src_id": "black_bolt",
+        "role": "held_object",
+        "held": true,
+        "color": "black",
+        "shape_zh": "黑色长螺纹螺栓",
+        "kind": "screw",
+        "sx": 0.06,
+        "sy": 0.008,
+        "sz": 0.008,
+        "bbox_1000": [
+          396,
+          324,
+          480,
+          556
+        ],
+        "size_est_cm_gemini": [
+          6,
+          1,
+          1
+        ],
+        "raw_pos_xy_cm": null,
+        "raw_pos_confidence": "low",
+        "pos_source": "held_floating_foreground",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0,
+        "y": -0.215,
+        "z_bottom": 0.1
+      },
+      {
+        "name": "white_cup",
+        "src_id": "white_cup",
+        "role": "goal_container",
+        "held": false,
+        "color": "white",
+        "shape_zh": "浅蓝白色塑料杯",
+        "kind": "cup",
+        "sx": 0.07,
+        "sy": 0.07,
+        "sz": 0.09,
+        "bbox_1000": [
+          658,
+          508,
+          756,
+          711
+        ],
+        "size_est_cm_gemini": [
+          7,
+          7,
+          9
+        ],
+        "raw_pos_xy_cm": [
+          15,
+          -5
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": true,
+        "x": 0.1519,
+        "y": -0.051,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "blue_block",
+        "src_id": "blue_block",
+        "role": "target",
+        "held": false,
+        "color": "blue",
+        "shape_zh": "蓝色四孔长条积木",
+        "kind": "box",
+        "sx": 0.13,
+        "sy": 0.03,
+        "sz": 0.04,
+        "bbox_1000": [
+          560,
+          665,
+          647,
+          968
+        ],
+        "size_est_cm_gemini": [
+          13,
+          3,
+          4
+        ],
+        "raw_pos_xy_cm": [
+          4,
+          -22
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.04,
+        "y": -0.22,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "red_bracket",
+        "src_id": "red_bracket",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "red",
+        "shape_zh": "红色L形小支架",
+        "kind": "u_bracket",
+        "sx": 0.06,
+        "sy": 0.05,
+        "sz": 0.05,
+        "bbox_1000": [
+          746,
+          645,
+          811,
+          840
+        ],
+        "size_est_cm_gemini": [
+          6,
+          5,
+          5
+        ],
+        "raw_pos_xy_cm": [
+          22,
+          -16
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.22,
+        "y": -0.16,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "yellow_disc",
+        "src_id": "yellow_disc",
+        "role": "target",
+        "held": false,
+        "color": "yellow",
+        "shape_zh": "黄色圆形小托盘",
+        "kind": "cylinder",
+        "sx": 0.05,
+        "sy": 0.05,
+        "sz": 0.02,
+        "bbox_1000": [
+          494,
+          845,
+          565,
+          972
+        ],
+        "size_est_cm_gemini": [
+          5,
+          5,
+          2
+        ],
+        "raw_pos_xy_cm": [
+          -5,
+          -26
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.05,
+        "y": -0.26,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "white_bar_tool",
+        "src_id": "white_bar_tool",
+        "role": "tool",
+        "held": false,
+        "color": "white",
+        "shape_zh": "浅色带槽扁长条",
+        "kind": "box",
+        "sx": 0.13,
+        "sy": 0.03,
+        "sz": 0.015,
+        "bbox_1000": [
+          613,
+          477,
+          671,
+          704
+        ],
+        "size_est_cm_gemini": [
+          13,
+          3,
+          1
+        ],
+        "raw_pos_xy_cm": [
+          9,
+          -2
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": true,
+        "x": 0.0881,
+        "y": -0.019,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "blue_container",
+        "src_id": "blue_container",
+        "role": "goal_container",
+        "held": false,
+        "color": "blue",
+        "shape_zh": "蓝色开放小方盒",
+        "kind": "hollow_box",
+        "sx": 0.14,
+        "sy": 0.1,
+        "sz": 0.06,
+        "bbox_1000": [
+          448,
+          498,
+          582,
+          762
+        ],
+        "size_est_cm_gemini": [
+          14,
+          10,
+          6
+        ],
+        "raw_pos_xy_cm": [
+          -2,
+          -8
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.02,
+        "y": -0.08,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "black_bracket",
+        "src_id": "black_bracket",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "black",
+        "shape_zh": "黑色小支架零件",
+        "kind": "u_bracket",
+        "sx": 0.06,
+        "sy": 0.05,
+        "sz": 0.04,
+        "bbox_1000": [
+          752,
+          484,
+          834,
+          642
+        ],
+        "size_est_cm_gemini": [
+          6,
+          5,
+          4
+        ],
+        "raw_pos_xy_cm": [
+          25,
+          0
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.25,
+        "y": 0.0,
+        "z_bottom": 0.0
+      }
+    ],
+    "xml_load_ok": true,
+    "nbody": 27,
+    "ngeom": 72,
+    "render_stats": {
+      "render_mean_rgb": [
+        67.8,
+        133.8,
+        130.9
+      ],
+      "render_std_rgb": [
+        68.8,
+        46.6,
+        49.6
+      ]
+    }
+  },
+  {
+    "scene_id": "C05_photo_131",
+    "cluster_id": "C05",
+    "rep_rank": 1,
+    "source_key": "photo_131",
+    "source_file": "微信图片_20261225012155_131_2.jpg",
+    "media_type": "photo",
+    "image_size": [
+      3840,
+      2160
+    ],
+    "scene_summary_zh": "手持浅蓝塑料杯展示于绿色实验垫上方",
+    "vlm_scene_type": "handheld_closeup",
+    "effective_scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 50
+    },
+    "mapping_mode": "vlm_spatial_layout_approx",
+    "xml": "scenes/C05_photo_131.xml",
+    "compare_image": "previews/compare_C05_photo_131.jpg",
+    "viewcam": {
+      "pitch_deg_used": 50.0,
+      "distance_m": 0.95,
+      "yaw_deg_assumed": 0.0,
+      "target": [
+        0.0,
+        -0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        -0.6106,
+        0.7877
+      ],
+      "note": "按 VLM 估计的俯仰角绕桌子正面(假设 yaw=0)摆放的近似斜视相机；原图真实偏航角未估计"
+    },
+    "mapping_mode_note": "斜视/手持/近似俯拍：采用 VLM 空间布局近似 (pos_xy_cm 归一化到 0.72x0.52m 子工作区，缺失时用 bbox 中心映射)，物体尺寸用 VLM size_est_cm 并按类别截断",
+    "layout": {
+      "workspace_m": {
+        "width": 0.72,
+        "depth": 0.52,
+        "half_x": 0.36,
+        "half_y": 0.26,
+        "note": "object positions estimated by Gemini as pos_xy_cm relative to mat center, uniformly rescaled to fit 0.72 x 0.52 m inner workspace; missing pos falls back to bbox-center mapping"
+      },
+      "scale_applied": 0.929,
+      "nudged_pairs": 6,
+      "fallback_bbox_count": 0
+    },
+    "objects": [
+      {
+        "name": "light_blue_cup",
+        "src_id": "light_blue_cup",
+        "role": "held_object",
+        "held": true,
+        "color": "lightblue",
+        "shape_zh": "圆柱塑料杯",
+        "kind": "cup",
+        "sx": 0.07,
+        "sy": 0.07,
+        "sz": 0.09,
+        "bbox_1000": [
+          404,
+          475,
+          571,
+          774
+        ],
+        "size_est_cm_gemini": [
+          7,
+          7,
+          9
+        ],
+        "raw_pos_xy_cm": null,
+        "raw_pos_confidence": "low",
+        "pos_source": "held_floating_foreground",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0,
+        "y": -0.215,
+        "z_bottom": 0.1
+      },
+      {
+        "name": "orange_mesh_foam",
+        "src_id": "orange_mesh_foam",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "orange",
+        "shape_zh": "网状泡沫套",
+        "kind": "ring_mesh",
+        "sx": 0.08,
+        "sy": 0.08,
+        "sz": 0.02,
+        "bbox_1000": [
+          479,
+          707,
+          570,
+          831
+        ],
+        "size_est_cm_gemini": [
+          8,
+          8,
+          2
+        ],
+        "raw_pos_xy_cm": [
+          2,
+          -15
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0186,
+        "y": -0.1393,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "black_clamp_part",
+        "src_id": "black_clamp_part",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "black",
+        "shape_zh": "黑色支架件",
+        "kind": "u_bracket",
+        "sx": 0.08,
+        "sy": 0.06,
+        "sz": 0.05,
+        "bbox_1000": [
+          542,
+          713,
+          634,
+          893
+        ],
+        "size_est_cm_gemini": [
+          8,
+          6,
+          5
+        ],
+        "raw_pos_xy_cm": [
+          8,
+          -18
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0743,
+        "y": -0.1671,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "blue_storage_bin",
+        "src_id": "blue_storage_bin",
+        "role": "goal_container",
+        "held": false,
+        "color": "blue",
+        "shape_zh": "蓝色收纳筐",
+        "kind": "hollow_box",
+        "sx": 0.22,
+        "sy": 0.16,
+        "sz": 0.12,
+        "bbox_1000": [
+          42,
+          649,
+          276,
+          999
+        ],
+        "size_est_cm_gemini": [
+          22,
+          16,
+          12
+        ],
+        "raw_pos_xy_cm": [
+          -32,
+          -20
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.2971,
+        "y": -0.1857,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "yellow_ball_bag",
+        "src_id": "yellow_ball_bag",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "yellow",
+        "shape_zh": "黄色物透明袋",
+        "kind": "bag",
+        "sx": 0.22,
+        "sy": 0.18,
+        "sz": 0.05,
+        "bbox_1000": [
+          207,
+          440,
+          468,
+          816
+        ],
+        "size_est_cm_gemini": [
+          22,
+          18,
+          10
+        ],
+        "raw_pos_xy_cm": [
+          -20,
+          -5
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": true,
+        "x": -0.1722,
+        "y": -0.08,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "gray_cloth",
+        "src_id": "gray_cloth",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "grey",
+        "shape_zh": "灰色褶皱布",
+        "kind": "cloth",
+        "sx": 0.28,
+        "sy": 0.2,
+        "sz": 0.012,
+        "bbox_1000": [
+          34,
+          260,
+          440,
+          697
+        ],
+        "size_est_cm_gemini": [
+          30,
+          20,
+          4
+        ],
+        "raw_pos_xy_cm": [
+          -25,
+          8
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": true,
+        "x": -0.2584,
+        "y": 0.0827,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "yellow_plastic_bag",
+        "src_id": "yellow_plastic_bag",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "yellow",
+        "shape_zh": "黄黑塑料袋",
+        "kind": "bag",
+        "sx": 0.3,
+        "sy": 0.2,
+        "sz": 0.05,
+        "bbox_1000": [
+          146,
+          56,
+          554,
+          307
+        ],
+        "size_est_cm_gemini": [
+          35,
+          20,
+          6
+        ],
+        "raw_pos_xy_cm": [
+          -18,
+          28
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": true,
+        "x": -0.1544,
+        "y": 0.26,
+        "z_bottom": 0.0
+      }
+    ],
+    "xml_load_ok": true,
+    "nbody": 26,
+    "ngeom": 83,
+    "render_stats": {
+      "render_mean_rgb": [
+        100.3,
+        147.6,
+        122.6
+      ],
+      "render_std_rgb": [
+        89.9,
+        59.2,
+        60.6
+      ]
+    }
+  },
+  {
+    "scene_id": "C05_photo_134",
+    "cluster_id": "C05",
+    "rep_rank": 2,
+    "source_key": "photo_134",
+    "source_file": "微信图片_20261225012155_134_2.jpg",
+    "media_type": "photo",
+    "image_size": [
+      3840,
+      2160
+    ],
+    "scene_summary_zh": "手持浅蓝塑料杯内含同色挂钩零件",
+    "vlm_scene_type": "handheld_closeup",
+    "effective_scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 55
+    },
+    "mapping_mode": "vlm_spatial_layout_approx",
+    "xml": "scenes/C05_photo_134.xml",
+    "compare_image": "previews/compare_C05_photo_134.jpg",
+    "viewcam": {
+      "pitch_deg_used": 55.0,
+      "distance_m": 0.95,
+      "yaw_deg_assumed": 0.0,
+      "target": [
+        0.0,
+        -0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        -0.5449,
+        0.8382
+      ],
+      "note": "按 VLM 估计的俯仰角绕桌子正面(假设 yaw=0)摆放的近似斜视相机；原图真实偏航角未估计"
+    },
+    "mapping_mode_note": "斜视/手持/近似俯拍：采用 VLM 空间布局近似 (pos_xy_cm 归一化到 0.72x0.52m 子工作区，缺失时用 bbox 中心映射)，物体尺寸用 VLM size_est_cm 并按类别截断",
+    "layout": {
+      "workspace_m": {
+        "width": 0.72,
+        "depth": 0.52,
+        "half_x": 0.36,
+        "half_y": 0.26,
+        "note": "object positions estimated by Gemini as pos_xy_cm relative to mat center, uniformly rescaled to fit 0.72 x 0.52 m inner workspace; missing pos falls back to bbox-center mapping"
+      },
+      "scale_applied": 0.867,
+      "nudged_pairs": 0,
+      "fallback_bbox_count": 0
+    },
+    "objects": [
+      {
+        "name": "light_blue_cup",
+        "src_id": "light_blue_cup",
+        "role": "held_object",
+        "held": true,
+        "color": "lightblue",
+        "shape_zh": "圆筒塑料杯",
+        "kind": "cup",
+        "sx": 0.07,
+        "sy": 0.07,
+        "sz": 0.1,
+        "bbox_1000": [
+          370,
+          420,
+          628,
+          852
+        ],
+        "size_est_cm_gemini": [
+          7,
+          7,
+          10
+        ],
+        "raw_pos_xy_cm": null,
+        "raw_pos_confidence": "low",
+        "pos_source": "held_floating_foreground",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0,
+        "y": -0.215,
+        "z_bottom": 0.1
+      },
+      {
+        "name": "light_blue_hook",
+        "src_id": "light_blue_hook",
+        "role": "held_object",
+        "held": true,
+        "color": "lightblue",
+        "shape_zh": "带孔挂钩件",
+        "kind": "box",
+        "sx": 0.1,
+        "sy": 0.04,
+        "sz": 0.02,
+        "bbox_1000": [
+          295,
+          465,
+          528,
+          745
+        ],
+        "size_est_cm_gemini": [
+          10,
+          4,
+          2
+        ],
+        "raw_pos_xy_cm": null,
+        "raw_pos_confidence": "low",
+        "pos_source": "held_floating_foreground",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.14,
+        "y": -0.215,
+        "z_bottom": 0.1
+      },
+      {
+        "name": "blue_box_with_cloth",
+        "src_id": "blue_box_with_cloth",
+        "role": "goal_container",
+        "held": false,
+        "color": "blue",
+        "shape_zh": "蓝色塑料框装布",
+        "kind": "cloth",
+        "sx": 0.15,
+        "sy": 0.1,
+        "sz": 0.012,
+        "bbox_1000": [
+          15,
+          415,
+          295,
+          865
+        ],
+        "size_est_cm_gemini": [
+          15,
+          10,
+          8
+        ],
+        "raw_pos_xy_cm": [
+          -32,
+          -12
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.2773,
+        "y": -0.104,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "yellow_cloth_bag",
+        "src_id": "yellow_cloth_bag",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "yellow",
+        "shape_zh": "透明袋装黄布",
+        "kind": "cloth",
+        "sx": 0.22,
+        "sy": 0.16,
+        "sz": 0.012,
+        "bbox_1000": [
+          208,
+          165,
+          578,
+          625
+        ],
+        "size_est_cm_gemini": [
+          22,
+          16,
+          5
+        ],
+        "raw_pos_xy_cm": [
+          -12,
+          18
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.104,
+        "y": 0.156,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "orange_ribbed_object",
+        "src_id": "orange_ribbed_object",
+        "role": "target",
+        "held": false,
+        "color": "orange",
+        "shape_zh": "橙色波纹软物",
+        "kind": "box",
+        "sx": 0.08,
+        "sy": 0.04,
+        "sz": 0.04,
+        "bbox_1000": [
+          572,
+          505,
+          658,
+          652
+        ],
+        "size_est_cm_gemini": [
+          8,
+          4,
+          4
+        ],
+        "raw_pos_xy_cm": [
+          10,
+          -6
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0867,
+        "y": -0.052,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "black_plastic_stand",
+        "src_id": "black_plastic_stand",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "black",
+        "shape_zh": "黑色塑料支架",
+        "kind": "u_bracket",
+        "sx": 0.08,
+        "sy": 0.06,
+        "sz": 0.05,
+        "bbox_1000": [
+          612,
+          535,
+          725,
+          742
+        ],
+        "size_est_cm_gemini": [
+          8,
+          6,
+          5
+        ],
+        "raw_pos_xy_cm": [
+          18,
+          -10
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.156,
+        "y": -0.0867,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "red_block",
+        "src_id": "red_block",
+        "role": "target",
+        "held": false,
+        "color": "red",
+        "shape_zh": "红色塑料块",
+        "kind": "box",
+        "sx": 0.08,
+        "sy": 0.05,
+        "sz": 0.04,
+        "bbox_1000": [
+          595,
+          830,
+          690,
+          1000
+        ],
+        "size_est_cm_gemini": [
+          8,
+          5,
+          4
+        ],
+        "raw_pos_xy_cm": [
+          14,
+          -30
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.1213,
+        "y": -0.26,
+        "z_bottom": 0.0
+      }
+    ],
+    "xml_load_ok": true,
+    "nbody": 26,
+    "ngeom": 64,
+    "render_stats": {
+      "render_mean_rgb": [
+        79.8,
+        140.4,
+        126.2
+      ],
+      "render_std_rgb": [
+        79.6,
+        52.3,
+        53.4
+      ]
+    }
+  },
+  {
+    "scene_id": "C06_photo_144",
+    "cluster_id": "C06",
+    "rep_rank": 1,
+    "source_key": "photo_144",
+    "source_file": "微信图片_20261225012155_144_2.jpg",
+    "media_type": "photo",
+    "image_size": [
+      3840,
+      2160
+    ],
+    "scene_summary_zh": "绿垫桌面手持红色3D打印件特写",
+    "vlm_scene_type": "handheld_closeup",
+    "effective_scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 60
+    },
+    "mapping_mode": "vlm_spatial_layout_approx",
+    "xml": "scenes/C06_photo_144.xml",
+    "compare_image": "previews/compare_C06_photo_144.jpg",
+    "viewcam": {
+      "pitch_deg_used": 60.0,
+      "distance_m": 0.95,
+      "yaw_deg_assumed": 0.0,
+      "target": [
+        0.0,
+        -0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        -0.475,
+        0.8827
+      ],
+      "note": "按 VLM 估计的俯仰角绕桌子正面(假设 yaw=0)摆放的近似斜视相机；原图真实偏航角未估计"
+    },
+    "mapping_mode_note": "斜视/手持/近似俯拍：采用 VLM 空间布局近似 (pos_xy_cm 归一化到 0.72x0.52m 子工作区，缺失时用 bbox 中心映射)，物体尺寸用 VLM size_est_cm 并按类别截断",
+    "layout": {
+      "workspace_m": {
+        "width": 0.72,
+        "depth": 0.52,
+        "half_x": 0.36,
+        "half_y": 0.26,
+        "note": "object positions estimated by Gemini as pos_xy_cm relative to mat center, uniformly rescaled to fit 0.72 x 0.52 m inner workspace; missing pos falls back to bbox-center mapping"
+      },
+      "scale_applied": 1.0,
+      "nudged_pairs": 0,
+      "fallback_bbox_count": 0
+    },
+    "objects": [
+      {
+        "name": "red_3d_print_mount",
+        "src_id": "red_3d_print_mount",
+        "role": "held_object",
+        "held": true,
+        "color": "red",
+        "shape_zh": "异形3D打印支架",
+        "kind": "u_bracket",
+        "sx": 0.11,
+        "sy": 0.05,
+        "sz": 0.06,
+        "bbox_1000": [
+          518,
+          463,
+          853,
+          783
+        ],
+        "size_est_cm_gemini": [
+          12,
+          5,
+          6
+        ],
+        "raw_pos_xy_cm": null,
+        "raw_pos_confidence": "low",
+        "pos_source": "held_floating_foreground",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0,
+        "y": -0.215,
+        "z_bottom": 0.1
+      },
+      {
+        "name": "black_bracket",
+        "src_id": "black_bracket",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "black",
+        "shape_zh": "黑色塑料小支架",
+        "kind": "u_bracket",
+        "sx": 0.08,
+        "sy": 0.04,
+        "sz": 0.05,
+        "bbox_1000": [
+          418,
+          319,
+          526,
+          528
+        ],
+        "size_est_cm_gemini": [
+          8,
+          4,
+          5
+        ],
+        "raw_pos_xy_cm": [
+          -3,
+          5
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.03,
+        "y": 0.05,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "red_foam_net",
+        "src_id": "red_foam_net",
+        "role": "target",
+        "held": false,
+        "color": "red",
+        "shape_zh": "红色网状泡沫套",
+        "kind": "ring_mesh",
+        "sx": 0.1,
+        "sy": 0.1,
+        "sz": 0.02,
+        "bbox_1000": [
+          288,
+          480,
+          417,
+          749
+        ],
+        "size_est_cm_gemini": [
+          10,
+          8,
+          2
+        ],
+        "raw_pos_xy_cm": [
+          -12,
+          -5
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.12,
+        "y": -0.05,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "white_hook_cup",
+        "src_id": "white_hook_cup",
+        "role": "goal_container",
+        "held": false,
+        "color": "white",
+        "shape_zh": "带挂钩白色塑料杯",
+        "kind": "cup",
+        "sx": 0.075,
+        "sy": 0.075,
+        "sz": 0.1,
+        "bbox_1000": [
+          169,
+          463,
+          290,
+          816
+        ],
+        "size_est_cm_gemini": [
+          8,
+          7,
+          10
+        ],
+        "raw_pos_xy_cm": [
+          -20,
+          -6
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.2,
+        "y": -0.06,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "blue_block",
+        "src_id": "blue_block",
+        "role": "target",
+        "held": false,
+        "color": "blue",
+        "shape_zh": "蓝色塑料积木",
+        "kind": "box",
+        "sx": 0.1,
+        "sy": 0.05,
+        "sz": 0.04,
+        "bbox_1000": [
+          189,
+          774,
+          309,
+          1000
+        ],
+        "size_est_cm_gemini": [
+          10,
+          5,
+          4
+        ],
+        "raw_pos_xy_cm": [
+          -18,
+          -18
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.18,
+        "y": -0.18,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "yellow_clay_bag",
+        "src_id": "yellow_clay_bag",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "yellow",
+        "shape_zh": "黄色透明袋装材料",
+        "kind": "bag",
+        "sx": 0.22,
+        "sy": 0.16,
+        "sz": 0.04,
+        "bbox_1000": [
+          51,
+          108,
+          430,
+          554
+        ],
+        "size_est_cm_gemini": [
+          22,
+          16,
+          4
+        ],
+        "raw_pos_xy_cm": [
+          -22,
+          12
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.22,
+        "y": 0.12,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "blue_container",
+        "src_id": "blue_container",
+        "role": "goal_container",
+        "held": false,
+        "color": "blue",
+        "shape_zh": "蓝色塑料筐含布",
+        "kind": "cloth",
+        "sx": 0.18,
+        "sy": 0.12,
+        "sz": 0.012,
+        "bbox_1000": [
+          0,
+          342,
+          151,
+          775
+        ],
+        "size_est_cm_gemini": [
+          18,
+          12,
+          8
+        ],
+        "raw_pos_xy_cm": [
+          -32,
+          -2
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.32,
+        "y": -0.02,
+        "z_bottom": 0.0
+      }
+    ],
+    "xml_load_ok": true,
+    "nbody": 26,
+    "ngeom": 82,
+    "render_stats": {
+      "render_mean_rgb": [
+        81.0,
+        138.7,
+        126.5
+      ],
+      "render_std_rgb": [
+        80.8,
+        51.6,
+        54.6
+      ]
+    }
+  },
+  {
+    "scene_id": "C06_photo_148",
+    "cluster_id": "C06",
+    "rep_rank": 2,
+    "source_key": "photo_148",
+    "source_file": "微信图片_20261225012155_148_2.jpg",
+    "media_type": "photo",
+    "image_size": [
+      3840,
+      2160
+    ],
+    "scene_summary_zh": "手持红色弧形打印件于绿垫上方",
+    "vlm_scene_type": "handheld_closeup",
+    "effective_scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 60
+    },
+    "mapping_mode": "vlm_spatial_layout_approx",
+    "xml": "scenes/C06_photo_148.xml",
+    "compare_image": "previews/compare_C06_photo_148.jpg",
+    "viewcam": {
+      "pitch_deg_used": 60.0,
+      "distance_m": 0.95,
+      "yaw_deg_assumed": 0.0,
+      "target": [
+        0.0,
+        -0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        -0.475,
+        0.8827
+      ],
+      "note": "按 VLM 估计的俯仰角绕桌子正面(假设 yaw=0)摆放的近似斜视相机；原图真实偏航角未估计"
+    },
+    "mapping_mode_note": "斜视/手持/近似俯拍：采用 VLM 空间布局近似 (pos_xy_cm 归一化到 0.72x0.52m 子工作区，缺失时用 bbox 中心映射)，物体尺寸用 VLM size_est_cm 并按类别截断",
+    "layout": {
+      "workspace_m": {
+        "width": 0.72,
+        "depth": 0.52,
+        "half_x": 0.36,
+        "half_y": 0.26,
+        "note": "object positions estimated by Gemini as pos_xy_cm relative to mat center, uniformly rescaled to fit 0.72 x 0.52 m inner workspace; missing pos falls back to bbox-center mapping"
+      },
+      "scale_applied": 0.947,
+      "nudged_pairs": 0,
+      "fallback_bbox_count": 0
+    },
+    "objects": [
+      {
+        "name": "red_3d_print",
+        "src_id": "red_3d_print",
+        "role": "held_object",
+        "held": true,
+        "color": "red",
+        "shape_zh": "红色弧形打印件",
+        "kind": "box",
+        "sx": 0.08,
+        "sy": 0.06,
+        "sz": 0.05,
+        "bbox_1000": [
+          590,
+          373,
+          787,
+          701
+        ],
+        "size_est_cm_gemini": [
+          8,
+          6,
+          5
+        ],
+        "raw_pos_xy_cm": null,
+        "raw_pos_confidence": "low",
+        "pos_source": "held_floating_foreground",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0,
+        "y": -0.215,
+        "z_bottom": 0.1
+      },
+      {
+        "name": "black_bracket",
+        "src_id": "black_bracket",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "black",
+        "shape_zh": "黑色塑料支架",
+        "kind": "u_bracket",
+        "sx": 0.07,
+        "sy": 0.05,
+        "sz": 0.06,
+        "bbox_1000": [
+          439,
+          286,
+          549,
+          500
+        ],
+        "size_est_cm_gemini": [
+          7,
+          5,
+          6
+        ],
+        "raw_pos_xy_cm": [
+          -1,
+          8
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.0095,
+        "y": 0.0758,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "orange_foam_net",
+        "src_id": "orange_foam_net",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "orange",
+        "shape_zh": "橙色泡沫网套",
+        "kind": "ring_mesh",
+        "sx": 0.1,
+        "sy": 0.1,
+        "sz": 0.04,
+        "bbox_1000": [
+          308,
+          461,
+          434,
+          721
+        ],
+        "size_est_cm_gemini": [
+          10,
+          7,
+          4
+        ],
+        "raw_pos_xy_cm": [
+          -12,
+          -5
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.1137,
+        "y": -0.0474,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "light_blue_cup",
+        "src_id": "light_blue_cup",
+        "role": "goal_container",
+        "held": false,
+        "color": "lightblue",
+        "shape_zh": "浅蓝带钩小杯",
+        "kind": "cup",
+        "sx": 0.07,
+        "sy": 0.07,
+        "sz": 0.09,
+        "bbox_1000": [
+          187,
+          423,
+          310,
+          791
+        ],
+        "size_est_cm_gemini": [
+          7,
+          7,
+          9
+        ],
+        "raw_pos_xy_cm": [
+          -24,
+          -4
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.2274,
+        "y": -0.0379,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "blue_block",
+        "src_id": "blue_block",
+        "role": "target",
+        "held": false,
+        "color": "blue",
+        "shape_zh": "蓝色积木块",
+        "kind": "box",
+        "sx": 0.1,
+        "sy": 0.03,
+        "sz": 0.03,
+        "bbox_1000": [
+          201,
+          763,
+          328,
+          1000
+        ],
+        "size_est_cm_gemini": [
+          10,
+          3,
+          3
+        ],
+        "raw_pos_xy_cm": [
+          -22,
+          -25
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.2084,
+        "y": -0.2368,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "yellow_clay_bag",
+        "src_id": "yellow_clay_bag",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "yellow",
+        "shape_zh": "黄色橡皮泥袋",
+        "kind": "bag",
+        "sx": 0.2,
+        "sy": 0.14,
+        "sz": 0.04,
+        "bbox_1000": [
+          66,
+          52,
+          448,
+          518
+        ],
+        "size_est_cm_gemini": [
+          20,
+          14,
+          4
+        ],
+        "raw_pos_xy_cm": [
+          -25,
+          18
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.2368,
+        "y": 0.1705,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "blue_box",
+        "src_id": "blue_box",
+        "role": "goal_container",
+        "held": false,
+        "color": "blue",
+        "shape_zh": "蓝色塑料盒",
+        "kind": "hollow_box",
+        "sx": 0.15,
+        "sy": 0.1,
+        "sz": 0.08,
+        "bbox_1000": [
+          0,
+          308,
+          167,
+          760
+        ],
+        "size_est_cm_gemini": [
+          15,
+          10,
+          8
+        ],
+        "raw_pos_xy_cm": [
+          -38,
+          0
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.36,
+        "y": 0.0,
+        "z_bottom": 0.0
+      }
+    ],
+    "xml_load_ok": true,
+    "nbody": 26,
+    "ngeom": 83,
+    "render_stats": {
+      "render_mean_rgb": [
+        77.5,
+        136.6,
+        124.8
+      ],
+      "render_std_rgb": [
+        77.9,
+        49.7,
+        51.5
+      ]
+    }
+  },
+  {
+    "scene_id": "C07_photo_139",
+    "cluster_id": "C07",
+    "rep_rank": 1,
+    "source_key": "photo_139",
+    "source_file": "微信图片_20261225012155_139_2.jpg",
+    "media_type": "photo",
+    "image_size": [
+      3840,
+      2160
+    ],
+    "scene_summary_zh": "手持黑色弧形支架特写",
+    "vlm_scene_type": "handheld_closeup",
+    "effective_scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 55
+    },
+    "mapping_mode": "vlm_spatial_layout_approx",
+    "xml": "scenes/C07_photo_139.xml",
+    "compare_image": "previews/compare_C07_photo_139.jpg",
+    "viewcam": {
+      "pitch_deg_used": 55.0,
+      "distance_m": 0.95,
+      "yaw_deg_assumed": 0.0,
+      "target": [
+        0.0,
+        -0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        -0.5449,
+        0.8382
+      ],
+      "note": "按 VLM 估计的俯仰角绕桌子正面(假设 yaw=0)摆放的近似斜视相机；原图真实偏航角未估计"
+    },
+    "mapping_mode_note": "斜视/手持/近似俯拍：采用 VLM 空间布局近似 (pos_xy_cm 归一化到 0.72x0.52m 子工作区，缺失时用 bbox 中心映射)，物体尺寸用 VLM size_est_cm 并按类别截断",
+    "layout": {
+      "workspace_m": {
+        "width": 0.72,
+        "depth": 0.52,
+        "half_x": 0.36,
+        "half_y": 0.26,
+        "note": "object positions estimated by Gemini as pos_xy_cm relative to mat center, uniformly rescaled to fit 0.72 x 0.52 m inner workspace; missing pos falls back to bbox-center mapping"
+      },
+      "scale_applied": 0.743,
+      "nudged_pairs": 0,
+      "fallback_bbox_count": 0
+    },
+    "objects": [
+      {
+        "name": "black_curved_holder",
+        "src_id": "black_curved_holder",
+        "role": "held_object",
+        "held": true,
+        "color": "black",
+        "shape_zh": "弧形卡槽支架",
+        "kind": "u_bracket",
+        "sx": 0.09,
+        "sy": 0.08,
+        "sz": 0.06,
+        "bbox_1000": [
+          525,
+          431,
+          708,
+          840
+        ],
+        "size_est_cm_gemini": [
+          9,
+          8,
+          6
+        ],
+        "raw_pos_xy_cm": null,
+        "raw_pos_confidence": "low",
+        "pos_source": "held_floating_foreground",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0,
+        "y": -0.215,
+        "z_bottom": 0.1
+      },
+      {
+        "name": "red_foam_sleeve",
+        "src_id": "red_foam_sleeve",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "red",
+        "shape_zh": "网状泡沫套",
+        "kind": "ring_mesh",
+        "sx": 0.1,
+        "sy": 0.1,
+        "sz": 0.04,
+        "bbox_1000": [
+          306,
+          668,
+          424,
+          933
+        ],
+        "size_est_cm_gemini": [
+          10,
+          7,
+          4
+        ],
+        "raw_pos_xy_cm": [
+          -14,
+          -25
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.104,
+        "y": -0.1857,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "light_blue_cup",
+        "src_id": "light_blue_cup",
+        "role": "goal_container",
+        "held": false,
+        "color": "lightblue",
+        "shape_zh": "带挂钩小杯",
+        "kind": "cup",
+        "sx": 0.08,
+        "sy": 0.08,
+        "sz": 0.1,
+        "bbox_1000": [
+          199,
+          645,
+          311,
+          1000
+        ],
+        "size_est_cm_gemini": [
+          8,
+          8,
+          10
+        ],
+        "raw_pos_xy_cm": [
+          -25,
+          -28
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.1857,
+        "y": -0.208,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "blue_plastic_bin",
+        "src_id": "blue_plastic_bin",
+        "role": "goal_container",
+        "held": false,
+        "color": "blue",
+        "shape_zh": "蓝色镂空筐",
+        "kind": "hollow_box",
+        "sx": 0.22,
+        "sy": 0.16,
+        "sz": 0.1,
+        "bbox_1000": [
+          0,
+          588,
+          186,
+          1000
+        ],
+        "size_est_cm_gemini": [
+          22,
+          16,
+          10
+        ],
+        "raw_pos_xy_cm": [
+          -40,
+          -25
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.2971,
+        "y": -0.1857,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "yellow_bag",
+        "src_id": "yellow_bag",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "yellow",
+        "shape_zh": "黄色塑料袋包",
+        "kind": "bag",
+        "sx": 0.2,
+        "sy": 0.18,
+        "sz": 0.05,
+        "bbox_1000": [
+          93,
+          296,
+          431,
+          770
+        ],
+        "size_est_cm_gemini": [
+          20,
+          18,
+          6
+        ],
+        "raw_pos_xy_cm": [
+          -25,
+          -5
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.1857,
+        "y": -0.0371,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "yellow_basket",
+        "src_id": "yellow_basket",
+        "role": "goal_container",
+        "held": false,
+        "color": "yellow",
+        "shape_zh": "黄色镂空筐",
+        "kind": "round_container",
+        "sx": 0.14,
+        "sy": 0.14,
+        "sz": 0.09,
+        "bbox_1000": [
+          921,
+          0,
+          998,
+          162
+        ],
+        "size_est_cm_gemini": [
+          18,
+          14,
+          9
+        ],
+        "raw_pos_xy_cm": [
+          40,
+          35
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.2971,
+        "y": 0.26,
+        "z_bottom": 0.0
+      }
+    ],
+    "xml_load_ok": true,
+    "nbody": 25,
+    "ngeom": 98,
+    "render_stats": {
+      "render_mean_rgb": [
+        81.4,
+        137.5,
+        122.3
+      ],
+      "render_std_rgb": [
+        82.0,
+        57.2,
+        57.7
+      ]
+    }
+  },
+  {
+    "scene_id": "C07_photo_143",
+    "cluster_id": "C07",
+    "rep_rank": 2,
+    "source_key": "photo_143",
+    "source_file": "微信图片_20261225012155_143_2.jpg",
+    "media_type": "photo",
+    "image_size": [
+      3840,
+      2160
+    ],
+    "scene_summary_zh": "手持黑色3D打印件，旁有机械臂",
+    "vlm_scene_type": "handheld_closeup",
+    "effective_scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 60
+    },
+    "mapping_mode": "vlm_spatial_layout_approx",
+    "xml": "scenes/C07_photo_143.xml",
+    "compare_image": "previews/compare_C07_photo_143.jpg",
+    "viewcam": {
+      "pitch_deg_used": 60.0,
+      "distance_m": 0.95,
+      "yaw_deg_assumed": 0.0,
+      "target": [
+        0.0,
+        -0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        -0.475,
+        0.8827
+      ],
+      "note": "按 VLM 估计的俯仰角绕桌子正面(假设 yaw=0)摆放的近似斜视相机；原图真实偏航角未估计"
+    },
+    "mapping_mode_note": "斜视/手持/近似俯拍：采用 VLM 空间布局近似 (pos_xy_cm 归一化到 0.72x0.52m 子工作区，缺失时用 bbox 中心映射)，物体尺寸用 VLM size_est_cm 并按类别截断",
+    "layout": {
+      "workspace_m": {
+        "width": 0.72,
+        "depth": 0.52,
+        "half_x": 0.36,
+        "half_y": 0.26,
+        "note": "object positions estimated by Gemini as pos_xy_cm relative to mat center, uniformly rescaled to fit 0.72 x 0.52 m inner workspace; missing pos falls back to bbox-center mapping"
+      },
+      "scale_applied": 0.929,
+      "nudged_pairs": 0,
+      "fallback_bbox_count": 0
+    },
+    "objects": [
+      {
+        "name": "black_3d_print_part",
+        "src_id": "black_3d_print_part",
+        "role": "held_object",
+        "held": true,
+        "color": "black",
+        "shape_zh": "黑色3D打印卡扣",
+        "kind": "box",
+        "sx": 0.08,
+        "sy": 0.05,
+        "sz": 0.04,
+        "bbox_1000": [
+          495,
+          445,
+          715,
+          710
+        ],
+        "size_est_cm_gemini": [
+          8,
+          5,
+          4
+        ],
+        "raw_pos_xy_cm": null,
+        "raw_pos_confidence": "low",
+        "pos_source": "held_floating_foreground",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0,
+        "y": -0.215,
+        "z_bottom": 0.1
+      },
+      {
+        "name": "red_3d_print_part",
+        "src_id": "red_3d_print_part",
+        "role": "target",
+        "held": false,
+        "color": "red",
+        "shape_zh": "红色3D打印件",
+        "kind": "box",
+        "sx": 0.1,
+        "sy": 0.04,
+        "sz": 0.03,
+        "bbox_1000": [
+          468,
+          842,
+          560,
+          1000
+        ],
+        "size_est_cm_gemini": [
+          10,
+          4,
+          3
+        ],
+        "raw_pos_xy_cm": [
+          1,
+          -28
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0093,
+        "y": -0.26,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "yellow_basket",
+        "src_id": "yellow_basket",
+        "role": "goal_container",
+        "held": false,
+        "color": "yellow",
+        "shape_zh": "黄色镂空小篮",
+        "kind": "round_container",
+        "sx": 0.15,
+        "sy": 0.15,
+        "sz": 0.08,
+        "bbox_1000": [
+          906,
+          0,
+          1000,
+          218
+        ],
+        "size_est_cm_gemini": [
+          15,
+          15,
+          8
+        ],
+        "raw_pos_xy_cm": [
+          38,
+          26
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.3529,
+        "y": 0.2414,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "blue_bin",
+        "src_id": "blue_bin",
+        "role": "goal_container",
+        "held": false,
+        "color": "blue",
+        "shape_zh": "蓝色零件收纳盒",
+        "kind": "hollow_box",
+        "sx": 0.18,
+        "sy": 0.12,
+        "sz": 0.08,
+        "bbox_1000": [
+          0,
+          578,
+          184,
+          1000
+        ],
+        "size_est_cm_gemini": [
+          18,
+          12,
+          8
+        ],
+        "raw_pos_xy_cm": [
+          -36,
+          -22
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.3343,
+        "y": -0.2043,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "yellow_clay_bag",
+        "src_id": "yellow_clay_bag",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "yellow",
+        "shape_zh": "黄色袋装启蒙泥",
+        "kind": "bag",
+        "sx": 0.22,
+        "sy": 0.16,
+        "sz": 0.04,
+        "bbox_1000": [
+          87,
+          270,
+          425,
+          755
+        ],
+        "size_est_cm_gemini": [
+          22,
+          16,
+          4
+        ],
+        "raw_pos_xy_cm": [
+          -20,
+          2
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.1857,
+        "y": 0.0186,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "light_blue_cup",
+        "src_id": "light_blue_cup",
+        "role": "goal_container",
+        "held": false,
+        "color": "lightblue",
+        "shape_zh": "浅蓝带钩小杯",
+        "kind": "cup",
+        "sx": 0.07,
+        "sy": 0.07,
+        "sz": 0.09,
+        "bbox_1000": [
+          196,
+          650,
+          285,
+          902
+        ],
+        "size_est_cm_gemini": [
+          7,
+          7,
+          9
+        ],
+        "raw_pos_xy_cm": [
+          -22,
+          -18
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.2043,
+        "y": -0.1671,
+        "z_bottom": 0.0
+      }
+    ],
+    "xml_load_ok": true,
+    "nbody": 25,
+    "ngeom": 80,
+    "render_stats": {
+      "render_mean_rgb": [
+        81.5,
+        140.2,
+        122.0
+      ],
+      "render_std_rgb": [
+        81.1,
+        54.8,
+        55.0
+      ]
+    }
+  },
+  {
+    "scene_id": "C08_photo_123",
+    "cluster_id": "C08",
+    "rep_rank": 1,
+    "source_key": "photo_123",
+    "source_file": "微信图片_20261225012155_123_2.jpg",
+    "media_type": "photo",
+    "image_size": [
+      3840,
+      2160
+    ],
+    "scene_summary_zh": "手持蓝色塑料盒与蓝色抹布特写",
+    "vlm_scene_type": "handheld_closeup",
+    "effective_scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 20
+    },
+    "mapping_mode": "vlm_spatial_layout_approx",
+    "xml": "scenes/C08_photo_123.xml",
+    "compare_image": "previews/compare_C08_photo_123.jpg",
+    "viewcam": {
+      "pitch_deg_used": 25.0,
+      "distance_m": 0.95,
+      "yaw_deg_assumed": 0.0,
+      "target": [
+        0.0,
+        -0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        -0.861,
+        0.4615
+      ],
+      "note": "按 VLM 估计的俯仰角绕桌子正面(假设 yaw=0)摆放的近似斜视相机；原图真实偏航角未估计"
+    },
+    "mapping_mode_note": "斜视/手持/近似俯拍：采用 VLM 空间布局近似 (pos_xy_cm 归一化到 0.72x0.52m 子工作区，缺失时用 bbox 中心映射)，物体尺寸用 VLM size_est_cm 并按类别截断",
+    "layout": {
+      "workspace_m": {
+        "width": 0.72,
+        "depth": 0.52,
+        "half_x": 0.36,
+        "half_y": 0.26,
+        "note": "object positions estimated by Gemini as pos_xy_cm relative to mat center, uniformly rescaled to fit 0.72 x 0.52 m inner workspace; missing pos falls back to bbox-center mapping"
+      },
+      "scale_applied": 1.0,
+      "nudged_pairs": 0,
+      "fallback_bbox_count": 2
+    },
+    "objects": [
+      {
+        "name": "blue_plastic_box",
+        "src_id": "blue_plastic_box",
+        "role": "held_object",
+        "held": true,
+        "color": "blue",
+        "shape_zh": "长方形蓝色塑料盒",
+        "kind": "hollow_box",
+        "sx": 0.15,
+        "sy": 0.09,
+        "sz": 0.07,
+        "bbox_1000": [
+          330,
+          138,
+          622,
+          779
+        ],
+        "size_est_cm_gemini": [
+          15,
+          9,
+          7
+        ],
+        "raw_pos_xy_cm": null,
+        "raw_pos_confidence": "low",
+        "pos_source": "held_floating_foreground",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0,
+        "y": -0.215,
+        "z_bottom": 0.1
+      },
+      {
+        "name": "blue_microfiber_cloth",
+        "src_id": "blue_microfiber_cloth",
+        "role": "tool",
+        "held": true,
+        "color": "blue",
+        "shape_zh": "蓝色擦拭抹布",
+        "kind": "cloth",
+        "sx": 0.2,
+        "sy": 0.2,
+        "sz": 0.012,
+        "bbox_1000": [
+          319,
+          610,
+          546,
+          1000
+        ],
+        "size_est_cm_gemini": [
+          20,
+          20,
+          1
+        ],
+        "raw_pos_xy_cm": null,
+        "raw_pos_confidence": "low",
+        "pos_source": "held_floating_foreground",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.14,
+        "y": -0.215,
+        "z_bottom": 0.1
+      },
+      {
+        "name": "yellow_plastic_bag",
+        "src_id": "yellow_plastic_bag",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "yellow",
+        "shape_zh": "黄色塑料袋",
+        "kind": "bag",
+        "sx": 0.18,
+        "sy": 0.12,
+        "sz": 0.05,
+        "bbox_1000": [
+          555,
+          513,
+          661,
+          711
+        ],
+        "size_est_cm_gemini": [
+          18,
+          12,
+          6
+        ],
+        "raw_pos_xy_cm": null,
+        "raw_pos_confidence": "low",
+        "pos_source": "bbox_center_fallback",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0661,
+        "y": -0.0495,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "grey_cloth",
+        "src_id": "grey_cloth",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "grey",
+        "shape_zh": "灰色布块",
+        "kind": "cloth",
+        "sx": 0.2,
+        "sy": 0.15,
+        "sz": 0.012,
+        "bbox_1000": [
+          241,
+          709,
+          567,
+          873
+        ],
+        "size_est_cm_gemini": [
+          20,
+          15,
+          3
+        ],
+        "raw_pos_xy_cm": null,
+        "raw_pos_confidence": "low",
+        "pos_source": "bbox_center_fallback",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.0588,
+        "y": -0.1286,
+        "z_bottom": 0.0
+      }
+    ],
+    "xml_load_ok": true,
+    "nbody": 23,
+    "ngeom": 46,
+    "render_stats": {
+      "render_mean_rgb": [
+        76.5,
+        138.6,
+        135.4
+      ],
+      "render_std_rgb": [
+        77.4,
+        50.7,
+        58.0
+      ]
+    }
+  },
+  {
+    "scene_id": "C09_photo_102",
+    "cluster_id": "C09",
+    "rep_rank": 1,
+    "source_key": "photo_102",
+    "source_file": "微信图片_20261225012155_102_2.jpg",
+    "media_type": "photo",
+    "image_size": [
+      3840,
+      2160
+    ],
+    "scene_summary_zh": "手持白色方板，背景绿垫上有实验杂物",
+    "vlm_scene_type": "handheld_closeup",
+    "effective_scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 60
+    },
+    "mapping_mode": "vlm_spatial_layout_approx",
+    "xml": "scenes/C09_photo_102.xml",
+    "compare_image": "previews/compare_C09_photo_102.jpg",
+    "viewcam": {
+      "pitch_deg_used": 60.0,
+      "distance_m": 0.95,
+      "yaw_deg_assumed": 0.0,
+      "target": [
+        0.0,
+        -0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        -0.475,
+        0.8827
+      ],
+      "note": "按 VLM 估计的俯仰角绕桌子正面(假设 yaw=0)摆放的近似斜视相机；原图真实偏航角未估计"
+    },
+    "mapping_mode_note": "斜视/手持/近似俯拍：采用 VLM 空间布局近似 (pos_xy_cm 归一化到 0.72x0.52m 子工作区，缺失时用 bbox 中心映射)，物体尺寸用 VLM size_est_cm 并按类别截断",
+    "layout": {
+      "workspace_m": {
+        "width": 0.72,
+        "depth": 0.52,
+        "half_x": 0.36,
+        "half_y": 0.26,
+        "note": "object positions estimated by Gemini as pos_xy_cm relative to mat center, uniformly rescaled to fit 0.72 x 0.52 m inner workspace; missing pos falls back to bbox-center mapping"
+      },
+      "scale_applied": 1.0,
+      "nudged_pairs": 0,
+      "fallback_bbox_count": 0
+    },
+    "objects": [
+      {
+        "name": "white_square_plate",
+        "src_id": "white_square_plate",
+        "role": "held_object",
+        "held": true,
+        "color": "white",
+        "shape_zh": "白色正方形平板",
+        "kind": "cylinder",
+        "sx": 0.1,
+        "sy": 0.1,
+        "sz": 0.015,
+        "bbox_1000": [
+          193,
+          344,
+          421,
+          731
+        ],
+        "size_est_cm_gemini": [
+          10,
+          10,
+          1.5
+        ],
+        "raw_pos_xy_cm": null,
+        "raw_pos_confidence": "low",
+        "pos_source": "held_floating_foreground",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0,
+        "y": -0.215,
+        "z_bottom": 0.1
+      },
+      {
+        "name": "blue_storage_bin",
+        "src_id": "blue_storage_bin",
+        "role": "goal_container",
+        "held": false,
+        "color": "blue",
+        "shape_zh": "蓝色塑料收纳盒",
+        "kind": "hollow_box",
+        "sx": 0.2,
+        "sy": 0.14,
+        "sz": 0.08,
+        "bbox_1000": [
+          414,
+          86,
+          668,
+          369
+        ],
+        "size_est_cm_gemini": [
+          20,
+          14,
+          8
+        ],
+        "raw_pos_xy_cm": [
+          -12,
+          18
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.12,
+        "y": 0.18,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "blue_block",
+        "src_id": "blue_block",
+        "role": "target",
+        "held": false,
+        "color": "blue",
+        "shape_zh": "蓝色四凸点长条积木",
+        "kind": "box",
+        "sx": 0.13,
+        "sy": 0.03,
+        "sz": 0.02,
+        "bbox_1000": [
+          633,
+          407,
+          743,
+          780
+        ],
+        "size_est_cm_gemini": [
+          13,
+          3,
+          2
+        ],
+        "raw_pos_xy_cm": [
+          12,
+          -6
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.12,
+        "y": -0.06,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "yellow_clay",
+        "src_id": "yellow_clay",
+        "role": "target",
+        "held": false,
+        "color": "yellow",
+        "shape_zh": "黄色圆形黏土块",
+        "kind": "ellipsoid",
+        "sx": 0.06,
+        "sy": 0.06,
+        "sz": 0.03,
+        "bbox_1000": [
+          529,
+          586,
+          619,
+          749
+        ],
+        "size_est_cm_gemini": [
+          6,
+          6,
+          3
+        ],
+        "raw_pos_xy_cm": [
+          0,
+          -12
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0,
+        "y": -0.12,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "light_blue_cup",
+        "src_id": "light_blue_cup",
+        "role": "goal_container",
+        "held": false,
+        "color": "lightblue",
+        "shape_zh": "浅蓝色塑料杯",
+        "kind": "cup",
+        "sx": 0.07,
+        "sy": 0.07,
+        "sz": 0.09,
+        "bbox_1000": [
+          788,
+          207,
+          921,
+          464
+        ],
+        "size_est_cm_gemini": [
+          7,
+          7,
+          9
+        ],
+        "raw_pos_xy_cm": [
+          24,
+          10
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.24,
+        "y": 0.1,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "light_blue_bar",
+        "src_id": "light_blue_bar",
+        "role": "tool",
+        "held": false,
+        "color": "lightblue",
+        "shape_zh": "浅色带槽长条",
+        "kind": "box",
+        "sx": 0.14,
+        "sy": 0.03,
+        "sz": 0.015,
+        "bbox_1000": [
+          684,
+          126,
+          786,
+          431
+        ],
+        "size_est_cm_gemini": [
+          20,
+          3,
+          1
+        ],
+        "raw_pos_xy_cm": [
+          15,
+          15
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.15,
+        "y": 0.15,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "red_3d_print",
+        "src_id": "red_3d_print",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "red",
+        "shape_zh": "红色3D打印支架",
+        "kind": "u_bracket",
+        "sx": 0.08,
+        "sy": 0.06,
+        "sz": 0.05,
+        "bbox_1000": [
+          862,
+          430,
+          960,
+          667
+        ],
+        "size_est_cm_gemini": [
+          8,
+          6,
+          5
+        ],
+        "raw_pos_xy_cm": [
+          32,
+          -5
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.32,
+        "y": -0.05,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "black_bolt",
+        "src_id": "black_bolt",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "black",
+        "shape_zh": "黑色长螺栓",
+        "kind": "screw",
+        "sx": 0.06,
+        "sy": 0.008,
+        "sz": 0.008,
+        "bbox_1000": [
+          728,
+          539,
+          754,
+          679
+        ],
+        "size_est_cm_gemini": [
+          6,
+          1,
+          1
+        ],
+        "raw_pos_xy_cm": [
+          16,
+          -10
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.16,
+        "y": -0.1,
+        "z_bottom": 0.0
+      }
+    ],
+    "xml_load_ok": true,
+    "nbody": 27,
+    "ngeom": 69,
+    "render_stats": {
+      "render_mean_rgb": [
+        70.9,
+        135.5,
+        135.1
+      ],
+      "render_std_rgb": [
+        71.7,
+        49.3,
+        51.4
+      ]
+    }
+  },
+  {
+    "scene_id": "C10_photo_107",
+    "cluster_id": "C10",
+    "rep_rank": 1,
+    "source_key": "photo_107",
+    "source_file": "微信图片_20261225012155_107_2.jpg",
+    "media_type": "photo",
+    "image_size": [
+      3840,
+      2160
+    ],
+    "scene_summary_zh": "手持黄色圆饼状粘土，绿垫背景有零件",
+    "vlm_scene_type": "handheld_closeup",
+    "effective_scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 50
+    },
+    "mapping_mode": "vlm_spatial_layout_approx",
+    "xml": "scenes/C10_photo_107.xml",
+    "compare_image": "previews/compare_C10_photo_107.jpg",
+    "viewcam": {
+      "pitch_deg_used": 50.0,
+      "distance_m": 0.95,
+      "yaw_deg_assumed": 0.0,
+      "target": [
+        0.0,
+        -0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        -0.6106,
+        0.7877
+      ],
+      "note": "按 VLM 估计的俯仰角绕桌子正面(假设 yaw=0)摆放的近似斜视相机；原图真实偏航角未估计"
+    },
+    "mapping_mode_note": "斜视/手持/近似俯拍：采用 VLM 空间布局近似 (pos_xy_cm 归一化到 0.72x0.52m 子工作区，缺失时用 bbox 中心映射)，物体尺寸用 VLM size_est_cm 并按类别截断",
+    "layout": {
+      "workspace_m": {
+        "width": 0.72,
+        "depth": 0.52,
+        "half_x": 0.36,
+        "half_y": 0.26,
+        "note": "object positions estimated by Gemini as pos_xy_cm relative to mat center, uniformly rescaled to fit 0.72 x 0.52 m inner workspace; missing pos falls back to bbox-center mapping"
+      },
+      "scale_applied": 1.0,
+      "nudged_pairs": 1,
+      "fallback_bbox_count": 0
+    },
+    "objects": [
+      {
+        "name": "yellow_clay_disc",
+        "src_id": "yellow_clay_disc",
+        "role": "held_object",
+        "held": true,
+        "color": "yellow",
+        "shape_zh": "黄色圆饼状粘土",
+        "kind": "cylinder",
+        "sx": 0.06,
+        "sy": 0.06,
+        "sz": 0.03,
+        "bbox_1000": [
+          460,
+          332,
+          604,
+          598
+        ],
+        "size_est_cm_gemini": [
+          6,
+          6,
+          3
+        ],
+        "raw_pos_xy_cm": null,
+        "raw_pos_confidence": "low",
+        "pos_source": "held_floating_foreground",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0,
+        "y": -0.215,
+        "z_bottom": 0.1
+      },
+      {
+        "name": "red_bracket_part",
+        "src_id": "red_bracket_part",
+        "role": "target",
+        "held": false,
+        "color": "red",
+        "shape_zh": "红色L形打印件",
+        "kind": "u_bracket",
+        "sx": 0.06,
+        "sy": 0.04,
+        "sz": 0.04,
+        "bbox_1000": [
+          586,
+          678,
+          650,
+          882
+        ],
+        "size_est_cm_gemini": [
+          6,
+          4,
+          4
+        ],
+        "raw_pos_xy_cm": [
+          12,
+          -25
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.12,
+        "y": -0.25,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "black_clip_part",
+        "src_id": "black_clip_part",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "black",
+        "shape_zh": "黑色小异形件",
+        "kind": "box",
+        "sx": 0.06,
+        "sy": 0.04,
+        "sz": 0.03,
+        "bbox_1000": [
+          605,
+          480,
+          682,
+          661
+        ],
+        "size_est_cm_gemini": [
+          6,
+          4,
+          3
+        ],
+        "raw_pos_xy_cm": [
+          14,
+          -5
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.14,
+        "y": -0.05,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "blue_tray_with_cloth",
+        "src_id": "blue_tray_with_cloth",
+        "role": "goal_container",
+        "held": false,
+        "color": "blue",
+        "shape_zh": "蓝色方盒含布",
+        "kind": "cloth",
+        "sx": 0.16,
+        "sy": 0.12,
+        "sz": 0.012,
+        "bbox_1000": [
+          196,
+          540,
+          382,
+          780
+        ],
+        "size_est_cm_gemini": [
+          16,
+          12,
+          5
+        ],
+        "raw_pos_xy_cm": [
+          -24,
+          -15
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.24,
+        "y": -0.15,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "yellow_bag_material",
+        "src_id": "yellow_bag_material",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "yellow",
+        "shape_zh": "黄色袋装材料",
+        "kind": "bag",
+        "sx": 0.18,
+        "sy": 0.15,
+        "sz": 0.05,
+        "bbox_1000": [
+          262,
+          282,
+          460,
+          558
+        ],
+        "size_est_cm_gemini": [
+          18,
+          15,
+          6
+        ],
+        "raw_pos_xy_cm": [
+          -18,
+          5
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": true,
+        "x": -0.1735,
+        "y": 0.0379,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "grey_cloth",
+        "src_id": "grey_cloth",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "grey",
+        "shape_zh": "灰色揉皱布料",
+        "kind": "cloth",
+        "sx": 0.28,
+        "sy": 0.22,
+        "sz": 0.012,
+        "bbox_1000": [
+          115,
+          110,
+          488,
+          520
+        ],
+        "size_est_cm_gemini": [
+          28,
+          22,
+          5
+        ],
+        "raw_pos_xy_cm": [
+          -25,
+          18
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": true,
+        "x": -0.2565,
+        "y": 0.1921,
+        "z_bottom": 0.0
+      }
+    ],
+    "xml_load_ok": true,
+    "nbody": 25,
+    "ngeom": 47,
+    "render_stats": {
+      "render_mean_rgb": [
+        85.0,
+        142.7,
+        130.9
+      ],
+      "render_std_rgb": [
+        78.0,
+        49.7,
+        51.9
+      ]
+    }
+  },
+  {
+    "scene_id": "C11_photo_138",
+    "cluster_id": "C11",
+    "rep_rank": 1,
+    "source_key": "photo_138",
+    "source_file": "微信图片_20261225012155_138_2.jpg",
+    "media_type": "photo",
+    "image_size": [
+      3840,
+      2160
+    ],
+    "scene_summary_zh": "绿垫上手持红色泡沫网套特写",
+    "vlm_scene_type": "handheld_closeup",
+    "effective_scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 75
+    },
+    "mapping_mode": "vlm_spatial_layout_approx",
+    "xml": "scenes/C11_photo_138.xml",
+    "compare_image": "previews/compare_C11_photo_138.jpg",
+    "viewcam": {
+      "pitch_deg_used": 75.0,
+      "distance_m": 0.95,
+      "yaw_deg_assumed": 0.0,
+      "target": [
+        0.0,
+        -0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        -0.2459,
+        0.9776
+      ],
+      "note": "按 VLM 估计的俯仰角绕桌子正面(假设 yaw=0)摆放的近似斜视相机；原图真实偏航角未估计"
+    },
+    "mapping_mode_note": "斜视/手持/近似俯拍：采用 VLM 空间布局近似 (pos_xy_cm 归一化到 0.72x0.52m 子工作区，缺失时用 bbox 中心映射)，物体尺寸用 VLM size_est_cm 并按类别截断",
+    "layout": {
+      "workspace_m": {
+        "width": 0.72,
+        "depth": 0.52,
+        "half_x": 0.36,
+        "half_y": 0.26,
+        "note": "object positions estimated by Gemini as pos_xy_cm relative to mat center, uniformly rescaled to fit 0.72 x 0.52 m inner workspace; missing pos falls back to bbox-center mapping"
+      },
+      "scale_applied": 1.0,
+      "nudged_pairs": 0,
+      "fallback_bbox_count": 0
+    },
+    "objects": [
+      {
+        "name": "red_foam_net",
+        "src_id": "red_foam_net",
+        "role": "held_object",
+        "held": true,
+        "color": "red",
+        "shape_zh": "红色泡沫网套",
+        "kind": "ring_mesh",
+        "sx": 0.1,
+        "sy": 0.1,
+        "sz": 0.05,
+        "bbox_1000": [
+          342,
+          297,
+          554,
+          694
+        ],
+        "size_est_cm_gemini": [
+          10,
+          7,
+          7
+        ],
+        "raw_pos_xy_cm": null,
+        "raw_pos_confidence": "low",
+        "pos_source": "held_floating_foreground",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0,
+        "y": -0.215,
+        "z_bottom": 0.1
+      },
+      {
+        "name": "black_mount_part",
+        "src_id": "black_mount_part",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "black",
+        "shape_zh": "黑色异形支架块",
+        "kind": "u_bracket",
+        "sx": 0.08,
+        "sy": 0.06,
+        "sz": 0.04,
+        "bbox_1000": [
+          547,
+          474,
+          672,
+          703
+        ],
+        "size_est_cm_gemini": [
+          8,
+          6,
+          4
+        ],
+        "raw_pos_xy_cm": [
+          8,
+          -5
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.08,
+        "y": -0.05,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "red_printed_part",
+        "src_id": "red_printed_part",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "red",
+        "shape_zh": "红色长条卡槽件",
+        "kind": "box",
+        "sx": 0.09,
+        "sy": 0.05,
+        "sz": 0.03,
+        "bbox_1000": [
+          543,
+          821,
+          661,
+          1000
+        ],
+        "size_est_cm_gemini": [
+          9,
+          5,
+          3
+        ],
+        "raw_pos_xy_cm": [
+          6,
+          -20
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.06,
+        "y": -0.2,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "yellow_clay_bag",
+        "src_id": "yellow_clay_bag",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "yellow",
+        "shape_zh": "黄色超轻黏土袋",
+        "kind": "bag",
+        "sx": 0.2,
+        "sy": 0.15,
+        "sz": 0.05,
+        "bbox_1000": [
+          69,
+          98,
+          488,
+          650
+        ],
+        "size_est_cm_gemini": [
+          20,
+          15,
+          5
+        ],
+        "raw_pos_xy_cm": [
+          -16,
+          10
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.16,
+        "y": 0.1,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "blue_bin_cloth",
+        "src_id": "blue_bin_cloth",
+        "role": "goal_container",
+        "held": false,
+        "color": "blue",
+        "shape_zh": "蓝色收纳筐及抹布",
+        "kind": "cloth",
+        "sx": 0.18,
+        "sy": 0.12,
+        "sz": 0.012,
+        "bbox_1000": [
+          0,
+          434,
+          198,
+          922
+        ],
+        "size_est_cm_gemini": [
+          18,
+          12,
+          8
+        ],
+        "raw_pos_xy_cm": [
+          -28,
+          -10
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.28,
+        "y": -0.1,
+        "z_bottom": 0.0
+      }
+    ],
+    "xml_load_ok": true,
+    "nbody": 24,
+    "ngeom": 61,
+    "render_stats": {
+      "render_mean_rgb": [
+        78.0,
+        137.5,
+        125.6
+      ],
+      "render_std_rgb": [
+        78.7,
+        51.2,
+        53.1
+      ]
+    }
+  },
+  {
+    "scene_id": "C12_video2_f2",
+    "cluster_id": "C12",
+    "rep_rank": 1,
+    "source_key": "video2_f2",
+    "source_file": "vid_2_3054efae_f2.jpg",
+    "media_type": "video_frame",
+    "image_size": [
+      1920,
+      1088
+    ],
+    "scene_summary_zh": "斜拍绿色垫子上的PiPER机械臂",
+    "vlm_scene_type": "arm_closeup",
+    "effective_scene_type": "arm_closeup",
+    "view_angle": {
+      "type": "arm_closeup",
+      "pitch_deg": 25
+    },
+    "mapping_mode": "custom_arm_closeup_layout_approx",
+    "xml": "scenes/C12_video2_f2.xml",
+    "compare_image": "previews/compare_C12_video2_f2.jpg",
+    "mapping_mode_note": "单臂特写场景：绿垫桌面 + 1 台 PiPER 机械臂（腕部加红色相机支架代理）+ 桌面物体近似布局；机械臂处于 Q_HOME 展示姿态",
+    "layout": {
+      "workspace_m": {
+        "width": 0.72,
+        "depth": 0.52,
+        "half_x": 0.36,
+        "half_y": 0.26,
+        "note": "object positions estimated by Gemini as pos_xy_cm relative to mat center, uniformly rescaled to fit 0.72 x 0.52 m inner workspace; missing pos falls back to bbox-center mapping"
+      },
+      "scale_applied": 0.9,
+      "nudged_pairs": 0,
+      "fallback_bbox_count": 0
+    },
+    "objects": [
+      {
+        "name": "white_camera_module",
+        "src_id": "white_camera_module",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color": "white",
+        "shape_zh": "白色方形传感器盒",
+        "kind": "hollow_box",
+        "sx": 0.1,
+        "sy": 0.08,
+        "sz": 0.04,
+        "bbox_1000": [
+          153,
+          780,
+          290,
+          967
+        ],
+        "size_est_cm_gemini": [
+          10,
+          8,
+          4
+        ],
+        "raw_pos_xy_cm": [
+          -15,
+          -18
+        ],
+        "raw_pos_confidence": "medium",
+        "pos_source": "vlm_pos_xy_cm(medium)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0055,
+        "y": -0.1172,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "yellow_object",
+        "src_id": "yellow_object",
+        "role": "target",
+        "held": false,
+        "color": "yellow",
+        "shape_zh": "黄色不规则小件",
+        "kind": "ellipsoid",
+        "sx": 0.08,
+        "sy": 0.06,
+        "sz": 0.05,
+        "bbox_1000": [
+          546,
+          610,
+          596,
+          682
+        ],
+        "size_est_cm_gemini": [
+          8,
+          6,
+          5
+        ],
+        "raw_pos_xy_cm": [
+          35,
+          10
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.32,
+        "y": 0.034,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "blue_object",
+        "src_id": "blue_object",
+        "role": "target",
+        "held": false,
+        "color": "blue",
+        "shape_zh": "蓝色圆润小件",
+        "kind": "box",
+        "sx": 0.07,
+        "sy": 0.06,
+        "sz": 0.05,
+        "bbox_1000": [
+          577,
+          634,
+          625,
+          720
+        ],
+        "size_est_cm_gemini": [
+          7,
+          6,
+          5
+        ],
+        "raw_pos_xy_cm": [
+          40,
+          6
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.32,
+        "y": 0.0124,
+        "z_bottom": 0.0
+      }
+    ],
+    "xml_load_ok": true,
+    "nbody": 13,
+    "ngeom": 32,
+    "render_stats": {
+      "render_mean_rgb": [
+        72.6,
+        136.7,
+        131.8
+      ],
+      "render_std_rgb": [
+        71.7,
+        48.2,
+        48.4
+      ]
+    }
+  },
+  {
+    "scene_id": "C13_photo_129",
+    "cluster_id": "C13",
+    "rep_rank": 1,
+    "source_key": "photo_129",
+    "source_file": "微信图片_20261225012155_129_2.jpg",
+    "media_type": "photo",
+    "image_size": [
+      3840,
+      2160
+    ],
+    "scene_summary_zh": "手持白色塑料杯靠近绿色桌面机械臂",
+    "vlm_scene_type": "handheld_closeup",
+    "effective_scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 50
+    },
+    "mapping_mode": "vlm_spatial_layout_approx",
+    "xml": "scenes/C13_photo_129.xml",
+    "compare_image": "previews/compare_C13_photo_129.jpg",
+    "viewcam": {
+      "pitch_deg_used": 50.0,
+      "distance_m": 0.95,
+      "yaw_deg_assumed": 0.0,
+      "target": [
+        0.0,
+        -0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        -0.6106,
+        0.7877
+      ],
+      "note": "按 VLM 估计的俯仰角绕桌子正面(假设 yaw=0)摆放的近似斜视相机；原图真实偏航角未估计"
+    },
+    "mapping_mode_note": "斜视/手持/近似俯拍：采用 VLM 空间布局近似 (pos_xy_cm 归一化到 0.72x0.52m 子工作区，缺失时用 bbox 中心映射)，物体尺寸用 VLM size_est_cm 并按类别截断",
+    "layout": {
+      "workspace_m": {
+        "width": 0.72,
+        "depth": 0.52,
+        "half_x": 0.36,
+        "half_y": 0.26,
+        "note": "object positions estimated by Gemini as pos_xy_cm relative to mat center, uniformly rescaled to fit 0.72 x 0.52 m inner workspace; missing pos falls back to bbox-center mapping"
+      },
+      "scale_applied": 1.0,
+      "nudged_pairs": 0,
+      "fallback_bbox_count": 0
+    },
+    "objects": [
+      {
+        "name": "white_plastic_cup",
+        "src_id": "white_plastic_cup",
+        "role": "held_object",
+        "held": true,
+        "color": "white",
+        "shape_zh": "圆柱塑料杯",
+        "kind": "cup",
+        "sx": 0.07,
+        "sy": 0.07,
+        "sz": 0.09,
+        "bbox_1000": [
+          482,
+          353,
+          628,
+          636
+        ],
+        "size_est_cm_gemini": [
+          7,
+          7,
+          9
+        ],
+        "raw_pos_xy_cm": null,
+        "raw_pos_confidence": "low",
+        "pos_source": "held_floating_foreground",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.0,
+        "y": -0.215,
+        "z_bottom": 0.1
+      },
+      {
+        "name": "orange_mesh_part",
+        "src_id": "orange_mesh_part",
+        "role": "target",
+        "held": false,
+        "color": "orange",
+        "shape_zh": "网状小零件",
+        "kind": "ring_mesh",
+        "sx": 0.06,
+        "sy": 0.06,
+        "sz": 0.03,
+        "bbox_1000": [
+          514,
+          738,
+          606,
+          853
+        ],
+        "size_est_cm_gemini": [
+          6,
+          4,
+          3
+        ],
+        "raw_pos_xy_cm": [
+          -5,
+          -18
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": -0.05,
+        "y": -0.18,
+        "z_bottom": 0.0
+      },
+      {
+        "name": "black_bracket_part",
+        "src_id": "black_bracket_part",
+        "role": "target",
+        "held": false,
+        "color": "black",
+        "shape_zh": "弧形小支架",
+        "kind": "u_bracket",
+        "sx": 0.06,
+        "sy": 0.04,
+        "sz": 0.03,
+        "bbox_1000": [
+          571,
+          777,
+          661,
+          916
+        ],
+        "size_est_cm_gemini": [
+          6,
+          4,
+          3
+        ],
+        "raw_pos_xy_cm": [
+          2,
+          -22
+        ],
+        "raw_pos_confidence": "low",
+        "pos_source": "vlm_pos_xy_cm(low)",
+        "clamped": false,
+        "nudged": false,
+        "x": 0.02,
+        "y": -0.22,
+        "z_bottom": 0.0
+      }
+    ],
+    "xml_load_ok": true,
+    "nbody": 22,
+    "ngeom": 75,
+    "render_stats": {
+      "render_mean_rgb": [
+        66.7,
+        134.7,
+        128.5
+      ],
+      "render_std_rgb": [
+        66.5,
+        43.8,
+        43.2
+      ]
+    }
+  }
+]

@@ -1,0 +1,126 @@
+{
+  "index": 6,
+  "key": "photo_086",
+  "media_type": "photo",
+  "input_file": "微信图片_20261225012155_86_2.jpg",
+  "image_size": [
+    3840,
+    2160
+  ],
+  "photo_number": 86,
+  "video": null,
+  "video_idx": null,
+  "frame_idx": null,
+  "t_s": null,
+  "video_duration_s": null,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 27.24,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 28.05,
+      "model_latency_s": 27.24,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "tabletop_layout",
+    "view_angle": {
+      "type": "oblique",
+      "pitch_deg": 30
+    },
+    "table_surface": "mixed",
+    "scene_summary_zh": "机械臂抓取黄色物体置于绿垫旁",
+    "keywords": [
+      "green_mat",
+      "robot_arm",
+      "yellow_object",
+      "yellow_basket",
+      "lab_table",
+      "gripper_grasping",
+      "oblique_view"
+    ],
+    "arms_visible": {
+      "count": 1,
+      "mount_red": false
+    },
+    "objects": [
+      {
+        "id": "yellow_grasped_object",
+        "role": "target",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色不规则块",
+        "bbox_1000": [
+          249,
+          671,
+          327,
+          763
+        ],
+        "size_est_cm": [
+          10,
+          8,
+          5
+        ],
+        "pos_xy_cm": [
+          -18,
+          -5
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "yellow_basket",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色镂空圆篮",
+        "bbox_1000": [
+          25,
+          905,
+          193,
+          1000
+        ],
+        "size_est_cm": [
+          20,
+          20,
+          8
+        ],
+        "pos_xy_cm": [
+          -32,
+          -28
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "white_box_device",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "white",
+        "shape_zh": "白色圆角小盒",
+        "bbox_1000": [
+          452,
+          585,
+          522,
+          649
+        ],
+        "size_est_cm": [
+          12,
+          6,
+          5
+        ],
+        "pos_xy_cm": [
+          12,
+          8
+        ],
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "黄色物体放入黄色圆篮"
+  },
+  "cluster_id": "C01",
+  "is_scene_representative": false
+}

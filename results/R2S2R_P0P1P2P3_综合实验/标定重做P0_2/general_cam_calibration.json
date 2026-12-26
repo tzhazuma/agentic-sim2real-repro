@@ -1,0 +1,65 @@
+{
+  "method": "General 3D camera orientation (pitch/roll/yaw all free) + dual base poses global DE/NM on rasterized exact URDF point-cloud IoU, validated with MuJoCo STL segmentation on held-out frames",
+  "params": {
+    "f_px": 740.39,
+    "fovy_deg": 35.921,
+    "cam_pos": [
+      -0.1056,
+      -0.0493,
+      0.8302
+    ],
+    "cam_quat_wxyz": [
+      0.952575,
+      0.294966,
+      -0.04586,
+      -0.059102
+    ],
+    "cam_euler_pitch_roll_yaw_deg": [
+      34.567,
+      -3.656,
+      -5.963
+    ],
+    "L_base_pos": [
+      -0.4247,
+      0.3677,
+      -0.0738
+    ],
+    "L_base_yaw_deg": 60.15,
+    "R_base_pos": [
+      0.6153,
+      0.3454,
+      -0.1062
+    ],
+    "R_base_yaw_deg": 130.158
+  },
+  "mujoco_iou_fit_mean": 0.1827,
+  "mujoco_iou_heldout_mean": 0.1745,
+  "mujoco_iou_heldout_median": 0.1578,
+  "per_frame_heldout_iou": [
+    0.057,
+    0.183,
+    0.243,
+    0.12,
+    0.124,
+    0.309,
+    0.046,
+    0.382,
+    0.274,
+    0.268,
+    0.022,
+    0.149,
+    0.167,
+    0.051,
+    0.359,
+    0.136,
+    0.101,
+    0.286,
+    0.235,
+    0.075,
+    0.001,
+    0.193,
+    0.408,
+    0.0
+  ],
+  "elapsed_s": 83.4
+}

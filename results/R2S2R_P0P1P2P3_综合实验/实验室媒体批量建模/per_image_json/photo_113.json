@@ -1,0 +1,238 @@
+{
+  "index": 31,
+  "key": "photo_113",
+  "media_type": "photo",
+  "input_file": "微信图片_20261225012155_113_2.jpg",
+  "image_size": [
+    3840,
+    2160
+  ],
+  "photo_number": 113,
+  "video": null,
+  "video_idx": null,
+  "frame_idx": null,
+  "t_s": null,
+  "video_duration_s": null,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 21.15,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 21.47,
+      "model_latency_s": 21.15,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 45
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "手持蓝色积木特写背景见绿垫桌面",
+    "keywords": [
+      "blue_block",
+      "held_in_hand",
+      "green_mat",
+      "white_cup",
+      "red_bracket",
+      "black_mount",
+      "robot_arm"
+    ],
+    "arms_visible": {
+      "count": 1,
+      "mount_red": false
+    },
+    "objects": [
+      {
+        "id": "blue_block",
+        "role": "held_object",
+        "held": true,
+        "color_en": "blue",
+        "shape_zh": "蓝色四凸起长条积木",
+        "bbox_1000": [
+          396,
+          160,
+          713,
+          656
+        ],
+        "size_est_cm": [
+          13,
+          3.5,
+          6
+        ],
+        "pos_xy_cm": null,
+        "pos_confidence": "low"
+      },
+      {
+        "id": "white_cup",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "white",
+        "shape_zh": "浅蓝白色塑料圆杯",
+        "bbox_1000": [
+          554,
+          567,
+          646,
+          767
+        ],
+        "size_est_cm": [
+          7,
+          7,
+          9
+        ],
+        "pos_xy_cm": [
+          0,
+          -10
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "red_bracket",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "red",
+        "shape_zh": "红色L型塑料支架",
+        "bbox_1000": [
+          634,
+          712,
+          697,
+          902
+        ],
+        "size_est_cm": [
+          5,
+          5,
+          4
+        ],
+        "pos_xy_cm": [
+          8,
+          -22
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "black_mount",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "black",
+        "shape_zh": "黑色塑料卡扣座",
+        "bbox_1000": [
+          640,
+          540,
+          722,
+          698
+        ],
+        "size_est_cm": [
+          7,
+          5,
+          6
+        ],
+        "pos_xy_cm": [
+          10,
+          -8
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "white_hook_bar",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "white",
+        "shape_zh": "浅灰白色带槽长条",
+        "bbox_1000": [
+          505,
+          588,
+          562,
+          763
+        ],
+        "size_est_cm": [
+          12,
+          3,
+          1.5
+        ],
+        "pos_xy_cm": [
+          -6,
+          -12
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "red_ring",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "red",
+        "shape_zh": "红色波浪形发圈",
+        "bbox_1000": [
+          596,
+          536,
+          675,
+          600
+        ],
+        "size_est_cm": [
+          6,
+          6,
+          1
+        ],
+        "pos_xy_cm": [
+          4,
+          -3
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "black_screw",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "black",
+        "shape_zh": "黑色小螺丝",
+        "bbox_1000": [
+          536,
+          848,
+          557,
+          950
+        ],
+        "size_est_cm": [
+          1,
+          1,
+          5
+        ],
+        "pos_xy_cm": [
+          -5,
+          -28
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "yellow_disc",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色波浪边圆片",
+        "bbox_1000": [
+          384,
+          842,
+          429,
+          986
+        ],
+        "size_est_cm": [
+          6,
+          6,
+          2
+        ],
+        "pos_xy_cm": [
+          -20,
+          -28
+        ],
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "将蓝色积木放入杯中"
+  },
+  "cluster_id": "C04",
+  "is_scene_representative": false
+}

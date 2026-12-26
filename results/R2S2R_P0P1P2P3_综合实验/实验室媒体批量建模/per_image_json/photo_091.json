@@ -1,0 +1,242 @@
+{
+  "index": 10,
+  "key": "photo_091",
+  "media_type": "photo",
+  "input_file": "微信图片_20261225012155_91_2.jpg",
+  "image_size": [
+    3840,
+    2160
+  ],
+  "photo_number": 91,
+  "video": null,
+  "video_idx": null,
+  "frame_idx": null,
+  "t_s": null,
+  "video_duration_s": null,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 32.05,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 32.63,
+      "model_latency_s": 32.05,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "tabletop_layout",
+    "view_angle": {
+      "type": "top_down",
+      "pitch_deg": 80
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "绿垫桌面俯拍，散落杯盒积木与打印件",
+    "keywords": [
+      "green_mat",
+      "top_down",
+      "blue_bin",
+      "white_cup",
+      "blue_block",
+      "3d_print",
+      "red_part",
+      "yellow_clay"
+    ],
+    "arms_visible": {
+      "count": 0,
+      "mount_red": false
+    },
+    "objects": [
+      {
+        "id": "blue_bin",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "蓝色塑料收纳盒",
+        "bbox_1000": [
+          141,
+          424,
+          399,
+          715
+        ],
+        "size_est_cm": [
+          20,
+          14,
+          10
+        ],
+        "pos_xy_cm": [
+          -23,
+          -4
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "white_cup",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "white",
+        "shape_zh": "浅蓝白色塑料杯",
+        "bbox_1000": [
+          507,
+          412,
+          626,
+          655
+        ],
+        "size_est_cm": [
+          7,
+          7,
+          9
+        ],
+        "pos_xy_cm": [
+          0,
+          -2
+        ],
+        "pos_confidence": "high"
+      },
+      {
+        "id": "blue_block",
+        "role": "target",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "蓝色四粒长条积木",
+        "bbox_1000": [
+          396,
+          658,
+          499,
+          1000
+        ],
+        "size_est_cm": [
+          13,
+          3.5,
+          3
+        ],
+        "pos_xy_cm": [
+          -9,
+          -24
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "white_slotted_bar",
+        "role": "target",
+        "held": false,
+        "color_en": "white",
+        "shape_zh": "浅色开槽长条打印件",
+        "bbox_1000": [
+          449,
+          343,
+          507,
+          667
+        ],
+        "size_est_cm": [
+          14,
+          3.5,
+          1.5
+        ],
+        "pos_xy_cm": [
+          -6,
+          0
+        ],
+        "pos_confidence": "high"
+      },
+      {
+        "id": "red_3d_part",
+        "role": "target",
+        "held": false,
+        "color_en": "red",
+        "shape_zh": "红色支架状打印件",
+        "bbox_1000": [
+          626,
+          608,
+          701,
+          858
+        ],
+        "size_est_cm": [
+          10,
+          5,
+          5
+        ],
+        "pos_xy_cm": [
+          9,
+          -17
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "black_3d_part",
+        "role": "target",
+        "held": false,
+        "color_en": "black",
+        "shape_zh": "黑色底座状打印件",
+        "bbox_1000": [
+          614,
+          340,
+          715,
+          541
+        ],
+        "size_est_cm": [
+          8,
+          6,
+          5
+        ],
+        "pos_xy_cm": [
+          9,
+          4
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "orange_mesh_band",
+        "role": "target",
+        "held": false,
+        "color_en": "orange",
+        "shape_zh": "橙色网状发圈",
+        "bbox_1000": [
+          549,
+          327,
+          650,
+          439
+        ],
+        "size_est_cm": [
+          7,
+          5,
+          3
+        ],
+        "pos_xy_cm": [
+          3,
+          9
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "yellow_clay_bag",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色袋装超轻黏土",
+        "bbox_1000": [
+          209,
+          65,
+          561,
+          440
+        ],
+        "size_est_cm": [
+          24,
+          18,
+          6
+        ],
+        "pos_xy_cm": [
+          -14,
+          19
+        ],
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "将桌面目标物分拣入盒"
+  },
+  "cluster_id": "C01",
+  "is_scene_representative": false
+}

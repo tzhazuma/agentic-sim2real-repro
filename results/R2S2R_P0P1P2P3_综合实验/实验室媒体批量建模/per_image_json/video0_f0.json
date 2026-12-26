@@ -1,0 +1,99 @@
+{
+  "index": 85,
+  "key": "video0_f0",
+  "media_type": "video_frame",
+  "input_file": "vid_0_1b6b4cef_f0.jpg",
+  "image_size": [
+    1920,
+    1080
+  ],
+  "photo_number": null,
+  "video": "1b6b4cef49143cc27f105c82a67587f9.mp4",
+  "video_idx": 0,
+  "frame_idx": 0,
+  "t_s": 0.05,
+  "video_duration_s": 12.54,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 21.51,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 21.79,
+      "model_latency_s": 21.51,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 40
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "手持黄色物体与绿垫上黄镂空盘",
+    "keywords": [
+      "yellow_object",
+      "held_in_hand",
+      "yellow_basket",
+      "green_mat",
+      "robot_arm",
+      "red_camera_mount"
+    ],
+    "arms_visible": {
+      "count": 1,
+      "mount_red": true
+    },
+    "objects": [
+      {
+        "id": "yellow_held_object",
+        "role": "held_object",
+        "held": true,
+        "color_en": "yellow",
+        "shape_zh": "带凹槽黄色块",
+        "bbox_1000": [
+          152,
+          181,
+          468,
+          645
+        ],
+        "size_est_cm": [
+          12,
+          8,
+          4
+        ],
+        "pos_xy_cm": null,
+        "pos_confidence": "low"
+      },
+      {
+        "id": "yellow_mesh_basket",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色镂空圆盘",
+        "bbox_1000": [
+          199,
+          586,
+          406,
+          912
+        ],
+        "size_est_cm": [
+          12,
+          12,
+          3
+        ],
+        "pos_xy_cm": [
+          -18,
+          -15
+        ],
+        "pos_confidence": "medium"
+      }
+    ],
+    "expected_goal_state_zh": "黄色物体放入黄盘"
+  },
+  "cluster_id": "C03",
+  "is_scene_representative": false
+}

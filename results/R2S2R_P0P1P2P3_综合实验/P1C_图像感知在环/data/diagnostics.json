@@ -1,0 +1,44 @@
+{
+  "home_pose_topcam": {
+    "yellow": {
+      "area": 792
+    },
+    "orange": null,
+    "basket": {
+      "area": 82901
+    }
+  },
+  "hover_z020_reach": {
+    "L": {
+      "target_z": 0.2,
+      "ok": false,
+      "err_mm": 47.4,
+      "tcp": [
+        -0.1596,
+        0.0131,
+        0.2062
+      ]
+    },
+    "R": {
+      "target_z": 0.2,
+      "ok": false,
+      "err_mm": 46.7,
+      "tcp": [
+        0.2694,
+        -0.0085,
+        0.2061
+      ]
+    }
+  },
+  "hover_z014_topcam_yellow": {
+    "found": false,
+    "detail": null,
+    "hover_ok": true,
+    "hover_err_mm": 6.2
+  },
+  "hover_z014_wristcam_yellow": {
+    "found": true,
+    "area": 19896,
+    "err_mm": 0.422
+  }
+}

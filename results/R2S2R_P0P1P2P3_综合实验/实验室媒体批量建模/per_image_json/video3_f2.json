@@ -1,0 +1,170 @@
+{
+  "index": 99,
+  "key": "video3_f2",
+  "media_type": "video_frame",
+  "input_file": "vid_3_e4c48b18_f2.jpg",
+  "image_size": [
+    1920,
+    1080
+  ],
+  "photo_number": null,
+  "video": "e4c48b1801dd71c1ffc8b921c7257025.mp4",
+  "video_idx": 3,
+  "frame_idx": 2,
+  "t_s": 58.58,
+  "video_duration_s": 87.43,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 17.75,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 17.99,
+      "model_latency_s": 17.75,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 50
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "手持荧光黄软块，背景有绿垫与杯盒",
+    "keywords": [
+      "yellow_object",
+      "held_in_hand",
+      "green_mat",
+      "robot_arm",
+      "red_camera_mount",
+      "blue_bin",
+      "light_blue_cup",
+      "handheld_closeup"
+    ],
+    "arms_visible": {
+      "count": 1,
+      "mount_red": true
+    },
+    "objects": [
+      {
+        "id": "yellow_soft_block",
+        "role": "held_object",
+        "held": true,
+        "color_en": "yellow",
+        "shape_zh": "不规则圆扁软块",
+        "bbox_1000": [
+          505,
+          260,
+          670,
+          540
+        ],
+        "size_est_cm": [
+          6,
+          6,
+          4
+        ],
+        "pos_xy_cm": null,
+        "pos_confidence": "low"
+      },
+      {
+        "id": "light_blue_cup",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "light_blue",
+        "shape_zh": "圆柱形塑料杯",
+        "bbox_1000": [
+          489,
+          520,
+          572,
+          665
+        ],
+        "size_est_cm": [
+          7,
+          7,
+          9
+        ],
+        "pos_xy_cm": [
+          -2,
+          -5
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "red_holder",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "red",
+        "shape_zh": "红色小卡槽件",
+        "bbox_1000": [
+          575,
+          675,
+          640,
+          860
+        ],
+        "size_est_cm": [
+          6,
+          5,
+          3
+        ],
+        "pos_xy_cm": [
+          8,
+          -18
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "blue_storage_bin",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "蓝色塑料收纳盒",
+        "bbox_1000": [
+          185,
+          525,
+          342,
+          765
+        ],
+        "size_est_cm": [
+          22,
+          16,
+          9
+        ],
+        "pos_xy_cm": [
+          -28,
+          -8
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "yellow_bag",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "荧光黄包装袋",
+        "bbox_1000": [
+          248,
+          260,
+          400,
+          535
+        ],
+        "size_est_cm": [
+          16,
+          14,
+          5
+        ],
+        "pos_xy_cm": [
+          -24,
+          10
+        ],
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "将黄色物体放入杯或盒"
+  },
+  "cluster_id": "C03",
+  "is_scene_representative": false
+}

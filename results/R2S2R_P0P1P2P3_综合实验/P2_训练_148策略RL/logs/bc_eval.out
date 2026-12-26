@@ -1,0 +1,6 @@
+[eval] ckpt/bc.pt: train 1.000 hard 1.000
+Exception ignored while calling deallocator <function Pool.__del__ at 0x7073656b8b40>:
+Traceback (most recent call last):
+  File "/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/multiprocessing/pool.py", line 271, in __del__
+  File "/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/multiprocessing/queues.py", line 391, in put
+AttributeError: 'NoneType' object has no attribute 'dumps'

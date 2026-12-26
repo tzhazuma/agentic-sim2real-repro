@@ -1,0 +1,20 @@
++ timeout 400 env MUJOCO_GL=egl CUDA_VISIBLE_DEVICES=3 PYTHONPATH=/data/tangzh/liberoplus_dl/stubs:/data/tangzh/LIBERO-plus-main LIBERO_CONFIG_PATH=/data/tangzh/r2s2r_libero_eval/liberoplus_cfg /data/tangzh/liberoplus_venv/bin/python -u eval_libero_p3.py --benchmark liberoplus --task libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl --policy random --n-episodes 10 --seed-base 0 --max-steps 400 --out results/liberoplus_random.json
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /data/tangzh/liberoplus_venv/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+{"ep": 0, "seed": 0, "success": false, "steps": 400, "sim_t": null, "wall_s": 9.5247, "step_ms": 19.651}
+{"ep": 1, "seed": 1, "success": false, "steps": 400, "sim_t": null, "wall_s": 7.9019, "step_ms": 17.194}
+{"ep": 2, "seed": 2, "success": false, "steps": 400, "sim_t": null, "wall_s": 6.8246, "step_ms": 14.621}
+{"ep": 3, "seed": 3, "success": false, "steps": 400, "sim_t": null, "wall_s": 6.7494, "step_ms": 14.695}
+{"ep": 4, "seed": 4, "success": false, "steps": 400, "sim_t": null, "wall_s": 6.9014, "step_ms": 15.07}
+{"ep": 5, "seed": 5, "success": false, "steps": 400, "sim_t": null, "wall_s": 6.7502, "step_ms": 14.736}
+{"ep": 6, "seed": 6, "success": false, "steps": 400, "sim_t": null, "wall_s": 7.3848, "step_ms": 16.314}
+{"ep": 7, "seed": 7, "success": false, "steps": 400, "sim_t": null, "wall_s": 8.4283, "step_ms": 18.838}
+{"ep": 8, "seed": 8, "success": false, "steps": 400, "sim_t": null, "wall_s": 7.9006, "step_ms": 17.351}
+{"ep": 9, "seed": 9, "success": false, "steps": 400, "sim_t": null, "wall_s": 6.752, "step_ms": 14.654}
+SUMMARY {"benchmark": "liberoplus", "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl", "policy_type": "random", "n_episodes": 10, "successes": 0, "sr": 0.0, "mean_success_sim_time_s": null, "step_wall_ms_mean_of_eps": 16.312, "render_ms_mean": null}
+SAVED results/liberoplus_random.json

@@ -1,0 +1,126 @@
+{
+  "index": 94,
+  "key": "video2_f1",
+  "media_type": "video_frame",
+  "input_file": "vid_2_3054efae_f1.jpg",
+  "image_size": [
+    1920,
+    1088
+  ],
+  "photo_number": null,
+  "video": "3054efaeee1b483d620673d429a6163c.mp4",
+  "video_idx": 2,
+  "frame_idx": 1,
+  "t_s": 3.81,
+  "video_duration_s": 11.21,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 21.34,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 21.6,
+      "model_latency_s": 21.34,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "tabletop_layout",
+    "view_angle": {
+      "type": "oblique",
+      "pitch_deg": 40
+    },
+    "table_surface": "mixed",
+    "scene_summary_zh": "双臂抓取黄色物体放入黄筐",
+    "keywords": [
+      "robot_arm",
+      "green_mat",
+      "yellow_basket",
+      "yellow_object",
+      "red_camera_mount",
+      "white_camera",
+      "tabletop_oblique"
+    ],
+    "arms_visible": {
+      "count": 2,
+      "mount_red": true
+    },
+    "objects": [
+      {
+        "id": "yellow_basket",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色镂空圆筐",
+        "bbox_1000": [
+          12,
+          621,
+          210,
+          884
+        ],
+        "size_est_cm": [
+          18,
+          18,
+          5
+        ],
+        "pos_xy_cm": [
+          -25,
+          -22
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "yellow_target_object",
+        "role": "target",
+        "held": true,
+        "color_en": "yellow",
+        "shape_zh": "黄色不规则小件",
+        "bbox_1000": [
+          242,
+          374,
+          332,
+          473
+        ],
+        "size_est_cm": [
+          8,
+          6,
+          5
+        ],
+        "pos_xy_cm": [
+          -18,
+          8
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "white_depth_camera",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "white",
+        "shape_zh": "白色矩形相机",
+        "bbox_1000": [
+          450,
+          275,
+          532,
+          374
+        ],
+        "size_est_cm": [
+          10,
+          6,
+          2
+        ],
+        "pos_xy_cm": [
+          6,
+          18
+        ],
+        "pos_confidence": "medium"
+      }
+    ],
+    "expected_goal_state_zh": "黄物放入黄色圆筐"
+  },
+  "cluster_id": "C01",
+  "is_scene_representative": false
+}

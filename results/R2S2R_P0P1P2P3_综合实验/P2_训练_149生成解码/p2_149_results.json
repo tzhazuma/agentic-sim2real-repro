@@ -1,0 +1,621 @@
+{
+  "platform": {
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "cuda_visible_devices": "1",
+    "torch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "device_capability": [
+      12,
+      0
+    ],
+    "total_memory_GB": 33.67,
+    "server": "10.19.138.149 (GPU1 only, CUDA_VISIBLE_DEVICES=1)",
+    "python": "/home/tangzh/qwen4-5090/sglang-env/bin/python"
+  },
+  "data": {
+    "n_train": 357,
+    "n_val": 63,
+    "n_extra_test": 200,
+    "seq_len": 80,
+    "action_dim": 7,
+    "act_mean": [
+      0.009308354929089546,
+      1.865065097808838,
+      -1.4890023469924927,
+      0.00608836067840457,
+      1.0709750652313232,
+      1.4097710847854614,
+      0.5249999761581421
+    ],
+    "act_std": [
+      0.10375525802373886,
+      0.3033358156681061,
+      0.5086118578910828,
+      0.019999999552965164,
+      0.15770946443080902,
+      0.4127906262874603,
+      0.49931278824806213
+    ],
+    "cond_mean": [
+      -0.20476646721363068,
+      0.013906597159802914,
+      0.010379941202700138,
+      0.011548983864486217
+    ],
+    "cond_std": [
+      0.024616627022624016,
+      0.034907788038253784,
+      0.022521376609802246,
+      0.0282477755099535
+    ],
+    "note": "complete pick-and-place expert trajectories generated with local MuJoCo + DualPiperIK, 620/620 verified physically successful under replay protocol",
+    "provenance": {
+      "provided_dataset": "复现结果/专家轨迹数据集/expert_trajs.npz (used for cond splits only; trajectories were truncated)",
+      "provided_dataset_audit": {
+        "summary": "provided seq_train/seq_val only contain the approach/hover phase: 80 frames stop at TCP z≈0.178-0.180 with gripper constant ≈1.0",
+        "gripper_dim_min": 0.99936,
+        "gripper_dim_max": 1.00616,
+        "fk_tcp_end_z_range_m": [
+          0.17848,
+          0.18047
+        ],
+        "fk_tcp_end_x_minus_block_x_mean_m": 0.0326,
+        "fk_tcp_end_y_minus_block_y_mean_abs_m": 0.00257,
+        "corr_tcp_end_x_vs_target_drop_x": 0.031,
+        "corr_tcp_end_y_vs_target_drop_y": -0.088,
+        "local_physics_replay_success_val63": "0/63 (0.0%)",
+        "conclusion": "trajectories never descend to grasp, never close gripper and do not depend on drop target; physical pick-and-place is impossible -> regenerated complete expert trajectories"
+      },
+      "regenerated_dataset": {
+        "file": "expert_full.npz (local temp; regenerated with same 07_put_block_inside_basket.xml + DualPiperIK)",
+        "n_generated_total": 620,
+        "n_replay_verified_success": 620,
+        "split": {
+          "train": 357,
+          "val": 63,
+          "extra_test_conditions": 200
+        },
+        "cond_sampling_ranges": {
+          "block_x": [
+            -0.246,
+            -0.16
+          ],
+          "block_y": [
+            -0.045,
+            0.075
+          ],
+          "drop_x": [
+            -0.029,
+            0.051
+          ],
+          "drop_y": [
+            -0.039,
+            0.06
+          ]
+        },
+        "train_cond_matches_provided_cond_train": true,
+        "val_cond_matches_provided_cond_val": true,
+        "generation_schedule": "80 frames @ 16 substeps (dt=0.002, 2.56 s): hover z=0.150 (f0-20), descend z=0.040 (f20-32), close gripper (f32-40), lift (f40-50), carry (f50-62), descend to z=0.135 (f62-70), open (f70-75), retreat (f75-80)",
+        "physical_replay_protocol": "fresh scene, DualPiperIK.init_home(), set yellow_block xy to cond[:2], 80 frames x 16 mj_step with ctrl=seq[t,:6] and gripper stroke=clip(seq[t,6],0,1)*0.035 (L_act7=+stroke, L_act8=-stroke), then 40 settle mj_step; success iff block centroid inside white_basket cavity (|x-bc_x|<0.14, |y-bc_y|<0.16, 0.005<z<0.09)"
+      }
+    }
+  },
+  "models": {
+    "bc_mlp": {
+      "params": 414215,
+      "train_time_s": 71.9,
+      "best_epoch": 15,
+      "val_mse_norm": 0.009449399076402187,
+      "val_mse_phys": 5.076865272712894e-05,
+      "latency_ms_per_traj_b1": 0.831,
+      "note": "MLP(cond, sinusoidal time index) -> action per timestep; full 80x7 produced in a single forward pass"
+    },
+    "diffusion": {
+      "params": 2462407,
+      "ch": 192,
+      "n_blocks": 8,
+      "n_diffusion_steps": 100,
+      "schedule": "cosine",
+      "train_steps": 9000,
+      "batch_size": 64,
+      "lr": 0.0002,
+      "train_time_s": 364.0,
+      "best_step": 8499,
+      "best_val_eps_mse": 0.0037582009099423885,
+      "samples": {
+        "ddim_100": {
+          "sampling_steps": 100,
+          "val_mse_norm_mean3seeds": 0.053518583377202354,
+          "val_mse_norm_std3seeds": 0.012222498401699543,
+          "val_mse_norm_seeds": [
+            0.0684942752122879,
+            0.05350607633590698,
+            0.03855539858341217
+          ],
+          "latency_ms_per_traj_b1": 358.908,
+          "clip_denoise": 3.0
+        },
+        "ddim_20": {
+          "sampling_steps": 20,
+          "val_mse_norm_mean3seeds": 0.047203678637742996,
+          "val_mse_norm_std3seeds": 0.009713324226747524,
+          "val_mse_norm_seeds": [
+            0.057707760483026505,
+            0.04961787536740303,
+            0.034285400062799454
+          ],
+          "latency_ms_per_traj_b1": 111.448,
+          "clip_denoise": 3.0,
+          "val_mse_norm_seed2026": 0.06157633662223816
+        },
+        "ddim_10": {
+          "sampling_steps": 10,
+          "val_mse_norm_mean3seeds": 0.04657399902741114,
+          "val_mse_norm_std3seeds": 0.007081368785020633,
+          "val_mse_norm_seeds": [
+            0.05521856248378754,
+            0.046630337834358215,
+            0.03787309676408768
+          ],
+          "latency_ms_per_traj_b1": 57.815,
+          "clip_denoise": 3.0,
+          "val_mse_norm_seed2026": 0.05999713018536568
+        },
+        "ddim_4": {
+          "sampling_steps": 4,
+          "val_mse_norm_mean3seeds": 0.24169116715590158,
+          "val_mse_norm_std3seeds": 0.015534435291208452,
+          "val_mse_norm_seeds": [
+            0.26287177205085754,
+            0.2361520528793335,
+            0.22604967653751373
+          ],
+          "latency_ms_per_traj_b1": 23.134,
+          "clip_denoise": 3.0,
+          "val_mse_norm_seed2026": 0.30761370062828064
+        },
+        "ddim_2": {
+          "sampling_steps": 2,
+          "val_mse_norm_mean3seeds": 1.9002293745676677,
+          "val_mse_norm_std3seeds": 0.03152813131989432,
+          "val_mse_norm_seeds": [
+            1.9392755031585693,
+            1.862062692642212,
+            1.8993499279022217
+          ],
+          "latency_ms_per_traj_b1": 9.219,
+          "clip_denoise": 3.0
+        },
+        "ddpm_100": {
+          "sampling_steps": 100,
+          "val_mse_norm_mean3seeds": 0.029045868044098217,
+          "val_mse_norm_std3seeds": 0.005436934705288378,
+          "val_mse_norm_seeds": [
+            0.0246591679751873,
+            0.025770394131541252,
+            0.0367080420255661
+          ],
+          "latency_ms_per_traj_b1": 334.978,
+          "clip_denoise": 3.0
+        }
+      },
+      "note": "v2 retrain; sampling uses clamped x0 (|x0|<=3) because cosine T=100 has beta_99=0.999",
+      "samples_note": "DDIM sampling with deterministic eta=0 and clipped x0 (|x0|<=3); val_mse_norm reported as mean±std over 3 seeds (999/1000/1001) on held-out 63 val trajectories; latency = batch 1 on RTX 5090, eager PyTorch"
+    },
+    "diffusion_v1_attempt": {
+      "params": 1301927,
+      "note": "first run (4000 steps, ch=160, 6 blocks): val eps-MSE 0.0101, but unclipped DDIM/DDPM sampling numerically exploded (cosine T=100 has beta_99->0.999); with x0 clipping it gave val MSE 0.376@20steps / 0.88@4steps and only 31.7% / 6.3% physics success on 63 val conds -> retrained as v2"
+    }
+  },
+  "tokenizers": {
+    "v1_b16": {
+      "type": "uniform_bin",
+      "vocab_size": 114,
+      "token_len": 560,
+      "quantizer": {
+        "B": 16
+      },
+      "recon_mse_norm": 0.004546596668660641,
+      "recon_mse_phys": 0.0004941226216033101,
+      "gpt_params": 3375218,
+      "gpt_train_time_s": 83.2,
+      "best_epoch": 60,
+      "val_token_nll": 0.10346509516239166,
+      "val_token_acc_teacher_forcing": 0.9628968238830566,
+      "val_token_acc_greedy_gen": 0.8189625850340136,
+      "val_gen_mse_norm": 0.03208302706480026,
+      "val_gen_mse_phys": 0.0011609852081164718,
+      "ttft_ms_b1": 2.038,
+      "full_gen_ms_per_traj_b1": 876.533,
+      "per_token_ms_b1": 1.564,
+      "batched_val_gen_ms_per_traj": 47.74,
+      "generation": "greedy temperature=0, KV cache (prefix cached), eager PyTorch, batch=1 timing",
+      "val_seq_exact_match_greedy": 0.0,
+      "test_token_acc_greedy_gen": 0.8255024443237371,
+      "kv_cache_note": "re-evaluated after fixing GPTBlock cache return in generate(); weights unchanged"
+    },
+    "v1_b64": {
+      "type": "uniform_bin",
+      "vocab_size": 450,
+      "token_len": 560,
+      "quantizer": {
+        "B": 64
+      },
+      "recon_mse_norm": 0.00027023375150747597,
+      "recon_mse_phys": 3.060268863919191e-05,
+      "gpt_params": 3547586,
+      "gpt_train_time_s": 83.7,
+      "best_epoch": 75,
+      "val_token_nll": 0.38977670669555664,
+      "val_token_acc_teacher_forcing": 0.8649659752845764,
+      "val_token_acc_greedy_gen": 0.6405612244897959,
+      "val_gen_mse_norm": 0.032802946865558624,
+      "val_gen_mse_phys": 0.0007060389616526663,
+      "ttft_ms_b1": 2.525,
+      "full_gen_ms_per_traj_b1": 875.74,
+      "per_token_ms_b1": 1.562,
+      "batched_val_gen_ms_per_traj": 32.091,
+      "generation": "greedy temperature=0, KV cache (prefix cached), eager PyTorch, batch=1 timing",
+      "val_seq_exact_match_greedy": 0.0,
+      "test_token_acc_greedy_gen": 0.6380024443237371,
+      "kv_cache_note": "re-evaluated after fixing GPTBlock cache return in generate(); weights unchanged"
+    },
+    "vq_c1_k256": {
+      "type": "vq",
+      "vocab_size": 258,
+      "token_len": 80,
+      "quantizer": {
+        "K": 256,
+        "chunk": 1
+      },
+      "recon_mse_norm": 0.009841433726251125,
+      "recon_mse_phys": 0.0006554709398187697,
+      "gpt_params": 3449090,
+      "gpt_train_time_s": 82.7,
+      "best_epoch": 35,
+      "val_token_nll": 0.27073532342910767,
+      "val_token_acc_teacher_forcing": 0.916269838809967,
+      "val_token_acc_greedy_gen": 0.7033730158730159,
+      "val_gen_mse_norm": 0.020681994035840034,
+      "val_gen_mse_phys": 0.0008278716122731566,
+      "ttft_ms_b1": 2.045,
+      "full_gen_ms_per_traj_b1": 126.914,
+      "per_token_ms_b1": 1.581,
+      "batched_val_gen_ms_per_traj": 4.637,
+      "generation": "greedy temperature=0, KV cache (prefix cached), eager PyTorch, batch=1 timing",
+      "val_seq_exact_match_greedy": 0.0,
+      "test_token_acc_greedy_gen": 0.6830798479087452,
+      "kv_cache_note": "re-evaluated after fixing GPTBlock cache return in generate(); weights unchanged"
+    },
+    "vq_c4_k256": {
+      "type": "vq",
+      "vocab_size": 258,
+      "token_len": 20,
+      "quantizer": {
+        "K": 256,
+        "chunk": 4
+      },
+      "recon_mse_norm": 0.007301265839487314,
+      "recon_mse_phys": 0.0005227220826782286,
+      "gpt_params": 3449090,
+      "gpt_train_time_s": 82.6,
+      "best_epoch": 25,
+      "val_token_nll": 0.5448570847511292,
+      "val_token_acc_teacher_forcing": 0.8388888835906982,
+      "val_token_acc_greedy_gen": 0.696031746031746,
+      "val_gen_mse_norm": 0.023032771423459053,
+      "val_gen_mse_phys": 0.0006882926099933684,
+      "ttft_ms_b1": 2.049,
+      "full_gen_ms_per_traj_b1": 31.777,
+      "per_token_ms_b1": 1.565,
+      "batched_val_gen_ms_per_traj": 1.223,
+      "generation": "greedy temperature=0, KV cache (prefix cached), eager PyTorch, batch=1 timing",
+      "val_seq_exact_match_greedy": 0.07936507936507936,
+      "test_token_acc_greedy_gen": 0.679277566539924,
+      "kv_cache_note": "re-evaluated after fixing GPTBlock cache return in generate(); weights unchanged"
+    },
+    "vq_c4_k64": {
+      "type": "vq",
+      "vocab_size": 66,
+      "token_len": 20,
+      "quantizer": {
+        "K": 64,
+        "chunk": 4
+      },
+      "recon_mse_norm": 0.02781667560338974,
+      "recon_mse_phys": 0.001776725286617875,
+      "gpt_params": 3350594,
+      "gpt_train_time_s": 82.7,
+      "best_epoch": 30,
+      "val_token_nll": 0.14395838975906372,
+      "val_token_acc_teacher_forcing": 0.9484127163887024,
+      "val_token_acc_greedy_gen": 0.8698412698412699,
+      "val_gen_mse_norm": 0.039953310042619705,
+      "val_gen_mse_phys": 0.0019127592677250504,
+      "ttft_ms_b1": 2.046,
+      "full_gen_ms_per_traj_b1": 31.78,
+      "per_token_ms_b1": 1.565,
+      "batched_val_gen_ms_per_traj": 1.188,
+      "generation": "greedy temperature=0, KV cache (prefix cached), eager PyTorch, batch=1 timing",
+      "val_seq_exact_match_greedy": 0.3333333333333333,
+      "test_token_acc_greedy_gen": 0.8804182509505704,
+      "kv_cache_note": "re-evaluated after fixing GPTBlock cache return in generate(); weights unchanged"
+    }
+  },
+  "latency_summary_ms_per_traj_b1": {
+    "bc_mlp_one_shot": 0.831,
+    "dp_ddpm_100": 334.978,
+    "dp_ddim_20": 111.448,
+    "dp_ddim_10": 57.815,
+    "dp_ddim_4": 23.134,
+    "gpt_v1_b16": 876.533,
+    "gpt_v1_b64": 875.74,
+    "gpt_vq_c1_k256": 126.914,
+    "gpt_vq_c4_k256": 31.777,
+    "gpt_vq_c4_k64": 31.78,
+    "notes": "All batch=1 latency measured on RTX 5090 GPU1 in eager PyTorch with cuda synchronize (ms per trajectory). BC-MLP: single forward producing 80x7; DP: full denoising loop; AR GPT: TTFT (prefix+first token) is ~2.0-2.5 ms, then ~1.56 ms/token serial greedy decoding with KV cache. Batched generation (e.g. 263 conditions at once) is much faster per trajectory (GPT V1 33-48 ms/traj, VQ-c4 1.2 ms/traj)."
+  },
+  "physical_success": {
+    "protocol": "fresh scene, DualPiperIK.init_home(), set yellow_block xy to cond[:2], 80 frames x 16 mj_step with ctrl=seq[t,:6] and gripper stroke=clip(seq[t,6],0,1)*0.035 (L_act7=+stroke, L_act8=-stroke), then 40 settle mj_step; success iff block centroid inside white_basket cavity (|x-bc_x|<0.14, |y-bc_y|<0.16, 0.005<z<0.09)",
+    "eval_conditions": "263 = provided cond_val (63) + 200 uniformly sampled new conditions from the same ranges",
+    "eval_platform": "local Windows MuJoCo (same scene XML 07_put_block_inside_basket.xml, CPU)",
+    "note_oracle": "oracle_<tokenizer> = ground-truth trajectory quantized to tokens then decoded (tokenizer-only upper bound, no AR model)",
+    "results": {
+      "expert": {
+        "n_test": 263,
+        "success_rate": 1.0,
+        "n_success": 263,
+        "success_rate_val63": 1.0,
+        "success_rate_extra200": 1.0,
+        "lift_rate_maxz_gt_0.08": 1.0,
+        "basket_moved_rate_dx_gt_1cm": 0.0,
+        "block_final_xy_mean": [
+          0.049581778079338557,
+          0.013171352677139194
+        ],
+        "block_final_z_mean": 0.027938020092955953,
+        "episode_wall_ms_mean": 37.674645631230604,
+        "sim_time_s": 3.2399999999998648,
+        "eval_wall_s": 3.0
+      },
+      "bc_mlp": {
+        "n_test": 263,
+        "success_rate": 1.0,
+        "n_success": 263,
+        "success_rate_val63": 1.0,
+        "success_rate_extra200": 1.0,
+        "lift_rate_maxz_gt_0.08": 1.0,
+        "basket_moved_rate_dx_gt_1cm": 0.0,
+        "block_final_xy_mean": [
+          0.051143487733263444,
+          0.012598981765939337
+        ],
+        "block_final_z_mean": 0.028035982523658028,
+        "episode_wall_ms_mean": 37.57109810304279,
+        "sim_time_s": 3.2399999999998648,
+        "eval_wall_s": 2.7
+      },
+      "dp_ddim20": {
+        "n_test": 263,
+        "success_rate": 0.973384030418251,
+        "n_success": 256,
+        "success_rate_val63": 0.9523809523809523,
+        "success_rate_extra200": 0.98,
+        "lift_rate_maxz_gt_0.08": 0.9809885931558935,
+        "basket_moved_rate_dx_gt_1cm": 0.022813688212927757,
+        "block_final_xy_mean": [
+          0.04302770235591266,
+          0.012442370300302137
+        ],
+        "block_final_z_mean": 0.028767320953398685,
+        "episode_wall_ms_mean": 37.91190873957221,
+        "sim_time_s": 3.2399999999998648,
+        "eval_wall_s": 2.7
+      },
+      "dp_ddim10": {
+        "n_test": 263,
+        "success_rate": 0.9619771863117871,
+        "n_success": 253,
+        "success_rate_val63": 0.9206349206349206,
+        "success_rate_extra200": 0.975,
+        "lift_rate_maxz_gt_0.08": 0.9771863117870723,
+        "basket_moved_rate_dx_gt_1cm": 0.03802281368821293,
+        "block_final_xy_mean": [
+          0.038657797056962234,
+          0.012539045636574962
+        ],
+        "block_final_z_mean": 0.028997419964870805,
+        "episode_wall_ms_mean": 35.75724600451315,
+        "sim_time_s": 3.2399999999998648,
+        "eval_wall_s": 2.7
+      },
+      "dp_ddim4": {
+        "n_test": 263,
+        "success_rate": 0.3650190114068441,
+        "n_success": 96,
+        "success_rate_val63": 0.2698412698412698,
+        "success_rate_extra200": 0.395,
+        "lift_rate_maxz_gt_0.08": 0.44106463878326996,
+        "basket_moved_rate_dx_gt_1cm": 0.3650190114068441,
+        "block_final_xy_mean": [
+          -0.09838732957581141,
+          0.013703189485019323
+        ],
+        "block_final_z_mean": 0.027474709132351473,
+        "episode_wall_ms_mean": 34.06096007604109,
+        "sim_time_s": 3.2399999999998648,
+        "eval_wall_s": 2.6
+      },
+      "v1_b16": {
+        "n_test": 263,
+        "success_rate": 1.0,
+        "n_success": 263,
+        "success_rate_val63": 1.0,
+        "success_rate_extra200": 1.0,
+        "lift_rate_maxz_gt_0.08": 1.0,
+        "basket_moved_rate_dx_gt_1cm": 0.0,
+        "block_final_xy_mean": [
+          0.05450267587207727,
+          0.012727211178322885
+        ],
+        "block_final_z_mean": 0.029263771174940282,
+        "episode_wall_ms_mean": 36.96075855345313,
+        "sim_time_s": 3.2399999999998648,
+        "eval_wall_s": 2.7
+      },
+      "v1_b64": {
+        "n_test": 263,
+        "success_rate": 0.9961977186311787,
+        "n_success": 262,
+        "success_rate_val63": 1.0,
+        "success_rate_extra200": 0.995,
+        "lift_rate_maxz_gt_0.08": 1.0,
+        "basket_moved_rate_dx_gt_1cm": 0.0076045627376425855,
+        "block_final_xy_mean": [
+          0.04691742849890089,
+          0.012181255051395484
+        ],
+        "block_final_z_mean": 0.02868232583634919,
+        "episode_wall_ms_mean": 34.930155511605534,
+        "sim_time_s": 3.2399999999998648,
+        "eval_wall_s": 2.5
+      },
+      "vq_c1_k256": {
+        "n_test": 263,
+        "success_rate": 0.9771863117870723,
+        "n_success": 257,
+        "success_rate_val63": 0.9682539682539683,
+        "success_rate_extra200": 0.98,
+        "lift_rate_maxz_gt_0.08": 0.9771863117870723,
+        "basket_moved_rate_dx_gt_1cm": 0.0,
+        "block_final_xy_mean": [
+          0.03461447907594852,
+          0.011710198835183311
+        ],
+        "block_final_z_mean": 0.029260185908918178,
+        "episode_wall_ms_mean": 39.52975931998781,
+        "sim_time_s": 3.2399999999998648,
+        "eval_wall_s": 2.8
+      },
+      "vq_c4_k256": {
+        "n_test": 263,
+        "success_rate": 0.9885931558935361,
+        "n_success": 260,
+        "success_rate_val63": 1.0,
+        "success_rate_extra200": 0.985,
+        "lift_rate_maxz_gt_0.08": 0.9885931558935361,
+        "basket_moved_rate_dx_gt_1cm": 0.0,
+        "block_final_xy_mean": [
+          0.04146097871213694,
+          0.013736526683224485
+        ],
+        "block_final_z_mean": 0.028341497340147074,
+        "episode_wall_ms_mean": 36.86216197723785,
+        "sim_time_s": 3.2399999999998648,
+        "eval_wall_s": 2.7
+      },
+      "vq_c4_k64": {
+        "n_test": 263,
+        "success_rate": 0.7414448669201521,
+        "n_success": 195,
+        "success_rate_val63": 0.7619047619047619,
+        "success_rate_extra200": 0.735,
+        "lift_rate_maxz_gt_0.08": 0.7414448669201521,
+        "basket_moved_rate_dx_gt_1cm": 0.04182509505703422,
+        "block_final_xy_mean": [
+          -0.021618407890094865,
+          0.012382472575912616
+        ],
+        "block_final_z_mean": 0.02805495203784806,
+        "episode_wall_ms_mean": 36.108451708620095,
+        "sim_time_s": 3.2399999999998648,
+        "eval_wall_s": 2.6
+      },
+      "oracle_v1_b16": {
+        "n_test": 263,
+        "success_rate": 0.9961977186311787,
+        "n_success": 262,
+        "success_rate_val63": 0.9841269841269841,
+        "success_rate_extra200": 1.0,
+        "lift_rate_maxz_gt_0.08": 1.0,
+        "basket_moved_rate_dx_gt_1cm": 0.019011406844106463,
+        "block_final_xy_mean": [
+          0.04154823720678237,
+          0.013306514561706331
+        ],
+        "block_final_z_mean": 0.030217429129854517,
+        "episode_wall_ms_mean": 39.617882133638595,
+        "sim_time_s": 3.2399999999998648,
+        "eval_wall_s": 2.9
+      },
+      "oracle_v1_b64": {
+        "n_test": 263,
+        "success_rate": 1.0,
+        "n_success": 263,
+        "success_rate_val63": 1.0,
+        "success_rate_extra200": 1.0,
+        "lift_rate_maxz_gt_0.08": 1.0,
+        "basket_moved_rate_dx_gt_1cm": 0.0,
+        "block_final_xy_mean": [
+          0.04989104654827303,
+          0.0131733608172577
+        ],
+        "block_final_z_mean": 0.027970896730267508,
+        "episode_wall_ms_mean": 36.291797339523164,
+        "sim_time_s": 3.2399999999998648,
+        "eval_wall_s": 2.7
+      },
+      "oracle_vq_c1_k256": {
+        "n_test": 263,
+        "success_rate": 0.9847908745247148,
+        "n_success": 259,
+        "success_rate_val63": 0.9841269841269841,
+        "success_rate_extra200": 0.985,
+        "lift_rate_maxz_gt_0.08": 0.9847908745247148,
+        "basket_moved_rate_dx_gt_1cm": 0.0,
+        "block_final_xy_mean": [
+          0.04033280903875232,
+          0.011553825748719873
+        ],
+        "block_final_z_mean": 0.029201496815089645,
+        "episode_wall_ms_mean": 35.228643342392246,
+        "sim_time_s": 3.2399999999998648,
+        "eval_wall_s": 2.6
+      },
+      "oracle_vq_c4_k256": {
+        "n_test": 263,
+        "success_rate": 1.0,
+        "n_success": 263,
+        "success_rate_val63": 1.0,
+        "success_rate_extra200": 1.0,
+        "lift_rate_maxz_gt_0.08": 1.0,
+        "basket_moved_rate_dx_gt_1cm": 0.0,
+        "block_final_xy_mean": [
+          0.04273001517605469,
+          0.01388816983931403
+        ],
+        "block_final_z_mean": 0.028219351424011423,
+        "episode_wall_ms_mean": 35.24701863203283,
+        "sim_time_s": 3.2399999999998648,
+        "eval_wall_s": 2.6
+      },
+      "oracle_vq_c4_k64": {
+        "n_test": 263,
+        "success_rate": 0.7414448669201521,
+        "n_success": 195,
+        "success_rate_val63": 0.7619047619047619,
+        "success_rate_extra200": 0.735,
+        "lift_rate_maxz_gt_0.08": 0.7414448669201521,
+        "basket_moved_rate_dx_gt_1cm": 0.022813688212927757,
+        "block_final_xy_mean": [
+          -0.022097172741943703,
+          0.013278841735390744
+        ],
+        "block_final_z_mean": 0.028012510865016764,
+        "episode_wall_ms_mean": 35.93383117989697,
+        "sim_time_s": 3.2399999999998648,
+        "eval_wall_s": 2.6
+      }
+    }
+  }
+}

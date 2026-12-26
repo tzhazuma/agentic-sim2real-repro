@@ -1,0 +1,978 @@
+{
+  "checks": {
+    "annotations_total": 101,
+    "annotations_parse_ok": 101,
+    "per_image_json_count": 101,
+    "clusters": 13,
+    "cluster_size_sum": 101,
+    "manifest_scenes": 20,
+    "xml_files": 20,
+    "mesh_files": [
+      "base_link.STL",
+      "gripper_base.STL",
+      "link1.STL",
+      "link2.STL",
+      "link3.STL",
+      "link4.STL",
+      "link5.STL",
+      "link6.STL",
+      "link7.STL",
+      "link8.STL",
+      "teach_base.STL",
+      "teach_link7.STL",
+      "teach_link8.STL"
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "C01_photo_124",
+      "cluster_id": "C01",
+      "mapping_mode": "pixel_backprojection_topdown",
+      "xml_exists": true,
+      "xml_bytes": 21251,
+      "meshdir_ok": true,
+      "mesh_files_referenced": [
+        "base_link.STL",
+        "gripper_base.STL",
+        "link1.STL",
+        "link2.STL",
+        "link3.STL",
+        "link4.STL",
+        "link5.STL",
+        "link6.STL",
+        "link7.STL",
+        "link8.STL"
+      ],
+      "missing_mesh_files": [],
+      "load_ok": true,
+      "forward_finite": true,
+      "nbody": 27,
+      "ngeom": 84,
+      "ncam": 2,
+      "cameras": [
+        "topcam",
+        "persp"
+      ],
+      "has_topcam": true,
+      "has_persp": true,
+      "n_objects_in_manifest": 8,
+      "compare_exists": true,
+      "compare_size": [
+        1920,
+        436
+      ],
+      "compare_std": 70.13,
+      "compare_nonblank": true,
+      "panel_std": [
+        58.62,
+        74.1,
+        62.31
+      ],
+      "all_panels_nonblank": true
+    },
+    {
+      "scene_id": "C01_photo_092",
+      "cluster_id": "C01",
+      "mapping_mode": "vlm_spatial_layout_approx",
+      "xml_exists": true,
+      "xml_bytes": 21075,
+      "meshdir_ok": true,
+      "mesh_files_referenced": [
+        "base_link.STL",
+        "gripper_base.STL",
+        "link1.STL",
+        "link2.STL",
+        "link3.STL",
+        "link4.STL",
+        "link5.STL",
+        "link6.STL",
+        "link7.STL",
+        "link8.STL"
+      ],
+      "missing_mesh_files": [],
+      "load_ok": true,
+      "forward_finite": true,
+      "nbody": 27,
+      "ngeom": 81,
+      "ncam": 3,
+      "cameras": [
+        "topcam",
+        "persp",
+        "viewcam"
+      ],
+      "has_topcam": true,
+      "has_persp": true,
+      "n_objects_in_manifest": 8,
+      "compare_exists": true,
+      "compare_size": [
+        1920,
+        436
+      ],
+      "compare_std": 69.03,
+      "compare_nonblank": true,
+      "panel_std": [
+        59.66,
+        68.17,
+        66.69
+      ],
+      "all_panels_nonblank": true
+    },
+    {
+      "scene_id": "C02_photo_165",
+      "cluster_id": "C02",
+      "mapping_mode": "custom_lab_panorama_layout_vlm_approx",
+      "xml_exists": true,
+      "xml_bytes": 31200,
+      "meshdir_ok": true,
+      "mesh_files_referenced": [
+        "base_link.STL",
+        "gripper_base.STL",
+        "link1.STL",
+        "link2.STL",
+        "link3.STL",
+        "link4.STL",
+        "link5.STL",
+        "link6.STL",
+        "link7.STL",
+        "link8.STL"
+      ],
+      "missing_mesh_files": [],
+      "load_ok": true,
+      "forward_finite": true,
+      "nbody": 39,
+      "ngeom": 82,
+      "ncam": 3,
+      "cameras": [
+        "topcam",
+        "persp",
+        "panoramacam"
+      ],
+      "has_topcam": true,
+      "has_persp": true,
+      "n_objects_in_manifest": 2,
+      "compare_exists": true,
+      "compare_size": [
+        1920,
+        436
+      ],
+      "compare_std": 70.79,
+      "compare_nonblank": true,
+      "panel_std": [
+        60.08,
+        68.82,
+        67.79
+      ],
+      "all_panels_nonblank": true
+    },
+    {
+      "scene_id": "C02_photo_158",
+      "cluster_id": "C02",
+      "mapping_mode": "custom_lab_panorama_layout_vlm_approx",
+      "xml_exists": true,
+      "xml_bytes": 32824,
+      "meshdir_ok": true,
+      "mesh_files_referenced": [
+        "base_link.STL",
+        "gripper_base.STL",
+        "link1.STL",
+        "link2.STL",
+        "link3.STL",
+        "link4.STL",
+        "link5.STL",
+        "link6.STL",
+        "link7.STL",
+        "link8.STL"
+      ],
+      "missing_mesh_files": [],
+      "load_ok": true,
+      "forward_finite": true,
+      "nbody": 39,
+      "ngeom": 94,
+      "ncam": 3,
+      "cameras": [
+        "topcam",
+        "persp",
+        "panoramacam"
+      ],
+      "has_topcam": true,
+      "has_persp": true,
+      "n_objects_in_manifest": 2,
+      "compare_exists": true,
+      "compare_size": [
+        1920,
+        436
+      ],
+      "compare_std": 74.52,
+      "compare_nonblank": true,
+      "panel_std": [
+        62.09,
+        68.84,
+        67.83
+      ],
+      "all_panels_nonblank": true
+    },
+    {
+      "scene_id": "C03_photo_087",
+      "cluster_id": "C03",
+      "mapping_mode": "vlm_spatial_layout_approx",
+      "xml_exists": true,
+      "xml_bytes": 17865,
+      "meshdir_ok": true,
+      "mesh_files_referenced": [
+        "base_link.STL",
+        "gripper_base.STL",
+        "link1.STL",
+        "link2.STL",
+        "link3.STL",
+        "link4.STL",
+        "link5.STL",
+        "link6.STL",
+        "link7.STL",
+        "link8.STL"
+      ],
+      "missing_mesh_files": [],
+      "load_ok": true,
+      "forward_finite": true,
+      "nbody": 21,
+      "ngeom": 56,
+      "ncam": 3,
+      "cameras": [
+        "topcam",
+        "persp",
+        "viewcam"
+      ],
+      "has_topcam": true,
+      "has_persp": true,
+      "n_objects_in_manifest": 2,
+      "compare_exists": true,
+      "compare_size": [
+        1920,
+        436
+      ],
+      "compare_std": 68.5,
+      "compare_nonblank": true,
+      "panel_std": [
+        61.22,
+        62.95,
+        66.96
+      ],
+      "all_panels_nonblank": true
+    },
+    {
+      "scene_id": "C03_photo_104",
+      "cluster_id": "C03",
+      "mapping_mode": "vlm_spatial_layout_approx",
+      "xml_exists": true,
+      "xml_bytes": 21291,
+      "meshdir_ok": true,
+      "mesh_files_referenced": [
+        "base_link.STL",
+        "gripper_base.STL",
+        "link1.STL",
+        "link2.STL",
+        "link3.STL",
+        "link4.STL",
+        "link5.STL",
+        "link6.STL",
+        "link7.STL",
+        "link8.STL"
+      ],
+      "missing_mesh_files": [],
+      "load_ok": true,
+      "forward_finite": true,
+      "nbody": 27,
+      "ngeom": 83,
+      "ncam": 3,
+      "cameras": [
+        "topcam",
+        "persp",
+        "viewcam"
+      ],
+      "has_topcam": true,
+      "has_persp": true,
+      "n_objects_in_manifest": 8,
+      "compare_exists": true,
+      "compare_size": [
+        1920,
+        436
+      ],
+      "compare_std": 67.7,
+      "compare_nonblank": true,
+      "panel_std": [
+        54.36,
+        70.35,
+        65.12
+      ],
+      "all_panels_nonblank": true
+    },
+    {
+      "scene_id": "C04_photo_117",
+      "cluster_id": "C04",
+      "mapping_mode": "vlm_spatial_layout_approx",
+      "xml_exists": true,
+      "xml_bytes": 21655,
+      "meshdir_ok": true,
+      "mesh_files_referenced": [
+        "base_link.STL",
+        "gripper_base.STL",
+        "link1.STL",
+        "link2.STL",
+        "link3.STL",
+        "link4.STL",
+        "link5.STL",
+        "link6.STL",
+        "link7.STL",
+        "link8.STL"
+      ],
+      "missing_mesh_files": [],
+      "load_ok": true,
+      "forward_finite": true,
+      "nbody": 27,
+      "ngeom": 87,
+      "ncam": 3,
+      "cameras": [
+        "topcam",
+        "persp",
+        "viewcam"
+      ],
+      "has_topcam": true,
+      "has_persp": true,
+      "n_objects_in_manifest": 8,
+      "compare_exists": true,
+      "compare_size": [
+        1920,
+        436
+      ],
+      "compare_std": 66.75,
+      "compare_nonblank": true,
+      "panel_std": [
+        54.73,
+        64.68,
+        65.88
+      ],
+      "all_panels_nonblank": true
+    },
+    {
+      "scene_id": "C04_photo_095",
+      "cluster_id": "C04",
+      "mapping_mode": "vlm_spatial_layout_approx",
+      "xml_exists": true,
+      "xml_bytes": 19707,
+      "meshdir_ok": true,
+      "mesh_files_referenced": [
+        "base_link.STL",
+        "gripper_base.STL",
+        "link1.STL",
+        "link2.STL",
+        "link3.STL",
+        "link4.STL",
+        "link5.STL",
+        "link6.STL",
+        "link7.STL",
+        "link8.STL"
+      ],
+      "missing_mesh_files": [],
+      "load_ok": true,
+      "forward_finite": true,
+      "nbody": 27,
+      "ngeom": 72,
+      "ncam": 3,
+      "cameras": [
+        "topcam",
+        "persp",
+        "viewcam"
+      ],
+      "has_topcam": true,
+      "has_persp": true,
+      "n_objects_in_manifest": 8,
+      "compare_exists": true,
+      "compare_size": [
+        1920,
+        436
+      ],
+      "compare_std": 65.52,
+      "compare_nonblank": true,
+      "panel_std": [
+        56.18,
+        61.07,
+        65.21
+      ],
+      "all_panels_nonblank": true
+    },
+    {
+      "scene_id": "C05_photo_131",
+      "cluster_id": "C05",
+      "mapping_mode": "vlm_spatial_layout_approx",
+      "xml_exists": true,
+      "xml_bytes": 21265,
+      "meshdir_ok": true,
+      "mesh_files_referenced": [
+        "base_link.STL",
+        "gripper_base.STL",
+        "link1.STL",
+        "link2.STL",
+        "link3.STL",
+        "link4.STL",
+        "link5.STL",
+        "link6.STL",
+        "link7.STL",
+        "link8.STL"
+      ],
+      "missing_mesh_files": [],
+      "load_ok": true,
+      "forward_finite": true,
+      "nbody": 26,
+      "ngeom": 83,
+      "ncam": 3,
+      "cameras": [
+        "topcam",
+        "persp",
+        "viewcam"
+      ],
+      "has_topcam": true,
+      "has_persp": true,
+      "n_objects_in_manifest": 7,
+      "compare_exists": true,
+      "compare_size": [
+        1920,
+        436
+      ],
+      "compare_std": 70.31,
+      "compare_nonblank": true,
+      "panel_std": [
+        54.65,
+        66.08,
+        75.44
+      ],
+      "all_panels_nonblank": true
+    },
+    {
+      "scene_id": "C05_photo_134",
+      "cluster_id": "C05",
+      "mapping_mode": "vlm_spatial_layout_approx",
+      "xml_exists": true,
+      "xml_bytes": 18924,
+      "meshdir_ok": true,
+      "mesh_files_referenced": [
+        "base_link.STL",
+        "gripper_base.STL",
+        "link1.STL",
+        "link2.STL",
+        "link3.STL",
+        "link4.STL",
+        "link5.STL",
+        "link6.STL",
+        "link7.STL",
+        "link8.STL"
+      ],
+      "missing_mesh_files": [],
+      "load_ok": true,
+      "forward_finite": true,
+      "nbody": 26,
+      "ngeom": 64,
+      "ncam": 3,
+      "cameras": [
+        "topcam",
+        "persp",
+        "viewcam"
+      ],
+      "has_topcam": true,
+      "has_persp": true,
+      "n_objects_in_manifest": 7,
+      "compare_exists": true,
+      "compare_size": [
+        1920,
+        436
+      ],
+      "compare_std": 68.19,
+      "compare_nonblank": true,
+      "panel_std": [
+        54.08,
+        65.88,
+        69.71
+      ],
+      "all_panels_nonblank": true
+    },
+    {
+      "scene_id": "C06_photo_144",
+      "cluster_id": "C06",
+      "mapping_mode": "vlm_spatial_layout_approx",
+      "xml_exists": true,
+      "xml_bytes": 21148,
+      "meshdir_ok": true,
+      "mesh_files_referenced": [
+        "base_link.STL",
+        "gripper_base.STL",
+        "link1.STL",
+        "link2.STL",
+        "link3.STL",
+        "link4.STL",
+        "link5.STL",
+        "link6.STL",
+        "link7.STL",
+        "link8.STL"
+      ],
+      "missing_mesh_files": [],
+      "load_ok": true,
+      "forward_finite": true,
+      "nbody": 26,
+      "ngeom": 82,
+      "ncam": 3,
+      "cameras": [
+        "topcam",
+        "persp",
+        "viewcam"
+      ],
+      "has_topcam": true,
+      "has_persp": true,
+      "n_objects_in_manifest": 7,
+      "compare_exists": true,
+      "compare_size": [
+        1920,
+        436
+      ],
+      "compare_std": 68.62,
+      "compare_nonblank": true,
+      "panel_std": [
+        55.81,
+        67.92,
+        69.78
+      ],
+      "all_panels_nonblank": true
+    },
+    {
+      "scene_id": "C06_photo_148",
+      "cluster_id": "C06",
+      "mapping_mode": "vlm_spatial_layout_approx",
+      "xml_exists": true,
+      "xml_bytes": 21214,
+      "meshdir_ok": true,
+      "mesh_files_referenced": [
+        "base_link.STL",
+        "gripper_base.STL",
+        "link1.STL",
+        "link2.STL",
+        "link3.STL",
+        "link4.STL",
+        "link5.STL",
+        "link6.STL",
+        "link7.STL",
+        "link8.STL"
+      ],
+      "missing_mesh_files": [],
+      "load_ok": true,
+      "forward_finite": true,
+      "nbody": 26,
+      "ngeom": 83,
+      "ncam": 3,
+      "cameras": [
+        "topcam",
+        "persp",
+        "viewcam"
+      ],
+      "has_topcam": true,
+      "has_persp": true,
+      "n_objects_in_manifest": 7,
+      "compare_exists": true,
+      "compare_size": [
+        1920,
+        436
+      ],
+      "compare_std": 67.72,
+      "compare_nonblank": true,
+      "panel_std": [
+        55.39,
+        67.19,
+        67.68
+      ],
+      "all_panels_nonblank": true
+    },
+    {
+      "scene_id": "C07_photo_139",
+      "cluster_id": "C07",
+      "mapping_mode": "vlm_spatial_layout_approx",
+      "xml_exists": true,
+      "xml_bytes": 23111,
+      "meshdir_ok": true,
+      "mesh_files_referenced": [
+        "base_link.STL",
+        "gripper_base.STL",
+        "link1.STL",
+        "link2.STL",
+        "link3.STL",
+        "link4.STL",
+        "link5.STL",
+        "link6.STL",
+        "link7.STL",
+        "link8.STL"
+      ],
+      "missing_mesh_files": [],
+      "load_ok": true,
+      "forward_finite": true,
+      "nbody": 25,
+      "ngeom": 98,
+      "ncam": 3,
+      "cameras": [
+        "topcam",
+        "persp",
+        "viewcam"
+      ],
+      "has_topcam": true,
+      "has_persp": true,
+      "n_objects_in_manifest": 6,
+      "compare_exists": true,
+      "compare_size": [
+        1920,
+        436
+      ],
+      "compare_std": 68.7,
+      "compare_nonblank": true,
+      "panel_std": [
+        54.44,
+        67.01,
+        71.71
+      ],
+      "all_panels_nonblank": true
+    },
+    {
+      "scene_id": "C07_photo_143",
+      "cluster_id": "C07",
+      "mapping_mode": "vlm_spatial_layout_approx",
+      "xml_exists": true,
+      "xml_bytes": 20871,
+      "meshdir_ok": true,
+      "mesh_files_referenced": [
+        "base_link.STL",
+        "gripper_base.STL",
+        "link1.STL",
+        "link2.STL",
+        "link3.STL",
+        "link4.STL",
+        "link5.STL",
+        "link6.STL",
+        "link7.STL",
+        "link8.STL"
+      ],
+      "missing_mesh_files": [],
+      "load_ok": true,
+      "forward_finite": true,
+      "nbody": 25,
+      "ngeom": 80,
+      "ncam": 3,
+      "cameras": [
+        "topcam",
+        "persp",
+        "viewcam"
+      ],
+      "has_topcam": true,
+      "has_persp": true,
+      "n_objects_in_manifest": 6,
+      "compare_exists": true,
+      "compare_size": [
+        1920,
+        436
+      ],
+      "compare_std": 68.78,
+      "compare_nonblank": true,
+      "panel_std": [
+        53.65,
+        68.54,
+        70.69
+      ],
+      "all_panels_nonblank": true
+    },
+    {
+      "scene_id": "C08_photo_123",
+      "cluster_id": "C08",
+      "mapping_mode": "vlm_spatial_layout_approx",
+      "xml_exists": true,
+      "xml_bytes": 16566,
+      "meshdir_ok": true,
+      "mesh_files_referenced": [
+        "base_link.STL",
+        "gripper_base.STL",
+        "link1.STL",
+        "link2.STL",
+        "link3.STL",
+        "link4.STL",
+        "link5.STL",
+        "link6.STL",
+        "link7.STL",
+        "link8.STL"
+      ],
+      "missing_mesh_files": [],
+      "load_ok": true,
+      "forward_finite": true,
+      "nbody": 23,
+      "ngeom": 46,
+      "ncam": 3,
+      "cameras": [
+        "topcam",
+        "persp",
+        "viewcam"
+      ],
+      "has_topcam": true,
+      "has_persp": true,
+      "n_objects_in_manifest": 4,
+      "compare_exists": true,
+      "compare_size": [
+        1920,
+        436
+      ],
+      "compare_std": 71.32,
+      "compare_nonblank": true,
+      "panel_std": [
+        62.62,
+        61.82,
+        70.8
+      ],
+      "all_panels_nonblank": true
+    },
+    {
+      "scene_id": "C09_photo_102",
+      "cluster_id": "C09",
+      "mapping_mode": "vlm_spatial_layout_approx",
+      "xml_exists": true,
+      "xml_bytes": 19429,
+      "meshdir_ok": true,
+      "mesh_files_referenced": [
+        "base_link.STL",
+        "gripper_base.STL",
+        "link1.STL",
+        "link2.STL",
+        "link3.STL",
+        "link4.STL",
+        "link5.STL",
+        "link6.STL",
+        "link7.STL",
+        "link8.STL"
+      ],
+      "missing_mesh_files": [],
+      "load_ok": true,
+      "forward_finite": true,
+      "nbody": 27,
+      "ngeom": 69,
+      "ncam": 3,
+      "cameras": [
+        "topcam",
+        "persp",
+        "viewcam"
+      ],
+      "has_topcam": true,
+      "has_persp": true,
+      "n_objects_in_manifest": 8,
+      "compare_exists": true,
+      "compare_size": [
+        1920,
+        436
+      ],
+      "compare_std": 69.35,
+      "compare_nonblank": true,
+      "panel_std": [
+        61.61,
+        67.16,
+        67.42
+      ],
+      "all_panels_nonblank": true
+    },
+    {
+      "scene_id": "C10_photo_107",
+      "cluster_id": "C10",
+      "mapping_mode": "vlm_spatial_layout_approx",
+      "xml_exists": true,
+      "xml_bytes": 16764,
+      "meshdir_ok": true,
+      "mesh_files_referenced": [
+        "base_link.STL",
+        "gripper_base.STL",
+        "link1.STL",
+        "link2.STL",
+        "link3.STL",
+        "link4.STL",
+        "link5.STL",
+        "link6.STL",
+        "link7.STL",
+        "link8.STL"
+      ],
+      "missing_mesh_files": [],
+      "load_ok": true,
+      "forward_finite": true,
+      "nbody": 25,
+      "ngeom": 47,
+      "ncam": 3,
+      "cameras": [
+        "topcam",
+        "persp",
+        "viewcam"
+      ],
+      "has_topcam": true,
+      "has_persp": true,
+      "n_objects_in_manifest": 6,
+      "compare_exists": true,
+      "compare_size": [
+        1920,
+        436
+      ],
+      "compare_std": 66.45,
+      "compare_nonblank": true,
+      "panel_std": [
+        52.92,
+        63.67,
+        68.26
+      ],
+      "all_panels_nonblank": true
+    },
+    {
+      "scene_id": "C11_photo_138",
+      "cluster_id": "C11",
+      "mapping_mode": "vlm_spatial_layout_approx",
+      "xml_exists": true,
+      "xml_bytes": 18538,
+      "meshdir_ok": true,
+      "mesh_files_referenced": [
+        "base_link.STL",
+        "gripper_base.STL",
+        "link1.STL",
+        "link2.STL",
+        "link3.STL",
+        "link4.STL",
+        "link5.STL",
+        "link6.STL",
+        "link7.STL",
+        "link8.STL"
+      ],
+      "missing_mesh_files": [],
+      "load_ok": true,
+      "forward_finite": true,
+      "nbody": 24,
+      "ngeom": 61,
+      "ncam": 3,
+      "cameras": [
+        "topcam",
+        "persp",
+        "viewcam"
+      ],
+      "has_topcam": true,
+      "has_persp": true,
+      "n_objects_in_manifest": 5,
+      "compare_exists": true,
+      "compare_size": [
+        1920,
+        436
+      ],
+      "compare_std": 70.42,
+      "compare_nonblank": true,
+      "panel_std": [
+        54.11,
+        73.41,
+        68.84
+      ],
+      "all_panels_nonblank": true
+    },
+    {
+      "scene_id": "C12_video2_f2",
+      "cluster_id": "C12",
+      "mapping_mode": "custom_arm_closeup_layout_approx",
+      "xml_exists": true,
+      "xml_bytes": 9927,
+      "meshdir_ok": true,
+      "mesh_files_referenced": [
+        "base_link.STL",
+        "gripper_base.STL",
+        "link1.STL",
+        "link2.STL",
+        "link3.STL",
+        "link4.STL",
+        "link5.STL",
+        "link6.STL",
+        "link7.STL",
+        "link8.STL"
+      ],
+      "missing_mesh_files": [],
+      "load_ok": true,
+      "forward_finite": true,
+      "nbody": 13,
+      "ngeom": 32,
+      "ncam": 3,
+      "cameras": [
+        "topcam",
+        "persp",
+        "viewcam"
+      ],
+      "has_topcam": true,
+      "has_persp": true,
+      "n_objects_in_manifest": 3,
+      "compare_exists": true,
+      "compare_size": [
+        1920,
+        436
+      ],
+      "compare_std": 63.85,
+      "compare_nonblank": true,
+      "panel_std": [
+        64.05,
+        53.38,
+        56.75
+      ],
+      "all_panels_nonblank": true
+    },
+    {
+      "scene_id": "C13_photo_129",
+      "cluster_id": "C13",
+      "mapping_mode": "vlm_spatial_layout_approx",
+      "xml_exists": true,
+      "xml_bytes": 20248,
+      "meshdir_ok": true,
+      "mesh_files_referenced": [
+        "base_link.STL",
+        "gripper_base.STL",
+        "link1.STL",
+        "link2.STL",
+        "link3.STL",
+        "link4.STL",
+        "link5.STL",
+        "link6.STL",
+        "link7.STL",
+        "link8.STL"
+      ],
+      "missing_mesh_files": [],
+      "load_ok": true,
+      "forward_finite": true,
+      "nbody": 22,
+      "ngeom": 75,
+      "ncam": 3,
+      "cameras": [
+        "topcam",
+        "persp",
+        "viewcam"
+      ],
+      "has_topcam": true,
+      "has_persp": true,
+      "n_objects_in_manifest": 3,
+      "compare_exists": true,
+      "compare_size": [
+        1920,
+        436
+      ],
+      "compare_std": 65.27,
+      "compare_nonblank": true,
+      "panel_std": [
+        54.82,
+        61.62,
+        62.64
+      ],
+      "all_panels_nonblank": true
+    }
+  ],
+  "summary": {
+    "all_xml_load_ok": true,
+    "all_meshdir_ok": true,
+    "all_mesh_files_present": true,
+    "all_have_topcam_persp": true,
+    "all_forward_finite": true,
+    "all_compare_nonblank": true,
+    "all_panels_nonblank": true,
+    "n_scenes_ok": 20,
+    "n_scenes_total": 20
+  }
+}

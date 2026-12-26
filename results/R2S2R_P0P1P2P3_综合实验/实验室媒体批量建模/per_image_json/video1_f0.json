@@ -1,0 +1,242 @@
+{
+  "index": 89,
+  "key": "video1_f0",
+  "media_type": "video_frame",
+  "input_file": "vid_1_252706c0_f0.jpg",
+  "image_size": [
+    1920,
+    1080
+  ],
+  "photo_number": null,
+  "video": "252706c0b974133024b40fcbf3c265d6.mp4",
+  "video_idx": 1,
+  "frame_idx": 0,
+  "t_s": 0.05,
+  "video_duration_s": 67.0,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 36.05,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 36.31,
+      "model_latency_s": 36.05,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "lab_panorama",
+    "view_angle": {
+      "type": "panorama",
+      "pitch_deg": 20
+    },
+    "table_surface": "mixed",
+    "scene_summary_zh": "实验室多机械臂与绿色桌面杂物全景",
+    "keywords": [
+      "lab_panorama",
+      "green_mat",
+      "robot_arm",
+      "red_camera_mount",
+      "blue_block",
+      "yellow_3d_print",
+      "plastic_cup",
+      "oblique"
+    ],
+    "arms_visible": {
+      "count": 4,
+      "mount_red": true
+    },
+    "objects": [
+      {
+        "id": "yellow_target",
+        "role": "target",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "机械臂下黄色块",
+        "bbox_1000": [
+          561,
+          369,
+          599,
+          409
+        ],
+        "size_est_cm": [
+          8,
+          6,
+          5
+        ],
+        "pos_xy_cm": [
+          12,
+          18
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "blue_container",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "蓝色塑料容器",
+        "bbox_1000": [
+          210,
+          511,
+          293,
+          608
+        ],
+        "size_est_cm": [
+          14,
+          10,
+          6
+        ],
+        "pos_xy_cm": [
+          -36,
+          -8
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "white_base",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "white",
+        "shape_zh": "白色方形底座",
+        "bbox_1000": [
+          236,
+          610,
+          291,
+          674
+        ],
+        "size_est_cm": [
+          10,
+          8,
+          5
+        ],
+        "pos_xy_cm": [
+          -38,
+          -22
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "light_blue_cup",
+        "role": "target",
+        "held": false,
+        "color_en": "light_blue",
+        "shape_zh": "侧放浅蓝塑料杯",
+        "bbox_1000": [
+          300,
+          535,
+          344,
+          598
+        ],
+        "size_est_cm": [
+          7,
+          7,
+          9
+        ],
+        "pos_xy_cm": [
+          -28,
+          -12
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "yellow_ball",
+        "role": "target",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色小球状物",
+        "bbox_1000": [
+          309,
+          594,
+          340,
+          639
+        ],
+        "size_est_cm": [
+          5,
+          5,
+          5
+        ],
+        "pos_xy_cm": [
+          -29,
+          -19
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "blue_block",
+        "role": "target",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "竖放蓝色长条块",
+        "bbox_1000": [
+          335,
+          560,
+          358,
+          638
+        ],
+        "size_est_cm": [
+          3,
+          3,
+          10
+        ],
+        "pos_xy_cm": [
+          -25,
+          -18
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "red_bracket",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "red",
+        "shape_zh": "红色L型支架",
+        "bbox_1000": [
+          448,
+          515,
+          488,
+          577
+        ],
+        "size_est_cm": [
+          7,
+          6,
+          6
+        ],
+        "pos_xy_cm": [
+          -8,
+          -10
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "black_bracket",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "black",
+        "shape_zh": "黑色小支架",
+        "bbox_1000": [
+          376,
+          495,
+          404,
+          550
+        ],
+        "size_est_cm": [
+          6,
+          5,
+          6
+        ],
+        "pos_xy_cm": [
+          -19,
+          -3
+        ],
+        "pos_confidence": "medium"
+      }
+    ],
+    "expected_goal_state_zh": "机械臂操作桌面目标物体"
+  },
+  "cluster_id": "C02",
+  "is_scene_representative": false
+}

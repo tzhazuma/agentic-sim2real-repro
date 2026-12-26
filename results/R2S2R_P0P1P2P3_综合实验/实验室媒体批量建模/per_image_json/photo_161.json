@@ -1,0 +1,172 @@
+{
+  "index": 79,
+  "key": "photo_161",
+  "media_type": "photo",
+  "input_file": "微信图片_20261225012155_161_2.jpg",
+  "image_size": [
+    3840,
+    2160
+  ],
+  "photo_number": 161,
+  "video": null,
+  "video_idx": null,
+  "frame_idx": null,
+  "t_s": null,
+  "video_duration_s": null,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 31.08,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 31.34,
+      "model_latency_s": 31.08,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "lab_panorama",
+    "view_angle": {
+      "type": "panorama",
+      "pitch_deg": 20
+    },
+    "table_surface": "mixed",
+    "scene_summary_zh": "实验室四臂工位全景含黄篮与夹持物",
+    "keywords": [
+      "lab_panorama",
+      "robot_arm",
+      "green_mat",
+      "wood_desk",
+      "yellow_basket",
+      "yellow_object",
+      "power_bank"
+    ],
+    "arms_visible": {
+      "count": 4,
+      "mount_red": false
+    },
+    "objects": [
+      {
+        "id": "yellow_basket",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色镂空圆篮",
+        "bbox_1000": [
+          598,
+          502,
+          657,
+          558
+        ],
+        "size_est_cm": [
+          14,
+          14,
+          6
+        ],
+        "pos_xy_cm": [
+          -15,
+          25
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "yellow_target_object",
+        "role": "target",
+        "held": true,
+        "color_en": "yellow",
+        "shape_zh": "黄色纹路块状物",
+        "bbox_1000": [
+          684,
+          524,
+          712,
+          567
+        ],
+        "size_est_cm": [
+          9,
+          6,
+          5
+        ],
+        "pos_xy_cm": [
+          5,
+          20
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "white_power_bank",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "white",
+        "shape_zh": "白色矩形充电宝",
+        "bbox_1000": [
+          706,
+          631,
+          770,
+          703
+        ],
+        "size_est_cm": [
+          14,
+          7,
+          3
+        ],
+        "pos_xy_cm": [
+          18,
+          -10
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "blue_cloth_bundle",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "蓝色软布或手套",
+        "bbox_1000": [
+          461,
+          381,
+          502,
+          429
+        ],
+        "size_est_cm": [
+          16,
+          12,
+          6
+        ],
+        "pos_xy_cm": [
+          -45,
+          50
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "yellow_plastic_bag",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色塑料袋",
+        "bbox_1000": [
+          576,
+          396,
+          619,
+          444
+        ],
+        "size_est_cm": [
+          20,
+          15,
+          10
+        ],
+        "pos_xy_cm": [
+          -25,
+          48
+        ],
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "将黄色物体放入黄篮中"
+  },
+  "cluster_id": "C02",
+  "is_scene_representative": false
+}

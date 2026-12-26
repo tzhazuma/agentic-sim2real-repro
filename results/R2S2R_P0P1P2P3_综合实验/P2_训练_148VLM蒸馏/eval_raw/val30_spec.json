@@ -1,0 +1,1925 @@
+[
+ {
+  "id": "va_0003",
+  "category": "inside_single",
+  "arms_line": "only L (L arm only)",
+  "objects": {
+   "blue_box": [
+    -21.8,
+    6.0
+   ]
+  },
+  "instruction": "把蓝色小箱子扔进白色收纳篮。",
+  "user": "Arms: only L (L arm only)\nScene (cm; origin=table center, +x right, +y back):\nObjects: blue_box (-21.8, 6)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: 把蓝色小箱子扔进白色收纳篮。",
+  "teacher_dsl": "PICK(L, blue_box, 0)\nPLACE_IN(L, white_basket)",
+  "ops": [
+   {
+    "kind": "inside",
+    "arm": "L",
+    "obj": "blue_box",
+    "container": "white_basket"
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "L",
+    "blue_box",
+    0
+   ],
+   [
+    "PLACE_IN",
+    "L",
+    "white_basket"
+   ]
+  ],
+  "base_raw": "PICK(L, blue_box, 0)\nPLACE_IN(L, white_basket)",
+  "lora_raw": "PICK(L, blue_box, 0)\nPLACE_IN(L, white_basket)",
+  "base_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 19
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 19
+  }
+ },
+ {
+  "id": "va_0004",
+  "category": "inside_single",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "orange_block": [
+    32.9,
+    -3.1
+   ],
+   "blue_block": [
+    -26.2,
+    -9.9
+   ]
+  },
+  "instruction": "把橙色木块扔进白色袋子。",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: blue_block (-26.2, -9.9); orange_block (32.9, -3.1)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: 把橙色木块扔进白色袋子。",
+  "teacher_dsl": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+  "ops": [
+   {
+    "kind": "inside",
+    "arm": "R",
+    "obj": "orange_block",
+    "container": "white_bag"
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "R",
+    "orange_block",
+    0
+   ],
+   [
+    "PLACE_IN",
+    "R",
+    "white_bag"
+   ]
+  ],
+  "base_raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)\nHANDOFF_TO_L(R, L)\nPICK(L, orange_block, 0)\nPLACE_IN(L, white_bag)",
+  "lora_raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 43
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 18
+  }
+ },
+ {
+  "id": "va_0012",
+  "category": "inside_single",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "orange_block": [
+    38.5,
+    4.8
+   ],
+   "blue_block": [
+    -26.6,
+    -10.9
+   ],
+   "blue_box": [
+    -18.9,
+    3.0
+   ]
+  },
+  "instruction": "把 orange block 放入 白色收纳篮 里",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: blue_block (-26.6, -10.9); blue_box (-18.9, 3); orange_block (38.5, 4.8)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: 把 orange block 放入 白色收纳篮 里",
+  "teacher_dsl": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+  "ops": [
+   {
+    "kind": "inside",
+    "arm": "R",
+    "obj": "orange_block",
+    "container": "white_basket"
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "R",
+    "orange_block",
+    0
+   ],
+   [
+    "PLACE_IN",
+    "R",
+    "white_basket"
+   ]
+  ],
+  "base_raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+  "lora_raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+  "base_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 18
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 19
+  }
+ },
+ {
+  "id": "va_0013",
+  "category": "inside_single",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "bread": [
+    -28.0,
+    5.4
+   ]
+  },
+  "instruction": "把面包扔进白篮。",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: bread (-28, 5.4)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: 把面包扔进白篮。",
+  "teacher_dsl": "PICK(L, bread, 0)\nPLACE_IN(L, white_basket)",
+  "ops": [
+   {
+    "kind": "inside",
+    "arm": "L",
+    "obj": "bread",
+    "container": "white_basket"
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "L",
+    "bread",
+    0
+   ],
+   [
+    "PLACE_IN",
+    "L",
+    "white_basket"
+   ]
+  ],
+  "base_raw": "PICK(L, bread, 0)\nPLACE_IN(L, white_basket)",
+  "lora_raw": "PICK(L, bread, 0)\nPLACE_IN(L, white_basket)",
+  "base_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 18
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 18
+  }
+ },
+ {
+  "id": "va_0015",
+  "category": "inside_single",
+  "arms_line": "only R (R arm only)",
+  "objects": {
+   "red_block": [
+    35.1,
+    -9.9
+   ]
+  },
+  "instruction": "Move the red brick into the big white basket, please.",
+  "user": "Arms: only R (R arm only)\nScene (cm; origin=table center, +x right, +y back):\nObjects: red_block (35.1, -9.9)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: Move the red brick into the big white basket, please.",
+  "teacher_dsl": "PICK(R, red_block, 0)\nPLACE_IN(R, white_basket)",
+  "ops": [
+   {
+    "kind": "inside",
+    "arm": "R",
+    "obj": "red_block",
+    "container": "white_basket"
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "R",
+    "red_block",
+    0
+   ],
+   [
+    "PLACE_IN",
+    "R",
+    "white_basket"
+   ]
+  ],
+  "base_raw": "PICK(R, red_block, 0)\nPLACE_IN(R, white_basket)",
+  "lora_raw": "PICK(R, red_block, 0)\nPLACE_IN(R, white_basket)",
+  "base_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 19
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 19
+  }
+ },
+ {
+  "id": "va_0017",
+  "category": "inside_single",
+  "arms_line": "only L (L arm only)",
+  "objects": {
+   "bread": [
+    -29.7,
+    1.7
+   ]
+  },
+  "instruction": "把面包扔进大白筐。",
+  "user": "Arms: only L (L arm only)\nScene (cm; origin=table center, +x right, +y back):\nObjects: bread (-29.7, 1.7)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: 把面包扔进大白筐。",
+  "teacher_dsl": "PICK(L, bread, 0)\nPLACE_IN(L, white_basket)",
+  "ops": [
+   {
+    "kind": "inside",
+    "arm": "L",
+    "obj": "bread",
+    "container": "white_basket"
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "L",
+    "bread",
+    0
+   ],
+   [
+    "PLACE_IN",
+    "L",
+    "white_basket"
+   ]
+  ],
+  "base_raw": "PICK(L, bread, 0)\nPLACE_IN(L, white_basket)",
+  "lora_raw": "PICK(L, bread, 0)\nPLACE_IN(L, white_basket)",
+  "base_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 18
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 18
+  }
+ },
+ {
+  "id": "va_0000",
+  "category": "relative_single",
+  "arms_line": "only R (R arm only)",
+  "objects": {
+   "red_block": [
+    35.9,
+    -5.8
+   ],
+   "yellow_block": [
+    -20.4,
+    3.1
+   ]
+  },
+  "instruction": "把红色积木挪到白色篮子右边缘外间隔 5 cm 的桌面上（不要碰篮）。",
+  "user": "Arms: only R (R arm only)\nScene (cm; origin=table center, +x right, +y back):\nObjects: red_block (35.9, -5.8); yellow_block (-20.4, 3.1)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: 把红色积木挪到白色篮子右边缘外间隔 5 cm 的桌面上（不要碰篮）。",
+  "teacher_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+  "ops": [
+   {
+    "kind": "relative",
+    "arm": "R",
+    "obj": "red_block",
+    "target": [
+     "OFFSET_FROM",
+     "white_basket",
+     5.0,
+     0.0
+    ]
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "R",
+    "red_block",
+    0
+   ],
+   [
+    "PLACE_AT",
+    "R",
+    "red_block",
+    [
+     "OFFSET_FROM",
+     "white_basket",
+     5.0,
+     0.0
+    ]
+   ]
+  ],
+  "base_raw": "PICK(R, red_block, 0)\nOFFSET_FROM(white_basket, 5, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))\nPLACE_IN(R, white_bag)",
+  "lora_raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 51
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 31
+  }
+ },
+ {
+  "id": "va_0001",
+  "category": "relative_single",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "yellow_block": [
+    -21.8,
+    2.0
+   ],
+   "orange_block": [
+    33.3,
+    -2.9
+   ]
+  },
+  "instruction": "yellow brick → front 6cm",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: orange_block (33.3, -2.9); yellow_block (-21.8, 2)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: yellow brick → front 6cm",
+  "teacher_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, 0, -6))",
+  "ops": [
+   {
+    "kind": "relative",
+    "arm": "L",
+    "obj": "yellow_block",
+    "target": [
+     "OFFSET_FROM",
+     "yellow_block",
+     0.0,
+     -6.0
+    ]
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "L",
+    "yellow_block",
+    0
+   ],
+   [
+    "PLACE_AT",
+    "L",
+    "yellow_block",
+    [
+     "OFFSET_FROM",
+     "yellow_block",
+     0.0,
+     -6.0
+    ]
+   ]
+  ],
+  "base_raw": "PICK(R, yellow_block, 0)\nOFFSET_FROM(yellow_block, 0, -6)\nPLACE_AT(R, yellow_block, yellow_block)",
+  "lora_raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, 0, -6))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 33
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 30
+  }
+ },
+ {
+  "id": "va_0002",
+  "category": "relative_single",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "bread": [
+    -24.6,
+    3.5
+   ],
+   "blue_block": [
+    -21.1,
+    -9.9
+   ],
+   "red_block": [
+    39.4,
+    -12.1
+   ]
+  },
+  "instruction": "玩具面包 放 white basket 左外侧 6cm 桌面",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: blue_block (-21.1, -9.9); bread (-24.6, 3.5); red_block (39.4, -12.1)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: 玩具面包 放 white basket 左外侧 6cm 桌面",
+  "teacher_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -6, 0))",
+  "ops": [
+   {
+    "kind": "relative",
+    "arm": "L",
+    "obj": "bread",
+    "target": [
+     "OFFSET_FROM",
+     "white_basket",
+     -6.0,
+     0.0
+    ]
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "L",
+    "bread",
+    0
+   ],
+   [
+    "PLACE_AT",
+    "L",
+    "bread",
+    [
+     "OFFSET_FROM",
+     "white_basket",
+     -6.0,
+     0.0
+    ]
+   ]
+  ],
+  "base_raw": "PICK(L, bread, 0)\nOFFSET_FROM(left_area, -6, 0)\nPLACE_IN(L, white_basket)\nPICK(R, blue_block, 0)\nOFFSET_FROM(left_area, -6, 0)\nPLACE_IN(R, yellow_basket)\nPICK(L, red_block, 0)\nOFFSET_FROM(right_area, 6, 0)\nPLACE_IN(L, white_bag)\nHANDOFF_TO_R(L, R)\nPICK(R",
+  "lora_raw": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -6, 0))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 96
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 29
+  }
+ },
+ {
+  "id": "va_0009",
+  "category": "relative_single",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "orange_block": [
+    34.2,
+    -1.0
+   ],
+   "yellow_block": [
+    -20.2,
+    -1.5
+   ]
+  },
+  "instruction": "将橙色木块置于大白筐右壁外侧 7 厘米处的桌面空位。",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: orange_block (34.2, -1); yellow_block (-20.2, -1.5)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: 将橙色木块置于大白筐右壁外侧 7 厘米处的桌面空位。",
+  "teacher_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 7, 0))",
+  "ops": [
+   {
+    "kind": "relative",
+    "arm": "R",
+    "obj": "orange_block",
+    "target": [
+     "OFFSET_FROM",
+     "white_basket",
+     7.0,
+     0.0
+    ]
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "R",
+    "orange_block",
+    0
+   ],
+   [
+    "PLACE_AT",
+    "R",
+    "orange_block",
+    [
+     "OFFSET_FROM",
+     "white_basket",
+     7.0,
+     0.0
+    ]
+   ]
+  ],
+  "base_raw": "PICK(L, orange_block, 0)\nOFFSET_FROM(orange_block, 7, 0)\nPLACE_AT(L, orange_block, AREA(right_area))\nPLACE_IN(L, white_basket)",
+  "lora_raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 7, 0))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 42
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 31
+  }
+ },
+ {
+  "id": "va_0014",
+  "category": "relative_single",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "red_block": [
+    32.8,
+    -10.0
+   ],
+   "bread": [
+    -29.6,
+    0.8
+   ],
+   "blue_block": [
+    -23.2,
+    -9.3
+   ]
+  },
+  "instruction": "把红色方块挪到白篮右边缘外间隔 8 cm 的桌面上（不要碰篮）。",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: blue_block (-23.2, -9.3); bread (-29.6, 0.8); red_block (32.8, -10)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: 把红色方块挪到白篮右边缘外间隔 8 cm 的桌面上（不要碰篮）。",
+  "teacher_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 8, 0))",
+  "ops": [
+   {
+    "kind": "relative",
+    "arm": "R",
+    "obj": "red_block",
+    "target": [
+     "OFFSET_FROM",
+     "white_basket",
+     8.0,
+     0.0
+    ]
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "R",
+    "red_block",
+    0
+   ],
+   [
+    "PLACE_AT",
+    "R",
+    "red_block",
+    [
+     "OFFSET_FROM",
+     "white_basket",
+     8.0,
+     0.0
+    ]
+   ]
+  ],
+  "base_raw": "PICK(R, red_block, 0)\nOFFSET_FROM(red_block, 8, 0)\nPLACE_AT(R, red_block, AREA(right_area))\nPLACE_IN(R, white_bag)",
+  "lora_raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 8, 0))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 40
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 31
+  }
+ },
+ {
+  "id": "va_0018",
+  "category": "relative_single",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "red_block": [
+    32.8,
+    -13.5
+   ],
+   "blue_block": [
+    -19.7,
+    -7.8
+   ],
+   "blue_box": [
+    -21.6,
+    5.1
+   ]
+  },
+  "instruction": "把红块挪到白篮右边缘外间隔 5 cm 的桌面上（不要碰篮）。",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: blue_block (-19.7, -7.8); blue_box (-21.6, 5.1); red_block (32.8, -13.5)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: 把红块挪到白篮右边缘外间隔 5 cm 的桌面上（不要碰篮）。",
+  "teacher_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+  "ops": [
+   {
+    "kind": "relative",
+    "arm": "R",
+    "obj": "red_block",
+    "target": [
+     "OFFSET_FROM",
+     "white_basket",
+     5.0,
+     0.0
+    ]
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "R",
+    "red_block",
+    0
+   ],
+   [
+    "PLACE_AT",
+    "R",
+    "red_block",
+    [
+     "OFFSET_FROM",
+     "white_basket",
+     5.0,
+     0.0
+    ]
+   ]
+  ],
+  "base_raw": "PICK(R, red_block, 0)\nOFFSET_FROM(white_bag, 5, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, 5, 0))\nPLACE_IN(R, white_bag)",
+  "lora_raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 49
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 31
+  }
+ },
+ {
+  "id": "va_0007",
+  "category": "area_single",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "yellow_block": [
+    -25.2,
+    0.4
+   ]
+  },
+  "instruction": "把黄块拿到左边区域放下。",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: yellow_block (-25.2, 0.4)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: 把黄块拿到左边区域放下。",
+  "teacher_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+  "ops": [
+   {
+    "kind": "area",
+    "arm": "L",
+    "obj": "yellow_block",
+    "area": "left_area"
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "L",
+    "yellow_block",
+    0
+   ],
+   [
+    "PLACE_AT",
+    "L",
+    "yellow_block",
+    [
+     "AREA",
+     "left_area"
+    ]
+   ]
+  ],
+  "base_raw": "PICK(L, yellow_block, 0)\nOFFSET_FROM(yellow_block, -19, 15)\nPLACE_IN(L, left_area)",
+  "lora_raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 30
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 22
+  }
+ },
+ {
+  "id": "va_0008",
+  "category": "area_single",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "orange_block": [
+    38.9,
+    5.3
+   ],
+   "red_block": [
+    35.3,
+    -7.5
+   ]
+  },
+  "instruction": "把橙色方块拿到右区放下。",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: orange_block (38.9, 5.3); red_block (35.3, -7.5)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: 把橙色方块拿到右区放下。",
+  "teacher_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+  "ops": [
+   {
+    "kind": "area",
+    "arm": "R",
+    "obj": "orange_block",
+    "area": "right_area"
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "R",
+    "orange_block",
+    0
+   ],
+   [
+    "PLACE_AT",
+    "R",
+    "orange_block",
+    [
+     "AREA",
+     "right_area"
+    ]
+   ]
+  ],
+  "base_raw": "PICK(L, orange_block, 0)\nOFFSET_FROM(orange_block, -10, 0)\nPLACE_AT(L, orange_block, AREA(right_area))\nPLACE_IN(R, white_bag)",
+  "lora_raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 41
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 22
+  }
+ },
+ {
+  "id": "va_0029",
+  "category": "area_single",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "orange_block": [
+    38.6,
+    5.2
+   ],
+   "bread": [
+    -29.3,
+    2.6
+   ]
+  },
+  "instruction": "Drop the orange brick on the right area of the table.",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: bread (-29.3, 2.6); orange_block (38.6, 5.2)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: Drop the orange brick on the right area of the table.",
+  "teacher_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+  "ops": [
+   {
+    "kind": "area",
+    "arm": "R",
+    "obj": "orange_block",
+    "area": "right_area"
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "R",
+    "orange_block",
+    0
+   ],
+   [
+    "PLACE_AT",
+    "R",
+    "orange_block",
+    [
+     "AREA",
+     "right_area"
+    ]
+   ]
+  ],
+  "base_raw": "PICK(L, orange_block, 0)\nPLACE_AT(L, orange_block, OFFSET_FROM(orange_block, 0, 0))\nPLACE_IN(L, right_area)",
+  "lora_raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 37
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 22
+  }
+ },
+ {
+  "id": "va_0033",
+  "category": "area_single",
+  "arms_line": "only L (L arm only)",
+  "objects": {
+   "blue_block": [
+    -24.9,
+    -10.4
+   ],
+   "bread": [
+    -22.1,
+    0.4
+   ]
+  },
+  "instruction": "把蓝积木拿到左区放下。",
+  "user": "Arms: only L (L arm only)\nScene (cm; origin=table center, +x right, +y back):\nObjects: blue_block (-24.9, -10.4); bread (-22.1, 0.4)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: 把蓝积木拿到左区放下。",
+  "teacher_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, AREA(left_area))",
+  "ops": [
+   {
+    "kind": "area",
+    "arm": "L",
+    "obj": "blue_block",
+    "area": "left_area"
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "L",
+    "blue_block",
+    0
+   ],
+   [
+    "PLACE_AT",
+    "L",
+    "blue_block",
+    [
+     "AREA",
+     "left_area"
+    ]
+   ]
+  ],
+  "base_raw": "PICK(L, blue_block, 0)\nPLACE_IN(L, left_area)",
+  "lora_raw": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, AREA(left_area))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 18
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 22
+  }
+ },
+ {
+  "id": "va_0039",
+  "category": "area_single",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "bread": [
+    -23.6,
+    2.0
+   ]
+  },
+  "instruction": "将面包转移至左区。",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: bread (-23.6, 2)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: 将面包转移至左区。",
+  "teacher_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, AREA(left_area))",
+  "ops": [
+   {
+    "kind": "area",
+    "arm": "L",
+    "obj": "bread",
+    "area": "left_area"
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "L",
+    "bread",
+    0
+   ],
+   [
+    "PLACE_AT",
+    "L",
+    "bread",
+    [
+     "AREA",
+     "left_area"
+    ]
+   ]
+  ],
+  "base_raw": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(left_area, -3, 0))\nHANDOFF_TO_L(R, L)\nPLACE_IN(L, white_basket)",
+  "lora_raw": "PICK(L, bread, 0)\nPLACE_AT(L, bread, AREA(left_area))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 43
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 20
+  }
+ },
+ {
+  "id": "va_0067",
+  "category": "area_single",
+  "arms_line": "only L (L arm only)",
+  "objects": {
+   "blue_block": [
+    -22.7,
+    -4.2
+   ]
+  },
+  "instruction": "把蓝色木块拿到桌面左边的空位放下。",
+  "user": "Arms: only L (L arm only)\nScene (cm; origin=table center, +x right, +y back):\nObjects: blue_block (-22.7, -4.2)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: 把蓝色木块拿到桌面左边的空位放下。",
+  "teacher_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, AREA(left_area))",
+  "ops": [
+   {
+    "kind": "area",
+    "arm": "L",
+    "obj": "blue_block",
+    "area": "left_area"
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "L",
+    "blue_block",
+    0
+   ],
+   [
+    "PLACE_AT",
+    "L",
+    "blue_block",
+    [
+     "AREA",
+     "left_area"
+    ]
+   ]
+  ],
+  "base_raw": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(left_area, -3, 0))\nPLACE_IN(L, white_basket)",
+  "lora_raw": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, AREA(left_area))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 37
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 22
+  }
+ },
+ {
+  "id": "va_0010",
+  "category": "two_step",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "bread": [
+    -27.2,
+    4.2
+   ],
+   "red_block": [
+    35.8,
+    -11.9
+   ]
+  },
+  "instruction": "Carry out the following sequence: move the bread into the yellow basket, and then put the red cube on the table outside the right wall of the white basket by 5 cm.",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: bread (-27.2, 4.2); red_block (35.8, -11.9)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: Carry out the following sequence: move the bread into the yellow basket, and then put the red cube on the table outside the right wall of the white basket by 5 cm.",
+  "teacher_dsl": "PICK(L, bread, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+  "ops": [
+   {
+    "kind": "inside",
+    "arm": "L",
+    "obj": "bread",
+    "container": "yellow_basket"
+   },
+   {
+    "kind": "relative",
+    "arm": "R",
+    "obj": "red_block",
+    "target": [
+     "OFFSET_FROM",
+     "white_basket",
+     5.0,
+     0.0
+    ]
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "L",
+    "bread",
+    0
+   ],
+   [
+    "PLACE_IN",
+    "L",
+    "yellow_basket"
+   ],
+   [
+    "PICK",
+    "R",
+    "red_block",
+    0
+   ],
+   [
+    "PLACE_AT",
+    "R",
+    "red_block",
+    [
+     "OFFSET_FROM",
+     "white_basket",
+     5.0,
+     0.0
+    ]
+   ]
+  ],
+  "base_raw": "PICK(L, bread, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, red_block, 0)\nOFFSET_FROM(white_basket, -5, 0)\nPLACE_AT(R, red_block, ABS(34, -11))",
+  "lora_raw": "PICK(L, bread, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 55
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 48
+  }
+ },
+ {
+  "id": "va_0011",
+  "category": "two_step",
+  "arms_line": "only R (R arm only)",
+  "objects": {
+   "orange_block": [
+    36.5,
+    3.8
+   ],
+   "red_block": [
+    37.3,
+    -10.6
+   ],
+   "blue_box": [
+    -18.2,
+    -1.8
+   ]
+  },
+  "instruction": "按顺序操作：先把橙块收进大白筐，接着把红色木块收进白色袋子。",
+  "user": "Arms: only R (R arm only)\nScene (cm; origin=table center, +x right, +y back):\nObjects: blue_box (-18.2, -1.8); orange_block (36.5, 3.8); red_block (37.3, -10.6)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: 按顺序操作：先把橙块收进大白筐，接着把红色木块收进白色袋子。",
+  "teacher_dsl": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)\nPICK(R, red_block, 0)\nPLACE_IN(R, white_bag)",
+  "ops": [
+   {
+    "kind": "inside",
+    "arm": "R",
+    "obj": "orange_block",
+    "container": "white_basket"
+   },
+   {
+    "kind": "inside",
+    "arm": "R",
+    "obj": "red_block",
+    "container": "white_bag"
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "R",
+    "orange_block",
+    0
+   ],
+   [
+    "PLACE_IN",
+    "R",
+    "white_basket"
+   ],
+   [
+    "PICK",
+    "R",
+    "red_block",
+    0
+   ],
+   [
+    "PLACE_IN",
+    "R",
+    "white_bag"
+   ]
+  ],
+  "base_raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)\nPICK(R, red_block, 0)\nPLACE_IN(R, white_bag)",
+  "lora_raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)\nPICK(R, red_block, 0)\nPLACE_IN(R, white_bag)",
+  "base_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 36
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 36
+  }
+ },
+ {
+  "id": "va_0016",
+  "category": "two_step",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "blue_box": [
+    -19.2,
+    3.5
+   ],
+   "red_block": [
+    39.3,
+    -8.9
+   ],
+   "blue_block": [
+    -18.2,
+    -10.3
+   ]
+  },
+  "instruction": "To start, put the blue box on the table outside the left wall of the white basket by 8 cm; once that is done, put the red block on the table outside the right wall of the white basket by 8 cm.",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: blue_block (-18.2, -10.3); blue_box (-19.2, 3.5); red_block (39.3, -8.9)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: To start, put the blue box on the table outside the left wall of the white basket by 8 cm; once that is done, put the red block on the table outside the right wall of the white basket by 8 cm.",
+  "teacher_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -8, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 8, 0))",
+  "ops": [
+   {
+    "kind": "relative",
+    "arm": "L",
+    "obj": "blue_box",
+    "target": [
+     "OFFSET_FROM",
+     "white_basket",
+     -8.0,
+     0.0
+    ]
+   },
+   {
+    "kind": "relative",
+    "arm": "R",
+    "obj": "red_block",
+    "target": [
+     "OFFSET_FROM",
+     "white_basket",
+     8.0,
+     0.0
+    ]
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "L",
+    "blue_box",
+    0
+   ],
+   [
+    "PLACE_AT",
+    "L",
+    "blue_box",
+    [
+     "OFFSET_FROM",
+     "white_basket",
+     -8.0,
+     0.0
+    ]
+   ],
+   [
+    "PICK",
+    "R",
+    "red_block",
+    0
+   ],
+   [
+    "PLACE_AT",
+    "R",
+    "red_block",
+    [
+     "OFFSET_FROM",
+     "white_basket",
+     8.0,
+     0.0
+    ]
+   ]
+  ],
+  "base_raw": "PICK(L, blue_box, 0)\nOFFSET_FROM(white_basket, -8, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -8, 0))\nPICK(R, red_block, 0)\nOFFSET_FROM(white_basket, 8, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 8, 0))",
+  "lora_raw": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -8, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 8, 0))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 87
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 61
+  }
+ },
+ {
+  "id": "va_0036",
+  "category": "two_step",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "red_block": [
+    39.1,
+    -12.0
+   ],
+   "orange_block": [
+    34.0,
+    -1.6
+   ],
+   "bread": [
+    -22.6,
+    6.2
+   ]
+  },
+  "instruction": "To start, send the red block to the right area; once that is done, move the orange brick into the big white basket.",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: bread (-22.6, 6.2); orange_block (34, -1.6); red_block (39.1, -12)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: To start, send the red block to the right area; once that is done, move the orange brick into the big white basket.",
+  "teacher_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, AREA(right_area))\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+  "ops": [
+   {
+    "kind": "area",
+    "arm": "R",
+    "obj": "red_block",
+    "area": "right_area"
+   },
+   {
+    "kind": "inside",
+    "arm": "R",
+    "obj": "orange_block",
+    "container": "white_basket"
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "R",
+    "red_block",
+    0
+   ],
+   [
+    "PLACE_AT",
+    "R",
+    "red_block",
+    [
+     "AREA",
+     "right_area"
+    ]
+   ],
+   [
+    "PICK",
+    "R",
+    "orange_block",
+    0
+   ],
+   [
+    "PLACE_IN",
+    "R",
+    "white_basket"
+   ]
+  ],
+  "base_raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(right_area, 0, 0))\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+  "lora_raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, AREA(right_area))\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+  "base_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 46
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 40
+  }
+ },
+ {
+  "id": "va_0037",
+  "category": "two_step",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "blue_block": [
+    -24.5,
+    -7.1
+   ],
+   "red_block": [
+    32.2,
+    -7.2
+   ]
+  },
+  "instruction": "To start, put the blue brick on the table outside the left wall of the white basket by 7 cm; once that is done, set the red brick 6 cm directly ahead of its start.",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: blue_block (-24.5, -7.1); red_block (32.2, -7.2)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: To start, put the blue brick on the table outside the left wall of the white basket by 7 cm; once that is done, set the red brick 6 cm directly ahead of its start.",
+  "teacher_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(red_block, 0, -6))",
+  "ops": [
+   {
+    "kind": "relative",
+    "arm": "L",
+    "obj": "blue_block",
+    "target": [
+     "OFFSET_FROM",
+     "white_basket",
+     -7.0,
+     0.0
+    ]
+   },
+   {
+    "kind": "relative",
+    "arm": "R",
+    "obj": "red_block",
+    "target": [
+     "OFFSET_FROM",
+     "red_block",
+     0.0,
+     -6.0
+    ]
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "L",
+    "blue_block",
+    0
+   ],
+   [
+    "PLACE_AT",
+    "L",
+    "blue_block",
+    [
+     "OFFSET_FROM",
+     "white_basket",
+     -7.0,
+     0.0
+    ]
+   ],
+   [
+    "PICK",
+    "R",
+    "red_block",
+    0
+   ],
+   [
+    "PLACE_AT",
+    "R",
+    "red_block",
+    [
+     "OFFSET_FROM",
+     "red_block",
+     0.0,
+     -6.0
+    ]
+   ]
+  ],
+  "base_raw": "PICK(L, blue_block, 0)\nOFFSET_FROM(white_basket, -7, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -7, 0))\nOFFSET_FROM(blue_block, 0, -6)\nPLACE_AT(R, red_block, OFFSET_FROM(red_block, 0, -6))",
+  "lora_raw": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(red_block, 0, -6))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 74
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 59
+  }
+ },
+ {
+  "id": "va_0038",
+  "category": "two_step",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "blue_block": [
+    -23.1,
+    -5.2
+   ],
+   "orange_block": [
+    32.9,
+    -0.4
+   ]
+  },
+  "instruction": "依次执行：用左臂把蓝积木送到黄篮里，随后用右臂把橙积木送到白色篮子里。",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: blue_block (-23.1, -5.2); orange_block (32.9, -0.4)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: 依次执行：用左臂把蓝积木送到黄篮里，随后用右臂把橙积木送到白色篮子里。",
+  "teacher_dsl": "PICK(L, blue_block, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+  "ops": [
+   {
+    "kind": "inside",
+    "arm": "L",
+    "obj": "blue_block",
+    "container": "yellow_basket"
+   },
+   {
+    "kind": "inside",
+    "arm": "R",
+    "obj": "orange_block",
+    "container": "white_basket"
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "L",
+    "blue_block",
+    0
+   ],
+   [
+    "PLACE_IN",
+    "L",
+    "yellow_basket"
+   ],
+   [
+    "PICK",
+    "R",
+    "orange_block",
+    0
+   ],
+   [
+    "PLACE_IN",
+    "R",
+    "white_basket"
+   ]
+  ],
+  "base_raw": "PICK(L, blue_block, 0)\nPLACE_IN(L, yellow_basket)\nHANDOFF_TO_R(L, R)\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+  "lora_raw": "PICK(L, blue_block, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 44
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 37
+  }
+ },
+ {
+  "id": "va_0005",
+  "category": "handoff",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "blue_box": [
+    -25.3,
+    7.4
+   ]
+  },
+  "instruction": "Use the left arm to grab the blue box and pass it to the right arm, which should then set it down at (33.6, -8.3) on the table.",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: blue_box (-25.3, 7.4)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: Use the left arm to grab the blue box and pass it to the right arm, which should then set it down at (33.6, -8.3) on the table.",
+  "teacher_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(33.6, -8.3))",
+  "ops": [
+   {
+    "kind": "handoff",
+    "arm": "R",
+    "obj": "blue_box",
+    "pick_arm": "L",
+    "target": [
+     "ABS",
+     33.6,
+     -8.3
+    ]
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "L",
+    "blue_box",
+    0
+   ],
+   [
+    "HANDOFF",
+    "L",
+    "R"
+   ],
+   [
+    "PLACE_AT",
+    "R",
+    "blue_box",
+    [
+     "ABS",
+     33.6,
+     -8.3
+    ]
+   ]
+  ],
+  "base_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 33.6 - (-25.3), -8.3 - 7.4))",
+  "lora_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(33.6, -8.3))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 62
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 37
+  }
+ },
+ {
+  "id": "va_0006",
+  "category": "handoff",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "blue_box": [
+    -19.5,
+    -1.7
+   ]
+  },
+  "instruction": "让左臂把左边的蓝色小箱子递给右臂，再由右臂放置到 (31, -10.6) 处。",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: blue_box (-19.5, -1.7)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: 让左臂把左边的蓝色小箱子递给右臂，再由右臂放置到 (31, -10.6) 处。",
+  "teacher_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(31, -10.6))",
+  "ops": [
+   {
+    "kind": "handoff",
+    "arm": "R",
+    "obj": "blue_box",
+    "pick_arm": "L",
+    "target": [
+     "ABS",
+     31.0,
+     -10.6
+    ]
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "L",
+    "blue_box",
+    0
+   ],
+   [
+    "HANDOFF",
+    "L",
+    "R"
+   ],
+   [
+    "PLACE_AT",
+    "R",
+    "blue_box",
+    [
+     "ABS",
+     31.0,
+     -10.6
+    ]
+   ]
+  ],
+  "base_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, ABS(31, -10.6))",
+  "lora_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(31, -10.6))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 45
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 35
+  }
+ },
+ {
+  "id": "va_0023",
+  "category": "handoff",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "blue_box": [
+    -24.8,
+    0.3
+   ],
+   "orange_block": [
+    31.8,
+    1.0
+   ]
+  },
+  "instruction": "Use the left arm to grab the blue box and pass it to the right arm, which should then set it down at (30.1, -13.4) on the table.",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: blue_box (-24.8, 0.3); orange_block (31.8, 1)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: Use the left arm to grab the blue box and pass it to the right arm, which should then set it down at (30.1, -13.4) on the table.",
+  "teacher_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(30.1, -13.4))",
+  "ops": [
+   {
+    "kind": "handoff",
+    "arm": "R",
+    "obj": "blue_box",
+    "pick_arm": "L",
+    "target": [
+     "ABS",
+     30.1,
+     -13.4
+    ]
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "L",
+    "blue_box",
+    0
+   ],
+   [
+    "HANDOFF",
+    "L",
+    "R"
+   ],
+   [
+    "PLACE_AT",
+    "R",
+    "blue_box",
+    [
+     "ABS",
+     30.1,
+     -13.4
+    ]
+   ]
+  ],
+  "base_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 30.1, -13.4))",
+  "lora_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(30.1, -13.4))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 52
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 37
+  }
+ },
+ {
+  "id": "va_0027",
+  "category": "handoff",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "blue_box": [
+    -18.6,
+    2.4
+   ],
+   "blue_block": [
+    -25.2,
+    -8.5
+   ]
+  },
+  "instruction": "让左臂把左边的蓝色小盒递给右臂，再由右臂放置到 (31.3, -16) 处。",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: blue_block (-25.2, -8.5); blue_box (-18.6, 2.4)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: 让左臂把左边的蓝色小盒递给右臂，再由右臂放置到 (31.3, -16) 处。",
+  "teacher_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(31.3, -16))",
+  "ops": [
+   {
+    "kind": "handoff",
+    "arm": "R",
+    "obj": "blue_box",
+    "pick_arm": "L",
+    "target": [
+     "ABS",
+     31.3,
+     -16.0
+    ]
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "L",
+    "blue_box",
+    0
+   ],
+   [
+    "HANDOFF",
+    "L",
+    "R"
+   ],
+   [
+    "PLACE_AT",
+    "R",
+    "blue_box",
+    [
+     "ABS",
+     31.3,
+     -16.0
+    ]
+   ]
+  ],
+  "base_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 0, -16))\nPLACE_IN(R, white_bag)",
+  "lora_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(31.3, -16))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 55
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 35
+  }
+ },
+ {
+  "id": "va_0034",
+  "category": "handoff",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "blue_box": [
+    -24.3,
+    5.4
+   ]
+  },
+  "instruction": "让左臂把左边的蓝盒子递给右臂，再由右臂放置到 (30.3, -15.1) 处。",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: blue_box (-24.3, 5.4)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: 让左臂把左边的蓝盒子递给右臂，再由右臂放置到 (30.3, -15.1) 处。",
+  "teacher_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(30.3, -15.1))",
+  "ops": [
+   {
+    "kind": "handoff",
+    "arm": "R",
+    "obj": "blue_box",
+    "pick_arm": "L",
+    "target": [
+     "ABS",
+     30.3,
+     -15.1
+    ]
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "L",
+    "blue_box",
+    0
+   ],
+   [
+    "HANDOFF",
+    "L",
+    "R"
+   ],
+   [
+    "PLACE_AT",
+    "R",
+    "blue_box",
+    [
+     "ABS",
+     30.3,
+     -15.1
+    ]
+   ]
+  ],
+  "base_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 30.3 - (-24.3), -15.1 - 5.4))",
+  "lora_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(30.3, -15.1))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 62
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 37
+  }
+ },
+ {
+  "id": "va_0049",
+  "category": "handoff",
+  "arms_line": "both (L, R)",
+  "objects": {
+   "blue_box": [
+    -28.7,
+    7.5
+   ],
+   "blue_block": [
+    -25.9,
+    -5.3
+   ],
+   "orange_block": [
+    36.0,
+    2.5
+   ]
+  },
+  "instruction": "Have the left arm pick the blue caddy up and hand it to the right arm; the right arm then places it at (38, -12).",
+  "user": "Arms: both (L, R)\nScene (cm; origin=table center, +x right, +y back):\nObjects: blue_block (-25.9, -5.3); blue_box (-28.7, 7.5); orange_block (36, 2.5)\nContainers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)\nAreas: left_area (-19, 15); right_area (32, 12)\nInstruction: Have the left arm pick the blue caddy up and hand it to the right arm; the right arm then places it at (38, -12).",
+  "teacher_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(38, -12))",
+  "ops": [
+   {
+    "kind": "handoff",
+    "arm": "R",
+    "obj": "blue_box",
+    "pick_arm": "L",
+    "target": [
+     "ABS",
+     38.0,
+     -12.0
+    ]
+   }
+  ],
+  "steps": [
+   [
+    "PICK",
+    "L",
+    "blue_box",
+    0
+   ],
+   [
+    "HANDOFF",
+    "L",
+    "R"
+   ],
+   [
+    "PLACE_AT",
+    "R",
+    "blue_box",
+    [
+     "ABS",
+     38.0,
+     -12.0
+    ]
+   ]
+  ],
+  "base_raw": "PICK(L, blue_block, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_block, 0)\nPLACE_AT(R, blue_block, OFFSET_FROM(blue_block, 0, -12))\nPLACE_AT(R, blue_block, ABS(38, -12))",
+  "lora_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(38, -12))",
+  "base_metrics": {
+   "syntax_ok": false,
+   "semantic_ok": false,
+   "exact_ok": false,
+   "gen_tokens": 62
+  },
+  "lora_metrics": {
+   "syntax_ok": true,
+   "semantic_ok": true,
+   "exact_ok": true,
+   "gen_tokens": 33
+  }
+ }
+]

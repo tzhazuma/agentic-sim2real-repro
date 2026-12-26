@@ -1,0 +1,149 @@
+{
+  "index": 75,
+  "key": "photo_157",
+  "media_type": "photo",
+  "input_file": "微信图片_20261225012155_157_2.jpg",
+  "image_size": [
+    3840,
+    2160
+  ],
+  "photo_number": 157,
+  "video": null,
+  "video_idx": null,
+  "frame_idx": null,
+  "t_s": null,
+  "video_duration_s": null,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 20.3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 20.56,
+      "model_latency_s": 20.3,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "tabletop_layout",
+    "view_angle": {
+      "type": "oblique",
+      "pitch_deg": 28
+    },
+    "table_surface": "mixed",
+    "scene_summary_zh": "双臂抓取黄色物体放入黄色篮子",
+    "keywords": [
+      "robot_arm",
+      "dual_arm",
+      "green_mat",
+      "yellow_basket",
+      "yellow_object",
+      "red_camera_mount",
+      "tabletop_pick_place"
+    ],
+    "arms_visible": {
+      "count": 2,
+      "mount_red": true
+    },
+    "objects": [
+      {
+        "id": "yellow_basket",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "圆形镂空塑料篮",
+        "bbox_1000": [
+          330,
+          735,
+          431,
+          855
+        ],
+        "size_est_cm": [
+          16,
+          16,
+          5
+        ],
+        "pos_xy_cm": [
+          -14,
+          -10
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "yellow_object",
+        "role": "target",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "不规则软质小块",
+        "bbox_1000": [
+          436,
+          622,
+          488,
+          695
+        ],
+        "size_est_cm": [
+          8,
+          6,
+          5
+        ],
+        "pos_xy_cm": [
+          -6,
+          4
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "white_hub",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "white",
+        "shape_zh": "扁平长方体盒",
+        "bbox_1000": [
+          635,
+          615,
+          682,
+          687
+        ],
+        "size_est_cm": [
+          10,
+          6,
+          2
+        ],
+        "pos_xy_cm": [
+          18,
+          12
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "yellow_plastic_bag",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "褶皱塑料袋",
+        "bbox_1000": [
+          0,
+          795,
+          84,
+          935
+        ],
+        "size_est_cm": [
+          15,
+          12,
+          6
+        ],
+        "pos_xy_cm": [
+          -42,
+          -28
+        ],
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "黄色物体放入黄篮"
+  },
+  "cluster_id": "C02",
+  "is_scene_representative": false
+}

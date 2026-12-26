@@ -1,0 +1,102 @@
+{
+  "index": 100,
+  "key": "video3_f3",
+  "media_type": "video_frame",
+  "input_file": "vid_3_e4c48b18_f3.jpg",
+  "image_size": [
+    1920,
+    1080
+  ],
+  "photo_number": null,
+  "video": "e4c48b1801dd71c1ffc8b921c7257025.mp4",
+  "video_idx": 3,
+  "frame_idx": 3,
+  "t_s": 86.83,
+  "video_duration_s": 87.43,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 15.02,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 15.25,
+      "model_latency_s": 15.02,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "tabletop_layout",
+    "view_angle": {
+      "type": "oblique",
+      "pitch_deg": 55
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "机械臂夹取黄色物体移向黄篮",
+    "keywords": [
+      "green_mat",
+      "robot_arm",
+      "yellow_basket",
+      "yellow_object",
+      "pick_and_place",
+      "tabletop_layout"
+    ],
+    "arms_visible": {
+      "count": 1,
+      "mount_red": false
+    },
+    "objects": [
+      {
+        "id": "yellow_basket",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "圆形编织镂空篮子",
+        "bbox_1000": [
+          326,
+          423,
+          572,
+          822
+        ],
+        "size_est_cm": [
+          22,
+          22,
+          7
+        ],
+        "pos_xy_cm": [
+          -5,
+          -10
+        ],
+        "pos_confidence": "high"
+      },
+      {
+        "id": "yellow_object",
+        "role": "target",
+        "held": true,
+        "color_en": "yellow",
+        "shape_zh": "黄色块状软体",
+        "bbox_1000": [
+          679,
+          124,
+          815,
+          293
+        ],
+        "size_est_cm": [
+          11,
+          7,
+          5
+        ],
+        "pos_xy_cm": [
+          25,
+          22
+        ],
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "黄色物体放入黄篮"
+  },
+  "cluster_id": "C01",
+  "is_scene_representative": false
+}

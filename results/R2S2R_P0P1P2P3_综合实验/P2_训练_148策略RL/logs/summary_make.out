@@ -1,0 +1,13 @@
+summary written /tmp/r2s2r_t1_148/logs/summary.json 320855
+GPU: NVIDIA GeForce RTX 5090 | torch 2.11.0+cu128 | CUDA_VISIBLE_DEVICES 2
+BC final: {'train_100': 1.0, 'hard_held': 1.0, 'stress_held': 0.9667} peak_mem_MB 152.12353515625 wall_s 59.0
+pure PPO final: {'train_100': 0.0, 'hard_held': 0.0} peak_mem_MB 21.17529296875 wall_s 277.7
+BC+PPO final: {'train_100': 0.52, 'hard_held': 0.4433} peak_mem_MB 21.17529296875 wall_s 245.2
+BC+PPO gentle final: {'train_100': 0.97, 'hard_held': 0.98, 'stress_held': 0.9433} peak_mem_MB 21.17529296875 wall_s 170.1
+BC stress-300 eval: 0.9666666666666667
+evolve_hard base {'held_sr_mean': 0.8933, 'pool_sr_mean': 0.9227, 'held_fails_mean': 32.0}
+  round 1 A {'held_sr_mean': 0.8233, 'pool_sr_mean': 0.8567, 'held_fails_mean': 53.0} B {'held_sr_mean': 0.8678, 'pool_sr_mean': 0.908, 'held_fails_mean': 39.6667} n_new {'0': 0, '1': 92, '2': 24}
+  round 2 A {'held_sr_mean': 0.9389, 'pool_sr_mean': 0.96, 'held_fails_mean': 18.3333} B {'held_sr_mean': 0.8967, 'pool_sr_mean': 0.9153, 'held_fails_mean': 31.0} n_new {'0': 0, '1': 84, '2': 54}
+evolve_stress base {'held_sr_mean': 0.8078, 'pool_sr_mean': 0.8322, 'held_fails_mean': 57.6667}
+  round 1 A {'held_sr_mean': 0.7911, 'pool_sr_mean': 0.8228, 'held_fails_mean': 62.6667} B {'held_sr_mean': 0.7844, 'pool_sr_mean': 0.7817, 'held_fails_mean': 64.6667} n_new {'0': 16, '1': 193, '2': 93}
+  round 2 A {'held_sr_mean': 0.7567, 'pool_sr_mean': 0.7778, 'held_fails_mean': 73.0} B {'held_sr_mean': 0.7667, 'pool_sr_mean': 0.785, 'held_fails_mean': 70.0} n_new {'0': 45, '1': 93, '2': 255}

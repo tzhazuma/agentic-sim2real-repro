@@ -1,0 +1,23 @@
+{
+  "status": "partial_metric_camera_verified_base_pose_requires_physical_anchor",
+  "verified_results": {
+    "urdf_fk_exact_vs_mujoco_max_err_m": 9.7e-08,
+    "video_parquet_sync_exact_frame_match": "8 tasks frame counts equal parquet rows at 30.0fps (verified on 4 full videos)",
+    "lk_optical_flow_tracks": "200 rigid-wrist tracks (14-16 frames/window, wrist joint delta < 5 deg, forward-backward LK < 1px)",
+    "camera_intrinsic_estimate_px": "f ~ 900-1050 px (vertical FOV fovy ~ 28-31 deg), consistent across BA variants",
+    "wrist_track_reprojection_residual_px": "median ~4.5-6.3 px under tight physical p_loc box (best unconstrained 2.3-4.3 px but gauge-degenerate)",
+    "joint_offset_search": "32 joint sign combos tested with sparse BA (none gave <3px rigid track fit; best ~5.0px); dq2/dq3 free offsets converged to ~-8.5 deg / +32 deg but base pose remained gauge-coupled"
+  },
+  "why_full_monocular_base_pose_not_validated": [
+    "BA with free p_loc achieves 2.3px track error but p_loc norm reaches 0.5-1.0m (virtual points floating far from robot), showing metric gauge degeneracy between base translation and point local offsets.",
+    "Tight physical p_loc bounds remove floating-point cheat (p_loc median z ~4-5cm inside link6), yet fitted base poses yield MuJoCo robot silhouette IoU only ~0.17 on held-out frames because monocular RGB alone with unmeasured metric reference cannot uniquely fix table-plane base positions and focal scale jointly; residual cam_yaw (~-8 to -12 deg) and camera height trade off with base yaw (~44-63 deg).",
+    "Camera extrinsic intrinsics scale ambiguity: table plane scale (mm/px) shifts all object positions proportionally; without one known metric distance on the table, absolute millimeter scale is unobservable."
+  ],
+  "physical_protocol_to_finish_calibration_in_5_minutes": [
+    "1. Use the ChArUco board already lying on the green ESD mat (visible in user photos, board marked IDs 0-16): measure ONE square side length L_mm with a ruler (or square/marker size printed on board backside).",
+    "2. Capture 10-15 images of ChArUco board from multiple angles with the same top camera (or existing phone photos from fixed pose) -> cv2.aruco CharucoBoard calibrateCamera for exact intrinsics K and solvePnP for board-to-camera extrinsic at metric scale L_mm.",
+    "3. Measure left/right robot base mounting positions relative to board origin with a ruler (or read 4 AprilTags on base plates) -> sets (bxL, byL, yawL) and (bxR, byR, yawR) in meters with <2mm uncertainty.",
+    "4. Re-run our ready code local_sil_polish.py initialized from these measured poses to verify held-out robot silhouette IoU > 0.7 and re-run E4 open-loop trajectory replay (baseline uncalibrated E4 had joint tracking error 0.8 deg but object displacement error 170-280 px)."
+  ],
+  "connection_to_benchmark_bias_threshold": "P3 experiments independently measured that systematic geometric bias of just 1.5-1.86 cm reduces closed-loop grasp-place success below 50%, which is why unanchored monocular scale ambiguity must be resolved by physical measurement before relying on trajectory replay or cross-sim transfer."
+}

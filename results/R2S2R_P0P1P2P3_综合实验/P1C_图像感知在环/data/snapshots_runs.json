@@ -1,0 +1,300 @@
+[
+ {
+  "group": "C",
+  "condition": "disturbed",
+  "seed": 0,
+  "success": {
+   "yellow": true,
+   "orange": true,
+   "both": true,
+   "n_in": 2
+  },
+  "misses": [],
+  "topcam": {
+   "patches": [
+    [
+     112.5,
+     217.6,
+     77.3,
+     50.7
+    ],
+    [
+     573.9,
+     249.9,
+     74.2,
+     52.9
+    ]
+   ],
+   "yellow": {
+    "det": {
+     "u": 151.70386904761904,
+     "v": 227.0952380952381,
+     "area": 672,
+     "mode": "bright"
+    },
+    "world": [
+     -0.19419710865211315,
+     0.01489082033892855
+    ],
+    "err_mm": 12.38
+   },
+   "orange": {
+    "det": {
+     "u": 601.2463768115942,
+     "v": 269.92270531400965,
+     "area": 828,
+     "mode": "bright"
+    },
+    "world": [
+     0.3233605858402838,
+     -0.03440337127168087
+    ],
+    "err_mm": 14.442
+   },
+   "basket": {
+    "det": {
+     "u": 378.0,
+     "v": 231.0,
+     "area": 82678
+    },
+    "world": [
+     0.07003600256444505,
+     0.010867655570344921
+    ],
+    "err_mm": 0.896
+   }
+  },
+  "wrist": {
+   "yellow": [
+    {
+     "iter": 0,
+     "prior": [
+      -0.1942,
+      0.0149
+     ],
+     "patches": [
+      [
+       376.55316033626866,
+       423.69620968770556,
+       66.27734175003062,
+       59.16097063971415
+      ],
+      [
+       229.3800010505514,
+       181.77592332732786,
+       74.52731994587138,
+       62.06147031297173
+      ]
+     ],
+     "found": true,
+     "world": [
+      -0.2056,
+      0.0191
+     ],
+     "area": 16060,
+     "clipped": false,
+     "roi_expanded": false,
+     "err_prior_mm": 12.38,
+     "err_after_mm": 0.313
+    }
+   ],
+   "orange": [
+    {
+     "iter": 0,
+     "prior": [
+      0.3234,
+      -0.0344
+     ],
+     "patches": [
+      [
+       481.1580587917649,
+       347.77175580351746,
+       66.59939925413659,
+       61.375818462643366
+      ],
+      [
+       396.29731505152535,
+       143.2586114929797,
+       53.18943311257867,
+       76.55233029783874
+      ]
+     ],
+     "found": true,
+     "world": [
+      0.3146,
+      -0.0233
+     ],
+     "area": 22476,
+     "clipped": false,
+     "roi_expanded": false,
+     "err_prior_mm": 14.442,
+     "err_after_mm": 0.312
+    }
+   ]
+  },
+  "snapshots": {
+   "topcam": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1C_图像感知在环\\figs\\final_C_disturbed_seed0_topcam.png",
+   "persp": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1C_图像感知在环\\figs\\final_C_disturbed_seed0_persp.png"
+  }
+ },
+ {
+  "group": "B",
+  "condition": "disturbed",
+  "seed": 6,
+  "success": {
+   "yellow": true,
+   "orange": false,
+   "both": false,
+   "n_in": 1
+  },
+  "misses": [],
+  "topcam": {
+   "patches": [
+    [
+     164.1,
+     223.5,
+     66.8,
+     65.1
+    ],
+    [
+     592.7,
+     261.4,
+     64.8,
+     66.7
+    ]
+   ],
+   "yellow": {
+    "det": {
+     "u": 122.5390625,
+     "v": 222.5,
+     "area": 768,
+     "mode": "bright"
+    },
+    "world": [
+     -0.22785041413153842,
+     0.02019327112382378
+    ],
+    "err_mm": 14.758
+   },
+   "orange": {
+    "det": {
+     "u": 554.14453125,
+     "v": 257.26953125,
+     "area": 512,
+     "mode": "hue"
+    },
+    "world": [
+     0.26920564685894083,
+     -0.019855493981805066
+    ],
+    "err_mm": 38.447
+   },
+   "basket": {
+    "det": {
+     "u": 378.0,
+     "v": 231.0,
+     "area": 82686
+    },
+    "world": [
+     0.07003600256444505,
+     0.010867655570344921
+    ],
+    "err_mm": 0.896
+   }
+  },
+  "wrist": {},
+  "snapshots": {
+   "topcam": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1C_图像感知在环\\figs\\final_B_disturbed_seed6_topcam.png",
+   "persp": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1C_图像感知在环\\figs\\final_B_disturbed_seed6_persp.png"
+  }
+ },
+ {
+  "group": "B",
+  "condition": "disturbed",
+  "seed": 1,
+  "success": {
+   "yellow": true,
+   "orange": false,
+   "both": false,
+   "n_in": 1
+  },
+  "misses": [],
+  "topcam": {
+   "patches": [
+    [
+     123.8,
+     244.2,
+     52.2,
+     69.8
+    ],
+    [
+     611.8,
+     255.6,
+     76.2,
+     60.3
+    ]
+   ],
+   "yellow": {
+    "det": {
+     "u": 156.98090040927696,
+     "v": 242.93315143246932,
+     "area": 733,
+     "mode": "bright"
+    },
+    "world": [
+     -0.18810793579412005,
+     -0.0033845669784619997
+    ],
+    "err_mm": 14.01
+   },
+   "orange": {
+    "det": {
+     "u": 575.0166402535658,
+     "v": 229.66719492868464,
+     "area": 1262,
+     "mode": "bright"
+    },
+    "world": [
+     0.29320317341067514,
+     0.011880053137439213
+    ],
+    "err_mm": 13.235
+   },
+   "basket": {
+    "det": {
+     "u": 378.0,
+     "v": 231.0,
+     "area": 82686
+    },
+    "world": [
+     0.07003600256444505,
+     0.010867655570344921
+    ],
+    "err_mm": 0.896
+   }
+  },
+  "wrist": {},
+  "snapshots": {
+   "topcam": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1C_图像感知在环\\figs\\final_B_disturbed_seed1_topcam.png",
+   "persp": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1C_图像感知在环\\figs\\final_B_disturbed_seed1_persp.png"
+  }
+ },
+ {
+  "group": "A",
+  "condition": "clean",
+  "seed": 0,
+  "success": {
+   "yellow": true,
+   "orange": true,
+   "both": true,
+   "n_in": 2
+  },
+  "misses": [],
+  "topcam": null,
+  "wrist": {},
+  "snapshots": {
+   "topcam": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1C_图像感知在环\\figs\\final_A_clean_seed0_topcam.png",
+   "persp": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1C_图像感知在环\\figs\\final_A_clean_seed0_persp.png"
+  }
+ }
+]

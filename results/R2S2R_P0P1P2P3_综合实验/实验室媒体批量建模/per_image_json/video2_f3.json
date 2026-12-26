@@ -1,0 +1,103 @@
+{
+  "index": 96,
+  "key": "video2_f3",
+  "media_type": "video_frame",
+  "input_file": "vid_2_3054efae_f3.jpg",
+  "image_size": [
+    1920,
+    1088
+  ],
+  "photo_number": null,
+  "video": "3054efaeee1b483d620673d429a6163c.mp4",
+  "video_idx": 2,
+  "frame_idx": 3,
+  "t_s": 10.61,
+  "video_duration_s": 11.21,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 18.17,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 18.42,
+      "model_latency_s": 18.17,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "arm_closeup",
+    "view_angle": {
+      "type": "arm_closeup",
+      "pitch_deg": 75
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "机械臂夹爪特写与绿垫黄色篮",
+    "keywords": [
+      "robot_arm",
+      "red_camera_mount",
+      "gripper",
+      "depth_camera",
+      "green_mat",
+      "yellow_basket",
+      "arm_closeup"
+    ],
+    "arms_visible": {
+      "count": 1,
+      "mount_red": true
+    },
+    "objects": [
+      {
+        "id": "yellow_basket",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "圆形镂空塑料篮",
+        "bbox_1000": [
+          65,
+          0,
+          404,
+          312
+        ],
+        "size_est_cm": [
+          22,
+          22,
+          8
+        ],
+        "pos_xy_cm": [
+          -22,
+          18
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "white_small_box",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "white",
+        "shape_zh": "黑白矩形小盒",
+        "bbox_1000": [
+          852,
+          0,
+          975,
+          112
+        ],
+        "size_est_cm": [
+          10,
+          6,
+          3
+        ],
+        "pos_xy_cm": [
+          28,
+          22
+        ],
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "夹爪准备抓取目标物体"
+  },
+  "cluster_id": "C12",
+  "is_scene_representative": false
+}

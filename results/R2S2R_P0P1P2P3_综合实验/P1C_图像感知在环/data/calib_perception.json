@@ -1,0 +1,241 @@
+{
+  "n_cal": 30,
+  "noise_std": 8.0,
+  "patch_range_px": [
+    50,
+    84
+  ],
+  "miss": {
+    "topcam_clean": 0,
+    "topcam_dist": 14,
+    "wrist_clean": 0,
+    "wrist_dist": 0
+  },
+  "summary": {
+    "topcam_clean_yellow": {
+      "px_err": {
+        "n": 30,
+        "mean": 0.659,
+        "median": 0.68,
+        "p95": 0.807,
+        "std": 0.123,
+        "max": 0.888
+      },
+      "err_mm": {
+        "n": 30,
+        "mean": 0.761,
+        "median": 0.784,
+        "p95": 0.931,
+        "std": 0.142,
+        "max": 1.024
+      },
+      "area_median": 1939.0
+    },
+    "topcam_clean_orange": {
+      "px_err": {
+        "n": 30,
+        "mean": 0.751,
+        "median": 0.739,
+        "p95": 1.055,
+        "std": 0.189,
+        "max": 1.169
+      },
+      "err_mm": {
+        "n": 30,
+        "mean": 0.863,
+        "median": 0.85,
+        "p95": 1.214,
+        "std": 0.217,
+        "max": 1.344
+      },
+      "area_median": 2549.0
+    },
+    "topcam_clean_basket": {
+      "px_err": {
+        "n": 30,
+        "mean": 0.742,
+        "median": 0.742,
+        "p95": 0.742,
+        "std": 0.0,
+        "max": 0.742
+      },
+      "err_mm": {
+        "n": 30,
+        "mean": 0.896,
+        "median": 0.896,
+        "p95": 0.896,
+        "std": 0.0,
+        "max": 0.896
+      },
+      "area_median": 82945.0
+    },
+    "topcam_dist_yellow": {
+      "px_err": {
+        "n": 22,
+        "mean": 13.697,
+        "median": 14.392,
+        "p95": 19.162,
+        "std": 4.079,
+        "max": 19.768
+      },
+      "err_mm": {
+        "n": 22,
+        "mean": 15.805,
+        "median": 16.607,
+        "p95": 22.111,
+        "std": 4.706,
+        "max": 22.81
+      },
+      "area_median": 707.0
+    },
+    "topcam_dist_orange": {
+      "px_err": {
+        "n": 24,
+        "mean": 12.8,
+        "median": 12.207,
+        "p95": 18.643,
+        "std": 5.843,
+        "max": 33.049
+      },
+      "err_mm": {
+        "n": 24,
+        "mean": 14.716,
+        "median": 14.035,
+        "p95": 21.434,
+        "std": 6.718,
+        "max": 37.997
+      },
+      "area_median": 1098.0
+    },
+    "topcam_dist_basket": {
+      "px_err": {
+        "n": 30,
+        "mean": 0.742,
+        "median": 0.742,
+        "p95": 0.742,
+        "std": 0.0,
+        "max": 0.742
+      },
+      "err_mm": {
+        "n": 30,
+        "mean": 0.896,
+        "median": 0.896,
+        "p95": 0.896,
+        "std": 0.0,
+        "max": 0.896
+      },
+      "area_median": 82710.5
+    },
+    "wrist_clean_yellow": {
+      "px_err": {
+        "n": 30,
+        "mean": 0.917,
+        "median": 0.942,
+        "p95": 1.259,
+        "std": 0.226,
+        "max": 1.439
+      },
+      "err_mm": {
+        "n": 30,
+        "mean": 0.329,
+        "median": 0.338,
+        "p95": 0.45,
+        "std": 0.081,
+        "max": 0.514
+      },
+      "area_median": 19923.0
+    },
+    "wrist_clean_orange": {
+      "px_err": {
+        "n": 30,
+        "mean": 0.732,
+        "median": 0.637,
+        "p95": 1.282,
+        "std": 0.346,
+        "max": 1.505
+      },
+      "err_mm": {
+        "n": 30,
+        "mean": 0.253,
+        "median": 0.22,
+        "p95": 0.445,
+        "std": 0.12,
+        "max": 0.522
+      },
+      "area_median": 28180.0
+    },
+    "wrist_dist_yellow": {
+      "px_err": {
+        "n": 30,
+        "mean": 1.183,
+        "median": 0.913,
+        "p95": 2.16,
+        "std": 1.353,
+        "max": 8.048
+      },
+      "err_mm": {
+        "n": 30,
+        "mean": 0.422,
+        "median": 0.329,
+        "p95": 0.765,
+        "std": 0.475,
+        "max": 2.831
+      },
+      "area_median": 16887.0
+    },
+    "wrist_dist_orange": {
+      "px_err": {
+        "n": 30,
+        "mean": 1.195,
+        "median": 0.745,
+        "p95": 1.536,
+        "std": 2.21,
+        "max": 12.959
+      },
+      "err_mm": {
+        "n": 30,
+        "mean": 0.403,
+        "median": 0.256,
+        "p95": 0.526,
+        "std": 0.712,
+        "max": 4.185
+      },
+      "area_median": 24408.5
+    }
+  },
+  "wrist_variants_mm": {
+    "centroid_top": {
+      "n": 120,
+      "mean": 1.294,
+      "median": 0.614,
+      "p95": 3.824,
+      "std": 1.678,
+      "max": 11.952
+    },
+    "centroid_mid": {
+      "n": 120,
+      "mean": 2.978,
+      "median": 1.757,
+      "p95": 7.291,
+      "std": 2.363,
+      "max": 12.314
+    },
+    "bbox_top": {
+      "n": 120,
+      "mean": 0.352,
+      "median": 0.296,
+      "p95": 0.492,
+      "std": 0.439,
+      "max": 4.185
+    },
+    "bbox_mid": {
+      "n": 120,
+      "mean": 3.13,
+      "median": 1.898,
+      "p95": 6.548,
+      "std": 2.158,
+      "max": 10.54
+    }
+  },
+  "wall_time_s": 67.0
+}

@@ -1,0 +1,60 @@
+[14:11:22] == levels: L0–L3 × 2 policies × 30 seeds ==
+[14:12:08]   L0 expert_openloop         : dual=1.000 single=1.000 drop=0.000 dist=0.000 wall=46.3s
+[14:13:04]   L0 expert_hover_reobserve  : dual=1.000 single=1.000 drop=0.000 dist=0.000 wall=55.7s
+[14:14:10]   L1 expert_openloop         : dual=0.700 single=0.850 drop=0.000 dist=0.267 wall=65.6s
+[14:14:52]   L1 expert_hover_reobserve  : dual=0.733 single=0.800 drop=0.133 dist=0.267 wall=42.8s
+[14:15:38]   L2 expert_openloop         : dual=0.400 single=0.683 drop=0.000 dist=0.467 wall=45.7s
+[14:16:29]   L2 expert_hover_reobserve  : dual=0.467 single=0.683 drop=0.100 dist=0.500 wall=51.3s
+[14:17:20]   L3 expert_openloop         : dual=0.100 single=0.383 drop=0.100 dist=0.567 wall=50.6s
+[14:18:02]   L3 expert_hover_reobserve  : dual=0.300 single=0.517 drop=0.100 dist=0.500 wall=41.7s
+[14:18:02] == bias sweep: [0.0, 0.005, 0.01, 0.02, 0.03, 0.05] m × 2 policies × 20 seeds ==
+[14:18:30]   main expert_openloop          B= 0.0cm: dual=0.900 single=0.950 (28.1s)
+[14:18:57]   main expert_openloop          B= 0.5cm: dual=0.850 single=0.925 (27.6s)
+[14:19:26]   main expert_openloop          B= 1.0cm: dual=0.800 single=0.900 (28.2s)
+[14:19:53]   main expert_openloop          B= 2.0cm: dual=0.400 single=0.700 (27.3s)
+[14:20:22]   main expert_openloop          B= 3.0cm: dual=0.200 single=0.550 (28.9s)
+[14:20:50]   main expert_openloop          B= 5.0cm: dual=0.000 single=0.000 (28.6s)
+[14:21:21]   main expert_hover_reobserve   B= 0.0cm: dual=0.950 single=0.975 (30.5s)
+[14:21:50]   main expert_hover_reobserve   B= 0.5cm: dual=0.950 single=0.950 (29.4s)
+[14:22:21]   main expert_hover_reobserve   B= 1.0cm: dual=0.750 single=0.850 (30.8s)
+[14:22:51]   main expert_hover_reobserve   B= 2.0cm: dual=0.450 single=0.650 (29.7s)
+[14:23:24]   main expert_hover_reobserve   B= 3.0cm: dual=0.200 single=0.475 (33.3s)
+[14:23:55]   main expert_hover_reobserve   B= 5.0cm: dual=0.000 single=0.000 (30.6s)
+[14:23:55] == bias aux_pure_systematic (σ=0) × 12 seeds ==
+[14:24:16]   pure openloop B= 0.0cm: dual=1.000
+[14:24:41]   pure openloop B= 0.5cm: dual=1.000
+[14:25:05]   pure openloop B= 1.0cm: dual=1.000
+[14:25:33]   pure openloop B= 2.0cm: dual=0.417
+[14:26:01]   pure openloop B= 3.0cm: dual=0.333
+[14:26:20]   pure openloop B= 5.0cm: dual=0.000
+[14:26:20] == bias aux_closing_axis (x 方向固定) × 12 seeds ==
+[14:26:38]   axis-x openloop B= 0.0cm: dual=1.000
+[14:27:06]   axis-x openloop B= 0.5cm: dual=1.000
+[14:27:24]   axis-x openloop B= 1.0cm: dual=1.000
+[14:27:44]   axis-x openloop B= 2.0cm: dual=0.000
+[14:28:02]   axis-x openloop B= 3.0cm: dual=0.000
+[14:28:23]   axis-x openloop B= 5.0cm: dual=0.000
+[14:28:23] == latency dynamic: [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0] s × 2 archs × 20 seeds ==
+[14:28:44]   openloop_slow        T=0.05s: succ=1.00 grasp=1.00 clip=0.00 (21.1s)
+[14:28:59]   openloop_slow        T=0.10s: succ=1.00 grasp=1.00 clip=0.00 (14.9s)
+[14:29:13]   openloop_slow        T=0.20s: succ=1.00 grasp=1.00 clip=0.00 (13.8s)
+[14:29:31]   openloop_slow        T=0.30s: succ=1.00 grasp=1.00 clip=0.00 (18.2s)
+[14:29:41]   openloop_slow        T=0.40s: succ=0.70 grasp=0.70 clip=0.00 (10.4s)
+[14:29:43]   openloop_slow        T=0.50s: succ=0.00 grasp=0.00 clip=0.00 (1.2s)
+[14:29:44]   openloop_slow        T=0.75s: succ=0.00 grasp=0.00 clip=0.00 (1.2s)
+[14:29:45]   openloop_slow        T=1.00s: succ=0.00 grasp=0.00 clip=0.00 (1.4s)
+[14:29:46]   openloop_slow        T=1.25s: succ=0.00 grasp=0.00 clip=0.00 (1.2s)
+[14:29:48]   openloop_slow        T=1.50s: succ=0.00 grasp=0.00 clip=0.00 (1.2s)
+[14:29:49]   openloop_slow        T=2.00s: succ=0.00 grasp=0.00 clip=0.00 (1.2s)
+[14:30:03]   slowplan_fastservo   T=0.05s: succ=1.00 grasp=1.00 clip=0.00 (14.3s)
+[14:30:20]   slowplan_fastservo   T=0.10s: succ=0.95 grasp=1.00 clip=0.00 (16.3s)
+[14:30:32]   slowplan_fastservo   T=0.20s: succ=1.00 grasp=1.00 clip=0.00 (12.8s)
+[14:30:45]   slowplan_fastservo   T=0.30s: succ=1.00 grasp=1.00 clip=0.00 (12.6s)
+[14:30:58]   slowplan_fastservo   T=0.40s: succ=1.00 grasp=1.00 clip=0.00 (13.1s)
+[14:31:11]   slowplan_fastservo   T=0.50s: succ=1.00 grasp=1.00 clip=0.00 (12.7s)
+[14:31:23]   slowplan_fastservo   T=0.75s: succ=1.00 grasp=1.00 clip=0.00 (12.1s)
+[14:31:34]   slowplan_fastservo   T=1.00s: succ=1.00 grasp=1.00 clip=0.01 (11.4s)
+[14:31:45]   slowplan_fastservo   T=1.25s: succ=0.95 grasp=0.95 clip=0.12 (11.2s)
+[14:31:49]   slowplan_fastservo   T=1.50s: succ=0.25 grasp=0.25 clip=0.25 (4.0s)
+[14:31:51]   slowplan_fastservo   T=2.00s: succ=0.00 grasp=0.00 clip=0.33 (2.1s)
+[14:31:51] done in 1229.5s -> C:\Users\tzh03\Downloads\复现结果\P3_分级评测基准\p3_benchmark_results.json

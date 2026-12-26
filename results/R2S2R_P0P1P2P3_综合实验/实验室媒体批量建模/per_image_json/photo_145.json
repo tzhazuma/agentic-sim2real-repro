@@ -1,0 +1,215 @@
+{
+  "index": 63,
+  "key": "photo_145",
+  "media_type": "photo",
+  "input_file": "微信图片_20261225012155_145_2.jpg",
+  "image_size": [
+    3840,
+    2160
+  ],
+  "photo_number": 145,
+  "video": null,
+  "video_idx": null,
+  "frame_idx": null,
+  "t_s": null,
+  "video_duration_s": null,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 21.37,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 21.62,
+      "model_latency_s": 21.37,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 60
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "手持红色3D打印支架，绿色桌面有杂物",
+    "keywords": [
+      "red_camera_mount",
+      "held_in_hand",
+      "green_mat",
+      "3d_print",
+      "handheld_closeup",
+      "blue_block",
+      "white_cup"
+    ],
+    "arms_visible": {
+      "count": 1,
+      "mount_red": false
+    },
+    "objects": [
+      {
+        "id": "red_camera_mount",
+        "role": "held_object",
+        "held": true,
+        "color_en": "red",
+        "shape_zh": "红色3D打印支架",
+        "bbox_1000": [
+          338,
+          405,
+          631,
+          743
+        ],
+        "size_est_cm": [
+          7,
+          5,
+          4
+        ],
+        "pos_xy_cm": null,
+        "pos_confidence": "low"
+      },
+      {
+        "id": "white_hanging_cup",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "white",
+        "shape_zh": "带挂钩塑料小杯",
+        "bbox_1000": [
+          194,
+          413,
+          318,
+          781
+        ],
+        "size_est_cm": [
+          6,
+          6,
+          9
+        ],
+        "pos_xy_cm": [
+          -18,
+          2
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "orange_foam_net",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "orange",
+        "shape_zh": "橙色网格泡沫套",
+        "bbox_1000": [
+          312,
+          444,
+          448,
+          714
+        ],
+        "size_est_cm": [
+          8,
+          6,
+          4
+        ],
+        "pos_xy_cm": [
+          -8,
+          2
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "black_bracket",
+        "role": "target",
+        "held": false,
+        "color_en": "black",
+        "shape_zh": "黑色小支架",
+        "bbox_1000": [
+          444,
+          273,
+          556,
+          445
+        ],
+        "size_est_cm": [
+          6,
+          4,
+          3
+        ],
+        "pos_xy_cm": [
+          0,
+          10
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "blue_block",
+        "role": "target",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "蓝色积木条",
+        "bbox_1000": [
+          206,
+          753,
+          338,
+          1000
+        ],
+        "size_est_cm": [
+          13,
+          3,
+          3
+        ],
+        "pos_xy_cm": [
+          -15,
+          -12
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "blue_storage_bin",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "蓝色塑料收纳盒",
+        "bbox_1000": [
+          0,
+          298,
+          179,
+          762
+        ],
+        "size_est_cm": [
+          15,
+          10,
+          8
+        ],
+        "pos_xy_cm": [
+          -30,
+          0
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "yellow_clay_bag",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色袋装物料",
+        "bbox_1000": [
+          73,
+          54,
+          458,
+          521
+        ],
+        "size_est_cm": [
+          15,
+          12,
+          5
+        ],
+        "pos_xy_cm": [
+          -20,
+          16
+        ],
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "展示红色3D打印支架"
+  },
+  "cluster_id": "C06",
+  "is_scene_representative": false
+}

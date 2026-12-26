@@ -1,0 +1,99 @@
+{
+  "index": 88,
+  "key": "video0_f3",
+  "media_type": "video_frame",
+  "input_file": "vid_0_1b6b4cef_f3.jpg",
+  "image_size": [
+    1920,
+    1080
+  ],
+  "photo_number": null,
+  "video": "1b6b4cef49143cc27f105c82a67587f9.mp4",
+  "video_idx": 0,
+  "frame_idx": 3,
+  "t_s": 11.94,
+  "video_duration_s": 12.54,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 15.13,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 15.37,
+      "model_latency_s": 15.13,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 55
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "手持黄色物体与绿垫上黄篮及机械臂",
+    "keywords": [
+      "yellow_object",
+      "held_in_hand",
+      "yellow_basket",
+      "green_mat",
+      "robot_arm",
+      "red_camera_mount"
+    ],
+    "arms_visible": {
+      "count": 1,
+      "mount_red": true
+    },
+    "objects": [
+      {
+        "id": "yellow_held_object",
+        "role": "held_object",
+        "held": true,
+        "color_en": "yellow",
+        "shape_zh": "黄色长圆状物体",
+        "bbox_1000": [
+          167,
+          0,
+          340,
+          382
+        ],
+        "size_est_cm": [
+          6,
+          6,
+          12
+        ],
+        "pos_xy_cm": null,
+        "pos_confidence": "low"
+      },
+      {
+        "id": "yellow_basket",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色圆形镂空浅篮",
+        "bbox_1000": [
+          316,
+          150,
+          520,
+          465
+        ],
+        "size_est_cm": [
+          12,
+          12,
+          4
+        ],
+        "pos_xy_cm": [
+          -5,
+          10
+        ],
+        "pos_confidence": "medium"
+      }
+    ],
+    "expected_goal_state_zh": "黄色物体放入黄色篮中"
+  },
+  "cluster_id": "C03",
+  "is_scene_representative": false
+}

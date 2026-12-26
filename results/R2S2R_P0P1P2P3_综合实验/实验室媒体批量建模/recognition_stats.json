@@ -1,0 +1,21 @@
+{
+  "total_items": 101,
+  "photos": 85,
+  "video_frames": 16,
+  "success": 101,
+  "failed": 0,
+  "success_rate": 1.0,
+  "repaired_truncated_json_count": 0,
+  "retried_items": 0,
+  "latency_s": {
+    "mean": 23.86,
+    "median": 23.18,
+    "min": 15.02,
+    "max": 36.05,
+    "p10": 18.42,
+    "p90": 31.08
+  },
+  "model": "gemini-helium-low",
+  "workers": 3,
+  "total_wall_s": 819.2
+}

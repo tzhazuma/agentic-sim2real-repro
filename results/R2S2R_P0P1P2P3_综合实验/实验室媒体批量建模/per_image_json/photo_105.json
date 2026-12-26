@@ -1,0 +1,242 @@
+{
+  "index": 23,
+  "key": "photo_105",
+  "media_type": "photo",
+  "input_file": "微信图片_20261225012155_105_2.jpg",
+  "image_size": [
+    3840,
+    2160
+  ],
+  "photo_number": 105,
+  "video": null,
+  "video_idx": null,
+  "frame_idx": null,
+  "t_s": null,
+  "video_duration_s": null,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 25.99,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 26.32,
+      "model_latency_s": 25.99,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "tabletop_layout",
+    "view_angle": {
+      "type": "oblique",
+      "pitch_deg": 60
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "绿垫桌面散放杯子积木与黄球",
+    "keywords": [
+      "green_mat",
+      "robot_arm",
+      "yellow_ball",
+      "plastic_cup",
+      "blue_block",
+      "red_bracket",
+      "tabletop_layout",
+      "pointing_hand"
+    ],
+    "arms_visible": {
+      "count": 1,
+      "mount_red": false
+    },
+    "objects": [
+      {
+        "id": "yellow_clay_ball",
+        "role": "target",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色软质圆球",
+        "bbox_1000": [
+          480,
+          415,
+          573,
+          590
+        ],
+        "size_est_cm": [
+          6,
+          6,
+          5
+        ],
+        "pos_xy_cm": [
+          2,
+          1
+        ],
+        "pos_confidence": "high"
+      },
+      {
+        "id": "light_blue_cup",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "light_blue",
+        "shape_zh": "浅蓝塑料圆杯",
+        "bbox_1000": [
+          92,
+          235,
+          255,
+          515
+        ],
+        "size_est_cm": [
+          7,
+          7,
+          9
+        ],
+        "pos_xy_cm": [
+          -22,
+          7
+        ],
+        "pos_confidence": "high"
+      },
+      {
+        "id": "red_bracket",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "red",
+        "shape_zh": "红色3D打印支架",
+        "bbox_1000": [
+          263,
+          425,
+          355,
+          698
+        ],
+        "size_est_cm": [
+          9,
+          4,
+          6
+        ],
+        "pos_xy_cm": [
+          -13,
+          -3
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "blue_block",
+        "role": "target",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "蓝色四孔积木条",
+        "bbox_1000": [
+          14,
+          572,
+          135,
+          998
+        ],
+        "size_est_cm": [
+          13,
+          3,
+          3
+        ],
+        "pos_xy_cm": [
+          -29,
+          -16
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "white_bar",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "white",
+        "shape_zh": "白色镂空长条",
+        "bbox_1000": [
+          62,
+          188,
+          125,
+          570
+        ],
+        "size_est_cm": [
+          14,
+          3,
+          2
+        ],
+        "pos_xy_cm": [
+          -29,
+          9
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "black_bracket",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "black",
+        "shape_zh": "黑色3D打印支架",
+        "bbox_1000": [
+          224,
+          108,
+          358,
+          358
+        ],
+        "size_est_cm": [
+          9,
+          5,
+          4
+        ],
+        "pos_xy_cm": [
+          -14,
+          19
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "orange_mesh_ring",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "orange",
+        "shape_zh": "橙色网格环件",
+        "bbox_1000": [
+          143,
+          118,
+          272,
+          258
+        ],
+        "size_est_cm": [
+          9,
+          4,
+          3
+        ],
+        "pos_xy_cm": [
+          -20,
+          21
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "black_bolt",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "black",
+        "shape_zh": "黑色长螺栓",
+        "bbox_1000": [
+          143,
+          685,
+          184,
+          820
+        ],
+        "size_est_cm": [
+          5,
+          1,
+          1
+        ],
+        "pos_xy_cm": [
+          -24,
+          -13
+        ],
+        "pos_confidence": "medium"
+      }
+    ],
+    "expected_goal_state_zh": "抓起黄色圆球放入浅蓝杯"
+  },
+  "cluster_id": "C01",
+  "is_scene_representative": false
+}

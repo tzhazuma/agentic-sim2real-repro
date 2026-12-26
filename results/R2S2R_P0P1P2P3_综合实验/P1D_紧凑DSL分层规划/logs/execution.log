@@ -1,0 +1,92 @@
+loaded raw rows=84, unique=84, tasks=28
+[1/28] S01 A parse=True e2e=True chars=1107 tok=427 total=142.5883 fe=142.5837 exec=True err=
+[1/28] S01 B parse=True e2e=True chars=69 tok=4 total=6.4208 fe=3.1373 exec=True err=
+[1/28] S01 C parse=True e2e=False chars=971 tok=270 total=100.6787 fe=100.6739 exec=False err=
+[2/28] S02 A parse=True e2e=True chars=1039 tok=394 total=129.301 fe=129.3008 exec=True err=
+[2/28] S02 B parse=True e2e=True chars=69 tok=4 total=6.354 fe=3.1389 exec=True err=
+[2/28] S02 C parse=True e2e=False chars=969 tok=267 total=102.6375 fe=102.6373 exec=False err=
+[3/28] S03 A parse=True e2e=True chars=999 tok=354 total=145.2453 fe=145.2365 exec=True err=
+[3/28] S03 B parse=True e2e=True chars=63 tok=5 total=8.6401 fe=3.3064 exec=True err=
+[3/28] S03 C parse=True e2e=False chars=992 tok=269 total=105.717 fe=105.7156 exec=False err=
+[4/28] S04 A parse=True e2e=True chars=1017 tok=397 total=131.1741 fe=131.1698 exec=True err=
+[4/28] S04 B parse=True e2e=False chars=77 tok=5 total=7.4919 fe=2.9775 exec=False err=
+[4/28] S04 C parse=True e2e=False chars=965 tok=262 total=89.973 fe=89.9699 exec=False err=
+[5/28] S05 A parse=True e2e=True chars=1052 tok=390 total=126.8385 fe=126.837 exec=True err=
+[5/28] S05 B parse=True e2e=True chars=69 tok=4 total=6.4602 fe=3.1854 exec=True err=
+[5/28] S05 C parse=True e2e=False chars=969 tok=269 total=91.5993 fe=91.5956 exec=False err=
+[6/28] S06 A parse=True e2e=True chars=1034 tok=388 total=125.9904 fe=125.9878 exec=True err=
+[6/28] S06 B parse=True e2e=True chars=69 tok=4 total=6.1227 fe=2.7438 exec=True err=
+[6/28] S06 C parse=True e2e=False chars=972 tok=271 total=73.957 fe=73.9539 exec=False err=
+[7/28] S07 A parse=True e2e=True chars=1083 tok=389 total=128.6478 fe=128.6428 exec=True err=
+[7/28] S07 B parse=True e2e=True chars=62 tok=5 total=9.3576 fe=3.309 exec=True err=
+[7/28] S07 C parse=True e2e=False chars=977 tok=267 total=72.4748 fe=72.4733 exec=False err=
+[8/28] S08 A parse=True e2e=True chars=1002 tok=386 total=116.2138 fe=116.2075 exec=True err=
+[8/28] S08 B parse=True e2e=True chars=61 tok=5 total=8.4221 fe=2.9134 exec=True err=
+[8/28] S08 C parse=True e2e=False chars=966 tok=262 total=69.5311 fe=69.5265 exec=False err=
+[9/28] M01 A parse=True e2e=True chars=1430 tok=505 total=157.0112 fe=157.0074 exec=True err=
+[9/28] M01 B parse=True e2e=True chars=139 tok=8 total=13.7226 fe=4.4025 exec=True err=
+[9/28] M01 C parse=True e2e=False chars=968 tok=264 total=67.5049 fe=67.5024 exec=False err=
+[10/28] M02 A parse=True e2e=True chars=1349 tok=476 total=138.951 fe=138.9476 exec=True err=
+[10/28] M02 B parse=True e2e=True chars=139 tok=8 total=13.018 fe=3.282 exec=True err=
+[10/28] M02 C parse=True e2e=False chars=974 tok=268 total=67.9608 fe=67.9593 exec=False err=
+[11/28] M03 A parse=True e2e=True chars=1465 tok=516 total=174.256 fe=174.251 exec=True err=
+[11/28] M03 B parse=True e2e=False chars=147 tok=9 total=14.0235 fe=3.292 exec=False err=
+[11/28] M03 C parse=True e2e=False chars=993 tok=279 total=70.4838 fe=70.4807 exec=False err=
+[12/28] M04 A parse=True e2e=True chars=1365 tok=474 total=142.2436 fe=142.2408 exec=True err=
+[12/28] M04 B parse=True e2e=False chars=147 tok=9 total=13.6918 fe=2.793 exec=False err=
+[12/28] M04 C parse=True e2e=False chars=968 tok=264 total=64.0337 fe=64.0321 exec=False err=
+[13/28] M05 A parse=True e2e=True chars=1433 tok=504 total=140.4318 fe=140.426 exec=True err=
+[13/28] M05 B parse=True e2e=True chars=132 tok=9 total=12.8052 fe=2.7231 exec=True err=
+[13/28] M05 C parse=True e2e=False chars=998 tok=271 total=67.9133 fe=67.9131 exec=False err=
+[14/28] M06 A parse=True e2e=True chars=1357 tok=463 total=125.2249 fe=125.222 exec=True err=
+[14/28] M06 B parse=True e2e=True chars=131 tok=9 total=12.7813 fe=3.3664 exec=True err=
+[14/28] M06 C parse=True e2e=False chars=1020 tok=280 total=73.1979 fe=73.1971 exec=False err=
+[15/28] M07 A parse=True e2e=True chars=1379 tok=476 total=151.7419 fe=151.7351 exec=True err=
+[15/28] M07 B parse=True e2e=False chars=147 tok=9 total=10.4089 fe=3.1835 exec=False err=
+[15/28] M07 C parse=True e2e=False chars=998 tok=282 total=66.0708 fe=66.068 exec=False err=
+[16/28] M08 A parse=True e2e=True chars=1340 tok=452 total=134.8313 fe=134.8257 exec=True err=
+[16/28] M08 B parse=True e2e=True chars=147 tok=9 total=12.1306 fe=4.3932 exec=True err=
+[16/28] M08 C parse=True e2e=False chars=971 tok=266 total=62.1989 fe=62.1955 exec=False err=
+[17/28] R01 A parse=True e2e=False chars=1130 tok=413 total=159.586 fe=159.5816 exec=False err=
+[17/28] R01 B parse=True e2e=True chars=75 tok=5 total=5.4321 fe=2.5182 exec=True err=
+[17/28] R01 C parse=True e2e=False chars=984 tok=274 total=68.2449 fe=68.2412 exec=False err=
+[18/28] R02 A parse=True e2e=True chars=1009 tok=352 total=127.269 fe=127.269 exec=True err=
+[18/28] R02 B parse=True e2e=True chars=75 tok=5 total=7.1189 fe=2.9872 exec=True err=
+[18/28] R02 C parse=True e2e=True chars=977 tok=267 total=71.694 fe=71.69 exec=True err=
+[19/28] R03 A parse=True e2e=False chars=1315 tok=482 total=190.8555 fe=190.853 exec=False err=
+[19/28] R03 B parse=True e2e=True chars=76 tok=5 total=6.9293 fe=2.3892 exec=True err=
+[19/28] R03 C parse=True e2e=False chars=985 tok=275 total=66.992 fe=66.9908 exec=False err=
+[20/28] R04 A parse=True e2e=True chars=959 tok=383 total=117.75 fe=117.75 exec=True err=
+[20/28] R04 B parse=True e2e=True chars=76 tok=5 total=7.0403 fe=2.3725 exec=True err=
+[20/28] R04 C parse=True e2e=False chars=972 tok=265 total=70.5904 fe=70.5858 exec=False err=
+[21/28] R05 A parse=True e2e=True chars=1155 tok=430 total=152.8974 fe=152.8974 exec=True err=
+[21/28] R05 B parse=True e2e=True chars=75 tok=5 total=7.6922 fe=3.0088 exec=True err=
+[21/28] R05 C parse=True e2e=False chars=980 tok=274 total=73.8568 fe=73.8559 exec=False err=
+[22/28] R06 A parse=True e2e=True chars=1216 tok=440 total=164.3837 fe=164.3799 exec=True err=
+[22/28] R06 B parse=True e2e=True chars=76 tok=5 total=7.6571 fe=2.9336 exec=True err=
+[22/28] R06 C parse=True e2e=False chars=968 tok=265 total=91.1497 fe=91.1473 exec=False err=
+[23/28] R07 A parse=True e2e=False chars=1273 tok=460 total=177.1798 fe=177.1749 exec=False err=
+[23/28] R07 B parse=True e2e=True chars=76 tok=5 total=7.2781 fe=2.9069 exec=True err=
+[23/28] R07 C parse=True e2e=False chars=972 tok=264 total=90.6726 fe=90.6683 exec=False err=
+[24/28] R08 A parse=True e2e=False chars=964 tok=346 total=98.5408 fe=98.5378 exec=False err=
+[24/28] R08 B parse=True e2e=True chars=75 tok=5 total=7.0092 fe=2.9686 exec=True err=
+[24/28] R08 C parse=True e2e=False chars=976 tok=267 total=95.2819 fe=95.2782 exec=False err=
+[25/28] R09 A parse=True e2e=False chars=1217 tok=459 total=147.5205 fe=147.5184 exec=False err=
+[25/28] R09 B parse=True e2e=True chars=76 tok=5 total=7.3047 fe=2.723 exec=True err=
+[25/28] R09 C parse=True e2e=False chars=973 tok=265 total=89.2992 fe=89.2948 exec=False err=
+[26/28] R10 A parse=True e2e=False chars=1165 tok=432 total=158.8394 fe=158.8364 exec=False err=
+[26/28] R10 B parse=True e2e=True chars=75 tok=5 total=7.8236 fe=3.3101 exec=True err=
+[26/28] R10 C parse=True e2e=False chars=978 tok=274 total=63.7754 fe=63.7705 exec=False err=
+[27/28] R11 A parse=True e2e=True chars=1568 tok=522 total=202.4295 fe=202.4295 exec=True err=
+[27/28] R11 B parse=True e2e=True chars=152 tok=10 total=13.5619 fe=3.0947 exec=True err=
+[27/28] R11 C parse=True e2e=False chars=976 tok=266 total=59.0159 fe=59.0149 exec=False err=
+[28/28] R12 A parse=True e2e=True chars=1397 tok=505 total=153.6538 fe=153.6516 exec=True err=
+[28/28] R12 B parse=True e2e=True chars=146 tok=9 total=10.7973 fe=3.1728 exec=True err=
+[28/28] R12 C parse=True e2e=False chars=994 tok=278 total=47.894 fe=47.8934 exec=False err=
+
+=== SUMMARY ===
+overall {"n": 84, "parse_success_rate": 1.0, "exec_success_given_parse_rate": 0.5595, "end_to_end_success_rate": 0.5595, "avg_chars": 761.3, "avg_est_tokens_len_over_1p5": 507.5, "avg_completion_tokens_server": 237.3, "avg_ttft_s": 1.1642, "median_ttft_s": 0.7166, "avg_total_gen_s": 76.8273, "median_total_gen_s": 71.1422, "avg_first_exec_s": 74.79, "median_first_exec_s": 71.1379, "avg_ttft_to_first_exec_s": 73.6258, "median_ttft_to_first_exec_s": 70.8319, "avg_exec_wall_s_parse_ok": 0.6493, "avg_exec_sim_s_parse_ok": 8.6404, "stream_ok_count": 84, "strict_json_valid_rate": 0.9821, "strict_json_n": 56, "A_parser_tolerance_needed_rate": 0.0476}
+group_A {"n": 28, "parse_success_rate": 1.0, "exec_success_given_parse_rate": 0.7857, "end_to_end_success_rate": 0.7857, "avg_chars": 1207.8, "avg_est_tokens_len_over_1p5": 805.2, "avg_completion_tokens_server": 436.2, "avg_ttft_s": 0.8975, "median_ttft_s": 0.4145, "avg_total_gen_s": 145.057, "median_total_gen_s": 142.416, "avg_first_exec_s": 145.0536, "median_first_exec_s": 142.4123, "avg_ttft_to_first_exec_s": 144.1561, "median_ttft_to_first_exec_s": 140.9719, "avg_exec_wall_s_parse_ok": 0.9083, "avg_exec_sim_s_parse_ok": 7.9254, "stream_ok_count": 28, "strict_json_valid_rate": 0.9643, "strict_json_n": 28, "A_parser_tolerance_needed_rate": 0.1429}
+group_B {"n": 28, "parse_success_rate": 1.0, "exec_success_given_parse_rate": 0.8571, "end_to_end_success_rate": 0.8571, "avg_chars": 97.2, "avg_est_tokens_len_over_1p5": 64.8, "avg_completion_tokens_server": 6.2, "avg_ttft_s": 2.0553, "median_ttft_s": 1.9882, "avg_total_gen_s": 9.1963, "median_total_gen_s": 7.7579, "avg_first_exec_s": 3.0905, "median_first_exec_s": 3.0518, "avg_ttft_to_first_exec_s": 1.0351, "median_ttft_to_first_exec_s": 1.0402, "avg_exec_wall_s_parse_ok": 0.9096, "avg_exec_sim_s_parse_ok": 7.9457, "stream_ok_count": 28}
+group_C {"n": 28, "parse_success_rate": 1.0, "exec_success_given_parse_rate": 0.0357, "end_to_end_success_rate": 0.0357, "avg_chars": 978.8, "avg_est_tokens_len_over_1p5": 652.5, "avg_completion_tokens_server": 269.5, "avg_ttft_s": 0.5396, "median_ttft_s": 0.3466, "avg_total_gen_s": 76.2285, "median_total_gen_s": 71.1422, "avg_first_exec_s": 76.2259, "median_first_exec_s": 71.1379, "avg_ttft_to_first_exec_s": 75.6863, "median_ttft_to_first_exec_s": 70.8319, "avg_exec_wall_s_parse_ok": 0.13, "avg_exec_sim_s_parse_ok": 10.05, "stream_ok_count": 28, "strict_json_valid_rate": 1.0, "strict_json_n": 28}
+wrote C:\Users\tzh03\Downloads\复现结果\P1D_紧凑DSL分层规划\dsl_experiment_results.json

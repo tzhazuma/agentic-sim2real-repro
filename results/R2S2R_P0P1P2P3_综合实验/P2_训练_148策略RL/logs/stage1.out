@@ -1,0 +1,30 @@
+GPU: NVIDIA GeForce RTX 5090 2.11.0+cu128
+Sat Dec 26 02:18:28 PM CST 2026
+[demos] ran 1000 expert episodes, success 993 (0.993), wall 8.6s
+[demo saved] {'requested': 800, 'saved_episodes': 800, 'transitions': 43643, 'avg_len': 54.55375, 'dist': 'train', 'seed': 1001, 'n_run': 1000, 'n_succ': 993, 'success_rate': 0.993, 'wall_s': 8.621805906295776}
+Exception ignored while calling deallocator <function Pool.__del__ at 0x71bb890cc670>:
+Traceback (most recent call last):
+  File "/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/multiprocessing/pool.py", line 271, in __del__
+  File "/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/multiprocessing/queues.py", line 391, in put
+AttributeError: 'NoneType' object has no attribute 'dumps'
+Sat Dec 26 02:18:40 PM CST 2026
+[bc] ep  1 train_mse 0.1276 val_mse 0.0929 t=0.9s
+[bc] ep  1 EVAL train 0.000 hard 0.000 t=7.3s
+[bc] ep  3 EVAL train 0.500 hard 0.470 t=13.3s
+[bc] ep  5 train_mse 0.0382 val_mse 0.0358 t=13.8s
+[bc] ep  5 EVAL train 1.000 hard 0.993 t=18.3s
+[bc] ep  8 EVAL train 1.000 hard 0.980 t=23.0s
+[bc] ep 10 train_mse 0.0264 val_mse 0.0257 t=23.5s
+[bc] ep 10 EVAL train 1.000 hard 1.000 t=27.4s
+[bc] ep 15 train_mse 0.0230 val_mse 0.0230 t=28.7s
+[bc] ep 15 EVAL train 1.000 hard 1.000 t=32.8s
+[bc] ep 20 train_mse 0.0221 val_mse 0.0224 t=34.2s
+[bc] ep 20 EVAL train 1.000 hard 1.000 t=37.8s
+[bc] final train 1.000 hard 1.000
+Exception ignored while calling deallocator <function Pool.__del__ at 0x72b975b04460>:
+Traceback (most recent call last):
+  File "/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/multiprocessing/pool.py", line 271, in __del__
+  File "/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/multiprocessing/queues.py", line 391, in put
+AttributeError: 'NoneType' object has no attribute 'dumps'
+Sat Dec 26 02:19:27 PM CST 2026
+STAGE1_DONE

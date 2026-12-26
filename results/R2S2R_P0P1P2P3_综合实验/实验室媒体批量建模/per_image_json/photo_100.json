@@ -1,0 +1,242 @@
+{
+  "index": 18,
+  "key": "photo_100",
+  "media_type": "photo",
+  "input_file": "微信图片_20261225012155_100_2.jpg",
+  "image_size": [
+    3840,
+    2160
+  ],
+  "photo_number": 100,
+  "video": null,
+  "video_idx": null,
+  "frame_idx": null,
+  "t_s": null,
+  "video_duration_s": null,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 32.81,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 33.14,
+      "model_latency_s": 32.81,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "tabletop_layout",
+    "view_angle": {
+      "type": "top_down",
+      "pitch_deg": 75
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "绿垫桌面摆放积木杯具与3D打印件",
+    "keywords": [
+      "green_mat",
+      "tabletop_layout",
+      "blue_block",
+      "cup",
+      "blue_bin",
+      "red_3d_print",
+      "white_3d_print",
+      "yellow_clay"
+    ],
+    "arms_visible": {
+      "count": 0,
+      "mount_red": false
+    },
+    "objects": [
+      {
+        "id": "white_3d_print",
+        "role": "held_object",
+        "held": true,
+        "color_en": "white",
+        "shape_zh": "白色3D打印底座",
+        "bbox_1000": [
+          118,
+          493,
+          332,
+          772
+        ],
+        "size_est_cm": [
+          12,
+          12,
+          6
+        ],
+        "pos_xy_cm": [
+          -24,
+          -14
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "blue_parts_bin",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "蓝色零件收纳盒",
+        "bbox_1000": [
+          226,
+          80,
+          504,
+          373
+        ],
+        "size_est_cm": [
+          20,
+          15,
+          10
+        ],
+        "pos_xy_cm": [
+          -14,
+          18
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "yellow_clay_bowl",
+        "role": "target",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色橡皮泥小碗",
+        "bbox_1000": [
+          386,
+          625,
+          488,
+          793
+        ],
+        "size_est_cm": [
+          6,
+          6,
+          3
+        ],
+        "pos_xy_cm": [
+          -6,
+          -19
+        ],
+        "pos_confidence": "high"
+      },
+      {
+        "id": "blue_block_bar",
+        "role": "target",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "蓝色四粒长积木",
+        "bbox_1000": [
+          494,
+          380,
+          596,
+          796
+        ],
+        "size_est_cm": [
+          13,
+          3,
+          3
+        ],
+        "pos_xy_cm": [
+          4,
+          -10
+        ],
+        "pos_confidence": "high"
+      },
+      {
+        "id": "light_blue_hook",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "light_blue",
+        "shape_zh": "浅蓝带槽长条件",
+        "bbox_1000": [
+          550,
+          56,
+          628,
+          402
+        ],
+        "size_est_cm": [
+          16,
+          4,
+          1
+        ],
+        "pos_xy_cm": [
+          8,
+          22
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "light_blue_cup",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "light_blue",
+        "shape_zh": "浅蓝色塑料杯",
+        "bbox_1000": [
+          632,
+          135,
+          767,
+          414
+        ],
+        "size_est_cm": [
+          8,
+          8,
+          9
+        ],
+        "pos_xy_cm": [
+          18,
+          16
+        ],
+        "pos_confidence": "high"
+      },
+      {
+        "id": "red_3d_mount",
+        "role": "target",
+        "held": false,
+        "color_en": "red",
+        "shape_zh": "红色3D打印支架",
+        "bbox_1000": [
+          731,
+          367,
+          825,
+          631
+        ],
+        "size_est_cm": [
+          10,
+          6,
+          7
+        ],
+        "pos_xy_cm": [
+          26,
+          0
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "black_mount",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "black",
+        "shape_zh": "黑色弧形支架",
+        "bbox_1000": [
+          759,
+          88,
+          874,
+          312
+        ],
+        "size_est_cm": [
+          10,
+          8,
+          5
+        ],
+        "pos_xy_cm": [
+          29,
+          22
+        ],
+        "pos_confidence": "medium"
+      }
+    ],
+    "expected_goal_state_zh": "物品规整放入盒或杯中"
+  },
+  "cluster_id": "C01",
+  "is_scene_representative": false
+}

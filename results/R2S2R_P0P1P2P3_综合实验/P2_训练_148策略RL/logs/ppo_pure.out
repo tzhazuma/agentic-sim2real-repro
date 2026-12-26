@@ -1,0 +1,24 @@
+[ppo] iter  0 (0 steps) EVAL train 0.000 hard 0.000 t=13.4s
+[ppo] iter  1/40 steps   2048 roll_succ 0.000 last50_succ nan ret50 nan pi -0.014 v 2.129 kl 0.0128 roll 7.8s upd 0.69s mem 21MB
+[ppo] iter  5/40 steps  10240 roll_succ 0.000 last50_succ 0.000 ret50 -31.85 pi -0.009 v 2.266 kl 0.0086 roll 4.8s upd 0.31s mem 21MB
+[ppo] iter  5 (10240 steps) EVAL train 0.000 hard 0.000 t=52.5s
+[ppo] iter 10/40 steps  20480 roll_succ 0.000 last50_succ 0.000 ret50 -26.71 pi -0.004 v 0.740 kl 0.0076 roll 4.5s upd 0.31s mem 21MB
+[ppo] iter 10 (20480 steps) EVAL train 0.000 hard 0.000 t=83.2s
+[ppo] iter 15/40 steps  30720 roll_succ 0.000 last50_succ 0.000 ret50 -21.29 pi -0.007 v 0.302 kl 0.0083 roll 4.8s upd 0.30s mem 21MB
+[ppo] iter 15 (30720 steps) EVAL train 0.000 hard 0.000 t=113.6s
+[ppo] iter 20/40 steps  40960 roll_succ 0.000 last50_succ 0.000 ret50 -20.56 pi -0.009 v 0.190 kl 0.0074 roll 4.8s upd 0.30s mem 21MB
+[ppo] iter 20 (40960 steps) EVAL train 0.000 hard 0.000 t=144.1s
+[ppo] iter 25/40 steps  51200 roll_succ 0.000 last50_succ 0.000 ret50 -18.93 pi -0.007 v 3.432 kl 0.0080 roll 5.1s upd 0.30s mem 21MB
+[ppo] iter 25 (51200 steps) EVAL train 0.000 hard 0.000 t=176.6s
+[ppo] iter 30/40 steps  61440 roll_succ 0.000 last50_succ 0.000 ret50 -18.71 pi -0.008 v 1.249 kl 0.0064 roll 4.9s upd 0.30s mem 21MB
+[ppo] iter 30 (61440 steps) EVAL train 0.000 hard 0.000 t=210.5s
+[ppo] iter 35/40 steps  71680 roll_succ 0.000 last50_succ 0.000 ret50 -18.54 pi -0.006 v 1.144 kl 0.0040 roll 5.2s upd 0.27s mem 21MB
+[ppo] iter 35 (71680 steps) EVAL train 0.000 hard 0.000 t=245.4s
+[ppo] iter 40/40 steps  81920 roll_succ 0.000 last50_succ 0.000 ret50 -17.18 pi -0.008 v 0.334 kl 0.0042 roll 4.9s upd 0.31s mem 21MB
+[ppo] iter 40 (81920 steps) EVAL train 0.000 hard 0.000 t=277.7s
+[ppo] done wall 277.7s peak_mem 21MB final train 0.000 hard 0.000
+Exception ignored while calling deallocator <function Pool.__del__ at 0x77e0dad9df30>:
+Traceback (most recent call last):
+  File "/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/multiprocessing/pool.py", line 271, in __del__
+  File "/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/multiprocessing/queues.py", line 391, in put
+AttributeError: 'NoneType' object has no attribute 'dumps'

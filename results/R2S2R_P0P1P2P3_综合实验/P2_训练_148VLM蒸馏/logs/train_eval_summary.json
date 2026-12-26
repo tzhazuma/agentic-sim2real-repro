@@ -1,0 +1,515 @@
+{
+  "model_name": "Qwen3.5-4B (Qwen3_5ForCausalLM, local HF cache snapshot)",
+  "model_path": "/home/tangzh/specdec/models/Llama-3.1-8B-Instruct",
+  "base_params_b": 8.03,
+  "gpu_name": "NVIDIA GeForce RTX 5090",
+  "gpu_total_mem_gb": 33.7,
+  "cuda_visible_devices": "3",
+  "torch_version": "2.11.0+cu128",
+  "transformers_version": "5.9.0",
+  "peft_version": "0.19.1",
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "trainable_params": 41943040,
+    "trainable_params_m": 41.94,
+    "adapter_files": [
+      [
+        "adapter_model.safetensors",
+        167832240
+      ],
+      [
+        "README.md",
+        5252
+      ],
+      [
+        "adapter_config.json",
+        1128
+      ]
+    ]
+  },
+  "train": {
+    "epochs": 3,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "effective_batch": 16,
+    "lr": 0.0002,
+    "max_len": 704,
+    "steps": 279,
+    "steps_per_epoch": 93,
+    "n_train": 1500,
+    "wall_time_s": 905.8,
+    "peak_train_mem_alloc_gb": 22.14,
+    "peak_train_mem_reserved_gb": 23.71,
+    "final_train_loss": 0.0,
+    "loss_curve": [
+      {
+        "step": 1,
+        "epoch": 1,
+        "loss": 0.14768,
+        "batch_loss": 0.14768,
+        "lr": 3.077e-05,
+        "elapsed_s": 3.3
+      },
+      {
+        "step": 10,
+        "epoch": 1,
+        "loss": 0.06819,
+        "batch_loss": 0.0297,
+        "lr": 0.00016923,
+        "elapsed_s": 32.4
+      },
+      {
+        "step": 20,
+        "epoch": 1,
+        "loss": 0.01117,
+        "batch_loss": 0.00317,
+        "lr": 0.00019969,
+        "elapsed_s": 64.5
+      },
+      {
+        "step": 30,
+        "epoch": 1,
+        "loss": 0.00301,
+        "batch_loss": 9e-05,
+        "lr": 0.00019819,
+        "elapsed_s": 97.2
+      },
+      {
+        "step": 40,
+        "epoch": 1,
+        "loss": 0.00097,
+        "batch_loss": 7e-05,
+        "lr": 0.00019546,
+        "elapsed_s": 129.6
+      },
+      {
+        "step": 50,
+        "epoch": 1,
+        "loss": 0.00284,
+        "batch_loss": 2e-05,
+        "lr": 0.00019154,
+        "elapsed_s": 162.1
+      },
+      {
+        "step": 60,
+        "epoch": 1,
+        "loss": 0.00206,
+        "batch_loss": 0.00298,
+        "lr": 0.00018649,
+        "elapsed_s": 194.6
+      },
+      {
+        "step": 70,
+        "epoch": 1,
+        "loss": 0.00612,
+        "batch_loss": 0.0003,
+        "lr": 0.00018036,
+        "elapsed_s": 227.2
+      },
+      {
+        "step": 80,
+        "epoch": 1,
+        "loss": 0.00064,
+        "batch_loss": 0.00015,
+        "lr": 0.00017326,
+        "elapsed_s": 259.6
+      },
+      {
+        "step": 90,
+        "epoch": 1,
+        "loss": 0.00019,
+        "batch_loss": 1e-05,
+        "lr": 0.00016528,
+        "elapsed_s": 292.3
+      },
+      {
+        "step": 100,
+        "epoch": 2,
+        "loss": 0.00016,
+        "batch_loss": 1e-05,
+        "lr": 0.00015653,
+        "elapsed_s": 324.8
+      },
+      {
+        "step": 110,
+        "epoch": 2,
+        "loss": 0.0008,
+        "batch_loss": 3e-05,
+        "lr": 0.00014712,
+        "elapsed_s": 356.9
+      },
+      {
+        "step": 120,
+        "epoch": 2,
+        "loss": 0.00467,
+        "batch_loss": 5e-05,
+        "lr": 0.0001372,
+        "elapsed_s": 389.1
+      },
+      {
+        "step": 130,
+        "epoch": 2,
+        "loss": 0.00017,
+        "batch_loss": 3e-05,
+        "lr": 0.00012691,
+        "elapsed_s": 421.7
+      },
+      {
+        "step": 140,
+        "epoch": 2,
+        "loss": 6e-05,
+        "batch_loss": 3e-05,
+        "lr": 0.00011637,
+        "elapsed_s": 454.1
+      },
+      {
+        "step": 150,
+        "epoch": 2,
+        "loss": 6e-05,
+        "batch_loss": 1e-05,
+        "lr": 0.00010575,
+        "elapsed_s": 486.7
+      },
+      {
+        "step": 160,
+        "epoch": 2,
+        "loss": 7e-05,
+        "batch_loss": 1e-05,
+        "lr": 9.519e-05,
+        "elapsed_s": 519.0
+      },
+      {
+        "step": 170,
+        "epoch": 2,
+        "loss": 2e-05,
+        "batch_loss": 2e-05,
+        "lr": 8.483e-05,
+        "elapsed_s": 551.8
+      },
+      {
+        "step": 180,
+        "epoch": 2,
+        "loss": 2e-05,
+        "batch_loss": 1e-05,
+        "lr": 7.482e-05,
+        "elapsed_s": 584.4
+      },
+      {
+        "step": 190,
+        "epoch": 3,
+        "loss": 1e-05,
+        "batch_loss": 1e-05,
+        "lr": 6.531e-05,
+        "elapsed_s": 617.0
+      },
+      {
+        "step": 200,
+        "epoch": 3,
+        "loss": 2e-05,
+        "batch_loss": 1e-05,
+        "lr": 5.641e-05,
+        "elapsed_s": 649.5
+      },
+      {
+        "step": 210,
+        "epoch": 3,
+        "loss": 0.0,
+        "batch_loss": 1e-05,
+        "lr": 4.827e-05,
+        "elapsed_s": 681.9
+      },
+      {
+        "step": 220,
+        "epoch": 3,
+        "loss": 0.0,
+        "batch_loss": 0.0,
+        "lr": 4.098e-05,
+        "elapsed_s": 714.2
+      },
+      {
+        "step": 230,
+        "epoch": 3,
+        "loss": 0.0,
+        "batch_loss": 0.0,
+        "lr": 3.466e-05,
+        "elapsed_s": 746.5
+      },
+      {
+        "step": 240,
+        "epoch": 3,
+        "loss": 0.0,
+        "batch_loss": 0.0,
+        "lr": 2.938e-05,
+        "elapsed_s": 779.2
+      },
+      {
+        "step": 250,
+        "epoch": 3,
+        "loss": 0.0,
+        "batch_loss": 0.0,
+        "lr": 2.523e-05,
+        "elapsed_s": 811.5
+      },
+      {
+        "step": 260,
+        "epoch": 3,
+        "loss": 0.0,
+        "batch_loss": 0.0,
+        "lr": 2.226e-05,
+        "elapsed_s": 844.0
+      },
+      {
+        "step": 270,
+        "epoch": 3,
+        "loss": 0.0,
+        "batch_loss": 0.0,
+        "lr": 2.051e-05,
+        "elapsed_s": 876.5
+      }
+    ]
+  },
+  "eval": {
+    "n_val": 200,
+    "max_new_tokens": 96,
+    "do_sample": false,
+    "base": {
+      "n": 200,
+      "syntax_legal_rate": 0.3,
+      "semantic_accuracy": 0.19,
+      "exact_match_rate": 0.19,
+      "avg_gen_tokens": 44.35,
+      "avg_decode_time_s": 0.2336,
+      "total_gen_time_s": 46.7,
+      "avg_batch_decode_time_s": 3.592,
+      "by_category": {
+        "area_single": {
+          "n": 22,
+          "syntax_legal_rate": 0.0,
+          "semantic_accuracy": 0.0,
+          "exact_match_rate": 0.0,
+          "avg_gen_tokens": 38.09,
+          "avg_decode_time_s": 0.2407
+        },
+        "handoff": {
+          "n": 32,
+          "syntax_legal_rate": 0.0312,
+          "semantic_accuracy": 0.0,
+          "exact_match_rate": 0.0,
+          "avg_gen_tokens": 53.66,
+          "avg_decode_time_s": 0.229
+        },
+        "inside_single": {
+          "n": 63,
+          "syntax_legal_rate": 0.7302,
+          "semantic_accuracy": 0.5714,
+          "exact_match_rate": 0.5714,
+          "avg_gen_tokens": 29.44,
+          "avg_decode_time_s": 0.2318
+        },
+        "relative_single": {
+          "n": 48,
+          "syntax_legal_rate": 0.0208,
+          "semantic_accuracy": 0.0208,
+          "exact_match_rate": 0.0208,
+          "avg_gen_tokens": 49.33,
+          "avg_decode_time_s": 0.2327
+        },
+        "two_step": {
+          "n": 35,
+          "syntax_legal_rate": 0.3429,
+          "semantic_accuracy": 0.0286,
+          "exact_match_rate": 0.0286,
+          "avg_gen_tokens": 59.8,
+          "avg_decode_time_s": 0.238
+        }
+      },
+      "peak_eval_mem_gb": 18.41
+    },
+    "lora": {
+      "n": 200,
+      "syntax_legal_rate": 1.0,
+      "semantic_accuracy": 1.0,
+      "exact_match_rate": 1.0,
+      "avg_gen_tokens": 30.08,
+      "avg_decode_time_s": 0.2871,
+      "total_gen_time_s": 57.4,
+      "avg_batch_decode_time_s": 4.415,
+      "by_category": {
+        "area_single": {
+          "n": 22,
+          "syntax_legal_rate": 1.0,
+          "semantic_accuracy": 1.0,
+          "exact_match_rate": 1.0,
+          "avg_gen_tokens": 21.82,
+          "avg_decode_time_s": 0.279
+        },
+        "handoff": {
+          "n": 32,
+          "syntax_legal_rate": 1.0,
+          "semantic_accuracy": 1.0,
+          "exact_match_rate": 1.0,
+          "avg_gen_tokens": 36.38,
+          "avg_decode_time_s": 0.2886
+        },
+        "inside_single": {
+          "n": 63,
+          "syntax_legal_rate": 1.0,
+          "semantic_accuracy": 1.0,
+          "exact_match_rate": 1.0,
+          "avg_gen_tokens": 18.65,
+          "avg_decode_time_s": 0.2886
+        },
+        "relative_single": {
+          "n": 48,
+          "syntax_legal_rate": 1.0,
+          "semantic_accuracy": 1.0,
+          "exact_match_rate": 1.0,
+          "avg_gen_tokens": 30.33,
+          "avg_decode_time_s": 0.2854
+        },
+        "two_step": {
+          "n": 35,
+          "syntax_legal_rate": 1.0,
+          "semantic_accuracy": 1.0,
+          "exact_match_rate": 1.0,
+          "avg_gen_tokens": 49.74,
+          "avg_decode_time_s": 0.2903
+        }
+      },
+      "peak_eval_mem_gb": 20.74
+    }
+  },
+  "examples": [
+    {
+      "id": "va_0003",
+      "category": "inside_single",
+      "instruction": "把蓝色小箱子扔进白色收纳篮。",
+      "teacher_dsl": "PICK(L, blue_box, 0)\nPLACE_IN(L, white_basket)",
+      "base_raw": "PICK(L, blue_box, 0)\nPLACE_IN(L, white_basket)",
+      "lora_raw": "PICK(L, blue_box, 0)\nPLACE_IN(L, white_basket)",
+      "base_syntax": true,
+      "lora_syntax": true,
+      "base_semantic": true,
+      "lora_semantic": true
+    },
+    {
+      "id": "va_0004",
+      "category": "inside_single",
+      "instruction": "把橙色木块扔进白色袋子。",
+      "teacher_dsl": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+      "base_raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)\nHANDOFF_TO_L(R, L)\nPICK(L, orange_block, 0)\nPLACE_IN(L, white_bag)",
+      "lora_raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+      "base_syntax": false,
+      "lora_syntax": true,
+      "base_semantic": false,
+      "lora_semantic": true
+    },
+    {
+      "id": "va_0000",
+      "category": "relative_single",
+      "instruction": "把红色积木挪到白色篮子右边缘外间隔 5 cm 的桌面上（不要碰篮）。",
+      "teacher_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+      "base_raw": "PICK(R, red_block, 0)\nOFFSET_FROM(white_basket, 5, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))\nPLACE_IN(R, white_bag)",
+      "lora_raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+      "base_syntax": false,
+      "lora_syntax": true,
+      "base_semantic": false,
+      "lora_semantic": true
+    },
+    {
+      "id": "va_0001",
+      "category": "relative_single",
+      "instruction": "yellow brick → front 6cm",
+      "teacher_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, 0, -6))",
+      "base_raw": "PICK(R, yellow_block, 0)\nOFFSET_FROM(yellow_block, 0, -6)\nPLACE_AT(R, yellow_block, yellow_block)",
+      "lora_raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, 0, -6))",
+      "base_syntax": false,
+      "lora_syntax": true,
+      "base_semantic": false,
+      "lora_semantic": true
+    },
+    {
+      "id": "va_0007",
+      "category": "area_single",
+      "instruction": "把黄块拿到左边区域放下。",
+      "teacher_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+      "base_raw": "PICK(L, yellow_block, 0)\nOFFSET_FROM(yellow_block, -19, 15)\nPLACE_IN(L, left_area)",
+      "lora_raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+      "base_syntax": false,
+      "lora_syntax": true,
+      "base_semantic": false,
+      "lora_semantic": true
+    },
+    {
+      "id": "va_0008",
+      "category": "area_single",
+      "instruction": "把橙色方块拿到右区放下。",
+      "teacher_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+      "base_raw": "PICK(L, orange_block, 0)\nOFFSET_FROM(orange_block, -10, 0)\nPLACE_AT(L, orange_block, AREA(right_area))\nPLACE_IN(R, white_bag)",
+      "lora_raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+      "base_syntax": false,
+      "lora_syntax": true,
+      "base_semantic": false,
+      "lora_semantic": true
+    },
+    {
+      "id": "va_0010",
+      "category": "two_step",
+      "instruction": "Carry out the following sequence: move the bread into the yellow basket, and then put the red cube on the table outside the right wall of the white basket by 5 cm.",
+      "teacher_dsl": "PICK(L, bread, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+      "base_raw": "PICK(L, bread, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, red_block, 0)\nOFFSET_FROM(white_basket, -5, 0)\nPLACE_AT(R, red_block, ABS(34, -11))",
+      "lora_raw": "PICK(L, bread, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+      "base_syntax": false,
+      "lora_syntax": true,
+      "base_semantic": false,
+      "lora_semantic": true
+    },
+    {
+      "id": "va_0011",
+      "category": "two_step",
+      "instruction": "按顺序操作：先把橙块收进大白筐，接着把红色木块收进白色袋子。",
+      "teacher_dsl": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)\nPICK(R, red_block, 0)\nPLACE_IN(R, white_bag)",
+      "base_raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)\nPICK(R, red_block, 0)\nPLACE_IN(R, white_bag)",
+      "lora_raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)\nPICK(R, red_block, 0)\nPLACE_IN(R, white_bag)",
+      "base_syntax": true,
+      "lora_syntax": true,
+      "base_semantic": true,
+      "lora_semantic": true
+    },
+    {
+      "id": "va_0005",
+      "category": "handoff",
+      "instruction": "Use the left arm to grab the blue box and pass it to the right arm, which should then set it down at (33.6, -8.3) on the table.",
+      "teacher_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(33.6, -8.3))",
+      "base_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 33.6 - (-25.3), -8.3 - 7.4))",
+      "lora_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(33.6, -8.3))",
+      "base_syntax": false,
+      "lora_syntax": true,
+      "base_semantic": false,
+      "lora_semantic": true
+    },
+    {
+      "id": "va_0006",
+      "category": "handoff",
+      "instruction": "让左臂把左边的蓝色小箱子递给右臂，再由右臂放置到 (31, -10.6) 处。",
+      "teacher_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(31, -10.6))",
+      "base_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, ABS(31, -10.6))",
+      "lora_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(31, -10.6))",
+      "base_syntax": false,
+      "lora_syntax": true,
+      "base_semantic": false,
+      "lora_semantic": true
+    }
+  ]
+}

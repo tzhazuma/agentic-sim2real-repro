@@ -1,0 +1,976 @@
+[
+  {
+    "id": "S01",
+    "category": "simple",
+    "instruction": "把黄色积木放进白色篮子。",
+    "goals": [
+      {
+        "object": "yellow_block",
+        "kind": "inside",
+        "container": "white_basket"
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\S01.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.21790749252800218,
+        0.05314930413810525,
+        0.0257
+      ],
+      "orange_block": [
+        0.31545517273334867,
+        0.0048502143610714265,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": false
+  },
+  {
+    "id": "S02",
+    "category": "simple",
+    "instruction": "把橙色积木放进白色篮子。",
+    "goals": [
+      {
+        "object": "orange_block",
+        "kind": "inside",
+        "container": "white_basket"
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\S02.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.23248655157013595,
+        -0.029630544921465482,
+        0.0257
+      ],
+      "orange_block": [
+        0.3446361603857814,
+        0.005594961880315752,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": false
+  },
+  {
+    "id": "S03",
+    "category": "simple",
+    "instruction": "把黄色积木移到桌面左前方的空位（目标 x=-0.17 m，y=-0.10 m）。",
+    "goals": [
+      {
+        "object": "yellow_block",
+        "kind": "absolute",
+        "xy_m": [
+          -0.17,
+          -0.1
+        ]
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\S03.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.2138208569684697,
+        0.02045731623987173,
+        0.0257
+      ],
+      "orange_block": [
+        0.32298067517342205,
+        -0.0394929633712333,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": false
+  },
+  {
+    "id": "S04",
+    "category": "simple",
+    "instruction": "把橙色积木移到桌面右前方的空位（目标 x=0.31 m，y=-0.10 m）。",
+    "goals": [
+      {
+        "object": "orange_block",
+        "kind": "absolute",
+        "xy_m": [
+          0.31,
+          -0.1
+        ]
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\S04.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.21891568933291244,
+        0.05270988419051601,
+        0.0257
+      ],
+      "orange_block": [
+        0.3355209313327854,
+        -0.0245823533510088,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": false
+  },
+  {
+    "id": "S05",
+    "category": "simple",
+    "instruction": "把黄色积木拿起并放进白色篮子内。",
+    "goals": [
+      {
+        "object": "yellow_block",
+        "kind": "inside",
+        "container": "white_basket"
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\S05.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.2226059462211625,
+        0.01674672978123333,
+        0.0257
+      ],
+      "orange_block": [
+        0.3290604245747583,
+        -0.02109636847691563,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": false
+  },
+  {
+    "id": "S06",
+    "category": "simple",
+    "instruction": "把橙色积木拿起并放进白色篮子内。",
+    "goals": [
+      {
+        "object": "orange_block",
+        "kind": "inside",
+        "container": "white_basket"
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\S06.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.19996838448634577,
+        -0.028885451511145577,
+        0.0257
+      ],
+      "orange_block": [
+        0.3258569347731473,
+        0.007388966866854875,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": false
+  },
+  {
+    "id": "S07",
+    "category": "simple",
+    "instruction": "把黄色积木移到桌面左侧中部的空位（目标 x=-0.15 m，y=0.08 m）。",
+    "goals": [
+      {
+        "object": "yellow_block",
+        "kind": "absolute",
+        "xy_m": [
+          -0.15,
+          0.08
+        ]
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\S07.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.23027248080822407,
+        0.05002757812455889,
+        0.0257
+      ],
+      "orange_block": [
+        0.32043801924484544,
+        0.009087365837217995,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": false
+  },
+  {
+    "id": "S08",
+    "category": "simple",
+    "instruction": "把橙色积木移到桌面右侧中部的空位（目标 x=0.32 m，y=0.09 m）。",
+    "goals": [
+      {
+        "object": "orange_block",
+        "kind": "absolute",
+        "xy_m": [
+          0.32,
+          0.09
+        ]
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\S08.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.23089901435900692,
+        -0.012869262234414909,
+        0.0257
+      ],
+      "orange_block": [
+        0.32452688089427195,
+        0.004036203029893158,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": false
+  },
+  {
+    "id": "M01",
+    "category": "medium",
+    "instruction": "先把黄色积木放进白色篮子，再把橙色积木放进白色篮子。",
+    "goals": [
+      {
+        "object": "yellow_block",
+        "kind": "inside",
+        "container": "white_basket"
+      },
+      {
+        "object": "orange_block",
+        "kind": "inside",
+        "container": "white_basket"
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\M01.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.2099828905947863,
+        0.03449788811404856,
+        0.0257
+      ],
+      "orange_block": [
+        0.3432178084154079,
+        -0.02247519003706755,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": true
+  },
+  {
+    "id": "M02",
+    "category": "medium",
+    "instruction": "先把橙色积木放进白色篮子，再把黄色积木放进白色篮子。",
+    "goals": [
+      {
+        "object": "orange_block",
+        "kind": "inside",
+        "container": "white_basket"
+      },
+      {
+        "object": "yellow_block",
+        "kind": "inside",
+        "container": "white_basket"
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\M02.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.19955719754644646,
+        0.0010898452367900154,
+        0.0257
+      ],
+      "orange_block": [
+        0.34302694808202483,
+        -0.04493256983566564,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": true
+  },
+  {
+    "id": "M03",
+    "category": "medium",
+    "instruction": "先把黄色积木放进白色篮子，再把橙色积木移到桌面右前方空位（x=0.32 m，y=-0.05 m）。",
+    "goals": [
+      {
+        "object": "yellow_block",
+        "kind": "inside",
+        "container": "white_basket"
+      },
+      {
+        "object": "orange_block",
+        "kind": "absolute",
+        "xy_m": [
+          0.32,
+          -0.05
+        ]
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\M03.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.2159363336821822,
+        0.011105127759045959,
+        0.0257
+      ],
+      "orange_block": [
+        0.33026638045597323,
+        0.020626154037561698,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": true
+  },
+  {
+    "id": "M04",
+    "category": "medium",
+    "instruction": "先把橙色积木放进白色篮子，再把黄色积木移到桌面左前方空位（x=-0.17 m，y=-0.08 m）。",
+    "goals": [
+      {
+        "object": "orange_block",
+        "kind": "inside",
+        "container": "white_basket"
+      },
+      {
+        "object": "yellow_block",
+        "kind": "absolute",
+        "xy_m": [
+          -0.17,
+          -0.08
+        ]
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\M04.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.20391595218213857,
+        0.036998766329697945,
+        0.0257
+      ],
+      "orange_block": [
+        0.32085158416894516,
+        -0.038416104978745064,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": true
+  },
+  {
+    "id": "M05",
+    "category": "medium",
+    "instruction": "先把黄色积木移到桌面左侧中部空位（x=-0.16 m，y=0.08 m），再把橙色积木放进白色篮子。",
+    "goals": [
+      {
+        "object": "yellow_block",
+        "kind": "absolute",
+        "xy_m": [
+          -0.16,
+          0.08
+        ]
+      },
+      {
+        "object": "orange_block",
+        "kind": "inside",
+        "container": "white_basket"
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\M05.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.20118258158208074,
+        0.052834347501409064,
+        0.0257
+      ],
+      "orange_block": [
+        0.32308621206228505,
+        -0.033785833606287036,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": true
+  },
+  {
+    "id": "M06",
+    "category": "medium",
+    "instruction": "先把橙色积木移到桌面右侧中部空位（x=0.31 m，y=0.07 m），再把黄色积木放进白色篮子。",
+    "goals": [
+      {
+        "object": "orange_block",
+        "kind": "absolute",
+        "xy_m": [
+          0.31,
+          0.07
+        ]
+      },
+      {
+        "object": "yellow_block",
+        "kind": "inside",
+        "container": "white_basket"
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\M06.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.22595502563924064,
+        -0.023668694342466233,
+        0.0257
+      ],
+      "orange_block": [
+        0.3382802405700351,
+        0.00690267750426393,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": true
+  },
+  {
+    "id": "M07",
+    "category": "medium",
+    "instruction": "先把黄色积木放进白色篮子，再把橙色积木移到桌面右前方空位（x=0.30 m，y=-0.12 m）。",
+    "goals": [
+      {
+        "object": "yellow_block",
+        "kind": "inside",
+        "container": "white_basket"
+      },
+      {
+        "object": "orange_block",
+        "kind": "absolute",
+        "xy_m": [
+          0.3,
+          -0.12
+        ]
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\M07.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.20911904649916133,
+        -0.005482924437774773,
+        0.0257
+      ],
+      "orange_block": [
+        0.316522568063502,
+        0.005120300792183291,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": true
+  },
+  {
+    "id": "M08",
+    "category": "medium",
+    "instruction": "先把橙色积木放进白色篮子，再把黄色积木移到桌面左前方空位（x=-0.18 m，y=-0.12 m）。",
+    "goals": [
+      {
+        "object": "orange_block",
+        "kind": "inside",
+        "container": "white_basket"
+      },
+      {
+        "object": "yellow_block",
+        "kind": "absolute",
+        "xy_m": [
+          -0.18,
+          -0.12
+        ]
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\M08.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.19381482184147028,
+        0.03646230338560221,
+        0.0257
+      ],
+      "orange_block": [
+        0.3320136640264573,
+        0.012104319924403409,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": true
+  },
+  {
+    "id": "R01",
+    "category": "relative",
+    "instruction": "把黄色积木放到白色篮子左侧外 5 cm 处的桌面上（积木与篮子外壁留 5 cm 间隙，不要碰篮）。",
+    "goals": [
+      {
+        "object": "yellow_block",
+        "kind": "relative",
+        "ref": "white_basket",
+        "dir": "left",
+        "off_cm": 5
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\R01.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.2272837716065583,
+        -0.017135940404311857,
+        0.0257
+      ],
+      "orange_block": [
+        0.3222377551311022,
+        0.019435581917673042,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": false
+  },
+  {
+    "id": "R02",
+    "category": "relative",
+    "instruction": "把黄色积木放到白色篮子左侧外 8 cm 处的桌面上（积木与篮子外壁留 8 cm 间隙）。",
+    "goals": [
+      {
+        "object": "yellow_block",
+        "kind": "relative",
+        "ref": "white_basket",
+        "dir": "left",
+        "off_cm": 8
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\R02.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.21338708998385678,
+        0.009173596874627392,
+        0.0257
+      ],
+      "orange_block": [
+        0.33349427343460264,
+        0.0007074621094048644,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": false
+  },
+  {
+    "id": "R03",
+    "category": "relative",
+    "instruction": "把橙色积木放到白色篮子右侧外 5 cm 处的桌面上（积木与篮子外壁留 5 cm 间隙，不要碰篮）。",
+    "goals": [
+      {
+        "object": "orange_block",
+        "kind": "relative",
+        "ref": "white_basket",
+        "dir": "right",
+        "off_cm": 5
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\R03.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.21329975163962225,
+        -5.0528085389559343e-05,
+        0.0257
+      ],
+      "orange_block": [
+        0.3198033873132867,
+        -0.03453229936937852,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": false
+  },
+  {
+    "id": "R04",
+    "category": "relative",
+    "instruction": "把橙色积木放到白色篮子右侧外 8 cm 处的桌面上（积木与篮子外壁留 8 cm 间隙）。",
+    "goals": [
+      {
+        "object": "orange_block",
+        "kind": "relative",
+        "ref": "white_basket",
+        "dir": "right",
+        "off_cm": 8
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\R04.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.1992890861846021,
+        0.03644104438427757,
+        0.0257
+      ],
+      "orange_block": [
+        0.32584233698685683,
+        -0.03143285842222294,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": false
+  },
+  {
+    "id": "R05",
+    "category": "relative",
+    "instruction": "把黄色积木放到白色篮子左侧外 4 cm 处的桌面上（积木与篮子外壁留 4 cm 间隙）。",
+    "goals": [
+      {
+        "object": "yellow_block",
+        "kind": "relative",
+        "ref": "white_basket",
+        "dir": "left",
+        "off_cm": 4
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\R05.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.21959290611111368,
+        0.02293960630744392,
+        0.0257
+      ],
+      "orange_block": [
+        0.3185975745037368,
+        0.021905654921328455,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": false
+  },
+  {
+    "id": "R06",
+    "category": "relative",
+    "instruction": "把橙色积木放到白色篮子右侧外 4 cm 处的桌面上（积木与篮子外壁留 4 cm 间隙）。",
+    "goals": [
+      {
+        "object": "orange_block",
+        "kind": "relative",
+        "ref": "white_basket",
+        "dir": "right",
+        "off_cm": 4
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\R06.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.20983998670920767,
+        0.017494481127774776,
+        0.0257
+      ],
+      "orange_block": [
+        0.3372823426447267,
+        -0.037040112431687276,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": false
+  },
+  {
+    "id": "R07",
+    "category": "relative",
+    "instruction": "把黄色积木放到它初始位置正前方 5 cm 处的桌面上（前方指 y 减小方向，积木最近面与初始位置留 5 cm 间隙）。",
+    "goals": [
+      {
+        "object": "yellow_block",
+        "kind": "relative",
+        "ref": "yellow_block",
+        "dir": "front",
+        "off_cm": 5
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\R07.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.22589054499138955,
+        0.006903454782929476,
+        0.0257
+      ],
+      "orange_block": [
+        0.3336131464960034,
+        -0.011050840952513798,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": false
+  },
+  {
+    "id": "R08",
+    "category": "relative",
+    "instruction": "把黄色积木放到它初始位置正后方 5 cm 处的桌面上（后方指 y 增大方向，积木最近面与初始位置留 5 cm 间隙）。",
+    "goals": [
+      {
+        "object": "yellow_block",
+        "kind": "relative",
+        "ref": "yellow_block",
+        "dir": "back",
+        "off_cm": 5
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\R08.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.21131585371689215,
+        -0.009322587531026003,
+        0.0257
+      ],
+      "orange_block": [
+        0.3381450866898008,
+        -0.032912961000028614,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": false
+  },
+  {
+    "id": "R09",
+    "category": "relative",
+    "instruction": "把橙色积木放到它初始位置正前方 6 cm 处的桌面上（前方指 y 减小方向，积木最近面与初始位置留 6 cm 间隙）。",
+    "goals": [
+      {
+        "object": "orange_block",
+        "kind": "relative",
+        "ref": "orange_block",
+        "dir": "front",
+        "off_cm": 6
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\R09.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.23440314759890685,
+        0.05442729210950955,
+        0.0257
+      ],
+      "orange_block": [
+        0.3256773849564258,
+        -0.0412543460383233,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": false
+  },
+  {
+    "id": "R10",
+    "category": "relative",
+    "instruction": "把橙色积木放到它初始位置正后方 6 cm 处的桌面上（后方指 y 增大方向，积木最近面与初始位置留 6 cm 间隙）。",
+    "goals": [
+      {
+        "object": "orange_block",
+        "kind": "relative",
+        "ref": "orange_block",
+        "dir": "back",
+        "off_cm": 6
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\R10.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.22440476222233657,
+        -0.02613723077604979,
+        0.0257
+      ],
+      "orange_block": [
+        0.3390738350490507,
+        -0.0030044789851873966,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": false
+  },
+  {
+    "id": "R11",
+    "category": "relative",
+    "instruction": "先把黄色积木放到白色篮子左侧外 6 cm 处，再把橙色积木放到白色篮子右侧外 8 cm 处。",
+    "goals": [
+      {
+        "object": "yellow_block",
+        "kind": "relative",
+        "ref": "white_basket",
+        "dir": "left",
+        "off_cm": 6
+      },
+      {
+        "object": "orange_block",
+        "kind": "relative",
+        "ref": "white_basket",
+        "dir": "right",
+        "off_cm": 8
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\R11.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.1930529876709631,
+        -0.010865189760781479,
+        0.0257
+      ],
+      "orange_block": [
+        0.3140435400826001,
+        -0.005000471407064751,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": true
+  },
+  {
+    "id": "R12",
+    "category": "relative",
+    "instruction": "先把黄色积木放进白色篮子，再把橙色积木放到白色篮子右侧外 6 cm 处。",
+    "goals": [
+      {
+        "object": "yellow_block",
+        "kind": "inside",
+        "container": "white_basket"
+      },
+      {
+        "object": "orange_block",
+        "kind": "relative",
+        "ref": "white_basket",
+        "dir": "right",
+        "off_cm": 6
+      }
+    ],
+    "scene_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P1D_紧凑DSL分层规划\\scenes\\R12.xml",
+    "initial_pos": {
+      "yellow_block": [
+        -0.20955894932013977,
+        0.03816622360115155,
+        0.0257
+      ],
+      "orange_block": [
+        0.3412385720985996,
+        -0.006168462027869305,
+        0.0275
+      ],
+      "white_basket": [
+        0.0708,
+        0.0104,
+        0.0
+      ]
+    },
+    "ordered": true
+  }
+]

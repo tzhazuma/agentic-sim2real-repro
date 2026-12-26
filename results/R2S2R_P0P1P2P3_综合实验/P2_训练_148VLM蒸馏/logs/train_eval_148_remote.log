@@ -1,0 +1,78 @@
+GPU: NVIDIA GeForce RTX 5090 total=33.7GB torch 2.11.0+cu128
+transformers 5.9.0 peft 0.19.1
+tokenizer TokenizersBackend vocab 128256 eos <|eot_id|> 128009 pad <|eot_id|> 128009 bos <|begin_of_text|> 128000 eos_ids [128009]
+train 1500 val 200
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+sample prefix head ids: [128000, 128006, 9125, 128007] label ids: [47, 10915, 5063, 11, 6437, 10404, 11, 220, 15, 340, 75781, 28167, 8820, 2632, 5063, 11, 432, 340, 36975, 8837, 2855, 11, 6437, 10404, 11, 37581, 7, 1958, 13, 24, 11, 482, 23, 13, 18, 595, 128009] label text: 'PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(34.9, -8.3))<|eot_id|>'
+token lens: total mean=578 max=650 | prefix mean=546 max=590 | label mean=32 max=61
+loading base model ...
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 3477.22it/s]
+base model loaded in 2.8s, params=8.03B, mem=16.06GB
+=== evaluating BASE model on 200 val prompts ===
+[base] batch 1/13 bs=16 dt=4.26s
+[base] batch 2/13 bs=16 dt=3.16s
+[base] batch 3/13 bs=16 dt=4.33s
+[base] batch 4/13 bs=16 dt=3.37s
+[base] batch 5/13 bs=16 dt=3.85s
+[base] batch 6/13 bs=16 dt=3.50s
+[base] batch 7/13 bs=16 dt=3.42s
+[base] batch 8/13 bs=16 dt=4.52s
+[base] batch 9/13 bs=16 dt=2.63s
+[base] batch 10/13 bs=16 dt=3.68s
+[base] batch 11/13 bs=16 dt=3.79s
+[base] batch 12/13 bs=16 dt=3.66s
+[base] batch 13/13 bs=8 dt=2.53s
+BASE metrics: {"n": 200, "syntax_legal_rate": 0.3, "semantic_accuracy": 0.19, "exact_match_rate": 0.19, "avg_gen_tokens": 44.35, "avg_decode_time_s": 0.2336, "total_gen_time_s": 46.7, "avg_batch_decode_time_s": 3.592, "peak_eval_mem_gb": 18.41}
+LoRA target modules detected in model: ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']
+LoRA r=16 alpha=32 targets=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'] -> trainable=41.94M params (bf16 83.9 MB)
+training config: bs=4 ga=4 eff=16 steps/epoch=93 epochs=3 total_steps=279 warmup=13 lr=0.0002
+step 1/279 ep 1 loss=0.1477 lr=3.08e-05 elapsed=3.3s peak=21.59GB
+step 10/279 ep 1 loss=0.0682 lr=1.69e-04 elapsed=32.4s peak=22.07GB
+step 20/279 ep 1 loss=0.0112 lr=2.00e-04 elapsed=64.5s peak=22.07GB
+step 30/279 ep 1 loss=0.0030 lr=1.98e-04 elapsed=97.2s peak=22.07GB
+step 40/279 ep 1 loss=0.0010 lr=1.95e-04 elapsed=129.6s peak=22.07GB
+step 50/279 ep 1 loss=0.0028 lr=1.92e-04 elapsed=162.1s peak=22.07GB
+step 60/279 ep 1 loss=0.0021 lr=1.86e-04 elapsed=194.6s peak=22.07GB
+step 70/279 ep 1 loss=0.0061 lr=1.80e-04 elapsed=227.2s peak=22.07GB
+step 80/279 ep 1 loss=0.0006 lr=1.73e-04 elapsed=259.6s peak=22.08GB
+step 90/279 ep 1 loss=0.0002 lr=1.65e-04 elapsed=292.3s peak=22.08GB
+epoch 1 done: mean_loss=0.0111 elapsed=302.1s
+step 100/279 ep 2 loss=0.0002 lr=1.57e-04 elapsed=324.8s peak=22.08GB
+step 110/279 ep 2 loss=0.0008 lr=1.47e-04 elapsed=356.9s peak=22.08GB
+step 120/279 ep 2 loss=0.0047 lr=1.37e-04 elapsed=389.1s peak=22.08GB
+step 130/279 ep 2 loss=0.0002 lr=1.27e-04 elapsed=421.7s peak=22.08GB
+step 140/279 ep 2 loss=0.0001 lr=1.16e-04 elapsed=454.1s peak=22.14GB
+step 150/279 ep 2 loss=0.0001 lr=1.06e-04 elapsed=486.7s peak=22.14GB
+step 160/279 ep 2 loss=0.0001 lr=9.52e-05 elapsed=519.0s peak=22.14GB
+step 170/279 ep 2 loss=0.0000 lr=8.48e-05 elapsed=551.8s peak=22.14GB
+step 180/279 ep 2 loss=0.0000 lr=7.48e-05 elapsed=584.4s peak=22.14GB
+epoch 2 done: mean_loss=0.0006 elapsed=604.1s
+step 190/279 ep 3 loss=0.0000 lr=6.53e-05 elapsed=617.0s peak=22.14GB
+step 200/279 ep 3 loss=0.0000 lr=5.64e-05 elapsed=649.5s peak=22.14GB
+step 210/279 ep 3 loss=0.0000 lr=4.83e-05 elapsed=681.9s peak=22.14GB
+step 220/279 ep 3 loss=0.0000 lr=4.10e-05 elapsed=714.2s peak=22.14GB
+step 230/279 ep 3 loss=0.0000 lr=3.47e-05 elapsed=746.5s peak=22.14GB
+step 240/279 ep 3 loss=0.0000 lr=2.94e-05 elapsed=779.2s peak=22.14GB
+step 250/279 ep 3 loss=0.0000 lr=2.52e-05 elapsed=811.5s peak=22.14GB
+step 260/279 ep 3 loss=0.0000 lr=2.23e-05 elapsed=844.0s peak=22.14GB
+step 270/279 ep 3 loss=0.0000 lr=2.05e-05 elapsed=876.5s peak=22.14GB
+epoch 3 done: mean_loss=0.0000 elapsed=905.8s
+training finished: steps=279 wall=905.8s peak_alloc=22.14GB peak_reserved=23.71GB
+saved adapter: [('adapter_model.safetensors', 167832240), ('README.md', 5252), ('adapter_config.json', 1128)]
+=== evaluating LoRA model on 200 val prompts ===
+[lora] batch 1/13 bs=16 dt=3.97s
+[lora] batch 2/13 bs=16 dt=5.04s
+[lora] batch 3/13 bs=16 dt=4.55s
+[lora] batch 4/13 bs=16 dt=4.67s
+[lora] batch 5/13 bs=16 dt=3.39s
+[lora] batch 6/13 bs=16 dt=4.49s
+[lora] batch 7/13 bs=16 dt=4.52s
+[lora] batch 8/13 bs=16 dt=5.04s
+[lora] batch 9/13 bs=16 dt=4.35s
+[lora] batch 10/13 bs=16 dt=4.75s
+[lora] batch 11/13 bs=16 dt=4.84s
+[lora] batch 12/13 bs=16 dt=4.82s
+[lora] batch 13/13 bs=8 dt=2.97s
+LORA metrics: {"n": 200, "syntax_legal_rate": 1.0, "semantic_accuracy": 1.0, "exact_match_rate": 1.0, "avg_gen_tokens": 30.08, "avg_decode_time_s": 0.2871, "total_gen_time_s": 57.4, "avg_batch_decode_time_s": 4.415, "peak_eval_mem_gb": 20.74}
+val30 size: 30
+ALL DONE

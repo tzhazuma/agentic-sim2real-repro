@@ -1,0 +1,24 @@
+{
+  "method": "LK optical-flow tracking on rigid wrist/gripper housing + exact frame-indexed FK Bundle Adjustment with physical p_loc envelope bounds",
+  "n_tracks": 112,
+  "n_tracks_err_lt_5px": 13,
+  "n_tracks_err_lt_8px": 42,
+  "median_track_err_all_px": 10.358,
+  "mean_track_err_inliers8px_px": 5.499,
+  "params": {
+    "f_px": 922.387,
+    "fovy_deg": 29.1693,
+    "cx": -0.04157,
+    "cy": 0.02035,
+    "cz": 0.86649,
+    "cam_yaw": -3.5797,
+    "bxL": -0.37782,
+    "byL": -0.02703,
+    "bzL": 0.0,
+    "yawL": 12.53,
+    "bxR": 0.33121,
+    "byR": 0.07168,
+    "bzR": 0.0,
+    "yawR": 171.0316
+  }
+}

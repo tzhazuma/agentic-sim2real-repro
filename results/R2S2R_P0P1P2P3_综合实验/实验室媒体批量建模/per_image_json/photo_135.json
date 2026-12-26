@@ -1,0 +1,219 @@
+{
+  "index": 53,
+  "key": "photo_135",
+  "media_type": "photo",
+  "input_file": "微信图片_20261225012155_135_2.jpg",
+  "image_size": [
+    3840,
+    2160
+  ],
+  "photo_number": 135,
+  "video": null,
+  "video_idx": null,
+  "frame_idx": null,
+  "t_s": null,
+  "video_duration_s": null,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 28.01,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 28.25,
+      "model_latency_s": 28.01,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "tabletop_layout",
+    "view_angle": {
+      "type": "top_down",
+      "pitch_deg": 80
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "绿垫桌面摆放杯子网套及积木，手持浅蓝块",
+    "keywords": [
+      "green_mat",
+      "held_in_hand",
+      "white_cup",
+      "orange_mesh",
+      "red_block",
+      "black_bracket",
+      "yellow_clay",
+      "blue_bin"
+    ],
+    "arms_visible": {
+      "count": 0,
+      "mount_red": false
+    },
+    "objects": [
+      {
+        "id": "light_blue_block",
+        "role": "held_object",
+        "held": true,
+        "color_en": "light_blue",
+        "shape_zh": "浅蓝异形积木",
+        "bbox_1000": [
+          400,
+          536,
+          502,
+          800
+        ],
+        "size_est_cm": [
+          6,
+          3,
+          9
+        ],
+        "pos_xy_cm": [
+          -5,
+          -10
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "white_cup",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "white",
+        "shape_zh": "白色塑料圆杯",
+        "bbox_1000": [
+          372,
+          621,
+          505,
+          863
+        ],
+        "size_est_cm": [
+          7,
+          7,
+          9
+        ],
+        "pos_xy_cm": [
+          -6,
+          -14
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "orange_foam_net",
+        "role": "target",
+        "held": false,
+        "color_en": "orange",
+        "shape_zh": "橙色泡沫网套",
+        "bbox_1000": [
+          465,
+          442,
+          585,
+          627
+        ],
+        "size_est_cm": [
+          10,
+          6,
+          6
+        ],
+        "pos_xy_cm": [
+          2,
+          -3
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "black_bracket",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "black",
+        "shape_zh": "黑色塑料支架",
+        "bbox_1000": [
+          545,
+          468,
+          672,
+          690
+        ],
+        "size_est_cm": [
+          10,
+          7,
+          6
+        ],
+        "pos_xy_cm": [
+          10,
+          -5
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "red_block",
+        "role": "target",
+        "held": false,
+        "color_en": "red",
+        "shape_zh": "红色卡槽块",
+        "bbox_1000": [
+          524,
+          798,
+          634,
+          1000
+        ],
+        "size_est_cm": [
+          8,
+          5,
+          4
+        ],
+        "pos_xy_cm": [
+          8,
+          -22
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "yellow_clay_bag",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色袋装粘土",
+        "bbox_1000": [
+          91,
+          82,
+          499,
+          605
+        ],
+        "size_est_cm": [
+          22,
+          16,
+          5
+        ],
+        "pos_xy_cm": [
+          -20,
+          10
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "blue_bin",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "蓝色零件盒",
+        "bbox_1000": [
+          0,
+          382,
+          197,
+          854
+        ],
+        "size_est_cm": [
+          16,
+          12,
+          8
+        ],
+        "pos_xy_cm": [
+          -35,
+          -6
+        ],
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "浅蓝积木放入白杯中"
+  },
+  "cluster_id": "C01",
+  "is_scene_representative": false
+}

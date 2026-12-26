@@ -1,0 +1,75 @@
+overlap instructions train/val: 0
+wrote ../data\train_dsl.jsonl 1500 1.46 MB
+wrote ../data\val_dsl.jsonl 200 0.19 MB
+train cats: {'handoff': 241, 'two_step': 390, 'inside_single': 392, 'relative_single': 340, 'area_single': 137}
+val cats: {'relative_single': 48, 'inside_single': 63, 'handoff': 32, 'area_single': 22, 'two_step': 35}
+======================================================================
+tr_0000 handoff | both (L, R)
+Arms: both (L, R)
+Scene (cm; origin=table center, +x right, +y back):
+Objects: blue_box (-28.1, -1)
+Containers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)
+Areas: left_area (-19, 15); right_area (32, 12)
+Instruction: Grab the blue box using the left arm, pass it to the right arm, then set it down at (34.9, -8.3).
+-> DSL:
+PICK(L, blue_box, 0)
+HANDOFF_TO_R(L, R)
+PLACE_AT(R, blue_box, ABS(34.9, -8.3))
+======================================================================
+tr_0001 handoff | both (L, R)
+Arms: both (L, R)
+Scene (cm; origin=table center, +x right, +y back):
+Objects: blue_block (-22.7, -4.3); blue_box (-28, 6.5); orange_block (35.6, 1.3)
+Containers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)
+Areas: left_area (-19, 15); right_area (32, 12)
+Instruction: 蓝盒在左边，先用左臂拿起交给右臂，再放到桌面 (35.3, -15.9) 处。
+-> DSL:
+PICK(L, blue_box, 0)
+HANDOFF_TO_R(L, R)
+PLACE_AT(R, blue_box, ABS(35.3, -15.9))
+======================================================================
+tr_0002 two_step | both (L, R)
+Arms: both (L, R)
+Scene (cm; origin=table center, +x right, +y back):
+Objects: blue_box (-24.4, 3.4); red_block (38.6, -12.2)
+Containers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)
+Areas: left_area (-19, 15); right_area (32, 12)
+Instruction: 依次操作：1) 把蓝色小盒放到白篮左侧外 8 cm 处；2) 把红块放在白色大篮子右边外侧 5cm 的位置。
+-> DSL:
+PICK(L, blue_box, 0)
+PLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -8, 0))
+PICK(R, red_block, 0)
+PLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))
+======================================================================
+va_0000 relative_single | only R (R arm only)
+Arms: only R (R arm only)
+Scene (cm; origin=table center, +x right, +y back):
+Objects: red_block (35.9, -5.8); yellow_block (-20.4, 3.1)
+Containers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)
+Areas: left_area (-19, 15); right_area (32, 12)
+Instruction: 把红色积木挪到白色篮子右边缘外间隔 5 cm 的桌面上（不要碰篮）。
+-> DSL:
+PICK(R, red_block, 0)
+PLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))
+======================================================================
+va_0001 relative_single | both (L, R)
+Arms: both (L, R)
+Scene (cm; origin=table center, +x right, +y back):
+Objects: orange_block (33.3, -2.9); yellow_block (-21.8, 2)
+Containers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)
+Areas: left_area (-19, 15); right_area (32, 12)
+Instruction: yellow brick → front 6cm
+-> DSL:
+PICK(L, yellow_block, 0)
+PLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, 0, -6))
+======================================================================
+va_0002 relative_single | both (L, R)
+Arms: both (L, R)
+Scene (cm; origin=table center, +x right, +y back):
+Objects: blue_block (-21.1, -9.9); bread (-24.6, 3.5); red_block (39.4, -12.1)
+Containers: white_basket (7.1, 1); yellow_basket (-32, 28); white_bag (34, 26); orange_box (-29, -26)
+Areas: left_area (-19, 15); right_area (32, 12)
+Instruction: 玩具面包 放 white basket 左外侧 6cm 桌面
+-> DSL:
+PICK(L, bread, 0)
+PLACE_AT(L, bread, OFFSET_FROM(white_basket, -6, 0))

@@ -1,0 +1,100 @@
+{
+  "index": 86,
+  "key": "video0_f1",
+  "media_type": "video_frame",
+  "input_file": "vid_0_1b6b4cef_f1.jpg",
+  "image_size": [
+    1920,
+    1080
+  ],
+  "photo_number": null,
+  "video": "1b6b4cef49143cc27f105c82a67587f9.mp4",
+  "video_idx": 0,
+  "frame_idx": 1,
+  "t_s": 4.26,
+  "video_duration_s": 12.54,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 16.89,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 17.15,
+      "model_latency_s": 16.89,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 40
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "手持黄色物体，绿垫上有黄圆盘与双臂",
+    "keywords": [
+      "yellow_3d_print",
+      "held_in_hand",
+      "yellow_disc",
+      "green_mat",
+      "robot_arm",
+      "red_camera_mount",
+      "handheld_closeup"
+    ],
+    "arms_visible": {
+      "count": 2,
+      "mount_red": true
+    },
+    "objects": [
+      {
+        "id": "held_yellow_object",
+        "role": "held_object",
+        "held": true,
+        "color_en": "yellow",
+        "shape_zh": "不规则黄色块状物",
+        "bbox_1000": [
+          289,
+          0,
+          618,
+          322
+        ],
+        "size_est_cm": [
+          9,
+          7,
+          6
+        ],
+        "pos_xy_cm": null,
+        "pos_confidence": "low"
+      },
+      {
+        "id": "yellow_disc",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色镂空圆盘",
+        "bbox_1000": [
+          434,
+          522,
+          588,
+          782
+        ],
+        "size_est_cm": [
+          10,
+          10,
+          2
+        ],
+        "pos_xy_cm": [
+          -5,
+          -10
+        ],
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "将黄物放回黄色圆盘中"
+  },
+  "cluster_id": "C03",
+  "is_scene_representative": false
+}

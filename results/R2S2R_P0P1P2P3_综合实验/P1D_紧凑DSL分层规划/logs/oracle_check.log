@@ -1,0 +1,30 @@
+tasks: 28 {'simple': 8, 'medium': 8, 'relative': 12}
+S01 simple   succ=True order=True wall=0.54s sim=6.24s err=None | y:block_xy=(0.099,0.014) rel_basket=(0.028,0.003) z=0.028 ok=True
+S02 simple   succ=True order=True wall=0.503s sim=6.18s err=None | o:block_xy=(0.025,0.012) rel_basket=(-0.046,0.001) z=0.034 ok=True
+S03 simple   succ=True order=True wall=0.361s sim=5.79s err=None | y:err=0.34cm refshift=- ok=True
+S04 simple   succ=True order=True wall=0.453s sim=5.73s err=None | o:err=0.44cm refshift=- ok=True
+S05 simple   succ=True order=True wall=0.466s sim=6.21s err=None | y:block_xy=(0.099,0.012) rel_basket=(0.028,0.002) z=0.028 ok=True
+S06 simple   succ=True order=True wall=0.43s sim=6.12s err=None | o:block_xy=(0.025,0.011) rel_basket=(-0.046,0.001) z=0.034 ok=True
+S07 simple   succ=True order=True wall=0.351s sim=5.85s err=None | y:err=0.5cm refshift=- ok=True
+S08 simple   succ=True order=True wall=0.358s sim=5.76s err=None | o:err=0.43cm refshift=- ok=True
+M01 medium   succ=True order=True wall=0.88s sim=12.03s err=None | y:block_xy=(0.098,0.013) rel_basket=(0.027,0.002) z=0.028 ok=True ; o:block_xy=(0.026,0.020) rel_basket=(-0.045,0.010) z=0.034 ok=True
+M02 medium   succ=True order=True wall=0.93s sim=11.88s err=None | o:block_xy=(0.022,0.031) rel_basket=(-0.049,0.021) z=0.034 ok=True ; y:block_xy=(0.098,0.012) rel_basket=(0.027,0.002) z=0.028 ok=True
+M03 medium   succ=True order=True wall=0.784s sim=11.67s err=None | y:block_xy=(0.098,0.012) rel_basket=(0.028,0.002) z=0.028 ok=True ; o:err=0.38cm refshift=- ok=True
+M04 medium   succ=True order=True wall=0.786s sim=11.55s err=None | o:block_xy=(0.022,0.031) rel_basket=(-0.049,0.020) z=0.034 ok=True ; y:err=0.32cm refshift=- ok=True
+M05 medium   succ=True order=True wall=0.801s sim=11.58s err=None | y:err=0.33cm refshift=- ok=True ; o:block_xy=(0.024,0.028) rel_basket=(-0.048,0.017) z=0.034 ok=True
+M06 medium   succ=True order=True wall=0.787s sim=11.64s err=None | o:err=0.42cm refshift=- ok=True ; y:block_xy=(0.098,0.011) rel_basket=(0.028,0.001) z=0.028 ok=True
+M07 medium   succ=True order=True wall=0.788s sim=11.64s err=None | y:block_xy=(0.097,0.011) rel_basket=(0.028,0.001) z=0.028 ok=True ; o:err=0.63cm refshift=- ok=True
+M08 medium   succ=True order=True wall=0.798s sim=11.64s err=None | o:block_xy=(0.025,0.009) rel_basket=(-0.045,-0.001) z=0.034 ok=True ; y:err=0.35cm refshift=- ok=True
+R01 relative succ=True order=True wall=0.39s sim=5.73s err=None | y:err=0.3cm refshift=0.0 ok=True
+R02 relative succ=True order=True wall=0.368s sim=5.79s err=None | y:err=0.29cm refshift=0.0 ok=True
+R03 relative succ=True order=True wall=0.522s sim=5.7s err=None | o:err=0.32cm refshift=0.0 ok=True
+R04 relative succ=True order=True wall=0.486s sim=5.7s err=None | o:err=0.39cm refshift=0.0 ok=True
+R05 relative succ=True order=True wall=0.379s sim=5.82s err=None | y:err=0.42cm refshift=0.04 ok=True
+R06 relative succ=True order=True wall=0.39s sim=5.7s err=None | o:err=0.35cm refshift=0.0 ok=True
+R07 relative succ=True order=True wall=0.366s sim=5.79s err=None | y:err=0.33cm refshift=0.0 ok=True
+R08 relative succ=True order=True wall=0.372s sim=5.76s err=None | y:err=0.33cm refshift=0.0 ok=True
+R09 relative succ=True order=True wall=0.375s sim=5.7s err=None | o:err=0.47cm refshift=0.0 ok=True
+R10 relative succ=True order=True wall=0.345s sim=5.79s err=None | o:err=0.38cm refshift=0.0 ok=True
+R11 relative succ=True order=True wall=0.744s sim=11.22s err=None | y:err=0.29cm refshift=0.01 ok=True ; o:err=0.33cm refshift=0.01 ok=True
+R12 relative succ=True order=True wall=0.873s sim=11.7s err=None | y:block_xy=(0.098,0.013) rel_basket=(0.027,0.002) z=0.028 ok=True ; o:err=0.4cm refshift=0.0 ok=True
+ORACLE 28/28 in 17.6s

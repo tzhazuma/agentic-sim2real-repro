@@ -1,0 +1,126 @@
+{
+  "index": 95,
+  "key": "video2_f2",
+  "media_type": "video_frame",
+  "input_file": "vid_2_3054efae_f2.jpg",
+  "image_size": [
+    1920,
+    1088
+  ],
+  "photo_number": null,
+  "video": "3054efaeee1b483d620673d429a6163c.mp4",
+  "video_idx": 2,
+  "frame_idx": 2,
+  "t_s": 7.51,
+  "video_duration_s": 11.21,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 15.69,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 15.98,
+      "model_latency_s": 15.69,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "arm_closeup",
+    "view_angle": {
+      "type": "arm_closeup",
+      "pitch_deg": 25
+    },
+    "table_surface": "mixed",
+    "scene_summary_zh": "斜拍绿色垫子上的PiPER机械臂",
+    "keywords": [
+      "robot_arm",
+      "piper_arm",
+      "green_mat",
+      "white_sensor",
+      "wood_desk",
+      "arm_closeup",
+      "oblique"
+    ],
+    "arms_visible": {
+      "count": 1,
+      "mount_red": false
+    },
+    "objects": [
+      {
+        "id": "white_camera_module",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "white",
+        "shape_zh": "白色方形传感器盒",
+        "bbox_1000": [
+          153,
+          780,
+          290,
+          967
+        ],
+        "size_est_cm": [
+          10,
+          8,
+          4
+        ],
+        "pos_xy_cm": [
+          -15,
+          -18
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "yellow_object",
+        "role": "target",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色不规则小件",
+        "bbox_1000": [
+          546,
+          610,
+          596,
+          682
+        ],
+        "size_est_cm": [
+          8,
+          6,
+          5
+        ],
+        "pos_xy_cm": [
+          35,
+          10
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "blue_object",
+        "role": "target",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "蓝色圆润小件",
+        "bbox_1000": [
+          577,
+          634,
+          625,
+          720
+        ],
+        "size_est_cm": [
+          7,
+          6,
+          5
+        ],
+        "pos_xy_cm": [
+          40,
+          6
+        ],
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "无明确目标状态"
+  },
+  "cluster_id": "C12",
+  "is_scene_representative": true
+}

@@ -1,0 +1,3877 @@
+{
+  "method": "weighted TF-IDF (scene_type/view_type/table_surface/arms/keywords/object color+category with held emphasis/zh summary bigrams) -> row L2 norm -> cosine distance -> average-linkage agglomerative; k chosen by max silhouette over k=8..13; representative selection combines cluster-centroid similarity, per-frame quality heuristics (view canonicality, object count, pos confidence, composition) and measured image sharpness (Laplacian variance).",
+  "weights": {
+    "scene_w": 4.5,
+    "view_w": 2.2,
+    "held_w": 4.0,
+    "kw_w": 1.4,
+    "obj_w": 0.9,
+    "zh_w": 0.2,
+    "arm_w": 0.4,
+    "surface_w": 0.5
+  },
+  "n_items": 101,
+  "k_selected": 13,
+  "silhouette": 0.3786,
+  "k_silhouette_scan": {
+    "6": 0.2716,
+    "7": 0.283,
+    "8": 0.2807,
+    "9": 0.3089,
+    "10": 0.3322,
+    "11": 0.3547,
+    "12": 0.3582,
+    "13": 0.3786,
+    "14": 0.3769,
+    "15": 0.3762
+  },
+  "clusters": [
+    {
+      "cluster_id": "C01",
+      "size": 20,
+      "dominant_scene_type": "tabletop_layout",
+      "effective_scene_type_corrections": [],
+      "dominant_view_type": "oblique",
+      "summary": {
+        "scene_types": {
+          "tabletop_layout": 19,
+          "handheld_closeup": 1
+        },
+        "view_types": {
+          "oblique": 11,
+          "top_down": 8,
+          "handheld_closeup": 1
+        },
+        "held_objects": {
+          "yellow_other": 3,
+          "yellow_ball": 2,
+          "blue_cloth": 2,
+          "white_bracket": 1,
+          "lightblue_block": 1
+        },
+        "table_objects": {
+          "blue_block": 12,
+          "black_bracket": 12,
+          "blue_container": 11,
+          "lightblue_cup": 11,
+          "yellow_bag": 9,
+          "red_bracket": 9,
+          "orange_ring_mesh": 9,
+          "yellow_container": 8
+        },
+        "top_keywords": {
+          "green_mat": 20,
+          "blue_block": 11,
+          "yellow_clay": 10,
+          "blue_bin": 9,
+          "tabletop_layout": 9,
+          "robot_arm": 7,
+          "red_3d_print": 7,
+          "yellow_basket": 6,
+          "yellow_object": 5,
+          "light_blue_cup": 5
+        }
+      },
+      "members": [
+        {
+          "key": "photo_086",
+          "input_file": "微信图片_20261225012155_86_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "summary_zh": "机械臂抓取黄色物体置于绿垫旁",
+          "held": []
+        },
+        {
+          "key": "photo_090",
+          "input_file": "微信图片_20261225012155_90_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "summary_zh": "双机械臂夹取黄色物体对准圆篮",
+          "held": []
+        },
+        {
+          "key": "photo_091",
+          "input_file": "微信图片_20261225012155_91_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "summary_zh": "绿垫桌面俯拍，散落杯盒积木与打印件",
+          "held": []
+        },
+        {
+          "key": "photo_092",
+          "input_file": "微信图片_20261225012155_92_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "summary_zh": "绿垫桌面散放蓝盒杯子积木与零件",
+          "held": []
+        },
+        {
+          "key": "photo_093",
+          "input_file": "微信图片_20261225012155_93_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "summary_zh": "绿垫桌面有机械臂与多种积木容器",
+          "held": []
+        },
+        {
+          "key": "photo_096",
+          "input_file": "微信图片_20261225012155_96_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "summary_zh": "绿桌面上多物体与手持黄球",
+          "held": [
+            "yellow_ball"
+          ]
+        },
+        {
+          "key": "photo_099",
+          "input_file": "微信图片_20261225012155_99_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "summary_zh": "绿垫桌面散落多种积木容器与3D打印件",
+          "held": []
+        },
+        {
+          "key": "photo_100",
+          "input_file": "微信图片_20261225012155_100_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "summary_zh": "绿垫桌面摆放积木杯具与3D打印件",
+          "held": [
+            "white_bracket"
+          ]
+        },
+        {
+          "key": "photo_105",
+          "input_file": "微信图片_20261225012155_105_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "summary_zh": "绿垫桌面散放杯子积木与黄球",
+          "held": []
+        },
+        {
+          "key": "photo_108",
+          "input_file": "微信图片_20261225012155_108_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黄色橡皮泥，绿垫桌面摆有积木杯盒",
+          "held": [
+            "yellow_ball"
+          ]
+        },
+        {
+          "key": "photo_110",
+          "input_file": "微信图片_20261225012155_110_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "summary_zh": "绿垫桌面摆放收纳盒杯子积木和打印件",
+          "held": []
+        },
+        {
+          "key": "photo_119",
+          "input_file": "微信图片_20261225012155_119_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "summary_zh": "绿垫桌面散落布料、彩泥袋及塑料件",
+          "held": [
+            "blue_cloth"
+          ]
+        },
+        {
+          "key": "photo_124",
+          "input_file": "微信图片_20261225012155_124_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "summary_zh": "绿垫桌面散放蓝盒水杯粘土及零件",
+          "held": []
+        },
+        {
+          "key": "photo_126",
+          "input_file": "微信图片_20261225012155_126_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "summary_zh": "绿垫桌面摆放蓝布盒杯具与黄泥袋",
+          "held": [
+            "blue_cloth"
+          ]
+        },
+        {
+          "key": "photo_135",
+          "input_file": "微信图片_20261225012155_135_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "summary_zh": "绿垫桌面摆放杯子网套及积木，手持浅蓝块",
+          "held": [
+            "lightblue_block"
+          ]
+        },
+        {
+          "key": "photo_146",
+          "input_file": "微信图片_20261225012155_146_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "summary_zh": "绿垫桌面俯拍，手扶红色3D打印件",
+          "held": []
+        },
+        {
+          "key": "video2_f0",
+          "input_file": "vid_2_3054efae_f0.jpg",
+          "media_type": "video_frame",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "summary_zh": "机械臂夹黄色物体置于绿垫篮旁",
+          "held": [
+            "yellow_other"
+          ]
+        },
+        {
+          "key": "video2_f1",
+          "input_file": "vid_2_3054efae_f1.jpg",
+          "media_type": "video_frame",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "summary_zh": "双臂抓取黄色物体放入黄筐",
+          "held": [
+            "yellow_other"
+          ]
+        },
+        {
+          "key": "video3_f0",
+          "input_file": "vid_3_e4c48b18_f0.jpg",
+          "media_type": "video_frame",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "summary_zh": "绿垫桌面散放积木杯子网套螺丝等",
+          "held": []
+        },
+        {
+          "key": "video3_f3",
+          "input_file": "vid_3_e4c48b18_f3.jpg",
+          "media_type": "video_frame",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "summary_zh": "机械臂夹取黄色物体移向黄篮",
+          "held": [
+            "yellow_other"
+          ]
+        }
+      ],
+      "members_keys": [
+        "photo_086",
+        "photo_090",
+        "photo_091",
+        "photo_092",
+        "photo_093",
+        "photo_096",
+        "photo_099",
+        "photo_100",
+        "photo_105",
+        "photo_108",
+        "photo_110",
+        "photo_119",
+        "photo_124",
+        "photo_126",
+        "photo_135",
+        "photo_146",
+        "video2_f0",
+        "video2_f1",
+        "video3_f0",
+        "video3_f3"
+      ],
+      "representatives": [
+        {
+          "key": "photo_124",
+          "input_file": "微信图片_20261225012155_124_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "pitch_deg": 75,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.7931,
+          "centroid_avg_cos_sim": 0.4643,
+          "sharpness": 7.4906
+        },
+        {
+          "key": "photo_092",
+          "input_file": "微信图片_20261225012155_92_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 70,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.7095,
+          "centroid_avg_cos_sim": 0.5191,
+          "sharpness": 4.6247
+        }
+      ],
+      "ranked_members": [
+        {
+          "key": "photo_124",
+          "input_file": "微信图片_20261225012155_124_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "pitch_deg": 75,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.7931,
+          "centroid_avg_cos_sim": 0.4643,
+          "sharpness": 7.4906
+        },
+        {
+          "key": "photo_092",
+          "input_file": "微信图片_20261225012155_92_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 70,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.7095,
+          "centroid_avg_cos_sim": 0.5191,
+          "sharpness": 4.6247
+        },
+        {
+          "key": "photo_099",
+          "input_file": "微信图片_20261225012155_99_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "pitch_deg": 75,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.6993,
+          "centroid_avg_cos_sim": 0.4652,
+          "sharpness": 4.0582
+        },
+        {
+          "key": "photo_146",
+          "input_file": "微信图片_20261225012155_146_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "pitch_deg": 80,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.6986,
+          "centroid_avg_cos_sim": 0.4831,
+          "sharpness": 3.7962
+        },
+        {
+          "key": "photo_110",
+          "input_file": "微信图片_20261225012155_110_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 65,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.673,
+          "centroid_avg_cos_sim": 0.4573,
+          "sharpness": 4.3655
+        },
+        {
+          "key": "photo_093",
+          "input_file": "微信图片_20261225012155_93_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 45,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.6682,
+          "centroid_avg_cos_sim": 0.5018,
+          "sharpness": 4.2796
+        },
+        {
+          "key": "photo_086",
+          "input_file": "微信图片_20261225012155_86_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 30,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 3,
+          "quality_score": 0.6503,
+          "centroid_avg_cos_sim": 0.4662,
+          "sharpness": 5.7649
+        },
+        {
+          "key": "photo_126",
+          "input_file": "微信图片_20261225012155_126_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "pitch_deg": 75,
+          "held_objects": [
+            "blue_cloth"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.6487,
+          "centroid_avg_cos_sim": 0.3554,
+          "sharpness": 6.5982
+        },
+        {
+          "key": "photo_091",
+          "input_file": "微信图片_20261225012155_91_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "pitch_deg": 80,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.6398,
+          "centroid_avg_cos_sim": 0.4704,
+          "sharpness": 2.2093
+        },
+        {
+          "key": "photo_105",
+          "input_file": "微信图片_20261225012155_105_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 60,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.6262,
+          "centroid_avg_cos_sim": 0.4345,
+          "sharpness": 3.9295
+        },
+        {
+          "key": "photo_100",
+          "input_file": "微信图片_20261225012155_100_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "pitch_deg": 75,
+          "held_objects": [
+            "white_bracket"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.6217,
+          "centroid_avg_cos_sim": 0.3553,
+          "sharpness": 5.0868
+        },
+        {
+          "key": "photo_096",
+          "input_file": "微信图片_20261225012155_96_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "pitch_deg": 80,
+          "held_objects": [
+            "yellow_ball"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.5895,
+          "centroid_avg_cos_sim": 0.3913,
+          "sharpness": 3.6425
+        },
+        {
+          "key": "video3_f0",
+          "input_file": "vid_3_e4c48b18_f0.jpg",
+          "media_type": "video_frame",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 50,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.5574,
+          "centroid_avg_cos_sim": 0.4273,
+          "sharpness": 1.9314
+        },
+        {
+          "key": "photo_135",
+          "input_file": "微信图片_20261225012155_135_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "pitch_deg": 80,
+          "held_objects": [
+            "lightblue_block"
+          ],
+          "n_objects": 7,
+          "quality_score": 0.5565,
+          "centroid_avg_cos_sim": 0.3226,
+          "sharpness": 4.1957
+        },
+        {
+          "key": "photo_090",
+          "input_file": "微信图片_20261225012155_90_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 40,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 3,
+          "quality_score": 0.5015,
+          "centroid_avg_cos_sim": 0.4557,
+          "sharpness": 1.2941
+        },
+        {
+          "key": "video2_f0",
+          "input_file": "vid_2_3054efae_f0.jpg",
+          "media_type": "video_frame",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 50,
+          "held_objects": [
+            "yellow_other"
+          ],
+          "n_objects": 2,
+          "quality_score": 0.4563,
+          "centroid_avg_cos_sim": 0.4456,
+          "sharpness": 2.4627
+        },
+        {
+          "key": "photo_119",
+          "input_file": "微信图片_20261225012155_119_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 55,
+          "held_objects": [
+            "blue_cloth"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.4558,
+          "centroid_avg_cos_sim": 0.3713,
+          "sharpness": 1.9584
+        },
+        {
+          "key": "video2_f1",
+          "input_file": "vid_2_3054efae_f1.jpg",
+          "media_type": "video_frame",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 40,
+          "held_objects": [
+            "yellow_other"
+          ],
+          "n_objects": 3,
+          "quality_score": 0.4449,
+          "centroid_avg_cos_sim": 0.4089,
+          "sharpness": 2.4104
+        },
+        {
+          "key": "video3_f3",
+          "input_file": "vid_3_e4c48b18_f3.jpg",
+          "media_type": "video_frame",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 55,
+          "held_objects": [
+            "yellow_other"
+          ],
+          "n_objects": 2,
+          "quality_score": 0.4415,
+          "centroid_avg_cos_sim": 0.4462,
+          "sharpness": 1.3551
+        },
+        {
+          "key": "photo_108",
+          "input_file": "微信图片_20261225012155_108_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 60,
+          "held_objects": [
+            "yellow_ball"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.149,
+          "centroid_avg_cos_sim": 0.1605,
+          "sharpness": 3.279
+        }
+      ]
+    },
+    {
+      "cluster_id": "C02",
+      "size": 20,
+      "dominant_scene_type": "lab_panorama",
+      "effective_scene_type_corrections": [
+        "photo_151",
+        "photo_154",
+        "photo_157",
+        "photo_159",
+        "video1_f3"
+      ],
+      "dominant_view_type": "panorama",
+      "summary": {
+        "scene_types": {
+          "lab_panorama": 20
+        },
+        "view_types": {
+          "panorama": 13,
+          "oblique": 7
+        },
+        "held_objects": {
+          "yellow_other": 6,
+          "yellow_bracket": 1
+        },
+        "table_objects": {
+          "yellow_container": 17,
+          "yellow_other": 10,
+          "white_container": 9,
+          "red_bracket": 8,
+          "blue_block": 6,
+          "blue_container": 5,
+          "black_bracket": 5,
+          "yellow_bag": 5
+        },
+        "top_keywords": {
+          "robot_arm": 20,
+          "green_mat": 20,
+          "red_camera_mount": 17,
+          "yellow_basket": 17,
+          "lab_panorama": 15,
+          "wood_desk": 11,
+          "yellow_object": 8,
+          "blue_block": 5,
+          "dual_arm": 4,
+          "oblique": 4
+        }
+      },
+      "members": [
+        {
+          "key": "photo_151",
+          "input_file": "微信图片_20261225012155_151_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "lab_panorama",
+          "view_type": "oblique",
+          "summary_zh": "双机械臂绿垫桌面抓取黄色物体入篮",
+          "held": [
+            "yellow_other"
+          ]
+        },
+        {
+          "key": "photo_152",
+          "input_file": "微信图片_20261225012155_152_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "effective_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "summary_zh": "三臂实验室工位与绿色操作桌面",
+          "held": [
+            "yellow_other"
+          ]
+        },
+        {
+          "key": "photo_153",
+          "input_file": "微信图片_20261225012155_153_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "effective_scene_type": "lab_panorama",
+          "view_type": "oblique",
+          "summary_zh": "双臂工位夹爪抓黄面包与黄篮子",
+          "held": [
+            "yellow_other"
+          ]
+        },
+        {
+          "key": "photo_154",
+          "input_file": "微信图片_20261225012155_154_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "lab_panorama",
+          "view_type": "oblique",
+          "summary_zh": "绿垫双臂工作台，左侧有积木盒等物体",
+          "held": []
+        },
+        {
+          "key": "photo_155",
+          "input_file": "微信图片_20261225012155_155_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "effective_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "summary_zh": "实验室工位全景含绿垫机械臂与屏幕",
+          "held": []
+        },
+        {
+          "key": "photo_156",
+          "input_file": "微信图片_20261225012155_156_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "effective_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "summary_zh": "三机械臂实验台抓取黄色物体",
+          "held": [
+            "yellow_other"
+          ]
+        },
+        {
+          "key": "photo_157",
+          "input_file": "微信图片_20261225012155_157_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "lab_panorama",
+          "view_type": "oblique",
+          "summary_zh": "双臂抓取黄色物体放入黄色篮子",
+          "held": []
+        },
+        {
+          "key": "photo_158",
+          "input_file": "微信图片_20261225012155_158_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "effective_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "summary_zh": "双臂实验工位抓黄物放入黄篮",
+          "held": [
+            "yellow_other"
+          ]
+        },
+        {
+          "key": "photo_159",
+          "input_file": "微信图片_20261225012155_159_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "lab_panorama",
+          "view_type": "oblique",
+          "summary_zh": "双臂机器人绿垫工位抓取黄色物体",
+          "held": []
+        },
+        {
+          "key": "photo_160",
+          "input_file": "微信图片_20261225012155_160_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "effective_scene_type": "lab_panorama",
+          "view_type": "oblique",
+          "summary_zh": "实验室绿垫双臂桌与木桌工位",
+          "held": []
+        },
+        {
+          "key": "photo_161",
+          "input_file": "微信图片_20261225012155_161_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "effective_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "summary_zh": "实验室四臂工位全景含黄篮与夹持物",
+          "held": [
+            "yellow_other"
+          ]
+        },
+        {
+          "key": "photo_163",
+          "input_file": "微信图片_20261225012155_163_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "effective_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "summary_zh": "实验室四台机械臂与绿色操作台全景",
+          "held": []
+        },
+        {
+          "key": "photo_164",
+          "input_file": "微信图片_20261225012155_164_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "effective_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "summary_zh": "多台机械臂与双拼实验工位全景",
+          "held": []
+        },
+        {
+          "key": "photo_165",
+          "input_file": "微信图片_20261225012155_165_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "effective_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "summary_zh": "多台PiPER机械臂与工位全景",
+          "held": []
+        },
+        {
+          "key": "photo_166",
+          "input_file": "微信图片_20261225012155_166_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "effective_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "summary_zh": "四臂工位绿垫桌面抓取黄物",
+          "held": []
+        },
+        {
+          "key": "photo_167",
+          "input_file": "微信图片_20261225012155_167_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "effective_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "summary_zh": "四臂工位全景，绿桌面放置篮子与杂物",
+          "held": []
+        },
+        {
+          "key": "video1_f0",
+          "input_file": "vid_1_252706c0_f0.jpg",
+          "media_type": "video_frame",
+          "scene_type": "lab_panorama",
+          "effective_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "summary_zh": "实验室多机械臂与绿色桌面杂物全景",
+          "held": []
+        },
+        {
+          "key": "video1_f1",
+          "input_file": "vid_1_252706c0_f1.jpg",
+          "media_type": "video_frame",
+          "scene_type": "lab_panorama",
+          "effective_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "summary_zh": "实验室双臂工位全景含绿垫与木桌",
+          "held": []
+        },
+        {
+          "key": "video1_f2",
+          "input_file": "vid_1_252706c0_f2.jpg",
+          "media_type": "video_frame",
+          "scene_type": "lab_panorama",
+          "effective_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "summary_zh": "机械臂夹取黄色物体放入黄篮",
+          "held": []
+        },
+        {
+          "key": "video1_f3",
+          "input_file": "vid_1_252706c0_f3.jpg",
+          "media_type": "video_frame",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "lab_panorama",
+          "view_type": "oblique",
+          "summary_zh": "双机械臂绿垫桌面黄篮操作场景",
+          "held": [
+            "yellow_bracket"
+          ]
+        }
+      ],
+      "members_keys": [
+        "photo_151",
+        "photo_152",
+        "photo_153",
+        "photo_154",
+        "photo_155",
+        "photo_156",
+        "photo_157",
+        "photo_158",
+        "photo_159",
+        "photo_160",
+        "photo_161",
+        "photo_163",
+        "photo_164",
+        "photo_165",
+        "photo_166",
+        "photo_167",
+        "video1_f0",
+        "video1_f1",
+        "video1_f2",
+        "video1_f3"
+      ],
+      "representatives": [
+        {
+          "key": "photo_165",
+          "input_file": "微信图片_20261225012155_165_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "pitch_deg": 20,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 2,
+          "quality_score": 0.8747,
+          "centroid_avg_cos_sim": 0.576,
+          "sharpness": 14.1639
+        },
+        {
+          "key": "photo_158",
+          "input_file": "微信图片_20261225012155_158_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "pitch_deg": 40,
+          "held_objects": [
+            "yellow_other"
+          ],
+          "n_objects": 2,
+          "quality_score": 0.8267,
+          "centroid_avg_cos_sim": 0.6518,
+          "sharpness": 10.1319
+        }
+      ],
+      "ranked_members": [
+        {
+          "key": "photo_165",
+          "input_file": "微信图片_20261225012155_165_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "pitch_deg": 20,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 2,
+          "quality_score": 0.8747,
+          "centroid_avg_cos_sim": 0.576,
+          "sharpness": 14.1639
+        },
+        {
+          "key": "photo_166",
+          "input_file": "微信图片_20261225012155_166_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "pitch_deg": 30,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 3,
+          "quality_score": 0.8547,
+          "centroid_avg_cos_sim": 0.6912,
+          "sharpness": 10.3078
+        },
+        {
+          "key": "photo_167",
+          "input_file": "微信图片_20261225012155_167_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "pitch_deg": 30,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 6,
+          "quality_score": 0.8438,
+          "centroid_avg_cos_sim": 0.6097,
+          "sharpness": 11.0971
+        },
+        {
+          "key": "photo_158",
+          "input_file": "微信图片_20261225012155_158_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "pitch_deg": 40,
+          "held_objects": [
+            "yellow_other"
+          ],
+          "n_objects": 2,
+          "quality_score": 0.8267,
+          "centroid_avg_cos_sim": 0.6518,
+          "sharpness": 10.1319
+        },
+        {
+          "key": "photo_161",
+          "input_file": "微信图片_20261225012155_161_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "pitch_deg": 20,
+          "held_objects": [
+            "yellow_other"
+          ],
+          "n_objects": 5,
+          "quality_score": 0.8172,
+          "centroid_avg_cos_sim": 0.611,
+          "sharpness": 10.0565
+        },
+        {
+          "key": "photo_164",
+          "input_file": "微信图片_20261225012155_164_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "pitch_deg": 25,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.7813,
+          "centroid_avg_cos_sim": 0.5294,
+          "sharpness": 9.398
+        },
+        {
+          "key": "photo_163",
+          "input_file": "微信图片_20261225012155_163_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "pitch_deg": 20,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.781,
+          "centroid_avg_cos_sim": 0.5697,
+          "sharpness": 8.4489
+        },
+        {
+          "key": "video1_f0",
+          "input_file": "vid_1_252706c0_f0.jpg",
+          "media_type": "video_frame",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "pitch_deg": 20,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.7571,
+          "centroid_avg_cos_sim": 0.5771,
+          "sharpness": 7.059
+        },
+        {
+          "key": "photo_156",
+          "input_file": "微信图片_20261225012155_156_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "pitch_deg": 28,
+          "held_objects": [
+            "yellow_other"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.7154,
+          "centroid_avg_cos_sim": 0.6124,
+          "sharpness": 5.9726
+        },
+        {
+          "key": "video1_f1",
+          "input_file": "vid_1_252706c0_f1.jpg",
+          "media_type": "video_frame",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "pitch_deg": 25,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 3,
+          "quality_score": 0.712,
+          "centroid_avg_cos_sim": 0.576,
+          "sharpness": 5.6512
+        },
+        {
+          "key": "photo_152",
+          "input_file": "微信图片_20261225012155_152_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "pitch_deg": 30,
+          "held_objects": [
+            "yellow_other"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.6941,
+          "centroid_avg_cos_sim": 0.6125,
+          "sharpness": 4.8785
+        },
+        {
+          "key": "video1_f2",
+          "input_file": "vid_1_252706c0_f2.jpg",
+          "media_type": "video_frame",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "pitch_deg": 28,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 3,
+          "quality_score": 0.6931,
+          "centroid_avg_cos_sim": 0.5961,
+          "sharpness": 5.9103
+        },
+        {
+          "key": "photo_155",
+          "input_file": "微信图片_20261225012155_155_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "lab_panorama",
+          "view_type": "panorama",
+          "pitch_deg": 25,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 3,
+          "quality_score": 0.6327,
+          "centroid_avg_cos_sim": 0.6581,
+          "sharpness": 3.0777
+        },
+        {
+          "key": "photo_153",
+          "input_file": "微信图片_20261225012155_153_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "lab_panorama",
+          "view_type": "oblique",
+          "pitch_deg": 30,
+          "held_objects": [
+            "yellow_other"
+          ],
+          "n_objects": 3,
+          "quality_score": 0.6278,
+          "centroid_avg_cos_sim": 0.5846,
+          "sharpness": 11.1794
+        },
+        {
+          "key": "photo_160",
+          "input_file": "微信图片_20261225012155_160_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "lab_panorama",
+          "view_type": "oblique",
+          "pitch_deg": 30,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.6265,
+          "centroid_avg_cos_sim": 0.5832,
+          "sharpness": 11.7784
+        },
+        {
+          "key": "photo_154",
+          "input_file": "微信图片_20261225012155_154_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 28,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.3796,
+          "centroid_avg_cos_sim": 0.5721,
+          "sharpness": 6.4281
+        },
+        {
+          "key": "photo_151",
+          "input_file": "微信图片_20261225012155_151_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 30,
+          "held_objects": [
+            "yellow_other"
+          ],
+          "n_objects": 3,
+          "quality_score": 0.3667,
+          "centroid_avg_cos_sim": 0.6138,
+          "sharpness": 7.5536
+        },
+        {
+          "key": "photo_159",
+          "input_file": "微信图片_20261225012155_159_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 35,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 4,
+          "quality_score": 0.3665,
+          "centroid_avg_cos_sim": 0.596,
+          "sharpness": 7.6019
+        },
+        {
+          "key": "photo_157",
+          "input_file": "微信图片_20261225012155_157_2.jpg",
+          "media_type": "photo",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 28,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 4,
+          "quality_score": 0.3432,
+          "centroid_avg_cos_sim": 0.5845,
+          "sharpness": 6.6747
+        },
+        {
+          "key": "video1_f3",
+          "input_file": "vid_1_252706c0_f3.jpg",
+          "media_type": "video_frame",
+          "scene_type": "lab_panorama",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 35,
+          "held_objects": [
+            "yellow_bracket"
+          ],
+          "n_objects": 5,
+          "quality_score": 0.2037,
+          "centroid_avg_cos_sim": 0.3974,
+          "sharpness": 3.8398
+        }
+      ]
+    },
+    {
+      "cluster_id": "C03",
+      "size": 16,
+      "dominant_scene_type": "handheld_closeup",
+      "effective_scene_type_corrections": [],
+      "dominant_view_type": "handheld_closeup",
+      "summary": {
+        "scene_types": {
+          "handheld_closeup": 14,
+          "tabletop_layout": 2
+        },
+        "view_types": {
+          "handheld_closeup": 14,
+          "oblique": 2
+        },
+        "held_objects": {
+          "yellow_other": 10,
+          "yellow_block": 4,
+          "yellow_container": 3,
+          "yellow_bar_tool": 1
+        },
+        "table_objects": {
+          "yellow_container": 7,
+          "red_bracket": 3,
+          "lightblue_cup": 3,
+          "blue_block": 2,
+          "blue_container": 2,
+          "black_bracket": 2,
+          "yellow_bag": 2,
+          "yellow_disc": 2
+        },
+        "top_keywords": {
+          "held_in_hand": 16,
+          "green_mat": 16,
+          "robot_arm": 15,
+          "red_camera_mount": 12,
+          "handheld_closeup": 10,
+          "yellow_object": 8,
+          "yellow_basket": 8,
+          "yellow_bread": 3,
+          "blue_block": 2,
+          "blue_bin": 2
+        }
+      },
+      "members": [
+        {
+          "key": "photo_080",
+          "input_file": "微信图片_20261225012155_80_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黄色块体，绿垫上有篮子和双臂",
+          "held": [
+            "yellow_other"
+          ]
+        },
+        {
+          "key": "photo_081",
+          "input_file": "微信图片_20261225012155_81_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黄色面包模型背景绿垫黄篮",
+          "held": [
+            "yellow_other"
+          ]
+        },
+        {
+          "key": "photo_082",
+          "input_file": "微信图片_20261225012155_82_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黄色块状物特写",
+          "held": [
+            "yellow_block"
+          ]
+        },
+        {
+          "key": "photo_083",
+          "input_file": "微信图片_20261225012155_83_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黄色麻花模型，背景为绿垫机械臂",
+          "held": [
+            "yellow_other"
+          ]
+        },
+        {
+          "key": "photo_084",
+          "input_file": "微信图片_20261225012155_84_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黄色块状物与桌面黄篮",
+          "held": [
+            "yellow_block"
+          ]
+        },
+        {
+          "key": "photo_085",
+          "input_file": "微信图片_20261225012155_85_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黄色面包模型与绿色桌垫",
+          "held": [
+            "yellow_bar_tool"
+          ]
+        },
+        {
+          "key": "photo_087",
+          "input_file": "微信图片_20261225012155_87_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持倒扣黄色编织篮与机械臂夹面包",
+          "held": [
+            "yellow_container",
+            "yellow_other"
+          ]
+        },
+        {
+          "key": "photo_089",
+          "input_file": "微信图片_20261225012155_89_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "summary_zh": "手持黄编织篮与机械臂夹黄面包",
+          "held": [
+            "yellow_container",
+            "yellow_other"
+          ]
+        },
+        {
+          "key": "photo_103",
+          "input_file": "微信图片_20261225012155_103_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "summary_zh": "绿垫桌面摆放积木杯具并手持黄物",
+          "held": [
+            "yellow_container"
+          ]
+        },
+        {
+          "key": "photo_104",
+          "input_file": "微信图片_20261225012155_104_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黄色软泥特写，绿垫桌面有杯子和积木",
+          "held": [
+            "yellow_other"
+          ]
+        },
+        {
+          "key": "photo_106",
+          "input_file": "微信图片_20261225012155_106_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黄色橡皮泥，绿垫有杯子和托盘",
+          "held": [
+            "yellow_block"
+          ]
+        },
+        {
+          "key": "video0_f0",
+          "input_file": "vid_0_1b6b4cef_f0.jpg",
+          "media_type": "video_frame",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黄色物体与绿垫上黄镂空盘",
+          "held": [
+            "yellow_other"
+          ]
+        },
+        {
+          "key": "video0_f1",
+          "input_file": "vid_0_1b6b4cef_f1.jpg",
+          "media_type": "video_frame",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黄色物体，绿垫上有黄圆盘与双臂",
+          "held": [
+            "yellow_other"
+          ]
+        },
+        {
+          "key": "video0_f2",
+          "input_file": "vid_0_1b6b4cef_f2.jpg",
+          "media_type": "video_frame",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黄色物体特写，背景绿垫双臂",
+          "held": [
+            "yellow_other"
+          ]
+        },
+        {
+          "key": "video0_f3",
+          "input_file": "vid_0_1b6b4cef_f3.jpg",
+          "media_type": "video_frame",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黄色物体与绿垫上黄篮及机械臂",
+          "held": [
+            "yellow_other"
+          ]
+        },
+        {
+          "key": "video3_f2",
+          "input_file": "vid_3_e4c48b18_f2.jpg",
+          "media_type": "video_frame",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持荧光黄软块，背景有绿垫与杯盒",
+          "held": [
+            "yellow_block"
+          ]
+        }
+      ],
+      "members_keys": [
+        "photo_080",
+        "photo_081",
+        "photo_082",
+        "photo_083",
+        "photo_084",
+        "photo_085",
+        "photo_087",
+        "photo_089",
+        "photo_103",
+        "photo_104",
+        "photo_106",
+        "video0_f0",
+        "video0_f1",
+        "video0_f2",
+        "video0_f3",
+        "video3_f2"
+      ],
+      "representatives": [
+        {
+          "key": "photo_087",
+          "input_file": "微信图片_20261225012155_87_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 45,
+          "held_objects": [
+            "yellow_container",
+            "yellow_other"
+          ],
+          "n_objects": 2,
+          "quality_score": 0.7464,
+          "centroid_avg_cos_sim": 0.4367,
+          "sharpness": 4.6244
+        },
+        {
+          "key": "photo_104",
+          "input_file": "微信图片_20261225012155_104_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 68,
+          "held_objects": [
+            "yellow_other"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.7327,
+          "centroid_avg_cos_sim": 0.4691,
+          "sharpness": 3.7987
+        }
+      ],
+      "ranked_members": [
+        {
+          "key": "photo_087",
+          "input_file": "微信图片_20261225012155_87_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 45,
+          "held_objects": [
+            "yellow_container",
+            "yellow_other"
+          ],
+          "n_objects": 2,
+          "quality_score": 0.7464,
+          "centroid_avg_cos_sim": 0.4367,
+          "sharpness": 4.6244
+        },
+        {
+          "key": "photo_104",
+          "input_file": "微信图片_20261225012155_104_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 68,
+          "held_objects": [
+            "yellow_other"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.7327,
+          "centroid_avg_cos_sim": 0.4691,
+          "sharpness": 3.7987
+        },
+        {
+          "key": "video0_f0",
+          "input_file": "vid_0_1b6b4cef_f0.jpg",
+          "media_type": "video_frame",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 40,
+          "held_objects": [
+            "yellow_other"
+          ],
+          "n_objects": 2,
+          "quality_score": 0.6232,
+          "centroid_avg_cos_sim": 0.5828,
+          "sharpness": 0.6812
+        },
+        {
+          "key": "photo_080",
+          "input_file": "微信图片_20261225012155_80_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 50,
+          "held_objects": [
+            "yellow_other"
+          ],
+          "n_objects": 2,
+          "quality_score": 0.623,
+          "centroid_avg_cos_sim": 0.5828,
+          "sharpness": 0.6831
+        },
+        {
+          "key": "photo_083",
+          "input_file": "微信图片_20261225012155_83_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 45,
+          "held_objects": [
+            "yellow_other"
+          ],
+          "n_objects": 2,
+          "quality_score": 0.6008,
+          "centroid_avg_cos_sim": 0.5292,
+          "sharpness": 0.63
+        },
+        {
+          "key": "video0_f3",
+          "input_file": "vid_0_1b6b4cef_f3.jpg",
+          "media_type": "video_frame",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 55,
+          "held_objects": [
+            "yellow_other"
+          ],
+          "n_objects": 2,
+          "quality_score": 0.6001,
+          "centroid_avg_cos_sim": 0.5834,
+          "sharpness": 0.7708
+        },
+        {
+          "key": "video0_f2",
+          "input_file": "vid_0_1b6b4cef_f2.jpg",
+          "media_type": "video_frame",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 35,
+          "held_objects": [
+            "yellow_other"
+          ],
+          "n_objects": 3,
+          "quality_score": 0.5991,
+          "centroid_avg_cos_sim": 0.5194,
+          "sharpness": 0.447
+        },
+        {
+          "key": "photo_081",
+          "input_file": "微信图片_20261225012155_81_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 55,
+          "held_objects": [
+            "yellow_other"
+          ],
+          "n_objects": 2,
+          "quality_score": 0.597,
+          "centroid_avg_cos_sim": 0.5305,
+          "sharpness": 0.6892
+        },
+        {
+          "key": "photo_082",
+          "input_file": "微信图片_20261225012155_82_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 50,
+          "held_objects": [
+            "yellow_block"
+          ],
+          "n_objects": 1,
+          "quality_score": 0.5686,
+          "centroid_avg_cos_sim": 0.3988,
+          "sharpness": 0.8803
+        },
+        {
+          "key": "photo_106",
+          "input_file": "微信图片_20261225012155_106_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 55,
+          "held_objects": [
+            "yellow_block"
+          ],
+          "n_objects": 5,
+          "quality_score": 0.5606,
+          "centroid_avg_cos_sim": 0.3582,
+          "sharpness": 1.2592
+        },
+        {
+          "key": "video3_f2",
+          "input_file": "vid_3_e4c48b18_f2.jpg",
+          "media_type": "video_frame",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 50,
+          "held_objects": [
+            "yellow_block"
+          ],
+          "n_objects": 5,
+          "quality_score": 0.5575,
+          "centroid_avg_cos_sim": 0.3855,
+          "sharpness": 0.9513
+        },
+        {
+          "key": "video0_f1",
+          "input_file": "vid_0_1b6b4cef_f1.jpg",
+          "media_type": "video_frame",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 40,
+          "held_objects": [
+            "yellow_other"
+          ],
+          "n_objects": 2,
+          "quality_score": 0.5556,
+          "centroid_avg_cos_sim": 0.4956,
+          "sharpness": 0.4812
+        },
+        {
+          "key": "photo_084",
+          "input_file": "微信图片_20261225012155_84_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 35,
+          "held_objects": [
+            "yellow_block"
+          ],
+          "n_objects": 2,
+          "quality_score": 0.5369,
+          "centroid_avg_cos_sim": 0.4097,
+          "sharpness": 0.8845
+        },
+        {
+          "key": "photo_085",
+          "input_file": "微信图片_20261225012155_85_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 35,
+          "held_objects": [
+            "yellow_bar_tool"
+          ],
+          "n_objects": 2,
+          "quality_score": 0.4868,
+          "centroid_avg_cos_sim": 0.243,
+          "sharpness": 1.0011
+        },
+        {
+          "key": "photo_103",
+          "input_file": "微信图片_20261225012155_103_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 62,
+          "held_objects": [
+            "yellow_container"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.2946,
+          "centroid_avg_cos_sim": 0.1714,
+          "sharpness": 3.2224
+        },
+        {
+          "key": "photo_089",
+          "input_file": "微信图片_20261225012155_89_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 45,
+          "held_objects": [
+            "yellow_container",
+            "yellow_other"
+          ],
+          "n_objects": 2,
+          "quality_score": 0.2853,
+          "centroid_avg_cos_sim": 0.3173,
+          "sharpness": 1.4256
+        }
+      ]
+    },
+    {
+      "cluster_id": "C04",
+      "size": 11,
+      "dominant_scene_type": "handheld_closeup",
+      "effective_scene_type_corrections": [],
+      "dominant_view_type": "handheld_closeup",
+      "summary": {
+        "scene_types": {
+          "handheld_closeup": 11
+        },
+        "view_types": {
+          "handheld_closeup": 11
+        },
+        "held_objects": {
+          "blue_block": 8,
+          "black_screw": 3
+        },
+        "table_objects": {
+          "red_bracket": 10,
+          "black_bracket": 10,
+          "black_screw": 8,
+          "white_cup": 6,
+          "blue_container": 5,
+          "lightblue_cup": 5,
+          "orange_ring_mesh": 5,
+          "lightblue_bar_tool": 4
+        },
+        "top_keywords": {
+          "held_in_hand": 11,
+          "green_mat": 11,
+          "blue_block": 11,
+          "red_bracket": 8,
+          "handheld_closeup": 6,
+          "white_cup": 5,
+          "black_bolt": 3,
+          "plastic_cup": 3,
+          "light_blue_cup": 3,
+          "black_bracket": 3
+        }
+      },
+      "members": [
+        {
+          "key": "photo_094",
+          "input_file": "微信图片_20261225012155_94_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黑色长螺栓，绿垫上有多种小件",
+          "held": [
+            "black_screw"
+          ]
+        },
+        {
+          "key": "photo_095",
+          "input_file": "微信图片_20261225012155_95_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黑色长螺栓展示，背景绿垫桌面有积木与杯子",
+          "held": [
+            "black_screw"
+          ]
+        },
+        {
+          "key": "photo_097",
+          "input_file": "微信图片_20261225012155_97_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黑色长螺丝，背景绿垫上有积木塑料杯等",
+          "held": [
+            "black_screw"
+          ]
+        },
+        {
+          "key": "photo_111",
+          "input_file": "微信图片_20261225012155_111_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持蓝色四凸点积木，下方绿垫有杯与零件",
+          "held": [
+            "blue_block"
+          ]
+        },
+        {
+          "key": "photo_112",
+          "input_file": "微信图片_20261225012155_112_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持蓝色四孔积木零件展示",
+          "held": [
+            "blue_block"
+          ]
+        },
+        {
+          "key": "photo_113",
+          "input_file": "微信图片_20261225012155_113_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持蓝色积木特写背景见绿垫桌面",
+          "held": [
+            "blue_block"
+          ]
+        },
+        {
+          "key": "photo_114",
+          "input_file": "微信图片_20261225012155_114_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持蓝色四粒积木组件，下方为绿垫桌面",
+          "held": [
+            "blue_block"
+          ]
+        },
+        {
+          "key": "photo_115",
+          "input_file": "微信图片_20261225012155_115_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持蓝色四孔长条块俯拍绿垫桌面",
+          "held": [
+            "blue_block"
+          ]
+        },
+        {
+          "key": "photo_116",
+          "input_file": "微信图片_20261225012155_116_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持蓝色四孔积木特写",
+          "held": [
+            "blue_block"
+          ]
+        },
+        {
+          "key": "photo_117",
+          "input_file": "微信图片_20261225012155_117_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持蓝色积木俯拍绿垫桌面多物",
+          "held": [
+            "blue_block"
+          ]
+        },
+        {
+          "key": "photo_118",
+          "input_file": "微信图片_20261225012155_118_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持蓝色四凸点积木长条",
+          "held": [
+            "blue_block"
+          ]
+        }
+      ],
+      "members_keys": [
+        "photo_094",
+        "photo_095",
+        "photo_097",
+        "photo_111",
+        "photo_112",
+        "photo_113",
+        "photo_114",
+        "photo_115",
+        "photo_116",
+        "photo_117",
+        "photo_118"
+      ],
+      "representatives": [
+        {
+          "key": "photo_117",
+          "input_file": "微信图片_20261225012155_117_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 55,
+          "held_objects": [
+            "blue_block"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.8119,
+          "centroid_avg_cos_sim": 0.6633,
+          "sharpness": 3.1903
+        },
+        {
+          "key": "photo_095",
+          "input_file": "微信图片_20261225012155_95_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 35,
+          "held_objects": [
+            "black_screw"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.5431,
+          "centroid_avg_cos_sim": 0.4144,
+          "sharpness": 1.2049
+        }
+      ],
+      "ranked_members": [
+        {
+          "key": "photo_117",
+          "input_file": "微信图片_20261225012155_117_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 55,
+          "held_objects": [
+            "blue_block"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.8119,
+          "centroid_avg_cos_sim": 0.6633,
+          "sharpness": 3.1903
+        },
+        {
+          "key": "photo_116",
+          "input_file": "微信图片_20261225012155_116_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 50,
+          "held_objects": [
+            "blue_block"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.7404,
+          "centroid_avg_cos_sim": 0.6436,
+          "sharpness": 2.3842
+        },
+        {
+          "key": "photo_112",
+          "input_file": "微信图片_20261225012155_112_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 50,
+          "held_objects": [
+            "blue_block"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.7333,
+          "centroid_avg_cos_sim": 0.6476,
+          "sharpness": 2.269
+        },
+        {
+          "key": "photo_113",
+          "input_file": "微信图片_20261225012155_113_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 45,
+          "held_objects": [
+            "blue_block"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.7224,
+          "centroid_avg_cos_sim": 0.6636,
+          "sharpness": 2.0294
+        },
+        {
+          "key": "photo_115",
+          "input_file": "微信图片_20261225012155_115_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 50,
+          "held_objects": [
+            "blue_block"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.7116,
+          "centroid_avg_cos_sim": 0.6471,
+          "sharpness": 2.0244
+        },
+        {
+          "key": "photo_111",
+          "input_file": "微信图片_20261225012155_111_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 50,
+          "held_objects": [
+            "blue_block"
+          ],
+          "n_objects": 6,
+          "quality_score": 0.6965,
+          "centroid_avg_cos_sim": 0.6094,
+          "sharpness": 1.9453
+        },
+        {
+          "key": "photo_114",
+          "input_file": "微信图片_20261225012155_114_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 40,
+          "held_objects": [
+            "blue_block"
+          ],
+          "n_objects": 6,
+          "quality_score": 0.6914,
+          "centroid_avg_cos_sim": 0.638,
+          "sharpness": 1.7559
+        },
+        {
+          "key": "photo_118",
+          "input_file": "微信图片_20261225012155_118_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 40,
+          "held_objects": [
+            "blue_block"
+          ],
+          "n_objects": 6,
+          "quality_score": 0.6821,
+          "centroid_avg_cos_sim": 0.6394,
+          "sharpness": 1.6146
+        },
+        {
+          "key": "photo_095",
+          "input_file": "微信图片_20261225012155_95_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 35,
+          "held_objects": [
+            "black_screw"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.5431,
+          "centroid_avg_cos_sim": 0.4144,
+          "sharpness": 1.2049
+        },
+        {
+          "key": "photo_094",
+          "input_file": "微信图片_20261225012155_94_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 35,
+          "held_objects": [
+            "black_screw"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.5368,
+          "centroid_avg_cos_sim": 0.4221,
+          "sharpness": 1.0891
+        },
+        {
+          "key": "photo_097",
+          "input_file": "微信图片_20261225012155_97_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 35,
+          "held_objects": [
+            "black_screw"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.4908,
+          "centroid_avg_cos_sim": 0.4049,
+          "sharpness": 0.7534
+        }
+      ]
+    },
+    {
+      "cluster_id": "C05",
+      "size": 10,
+      "dominant_scene_type": "handheld_closeup",
+      "effective_scene_type_corrections": [],
+      "dominant_view_type": "handheld_closeup",
+      "summary": {
+        "scene_types": {
+          "handheld_closeup": 7,
+          "tabletop_layout": 3
+        },
+        "view_types": {
+          "handheld_closeup": 7,
+          "oblique": 2,
+          "top_down": 1
+        },
+        "held_objects": {
+          "lightblue_cup": 10,
+          "lightblue_bar_tool": 2
+        },
+        "table_objects": {
+          "black_bracket": 9,
+          "yellow_bag": 8,
+          "orange_ring_mesh": 7,
+          "blue_container": 6,
+          "red_other": 5,
+          "lightblue_block": 3,
+          "blue_cloth": 3,
+          "red_bracket": 2
+        },
+        "top_keywords": {
+          "green_mat": 10,
+          "held_in_hand": 10,
+          "light_blue_cup": 6,
+          "robot_arm": 5,
+          "handheld_closeup": 5,
+          "yellow_bag": 5,
+          "blue_cup": 4,
+          "blue_bin": 4,
+          "red_camera_mount": 4,
+          "yellow_clay": 3
+        }
+      },
+      "members": [
+        {
+          "key": "photo_125",
+          "input_file": "微信图片_20261225012155_125_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "summary_zh": "绿垫桌面散落杯子积木与零件",
+          "held": [
+            "lightblue_cup"
+          ]
+        },
+        {
+          "key": "photo_127",
+          "input_file": "微信图片_20261225012155_127_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持浅蓝塑料杯底特写，背景绿垫机械臂",
+          "held": [
+            "lightblue_cup"
+          ]
+        },
+        {
+          "key": "photo_128",
+          "input_file": "微信图片_20261225012155_128_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持浅蓝塑料杯特写及绿垫机械臂",
+          "held": [
+            "lightblue_cup"
+          ]
+        },
+        {
+          "key": "photo_130",
+          "input_file": "微信图片_20261225012155_130_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "summary_zh": "绿垫桌面手持蓝杯与若干3D打印件",
+          "held": [
+            "lightblue_cup"
+          ]
+        },
+        {
+          "key": "photo_131",
+          "input_file": "微信图片_20261225012155_131_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持浅蓝塑料杯展示于绿色实验垫上方",
+          "held": [
+            "lightblue_cup"
+          ]
+        },
+        {
+          "key": "photo_132",
+          "input_file": "微信图片_20261225012155_132_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "summary_zh": "绿垫桌面摆放多件杂物，手持蓝杯",
+          "held": [
+            "lightblue_cup"
+          ]
+        },
+        {
+          "key": "photo_133",
+          "input_file": "微信图片_20261225012155_133_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持浅蓝长条靠近桌面杯子与杂物",
+          "held": [
+            "lightblue_bar_tool"
+          ]
+        },
+        {
+          "key": "photo_134",
+          "input_file": "微信图片_20261225012155_134_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持浅蓝塑料杯内含同色挂钩零件",
+          "held": [
+            "lightblue_bar_tool",
+            "lightblue_cup"
+          ]
+        },
+        {
+          "key": "photo_136",
+          "input_file": "微信图片_20261225012155_136_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持浅蓝塑料杯内含蓝块",
+          "held": [
+            "lightblue_cup"
+          ]
+        },
+        {
+          "key": "video3_f1",
+          "input_file": "vid_3_e4c48b18_f1.jpg",
+          "media_type": "video_frame",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持浅蓝塑料杯特写旁有机械臂",
+          "held": [
+            "lightblue_cup"
+          ]
+        }
+      ],
+      "members_keys": [
+        "photo_125",
+        "photo_127",
+        "photo_128",
+        "photo_130",
+        "photo_131",
+        "photo_132",
+        "photo_133",
+        "photo_134",
+        "photo_136",
+        "video3_f1"
+      ],
+      "representatives": [
+        {
+          "key": "photo_131",
+          "input_file": "微信图片_20261225012155_131_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 50,
+          "held_objects": [
+            "lightblue_cup"
+          ],
+          "n_objects": 7,
+          "quality_score": 0.6894,
+          "centroid_avg_cos_sim": 0.6656,
+          "sharpness": 2.339
+        },
+        {
+          "key": "photo_134",
+          "input_file": "微信图片_20261225012155_134_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 55,
+          "held_objects": [
+            "lightblue_bar_tool",
+            "lightblue_cup"
+          ],
+          "n_objects": 7,
+          "quality_score": 0.5854,
+          "centroid_avg_cos_sim": 0.5319,
+          "sharpness": 1.3069
+        }
+      ],
+      "ranked_members": [
+        {
+          "key": "photo_131",
+          "input_file": "微信图片_20261225012155_131_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 50,
+          "held_objects": [
+            "lightblue_cup"
+          ],
+          "n_objects": 7,
+          "quality_score": 0.6894,
+          "centroid_avg_cos_sim": 0.6656,
+          "sharpness": 2.339
+        },
+        {
+          "key": "photo_128",
+          "input_file": "微信图片_20261225012155_128_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 50,
+          "held_objects": [
+            "lightblue_cup"
+          ],
+          "n_objects": 4,
+          "quality_score": 0.6666,
+          "centroid_avg_cos_sim": 0.6258,
+          "sharpness": 1.9786
+        },
+        {
+          "key": "video3_f1",
+          "input_file": "vid_3_e4c48b18_f1.jpg",
+          "media_type": "video_frame",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 50,
+          "held_objects": [
+            "lightblue_cup"
+          ],
+          "n_objects": 6,
+          "quality_score": 0.6666,
+          "centroid_avg_cos_sim": 0.6452,
+          "sharpness": 1.6647
+        },
+        {
+          "key": "photo_127",
+          "input_file": "微信图片_20261225012155_127_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 60,
+          "held_objects": [
+            "lightblue_cup"
+          ],
+          "n_objects": 4,
+          "quality_score": 0.6586,
+          "centroid_avg_cos_sim": 0.6064,
+          "sharpness": 2.0204
+        },
+        {
+          "key": "photo_136",
+          "input_file": "微信图片_20261225012155_136_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 75,
+          "held_objects": [
+            "lightblue_cup"
+          ],
+          "n_objects": 7,
+          "quality_score": 0.646,
+          "centroid_avg_cos_sim": 0.6563,
+          "sharpness": 1.2893
+        },
+        {
+          "key": "photo_134",
+          "input_file": "微信图片_20261225012155_134_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 55,
+          "held_objects": [
+            "lightblue_bar_tool",
+            "lightblue_cup"
+          ],
+          "n_objects": 7,
+          "quality_score": 0.5854,
+          "centroid_avg_cos_sim": 0.5319,
+          "sharpness": 1.3069
+        },
+        {
+          "key": "photo_133",
+          "input_file": "微信图片_20261225012155_133_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 75,
+          "held_objects": [
+            "lightblue_bar_tool"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.5222,
+          "centroid_avg_cos_sim": 0.2902,
+          "sharpness": 2.8364
+        },
+        {
+          "key": "photo_125",
+          "input_file": "微信图片_20261225012155_125_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 65,
+          "held_objects": [
+            "lightblue_cup"
+          ],
+          "n_objects": 7,
+          "quality_score": 0.4923,
+          "centroid_avg_cos_sim": 0.5317,
+          "sharpness": 5.1039
+        },
+        {
+          "key": "photo_132",
+          "input_file": "微信图片_20261225012155_132_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "pitch_deg": 80,
+          "held_objects": [
+            "lightblue_cup"
+          ],
+          "n_objects": 7,
+          "quality_score": 0.4813,
+          "centroid_avg_cos_sim": 0.5472,
+          "sharpness": 5.0347
+        },
+        {
+          "key": "photo_130",
+          "input_file": "微信图片_20261225012155_130_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "oblique",
+          "pitch_deg": 65,
+          "held_objects": [
+            "lightblue_cup"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.4317,
+          "centroid_avg_cos_sim": 0.5633,
+          "sharpness": 3.5609
+        }
+      ]
+    },
+    {
+      "cluster_id": "C06",
+      "size": 6,
+      "dominant_scene_type": "handheld_closeup",
+      "effective_scene_type_corrections": [],
+      "dominant_view_type": "handheld_closeup",
+      "summary": {
+        "scene_types": {
+          "handheld_closeup": 5,
+          "tabletop_layout": 1
+        },
+        "view_types": {
+          "handheld_closeup": 4,
+          "top_down": 1,
+          "oblique": 1
+        },
+        "held_objects": {
+          "red_bracket": 4,
+          "red_other": 2
+        },
+        "table_objects": {
+          "black_bracket": 6,
+          "blue_block": 6,
+          "yellow_bag": 6,
+          "white_cup": 5,
+          "orange_ring_mesh": 5,
+          "blue_container": 3,
+          "blue_cloth": 2,
+          "red_ring_mesh": 1
+        },
+        "top_keywords": {
+          "held_in_hand": 6,
+          "green_mat": 6,
+          "blue_block": 6,
+          "red_3d_print": 5,
+          "white_cup": 5,
+          "foam_net": 4,
+          "robot_arm": 3,
+          "black_bracket": 3,
+          "red_camera_mount": 1,
+          "3d_print": 1
+        }
+      },
+      "members": [
+        {
+          "key": "photo_144",
+          "input_file": "微信图片_20261225012155_144_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "绿垫桌面手持红色3D打印件特写",
+          "held": [
+            "red_bracket"
+          ]
+        },
+        {
+          "key": "photo_145",
+          "input_file": "微信图片_20261225012155_145_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持红色3D打印支架，绿色桌面有杂物",
+          "held": [
+            "red_bracket"
+          ]
+        },
+        {
+          "key": "photo_147",
+          "input_file": "微信图片_20261225012155_147_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "effective_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "summary_zh": "绿垫上摆放支架杯具积木并手持红件",
+          "held": [
+            "red_bracket"
+          ]
+        },
+        {
+          "key": "photo_148",
+          "input_file": "微信图片_20261225012155_148_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持红色弧形打印件于绿垫上方",
+          "held": [
+            "red_other"
+          ]
+        },
+        {
+          "key": "photo_149",
+          "input_file": "微信图片_20261225012155_149_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持红色3D打印件，绿色实验垫背景",
+          "held": [
+            "red_other"
+          ]
+        },
+        {
+          "key": "photo_150",
+          "input_file": "微信图片_20261225012155_150_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "oblique",
+          "summary_zh": "绿垫桌面手持红色3D打印件",
+          "held": [
+            "red_bracket"
+          ]
+        }
+      ],
+      "members_keys": [
+        "photo_144",
+        "photo_145",
+        "photo_147",
+        "photo_148",
+        "photo_149",
+        "photo_150"
+      ],
+      "representatives": [
+        {
+          "key": "photo_144",
+          "input_file": "微信图片_20261225012155_144_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 60,
+          "held_objects": [
+            "red_bracket"
+          ],
+          "n_objects": 7,
+          "quality_score": 0.6898,
+          "centroid_avg_cos_sim": 0.669,
+          "sharpness": 2.6156
+        },
+        {
+          "key": "photo_148",
+          "input_file": "微信图片_20261225012155_148_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 60,
+          "held_objects": [
+            "red_other"
+          ],
+          "n_objects": 7,
+          "quality_score": 0.6148,
+          "centroid_avg_cos_sim": 0.4362,
+          "sharpness": 2.9707
+        }
+      ],
+      "ranked_members": [
+        {
+          "key": "photo_144",
+          "input_file": "微信图片_20261225012155_144_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 60,
+          "held_objects": [
+            "red_bracket"
+          ],
+          "n_objects": 7,
+          "quality_score": 0.6898,
+          "centroid_avg_cos_sim": 0.669,
+          "sharpness": 2.6156
+        },
+        {
+          "key": "photo_148",
+          "input_file": "微信图片_20261225012155_148_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 60,
+          "held_objects": [
+            "red_other"
+          ],
+          "n_objects": 7,
+          "quality_score": 0.6148,
+          "centroid_avg_cos_sim": 0.4362,
+          "sharpness": 2.9707
+        },
+        {
+          "key": "photo_145",
+          "input_file": "微信图片_20261225012155_145_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 60,
+          "held_objects": [
+            "red_bracket"
+          ],
+          "n_objects": 7,
+          "quality_score": 0.6071,
+          "centroid_avg_cos_sim": 0.6248,
+          "sharpness": 1.4311
+        },
+        {
+          "key": "photo_149",
+          "input_file": "微信图片_20261225012155_149_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 60,
+          "held_objects": [
+            "red_other"
+          ],
+          "n_objects": 7,
+          "quality_score": 0.5844,
+          "centroid_avg_cos_sim": 0.4752,
+          "sharpness": 2.2738
+        },
+        {
+          "key": "photo_150",
+          "input_file": "微信图片_20261225012155_150_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "oblique",
+          "pitch_deg": 60,
+          "held_objects": [
+            "red_bracket"
+          ],
+          "n_objects": 7,
+          "quality_score": 0.5462,
+          "centroid_avg_cos_sim": 0.638,
+          "sharpness": 2.576
+        },
+        {
+          "key": "photo_147",
+          "input_file": "微信图片_20261225012155_147_2.jpg",
+          "media_type": "photo",
+          "scene_type": "tabletop_layout",
+          "vlm_scene_type": "tabletop_layout",
+          "view_type": "top_down",
+          "pitch_deg": 80,
+          "held_objects": [
+            "red_bracket"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.4905,
+          "centroid_avg_cos_sim": 0.5485,
+          "sharpness": 4.0063
+        }
+      ]
+    },
+    {
+      "cluster_id": "C07",
+      "size": 5,
+      "dominant_scene_type": "handheld_closeup",
+      "effective_scene_type_corrections": [],
+      "dominant_view_type": "handheld_closeup",
+      "summary": {
+        "scene_types": {
+          "handheld_closeup": 5
+        },
+        "view_types": {
+          "handheld_closeup": 5
+        },
+        "held_objects": {
+          "black_bracket": 4,
+          "black_other": 1
+        },
+        "table_objects": {
+          "yellow_bag": 5,
+          "lightblue_cup": 4,
+          "blue_container": 4,
+          "yellow_container": 4,
+          "red_other": 3,
+          "grey_cloth": 2,
+          "red_ring_mesh": 1,
+          "red_bracket": 1
+        },
+        "top_keywords": {
+          "held_in_hand": 5,
+          "green_mat": 5,
+          "robot_arm": 5,
+          "black_3d_print": 4,
+          "red_camera_mount": 4,
+          "yellow_bag": 2,
+          "blue_bin": 2,
+          "yellow_basket": 2,
+          "blue_cup": 1,
+          "red_foam_sleeve": 1
+        }
+      },
+      "members": [
+        {
+          "key": "photo_139",
+          "input_file": "微信图片_20261225012155_139_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黑色弧形支架特写",
+          "held": [
+            "black_bracket"
+          ]
+        },
+        {
+          "key": "photo_140",
+          "input_file": "微信图片_20261225012155_140_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黑色塑料卡扣零件特写",
+          "held": [
+            "black_bracket"
+          ]
+        },
+        {
+          "key": "photo_141",
+          "input_file": "微信图片_20261225012155_141_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黑色支架特写，旁有机械臂",
+          "held": [
+            "black_bracket"
+          ]
+        },
+        {
+          "key": "photo_142",
+          "input_file": "微信图片_20261225012155_142_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "绿垫上手持黑色打印件，旁有红件粘土",
+          "held": [
+            "black_bracket"
+          ]
+        },
+        {
+          "key": "photo_143",
+          "input_file": "微信图片_20261225012155_143_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黑色3D打印件，旁有机械臂",
+          "held": [
+            "black_other"
+          ]
+        }
+      ],
+      "members_keys": [
+        "photo_139",
+        "photo_140",
+        "photo_141",
+        "photo_142",
+        "photo_143"
+      ],
+      "representatives": [
+        {
+          "key": "photo_139",
+          "input_file": "微信图片_20261225012155_139_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 55,
+          "held_objects": [
+            "black_bracket"
+          ],
+          "n_objects": 6,
+          "quality_score": 0.7252,
+          "centroid_avg_cos_sim": 0.7185,
+          "sharpness": 2.4832
+        },
+        {
+          "key": "photo_143",
+          "input_file": "微信图片_20261225012155_143_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 60,
+          "held_objects": [
+            "black_other"
+          ],
+          "n_objects": 6,
+          "quality_score": 0.6815,
+          "centroid_avg_cos_sim": 0.3851,
+          "sharpness": 4.8813
+        }
+      ],
+      "ranked_members": [
+        {
+          "key": "photo_139",
+          "input_file": "微信图片_20261225012155_139_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 55,
+          "held_objects": [
+            "black_bracket"
+          ],
+          "n_objects": 6,
+          "quality_score": 0.7252,
+          "centroid_avg_cos_sim": 0.7185,
+          "sharpness": 2.4832
+        },
+        {
+          "key": "photo_140",
+          "input_file": "微信图片_20261225012155_140_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 50,
+          "held_objects": [
+            "black_bracket"
+          ],
+          "n_objects": 7,
+          "quality_score": 0.7015,
+          "centroid_avg_cos_sim": 0.711,
+          "sharpness": 1.7957
+        },
+        {
+          "key": "photo_142",
+          "input_file": "微信图片_20261225012155_142_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 65,
+          "held_objects": [
+            "black_bracket"
+          ],
+          "n_objects": 7,
+          "quality_score": 0.6969,
+          "centroid_avg_cos_sim": 0.6937,
+          "sharpness": 1.5853
+        },
+        {
+          "key": "photo_141",
+          "input_file": "微信图片_20261225012155_141_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 65,
+          "held_objects": [
+            "black_bracket"
+          ],
+          "n_objects": 5,
+          "quality_score": 0.6857,
+          "centroid_avg_cos_sim": 0.7302,
+          "sharpness": 1.1211
+        },
+        {
+          "key": "photo_143",
+          "input_file": "微信图片_20261225012155_143_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 60,
+          "held_objects": [
+            "black_other"
+          ],
+          "n_objects": 6,
+          "quality_score": 0.6815,
+          "centroid_avg_cos_sim": 0.3851,
+          "sharpness": 4.8813
+        }
+      ]
+    },
+    {
+      "cluster_id": "C08",
+      "size": 4,
+      "dominant_scene_type": "handheld_closeup",
+      "effective_scene_type_corrections": [],
+      "dominant_view_type": "handheld_closeup",
+      "summary": {
+        "scene_types": {
+          "handheld_closeup": 4
+        },
+        "view_types": {
+          "handheld_closeup": 4
+        },
+        "held_objects": {
+          "blue_container": 4,
+          "blue_cloth": 3
+        },
+        "table_objects": {
+          "yellow_bag": 3,
+          "grey_cloth": 2,
+          "clear_bag": 1
+        },
+        "top_keywords": {
+          "held_in_hand": 4,
+          "green_mat": 4,
+          "handheld_closeup": 3,
+          "blue_cloth": 3,
+          "blue_bin": 2,
+          "yellow_bag": 2,
+          "plastic_container": 1,
+          "lab_wall": 1,
+          "robot_arm": 1,
+          "blue_parts_bin": 1
+        }
+      },
+      "members": [
+        {
+          "key": "photo_120",
+          "input_file": "微信图片_20261225012155_120_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持蓝色塑料收纳盒特写",
+          "held": [
+            "blue_container"
+          ]
+        },
+        {
+          "key": "photo_121",
+          "input_file": "微信图片_20261225012155_121_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持蓝色塑料零件盒特写",
+          "held": [
+            "blue_cloth",
+            "blue_container"
+          ]
+        },
+        {
+          "key": "photo_122",
+          "input_file": "微信图片_20261225012155_122_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持蓝色零件盒与抹布特写",
+          "held": [
+            "blue_cloth",
+            "blue_container"
+          ]
+        },
+        {
+          "key": "photo_123",
+          "input_file": "微信图片_20261225012155_123_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持蓝色塑料盒与蓝色抹布特写",
+          "held": [
+            "blue_cloth",
+            "blue_container"
+          ]
+        }
+      ],
+      "members_keys": [
+        "photo_120",
+        "photo_121",
+        "photo_122",
+        "photo_123"
+      ],
+      "representatives": [
+        {
+          "key": "photo_123",
+          "input_file": "微信图片_20261225012155_123_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 20,
+          "held_objects": [
+            "blue_cloth",
+            "blue_container"
+          ],
+          "n_objects": 4,
+          "quality_score": 0.8685,
+          "centroid_avg_cos_sim": 0.8406,
+          "sharpness": 1.6981
+        }
+      ],
+      "ranked_members": [
+        {
+          "key": "photo_123",
+          "input_file": "微信图片_20261225012155_123_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 20,
+          "held_objects": [
+            "blue_cloth",
+            "blue_container"
+          ],
+          "n_objects": 4,
+          "quality_score": 0.8685,
+          "centroid_avg_cos_sim": 0.8406,
+          "sharpness": 1.6981
+        },
+        {
+          "key": "photo_121",
+          "input_file": "微信图片_20261225012155_121_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 25,
+          "held_objects": [
+            "blue_cloth",
+            "blue_container"
+          ],
+          "n_objects": 5,
+          "quality_score": 0.8008,
+          "centroid_avg_cos_sim": 0.867,
+          "sharpness": 1.4238
+        },
+        {
+          "key": "photo_122",
+          "input_file": "微信图片_20261225012155_122_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 0,
+          "held_objects": [
+            "blue_cloth",
+            "blue_container"
+          ],
+          "n_objects": 3,
+          "quality_score": 0.7664,
+          "centroid_avg_cos_sim": 0.8545,
+          "sharpness": 1.4001
+        },
+        {
+          "key": "photo_120",
+          "input_file": "微信图片_20261225012155_120_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 15,
+          "held_objects": [
+            "blue_container"
+          ],
+          "n_objects": 1,
+          "quality_score": 0.6317,
+          "centroid_avg_cos_sim": 0.7131,
+          "sharpness": 1.0639
+        }
+      ]
+    },
+    {
+      "cluster_id": "C09",
+      "size": 2,
+      "dominant_scene_type": "handheld_closeup",
+      "effective_scene_type_corrections": [],
+      "dominant_view_type": "handheld_closeup",
+      "summary": {
+        "scene_types": {
+          "handheld_closeup": 2
+        },
+        "view_types": {
+          "handheld_closeup": 2
+        },
+        "held_objects": {
+          "white_other": 1,
+          "white_disc": 1
+        },
+        "table_objects": {
+          "lightblue_cup": 2,
+          "blue_block": 2,
+          "lightblue_bar_tool": 2,
+          "yellow_disc": 1,
+          "red_other": 1,
+          "blue_cloth": 1,
+          "black_bracket": 1,
+          "blue_container": 1
+        },
+        "top_keywords": {
+          "held_in_hand": 2,
+          "green_mat": 2,
+          "blue_block": 2,
+          "red_3d_print": 2,
+          "white_3d_print": 1,
+          "light_blue_cup": 1,
+          "tabletop_objects": 1,
+          "white_square_plate": 1,
+          "blue_bin": 1,
+          "yellow_clay": 1
+        }
+      },
+      "members": [
+        {
+          "key": "photo_101",
+          "input_file": "微信图片_20261225012155_101_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持白色3D打印件，背景绿垫摆有杂物",
+          "held": [
+            "white_other"
+          ]
+        },
+        {
+          "key": "photo_102",
+          "input_file": "微信图片_20261225012155_102_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持白色方板，背景绿垫上有实验杂物",
+          "held": [
+            "white_disc"
+          ]
+        }
+      ],
+      "members_keys": [
+        "photo_101",
+        "photo_102"
+      ],
+      "representatives": [
+        {
+          "key": "photo_102",
+          "input_file": "微信图片_20261225012155_102_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 60,
+          "held_objects": [
+            "white_disc"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.7177,
+          "centroid_avg_cos_sim": 0.5957,
+          "sharpness": 5.1032
+        }
+      ],
+      "ranked_members": [
+        {
+          "key": "photo_102",
+          "input_file": "微信图片_20261225012155_102_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 60,
+          "held_objects": [
+            "white_disc"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.7177,
+          "centroid_avg_cos_sim": 0.5957,
+          "sharpness": 5.1032
+        },
+        {
+          "key": "photo_101",
+          "input_file": "微信图片_20261225012155_101_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 60,
+          "held_objects": [
+            "white_other"
+          ],
+          "n_objects": 8,
+          "quality_score": 0.6254,
+          "centroid_avg_cos_sim": 0.5957,
+          "sharpness": 1.3455
+        }
+      ]
+    },
+    {
+      "cluster_id": "C10",
+      "size": 2,
+      "dominant_scene_type": "handheld_closeup",
+      "effective_scene_type_corrections": [],
+      "dominant_view_type": "handheld_closeup",
+      "summary": {
+        "scene_types": {
+          "handheld_closeup": 2
+        },
+        "view_types": {
+          "handheld_closeup": 2
+        },
+        "held_objects": {
+          "yellow_disc": 2
+        },
+        "table_objects": {
+          "red_bracket": 2,
+          "black_other": 1,
+          "blue_cloth": 1,
+          "yellow_bag": 1,
+          "grey_cloth": 1,
+          "lightblue_cup": 1,
+          "blue_block": 1,
+          "black_bracket": 1
+        },
+        "top_keywords": {
+          "held_in_hand": 2,
+          "green_mat": 2,
+          "red_part": 2,
+          "yellow_clay": 1,
+          "robot_arm": 1,
+          "red_camera_mount": 1,
+          "blue_box": 1,
+          "handheld_closeup": 1,
+          "yellow_disc": 1,
+          "light_blue_cup": 1
+        }
+      },
+      "members": [
+        {
+          "key": "photo_107",
+          "input_file": "微信图片_20261225012155_107_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黄色圆饼状粘土，绿垫背景有零件",
+          "held": [
+            "yellow_disc"
+          ]
+        },
+        {
+          "key": "photo_109",
+          "input_file": "微信图片_20261225012155_109_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持黄色圆块，桌面有杯子积木",
+          "held": [
+            "yellow_disc"
+          ]
+        }
+      ],
+      "members_keys": [
+        "photo_107",
+        "photo_109"
+      ],
+      "representatives": [
+        {
+          "key": "photo_107",
+          "input_file": "微信图片_20261225012155_107_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 50,
+          "held_objects": [
+            "yellow_disc"
+          ],
+          "n_objects": 6,
+          "quality_score": 0.8801,
+          "centroid_avg_cos_sim": 0.9078,
+          "sharpness": 1.1989
+        }
+      ],
+      "ranked_members": [
+        {
+          "key": "photo_107",
+          "input_file": "微信图片_20261225012155_107_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 50,
+          "held_objects": [
+            "yellow_disc"
+          ],
+          "n_objects": 6,
+          "quality_score": 0.8801,
+          "centroid_avg_cos_sim": 0.9078,
+          "sharpness": 1.1989
+        },
+        {
+          "key": "photo_109",
+          "input_file": "微信图片_20261225012155_109_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 50,
+          "held_objects": [
+            "yellow_disc"
+          ],
+          "n_objects": 6,
+          "quality_score": 0.7623,
+          "centroid_avg_cos_sim": 0.9078,
+          "sharpness": 1.0633
+        }
+      ]
+    },
+    {
+      "cluster_id": "C11",
+      "size": 2,
+      "dominant_scene_type": "handheld_closeup",
+      "effective_scene_type_corrections": [],
+      "dominant_view_type": "handheld_closeup",
+      "summary": {
+        "scene_types": {
+          "handheld_closeup": 2
+        },
+        "view_types": {
+          "handheld_closeup": 2
+        },
+        "held_objects": {
+          "red_ring_mesh": 2
+        },
+        "table_objects": {
+          "black_bracket": 2,
+          "yellow_bag": 2,
+          "red_block": 1,
+          "blue_container": 1,
+          "grey_cloth": 1,
+          "red_bar_tool": 1,
+          "blue_cloth": 1
+        },
+        "top_keywords": {
+          "red_foam_net": 2,
+          "held_in_hand": 2,
+          "green_mat": 2,
+          "yellow_clay_bag": 2,
+          "handheld_closeup": 1,
+          "blue_bin": 1,
+          "black_mount": 1,
+          "red_block": 1,
+          "black_3d_print": 1,
+          "red_3d_print": 1
+        }
+      },
+      "members": [
+        {
+          "key": "photo_137",
+          "input_file": "微信图片_20261225012155_137_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "绿垫上方手持红色泡沫网套特写",
+          "held": [
+            "red_ring_mesh"
+          ]
+        },
+        {
+          "key": "photo_138",
+          "input_file": "微信图片_20261225012155_138_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "绿垫上手持红色泡沫网套特写",
+          "held": [
+            "red_ring_mesh"
+          ]
+        }
+      ],
+      "members_keys": [
+        "photo_137",
+        "photo_138"
+      ],
+      "representatives": [
+        {
+          "key": "photo_138",
+          "input_file": "微信图片_20261225012155_138_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 75,
+          "held_objects": [
+            "red_ring_mesh"
+          ],
+          "n_objects": 5,
+          "quality_score": 0.8814,
+          "centroid_avg_cos_sim": 0.9124,
+          "sharpness": 3.1406
+        }
+      ],
+      "ranked_members": [
+        {
+          "key": "photo_138",
+          "input_file": "微信图片_20261225012155_138_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 75,
+          "held_objects": [
+            "red_ring_mesh"
+          ],
+          "n_objects": 5,
+          "quality_score": 0.8814,
+          "centroid_avg_cos_sim": 0.9124,
+          "sharpness": 3.1406
+        },
+        {
+          "key": "photo_137",
+          "input_file": "微信图片_20261225012155_137_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 70,
+          "held_objects": [
+            "red_ring_mesh"
+          ],
+          "n_objects": 6,
+          "quality_score": 0.7716,
+          "centroid_avg_cos_sim": 0.9124,
+          "sharpness": 2.1212
+        }
+      ]
+    },
+    {
+      "cluster_id": "C12",
+      "size": 2,
+      "dominant_scene_type": "arm_closeup",
+      "effective_scene_type_corrections": [],
+      "dominant_view_type": "arm_closeup",
+      "summary": {
+        "scene_types": {
+          "arm_closeup": 2
+        },
+        "view_types": {
+          "arm_closeup": 2
+        },
+        "held_objects": {},
+        "table_objects": {
+          "white_container": 2,
+          "yellow_other": 1,
+          "blue_other": 1,
+          "yellow_container": 1
+        },
+        "top_keywords": {
+          "robot_arm": 2,
+          "green_mat": 2,
+          "arm_closeup": 2,
+          "piper_arm": 1,
+          "white_sensor": 1,
+          "wood_desk": 1,
+          "oblique": 1,
+          "red_camera_mount": 1,
+          "gripper": 1,
+          "depth_camera": 1
+        }
+      },
+      "members": [
+        {
+          "key": "video2_f2",
+          "input_file": "vid_2_3054efae_f2.jpg",
+          "media_type": "video_frame",
+          "scene_type": "arm_closeup",
+          "effective_scene_type": "arm_closeup",
+          "view_type": "arm_closeup",
+          "summary_zh": "斜拍绿色垫子上的PiPER机械臂",
+          "held": []
+        },
+        {
+          "key": "video2_f3",
+          "input_file": "vid_2_3054efae_f3.jpg",
+          "media_type": "video_frame",
+          "scene_type": "arm_closeup",
+          "effective_scene_type": "arm_closeup",
+          "view_type": "arm_closeup",
+          "summary_zh": "机械臂夹爪特写与绿垫黄色篮",
+          "held": []
+        }
+      ],
+      "members_keys": [
+        "video2_f2",
+        "video2_f3"
+      ],
+      "representatives": [
+        {
+          "key": "video2_f2",
+          "input_file": "vid_2_3054efae_f2.jpg",
+          "media_type": "video_frame",
+          "scene_type": "arm_closeup",
+          "vlm_scene_type": "arm_closeup",
+          "view_type": "arm_closeup",
+          "pitch_deg": 25,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 3,
+          "quality_score": 0.7375,
+          "centroid_avg_cos_sim": 0.9055,
+          "sharpness": 1.7554
+        }
+      ],
+      "ranked_members": [
+        {
+          "key": "video2_f2",
+          "input_file": "vid_2_3054efae_f2.jpg",
+          "media_type": "video_frame",
+          "scene_type": "arm_closeup",
+          "vlm_scene_type": "arm_closeup",
+          "view_type": "arm_closeup",
+          "pitch_deg": 25,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 3,
+          "quality_score": 0.7375,
+          "centroid_avg_cos_sim": 0.9055,
+          "sharpness": 1.7554
+        },
+        {
+          "key": "video2_f3",
+          "input_file": "vid_2_3054efae_f3.jpg",
+          "media_type": "video_frame",
+          "scene_type": "arm_closeup",
+          "vlm_scene_type": "arm_closeup",
+          "view_type": "arm_closeup",
+          "pitch_deg": 75,
+          "held_objects": [
+            "none"
+          ],
+          "n_objects": 2,
+          "quality_score": 0.6275,
+          "centroid_avg_cos_sim": 0.9055,
+          "sharpness": 1.6203
+        }
+      ]
+    },
+    {
+      "cluster_id": "C13",
+      "size": 1,
+      "dominant_scene_type": "handheld_closeup",
+      "effective_scene_type_corrections": [],
+      "dominant_view_type": "handheld_closeup",
+      "summary": {
+        "scene_types": {
+          "handheld_closeup": 1
+        },
+        "view_types": {
+          "handheld_closeup": 1
+        },
+        "held_objects": {
+          "white_cup": 1
+        },
+        "table_objects": {
+          "orange_ring_mesh": 1,
+          "black_bracket": 1
+        },
+        "top_keywords": {
+          "white_cup": 1,
+          "held_in_hand": 1,
+          "green_mat": 1,
+          "robot_arm": 1,
+          "red_camera_mount": 1,
+          "orange_part": 1,
+          "black_part": 1
+        }
+      },
+      "members": [
+        {
+          "key": "photo_129",
+          "input_file": "微信图片_20261225012155_129_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "effective_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "summary_zh": "手持白色塑料杯靠近绿色桌面机械臂",
+          "held": [
+            "white_cup"
+          ]
+        }
+      ],
+      "members_keys": [
+        "photo_129"
+      ],
+      "representatives": [
+        {
+          "key": "photo_129",
+          "input_file": "微信图片_20261225012155_129_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 50,
+          "held_objects": [
+            "white_cup"
+          ],
+          "n_objects": 3,
+          "quality_score": 0.8654,
+          "centroid_avg_cos_sim": 1.0,
+          "sharpness": 2.0594
+        }
+      ],
+      "ranked_members": [
+        {
+          "key": "photo_129",
+          "input_file": "微信图片_20261225012155_129_2.jpg",
+          "media_type": "photo",
+          "scene_type": "handheld_closeup",
+          "vlm_scene_type": "handheld_closeup",
+          "view_type": "handheld_closeup",
+          "pitch_deg": 50,
+          "held_objects": [
+            "white_cup"
+          ],
+          "n_objects": 3,
+          "quality_score": 0.8654,
+          "centroid_avg_cos_sim": 1.0,
+          "sharpness": 2.0594
+        }
+      ]
+    }
+  ]
+}

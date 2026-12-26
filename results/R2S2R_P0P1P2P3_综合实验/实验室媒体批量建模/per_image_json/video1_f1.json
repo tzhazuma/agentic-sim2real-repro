@@ -1,0 +1,127 @@
+{
+  "index": 90,
+  "key": "video1_f1",
+  "media_type": "video_frame",
+  "input_file": "vid_1_252706c0_f1.jpg",
+  "image_size": [
+    1920,
+    1080
+  ],
+  "photo_number": null,
+  "video": "252706c0b974133024b40fcbf3c265d6.mp4",
+  "video_idx": 1,
+  "frame_idx": 1,
+  "t_s": 22.78,
+  "video_duration_s": 67.0,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 19.62,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 19.92,
+      "model_latency_s": 19.62,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "lab_panorama",
+    "view_angle": {
+      "type": "panorama",
+      "pitch_deg": 25
+    },
+    "table_surface": "mixed",
+    "scene_summary_zh": "实验室双臂工位全景含绿垫与木桌",
+    "keywords": [
+      "lab_panorama",
+      "robot_arm",
+      "green_mat",
+      "wood_desk",
+      "red_camera_mount",
+      "yellow_3d_print",
+      "red_bracket",
+      "teleop_station"
+    ],
+    "arms_visible": {
+      "count": 4,
+      "mount_red": true
+    },
+    "objects": [
+      {
+        "id": "red_bracket",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "red",
+        "shape_zh": "红色支架配件",
+        "bbox_1000": [
+          0,
+          738,
+          70,
+          835
+        ],
+        "size_est_cm": [
+          8,
+          8,
+          6
+        ],
+        "pos_xy_cm": [
+          -45,
+          -40
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "yellow_print_top",
+        "role": "target",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色3D打印块",
+        "bbox_1000": [
+          153,
+          405,
+          206,
+          445
+        ],
+        "size_est_cm": [
+          8,
+          6,
+          4
+        ],
+        "pos_xy_cm": [
+          -10,
+          15
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "yellow_print_front",
+        "role": "target",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色镂空打印件",
+        "bbox_1000": [
+          112,
+          483,
+          180,
+          535
+        ],
+        "size_est_cm": [
+          10,
+          8,
+          4
+        ],
+        "pos_xy_cm": [
+          -25,
+          -5
+        ],
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "双臂抓取并操作黄色件"
+  },
+  "cluster_id": "C02",
+  "is_scene_representative": false
+}

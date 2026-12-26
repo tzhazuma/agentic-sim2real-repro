@@ -1,0 +1,20 @@
+[ppo] iter  0 (0 steps) EVAL train 1.000 hard 1.000 stress 0.967 t=8.2s
+[ppo] iter  1/30 steps   2048 roll_succ 0.000 last50_succ nan ret50 nan pi 0.070 v 0.611 kl 0.1444 roll 5.4s upd 0.57s mem 21MB
+[ppo] iter  5/30 steps  10240 roll_succ 0.000 last50_succ 0.000 ret50 -15.15 pi 0.014 v 0.363 kl 0.0351 roll 3.9s upd 0.14s mem 21MB
+[ppo] iter  5 (10240 steps) EVAL train 1.000 hard 1.000 stress 0.997 t=37.3s
+[ppo] iter 10/30 steps  20480 roll_succ 0.000 last50_succ 0.000 ret50 -14.75 pi 0.005 v 0.276 kl 0.0224 roll 3.5s upd 0.08s mem 21MB
+[ppo] iter 10 (20480 steps) EVAL train 1.000 hard 0.987 stress 0.967 t=62.1s
+[ppo] iter 15/30 steps  30720 roll_succ 0.000 last50_succ 0.000 ret50 -15.42 pi 0.004 v 0.181 kl 0.0262 roll 3.5s upd 0.14s mem 21MB
+[ppo] iter 15 (30720 steps) EVAL train 1.000 hard 0.990 stress 0.960 t=88.9s
+[ppo] iter 20/30 steps  40960 roll_succ 0.000 last50_succ 0.000 ret50 -14.65 pi -0.001 v 0.133 kl 0.0195 roll 3.4s upd 0.13s mem 21MB
+[ppo] iter 20 (40960 steps) EVAL train 0.970 hard 0.980 stress 0.930 t=115.0s
+[ppo] iter 25/30 steps  51200 roll_succ 0.000 last50_succ 0.000 ret50 -14.73 pi -0.000 v 0.105 kl 0.0124 roll 4.5s upd 0.14s mem 21MB
+[ppo] iter 25 (51200 steps) EVAL train 0.970 hard 0.973 stress 0.960 t=143.2s
+[ppo] iter 30/30 steps  61440 roll_succ 0.000 last50_succ 0.000 ret50 -14.61 pi -0.003 v 0.095 kl 0.0072 roll 3.3s upd 0.13s mem 21MB
+[ppo] iter 30 (61440 steps) EVAL train 0.970 hard 0.980 stress 0.943 t=170.1s
+[ppo] done wall 170.1s peak_mem 21MB final train 0.970 hard 0.980
+Exception ignored while calling deallocator <function Pool.__del__ at 0x74759b731bc0>:
+Traceback (most recent call last):
+  File "/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/multiprocessing/pool.py", line 271, in __del__
+  File "/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/multiprocessing/queues.py", line 391, in put
+AttributeError: 'NoneType' object has no attribute 'dumps'

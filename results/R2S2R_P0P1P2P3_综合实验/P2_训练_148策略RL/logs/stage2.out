@@ -1,0 +1,19 @@
+Sat Dec 26 02:28:47 PM CST 2026
+=== bc rerun (with stress eval) ===
+bc exit 0
+eval exit 0
+Sat Dec 26 02:30:11 PM CST 2026
+=== gentle BC+PPO (background) ===
+=== evolve hard ===
+evolve hard exit 1
+Sat Dec 26 02:31:45 PM CST 2026
+=== evolve stress ===
+Terminated
+evolve stress exit 143
+Sat Dec 26 02:32:52 PM CST 2026
+gentle exit 0
+=== summary + plots ===
+summary exit 0
+plot exit 0
+Sat Dec 26 02:33:16 PM CST 2026
+STAGE2_DONE

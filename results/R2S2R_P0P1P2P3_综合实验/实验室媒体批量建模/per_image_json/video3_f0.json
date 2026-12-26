@@ -1,0 +1,242 @@
+{
+  "index": 97,
+  "key": "video3_f0",
+  "media_type": "video_frame",
+  "input_file": "vid_3_e4c48b18_f0.jpg",
+  "image_size": [
+    1920,
+    1080
+  ],
+  "photo_number": null,
+  "video": "e4c48b1801dd71c1ffc8b921c7257025.mp4",
+  "video_idx": 3,
+  "frame_idx": 0,
+  "t_s": 0.05,
+  "video_duration_s": 87.43,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 20.83,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 21.07,
+      "model_latency_s": 20.83,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "tabletop_layout",
+    "view_angle": {
+      "type": "oblique",
+      "pitch_deg": 50
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "绿垫桌面散放积木杯子网套螺丝等",
+    "keywords": [
+      "green_mat",
+      "tabletop_layout",
+      "blue_block",
+      "white_cup",
+      "red_foam_mesh",
+      "black_screw",
+      "yellow_clay",
+      "blue_basket"
+    ],
+    "arms_visible": {
+      "count": 0,
+      "mount_red": false
+    },
+    "objects": [
+      {
+        "id": "blue_block",
+        "role": "target",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "蓝色三孔大积木",
+        "bbox_1000": [
+          368,
+          173,
+          550,
+          663
+        ],
+        "size_est_cm": [
+          13,
+          4,
+          6
+        ],
+        "pos_xy_cm": [
+          -2,
+          -10
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "white_cup",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "white",
+        "shape_zh": "倒放白色塑料杯",
+        "bbox_1000": [
+          429,
+          0,
+          558,
+          286
+        ],
+        "size_est_cm": [
+          7,
+          7,
+          10
+        ],
+        "pos_xy_cm": [
+          0,
+          12
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "red_foam_mesh",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "red",
+        "shape_zh": "红色泡沫网套",
+        "bbox_1000": [
+          552,
+          76,
+          686,
+          297
+        ],
+        "size_est_cm": [
+          9,
+          7,
+          5
+        ],
+        "pos_xy_cm": [
+          10,
+          10
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "black_screw",
+        "role": "target",
+        "held": false,
+        "color_en": "black",
+        "shape_zh": "黑色长螺丝",
+        "bbox_1000": [
+          598,
+          396,
+          633,
+          533
+        ],
+        "size_est_cm": [
+          6,
+          1,
+          1
+        ],
+        "pos_xy_cm": [
+          9,
+          -6
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "yellow_clay",
+        "role": "target",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色圆团",
+        "bbox_1000": [
+          308,
+          330,
+          412,
+          536
+        ],
+        "size_est_cm": [
+          6,
+          6,
+          4
+        ],
+        "pos_xy_cm": [
+          -11,
+          -5
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "white_3d_base",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "white",
+        "shape_zh": "白色方形底座",
+        "bbox_1000": [
+          0,
+          298,
+          249,
+          676
+        ],
+        "size_est_cm": [
+          12,
+          12,
+          7
+        ],
+        "pos_xy_cm": [
+          -28,
+          -8
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "blue_basket",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "蓝色塑料筐",
+        "bbox_1000": [
+          124,
+          0,
+          416,
+          226
+        ],
+        "size_est_cm": [
+          20,
+          14,
+          9
+        ],
+        "pos_xy_cm": [
+          -18,
+          20
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "black_bracket",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "black",
+        "shape_zh": "黑色支架",
+        "bbox_1000": [
+          693,
+          0,
+          816,
+          173
+        ],
+        "size_est_cm": [
+          8,
+          7,
+          8
+        ],
+        "pos_xy_cm": [
+          22,
+          22
+        ],
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "将桌面目标物体归入容器"
+  },
+  "cluster_id": "C01",
+  "is_scene_representative": false
+}

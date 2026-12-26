@@ -1,0 +1,242 @@
+{
+  "index": 11,
+  "key": "photo_092",
+  "media_type": "photo",
+  "input_file": "微信图片_20261225012155_92_2.jpg",
+  "image_size": [
+    3840,
+    2160
+  ],
+  "photo_number": 92,
+  "video": null,
+  "video_idx": null,
+  "frame_idx": null,
+  "t_s": null,
+  "video_duration_s": null,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 24.67,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 25.08,
+      "model_latency_s": 24.67,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "tabletop_layout",
+    "view_angle": {
+      "type": "oblique",
+      "pitch_deg": 70
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "绿垫桌面散放蓝盒杯子积木与零件",
+    "keywords": [
+      "green_mat",
+      "blue_bin",
+      "blue_cloth",
+      "light_blue_cup",
+      "blue_block",
+      "yellow_clay",
+      "red_3d_print",
+      "tabletop_layout"
+    ],
+    "arms_visible": {
+      "count": 0,
+      "mount_red": false
+    },
+    "objects": [
+      {
+        "id": "blue_parts_bin",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "蓝色塑料收纳盒",
+        "bbox_1000": [
+          329,
+          102,
+          596,
+          405
+        ],
+        "size_est_cm": [
+          22,
+          15,
+          10
+        ],
+        "pos_xy_cm": [
+          -15,
+          18
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "light_blue_cup",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "light_blue",
+        "shape_zh": "浅蓝塑料圆杯",
+        "bbox_1000": [
+          726,
+          200,
+          865,
+          472
+        ],
+        "size_est_cm": [
+          8,
+          8,
+          9
+        ],
+        "pos_xy_cm": [
+          18,
+          12
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "blue_block",
+        "role": "target",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "蓝色四凸点积木",
+        "bbox_1000": [
+          555,
+          417,
+          680,
+          813
+        ],
+        "size_est_cm": [
+          13,
+          4,
+          3
+        ],
+        "pos_xy_cm": [
+          0,
+          -12
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "yellow_clay_disc",
+        "role": "target",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色橡皮泥圆盘",
+        "bbox_1000": [
+          463,
+          646,
+          557,
+          807
+        ],
+        "size_est_cm": [
+          6,
+          6,
+          2
+        ],
+        "pos_xy_cm": [
+          -10,
+          -18
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "red_3d_part",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "red",
+        "shape_zh": "红色3D打印件",
+        "bbox_1000": [
+          812,
+          443,
+          909,
+          703
+        ],
+        "size_est_cm": [
+          10,
+          6,
+          5
+        ],
+        "pos_xy_cm": [
+          24,
+          -8
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "light_blue_strip",
+        "role": "tool",
+        "held": false,
+        "color_en": "light_blue",
+        "shape_zh": "浅蓝开槽长条",
+        "bbox_1000": [
+          634,
+          104,
+          722,
+          443
+        ],
+        "size_est_cm": [
+          18,
+          4,
+          1
+        ],
+        "pos_xy_cm": [
+          6,
+          18
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "black_screw",
+        "role": "tool",
+        "held": false,
+        "color_en": "black",
+        "shape_zh": "黑色长螺丝",
+        "bbox_1000": [
+          652,
+          626,
+          717,
+          732
+        ],
+        "size_est_cm": [
+          6,
+          1,
+          1
+        ],
+        "pos_xy_cm": [
+          7,
+          -16
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "orange_mesh_ring",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "orange",
+        "shape_zh": "橙色网状圆环",
+        "bbox_1000": [
+          776,
+          138,
+          904,
+          249
+        ],
+        "size_est_cm": [
+          8,
+          6,
+          3
+        ],
+        "pos_xy_cm": [
+          22,
+          26
+        ],
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "物品规整摆放于桌面"
+  },
+  "cluster_id": "C01",
+  "is_scene_representative": true
+}

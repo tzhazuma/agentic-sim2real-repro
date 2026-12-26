@@ -1,0 +1,216 @@
+{
+  "index": 62,
+  "key": "photo_144",
+  "media_type": "photo",
+  "input_file": "微信图片_20261225012155_144_2.jpg",
+  "image_size": [
+    3840,
+    2160
+  ],
+  "photo_number": 144,
+  "video": null,
+  "video_idx": null,
+  "frame_idx": null,
+  "t_s": null,
+  "video_duration_s": null,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 33.29,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 33.54,
+      "model_latency_s": 33.29,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 60
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "绿垫桌面手持红色3D打印件特写",
+    "keywords": [
+      "red_3d_print",
+      "held_in_hand",
+      "green_mat",
+      "robot_arm",
+      "black_bracket",
+      "white_cup",
+      "foam_net",
+      "blue_block"
+    ],
+    "arms_visible": {
+      "count": 1,
+      "mount_red": true
+    },
+    "objects": [
+      {
+        "id": "red_3d_print_mount",
+        "role": "held_object",
+        "held": true,
+        "color_en": "red",
+        "shape_zh": "异形3D打印支架",
+        "bbox_1000": [
+          518,
+          463,
+          853,
+          783
+        ],
+        "size_est_cm": [
+          12,
+          5,
+          6
+        ],
+        "pos_xy_cm": null,
+        "pos_confidence": "low"
+      },
+      {
+        "id": "black_bracket",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "black",
+        "shape_zh": "黑色塑料小支架",
+        "bbox_1000": [
+          418,
+          319,
+          526,
+          528
+        ],
+        "size_est_cm": [
+          8,
+          4,
+          5
+        ],
+        "pos_xy_cm": [
+          -3,
+          5
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "red_foam_net",
+        "role": "target",
+        "held": false,
+        "color_en": "red",
+        "shape_zh": "红色网状泡沫套",
+        "bbox_1000": [
+          288,
+          480,
+          417,
+          749
+        ],
+        "size_est_cm": [
+          10,
+          8,
+          2
+        ],
+        "pos_xy_cm": [
+          -12,
+          -5
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "white_hook_cup",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "white",
+        "shape_zh": "带挂钩白色塑料杯",
+        "bbox_1000": [
+          169,
+          463,
+          290,
+          816
+        ],
+        "size_est_cm": [
+          8,
+          7,
+          10
+        ],
+        "pos_xy_cm": [
+          -20,
+          -6
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "blue_block",
+        "role": "target",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "蓝色塑料积木",
+        "bbox_1000": [
+          189,
+          774,
+          309,
+          1000
+        ],
+        "size_est_cm": [
+          10,
+          5,
+          4
+        ],
+        "pos_xy_cm": [
+          -18,
+          -18
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "yellow_clay_bag",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色透明袋装材料",
+        "bbox_1000": [
+          51,
+          108,
+          430,
+          554
+        ],
+        "size_est_cm": [
+          22,
+          16,
+          4
+        ],
+        "pos_xy_cm": [
+          -22,
+          12
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "blue_container",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "蓝色塑料筐含布",
+        "bbox_1000": [
+          0,
+          342,
+          151,
+          775
+        ],
+        "size_est_cm": [
+          18,
+          12,
+          8
+        ],
+        "pos_xy_cm": [
+          -32,
+          -2
+        ],
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "展示并确认红色打印件"
+  },
+  "cluster_id": "C06",
+  "is_scene_representative": true
+}

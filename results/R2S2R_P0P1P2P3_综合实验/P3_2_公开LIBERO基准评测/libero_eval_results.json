@@ -1,0 +1,329 @@
+{
+  "task": "P3-2 公开标准基准 LIBERO (LIBERO-PRO / LIBERO-Plus) 真实基线评测",
+  "date_local": "2026-12-26T15:06:01",
+  "server": "149 (10.19.138.149), /data/tangzh/r2s2r_libero_eval/",
+  "policy_checkpoint_search": {
+    "found_vla_policy_checkpoint": false,
+    "checked_locations": [
+      "/data/tangzh/hf (only datasets--RLinf--RUABench)",
+      "/data/tangzh/models-basalt (LLM .basalt weights only, no VLA policy)",
+      "/data/tangzh/r2s2r_modelbench (LLM benchmark scaffolding)",
+      "/data/tangzh/roma_libero_pro/runs (JSON eval logs only)",
+      "/data/tangzh/skydive_lab/oss (skydive repos, not VLA)"
+    ],
+    "note": "未找到可在 LIBERO 上直接加载的 VLA 策略检查点(OpenVLA/pi0/RoboVLA/SPAR/RoMA checkpoint)；因此按任务要求走方案 B，真实运行 scripted oracle 与随机动作基线。"
+  },
+  "environment_setup": {
+    "libero_pro": {
+      "venv": "/data/tangzh/roma_libero_pro/sim_env",
+      "root": "/data/tangzh/roma_libero_pro/3rdparty/libero_pro/src/libero/libero",
+      "config": "LIBERO_CONFIG_PATH=/data/tangzh/roma_libero_pro/3rdparty/libero_pro/etc/libero",
+      "render": "MUJOCO_GL=egl, CUDA_VISIBLE_DEVICES=3"
+    },
+    "liberoplus": {
+      "venv": "/data/tangzh/liberoplus_venv",
+      "root": "/data/tangzh/LIBERO-plus-main/libero/libero",
+      "config": "LIBERO_CONFIG_PATH=/data/tangzh/r2s2r_libero_eval/liberoplus_cfg",
+      "pythonpath": "/data/tangzh/liberoplus_dl/stubs:/data/tangzh/LIBERO-plus-main",
+      "note": "需 PYTHONPATH 包含 LIBERO-plus-main(命名空间包 libero.libero) 与 wand stub(149 无 ImageMagick)",
+      "render": "MUJOCO_GL=egl, CUDA_VISIBLE_DEVICES=3"
+    },
+    "stack": {
+      "python": "3.11.18",
+      "robosuite": "1.4.1",
+      "mujoco": "3.2.7"
+    },
+    "camera_resolution": [
+      256,
+      256
+    ],
+    "control_dt_s": 0.05
+  },
+  "runs": {
+    "libero_pro_random": {
+      "benchmark": "libero_pro",
+      "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "policy": "uniform_random_actions(seeded, +/-1 box)",
+      "policy_type": "random",
+      "n_episodes": 10,
+      "successes": 0,
+      "sr": 0.0,
+      "mean_success_sim_time_s": null,
+      "max_steps": 400,
+      "control_dt_s": 0.05,
+      "camera_resolution": [
+        256,
+        256
+      ],
+      "step_wall_ms_mean_of_eps": 14.876,
+      "render_ms_mean": null,
+      "episode_steps": [
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400
+      ],
+      "episode_success": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "episode_wall_s": [
+        7.8403,
+        7.6449,
+        6.8332,
+        6.8425,
+        6.8901,
+        6.7555,
+        6.6848,
+        6.671,
+        6.787,
+        6.756
+      ],
+      "raw_file": "raw/libero_pro_random.json"
+    },
+    "libero_pro_scripted": {
+      "benchmark": "libero_pro",
+      "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "policy": "scripted_oracle_pick_place(ground-truth sim object positions, no vision)",
+      "policy_type": "scripted",
+      "n_episodes": 10,
+      "successes": 10,
+      "sr": 1.0,
+      "mean_success_sim_time_s": 7.455,
+      "max_steps": 400,
+      "control_dt_s": 0.05,
+      "camera_resolution": [
+        256,
+        256
+      ],
+      "step_wall_ms_mean_of_eps": 17.242,
+      "render_ms_mean": 2.55,
+      "episode_steps": [
+        148,
+        149,
+        149,
+        150,
+        148,
+        149,
+        149,
+        150,
+        149,
+        150
+      ],
+      "episode_success": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "episode_wall_s": [
+        4.4702,
+        3.514,
+        3.4664,
+        3.4431,
+        3.4693,
+        3.4227,
+        3.9672,
+        3.3503,
+        3.4497,
+        3.3654
+      ],
+      "raw_file": "raw/libero_pro_scripted.json"
+    },
+    "liberoplus_add1_scripted": {
+      "benchmark": "liberoplus",
+      "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_add_1.bddl",
+      "instruction": "pick up the alphabet soup and place it in the basket add 1",
+      "policy": "scripted_oracle_pick_place(ground-truth sim object positions, no vision)",
+      "policy_type": "scripted",
+      "n_episodes": 10,
+      "successes": 10,
+      "sr": 1.0,
+      "mean_success_sim_time_s": 7.45,
+      "max_steps": 400,
+      "control_dt_s": 0.05,
+      "camera_resolution": [
+        256,
+        256
+      ],
+      "step_wall_ms_mean_of_eps": 23.114,
+      "render_ms_mean": null,
+      "episode_steps": [
+        149,
+        149,
+        149,
+        149,
+        149,
+        149,
+        149,
+        149,
+        149,
+        149
+      ],
+      "episode_success": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "episode_wall_s": [
+        5.1097,
+        4.5502,
+        6.5268,
+        4.0316,
+        3.8159,
+        5.7471,
+        6.1771,
+        3.7909,
+        3.8886,
+        5.786
+      ],
+      "raw_file": "raw/liberoplus_add1_scripted.json"
+    },
+    "liberoplus_random": {
+      "benchmark": "liberoplus",
+      "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "policy": "uniform_random_actions(seeded, +/-1 box)",
+      "policy_type": "random",
+      "n_episodes": 10,
+      "successes": 0,
+      "sr": 0.0,
+      "mean_success_sim_time_s": null,
+      "max_steps": 400,
+      "control_dt_s": 0.05,
+      "camera_resolution": [
+        256,
+        256
+      ],
+      "step_wall_ms_mean_of_eps": 16.312,
+      "render_ms_mean": null,
+      "episode_steps": [
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400
+      ],
+      "episode_success": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "episode_wall_s": [
+        9.5247,
+        7.9019,
+        6.8246,
+        6.7494,
+        6.9014,
+        6.7502,
+        7.3848,
+        8.4283,
+        7.9006,
+        6.752
+      ],
+      "raw_file": "raw/liberoplus_random.json"
+    },
+    "liberoplus_scripted": {
+      "benchmark": "liberoplus",
+      "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "policy": "scripted_oracle_pick_place(ground-truth sim object positions, no vision)",
+      "policy_type": "scripted",
+      "n_episodes": 10,
+      "successes": 10,
+      "sr": 1.0,
+      "mean_success_sim_time_s": 7.455,
+      "max_steps": 400,
+      "control_dt_s": 0.05,
+      "camera_resolution": [
+        256,
+        256
+      ],
+      "step_wall_ms_mean_of_eps": 16.811,
+      "render_ms_mean": 12.68,
+      "episode_steps": [
+        148,
+        149,
+        149,
+        150,
+        148,
+        149,
+        149,
+        150,
+        149,
+        150
+      ],
+      "episode_success": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "episode_wall_s": [
+        3.2778,
+        4.1202,
+        3.3947,
+        3.3769,
+        3.2875,
+        3.3017,
+        3.307,
+        3.2971,
+        3.3143,
+        3.4579
+      ],
+      "raw_file": "raw/liberoplus_scripted.json"
+    }
+  },
+  "notes": [
+    "所有成功率来自本次真实仿真运行；scripted 策略为使用仿真真值物体位置的规则基线(非视觉 VLA 策略)。",
+    "random 策略为 seed 化的 [-1,1] 均匀随机 7 维动作，固定跑满 400 步(20s 仿真)。",
+    "未下载任何模型/资产，未安装新包。"
+  ]
+}

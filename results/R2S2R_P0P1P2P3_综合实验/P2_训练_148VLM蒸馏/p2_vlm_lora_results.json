@@ -1,0 +1,2560 @@
+{
+  "experiment": "P2 VLM/VLM 规划蒸馏 LoRA SFT（场景描述+自然语言指令 -> 紧凑规划 DSL）",
+  "date_local": "2026-12-26",
+  "server": {
+    "host": "10.19.138.148",
+    "user": "tangzh",
+    "gpu_verified": "NVIDIA GeForce RTX 5090",
+    "gpu_total_mem_gb": 33.7,
+    "cuda_visible_devices": "3",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.9.0",
+    "peft": "0.19.1",
+    "python": "/home/tangzh/venv314/bin/python",
+    "remote_work_dir": "/tmp/r2s2r_vlm_lora_148 (final footprint ~82 MB)",
+    "offline_flags": "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1; local_files_only=True; no writes to ~/.cache"
+  },
+  "base_model": {
+    "name": "Llama-3.1-8B-Instruct (LlamaForCausalLM, bf16)",
+    "path_on_148": "/home/tangzh/specdec/models/Llama-3.1-8B-Instruct",
+    "params_b": 8.03,
+    "why_this_model": "需求中列出的 Qwen2.5-7B-Instruct / SmolLM3-3B 在 148 的 HF 缓存里只有 refs（权重未实际缓存，12 KB 占位）；实际完整可用的本地模型为 Qwen3.5-4B（HF cache，8.8 GB）、Qwen3.5-0.8B、Llama-3.1-8B-Instruct（15 GB）。实测 Qwen3.5 系列因缺少 fla/causal-conv1d 走 torch 降级路径，训练每优化步 ~8.4-9.7 s（4B 峰值 18.5 GB）；Llama-3.1-8B-Instruct 为纯标准注意力，训练每微批 0.74 s、每优化步 ~3.2 s（峰值 22.1 GB），3 epoch 15 分钟可完成，因此最终选用它。"
+  },
+  "dataset": {
+    "n_train": 1500,
+    "n_val": 200,
+    "train_categories": {
+      "handoff": 241,
+      "two_step": 390,
+      "inside_single": 392,
+      "relative_single": 340,
+      "area_single": 137
+    },
+    "val_categories": {
+      "relative_single": 48,
+      "inside_single": 63,
+      "handoff": 32,
+      "area_single": 22,
+      "two_step": 35
+    },
+    "data_files": [
+      "data/train_dsl.jsonl (1.46 MB)",
+      "data/val_dsl.jsonl (0.19 MB)"
+    ],
+    "system_prompt_chars": 1697,
+    "token_len_train": {
+      "mean": 578,
+      "max": 650,
+      "prefix_mean": 546,
+      "label_mean": 32
+    },
+    "design": "1500 训练 / 200 留出验证；5 类任务：inside_single（放进容器）、relative_single（OFFSET_FROM 相对白篮左/右壁或自身前/后）、area_single（left_area/right_area）、two_step（先…再…两步有序，双臂或同臂不同目标）、handoff（L 取蓝盒→交接 R→ABS 放置到右侧桌面）。指令模板训练/验证完全不相交（中文/英文/中英混写多同义说法，物名/容器名多同义词），坐标为随机采样；验证集指令与训练集零重叠。所有标签由规则引擎生成并与 prompt 中坐标严格一致。",
+    "dsl_grammar": "PICK(<arm>,<object>,<grasp>); PLACE_IN(<arm>,<container>); PLACE_AT(<arm>,<object>,OFFSET_FROM(<ref>,<dx>,<dy>) | ABS(<x>,<y>) | AREA(left_area|right_area)); HANDOFF_TO_R(L,R). 坐标系：桌面中心为原点，+x 向右，+y 向后，单位 cm。"
+  },
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "trainable_params": 41943040,
+    "trainable_params_m": 41.94,
+    "trainable_ratio": 0.005223,
+    "adapter_dir_local": "lora_adapter/",
+    "adapter_files_bytes": {
+      "adapter_config.json": 1128,
+      "adapter_model.safetensors": 83946160
+    },
+    "adapter_format_note": "peft 默认以 fp32 保存（167.8 MB）；交付前在 148 上把权重转成 bf16（83.9 MB，最大舍入误差 6.1e-5），并重新加载验证：4/4 条样本贪心生成结果与 fp32 适配器完全一致。"
+  },
+  "training": {
+    "epochs": 3,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "effective_batch": 16,
+    "lr": 0.0002,
+    "max_len": 704,
+    "steps": 279,
+    "steps_per_epoch": 93,
+    "n_train": 1500,
+    "wall_time_s": 905.8,
+    "wall_time_min": 15.1,
+    "peak_train_mem_alloc_gb": 22.14,
+    "peak_train_mem_reserved_gb": 23.71,
+    "final_train_loss_reported_5dp": 0.0,
+    "final_train_loss_note": "训练末段 loss 已 < 5e-5（日志按 4-5 位小数四舍五入显示为 0.0000）",
+    "optimizer": "AdamW(lr=2e-4, betas=(0.9,0.95), wd=0.01) + cosine LR (warmup 13 steps)",
+    "precision": "bf16 autocast + gradient checkpointing (use_reentrant=False) + 纯 PyTorch 手动训练循环（无 Trainer/accelerate）",
+    "loss_curve_every_10_steps": [
+      {
+        "step": 1,
+        "epoch": 1,
+        "loss": 0.14768,
+        "batch_loss": 0.14768,
+        "lr": 3.077e-05,
+        "elapsed_s": 3.3
+      },
+      {
+        "step": 10,
+        "epoch": 1,
+        "loss": 0.06819,
+        "batch_loss": 0.0297,
+        "lr": 0.00016923,
+        "elapsed_s": 32.4
+      },
+      {
+        "step": 20,
+        "epoch": 1,
+        "loss": 0.01117,
+        "batch_loss": 0.00317,
+        "lr": 0.00019969,
+        "elapsed_s": 64.5
+      },
+      {
+        "step": 30,
+        "epoch": 1,
+        "loss": 0.00301,
+        "batch_loss": 9e-05,
+        "lr": 0.00019819,
+        "elapsed_s": 97.2
+      },
+      {
+        "step": 40,
+        "epoch": 1,
+        "loss": 0.00097,
+        "batch_loss": 7e-05,
+        "lr": 0.00019546,
+        "elapsed_s": 129.6
+      },
+      {
+        "step": 50,
+        "epoch": 1,
+        "loss": 0.00284,
+        "batch_loss": 2e-05,
+        "lr": 0.00019154,
+        "elapsed_s": 162.1
+      },
+      {
+        "step": 60,
+        "epoch": 1,
+        "loss": 0.00206,
+        "batch_loss": 0.00298,
+        "lr": 0.00018649,
+        "elapsed_s": 194.6
+      },
+      {
+        "step": 70,
+        "epoch": 1,
+        "loss": 0.00612,
+        "batch_loss": 0.0003,
+        "lr": 0.00018036,
+        "elapsed_s": 227.2
+      },
+      {
+        "step": 80,
+        "epoch": 1,
+        "loss": 0.00064,
+        "batch_loss": 0.00015,
+        "lr": 0.00017326,
+        "elapsed_s": 259.6
+      },
+      {
+        "step": 90,
+        "epoch": 1,
+        "loss": 0.00019,
+        "batch_loss": 1e-05,
+        "lr": 0.00016528,
+        "elapsed_s": 292.3
+      },
+      {
+        "step": 100,
+        "epoch": 2,
+        "loss": 0.00016,
+        "batch_loss": 1e-05,
+        "lr": 0.00015653,
+        "elapsed_s": 324.8
+      },
+      {
+        "step": 110,
+        "epoch": 2,
+        "loss": 0.0008,
+        "batch_loss": 3e-05,
+        "lr": 0.00014712,
+        "elapsed_s": 356.9
+      },
+      {
+        "step": 120,
+        "epoch": 2,
+        "loss": 0.00467,
+        "batch_loss": 5e-05,
+        "lr": 0.0001372,
+        "elapsed_s": 389.1
+      },
+      {
+        "step": 130,
+        "epoch": 2,
+        "loss": 0.00017,
+        "batch_loss": 3e-05,
+        "lr": 0.00012691,
+        "elapsed_s": 421.7
+      },
+      {
+        "step": 140,
+        "epoch": 2,
+        "loss": 6e-05,
+        "batch_loss": 3e-05,
+        "lr": 0.00011637,
+        "elapsed_s": 454.1
+      },
+      {
+        "step": 150,
+        "epoch": 2,
+        "loss": 6e-05,
+        "batch_loss": 1e-05,
+        "lr": 0.00010575,
+        "elapsed_s": 486.7
+      },
+      {
+        "step": 160,
+        "epoch": 2,
+        "loss": 7e-05,
+        "batch_loss": 1e-05,
+        "lr": 9.519e-05,
+        "elapsed_s": 519.0
+      },
+      {
+        "step": 170,
+        "epoch": 2,
+        "loss": 2e-05,
+        "batch_loss": 2e-05,
+        "lr": 8.483e-05,
+        "elapsed_s": 551.8
+      },
+      {
+        "step": 180,
+        "epoch": 2,
+        "loss": 2e-05,
+        "batch_loss": 1e-05,
+        "lr": 7.482e-05,
+        "elapsed_s": 584.4
+      },
+      {
+        "step": 190,
+        "epoch": 3,
+        "loss": 1e-05,
+        "batch_loss": 1e-05,
+        "lr": 6.531e-05,
+        "elapsed_s": 617.0
+      },
+      {
+        "step": 200,
+        "epoch": 3,
+        "loss": 2e-05,
+        "batch_loss": 1e-05,
+        "lr": 5.641e-05,
+        "elapsed_s": 649.5
+      },
+      {
+        "step": 210,
+        "epoch": 3,
+        "loss": 0.0,
+        "batch_loss": 1e-05,
+        "lr": 4.827e-05,
+        "elapsed_s": 681.9
+      },
+      {
+        "step": 220,
+        "epoch": 3,
+        "loss": 0.0,
+        "batch_loss": 0.0,
+        "lr": 4.098e-05,
+        "elapsed_s": 714.2
+      },
+      {
+        "step": 230,
+        "epoch": 3,
+        "loss": 0.0,
+        "batch_loss": 0.0,
+        "lr": 3.466e-05,
+        "elapsed_s": 746.5
+      },
+      {
+        "step": 240,
+        "epoch": 3,
+        "loss": 0.0,
+        "batch_loss": 0.0,
+        "lr": 2.938e-05,
+        "elapsed_s": 779.2
+      },
+      {
+        "step": 250,
+        "epoch": 3,
+        "loss": 0.0,
+        "batch_loss": 0.0,
+        "lr": 2.523e-05,
+        "elapsed_s": 811.5
+      },
+      {
+        "step": 260,
+        "epoch": 3,
+        "loss": 0.0,
+        "batch_loss": 0.0,
+        "lr": 2.226e-05,
+        "elapsed_s": 844.0
+      },
+      {
+        "step": 270,
+        "epoch": 3,
+        "loss": 0.0,
+        "batch_loss": 0.0,
+        "lr": 2.051e-05,
+        "elapsed_s": 876.5
+      }
+    ]
+  },
+  "heldout_eval_200": {
+    "protocol": "贪心解码 do_sample=False, max_new_tokens=96, batch=16（左 padding）; 200 条留出验证 prompt",
+    "base_model": {
+      "n": 200,
+      "syntax_legal_rate": 0.3,
+      "semantic_accuracy": 0.19,
+      "exact_match_rate": 0.19,
+      "semantic_accuracy_given_syntax_ok": 0.6333,
+      "lenient_dsl_extract_rate": 0.3,
+      "avg_gen_tokens": 44.35,
+      "avg_decode_time_s_per_sample": 0.2336,
+      "total_decode_time_s": 46.7,
+      "avg_batch_decode_time_s_bs16": 3.592,
+      "peak_eval_mem_gb": 18.41,
+      "by_category": {
+        "area_single": {
+          "n": 22,
+          "syntax_legal_rate": 0.0,
+          "semantic_accuracy": 0.0,
+          "exact_match_rate": 0.0,
+          "avg_gen_tokens": 38.09,
+          "avg_decode_time_s": 0.2407
+        },
+        "handoff": {
+          "n": 32,
+          "syntax_legal_rate": 0.0312,
+          "semantic_accuracy": 0.0,
+          "exact_match_rate": 0.0,
+          "avg_gen_tokens": 53.66,
+          "avg_decode_time_s": 0.229
+        },
+        "inside_single": {
+          "n": 63,
+          "syntax_legal_rate": 0.7302,
+          "semantic_accuracy": 0.5714,
+          "exact_match_rate": 0.5714,
+          "avg_gen_tokens": 29.44,
+          "avg_decode_time_s": 0.2318
+        },
+        "relative_single": {
+          "n": 48,
+          "syntax_legal_rate": 0.0208,
+          "semantic_accuracy": 0.0208,
+          "exact_match_rate": 0.0208,
+          "avg_gen_tokens": 49.33,
+          "avg_decode_time_s": 0.2327
+        },
+        "two_step": {
+          "n": 35,
+          "syntax_legal_rate": 0.3429,
+          "semantic_accuracy": 0.0286,
+          "exact_match_rate": 0.0286,
+          "avg_gen_tokens": 59.8,
+          "avg_decode_time_s": 0.238
+        }
+      }
+    },
+    "lora_model": {
+      "n": 200,
+      "syntax_legal_rate": 1.0,
+      "semantic_accuracy": 1.0,
+      "exact_match_rate": 1.0,
+      "semantic_accuracy_given_syntax_ok": 1.0,
+      "lenient_dsl_extract_rate": 1.0,
+      "avg_gen_tokens": 30.08,
+      "avg_decode_time_s_per_sample": 0.2871,
+      "total_decode_time_s": 57.4,
+      "avg_batch_decode_time_s_bs16": 4.415,
+      "peak_eval_mem_gb": 20.74,
+      "by_category": {
+        "area_single": {
+          "n": 22,
+          "syntax_legal_rate": 1.0,
+          "semantic_accuracy": 1.0,
+          "exact_match_rate": 1.0,
+          "avg_gen_tokens": 21.82,
+          "avg_decode_time_s": 0.279
+        },
+        "handoff": {
+          "n": 32,
+          "syntax_legal_rate": 1.0,
+          "semantic_accuracy": 1.0,
+          "exact_match_rate": 1.0,
+          "avg_gen_tokens": 36.38,
+          "avg_decode_time_s": 0.2886
+        },
+        "inside_single": {
+          "n": 63,
+          "syntax_legal_rate": 1.0,
+          "semantic_accuracy": 1.0,
+          "exact_match_rate": 1.0,
+          "avg_gen_tokens": 18.65,
+          "avg_decode_time_s": 0.2886
+        },
+        "relative_single": {
+          "n": 48,
+          "syntax_legal_rate": 1.0,
+          "semantic_accuracy": 1.0,
+          "exact_match_rate": 1.0,
+          "avg_gen_tokens": 30.33,
+          "avg_decode_time_s": 0.2854
+        },
+        "two_step": {
+          "n": 35,
+          "syntax_legal_rate": 1.0,
+          "semantic_accuracy": 1.0,
+          "exact_match_rate": 1.0,
+          "avg_gen_tokens": 49.74,
+          "avg_decode_time_s": 0.2903
+        }
+      }
+    },
+    "delta_lora_minus_base": {
+      "syntax_legal_rate": 0.7,
+      "semantic_accuracy": 0.81,
+      "exact_match_rate": 0.81,
+      "avg_gen_tokens": -14.27,
+      "avg_decode_time_s_per_sample": 0.0535
+    },
+    "base_output_breakdown": {
+      "syntax_invalid": 140,
+      "correct": 38,
+      "valid_syntax_wrong_plan": 22
+    },
+    "exact_vs_semantic_note": "语义正确率按规则解析后的动作序列比较（臂/对象/容器/偏移数值容差 0.5cm）；字符串严格相等与语义等价的数值在本实验完全一致。"
+  },
+  "mujoco_exec_val30_local": {
+    "protocol": "从 200 条留出验证集中按类别各取前 6 条（共 30 条，覆盖 5 类），把 148 上 base/LoRA 的原始输出与 teacher DSL 拉回本地，用 C:/Program Files/Python314/python.exe + mujoco + C:/Users/tzh03/piper_extract_local/ik_controller.py (DualPiperIK) 执行。原 07_put_block_inside_basket.xml 只读；每条任务按 prompt 给出的物体/容器坐标生成临时副本场景（07 基础 + white_basket 原位 + yellow_basket/white_bag/orange_box 三个箱式容器 + 该 prompt 的全部物体）。DSL 解析后由规则引擎解码为 PICK/PLACE_IN/PLACE_AT 目标坐标（含 OFFSET_FROM 尺寸感知边距计算），逐臂 move_to + 夹取/放置；HANDOFF_TO_R 通过固定交接位姿 (-8,-2,12cm, 双手 w_rot=0.02 GPS 收敛 + 预置位) 交接：L 持物到位→R 闭合→L 松开撤出→R 持物去放置。判定：严格端到端成功 = DSL 语法合法 且 语义与教师一致 且 所有目标在 MuJoCo 物理仿真中达成（容器内/相对偏移 3cm 内/ABS 3cm 内）。",
+    "grasp_tuning_note": "夹爪对 ≤6cm 物体抓取稳定；bread 由 7cm 缩为 5.6×4.5×4.0cm 以适配 7cm 夹爪开口（规则引擎同步更新）。",
+    "teacher_oracle_sanity": {
+      "n": 30,
+      "end2end_success_rate": 1.0,
+      "n_ok": 30,
+      "wall_s": 33.0
+    },
+    "base_model": {
+      "n": 30,
+      "parsed_ok_rate": 0.2333,
+      "semantic_ok_rate": 0.1667,
+      "exec_ok_rate": 0.2,
+      "end2end_success_rate": 0.1667,
+      "n_end2end_ok": 5,
+      "wall_s": 5.6,
+      "by_category": {
+        "area_single": {
+          "n": 6,
+          "end2end_ok": 0,
+          "parsed_ok": 0,
+          "semantic_ok": 0,
+          "exec_ok": 0
+        },
+        "handoff": {
+          "n": 6,
+          "end2end_ok": 0,
+          "parsed_ok": 0,
+          "semantic_ok": 0,
+          "exec_ok": 0
+        },
+        "inside_single": {
+          "n": 6,
+          "end2end_ok": 4,
+          "parsed_ok": 5,
+          "semantic_ok": 4,
+          "exec_ok": 5
+        },
+        "relative_single": {
+          "n": 6,
+          "end2end_ok": 0,
+          "parsed_ok": 0,
+          "semantic_ok": 0,
+          "exec_ok": 0
+        },
+        "two_step": {
+          "n": 6,
+          "end2end_ok": 1,
+          "parsed_ok": 2,
+          "semantic_ok": 1,
+          "exec_ok": 1
+        }
+      }
+    },
+    "lora_model": {
+      "n": 30,
+      "parsed_ok_rate": 1.0,
+      "semantic_ok_rate": 1.0,
+      "exec_ok_rate": 1.0,
+      "end2end_success_rate": 1.0,
+      "n_end2end_ok": 30,
+      "wall_s": 33.8,
+      "by_category": {
+        "area_single": {
+          "n": 6,
+          "end2end_ok": 6,
+          "parsed_ok": 6,
+          "semantic_ok": 6,
+          "exec_ok": 6
+        },
+        "handoff": {
+          "n": 6,
+          "end2end_ok": 6,
+          "parsed_ok": 6,
+          "semantic_ok": 6,
+          "exec_ok": 6
+        },
+        "inside_single": {
+          "n": 6,
+          "end2end_ok": 6,
+          "parsed_ok": 6,
+          "semantic_ok": 6,
+          "exec_ok": 6
+        },
+        "relative_single": {
+          "n": 6,
+          "end2end_ok": 6,
+          "parsed_ok": 6,
+          "semantic_ok": 6,
+          "exec_ok": 6
+        },
+        "two_step": {
+          "n": 6,
+          "end2end_ok": 6,
+          "parsed_ok": 6,
+          "semantic_ok": 6,
+          "exec_ok": 6
+        }
+      }
+    },
+    "delta_end2end_success_rate": 0.8333,
+    "cases": [
+      {
+        "id": "va_0003",
+        "category": "inside_single",
+        "instruction": "把蓝色小箱子扔进白色收纳篮。",
+        "scene_objects_cm": {
+          "blue_box": [
+            -21.8,
+            6.0
+          ]
+        },
+        "teacher_dsl": "PICK(L, blue_box, 0)\nPLACE_IN(L, white_basket)",
+        "base_raw": "PICK(L, blue_box, 0)\nPLACE_IN(L, white_basket)",
+        "lora_raw": "PICK(L, blue_box, 0)\nPLACE_IN(L, white_basket)",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_IN",
+            "obj": "blue_box",
+            "container": "white_basket",
+            "achieved": true,
+            "final_xy_cm": [
+              3.49,
+              3.36
+            ],
+            "cont_xy_cm": [
+              7.08,
+              1.04
+            ],
+            "z_cm": 3.46
+          }
+        ],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_IN",
+            "obj": "blue_box",
+            "container": "white_basket",
+            "achieved": true,
+            "final_xy_cm": [
+              3.49,
+              3.36
+            ],
+            "cont_xy_cm": [
+              7.08,
+              1.04
+            ],
+            "z_cm": 3.46
+          }
+        ]
+      },
+      {
+        "id": "va_0004",
+        "category": "inside_single",
+        "instruction": "把橙色木块扔进白色袋子。",
+        "scene_objects_cm": {
+          "orange_block": [
+            32.9,
+            -3.1
+          ],
+          "blue_block": [
+            -26.2,
+            -9.9
+          ]
+        },
+        "teacher_dsl": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+        "base_raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)\nHANDOFF_TO_L(R, L)\nPICK(L, orange_block, 0)\nPLACE_IN(L, white_bag)",
+        "lora_raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "unit must start with PICK",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_IN",
+            "obj": "orange_block",
+            "container": "white_bag",
+            "achieved": true,
+            "final_xy_cm": [
+              36.73,
+              26.44
+            ],
+            "cont_xy_cm": [
+              34.0,
+              26.0
+            ],
+            "z_cm": 3.21
+          }
+        ]
+      },
+      {
+        "id": "va_0012",
+        "category": "inside_single",
+        "instruction": "把 orange block 放入 白色收纳篮 里",
+        "scene_objects_cm": {
+          "orange_block": [
+            38.5,
+            4.8
+          ],
+          "blue_block": [
+            -26.6,
+            -10.9
+          ],
+          "blue_box": [
+            -18.9,
+            3.0
+          ]
+        },
+        "teacher_dsl": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+        "base_raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+        "lora_raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": true,
+          "semantic_ok": false,
+          "exec_ok": true,
+          "end2end_ok": false,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_IN",
+            "obj": "orange_block",
+            "container": "white_bag",
+            "achieved": true,
+            "final_xy_cm": [
+              36.72,
+              26.06
+            ],
+            "cont_xy_cm": [
+              34.0,
+              26.0
+            ],
+            "z_cm": 3.21
+          }
+        ],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_IN",
+            "obj": "orange_block",
+            "container": "white_basket",
+            "achieved": true,
+            "final_xy_cm": [
+              11.01,
+              0.76
+            ],
+            "cont_xy_cm": [
+              7.08,
+              1.04
+            ],
+            "z_cm": 3.32
+          }
+        ]
+      },
+      {
+        "id": "va_0013",
+        "category": "inside_single",
+        "instruction": "把面包扔进白篮。",
+        "scene_objects_cm": {
+          "bread": [
+            -28.0,
+            5.4
+          ]
+        },
+        "teacher_dsl": "PICK(L, bread, 0)\nPLACE_IN(L, white_basket)",
+        "base_raw": "PICK(L, bread, 0)\nPLACE_IN(L, white_basket)",
+        "lora_raw": "PICK(L, bread, 0)\nPLACE_IN(L, white_basket)",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_IN",
+            "obj": "bread",
+            "container": "white_basket",
+            "achieved": true,
+            "final_xy_cm": [
+              6.15,
+              1.13
+            ],
+            "cont_xy_cm": [
+              7.08,
+              1.04
+            ],
+            "z_cm": 3.26
+          }
+        ],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_IN",
+            "obj": "bread",
+            "container": "white_basket",
+            "achieved": true,
+            "final_xy_cm": [
+              6.15,
+              1.13
+            ],
+            "cont_xy_cm": [
+              7.08,
+              1.04
+            ],
+            "z_cm": 3.26
+          }
+        ]
+      },
+      {
+        "id": "va_0015",
+        "category": "inside_single",
+        "instruction": "Move the red brick into the big white basket, please.",
+        "scene_objects_cm": {
+          "red_block": [
+            35.1,
+            -9.9
+          ]
+        },
+        "teacher_dsl": "PICK(R, red_block, 0)\nPLACE_IN(R, white_basket)",
+        "base_raw": "PICK(R, red_block, 0)\nPLACE_IN(R, white_basket)",
+        "lora_raw": "PICK(R, red_block, 0)\nPLACE_IN(R, white_basket)",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_IN",
+            "obj": "red_block",
+            "container": "white_basket",
+            "achieved": true,
+            "final_xy_cm": [
+              12.56,
+              1.86
+            ],
+            "cont_xy_cm": [
+              7.08,
+              1.04
+            ],
+            "z_cm": 2.96
+          }
+        ],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_IN",
+            "obj": "red_block",
+            "container": "white_basket",
+            "achieved": true,
+            "final_xy_cm": [
+              12.56,
+              1.86
+            ],
+            "cont_xy_cm": [
+              7.08,
+              1.04
+            ],
+            "z_cm": 2.96
+          }
+        ]
+      },
+      {
+        "id": "va_0017",
+        "category": "inside_single",
+        "instruction": "把面包扔进大白筐。",
+        "scene_objects_cm": {
+          "bread": [
+            -29.7,
+            1.7
+          ]
+        },
+        "teacher_dsl": "PICK(L, bread, 0)\nPLACE_IN(L, white_basket)",
+        "base_raw": "PICK(L, bread, 0)\nPLACE_IN(L, white_basket)",
+        "lora_raw": "PICK(L, bread, 0)\nPLACE_IN(L, white_basket)",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_IN",
+            "obj": "bread",
+            "container": "white_basket",
+            "achieved": true,
+            "final_xy_cm": [
+              6.13,
+              1.03
+            ],
+            "cont_xy_cm": [
+              7.08,
+              1.04
+            ],
+            "z_cm": 3.26
+          }
+        ],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_IN",
+            "obj": "bread",
+            "container": "white_basket",
+            "achieved": true,
+            "final_xy_cm": [
+              6.13,
+              1.03
+            ],
+            "cont_xy_cm": [
+              7.08,
+              1.04
+            ],
+            "z_cm": 3.26
+          }
+        ]
+      },
+      {
+        "id": "va_0000",
+        "category": "relative_single",
+        "instruction": "把红色积木挪到白色篮子右边缘外间隔 5 cm 的桌面上（不要碰篮）。",
+        "scene_objects_cm": {
+          "red_block": [
+            35.9,
+            -5.8
+          ],
+          "yellow_block": [
+            -20.4,
+            3.1
+          ]
+        },
+        "teacher_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+        "base_raw": "PICK(R, red_block, 0)\nOFFSET_FROM(white_basket, 5, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))\nPLACE_IN(R, white_bag)",
+        "lora_raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "line 2: syntax error 'OFFSET_FROM(white_basket, 5, 0)'",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_AT:OFFSET_FROM",
+            "obj": "red_block",
+            "achieved": true,
+            "target_xy_cm": [
+              31.2,
+              1.04
+            ],
+            "final_xy_cm": [
+              31.47,
+              1.17
+            ],
+            "err_cm": 0.3,
+            "z_cm": 2.47,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      },
+      {
+        "id": "va_0001",
+        "category": "relative_single",
+        "instruction": "yellow brick → front 6cm",
+        "scene_objects_cm": {
+          "yellow_block": [
+            -21.8,
+            2.0
+          ],
+          "orange_block": [
+            33.3,
+            -2.9
+          ]
+        },
+        "teacher_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, 0, -6))",
+        "base_raw": "PICK(R, yellow_block, 0)\nOFFSET_FROM(yellow_block, 0, -6)\nPLACE_AT(R, yellow_block, yellow_block)",
+        "lora_raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, 0, -6))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "line 2: syntax error 'OFFSET_FROM(yellow_block, 0, -6)'",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_AT:OFFSET_FROM",
+            "obj": "yellow_block",
+            "achieved": true,
+            "target_xy_cm": [
+              -21.8,
+              -9.6
+            ],
+            "final_xy_cm": [
+              -22.08,
+              -9.34
+            ],
+            "err_cm": 0.38,
+            "z_cm": 2.54,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      },
+      {
+        "id": "va_0002",
+        "category": "relative_single",
+        "instruction": "玩具面包 放 white basket 左外侧 6cm 桌面",
+        "scene_objects_cm": {
+          "bread": [
+            -24.6,
+            3.5
+          ],
+          "blue_block": [
+            -21.1,
+            -9.9
+          ],
+          "red_block": [
+            39.4,
+            -12.1
+          ]
+        },
+        "teacher_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -6, 0))",
+        "base_raw": "PICK(L, bread, 0)\nOFFSET_FROM(left_area, -6, 0)\nPLACE_IN(L, white_basket)\nPICK(R, blue_block, 0)\nOFFSET_FROM(left_area, -6, 0)\nPLACE_IN(R, yellow_basket)\nPICK(L, red_block, 0)\nOFFSET_FROM(right_area, 6, 0)\nPLACE_IN(L, white_bag)\nHANDOFF_TO_R(L, R)\nPICK(R",
+        "lora_raw": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -6, 0))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "line 2: syntax error 'OFFSET_FROM(left_area, -6, 0)'",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_AT:OFFSET_FROM",
+            "obj": "bread",
+            "achieved": true,
+            "target_xy_cm": [
+              -18.24,
+              1.04
+            ],
+            "final_xy_cm": [
+              -18.53,
+              1.29
+            ],
+            "err_cm": 0.38,
+            "z_cm": 1.97,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      },
+      {
+        "id": "va_0009",
+        "category": "relative_single",
+        "instruction": "将橙色木块置于大白筐右壁外侧 7 厘米处的桌面空位。",
+        "scene_objects_cm": {
+          "orange_block": [
+            34.2,
+            -1.0
+          ],
+          "yellow_block": [
+            -20.2,
+            -1.5
+          ]
+        },
+        "teacher_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 7, 0))",
+        "base_raw": "PICK(L, orange_block, 0)\nOFFSET_FROM(orange_block, 7, 0)\nPLACE_AT(L, orange_block, AREA(right_area))\nPLACE_IN(L, white_basket)",
+        "lora_raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 7, 0))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "line 2: syntax error 'OFFSET_FROM(orange_block, 7, 0)'",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_AT:OFFSET_FROM",
+            "obj": "orange_block",
+            "achieved": true,
+            "target_xy_cm": [
+              33.58,
+              1.04
+            ],
+            "final_xy_cm": [
+              33.88,
+              1.25
+            ],
+            "err_cm": 0.36,
+            "z_cm": 2.72,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      },
+      {
+        "id": "va_0014",
+        "category": "relative_single",
+        "instruction": "把红色方块挪到白篮右边缘外间隔 8 cm 的桌面上（不要碰篮）。",
+        "scene_objects_cm": {
+          "red_block": [
+            32.8,
+            -10.0
+          ],
+          "bread": [
+            -29.6,
+            0.8
+          ],
+          "blue_block": [
+            -23.2,
+            -9.3
+          ]
+        },
+        "teacher_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 8, 0))",
+        "base_raw": "PICK(R, red_block, 0)\nOFFSET_FROM(red_block, 8, 0)\nPLACE_AT(R, red_block, AREA(right_area))\nPLACE_IN(R, white_bag)",
+        "lora_raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 8, 0))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "line 2: syntax error 'OFFSET_FROM(red_block, 8, 0)'",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_AT:OFFSET_FROM",
+            "obj": "red_block",
+            "achieved": true,
+            "target_xy_cm": [
+              34.2,
+              1.04
+            ],
+            "final_xy_cm": [
+              34.39,
+              1.12
+            ],
+            "err_cm": 0.21,
+            "z_cm": 2.47,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      },
+      {
+        "id": "va_0018",
+        "category": "relative_single",
+        "instruction": "把红块挪到白篮右边缘外间隔 5 cm 的桌面上（不要碰篮）。",
+        "scene_objects_cm": {
+          "red_block": [
+            32.8,
+            -13.5
+          ],
+          "blue_block": [
+            -19.7,
+            -7.8
+          ],
+          "blue_box": [
+            -21.6,
+            5.1
+          ]
+        },
+        "teacher_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+        "base_raw": "PICK(R, red_block, 0)\nOFFSET_FROM(white_bag, 5, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, 5, 0))\nPLACE_IN(R, white_bag)",
+        "lora_raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "line 2: syntax error 'OFFSET_FROM(white_bag, 5, 0)'",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_AT:OFFSET_FROM",
+            "obj": "red_block",
+            "achieved": true,
+            "target_xy_cm": [
+              31.2,
+              1.04
+            ],
+            "final_xy_cm": [
+              31.4,
+              1.14
+            ],
+            "err_cm": 0.23,
+            "z_cm": 2.47,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      },
+      {
+        "id": "va_0007",
+        "category": "area_single",
+        "instruction": "把黄块拿到左边区域放下。",
+        "scene_objects_cm": {
+          "yellow_block": [
+            -25.2,
+            0.4
+          ]
+        },
+        "teacher_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+        "base_raw": "PICK(L, yellow_block, 0)\nOFFSET_FROM(yellow_block, -19, 15)\nPLACE_IN(L, left_area)",
+        "lora_raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "line 2: syntax error 'OFFSET_FROM(yellow_block, -19, 15)'",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_AT:AREA",
+            "obj": "yellow_block",
+            "achieved": true,
+            "target_xy_cm": [
+              -19.0,
+              15.0
+            ],
+            "final_xy_cm": [
+              -19.31,
+              15.12
+            ],
+            "err_cm": 0.33,
+            "z_cm": 2.54,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      },
+      {
+        "id": "va_0008",
+        "category": "area_single",
+        "instruction": "把橙色方块拿到右区放下。",
+        "scene_objects_cm": {
+          "orange_block": [
+            38.9,
+            5.3
+          ],
+          "red_block": [
+            35.3,
+            -7.5
+          ]
+        },
+        "teacher_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+        "base_raw": "PICK(L, orange_block, 0)\nOFFSET_FROM(orange_block, -10, 0)\nPLACE_AT(L, orange_block, AREA(right_area))\nPLACE_IN(R, white_bag)",
+        "lora_raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "line 2: syntax error 'OFFSET_FROM(orange_block, -10, 0)'",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_AT:AREA",
+            "obj": "orange_block",
+            "achieved": true,
+            "target_xy_cm": [
+              32.0,
+              12.0
+            ],
+            "final_xy_cm": [
+              32.38,
+              11.94
+            ],
+            "err_cm": 0.38,
+            "z_cm": 2.72,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      },
+      {
+        "id": "va_0029",
+        "category": "area_single",
+        "instruction": "Drop the orange brick on the right area of the table.",
+        "scene_objects_cm": {
+          "orange_block": [
+            38.6,
+            5.2
+          ],
+          "bread": [
+            -29.3,
+            2.6
+          ]
+        },
+        "teacher_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+        "base_raw": "PICK(L, orange_block, 0)\nPLACE_AT(L, orange_block, OFFSET_FROM(orange_block, 0, 0))\nPLACE_IN(L, right_area)",
+        "lora_raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "line 3: unknown container 'right_area'",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_AT:AREA",
+            "obj": "orange_block",
+            "achieved": true,
+            "target_xy_cm": [
+              32.0,
+              12.0
+            ],
+            "final_xy_cm": [
+              32.29,
+              11.96
+            ],
+            "err_cm": 0.29,
+            "z_cm": 2.72,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      },
+      {
+        "id": "va_0033",
+        "category": "area_single",
+        "instruction": "把蓝积木拿到左区放下。",
+        "scene_objects_cm": {
+          "blue_block": [
+            -24.9,
+            -10.4
+          ],
+          "bread": [
+            -22.1,
+            0.4
+          ]
+        },
+        "teacher_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, AREA(left_area))",
+        "base_raw": "PICK(L, blue_block, 0)\nPLACE_IN(L, left_area)",
+        "lora_raw": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, AREA(left_area))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "line 2: unknown container 'left_area'",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_AT:AREA",
+            "obj": "blue_block",
+            "achieved": true,
+            "target_xy_cm": [
+              -19.0,
+              15.0
+            ],
+            "final_xy_cm": [
+              -19.25,
+              14.88
+            ],
+            "err_cm": 0.27,
+            "z_cm": 2.47,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      },
+      {
+        "id": "va_0039",
+        "category": "area_single",
+        "instruction": "将面包转移至左区。",
+        "scene_objects_cm": {
+          "bread": [
+            -23.6,
+            2.0
+          ]
+        },
+        "teacher_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, AREA(left_area))",
+        "base_raw": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(left_area, -3, 0))\nHANDOFF_TO_L(R, L)\nPLACE_IN(L, white_basket)",
+        "lora_raw": "PICK(L, bread, 0)\nPLACE_AT(L, bread, AREA(left_area))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "unit must start with PICK",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_AT:AREA",
+            "obj": "bread",
+            "achieved": true,
+            "target_xy_cm": [
+              -19.0,
+              15.0
+            ],
+            "final_xy_cm": [
+              -19.27,
+              15.06
+            ],
+            "err_cm": 0.28,
+            "z_cm": 1.97,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      },
+      {
+        "id": "va_0067",
+        "category": "area_single",
+        "instruction": "把蓝色木块拿到桌面左边的空位放下。",
+        "scene_objects_cm": {
+          "blue_block": [
+            -22.7,
+            -4.2
+          ]
+        },
+        "teacher_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, AREA(left_area))",
+        "base_raw": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(left_area, -3, 0))\nPLACE_IN(L, white_basket)",
+        "lora_raw": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, AREA(left_area))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "unit must start with PICK",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_AT:AREA",
+            "obj": "blue_block",
+            "achieved": true,
+            "target_xy_cm": [
+              -19.0,
+              15.0
+            ],
+            "final_xy_cm": [
+              -19.2,
+              14.83
+            ],
+            "err_cm": 0.26,
+            "z_cm": 2.47,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      },
+      {
+        "id": "va_0010",
+        "category": "two_step",
+        "instruction": "Carry out the following sequence: move the bread into the yellow basket, and then put the red cube on the table outside the right wall of the white basket by 5 cm.",
+        "scene_objects_cm": {
+          "bread": [
+            -27.2,
+            4.2
+          ],
+          "red_block": [
+            35.8,
+            -11.9
+          ]
+        },
+        "teacher_dsl": "PICK(L, bread, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+        "base_raw": "PICK(L, bread, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, red_block, 0)\nOFFSET_FROM(white_basket, -5, 0)\nPLACE_AT(R, red_block, ABS(34, -11))",
+        "lora_raw": "PICK(L, bread, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "line 4: syntax error 'OFFSET_FROM(white_basket, -5, 0)'",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_IN",
+            "obj": "bread",
+            "container": "yellow_basket",
+            "achieved": true,
+            "final_xy_cm": [
+              -34.31,
+              28.58
+            ],
+            "cont_xy_cm": [
+              -32.0,
+              28.0
+            ],
+            "z_cm": 2.46
+          },
+          {
+            "step": 3,
+            "kind": "PLACE_AT:OFFSET_FROM",
+            "obj": "red_block",
+            "achieved": true,
+            "target_xy_cm": [
+              31.2,
+              1.04
+            ],
+            "final_xy_cm": [
+              31.43,
+              1.3
+            ],
+            "err_cm": 0.35,
+            "z_cm": 2.47,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      },
+      {
+        "id": "va_0011",
+        "category": "two_step",
+        "instruction": "按顺序操作：先把橙块收进大白筐，接着把红色木块收进白色袋子。",
+        "scene_objects_cm": {
+          "orange_block": [
+            36.5,
+            3.8
+          ],
+          "red_block": [
+            37.3,
+            -10.6
+          ],
+          "blue_box": [
+            -18.2,
+            -1.8
+          ]
+        },
+        "teacher_dsl": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)\nPICK(R, red_block, 0)\nPLACE_IN(R, white_bag)",
+        "base_raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)\nPICK(R, red_block, 0)\nPLACE_IN(R, white_bag)",
+        "lora_raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)\nPICK(R, red_block, 0)\nPLACE_IN(R, white_bag)",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_IN",
+            "obj": "orange_block",
+            "container": "white_basket",
+            "achieved": true,
+            "final_xy_cm": [
+              11.25,
+              1.51
+            ],
+            "cont_xy_cm": [
+              7.08,
+              1.04
+            ],
+            "z_cm": 3.32
+          },
+          {
+            "step": 3,
+            "kind": "PLACE_IN",
+            "obj": "red_block",
+            "container": "white_bag",
+            "achieved": true,
+            "final_xy_cm": [
+              36.17,
+              26.5
+            ],
+            "cont_xy_cm": [
+              34.0,
+              26.0
+            ],
+            "z_cm": 2.96
+          }
+        ],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_IN",
+            "obj": "orange_block",
+            "container": "white_basket",
+            "achieved": true,
+            "final_xy_cm": [
+              11.25,
+              1.51
+            ],
+            "cont_xy_cm": [
+              7.08,
+              1.04
+            ],
+            "z_cm": 3.32
+          },
+          {
+            "step": 3,
+            "kind": "PLACE_IN",
+            "obj": "red_block",
+            "container": "white_bag",
+            "achieved": true,
+            "final_xy_cm": [
+              36.17,
+              26.5
+            ],
+            "cont_xy_cm": [
+              34.0,
+              26.0
+            ],
+            "z_cm": 2.96
+          }
+        ]
+      },
+      {
+        "id": "va_0016",
+        "category": "two_step",
+        "instruction": "To start, put the blue box on the table outside the left wall of the white basket by 8 cm; once that is done, put the red block on the table outside the right wall of the white basket by 8 cm.",
+        "scene_objects_cm": {
+          "blue_box": [
+            -19.2,
+            3.5
+          ],
+          "red_block": [
+            39.3,
+            -8.9
+          ],
+          "blue_block": [
+            -18.2,
+            -10.3
+          ]
+        },
+        "teacher_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -8, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 8, 0))",
+        "base_raw": "PICK(L, blue_box, 0)\nOFFSET_FROM(white_basket, -8, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -8, 0))\nPICK(R, red_block, 0)\nOFFSET_FROM(white_basket, 8, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 8, 0))",
+        "lora_raw": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -8, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 8, 0))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "line 2: syntax error 'OFFSET_FROM(white_basket, -8, 0)'",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_AT:OFFSET_FROM",
+            "obj": "blue_box",
+            "achieved": true,
+            "target_xy_cm": [
+              -20.44,
+              1.04
+            ],
+            "final_xy_cm": [
+              -20.77,
+              1.25
+            ],
+            "err_cm": 0.39,
+            "z_cm": 2.47,
+            "ref_shift_cm": 0.0
+          },
+          {
+            "step": 3,
+            "kind": "PLACE_AT:OFFSET_FROM",
+            "obj": "red_block",
+            "achieved": true,
+            "target_xy_cm": [
+              34.2,
+              1.04
+            ],
+            "final_xy_cm": [
+              34.42,
+              1.3
+            ],
+            "err_cm": 0.34,
+            "z_cm": 2.47,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      },
+      {
+        "id": "va_0036",
+        "category": "two_step",
+        "instruction": "To start, send the red block to the right area; once that is done, move the orange brick into the big white basket.",
+        "scene_objects_cm": {
+          "red_block": [
+            39.1,
+            -12.0
+          ],
+          "orange_block": [
+            34.0,
+            -1.6
+          ],
+          "bread": [
+            -22.6,
+            6.2
+          ]
+        },
+        "teacher_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, AREA(right_area))\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+        "base_raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(right_area, 0, 0))\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+        "lora_raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, AREA(right_area))\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": true,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": null,
+          "exec_error": "KeyError: \"unknown ref 'right_area'\""
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_AT:AREA",
+            "obj": "red_block",
+            "achieved": true,
+            "target_xy_cm": [
+              32.0,
+              12.0
+            ],
+            "final_xy_cm": [
+              32.18,
+              11.87
+            ],
+            "err_cm": 0.22,
+            "z_cm": 2.47,
+            "ref_shift_cm": 0.0
+          },
+          {
+            "step": 3,
+            "kind": "PLACE_IN",
+            "obj": "orange_block",
+            "container": "white_basket",
+            "achieved": true,
+            "final_xy_cm": [
+              11.6,
+              -1.11
+            ],
+            "cont_xy_cm": [
+              7.08,
+              1.04
+            ],
+            "z_cm": 3.32
+          }
+        ]
+      },
+      {
+        "id": "va_0037",
+        "category": "two_step",
+        "instruction": "To start, put the blue brick on the table outside the left wall of the white basket by 7 cm; once that is done, set the red brick 6 cm directly ahead of its start.",
+        "scene_objects_cm": {
+          "blue_block": [
+            -24.5,
+            -7.1
+          ],
+          "red_block": [
+            32.2,
+            -7.2
+          ]
+        },
+        "teacher_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(red_block, 0, -6))",
+        "base_raw": "PICK(L, blue_block, 0)\nOFFSET_FROM(white_basket, -7, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -7, 0))\nOFFSET_FROM(blue_block, 0, -6)\nPLACE_AT(R, red_block, OFFSET_FROM(red_block, 0, -6))",
+        "lora_raw": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(red_block, 0, -6))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "line 2: syntax error 'OFFSET_FROM(white_basket, -7, 0)'",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_AT:OFFSET_FROM",
+            "obj": "blue_block",
+            "achieved": true,
+            "target_xy_cm": [
+              -19.04,
+              1.04
+            ],
+            "final_xy_cm": [
+              -19.31,
+              1.12
+            ],
+            "err_cm": 0.28,
+            "z_cm": 2.47,
+            "ref_shift_cm": 0.0
+          },
+          {
+            "step": 3,
+            "kind": "PLACE_AT:OFFSET_FROM",
+            "obj": "red_block",
+            "achieved": true,
+            "target_xy_cm": [
+              32.2,
+              -18.4
+            ],
+            "final_xy_cm": [
+              32.66,
+              -18.19
+            ],
+            "err_cm": 0.51,
+            "z_cm": 2.47,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      },
+      {
+        "id": "va_0038",
+        "category": "two_step",
+        "instruction": "依次执行：用左臂把蓝积木送到黄篮里，随后用右臂把橙积木送到白色篮子里。",
+        "scene_objects_cm": {
+          "blue_block": [
+            -23.1,
+            -5.2
+          ],
+          "orange_block": [
+            32.9,
+            -0.4
+          ]
+        },
+        "teacher_dsl": "PICK(L, blue_block, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+        "base_raw": "PICK(L, blue_block, 0)\nPLACE_IN(L, yellow_basket)\nHANDOFF_TO_R(L, R)\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+        "lora_raw": "PICK(L, blue_block, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "unit must start with PICK",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 1,
+            "kind": "PLACE_IN",
+            "obj": "blue_block",
+            "container": "yellow_basket",
+            "achieved": true,
+            "final_xy_cm": [
+              -34.08,
+              28.76
+            ],
+            "cont_xy_cm": [
+              -32.0,
+              28.0
+            ],
+            "z_cm": 2.96
+          },
+          {
+            "step": 3,
+            "kind": "PLACE_IN",
+            "obj": "orange_block",
+            "container": "white_basket",
+            "achieved": true,
+            "final_xy_cm": [
+              12.06,
+              2.89
+            ],
+            "cont_xy_cm": [
+              7.08,
+              1.04
+            ],
+            "z_cm": 3.21
+          }
+        ]
+      },
+      {
+        "id": "va_0005",
+        "category": "handoff",
+        "instruction": "Use the left arm to grab the blue box and pass it to the right arm, which should then set it down at (33.6, -8.3) on the table.",
+        "scene_objects_cm": {
+          "blue_box": [
+            -25.3,
+            7.4
+          ]
+        },
+        "teacher_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(33.6, -8.3))",
+        "base_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 33.6 - (-25.3), -8.3 - 7.4))",
+        "lora_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(33.6, -8.3))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "line 4: bad target 'OFFSET_FROM(blue_box, 33.6 - (-25.3), -8.3 - 7.4)'",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 2,
+            "kind": "PLACE_AT:ABS",
+            "obj": "blue_box",
+            "achieved": true,
+            "target_xy_cm": [
+              33.6,
+              -8.3
+            ],
+            "final_xy_cm": [
+              34.28,
+              -10.36
+            ],
+            "err_cm": 2.17,
+            "z_cm": 2.97,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      },
+      {
+        "id": "va_0006",
+        "category": "handoff",
+        "instruction": "让左臂把左边的蓝色小箱子递给右臂，再由右臂放置到 (31, -10.6) 处。",
+        "scene_objects_cm": {
+          "blue_box": [
+            -19.5,
+            -1.7
+          ]
+        },
+        "teacher_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(31, -10.6))",
+        "base_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, ABS(31, -10.6))",
+        "lora_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(31, -10.6))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "PICK not followed by placement",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 2,
+            "kind": "PLACE_AT:ABS",
+            "obj": "blue_box",
+            "achieved": true,
+            "target_xy_cm": [
+              31.0,
+              -10.6
+            ],
+            "final_xy_cm": [
+              31.32,
+              -12.34
+            ],
+            "err_cm": 1.77,
+            "z_cm": 2.97,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      },
+      {
+        "id": "va_0023",
+        "category": "handoff",
+        "instruction": "Use the left arm to grab the blue box and pass it to the right arm, which should then set it down at (30.1, -13.4) on the table.",
+        "scene_objects_cm": {
+          "blue_box": [
+            -24.8,
+            0.3
+          ],
+          "orange_block": [
+            31.8,
+            1.0
+          ]
+        },
+        "teacher_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(30.1, -13.4))",
+        "base_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 30.1, -13.4))",
+        "lora_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(30.1, -13.4))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "PICK not followed by placement",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 2,
+            "kind": "PLACE_AT:ABS",
+            "obj": "blue_box",
+            "achieved": true,
+            "target_xy_cm": [
+              30.1,
+              -13.4
+            ],
+            "final_xy_cm": [
+              30.54,
+              -15.28
+            ],
+            "err_cm": 1.93,
+            "z_cm": 2.97,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      },
+      {
+        "id": "va_0027",
+        "category": "handoff",
+        "instruction": "让左臂把左边的蓝色小盒递给右臂，再由右臂放置到 (31.3, -16) 处。",
+        "scene_objects_cm": {
+          "blue_box": [
+            -18.6,
+            2.4
+          ],
+          "blue_block": [
+            -25.2,
+            -8.5
+          ]
+        },
+        "teacher_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(31.3, -16))",
+        "base_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 0, -16))\nPLACE_IN(R, white_bag)",
+        "lora_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(31.3, -16))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "PICK not followed by placement",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 2,
+            "kind": "PLACE_AT:ABS",
+            "obj": "blue_box",
+            "achieved": true,
+            "target_xy_cm": [
+              31.3,
+              -16.0
+            ],
+            "final_xy_cm": [
+              31.56,
+              -17.62
+            ],
+            "err_cm": 1.64,
+            "z_cm": 2.97,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      },
+      {
+        "id": "va_0034",
+        "category": "handoff",
+        "instruction": "让左臂把左边的蓝盒子递给右臂，再由右臂放置到 (30.3, -15.1) 处。",
+        "scene_objects_cm": {
+          "blue_box": [
+            -24.3,
+            5.4
+          ]
+        },
+        "teacher_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(30.3, -15.1))",
+        "base_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 30.3 - (-24.3), -15.1 - 5.4))",
+        "lora_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(30.3, -15.1))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "line 4: bad target 'OFFSET_FROM(blue_box, 30.3 - (-24.3), -15.1 - 5.4)'",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 2,
+            "kind": "PLACE_AT:ABS",
+            "obj": "blue_box",
+            "achieved": true,
+            "target_xy_cm": [
+              30.3,
+              -15.1
+            ],
+            "final_xy_cm": [
+              30.57,
+              -17.27
+            ],
+            "err_cm": 2.18,
+            "z_cm": 2.97,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      },
+      {
+        "id": "va_0049",
+        "category": "handoff",
+        "instruction": "Have the left arm pick the blue caddy up and hand it to the right arm; the right arm then places it at (38, -12).",
+        "scene_objects_cm": {
+          "blue_box": [
+            -28.7,
+            7.5
+          ],
+          "blue_block": [
+            -25.9,
+            -5.3
+          ],
+          "orange_block": [
+            36.0,
+            2.5
+          ]
+        },
+        "teacher_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(38, -12))",
+        "base_raw": "PICK(L, blue_block, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_block, 0)\nPLACE_AT(R, blue_block, OFFSET_FROM(blue_block, 0, -12))\nPLACE_AT(R, blue_block, ABS(38, -12))",
+        "lora_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(38, -12))",
+        "oracle_end2end_ok": true,
+        "base": {
+          "parsed_ok": false,
+          "semantic_ok": false,
+          "exec_ok": false,
+          "end2end_ok": false,
+          "parse_error": "PICK not followed by placement",
+          "exec_error": null
+        },
+        "lora": {
+          "parsed_ok": true,
+          "semantic_ok": true,
+          "exec_ok": true,
+          "end2end_ok": true,
+          "parse_error": null,
+          "exec_error": null
+        },
+        "base_goal_checks": [],
+        "lora_goal_checks": [
+          {
+            "step": 2,
+            "kind": "PLACE_AT:ABS",
+            "obj": "blue_box",
+            "achieved": true,
+            "target_xy_cm": [
+              38.0,
+              -12.0
+            ],
+            "final_xy_cm": [
+              38.3,
+              -14.14
+            ],
+            "err_cm": 2.16,
+            "z_cm": 2.97,
+            "ref_shift_cm": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "representative_examples": [
+    {
+      "id": "va_0003",
+      "category": "inside_single",
+      "instruction": "把蓝色小箱子扔进白色收纳篮。",
+      "teacher_dsl": "PICK(L, blue_box, 0)\nPLACE_IN(L, white_basket)",
+      "base_raw": "PICK(L, blue_box, 0)\nPLACE_IN(L, white_basket)",
+      "lora_raw": "PICK(L, blue_box, 0)\nPLACE_IN(L, white_basket)",
+      "base_syntax": true,
+      "lora_syntax": true,
+      "base_semantic": true,
+      "lora_semantic": true
+    },
+    {
+      "id": "va_0004",
+      "category": "inside_single",
+      "instruction": "把橙色木块扔进白色袋子。",
+      "teacher_dsl": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+      "base_raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)\nHANDOFF_TO_L(R, L)\nPICK(L, orange_block, 0)\nPLACE_IN(L, white_bag)",
+      "lora_raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+      "base_syntax": false,
+      "lora_syntax": true,
+      "base_semantic": false,
+      "lora_semantic": true
+    },
+    {
+      "id": "va_0000",
+      "category": "relative_single",
+      "instruction": "把红色积木挪到白色篮子右边缘外间隔 5 cm 的桌面上（不要碰篮）。",
+      "teacher_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+      "base_raw": "PICK(R, red_block, 0)\nOFFSET_FROM(white_basket, 5, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))\nPLACE_IN(R, white_bag)",
+      "lora_raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+      "base_syntax": false,
+      "lora_syntax": true,
+      "base_semantic": false,
+      "lora_semantic": true
+    },
+    {
+      "id": "va_0001",
+      "category": "relative_single",
+      "instruction": "yellow brick → front 6cm",
+      "teacher_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, 0, -6))",
+      "base_raw": "PICK(R, yellow_block, 0)\nOFFSET_FROM(yellow_block, 0, -6)\nPLACE_AT(R, yellow_block, yellow_block)",
+      "lora_raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, 0, -6))",
+      "base_syntax": false,
+      "lora_syntax": true,
+      "base_semantic": false,
+      "lora_semantic": true
+    },
+    {
+      "id": "va_0007",
+      "category": "area_single",
+      "instruction": "把黄块拿到左边区域放下。",
+      "teacher_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+      "base_raw": "PICK(L, yellow_block, 0)\nOFFSET_FROM(yellow_block, -19, 15)\nPLACE_IN(L, left_area)",
+      "lora_raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+      "base_syntax": false,
+      "lora_syntax": true,
+      "base_semantic": false,
+      "lora_semantic": true
+    },
+    {
+      "id": "va_0008",
+      "category": "area_single",
+      "instruction": "把橙色方块拿到右区放下。",
+      "teacher_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+      "base_raw": "PICK(L, orange_block, 0)\nOFFSET_FROM(orange_block, -10, 0)\nPLACE_AT(L, orange_block, AREA(right_area))\nPLACE_IN(R, white_bag)",
+      "lora_raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+      "base_syntax": false,
+      "lora_syntax": true,
+      "base_semantic": false,
+      "lora_semantic": true
+    },
+    {
+      "id": "va_0010",
+      "category": "two_step",
+      "instruction": "Carry out the following sequence: move the bread into the yellow basket, and then put the red cube on the table outside the right wall of the white basket by 5 cm.",
+      "teacher_dsl": "PICK(L, bread, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+      "base_raw": "PICK(L, bread, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, red_block, 0)\nOFFSET_FROM(white_basket, -5, 0)\nPLACE_AT(R, red_block, ABS(34, -11))",
+      "lora_raw": "PICK(L, bread, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+      "base_syntax": false,
+      "lora_syntax": true,
+      "base_semantic": false,
+      "lora_semantic": true
+    },
+    {
+      "id": "va_0011",
+      "category": "two_step",
+      "instruction": "按顺序操作：先把橙块收进大白筐，接着把红色木块收进白色袋子。",
+      "teacher_dsl": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)\nPICK(R, red_block, 0)\nPLACE_IN(R, white_bag)",
+      "base_raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)\nPICK(R, red_block, 0)\nPLACE_IN(R, white_bag)",
+      "lora_raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)\nPICK(R, red_block, 0)\nPLACE_IN(R, white_bag)",
+      "base_syntax": true,
+      "lora_syntax": true,
+      "base_semantic": true,
+      "lora_semantic": true
+    },
+    {
+      "id": "va_0005",
+      "category": "handoff",
+      "instruction": "Use the left arm to grab the blue box and pass it to the right arm, which should then set it down at (33.6, -8.3) on the table.",
+      "teacher_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(33.6, -8.3))",
+      "base_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 33.6 - (-25.3), -8.3 - 7.4))",
+      "lora_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(33.6, -8.3))",
+      "base_syntax": false,
+      "lora_syntax": true,
+      "base_semantic": false,
+      "lora_semantic": true
+    },
+    {
+      "id": "va_0006",
+      "category": "handoff",
+      "instruction": "让左臂把左边的蓝色小箱子递给右臂，再由右臂放置到 (31, -10.6) 处。",
+      "teacher_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(31, -10.6))",
+      "base_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, ABS(31, -10.6))",
+      "lora_raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(31, -10.6))",
+      "base_syntax": false,
+      "lora_syntax": true,
+      "base_semantic": false,
+      "lora_semantic": true
+    }
+  ],
+  "files": {
+    "results_json": "p2_vlm_lora_results.json",
+    "report_md": "P2_VLM蒸馏报告.md",
+    "adapter": [
+      "lora_adapter/adapter_model.safetensors (bf16)",
+      "lora_adapter/adapter_config.json"
+    ],
+    "scripts": [
+      "__pycache__",
+      "build_results.py",
+      "dsl_parser.py",
+      "gen_dataset.py",
+      "mujoco_exec_test.py",
+      "train_and_eval_148.py"
+    ],
+    "raw": [
+      "logs/train_eval_summary.json",
+      "logs/train_eval_148_remote.log",
+      "logs/gen_dataset.log",
+      "logs/mujoco_val30_run.log",
+      "eval_raw/base_val_outputs.jsonl",
+      "eval_raw/lora_val_outputs.jsonl",
+      "eval_raw/base_metrics.json",
+      "eval_raw/lora_metrics.json",
+      "eval_raw/val30_spec.json",
+      "eval_raw/mujoco_val30_results.json",
+      "data/train_dsl.jsonl",
+      "data/val_dsl.jsonl"
+    ]
+  },
+  "notes": [
+    "raw_summary (logs/train_eval_summary.json) 的 model_name 字段是脚本旧默认值 'Qwen3.5-4B ...'，实际训练的基座是 Llama-3.1-8B-Instruct（model_path/params=8.03B 为准）；训练脚本已修正该字段的生成逻辑。",
+    "Qwen3.5-4B（4.21B，HF 缓存快照）在调试阶段实测：加载 9.1s、峰值 8.57GB、单步训练 ~9.7s（grad ckpt，bs=4×~610tok），因线性注意力 torch 降级路径过慢未作为最终基座；Qwen3.5-0.8B 同样走降级路径（~8.4s/step）。",
+    "GPU3 为 148 服务器上完全空闲的 RTX 5090（33.7GB 可用），全程 CUDA_VISIBLE_DEVICES=3，未触碰 GPU0/1（他人 vLLM）与 GPU2（另一训练子智能体）。"
+  ]
+}

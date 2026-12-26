@@ -1,0 +1,76 @@
+{
+  "index": 38,
+  "key": "photo_120",
+  "media_type": "photo",
+  "input_file": "微信图片_20261225012155_120_2.jpg",
+  "image_size": [
+    3840,
+    2160
+  ],
+  "photo_number": 120,
+  "video": null,
+  "video_idx": null,
+  "frame_idx": null,
+  "t_s": null,
+  "video_duration_s": null,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 33.59,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 33.9,
+      "model_latency_s": 33.59,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 15
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "手持蓝色塑料收纳盒特写",
+    "keywords": [
+      "blue_bin",
+      "held_in_hand",
+      "handheld_closeup",
+      "plastic_container",
+      "green_mat",
+      "lab_wall"
+    ],
+    "arms_visible": {
+      "count": 0,
+      "mount_red": false
+    },
+    "objects": [
+      {
+        "id": "blue_parts_bin",
+        "role": "held_object",
+        "held": true,
+        "color_en": "blue",
+        "shape_zh": "蓝色矩形塑料收纳盒",
+        "bbox_1000": [
+          412,
+          407,
+          733,
+          995
+        ],
+        "size_est_cm": [
+          18,
+          12,
+          8
+        ],
+        "pos_xy_cm": null,
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "展示蓝色塑料盒"
+  },
+  "cluster_id": "C08",
+  "is_scene_representative": false
+}

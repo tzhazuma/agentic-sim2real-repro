@@ -1,0 +1,103 @@
+{
+  "index": 8,
+  "key": "photo_089",
+  "media_type": "photo",
+  "input_file": "微信图片_20261225012155_89_2.jpg",
+  "image_size": [
+    3840,
+    2160
+  ],
+  "photo_number": 89,
+  "video": null,
+  "video_idx": null,
+  "frame_idx": null,
+  "t_s": null,
+  "video_duration_s": null,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 29.84,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 30.27,
+      "model_latency_s": 29.84,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "tabletop_layout",
+    "view_angle": {
+      "type": "oblique",
+      "pitch_deg": 45
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "手持黄编织篮与机械臂夹黄面包",
+    "keywords": [
+      "green_mat",
+      "robot_arm",
+      "yellow_basket",
+      "yellow_bread",
+      "held_in_hand",
+      "grasping",
+      "tabletop"
+    ],
+    "arms_visible": {
+      "count": 1,
+      "mount_red": false
+    },
+    "objects": [
+      {
+        "id": "yellow_woven_basket",
+        "role": "held_object",
+        "held": true,
+        "color_en": "yellow",
+        "shape_zh": "椭圆形编织篮",
+        "bbox_1000": [
+          223,
+          550,
+          548,
+          862
+        ],
+        "size_est_cm": [
+          20,
+          15,
+          5
+        ],
+        "pos_xy_cm": [
+          -12,
+          -16
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "yellow_bread",
+        "role": "target",
+        "held": true,
+        "color_en": "yellow",
+        "shape_zh": "不规则面包状物体",
+        "bbox_1000": [
+          478,
+          85,
+          623,
+          268
+        ],
+        "size_est_cm": [
+          10,
+          6,
+          4
+        ],
+        "pos_xy_cm": [
+          4,
+          15
+        ],
+        "pos_confidence": "medium"
+      }
+    ],
+    "expected_goal_state_zh": "将面包放入黄编织篮"
+  },
+  "cluster_id": "C03",
+  "is_scene_representative": false
+}

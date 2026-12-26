@@ -1,0 +1,18 @@
+[bc] ep  1 train_mse 0.1276 val_mse 0.0929 t=1.0s
+[bc] ep  1 EVAL train 0.000 hard 0.000 t=11.0s
+[bc] ep  3 EVAL train 0.500 hard 0.470 t=20.1s
+[bc] ep  5 train_mse 0.0382 val_mse 0.0358 t=20.7s
+[bc] ep  5 EVAL train 1.000 hard 0.993 t=27.7s
+[bc] ep  8 EVAL train 1.000 hard 0.980 t=35.2s
+[bc] ep 10 train_mse 0.0264 val_mse 0.0257 t=36.0s
+[bc] ep 10 EVAL train 1.000 hard 1.000 t=42.5s
+[bc] ep 15 train_mse 0.0230 val_mse 0.0230 t=44.1s
+[bc] ep 15 EVAL train 1.000 hard 1.000 t=50.6s
+[bc] ep 20 train_mse 0.0221 val_mse 0.0224 t=51.9s
+[bc] ep 20 EVAL train 1.000 hard 1.000 t=59.0s
+[bc] final train 1.000 hard 1.000
+Exception ignored while calling deallocator <function Pool.__del__ at 0x742bd09a3ab0>:
+Traceback (most recent call last):
+  File "/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/multiprocessing/pool.py", line 271, in __del__
+  File "/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/multiprocessing/queues.py", line 391, in put
+AttributeError: 'NoneType' object has no attribute 'dumps'

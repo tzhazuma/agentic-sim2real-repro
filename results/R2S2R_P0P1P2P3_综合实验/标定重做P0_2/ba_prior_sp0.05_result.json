@@ -1,0 +1,52 @@
+{
+  "method": "BA with LK rigid tracks + common-mean local offset prior (sigma_prior=0.05 m) minimizing gauge drift, model selected by silhouette IoU",
+  "params": {
+    "f_px": 893.8,
+    "fovy_deg": 30.061,
+    "cx": -0.0042,
+    "cy": 0.1692,
+    "cz": 0.8709,
+    "cam_yaw": -4.104,
+    "bxL": -0.3856,
+    "byL": 0.2684,
+    "bzL": 0.0,
+    "yawL": -21.793,
+    "bxR": 0.3985,
+    "byR": 0.1379,
+    "bzR": 0.0,
+    "yawR": 158.818
+  },
+  "track_median_err_px": 6.28,
+  "mean_ploc_in_link6_m": [
+    0.0,
+    0.0,
+    0.1893
+  ],
+  "silhouette_iou_24frames": 0.0304,
+  "per_frame_iou": [
+    0.0,
+    0.095,
+    0.029,
+    0.0,
+    0.109,
+    0.015,
+    0.0,
+    0.023,
+    0.006,
+    0.0,
+    0.085,
+    0.031,
+    0.0,
+    0.052,
+    0.0,
+    0.0,
+    0.058,
+    0.047,
+    0.0,
+    0.057,
+    0.022,
+    0.0,
+    0.1,
+    0.0
+  ]
+}

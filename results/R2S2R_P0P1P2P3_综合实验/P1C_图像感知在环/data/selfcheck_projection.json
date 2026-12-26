@@ -1,0 +1,129 @@
+{
+  "n_points": 6,
+  "max_px_err": 0.767,
+  "mean_px_err": 0.504,
+  "threshold_px": 2.0,
+  "passed": true,
+  "rows": [
+    {
+      "i": 0,
+      "world": [
+        -0.3,
+        -0.12,
+        0.03
+      ],
+      "exp_uv": [
+        65.467,
+        341.813
+      ],
+      "det_uv": [
+        64.889,
+        341.667
+      ],
+      "px_err": 0.596,
+      "unproj_rt_err_mm": 0.0,
+      "det_unproj_err_mm": 0.703,
+      "area": 63
+    },
+    {
+      "i": 1,
+      "world": [
+        -0.3,
+        0.14,
+        0.05
+      ],
+      "exp_uv": [
+        60.376,
+        118.842
+      ],
+      "det_uv": [
+        59.75,
+        118.4
+      ],
+      "px_err": 0.767,
+      "unproj_rt_err_mm": 0.0,
+      "det_unproj_err_mm": 0.886,
+      "area": 60
+    },
+    {
+      "i": 2,
+      "world": [
+        -0.12,
+        -0.245,
+        0.02
+      ],
+      "exp_uv": [
+        219.175,
+        445.85
+      ],
+      "det_uv": [
+        218.81,
+        445.714
+      ],
+      "px_err": 0.39,
+      "unproj_rt_err_mm": 0.0,
+      "det_unproj_err_mm": 0.465,
+      "area": 63
+    },
+    {
+      "i": 3,
+      "world": [
+        0.05,
+        -0.25,
+        0.04
+      ],
+      "exp_uv": [
+        362.842,
+        454.211
+      ],
+      "det_uv": [
+        362.382,
+        453.941
+      ],
+      "px_err": 0.533,
+      "unproj_rt_err_mm": 0.0,
+      "det_unproj_err_mm": 0.622,
+      "area": 68
+    },
+    {
+      "i": 4,
+      "world": [
+        0.33,
+        0.14,
+        0.04
+      ],
+      "exp_uv": [
+        602.758,
+        120.042
+      ],
+      "det_uv": [
+        602.828,
+        119.781
+      ],
+      "px_err": 0.27,
+      "unproj_rt_err_mm": 0.0,
+      "det_unproj_err_mm": 0.315,
+      "area": 64
+    },
+    {
+      "i": 5,
+      "world": [
+        0.28,
+        0.24,
+        0.05
+      ],
+      "exp_uv": [
+        562.315,
+        32.301
+      ],
+      "det_uv": [
+        562.25,
+        31.838
+      ],
+      "px_err": 0.467,
+      "unproj_rt_err_mm": 0.0,
+      "det_unproj_err_mm": 0.54,
+      "area": 68
+    }
+  ]
+}

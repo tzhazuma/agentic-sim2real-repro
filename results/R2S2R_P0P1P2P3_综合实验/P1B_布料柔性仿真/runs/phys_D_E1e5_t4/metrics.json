@@ -1,0 +1,152 @@
+{
+  "name": "phys_D_E1e5_t4",
+  "wall_seconds": 41.18,
+  "sim_seconds": 16.72,
+  "n_physics_steps": 8360,
+  "ik_report": {
+    "L": {
+      "hover_pe": 0.00014177267914962632,
+      "hover_ang": 0.00028846089691646334,
+      "down_max_pe": 4.915378397697045e-05,
+      "down_max_ang": 9.957617323244603e-05,
+      "arc_max_pe": 0.00025319383060001696,
+      "arc_max_ang": 0.00040766000382881716,
+      "retract_max_pe": 0.000728195550534331,
+      "retract_max_ang": 0.0005534447677648168
+    },
+    "R": {
+      "hover_pe": 0.00011036473144412547,
+      "hover_ang": 0.00023745180942701404,
+      "down_max_pe": 0.0001940219161506396,
+      "down_max_ang": 0.11916330484283058,
+      "arc_max_pe": 0.00024392868369421512,
+      "arc_max_ang": 0.11323508597185424,
+      "retract_max_pe": 0.0003780891825062725,
+      "retract_max_ang": 0.10098235593365762
+    }
+  },
+  "initial": {
+    "centroid_world": [
+      0.099,
+      0.057,
+      0.0024
+    ],
+    "bbox_world_xy": [
+      -0.0274,
+      -0.056,
+      0.2254,
+      0.17
+    ],
+    "width_m": 0.2527,
+    "height_m": 0.2261,
+    "bbox_px_projected": [
+      297,
+      99,
+      506,
+      286
+    ],
+    "zmax": 0.0024
+  },
+  "folded": {
+    "centroid_world": [
+      0.0985,
+      0.0576,
+      0.0024
+    ],
+    "bbox_world_xy": [
+      -0.028,
+      -0.0556,
+      0.2251,
+      0.1708
+    ],
+    "width_m": 0.253,
+    "height_m": 0.2264,
+    "bbox_px_projected": [
+      296,
+      98,
+      505,
+      285
+    ],
+    "zmax": 0.0024,
+    "z_p05_p95": [
+      0.0024,
+      0.0024
+    ]
+  },
+  "ratios": {
+    "height_ratio_sim": 1.0017,
+    "width_ratio_sim": 1.0013,
+    "height_ratio_real_s3_s0": 0.4388,
+    "width_ratio_real_s3_s0": 0.863,
+    "centroid_shift_world": [
+      -0.0005,
+      0.0006
+    ],
+    "centroid_shift_px": [
+      -0.6,
+      -0.7
+    ]
+  },
+  "real_reference": {
+    "s0_bbox_px": [
+      296,
+      93,
+      515,
+      289
+    ],
+    "s3_bbox_px": [
+      305,
+      103,
+      494,
+      189
+    ],
+    "s0_area_px": 35875,
+    "s3_area_px": 10971,
+    "s0_centroid_px": [
+      396.9,
+      192.7
+    ],
+    "s3_centroid_px": [
+      416.6,
+      149.4
+    ],
+    "height_ratio": 0.4388,
+    "width_ratio": 0.863
+  },
+  "iou": {
+    "sim_folded_vs_real_s3": 0.2798,
+    "sim_folded_vs_ideal_rect_301_96_512_191": 0.4728,
+    "sim_folded_vs_s0_upper_half": 0.4722,
+    "sim_folded_vs_real_s3_renderedmask": null,
+    "sim_initial_vs_real_s0": 0.868
+  },
+  "convergence": {
+    "max_zmax_arc": 0.0026,
+    "min_zmin_all": -0.0009,
+    "final_ncon": 320
+  },
+  "sim_centroids_px": {
+    "initial": [
+      401.5,
+      192.5
+    ],
+    "folded": [
+      400.9,
+      191.8
+    ]
+  },
+  "sim_bboxes_px": {
+    "initial": [
+      297,
+      99,
+      506,
+      286
+    ],
+    "folded": [
+      296,
+      98,
+      505,
+      285
+    ]
+  }
+}

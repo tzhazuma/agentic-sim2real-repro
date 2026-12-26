@@ -1,0 +1,192 @@
+{
+  "index": 36,
+  "key": "photo_118",
+  "media_type": "photo",
+  "input_file": "微信图片_20261225012155_118_2.jpg",
+  "image_size": [
+    3840,
+    2160
+  ],
+  "photo_number": 118,
+  "video": null,
+  "video_idx": null,
+  "frame_idx": null,
+  "t_s": null,
+  "video_duration_s": null,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 30.51,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 30.75,
+      "model_latency_s": 30.51,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 40
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "手持蓝色四凸点积木长条",
+    "keywords": [
+      "blue_block",
+      "held_in_hand",
+      "green_mat",
+      "white_cup",
+      "red_part",
+      "black_mount",
+      "handheld_closeup"
+    ],
+    "arms_visible": {
+      "count": 1,
+      "mount_red": false
+    },
+    "objects": [
+      {
+        "id": "blue_block_bar",
+        "role": "held_object",
+        "held": true,
+        "color_en": "blue",
+        "shape_zh": "四凸点积木长条",
+        "bbox_1000": [
+          438,
+          370,
+          693,
+          607
+        ],
+        "size_est_cm": [
+          13,
+          3,
+          4
+        ],
+        "pos_xy_cm": null,
+        "pos_confidence": "low"
+      },
+      {
+        "id": "white_cup",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "white",
+        "shape_zh": "白色塑料杯",
+        "bbox_1000": [
+          557,
+          548,
+          650,
+          740
+        ],
+        "size_est_cm": [
+          7,
+          7,
+          9
+        ],
+        "pos_xy_cm": [
+          0,
+          -5
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "white_clip",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "white",
+        "shape_zh": "白色卡扣件",
+        "bbox_1000": [
+          503,
+          589,
+          557,
+          733
+        ],
+        "size_est_cm": [
+          8,
+          3,
+          2
+        ],
+        "pos_xy_cm": [
+          -5,
+          -6
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "red_bracket",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "red",
+        "shape_zh": "红色L形支架",
+        "bbox_1000": [
+          633,
+          689,
+          700,
+          884
+        ],
+        "size_est_cm": [
+          6,
+          5,
+          5
+        ],
+        "pos_xy_cm": [
+          5,
+          -12
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "black_mount",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "black",
+        "shape_zh": "黑色支架件",
+        "bbox_1000": [
+          646,
+          506,
+          724,
+          673
+        ],
+        "size_est_cm": [
+          7,
+          5,
+          5
+        ],
+        "pos_xy_cm": [
+          6,
+          -2
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "black_screw",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "black",
+        "shape_zh": "黑色长螺丝",
+        "bbox_1000": [
+          536,
+          818,
+          555,
+          922
+        ],
+        "size_est_cm": [
+          5,
+          1,
+          1
+        ],
+        "pos_xy_cm": [
+          -3,
+          -15
+        ],
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "积木放到桌面或杯附近"
+  },
+  "cluster_id": "C04",
+  "is_scene_representative": false
+}

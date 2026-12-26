@@ -1,0 +1,5231 @@
+{
+ "oracle": {
+  "summary": {
+   "n": 30,
+   "parsed_ok_rate": 1.0,
+   "semantic_ok_rate": 1.0,
+   "exec_ok_rate": 1.0,
+   "end2end_success_rate": 1.0,
+   "n_end2end_ok": 30,
+   "wall_s": 33.0,
+   "by_category": {
+    "area_single": {
+     "n": 6,
+     "end2end_ok": 6,
+     "parsed_ok": 6,
+     "semantic_ok": 6,
+     "exec_ok": 6
+    },
+    "handoff": {
+     "n": 6,
+     "end2end_ok": 6,
+     "parsed_ok": 6,
+     "semantic_ok": 6,
+     "exec_ok": 6
+    },
+    "inside_single": {
+     "n": 6,
+     "end2end_ok": 6,
+     "parsed_ok": 6,
+     "semantic_ok": 6,
+     "exec_ok": 6
+    },
+    "relative_single": {
+     "n": 6,
+     "end2end_ok": 6,
+     "parsed_ok": 6,
+     "semantic_ok": 6,
+     "exec_ok": 6
+    },
+    "two_step": {
+     "n": 6,
+     "end2end_ok": 6,
+     "parsed_ok": 6,
+     "semantic_ok": 6,
+     "exec_ok": 6
+    }
+   }
+  },
+  "results": [
+   {
+    "which": "oracle",
+    "id": "va_0003",
+    "category": "inside_single",
+    "raw": "PICK(L, blue_box, 0)\nPLACE_IN(L, white_basket)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "blue_box",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       3.49,
+       3.36
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 3.46
+     }
+    ],
+    "exec_wall_s": 0.85,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "L",
+      "obj": "blue_box",
+      "target_xy_cm": [
+       2.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": -0.21799999996900554,
+       "py": 0.06000000000254583,
+       "pos_err": {
+        "hover": 0.0132,
+        "desc": 0.0051,
+        "lift": 0.0155
+       },
+       "obj_z_after_lift": 0.1892,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0167,
+       "down": 0.0162,
+       "up": 0.0178
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0004",
+    "category": "inside_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "orange_block",
+      "container": "white_bag",
+      "achieved": true,
+      "final_xy_cm": [
+       36.73,
+       26.44
+      ],
+      "cont_xy_cm": [
+       34.0,
+       26.0
+      ],
+      "z_cm": 3.21
+     }
+    ],
+    "exec_wall_s": 0.73,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "R",
+      "obj": "orange_block",
+      "target_xy_cm": [
+       36.5,
+       26.0
+      ],
+      "drop_z": 0.135,
+      "pick": {
+       "px": 0.3289999999716574,
+       "py": -0.030999999986539982,
+       "pos_err": {
+        "hover": 0.0135,
+        "desc": 0.0047,
+        "lift": 0.0159
+       },
+       "obj_z_after_lift": 0.1917,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0151,
+       "down": 0.0082,
+       "up": 0.0157
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0012",
+    "category": "inside_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "orange_block",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       11.01,
+       0.76
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 3.32
+     }
+    ],
+    "exec_wall_s": 0.79,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "R",
+      "obj": "orange_block",
+      "target_xy_cm": [
+       12.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": 0.384999999970902,
+       "py": 0.04800000001339646,
+       "pos_err": {
+        "hover": 0.0165,
+        "desc": 0.003,
+        "lift": 0.019
+       },
+       "obj_z_after_lift": 0.193,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0167,
+       "down": 0.0151,
+       "up": 0.0185
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0013",
+    "category": "inside_single",
+    "raw": "PICK(L, bread, 0)\nPLACE_IN(L, white_basket)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "bread",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       6.15,
+       1.13
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 3.26
+     }
+    ],
+    "exec_wall_s": 0.75,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "L",
+      "obj": "bread",
+      "target_xy_cm": [
+       2.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": -0.28000000000855246,
+       "py": 0.05399999997003782,
+       "pos_err": {
+        "hover": 0.0159,
+        "desc": 0.0043,
+        "lift": 0.0184
+       },
+       "obj_z_after_lift": 0.1856,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0167,
+       "down": 0.0162,
+       "up": 0.0178
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0015",
+    "category": "inside_single",
+    "raw": "PICK(R, red_block, 0)\nPLACE_IN(R, white_basket)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "red_block",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       12.56,
+       1.86
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 2.96
+     }
+    ],
+    "exec_wall_s": 0.72,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "R",
+      "obj": "red_block",
+      "target_xy_cm": [
+       12.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": 0.3509999999978543,
+       "py": -0.0989999999679024,
+       "pos_err": {
+        "hover": 0.0137,
+        "desc": 0.0056,
+        "lift": 0.0161
+       },
+       "obj_z_after_lift": 0.1899,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0169,
+       "down": 0.0151,
+       "up": 0.0185
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0017",
+    "category": "inside_single",
+    "raw": "PICK(L, bread, 0)\nPLACE_IN(L, white_basket)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "bread",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       6.13,
+       1.03
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 3.26
+     }
+    ],
+    "exec_wall_s": 0.73,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "L",
+      "obj": "bread",
+      "target_xy_cm": [
+       2.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": -0.2970000000082614,
+       "py": 0.016999999969809224,
+       "pos_err": {
+        "hover": 0.0183,
+        "desc": 0.0038,
+        "lift": 0.0208
+       },
+       "obj_z_after_lift": 0.1867,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0166,
+       "down": 0.0162,
+       "up": 0.0178
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0000",
+    "category": "relative_single",
+    "raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "red_block",
+      "achieved": true,
+      "target_xy_cm": [
+       31.2,
+       1.04
+      ],
+      "final_xy_cm": [
+       31.47,
+       1.17
+      ],
+      "err_cm": 0.3,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.71,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "R",
+      "obj": "red_block",
+      "target_xy_cm": [
+       31.2,
+       1.04
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": 0.35899999998865795,
+       "py": -0.058000000029903846,
+       "pos_err": {
+        "hover": 0.0145,
+        "desc": 0.0049,
+        "lift": 0.0169
+       },
+       "obj_z_after_lift": 0.1899,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0148,
+       "down": 0.0064,
+       "up": 0.0172
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0001",
+    "category": "relative_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, 0, -6))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "yellow_block",
+      "achieved": true,
+      "target_xy_cm": [
+       -21.8,
+       -9.6
+      ],
+      "final_xy_cm": [
+       -22.08,
+       -9.34
+      ],
+      "err_cm": 0.38,
+      "z_cm": 2.54,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.71,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "L",
+      "obj": "yellow_block",
+      "target_xy_cm": [
+       -21.8,
+       -9.6
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.21799999999492872,
+       "py": 0.019999999968179683,
+       "pos_err": {
+        "hover": 0.0133,
+        "desc": 0.0057,
+        "lift": 0.0156
+       },
+       "obj_z_after_lift": 0.1898,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0151,
+       "down": 0.0063,
+       "up": 0.017
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0002",
+    "category": "relative_single",
+    "raw": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -6, 0))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "bread",
+      "achieved": true,
+      "target_xy_cm": [
+       -18.24,
+       1.04
+      ],
+      "final_xy_cm": [
+       -18.53,
+       1.29
+      ],
+      "err_cm": 0.38,
+      "z_cm": 1.97,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.72,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "L",
+      "obj": "bread",
+      "target_xy_cm": [
+       -18.24,
+       1.04
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.24599999998406755,
+       "py": 0.03499999997348774,
+       "pos_err": {
+        "hover": 0.0141,
+        "desc": 0.0044,
+        "lift": 0.0165
+       },
+       "obj_z_after_lift": 0.1847,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0143,
+       "down": 0.0072,
+       "up": 0.0167
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0009",
+    "category": "relative_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 7, 0))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "orange_block",
+      "achieved": true,
+      "target_xy_cm": [
+       33.58,
+       1.04
+      ],
+      "final_xy_cm": [
+       33.88,
+       1.25
+      ],
+      "err_cm": 0.36,
+      "z_cm": 2.72,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.64,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "R",
+      "obj": "orange_block",
+      "target_xy_cm": [
+       33.58,
+       1.04
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": 0.3419999999708611,
+       "py": -0.009999999985939199,
+       "pos_err": {
+        "hover": 0.014,
+        "desc": 0.0036,
+        "lift": 0.0164
+       },
+       "obj_z_after_lift": 0.1918,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0157,
+       "down": 0.0058,
+       "up": 0.0181
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0014",
+    "category": "relative_single",
+    "raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 8, 0))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "red_block",
+      "achieved": true,
+      "target_xy_cm": [
+       34.2,
+       1.04
+      ],
+      "final_xy_cm": [
+       34.39,
+       1.12
+      ],
+      "err_cm": 0.21,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.69,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "R",
+      "obj": "red_block",
+      "target_xy_cm": [
+       34.2,
+       1.04
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": 0.3280000000317968,
+       "py": -0.09999999999820022,
+       "pos_err": {
+        "hover": 0.0132,
+        "desc": 0.0058,
+        "lift": 0.0155
+       },
+       "obj_z_after_lift": 0.1895,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0166,
+       "down": 0.0056,
+       "up": 0.0184
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0018",
+    "category": "relative_single",
+    "raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "red_block",
+      "achieved": true,
+      "target_xy_cm": [
+       31.2,
+       1.04
+      ],
+      "final_xy_cm": [
+       31.4,
+       1.14
+      ],
+      "err_cm": 0.23,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.67,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "R",
+      "obj": "red_block",
+      "target_xy_cm": [
+       31.2,
+       1.04
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": 0.328000000031794,
+       "py": -0.13499999999810072,
+       "pos_err": {
+        "hover": 0.0132,
+        "desc": 0.0062,
+        "lift": 0.0153
+       },
+       "obj_z_after_lift": 0.1897,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0156,
+       "down": 0.0064,
+       "up": 0.0172
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0007",
+    "category": "area_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:AREA",
+      "obj": "yellow_block",
+      "achieved": true,
+      "target_xy_cm": [
+       -19.0,
+       15.0
+      ],
+      "final_xy_cm": [
+       -19.31,
+       15.12
+      ],
+      "err_cm": 0.33,
+      "z_cm": 2.54,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.67,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "L",
+      "obj": "yellow_block",
+      "target_xy_cm": [
+       -19.0,
+       15.0
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.2519999999709249,
+       "py": 0.003999999987448994,
+       "pos_err": {
+        "hover": 0.0145,
+        "desc": 0.0047,
+        "lift": 0.0169
+       },
+       "obj_z_after_lift": 0.1903,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0146,
+       "down": 0.008,
+       "up": 0.0167
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0008",
+    "category": "area_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:AREA",
+      "obj": "orange_block",
+      "achieved": true,
+      "target_xy_cm": [
+       32.0,
+       12.0
+      ],
+      "final_xy_cm": [
+       32.38,
+       11.94
+      ],
+      "err_cm": 0.38,
+      "z_cm": 2.72,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.73,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "R",
+      "obj": "orange_block",
+      "target_xy_cm": [
+       32.0,
+       12.0
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": 0.3889999999795447,
+       "py": 0.052999999976196525,
+       "pos_err": {
+        "hover": 0.0168,
+        "desc": 0.0031,
+        "lift": 0.0193
+       },
+       "obj_z_after_lift": 0.1935,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0141,
+       "down": 0.0068,
+       "up": 0.0169
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0029",
+    "category": "area_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:AREA",
+      "obj": "orange_block",
+      "achieved": true,
+      "target_xy_cm": [
+       32.0,
+       12.0
+      ],
+      "final_xy_cm": [
+       32.29,
+       11.96
+      ],
+      "err_cm": 0.29,
+      "z_cm": 2.72,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.67,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "R",
+      "obj": "orange_block",
+      "target_xy_cm": [
+       32.0,
+       12.0
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": 0.3859999999795447,
+       "py": 0.051999999976196525,
+       "pos_err": {
+        "hover": 0.0165,
+        "desc": 0.0032,
+        "lift": 0.019
+       },
+       "obj_z_after_lift": 0.1934,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0141,
+       "down": 0.0068,
+       "up": 0.0169
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0033",
+    "category": "area_single",
+    "raw": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, AREA(left_area))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:AREA",
+      "obj": "blue_block",
+      "achieved": true,
+      "target_xy_cm": [
+       -19.0,
+       15.0
+      ],
+      "final_xy_cm": [
+       -19.25,
+       14.88
+      ],
+      "err_cm": 0.27,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.72,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "L",
+      "obj": "blue_block",
+      "target_xy_cm": [
+       -19.0,
+       15.0
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.2489999999745571,
+       "py": -0.10400000001942304,
+       "pos_err": {
+        "hover": 0.0136,
+        "desc": 0.005,
+        "lift": 0.0159
+       },
+       "obj_z_after_lift": 0.1903,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0153,
+       "down": 0.008,
+       "up": 0.0167
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0039",
+    "category": "area_single",
+    "raw": "PICK(L, bread, 0)\nPLACE_AT(L, bread, AREA(left_area))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:AREA",
+      "obj": "bread",
+      "achieved": true,
+      "target_xy_cm": [
+       -19.0,
+       15.0
+      ],
+      "final_xy_cm": [
+       -19.27,
+       15.06
+      ],
+      "err_cm": 0.28,
+      "z_cm": 1.97,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.65,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "L",
+      "obj": "bread",
+      "target_xy_cm": [
+       -19.0,
+       15.0
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.23600000002402813,
+       "py": 0.020000000020183473,
+       "pos_err": {
+        "hover": 0.0138,
+        "desc": 0.0046,
+        "lift": 0.0161
+       },
+       "obj_z_after_lift": 0.1845,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0147,
+       "down": 0.008,
+       "up": 0.0167
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0067",
+    "category": "area_single",
+    "raw": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, AREA(left_area))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:AREA",
+      "obj": "blue_block",
+      "achieved": true,
+      "target_xy_cm": [
+       -19.0,
+       15.0
+      ],
+      "final_xy_cm": [
+       -19.2,
+       14.83
+      ],
+      "err_cm": 0.26,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.66,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "L",
+      "obj": "blue_block",
+      "target_xy_cm": [
+       -19.0,
+       15.0
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.22700000003071918,
+       "py": -0.04200000001004302,
+       "pos_err": {
+        "hover": 0.0134,
+        "desc": 0.0052,
+        "lift": 0.0157
+       },
+       "obj_z_after_lift": 0.1897,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0152,
+       "down": 0.008,
+       "up": 0.0167
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0010",
+    "category": "two_step",
+    "raw": "PICK(L, bread, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "bread",
+      "container": "yellow_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       -34.31,
+       28.58
+      ],
+      "cont_xy_cm": [
+       -32.0,
+       28.0
+      ],
+      "z_cm": 2.46
+     },
+     {
+      "step": 3,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "red_block",
+      "achieved": true,
+      "target_xy_cm": [
+       31.2,
+       1.04
+      ],
+      "final_xy_cm": [
+       31.43,
+       1.3
+      ],
+      "err_cm": 0.35,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 1.39,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "L",
+      "obj": "bread",
+      "target_xy_cm": [
+       -34.5,
+       28.0
+      ],
+      "drop_z": 0.135,
+      "pick": {
+       "px": -0.27199999998394886,
+       "py": 0.04199999997364039,
+       "pos_err": {
+        "hover": 0.0155,
+        "desc": 0.0041,
+        "lift": 0.018
+       },
+       "obj_z_after_lift": 0.1853,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0134,
+       "down": 0.0075,
+       "up": 0.0134
+      }
+     },
+     {
+      "unit": 2,
+      "kind": "PLACE_AT",
+      "arm": "R",
+      "obj": "red_block",
+      "target_xy_cm": [
+       31.2,
+       1.04
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": 0.3580000008630802,
+       "py": -0.11899999994132766,
+       "pos_err": {
+        "hover": 0.0137,
+        "desc": 0.0056,
+        "lift": 0.016
+       },
+       "obj_z_after_lift": 0.1897,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0153,
+       "down": 0.0064,
+       "up": 0.0172
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0011",
+    "category": "two_step",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)\nPICK(R, red_block, 0)\nPLACE_IN(R, white_bag)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "orange_block",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       11.25,
+       1.51
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 3.32
+     },
+     {
+      "step": 3,
+      "kind": "PLACE_IN",
+      "obj": "red_block",
+      "container": "white_bag",
+      "achieved": true,
+      "final_xy_cm": [
+       36.17,
+       26.5
+      ],
+      "cont_xy_cm": [
+       34.0,
+       26.0
+      ],
+      "z_cm": 2.96
+     }
+    ],
+    "exec_wall_s": 1.5,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "R",
+      "obj": "orange_block",
+      "target_xy_cm": [
+       12.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": 0.36500000003215566,
+       "py": 0.03800000000188386,
+       "pos_err": {
+        "hover": 0.0151,
+        "desc": 0.0041,
+        "lift": 0.0176
+       },
+       "obj_z_after_lift": 0.1924,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0167,
+       "down": 0.0151,
+       "up": 0.0185
+      }
+     },
+     {
+      "unit": 2,
+      "kind": "PLACE_IN",
+      "arm": "R",
+      "obj": "red_block",
+      "target_xy_cm": [
+       36.5,
+       26.0
+      ],
+      "drop_z": 0.135,
+      "pick": {
+       "px": 0.3729999991827363,
+       "py": -0.10600000032180511,
+       "pos_err": {
+        "hover": 0.0144,
+        "desc": 0.0052,
+        "lift": 0.0168
+       },
+       "obj_z_after_lift": 0.1901,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0152,
+       "down": 0.0082,
+       "up": 0.0157
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0016",
+    "category": "two_step",
+    "raw": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -8, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 8, 0))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "blue_box",
+      "achieved": true,
+      "target_xy_cm": [
+       -20.44,
+       1.04
+      ],
+      "final_xy_cm": [
+       -20.77,
+       1.25
+      ],
+      "err_cm": 0.39,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     },
+     {
+      "step": 3,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "red_block",
+      "achieved": true,
+      "target_xy_cm": [
+       34.2,
+       1.04
+      ],
+      "final_xy_cm": [
+       34.42,
+       1.3
+      ],
+      "err_cm": 0.34,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 1.4,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "L",
+      "obj": "blue_box",
+      "target_xy_cm": [
+       -20.44,
+       1.04
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.19200000002981255,
+       "py": 0.03499999998962866,
+       "pos_err": {
+        "hover": 0.0131,
+        "desc": 0.0049,
+        "lift": 0.0153
+       },
+       "obj_z_after_lift": 0.189,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0151,
+       "down": 0.0065,
+       "up": 0.0171
+      }
+     },
+     {
+      "unit": 2,
+      "kind": "PLACE_AT",
+      "arm": "R",
+      "obj": "red_block",
+      "target_xy_cm": [
+       34.2,
+       1.04
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": 0.393000000834676,
+       "py": -0.08899999994459068,
+       "pos_err": {
+        "hover": 0.0161,
+        "desc": 0.0048,
+        "lift": 0.0186
+       },
+       "obj_z_after_lift": 0.1911,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.016,
+       "down": 0.0056,
+       "up": 0.0184
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0036",
+    "category": "two_step",
+    "raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, AREA(right_area))\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:AREA",
+      "obj": "red_block",
+      "achieved": true,
+      "target_xy_cm": [
+       32.0,
+       12.0
+      ],
+      "final_xy_cm": [
+       32.18,
+       11.87
+      ],
+      "err_cm": 0.22,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     },
+     {
+      "step": 3,
+      "kind": "PLACE_IN",
+      "obj": "orange_block",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       11.6,
+       -1.11
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 3.32
+     }
+    ],
+    "exec_wall_s": 1.42,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "R",
+      "obj": "red_block",
+      "target_xy_cm": [
+       32.0,
+       12.0
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": 0.39100000003174923,
+       "py": -0.11999999999784175,
+       "pos_err": {
+        "hover": 0.015,
+        "desc": 0.0046,
+        "lift": 0.0173
+       },
+       "obj_z_after_lift": 0.1904,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0151,
+       "down": 0.0068,
+       "up": 0.0169
+      }
+     },
+     {
+      "unit": 2,
+      "kind": "PLACE_IN",
+      "arm": "R",
+      "obj": "orange_block",
+      "target_xy_cm": [
+       12.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": 0.33999999943289083,
+       "py": -0.01599999943113057,
+       "pos_err": {
+        "hover": 0.0139,
+        "desc": 0.0045,
+        "lift": 0.0163
+       },
+       "obj_z_after_lift": 0.1919,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0167,
+       "down": 0.0151,
+       "up": 0.0185
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0037",
+    "category": "two_step",
+    "raw": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(red_block, 0, -6))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "blue_block",
+      "achieved": true,
+      "target_xy_cm": [
+       -19.04,
+       1.04
+      ],
+      "final_xy_cm": [
+       -19.31,
+       1.12
+      ],
+      "err_cm": 0.28,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     },
+     {
+      "step": 3,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "red_block",
+      "achieved": true,
+      "target_xy_cm": [
+       32.2,
+       -18.4
+      ],
+      "final_xy_cm": [
+       32.66,
+       -18.19
+      ],
+      "err_cm": 0.51,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 1.39,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "L",
+      "obj": "blue_block",
+      "target_xy_cm": [
+       -19.04,
+       1.04
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.24500000000974123,
+       "py": -0.07100000003023052,
+       "pos_err": {
+        "hover": 0.0138,
+        "desc": 0.0048,
+        "lift": 0.0161
+       },
+       "obj_z_after_lift": 0.1901,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0146,
+       "down": 0.0069,
+       "up": 0.0168
+      }
+     },
+     {
+      "unit": 2,
+      "kind": "PLACE_AT",
+      "arm": "R",
+      "obj": "red_block",
+      "target_xy_cm": [
+       32.2,
+       -18.4
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": 0.32200000080790814,
+       "py": -0.07199999995163045,
+       "pos_err": {
+        "hover": 0.0132,
+        "desc": 0.0059,
+        "lift": 0.0155
+       },
+       "obj_z_after_lift": 0.1894,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0148,
+       "down": 0.0078,
+       "up": 0.0167
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0038",
+    "category": "two_step",
+    "raw": "PICK(L, blue_block, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "blue_block",
+      "container": "yellow_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       -34.08,
+       28.76
+      ],
+      "cont_xy_cm": [
+       -32.0,
+       28.0
+      ],
+      "z_cm": 2.96
+     },
+     {
+      "step": 3,
+      "kind": "PLACE_IN",
+      "obj": "orange_block",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       12.06,
+       2.89
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 3.21
+     }
+    ],
+    "exec_wall_s": 1.47,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "L",
+      "obj": "blue_block",
+      "target_xy_cm": [
+       -34.5,
+       28.0
+      ],
+      "drop_z": 0.135,
+      "pick": {
+       "px": -0.230999999996731,
+       "py": -0.0520000000315303,
+       "pos_err": {
+        "hover": 0.0135,
+        "desc": 0.0051,
+        "lift": 0.0158
+       },
+       "obj_z_after_lift": 0.1898,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0136,
+       "down": 0.0075,
+       "up": 0.0134
+      }
+     },
+     {
+      "unit": 2,
+      "kind": "PLACE_IN",
+      "arm": "R",
+      "obj": "orange_block",
+      "target_xy_cm": [
+       12.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": 0.3290000003234448,
+       "py": -0.003999999214747943,
+       "pos_err": {
+        "hover": 0.0136,
+        "desc": 0.0037,
+        "lift": 0.0159
+       },
+       "obj_z_after_lift": 0.1916,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0167,
+       "down": 0.0151,
+       "up": 0.0185
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0005",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(33.6, -8.3))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 2,
+      "kind": "PLACE_AT:ABS",
+      "obj": "blue_box",
+      "achieved": true,
+      "target_xy_cm": [
+       33.6,
+       -8.3
+      ],
+      "final_xy_cm": [
+       34.28,
+       -10.36
+      ],
+      "err_cm": 2.17,
+      "z_cm": 2.97,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 1.51,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "handoff+PLACE_AT",
+      "arm_pick": "L",
+      "arm_place": "R",
+      "obj": "blue_box",
+      "target_xy_cm": [
+       33.6,
+       -8.3
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.2529999999681355,
+       "py": 0.07399999999850676,
+       "pos_err": {
+        "hover": 0.014,
+        "desc": 0.0035,
+        "lift": 0.0164
+       },
+       "obj_z_after_lift": 0.1894,
+       "grasped": true
+      },
+      "handoff": {
+       "src_pre": 0.0091,
+       "src_H": 0.0036,
+       "dst_pre": 0.0122,
+       "dst_H": 0.0309,
+       "src_up": 0.0297,
+       "dst_up": 0.0371
+      },
+      "place": {
+       "to_target": 0.0165,
+       "down": 0.0057,
+       "up": 0.0176
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0006",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(31, -10.6))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 2,
+      "kind": "PLACE_AT:ABS",
+      "obj": "blue_box",
+      "achieved": true,
+      "target_xy_cm": [
+       31.0,
+       -10.6
+      ],
+      "final_xy_cm": [
+       31.32,
+       -12.34
+      ],
+      "err_cm": 1.77,
+      "z_cm": 2.97,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 1.5,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "handoff+PLACE_AT",
+      "arm_pick": "L",
+      "arm_place": "R",
+      "obj": "blue_box",
+      "target_xy_cm": [
+       31.0,
+       -10.6
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.19499999996900433,
+       "py": -0.016999999997426518,
+       "pos_err": {
+        "hover": 0.0131,
+        "desc": 0.0045,
+        "lift": 0.0153
+       },
+       "obj_z_after_lift": 0.1892,
+       "grasped": true
+      },
+      "handoff": {
+       "src_pre": 0.009,
+       "src_H": 0.0037,
+       "dst_pre": 0.0122,
+       "dst_H": 0.0312,
+       "src_up": 0.0296,
+       "dst_up": 0.0371
+      },
+      "place": {
+       "to_target": 0.0161,
+       "down": 0.0069,
+       "up": 0.0168
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0023",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(30.1, -13.4))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 2,
+      "kind": "PLACE_AT:ABS",
+      "obj": "blue_box",
+      "achieved": true,
+      "target_xy_cm": [
+       30.1,
+       -13.4
+      ],
+      "final_xy_cm": [
+       30.54,
+       -15.28
+      ],
+      "err_cm": 1.93,
+      "z_cm": 2.97,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 1.53,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "handoff+PLACE_AT",
+      "arm_pick": "L",
+      "arm_place": "R",
+      "obj": "blue_box",
+      "target_xy_cm": [
+       30.1,
+       -13.4
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.2480000000160827,
+       "py": 0.0030000000267804035,
+       "pos_err": {
+        "hover": 0.0143,
+        "desc": 0.0033,
+        "lift": 0.0167
+       },
+       "obj_z_after_lift": 0.1895,
+       "grasped": true
+      },
+      "handoff": {
+       "src_pre": 0.0086,
+       "src_H": 0.0036,
+       "dst_pre": 0.0122,
+       "dst_H": 0.0309,
+       "src_up": 0.0297,
+       "dst_up": 0.0371
+      },
+      "place": {
+       "to_target": 0.0161,
+       "down": 0.0073,
+       "up": 0.0167
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0027",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(31.3, -16))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 2,
+      "kind": "PLACE_AT:ABS",
+      "obj": "blue_box",
+      "achieved": true,
+      "target_xy_cm": [
+       31.3,
+       -16.0
+      ],
+      "final_xy_cm": [
+       31.56,
+       -17.62
+      ],
+      "err_cm": 1.64,
+      "z_cm": 2.97,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 1.53,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "handoff+PLACE_AT",
+      "arm_pick": "L",
+      "arm_place": "R",
+      "obj": "blue_box",
+      "target_xy_cm": [
+       31.3,
+       -16.0
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.186000000029773,
+       "py": 0.023999999989686324,
+       "pos_err": {
+        "hover": 0.0131,
+        "desc": 0.0052,
+        "lift": 0.0153
+       },
+       "obj_z_after_lift": 0.189,
+       "grasped": true
+      },
+      "handoff": {
+       "src_pre": 0.0092,
+       "src_H": 0.0035,
+       "dst_pre": 0.0122,
+       "dst_H": 0.0312,
+       "src_up": 0.0296,
+       "dst_up": 0.0371
+      },
+      "place": {
+       "to_target": 0.0162,
+       "down": 0.0076,
+       "up": 0.0167
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0034",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(30.3, -15.1))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 2,
+      "kind": "PLACE_AT:ABS",
+      "obj": "blue_box",
+      "achieved": true,
+      "target_xy_cm": [
+       30.3,
+       -15.1
+      ],
+      "final_xy_cm": [
+       30.57,
+       -17.27
+      ],
+      "err_cm": 2.18,
+      "z_cm": 2.97,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 1.52,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "handoff+PLACE_AT",
+      "arm_pick": "L",
+      "arm_place": "R",
+      "obj": "blue_box",
+      "target_xy_cm": [
+       30.3,
+       -15.1
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.24299999998473348,
+       "py": 0.05399999997198625,
+       "pos_err": {
+        "hover": 0.0138,
+        "desc": 0.0036,
+        "lift": 0.0162
+       },
+       "obj_z_after_lift": 0.1893,
+       "grasped": true
+      },
+      "handoff": {
+       "src_pre": 0.0089,
+       "src_H": 0.0033,
+       "dst_pre": 0.0122,
+       "dst_H": 0.0309,
+       "src_up": 0.0297,
+       "dst_up": 0.0371
+      },
+      "place": {
+       "to_target": 0.0162,
+       "down": 0.0079,
+       "up": 0.0167
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "oracle",
+    "id": "va_0049",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(38, -12))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 2,
+      "kind": "PLACE_AT:ABS",
+      "obj": "blue_box",
+      "achieved": true,
+      "target_xy_cm": [
+       38.0,
+       -12.0
+      ],
+      "final_xy_cm": [
+       38.3,
+       -14.14
+      ],
+      "err_cm": 2.16,
+      "z_cm": 2.97,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 1.6,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "handoff+PLACE_AT",
+      "arm_pick": "L",
+      "arm_place": "R",
+      "obj": "blue_box",
+      "target_xy_cm": [
+       38.0,
+       -12.0
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.28699999999987275,
+       "py": 0.07499999996840984,
+       "pos_err": {
+        "hover": 0.016,
+        "desc": 0.003,
+        "lift": 0.0185
+       },
+       "obj_z_after_lift": 0.1903,
+       "grasped": true
+      },
+      "handoff": {
+       "src_pre": 0.009,
+       "src_H": 0.0038,
+       "dst_pre": 0.0122,
+       "dst_H": 0.0309,
+       "src_up": 0.0297,
+       "dst_up": 0.037
+      },
+      "place": {
+       "to_target": 0.0176,
+       "down": 0.0058,
+       "up": 0.0189
+      }
+     }
+    ],
+    "end2end_ok": true
+   }
+  ]
+ },
+ "base": {
+  "summary": {
+   "n": 30,
+   "parsed_ok_rate": 0.2333,
+   "semantic_ok_rate": 0.1667,
+   "exec_ok_rate": 0.2,
+   "end2end_success_rate": 0.1667,
+   "n_end2end_ok": 5,
+   "wall_s": 5.6,
+   "by_category": {
+    "area_single": {
+     "n": 6,
+     "end2end_ok": 0,
+     "parsed_ok": 0,
+     "semantic_ok": 0,
+     "exec_ok": 0
+    },
+    "handoff": {
+     "n": 6,
+     "end2end_ok": 0,
+     "parsed_ok": 0,
+     "semantic_ok": 0,
+     "exec_ok": 0
+    },
+    "inside_single": {
+     "n": 6,
+     "end2end_ok": 4,
+     "parsed_ok": 5,
+     "semantic_ok": 4,
+     "exec_ok": 5
+    },
+    "relative_single": {
+     "n": 6,
+     "end2end_ok": 0,
+     "parsed_ok": 0,
+     "semantic_ok": 0,
+     "exec_ok": 0
+    },
+    "two_step": {
+     "n": 6,
+     "end2end_ok": 1,
+     "parsed_ok": 2,
+     "semantic_ok": 1,
+     "exec_ok": 1
+    }
+   }
+  },
+  "results": [
+   {
+    "which": "base",
+    "id": "va_0003",
+    "category": "inside_single",
+    "raw": "PICK(L, blue_box, 0)\nPLACE_IN(L, white_basket)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "blue_box",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       3.49,
+       3.36
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 3.46
+     }
+    ],
+    "exec_wall_s": 0.73,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "L",
+      "obj": "blue_box",
+      "target_xy_cm": [
+       2.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": -0.21799999996900554,
+       "py": 0.06000000000254583,
+       "pos_err": {
+        "hover": 0.0132,
+        "desc": 0.0051,
+        "lift": 0.0155
+       },
+       "obj_z_after_lift": 0.1892,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0167,
+       "down": 0.0162,
+       "up": 0.0178
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "base",
+    "id": "va_0004",
+    "category": "inside_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)\nHANDOFF_TO_L(R, L)\nPICK(L, orange_block, 0)\nPLACE_IN(L, white_bag)",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "unit must start with PICK",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: unit must start with PICK",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0012",
+    "category": "inside_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": false,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "orange_block",
+      "container": "white_bag",
+      "achieved": true,
+      "final_xy_cm": [
+       36.72,
+       26.06
+      ],
+      "cont_xy_cm": [
+       34.0,
+       26.0
+      ],
+      "z_cm": 3.21
+     }
+    ],
+    "exec_wall_s": 0.69,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "R",
+      "obj": "orange_block",
+      "target_xy_cm": [
+       36.5,
+       26.0
+      ],
+      "drop_z": 0.135,
+      "pick": {
+       "px": 0.384999999970902,
+       "py": 0.04800000001339646,
+       "pos_err": {
+        "hover": 0.0165,
+        "desc": 0.003,
+        "lift": 0.019
+       },
+       "obj_z_after_lift": 0.193,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0144,
+       "down": 0.0082,
+       "up": 0.0157
+      }
+     }
+    ],
+    "end2end_ok": false
+   },
+   {
+    "which": "base",
+    "id": "va_0013",
+    "category": "inside_single",
+    "raw": "PICK(L, bread, 0)\nPLACE_IN(L, white_basket)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "bread",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       6.15,
+       1.13
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 3.26
+     }
+    ],
+    "exec_wall_s": 0.74,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "L",
+      "obj": "bread",
+      "target_xy_cm": [
+       2.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": -0.28000000000855246,
+       "py": 0.05399999997003782,
+       "pos_err": {
+        "hover": 0.0159,
+        "desc": 0.0043,
+        "lift": 0.0184
+       },
+       "obj_z_after_lift": 0.1856,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0167,
+       "down": 0.0162,
+       "up": 0.0178
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "base",
+    "id": "va_0015",
+    "category": "inside_single",
+    "raw": "PICK(R, red_block, 0)\nPLACE_IN(R, white_basket)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "red_block",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       12.56,
+       1.86
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 2.96
+     }
+    ],
+    "exec_wall_s": 0.72,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "R",
+      "obj": "red_block",
+      "target_xy_cm": [
+       12.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": 0.3509999999978543,
+       "py": -0.0989999999679024,
+       "pos_err": {
+        "hover": 0.0137,
+        "desc": 0.0056,
+        "lift": 0.0161
+       },
+       "obj_z_after_lift": 0.1899,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0169,
+       "down": 0.0151,
+       "up": 0.0185
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "base",
+    "id": "va_0017",
+    "category": "inside_single",
+    "raw": "PICK(L, bread, 0)\nPLACE_IN(L, white_basket)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "bread",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       6.13,
+       1.03
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 3.26
+     }
+    ],
+    "exec_wall_s": 0.71,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "L",
+      "obj": "bread",
+      "target_xy_cm": [
+       2.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": -0.2970000000082614,
+       "py": 0.016999999969809224,
+       "pos_err": {
+        "hover": 0.0183,
+        "desc": 0.0038,
+        "lift": 0.0208
+       },
+       "obj_z_after_lift": 0.1867,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0166,
+       "down": 0.0162,
+       "up": 0.0178
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "base",
+    "id": "va_0000",
+    "category": "relative_single",
+    "raw": "PICK(R, red_block, 0)\nOFFSET_FROM(white_basket, 5, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))\nPLACE_IN(R, white_bag)",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "line 2: syntax error 'OFFSET_FROM(white_basket, 5, 0)'",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: line 2: syntax error 'OFFSET_FROM(white_basket, 5, 0)'",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0001",
+    "category": "relative_single",
+    "raw": "PICK(R, yellow_block, 0)\nOFFSET_FROM(yellow_block, 0, -6)\nPLACE_AT(R, yellow_block, yellow_block)",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "line 2: syntax error 'OFFSET_FROM(yellow_block, 0, -6)'",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: line 2: syntax error 'OFFSET_FROM(yellow_block, 0, -6)'",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0002",
+    "category": "relative_single",
+    "raw": "PICK(L, bread, 0)\nOFFSET_FROM(left_area, -6, 0)\nPLACE_IN(L, white_basket)\nPICK(R, blue_block, 0)\nOFFSET_FROM(left_area, -6, 0)\nPLACE_IN(R, yellow_basket)\nPICK(L, red_block, 0)\nOFFSET_FROM(right_area, 6, 0)\nPLACE_IN(L, white_bag)\nHANDOFF_TO_R(L, R)\nPICK(R",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "line 2: syntax error 'OFFSET_FROM(left_area, -6, 0)'",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: line 2: syntax error 'OFFSET_FROM(left_area, -6, 0)'",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0009",
+    "category": "relative_single",
+    "raw": "PICK(L, orange_block, 0)\nOFFSET_FROM(orange_block, 7, 0)\nPLACE_AT(L, orange_block, AREA(right_area))\nPLACE_IN(L, white_basket)",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "line 2: syntax error 'OFFSET_FROM(orange_block, 7, 0)'",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: line 2: syntax error 'OFFSET_FROM(orange_block, 7, 0)'",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0014",
+    "category": "relative_single",
+    "raw": "PICK(R, red_block, 0)\nOFFSET_FROM(red_block, 8, 0)\nPLACE_AT(R, red_block, AREA(right_area))\nPLACE_IN(R, white_bag)",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "line 2: syntax error 'OFFSET_FROM(red_block, 8, 0)'",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: line 2: syntax error 'OFFSET_FROM(red_block, 8, 0)'",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0018",
+    "category": "relative_single",
+    "raw": "PICK(R, red_block, 0)\nOFFSET_FROM(white_bag, 5, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, 5, 0))\nPLACE_IN(R, white_bag)",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "line 2: syntax error 'OFFSET_FROM(white_bag, 5, 0)'",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: line 2: syntax error 'OFFSET_FROM(white_bag, 5, 0)'",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0007",
+    "category": "area_single",
+    "raw": "PICK(L, yellow_block, 0)\nOFFSET_FROM(yellow_block, -19, 15)\nPLACE_IN(L, left_area)",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "line 2: syntax error 'OFFSET_FROM(yellow_block, -19, 15)'",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: line 2: syntax error 'OFFSET_FROM(yellow_block, -19, 15)'",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0008",
+    "category": "area_single",
+    "raw": "PICK(L, orange_block, 0)\nOFFSET_FROM(orange_block, -10, 0)\nPLACE_AT(L, orange_block, AREA(right_area))\nPLACE_IN(R, white_bag)",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "line 2: syntax error 'OFFSET_FROM(orange_block, -10, 0)'",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: line 2: syntax error 'OFFSET_FROM(orange_block, -10, 0)'",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0029",
+    "category": "area_single",
+    "raw": "PICK(L, orange_block, 0)\nPLACE_AT(L, orange_block, OFFSET_FROM(orange_block, 0, 0))\nPLACE_IN(L, right_area)",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "line 3: unknown container 'right_area'",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: line 3: unknown container 'right_area'",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0033",
+    "category": "area_single",
+    "raw": "PICK(L, blue_block, 0)\nPLACE_IN(L, left_area)",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "line 2: unknown container 'left_area'",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: line 2: unknown container 'left_area'",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0039",
+    "category": "area_single",
+    "raw": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(left_area, -3, 0))\nHANDOFF_TO_L(R, L)\nPLACE_IN(L, white_basket)",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "unit must start with PICK",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: unit must start with PICK",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0067",
+    "category": "area_single",
+    "raw": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(left_area, -3, 0))\nPLACE_IN(L, white_basket)",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "unit must start with PICK",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: unit must start with PICK",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0010",
+    "category": "two_step",
+    "raw": "PICK(L, bread, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, red_block, 0)\nOFFSET_FROM(white_basket, -5, 0)\nPLACE_AT(R, red_block, ABS(34, -11))",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "line 4: syntax error 'OFFSET_FROM(white_basket, -5, 0)'",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: line 4: syntax error 'OFFSET_FROM(white_basket, -5, 0)'",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0011",
+    "category": "two_step",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)\nPICK(R, red_block, 0)\nPLACE_IN(R, white_bag)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "orange_block",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       11.25,
+       1.51
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 3.32
+     },
+     {
+      "step": 3,
+      "kind": "PLACE_IN",
+      "obj": "red_block",
+      "container": "white_bag",
+      "achieved": true,
+      "final_xy_cm": [
+       36.17,
+       26.5
+      ],
+      "cont_xy_cm": [
+       34.0,
+       26.0
+      ],
+      "z_cm": 2.96
+     }
+    ],
+    "exec_wall_s": 1.51,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "R",
+      "obj": "orange_block",
+      "target_xy_cm": [
+       12.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": 0.36500000003215566,
+       "py": 0.03800000000188386,
+       "pos_err": {
+        "hover": 0.0151,
+        "desc": 0.0041,
+        "lift": 0.0176
+       },
+       "obj_z_after_lift": 0.1924,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0167,
+       "down": 0.0151,
+       "up": 0.0185
+      }
+     },
+     {
+      "unit": 2,
+      "kind": "PLACE_IN",
+      "arm": "R",
+      "obj": "red_block",
+      "target_xy_cm": [
+       36.5,
+       26.0
+      ],
+      "drop_z": 0.135,
+      "pick": {
+       "px": 0.3729999991827363,
+       "py": -0.10600000032180511,
+       "pos_err": {
+        "hover": 0.0144,
+        "desc": 0.0052,
+        "lift": 0.0168
+       },
+       "obj_z_after_lift": 0.1901,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0152,
+       "down": 0.0082,
+       "up": 0.0157
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "base",
+    "id": "va_0016",
+    "category": "two_step",
+    "raw": "PICK(L, blue_box, 0)\nOFFSET_FROM(white_basket, -8, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -8, 0))\nPICK(R, red_block, 0)\nOFFSET_FROM(white_basket, 8, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 8, 0))",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "line 2: syntax error 'OFFSET_FROM(white_basket, -8, 0)'",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: line 2: syntax error 'OFFSET_FROM(white_basket, -8, 0)'",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0036",
+    "category": "two_step",
+    "raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(right_area, 0, 0))\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": false,
+    "parse_error": null,
+    "exec_ok": false,
+    "exec_error": "KeyError: \"unknown ref 'right_area'\"",
+    "checks": [],
+    "exec_wall_s": 0.0,
+    "exec_log": [],
+    "end2end_ok": false
+   },
+   {
+    "which": "base",
+    "id": "va_0037",
+    "category": "two_step",
+    "raw": "PICK(L, blue_block, 0)\nOFFSET_FROM(white_basket, -7, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -7, 0))\nOFFSET_FROM(blue_block, 0, -6)\nPLACE_AT(R, red_block, OFFSET_FROM(red_block, 0, -6))",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "line 2: syntax error 'OFFSET_FROM(white_basket, -7, 0)'",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: line 2: syntax error 'OFFSET_FROM(white_basket, -7, 0)'",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0038",
+    "category": "two_step",
+    "raw": "PICK(L, blue_block, 0)\nPLACE_IN(L, yellow_basket)\nHANDOFF_TO_R(L, R)\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "unit must start with PICK",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: unit must start with PICK",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0005",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 33.6 - (-25.3), -8.3 - 7.4))",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "line 4: bad target 'OFFSET_FROM(blue_box, 33.6 - (-25.3), -8.3 - 7.4)'",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: line 4: bad target 'OFFSET_FROM(blue_box, 33.6 - (-25.3), -8.3 - 7.4)'",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0006",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, ABS(31, -10.6))",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "PICK not followed by placement",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: PICK not followed by placement",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0023",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 30.1, -13.4))",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "PICK not followed by placement",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: PICK not followed by placement",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0027",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 0, -16))\nPLACE_IN(R, white_bag)",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "PICK not followed by placement",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: PICK not followed by placement",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0034",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 30.3 - (-24.3), -15.1 - 5.4))",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "line 4: bad target 'OFFSET_FROM(blue_box, 30.3 - (-24.3), -15.1 - 5.4)'",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: line 4: bad target 'OFFSET_FROM(blue_box, 30.3 - (-24.3), -15.1 - 5.4)'",
+    "checks": []
+   },
+   {
+    "which": "base",
+    "id": "va_0049",
+    "category": "handoff",
+    "raw": "PICK(L, blue_block, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_block, 0)\nPLACE_AT(R, blue_block, OFFSET_FROM(blue_block, 0, -12))\nPLACE_AT(R, blue_block, ABS(38, -12))",
+    "parsed_ok": false,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "parse_error": "PICK not followed by placement",
+    "exec_ok": false,
+    "end2end_ok": false,
+    "error": "DSL parse failed: PICK not followed by placement",
+    "checks": []
+   }
+  ]
+ },
+ "lora": {
+  "summary": {
+   "n": 30,
+   "parsed_ok_rate": 1.0,
+   "semantic_ok_rate": 1.0,
+   "exec_ok_rate": 1.0,
+   "end2end_success_rate": 1.0,
+   "n_end2end_ok": 30,
+   "wall_s": 33.8,
+   "by_category": {
+    "area_single": {
+     "n": 6,
+     "end2end_ok": 6,
+     "parsed_ok": 6,
+     "semantic_ok": 6,
+     "exec_ok": 6
+    },
+    "handoff": {
+     "n": 6,
+     "end2end_ok": 6,
+     "parsed_ok": 6,
+     "semantic_ok": 6,
+     "exec_ok": 6
+    },
+    "inside_single": {
+     "n": 6,
+     "end2end_ok": 6,
+     "parsed_ok": 6,
+     "semantic_ok": 6,
+     "exec_ok": 6
+    },
+    "relative_single": {
+     "n": 6,
+     "end2end_ok": 6,
+     "parsed_ok": 6,
+     "semantic_ok": 6,
+     "exec_ok": 6
+    },
+    "two_step": {
+     "n": 6,
+     "end2end_ok": 6,
+     "parsed_ok": 6,
+     "semantic_ok": 6,
+     "exec_ok": 6
+    }
+   }
+  },
+  "results": [
+   {
+    "which": "lora",
+    "id": "va_0003",
+    "category": "inside_single",
+    "raw": "PICK(L, blue_box, 0)\nPLACE_IN(L, white_basket)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "blue_box",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       3.49,
+       3.36
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 3.46
+     }
+    ],
+    "exec_wall_s": 0.75,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "L",
+      "obj": "blue_box",
+      "target_xy_cm": [
+       2.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": -0.21799999996900554,
+       "py": 0.06000000000254583,
+       "pos_err": {
+        "hover": 0.0132,
+        "desc": 0.0051,
+        "lift": 0.0155
+       },
+       "obj_z_after_lift": 0.1892,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0167,
+       "down": 0.0162,
+       "up": 0.0178
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0004",
+    "category": "inside_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "orange_block",
+      "container": "white_bag",
+      "achieved": true,
+      "final_xy_cm": [
+       36.73,
+       26.44
+      ],
+      "cont_xy_cm": [
+       34.0,
+       26.0
+      ],
+      "z_cm": 3.21
+     }
+    ],
+    "exec_wall_s": 0.74,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "R",
+      "obj": "orange_block",
+      "target_xy_cm": [
+       36.5,
+       26.0
+      ],
+      "drop_z": 0.135,
+      "pick": {
+       "px": 0.3289999999716574,
+       "py": -0.030999999986539982,
+       "pos_err": {
+        "hover": 0.0135,
+        "desc": 0.0047,
+        "lift": 0.0159
+       },
+       "obj_z_after_lift": 0.1917,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0151,
+       "down": 0.0082,
+       "up": 0.0157
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0012",
+    "category": "inside_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "orange_block",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       11.01,
+       0.76
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 3.32
+     }
+    ],
+    "exec_wall_s": 0.76,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "R",
+      "obj": "orange_block",
+      "target_xy_cm": [
+       12.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": 0.384999999970902,
+       "py": 0.04800000001339646,
+       "pos_err": {
+        "hover": 0.0165,
+        "desc": 0.003,
+        "lift": 0.019
+       },
+       "obj_z_after_lift": 0.193,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0167,
+       "down": 0.0151,
+       "up": 0.0185
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0013",
+    "category": "inside_single",
+    "raw": "PICK(L, bread, 0)\nPLACE_IN(L, white_basket)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "bread",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       6.15,
+       1.13
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 3.26
+     }
+    ],
+    "exec_wall_s": 0.77,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "L",
+      "obj": "bread",
+      "target_xy_cm": [
+       2.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": -0.28000000000855246,
+       "py": 0.05399999997003782,
+       "pos_err": {
+        "hover": 0.0159,
+        "desc": 0.0043,
+        "lift": 0.0184
+       },
+       "obj_z_after_lift": 0.1856,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0167,
+       "down": 0.0162,
+       "up": 0.0178
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0015",
+    "category": "inside_single",
+    "raw": "PICK(R, red_block, 0)\nPLACE_IN(R, white_basket)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "red_block",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       12.56,
+       1.86
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 2.96
+     }
+    ],
+    "exec_wall_s": 0.73,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "R",
+      "obj": "red_block",
+      "target_xy_cm": [
+       12.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": 0.3509999999978543,
+       "py": -0.0989999999679024,
+       "pos_err": {
+        "hover": 0.0137,
+        "desc": 0.0056,
+        "lift": 0.0161
+       },
+       "obj_z_after_lift": 0.1899,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0169,
+       "down": 0.0151,
+       "up": 0.0185
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0017",
+    "category": "inside_single",
+    "raw": "PICK(L, bread, 0)\nPLACE_IN(L, white_basket)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "bread",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       6.13,
+       1.03
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 3.26
+     }
+    ],
+    "exec_wall_s": 0.74,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "L",
+      "obj": "bread",
+      "target_xy_cm": [
+       2.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": -0.2970000000082614,
+       "py": 0.016999999969809224,
+       "pos_err": {
+        "hover": 0.0183,
+        "desc": 0.0038,
+        "lift": 0.0208
+       },
+       "obj_z_after_lift": 0.1867,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0166,
+       "down": 0.0162,
+       "up": 0.0178
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0000",
+    "category": "relative_single",
+    "raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "red_block",
+      "achieved": true,
+      "target_xy_cm": [
+       31.2,
+       1.04
+      ],
+      "final_xy_cm": [
+       31.47,
+       1.17
+      ],
+      "err_cm": 0.3,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.65,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "R",
+      "obj": "red_block",
+      "target_xy_cm": [
+       31.2,
+       1.04
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": 0.35899999998865795,
+       "py": -0.058000000029903846,
+       "pos_err": {
+        "hover": 0.0145,
+        "desc": 0.0049,
+        "lift": 0.0169
+       },
+       "obj_z_after_lift": 0.1899,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0148,
+       "down": 0.0064,
+       "up": 0.0172
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0001",
+    "category": "relative_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, 0, -6))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "yellow_block",
+      "achieved": true,
+      "target_xy_cm": [
+       -21.8,
+       -9.6
+      ],
+      "final_xy_cm": [
+       -22.08,
+       -9.34
+      ],
+      "err_cm": 0.38,
+      "z_cm": 2.54,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.65,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "L",
+      "obj": "yellow_block",
+      "target_xy_cm": [
+       -21.8,
+       -9.6
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.21799999999492872,
+       "py": 0.019999999968179683,
+       "pos_err": {
+        "hover": 0.0133,
+        "desc": 0.0057,
+        "lift": 0.0156
+       },
+       "obj_z_after_lift": 0.1898,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0151,
+       "down": 0.0063,
+       "up": 0.017
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0002",
+    "category": "relative_single",
+    "raw": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -6, 0))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "bread",
+      "achieved": true,
+      "target_xy_cm": [
+       -18.24,
+       1.04
+      ],
+      "final_xy_cm": [
+       -18.53,
+       1.29
+      ],
+      "err_cm": 0.38,
+      "z_cm": 1.97,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.7,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "L",
+      "obj": "bread",
+      "target_xy_cm": [
+       -18.24,
+       1.04
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.24599999998406755,
+       "py": 0.03499999997348774,
+       "pos_err": {
+        "hover": 0.0141,
+        "desc": 0.0044,
+        "lift": 0.0165
+       },
+       "obj_z_after_lift": 0.1847,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0143,
+       "down": 0.0072,
+       "up": 0.0167
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0009",
+    "category": "relative_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 7, 0))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "orange_block",
+      "achieved": true,
+      "target_xy_cm": [
+       33.58,
+       1.04
+      ],
+      "final_xy_cm": [
+       33.88,
+       1.25
+      ],
+      "err_cm": 0.36,
+      "z_cm": 2.72,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.69,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "R",
+      "obj": "orange_block",
+      "target_xy_cm": [
+       33.58,
+       1.04
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": 0.3419999999708611,
+       "py": -0.009999999985939199,
+       "pos_err": {
+        "hover": 0.014,
+        "desc": 0.0036,
+        "lift": 0.0164
+       },
+       "obj_z_after_lift": 0.1918,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0157,
+       "down": 0.0058,
+       "up": 0.0181
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0014",
+    "category": "relative_single",
+    "raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 8, 0))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "red_block",
+      "achieved": true,
+      "target_xy_cm": [
+       34.2,
+       1.04
+      ],
+      "final_xy_cm": [
+       34.39,
+       1.12
+      ],
+      "err_cm": 0.21,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.65,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "R",
+      "obj": "red_block",
+      "target_xy_cm": [
+       34.2,
+       1.04
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": 0.3280000000317968,
+       "py": -0.09999999999820022,
+       "pos_err": {
+        "hover": 0.0132,
+        "desc": 0.0058,
+        "lift": 0.0155
+       },
+       "obj_z_after_lift": 0.1895,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0166,
+       "down": 0.0056,
+       "up": 0.0184
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0018",
+    "category": "relative_single",
+    "raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "red_block",
+      "achieved": true,
+      "target_xy_cm": [
+       31.2,
+       1.04
+      ],
+      "final_xy_cm": [
+       31.4,
+       1.14
+      ],
+      "err_cm": 0.23,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.67,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "R",
+      "obj": "red_block",
+      "target_xy_cm": [
+       31.2,
+       1.04
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": 0.328000000031794,
+       "py": -0.13499999999810072,
+       "pos_err": {
+        "hover": 0.0132,
+        "desc": 0.0062,
+        "lift": 0.0153
+       },
+       "obj_z_after_lift": 0.1897,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0156,
+       "down": 0.0064,
+       "up": 0.0172
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0007",
+    "category": "area_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:AREA",
+      "obj": "yellow_block",
+      "achieved": true,
+      "target_xy_cm": [
+       -19.0,
+       15.0
+      ],
+      "final_xy_cm": [
+       -19.31,
+       15.12
+      ],
+      "err_cm": 0.33,
+      "z_cm": 2.54,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.7,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "L",
+      "obj": "yellow_block",
+      "target_xy_cm": [
+       -19.0,
+       15.0
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.2519999999709249,
+       "py": 0.003999999987448994,
+       "pos_err": {
+        "hover": 0.0145,
+        "desc": 0.0047,
+        "lift": 0.0169
+       },
+       "obj_z_after_lift": 0.1903,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0146,
+       "down": 0.008,
+       "up": 0.0167
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0008",
+    "category": "area_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:AREA",
+      "obj": "orange_block",
+      "achieved": true,
+      "target_xy_cm": [
+       32.0,
+       12.0
+      ],
+      "final_xy_cm": [
+       32.38,
+       11.94
+      ],
+      "err_cm": 0.38,
+      "z_cm": 2.72,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.7,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "R",
+      "obj": "orange_block",
+      "target_xy_cm": [
+       32.0,
+       12.0
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": 0.3889999999795447,
+       "py": 0.052999999976196525,
+       "pos_err": {
+        "hover": 0.0168,
+        "desc": 0.0031,
+        "lift": 0.0193
+       },
+       "obj_z_after_lift": 0.1935,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0141,
+       "down": 0.0068,
+       "up": 0.0169
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0029",
+    "category": "area_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:AREA",
+      "obj": "orange_block",
+      "achieved": true,
+      "target_xy_cm": [
+       32.0,
+       12.0
+      ],
+      "final_xy_cm": [
+       32.29,
+       11.96
+      ],
+      "err_cm": 0.29,
+      "z_cm": 2.72,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.66,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "R",
+      "obj": "orange_block",
+      "target_xy_cm": [
+       32.0,
+       12.0
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": 0.3859999999795447,
+       "py": 0.051999999976196525,
+       "pos_err": {
+        "hover": 0.0165,
+        "desc": 0.0032,
+        "lift": 0.019
+       },
+       "obj_z_after_lift": 0.1934,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0141,
+       "down": 0.0068,
+       "up": 0.0169
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0033",
+    "category": "area_single",
+    "raw": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, AREA(left_area))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:AREA",
+      "obj": "blue_block",
+      "achieved": true,
+      "target_xy_cm": [
+       -19.0,
+       15.0
+      ],
+      "final_xy_cm": [
+       -19.25,
+       14.88
+      ],
+      "err_cm": 0.27,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.68,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "L",
+      "obj": "blue_block",
+      "target_xy_cm": [
+       -19.0,
+       15.0
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.2489999999745571,
+       "py": -0.10400000001942304,
+       "pos_err": {
+        "hover": 0.0136,
+        "desc": 0.005,
+        "lift": 0.0159
+       },
+       "obj_z_after_lift": 0.1903,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0153,
+       "down": 0.008,
+       "up": 0.0167
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0039",
+    "category": "area_single",
+    "raw": "PICK(L, bread, 0)\nPLACE_AT(L, bread, AREA(left_area))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:AREA",
+      "obj": "bread",
+      "achieved": true,
+      "target_xy_cm": [
+       -19.0,
+       15.0
+      ],
+      "final_xy_cm": [
+       -19.27,
+       15.06
+      ],
+      "err_cm": 0.28,
+      "z_cm": 1.97,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.64,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "L",
+      "obj": "bread",
+      "target_xy_cm": [
+       -19.0,
+       15.0
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.23600000002402813,
+       "py": 0.020000000020183473,
+       "pos_err": {
+        "hover": 0.0138,
+        "desc": 0.0046,
+        "lift": 0.0161
+       },
+       "obj_z_after_lift": 0.1845,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0147,
+       "down": 0.008,
+       "up": 0.0167
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0067",
+    "category": "area_single",
+    "raw": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, AREA(left_area))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:AREA",
+      "obj": "blue_block",
+      "achieved": true,
+      "target_xy_cm": [
+       -19.0,
+       15.0
+      ],
+      "final_xy_cm": [
+       -19.2,
+       14.83
+      ],
+      "err_cm": 0.26,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 0.66,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "L",
+      "obj": "blue_block",
+      "target_xy_cm": [
+       -19.0,
+       15.0
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.22700000003071918,
+       "py": -0.04200000001004302,
+       "pos_err": {
+        "hover": 0.0134,
+        "desc": 0.0052,
+        "lift": 0.0157
+       },
+       "obj_z_after_lift": 0.1897,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0152,
+       "down": 0.008,
+       "up": 0.0167
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0010",
+    "category": "two_step",
+    "raw": "PICK(L, bread, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "bread",
+      "container": "yellow_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       -34.31,
+       28.58
+      ],
+      "cont_xy_cm": [
+       -32.0,
+       28.0
+      ],
+      "z_cm": 2.46
+     },
+     {
+      "step": 3,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "red_block",
+      "achieved": true,
+      "target_xy_cm": [
+       31.2,
+       1.04
+      ],
+      "final_xy_cm": [
+       31.43,
+       1.3
+      ],
+      "err_cm": 0.35,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 1.51,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "L",
+      "obj": "bread",
+      "target_xy_cm": [
+       -34.5,
+       28.0
+      ],
+      "drop_z": 0.135,
+      "pick": {
+       "px": -0.27199999998394886,
+       "py": 0.04199999997364039,
+       "pos_err": {
+        "hover": 0.0155,
+        "desc": 0.0041,
+        "lift": 0.018
+       },
+       "obj_z_after_lift": 0.1853,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0134,
+       "down": 0.0075,
+       "up": 0.0134
+      }
+     },
+     {
+      "unit": 2,
+      "kind": "PLACE_AT",
+      "arm": "R",
+      "obj": "red_block",
+      "target_xy_cm": [
+       31.2,
+       1.04
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": 0.3580000008630802,
+       "py": -0.11899999994132766,
+       "pos_err": {
+        "hover": 0.0137,
+        "desc": 0.0056,
+        "lift": 0.016
+       },
+       "obj_z_after_lift": 0.1897,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0153,
+       "down": 0.0064,
+       "up": 0.0172
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0011",
+    "category": "two_step",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)\nPICK(R, red_block, 0)\nPLACE_IN(R, white_bag)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "orange_block",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       11.25,
+       1.51
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 3.32
+     },
+     {
+      "step": 3,
+      "kind": "PLACE_IN",
+      "obj": "red_block",
+      "container": "white_bag",
+      "achieved": true,
+      "final_xy_cm": [
+       36.17,
+       26.5
+      ],
+      "cont_xy_cm": [
+       34.0,
+       26.0
+      ],
+      "z_cm": 2.96
+     }
+    ],
+    "exec_wall_s": 1.51,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "R",
+      "obj": "orange_block",
+      "target_xy_cm": [
+       12.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": 0.36500000003215566,
+       "py": 0.03800000000188386,
+       "pos_err": {
+        "hover": 0.0151,
+        "desc": 0.0041,
+        "lift": 0.0176
+       },
+       "obj_z_after_lift": 0.1924,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0167,
+       "down": 0.0151,
+       "up": 0.0185
+      }
+     },
+     {
+      "unit": 2,
+      "kind": "PLACE_IN",
+      "arm": "R",
+      "obj": "red_block",
+      "target_xy_cm": [
+       36.5,
+       26.0
+      ],
+      "drop_z": 0.135,
+      "pick": {
+       "px": 0.3729999991827363,
+       "py": -0.10600000032180511,
+       "pos_err": {
+        "hover": 0.0144,
+        "desc": 0.0052,
+        "lift": 0.0168
+       },
+       "obj_z_after_lift": 0.1901,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0152,
+       "down": 0.0082,
+       "up": 0.0157
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0016",
+    "category": "two_step",
+    "raw": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -8, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 8, 0))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "blue_box",
+      "achieved": true,
+      "target_xy_cm": [
+       -20.44,
+       1.04
+      ],
+      "final_xy_cm": [
+       -20.77,
+       1.25
+      ],
+      "err_cm": 0.39,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     },
+     {
+      "step": 3,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "red_block",
+      "achieved": true,
+      "target_xy_cm": [
+       34.2,
+       1.04
+      ],
+      "final_xy_cm": [
+       34.42,
+       1.3
+      ],
+      "err_cm": 0.34,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 1.37,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "L",
+      "obj": "blue_box",
+      "target_xy_cm": [
+       -20.44,
+       1.04
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.19200000002981255,
+       "py": 0.03499999998962866,
+       "pos_err": {
+        "hover": 0.0131,
+        "desc": 0.0049,
+        "lift": 0.0153
+       },
+       "obj_z_after_lift": 0.189,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0151,
+       "down": 0.0065,
+       "up": 0.0171
+      }
+     },
+     {
+      "unit": 2,
+      "kind": "PLACE_AT",
+      "arm": "R",
+      "obj": "red_block",
+      "target_xy_cm": [
+       34.2,
+       1.04
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": 0.393000000834676,
+       "py": -0.08899999994459068,
+       "pos_err": {
+        "hover": 0.0161,
+        "desc": 0.0048,
+        "lift": 0.0186
+       },
+       "obj_z_after_lift": 0.1911,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.016,
+       "down": 0.0056,
+       "up": 0.0184
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0036",
+    "category": "two_step",
+    "raw": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, AREA(right_area))\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:AREA",
+      "obj": "red_block",
+      "achieved": true,
+      "target_xy_cm": [
+       32.0,
+       12.0
+      ],
+      "final_xy_cm": [
+       32.18,
+       11.87
+      ],
+      "err_cm": 0.22,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     },
+     {
+      "step": 3,
+      "kind": "PLACE_IN",
+      "obj": "orange_block",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       11.6,
+       -1.11
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 3.32
+     }
+    ],
+    "exec_wall_s": 1.49,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "R",
+      "obj": "red_block",
+      "target_xy_cm": [
+       32.0,
+       12.0
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": 0.39100000003174923,
+       "py": -0.11999999999784175,
+       "pos_err": {
+        "hover": 0.015,
+        "desc": 0.0046,
+        "lift": 0.0173
+       },
+       "obj_z_after_lift": 0.1904,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0151,
+       "down": 0.0068,
+       "up": 0.0169
+      }
+     },
+     {
+      "unit": 2,
+      "kind": "PLACE_IN",
+      "arm": "R",
+      "obj": "orange_block",
+      "target_xy_cm": [
+       12.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": 0.33999999943289083,
+       "py": -0.01599999943113057,
+       "pos_err": {
+        "hover": 0.0139,
+        "desc": 0.0045,
+        "lift": 0.0163
+       },
+       "obj_z_after_lift": 0.1919,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0167,
+       "down": 0.0151,
+       "up": 0.0185
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0037",
+    "category": "two_step",
+    "raw": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(red_block, 0, -6))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "blue_block",
+      "achieved": true,
+      "target_xy_cm": [
+       -19.04,
+       1.04
+      ],
+      "final_xy_cm": [
+       -19.31,
+       1.12
+      ],
+      "err_cm": 0.28,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     },
+     {
+      "step": 3,
+      "kind": "PLACE_AT:OFFSET_FROM",
+      "obj": "red_block",
+      "achieved": true,
+      "target_xy_cm": [
+       32.2,
+       -18.4
+      ],
+      "final_xy_cm": [
+       32.66,
+       -18.19
+      ],
+      "err_cm": 0.51,
+      "z_cm": 2.47,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 1.49,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_AT",
+      "arm": "L",
+      "obj": "blue_block",
+      "target_xy_cm": [
+       -19.04,
+       1.04
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.24500000000974123,
+       "py": -0.07100000003023052,
+       "pos_err": {
+        "hover": 0.0138,
+        "desc": 0.0048,
+        "lift": 0.0161
+       },
+       "obj_z_after_lift": 0.1901,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0146,
+       "down": 0.0069,
+       "up": 0.0168
+      }
+     },
+     {
+      "unit": 2,
+      "kind": "PLACE_AT",
+      "arm": "R",
+      "obj": "red_block",
+      "target_xy_cm": [
+       32.2,
+       -18.4
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": 0.32200000080790814,
+       "py": -0.07199999995163045,
+       "pos_err": {
+        "hover": 0.0132,
+        "desc": 0.0059,
+        "lift": 0.0155
+       },
+       "obj_z_after_lift": 0.1894,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0148,
+       "down": 0.0078,
+       "up": 0.0167
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0038",
+    "category": "two_step",
+    "raw": "PICK(L, blue_block, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 1,
+      "kind": "PLACE_IN",
+      "obj": "blue_block",
+      "container": "yellow_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       -34.08,
+       28.76
+      ],
+      "cont_xy_cm": [
+       -32.0,
+       28.0
+      ],
+      "z_cm": 2.96
+     },
+     {
+      "step": 3,
+      "kind": "PLACE_IN",
+      "obj": "orange_block",
+      "container": "white_basket",
+      "achieved": true,
+      "final_xy_cm": [
+       12.06,
+       2.89
+      ],
+      "cont_xy_cm": [
+       7.08,
+       1.04
+      ],
+      "z_cm": 3.21
+     }
+    ],
+    "exec_wall_s": 1.6,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "PLACE_IN",
+      "arm": "L",
+      "obj": "blue_block",
+      "target_xy_cm": [
+       -34.5,
+       28.0
+      ],
+      "drop_z": 0.135,
+      "pick": {
+       "px": -0.230999999996731,
+       "py": -0.0520000000315303,
+       "pos_err": {
+        "hover": 0.0135,
+        "desc": 0.0051,
+        "lift": 0.0158
+       },
+       "obj_z_after_lift": 0.1898,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0136,
+       "down": 0.0075,
+       "up": 0.0134
+      }
+     },
+     {
+      "unit": 2,
+      "kind": "PLACE_IN",
+      "arm": "R",
+      "obj": "orange_block",
+      "target_xy_cm": [
+       12.08,
+       1.04
+      ],
+      "drop_z": 0.16,
+      "pick": {
+       "px": 0.3290000003234448,
+       "py": -0.003999999214747943,
+       "pos_err": {
+        "hover": 0.0136,
+        "desc": 0.0037,
+        "lift": 0.0159
+       },
+       "obj_z_after_lift": 0.1916,
+       "grasped": true
+      },
+      "place": {
+       "to_target": 0.0167,
+       "down": 0.0151,
+       "up": 0.0185
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0005",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(33.6, -8.3))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 2,
+      "kind": "PLACE_AT:ABS",
+      "obj": "blue_box",
+      "achieved": true,
+      "target_xy_cm": [
+       33.6,
+       -8.3
+      ],
+      "final_xy_cm": [
+       34.28,
+       -10.36
+      ],
+      "err_cm": 2.17,
+      "z_cm": 2.97,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 1.89,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "handoff+PLACE_AT",
+      "arm_pick": "L",
+      "arm_place": "R",
+      "obj": "blue_box",
+      "target_xy_cm": [
+       33.6,
+       -8.3
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.2529999999681355,
+       "py": 0.07399999999850676,
+       "pos_err": {
+        "hover": 0.014,
+        "desc": 0.0035,
+        "lift": 0.0164
+       },
+       "obj_z_after_lift": 0.1894,
+       "grasped": true
+      },
+      "handoff": {
+       "src_pre": 0.0091,
+       "src_H": 0.0036,
+       "dst_pre": 0.0122,
+       "dst_H": 0.0309,
+       "src_up": 0.0297,
+       "dst_up": 0.0371
+      },
+      "place": {
+       "to_target": 0.0165,
+       "down": 0.0057,
+       "up": 0.0176
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0006",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(31, -10.6))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 2,
+      "kind": "PLACE_AT:ABS",
+      "obj": "blue_box",
+      "achieved": true,
+      "target_xy_cm": [
+       31.0,
+       -10.6
+      ],
+      "final_xy_cm": [
+       31.32,
+       -12.34
+      ],
+      "err_cm": 1.77,
+      "z_cm": 2.97,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 1.61,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "handoff+PLACE_AT",
+      "arm_pick": "L",
+      "arm_place": "R",
+      "obj": "blue_box",
+      "target_xy_cm": [
+       31.0,
+       -10.6
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.19499999996900433,
+       "py": -0.016999999997426518,
+       "pos_err": {
+        "hover": 0.0131,
+        "desc": 0.0045,
+        "lift": 0.0153
+       },
+       "obj_z_after_lift": 0.1892,
+       "grasped": true
+      },
+      "handoff": {
+       "src_pre": 0.009,
+       "src_H": 0.0037,
+       "dst_pre": 0.0122,
+       "dst_H": 0.0312,
+       "src_up": 0.0296,
+       "dst_up": 0.0371
+      },
+      "place": {
+       "to_target": 0.0161,
+       "down": 0.0069,
+       "up": 0.0168
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0023",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(30.1, -13.4))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 2,
+      "kind": "PLACE_AT:ABS",
+      "obj": "blue_box",
+      "achieved": true,
+      "target_xy_cm": [
+       30.1,
+       -13.4
+      ],
+      "final_xy_cm": [
+       30.54,
+       -15.28
+      ],
+      "err_cm": 1.93,
+      "z_cm": 2.97,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 1.63,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "handoff+PLACE_AT",
+      "arm_pick": "L",
+      "arm_place": "R",
+      "obj": "blue_box",
+      "target_xy_cm": [
+       30.1,
+       -13.4
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.2480000000160827,
+       "py": 0.0030000000267804035,
+       "pos_err": {
+        "hover": 0.0143,
+        "desc": 0.0033,
+        "lift": 0.0167
+       },
+       "obj_z_after_lift": 0.1895,
+       "grasped": true
+      },
+      "handoff": {
+       "src_pre": 0.0086,
+       "src_H": 0.0036,
+       "dst_pre": 0.0122,
+       "dst_H": 0.0309,
+       "src_up": 0.0297,
+       "dst_up": 0.0371
+      },
+      "place": {
+       "to_target": 0.0161,
+       "down": 0.0073,
+       "up": 0.0167
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0027",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(31.3, -16))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 2,
+      "kind": "PLACE_AT:ABS",
+      "obj": "blue_box",
+      "achieved": true,
+      "target_xy_cm": [
+       31.3,
+       -16.0
+      ],
+      "final_xy_cm": [
+       31.56,
+       -17.62
+      ],
+      "err_cm": 1.64,
+      "z_cm": 2.97,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 1.64,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "handoff+PLACE_AT",
+      "arm_pick": "L",
+      "arm_place": "R",
+      "obj": "blue_box",
+      "target_xy_cm": [
+       31.3,
+       -16.0
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.186000000029773,
+       "py": 0.023999999989686324,
+       "pos_err": {
+        "hover": 0.0131,
+        "desc": 0.0052,
+        "lift": 0.0153
+       },
+       "obj_z_after_lift": 0.189,
+       "grasped": true
+      },
+      "handoff": {
+       "src_pre": 0.0092,
+       "src_H": 0.0035,
+       "dst_pre": 0.0122,
+       "dst_H": 0.0312,
+       "src_up": 0.0296,
+       "dst_up": 0.0371
+      },
+      "place": {
+       "to_target": 0.0162,
+       "down": 0.0076,
+       "up": 0.0167
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0034",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(30.3, -15.1))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 2,
+      "kind": "PLACE_AT:ABS",
+      "obj": "blue_box",
+      "achieved": true,
+      "target_xy_cm": [
+       30.3,
+       -15.1
+      ],
+      "final_xy_cm": [
+       30.57,
+       -17.27
+      ],
+      "err_cm": 2.18,
+      "z_cm": 2.97,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 1.56,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "handoff+PLACE_AT",
+      "arm_pick": "L",
+      "arm_place": "R",
+      "obj": "blue_box",
+      "target_xy_cm": [
+       30.3,
+       -15.1
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.24299999998473348,
+       "py": 0.05399999997198625,
+       "pos_err": {
+        "hover": 0.0138,
+        "desc": 0.0036,
+        "lift": 0.0162
+       },
+       "obj_z_after_lift": 0.1893,
+       "grasped": true
+      },
+      "handoff": {
+       "src_pre": 0.0089,
+       "src_H": 0.0033,
+       "dst_pre": 0.0122,
+       "dst_H": 0.0309,
+       "src_up": 0.0297,
+       "dst_up": 0.0371
+      },
+      "place": {
+       "to_target": 0.0162,
+       "down": 0.0079,
+       "up": 0.0167
+      }
+     }
+    ],
+    "end2end_ok": true
+   },
+   {
+    "which": "lora",
+    "id": "va_0049",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(38, -12))",
+    "parsed_ok": true,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "parse_error": null,
+    "exec_ok": true,
+    "exec_error": null,
+    "checks": [
+     {
+      "step": 2,
+      "kind": "PLACE_AT:ABS",
+      "obj": "blue_box",
+      "achieved": true,
+      "target_xy_cm": [
+       38.0,
+       -12.0
+      ],
+      "final_xy_cm": [
+       38.3,
+       -14.14
+      ],
+      "err_cm": 2.16,
+      "z_cm": 2.97,
+      "ref_shift_cm": 0.0
+     }
+    ],
+    "exec_wall_s": 1.72,
+    "exec_log": [
+     {
+      "unit": 0,
+      "kind": "handoff+PLACE_AT",
+      "arm_pick": "L",
+      "arm_place": "R",
+      "obj": "blue_box",
+      "target_xy_cm": [
+       38.0,
+       -12.0
+      ],
+      "drop_z": 0.085,
+      "pick": {
+       "px": -0.28699999999987275,
+       "py": 0.07499999996840984,
+       "pos_err": {
+        "hover": 0.016,
+        "desc": 0.003,
+        "lift": 0.0185
+       },
+       "obj_z_after_lift": 0.1903,
+       "grasped": true
+      },
+      "handoff": {
+       "src_pre": 0.009,
+       "src_H": 0.0038,
+       "dst_pre": 0.0122,
+       "dst_H": 0.0309,
+       "src_up": 0.0297,
+       "dst_up": 0.037
+      },
+      "place": {
+       "to_target": 0.0176,
+       "down": 0.0058,
+       "up": 0.0189
+      }
+     }
+    ],
+    "end2end_ok": true
+   }
+  ]
+ }
+}

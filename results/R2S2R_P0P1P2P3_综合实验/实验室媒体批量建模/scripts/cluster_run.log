@@ -1,0 +1,66 @@
+silhouette scan: {6: 0.2716, 7: 0.283, 8: 0.2807, 9: 0.3089, 10: 0.3322, 11: 0.3547, 12: 0.3582, 13: 0.3786, 14: 0.3769, 15: 0.3762} -> best_k = 13
+
+=== C01 n=20 dom_scene=tabletop_layout dom_view=oblique ===
+  reps: photo_124[top_down,['none'],q=0.7931], photo_092[oblique,['none'],q=0.7095]
+  summary: {"scene_types": {"tabletop_layout": 19, "handheld_closeup": 1}, "view_types": {"oblique": 11, "top_down": 8, "handheld_closeup": 1}, "held_objects": {"yellow_other": 3, "yellow_ball": 2, "blue_cloth": 2, "white_bracket": 1, "lightblue_block": 1}, "table_objects": {"blue_block": 12, "black_bracket": 12, "blue_container": 11, "lightblue_cup": 11, "yellow_bag": 9, "red_bracket": 9, "orange_ring_mesh": 9, "yellow_container": 8}, "top_keywords": {"green_mat": 20, "blue_block": 11, "yellow_clay": 10, "blue_bin": 9, "tabletop_layout": 9, "robot_arm": 7, "red_3d_print": 7, "yellow_basket": 6, "yellow_object": 5, "light_blue_cup": 5}}
+  keys: photo_086,photo_090,photo_091,photo_092,photo_093,photo_096,photo_099,photo_100,photo_105,photo_108,photo_110,photo_119,photo_124,photo_126,photo_135,photo_146,video2_f0,video2_f1,video3_f0,video3_f3
+
+=== C02 n=20 dom_scene=lab_panorama dom_view=panorama ===
+  reps: photo_165[panorama,['none'],q=0.8747], photo_158[panorama,['yellow_other'],q=0.8267]
+  summary: {"scene_types": {"lab_panorama": 20}, "view_types": {"panorama": 13, "oblique": 7}, "held_objects": {"yellow_other": 6, "yellow_bracket": 1}, "table_objects": {"yellow_container": 17, "yellow_other": 10, "white_container": 9, "red_bracket": 8, "blue_block": 6, "blue_container": 5, "black_bracket": 5, "yellow_bag": 5}, "top_keywords": {"robot_arm": 20, "green_mat": 20, "red_camera_mount": 17, "yellow_basket": 17, "lab_panorama": 15, "wood_desk": 11, "yellow_object": 8, "blue_block": 5, "dual_arm": 4, "oblique": 4}}
+  keys: photo_151,photo_152,photo_153,photo_154,photo_155,photo_156,photo_157,photo_158,photo_159,photo_160,photo_161,photo_163,photo_164,photo_165,photo_166,photo_167,video1_f0,video1_f1,video1_f2,video1_f3
+
+=== C03 n=16 dom_scene=handheld_closeup dom_view=handheld_closeup ===
+  reps: photo_087[handheld_closeup,['yellow_container', 'yellow_other'],q=0.7464], photo_104[handheld_closeup,['yellow_other'],q=0.7327]
+  summary: {"scene_types": {"handheld_closeup": 14, "tabletop_layout": 2}, "view_types": {"handheld_closeup": 14, "oblique": 2}, "held_objects": {"yellow_other": 10, "yellow_block": 4, "yellow_container": 3, "yellow_bar_tool": 1}, "table_objects": {"yellow_container": 7, "red_bracket": 3, "lightblue_cup": 3, "blue_block": 2, "blue_container": 2, "black_bracket": 2, "yellow_bag": 2, "yellow_disc": 2}, "top_keywords": {"held_in_hand": 16, "green_mat": 16, "robot_arm": 15, "red_camera_mount": 12, "handheld_closeup": 10, "yellow_object": 8, "yellow_basket": 8, "yellow_bread": 3, "blue_block": 2, "blue_bin": 2}}
+  keys: photo_080,photo_081,photo_082,photo_083,photo_084,photo_085,photo_087,photo_089,photo_103,photo_104,photo_106,video0_f0,video0_f1,video0_f2,video0_f3,video3_f2
+
+=== C04 n=11 dom_scene=handheld_closeup dom_view=handheld_closeup ===
+  reps: photo_117[handheld_closeup,['blue_block'],q=0.8119], photo_095[handheld_closeup,['black_screw'],q=0.5431]
+  summary: {"scene_types": {"handheld_closeup": 11}, "view_types": {"handheld_closeup": 11}, "held_objects": {"blue_block": 8, "black_screw": 3}, "table_objects": {"red_bracket": 10, "black_bracket": 10, "black_screw": 8, "white_cup": 6, "blue_container": 5, "lightblue_cup": 5, "orange_ring_mesh": 5, "lightblue_bar_tool": 4}, "top_keywords": {"held_in_hand": 11, "green_mat": 11, "blue_block": 11, "red_bracket": 8, "handheld_closeup": 6, "white_cup": 5, "black_bolt": 3, "plastic_cup": 3, "light_blue_cup": 3, "black_bracket": 3}}
+  keys: photo_094,photo_095,photo_097,photo_111,photo_112,photo_113,photo_114,photo_115,photo_116,photo_117,photo_118
+
+=== C05 n=10 dom_scene=handheld_closeup dom_view=handheld_closeup ===
+  reps: photo_131[handheld_closeup,['lightblue_cup'],q=0.6894], photo_134[handheld_closeup,['lightblue_bar_tool', 'lightblue_cup'],q=0.5854]
+  summary: {"scene_types": {"handheld_closeup": 7, "tabletop_layout": 3}, "view_types": {"handheld_closeup": 7, "oblique": 2, "top_down": 1}, "held_objects": {"lightblue_cup": 10, "lightblue_bar_tool": 2}, "table_objects": {"black_bracket": 9, "yellow_bag": 8, "orange_ring_mesh": 7, "blue_container": 6, "red_other": 5, "lightblue_block": 3, "blue_cloth": 3, "red_bracket": 2}, "top_keywords": {"green_mat": 10, "held_in_hand": 10, "light_blue_cup": 6, "robot_arm": 5, "handheld_closeup": 5, "yellow_bag": 5, "blue_cup": 4, "blue_bin": 4, "red_camera_mount": 4, "yellow_clay": 3}}
+  keys: photo_125,photo_127,photo_128,photo_130,photo_131,photo_132,photo_133,photo_134,photo_136,video3_f1
+
+=== C06 n=6 dom_scene=handheld_closeup dom_view=handheld_closeup ===
+  reps: photo_144[handheld_closeup,['red_bracket'],q=0.6898], photo_148[handheld_closeup,['red_other'],q=0.6148]
+  summary: {"scene_types": {"handheld_closeup": 5, "tabletop_layout": 1}, "view_types": {"handheld_closeup": 4, "top_down": 1, "oblique": 1}, "held_objects": {"red_bracket": 4, "red_other": 2}, "table_objects": {"black_bracket": 6, "blue_block": 6, "yellow_bag": 6, "white_cup": 5, "orange_ring_mesh": 5, "blue_container": 3, "blue_cloth": 2, "red_ring_mesh": 1}, "top_keywords": {"held_in_hand": 6, "green_mat": 6, "blue_block": 6, "red_3d_print": 5, "white_cup": 5, "foam_net": 4, "robot_arm": 3, "black_bracket": 3, "red_camera_mount": 1, "3d_print": 1}}
+  keys: photo_144,photo_145,photo_147,photo_148,photo_149,photo_150
+
+=== C07 n=5 dom_scene=handheld_closeup dom_view=handheld_closeup ===
+  reps: photo_139[handheld_closeup,['black_bracket'],q=0.7252], photo_143[handheld_closeup,['black_other'],q=0.6815]
+  summary: {"scene_types": {"handheld_closeup": 5}, "view_types": {"handheld_closeup": 5}, "held_objects": {"black_bracket": 4, "black_other": 1}, "table_objects": {"yellow_bag": 5, "lightblue_cup": 4, "blue_container": 4, "yellow_container": 4, "red_other": 3, "grey_cloth": 2, "red_ring_mesh": 1, "red_bracket": 1}, "top_keywords": {"held_in_hand": 5, "green_mat": 5, "robot_arm": 5, "black_3d_print": 4, "red_camera_mount": 4, "yellow_bag": 2, "blue_bin": 2, "yellow_basket": 2, "blue_cup": 1, "red_foam_sleeve": 1}}
+  keys: photo_139,photo_140,photo_141,photo_142,photo_143
+
+=== C08 n=4 dom_scene=handheld_closeup dom_view=handheld_closeup ===
+  reps: photo_123[handheld_closeup,['blue_cloth', 'blue_container'],q=0.8685]
+  summary: {"scene_types": {"handheld_closeup": 4}, "view_types": {"handheld_closeup": 4}, "held_objects": {"blue_container": 4, "blue_cloth": 3}, "table_objects": {"yellow_bag": 3, "grey_cloth": 2, "clear_bag": 1}, "top_keywords": {"held_in_hand": 4, "green_mat": 4, "handheld_closeup": 3, "blue_cloth": 3, "blue_bin": 2, "yellow_bag": 2, "plastic_container": 1, "lab_wall": 1, "robot_arm": 1, "blue_parts_bin": 1}}
+  keys: photo_120,photo_121,photo_122,photo_123
+
+=== C09 n=2 dom_scene=handheld_closeup dom_view=handheld_closeup ===
+  reps: photo_102[handheld_closeup,['white_disc'],q=0.7177]
+  summary: {"scene_types": {"handheld_closeup": 2}, "view_types": {"handheld_closeup": 2}, "held_objects": {"white_other": 1, "white_disc": 1}, "table_objects": {"lightblue_cup": 2, "blue_block": 2, "lightblue_bar_tool": 2, "yellow_disc": 1, "red_other": 1, "blue_cloth": 1, "black_bracket": 1, "blue_container": 1}, "top_keywords": {"held_in_hand": 2, "green_mat": 2, "blue_block": 2, "red_3d_print": 2, "white_3d_print": 1, "light_blue_cup": 1, "tabletop_objects": 1, "white_square_plate": 1, "blue_bin": 1, "yellow_clay": 1}}
+  keys: photo_101,photo_102
+
+=== C10 n=2 dom_scene=handheld_closeup dom_view=handheld_closeup ===
+  reps: photo_107[handheld_closeup,['yellow_disc'],q=0.8801]
+  summary: {"scene_types": {"handheld_closeup": 2}, "view_types": {"handheld_closeup": 2}, "held_objects": {"yellow_disc": 2}, "table_objects": {"red_bracket": 2, "black_other": 1, "blue_cloth": 1, "yellow_bag": 1, "grey_cloth": 1, "lightblue_cup": 1, "blue_block": 1, "black_bracket": 1}, "top_keywords": {"held_in_hand": 2, "green_mat": 2, "red_part": 2, "yellow_clay": 1, "robot_arm": 1, "red_camera_mount": 1, "blue_box": 1, "handheld_closeup": 1, "yellow_disc": 1, "light_blue_cup": 1}}
+  keys: photo_107,photo_109
+
+=== C11 n=2 dom_scene=handheld_closeup dom_view=handheld_closeup ===
+  reps: photo_138[handheld_closeup,['red_ring_mesh'],q=0.8814]
+  summary: {"scene_types": {"handheld_closeup": 2}, "view_types": {"handheld_closeup": 2}, "held_objects": {"red_ring_mesh": 2}, "table_objects": {"black_bracket": 2, "yellow_bag": 2, "red_block": 1, "blue_container": 1, "grey_cloth": 1, "red_bar_tool": 1, "blue_cloth": 1}, "top_keywords": {"red_foam_net": 2, "held_in_hand": 2, "green_mat": 2, "yellow_clay_bag": 2, "handheld_closeup": 1, "blue_bin": 1, "black_mount": 1, "red_block": 1, "black_3d_print": 1, "red_3d_print": 1}}
+  keys: photo_137,photo_138
+
+=== C12 n=2 dom_scene=arm_closeup dom_view=arm_closeup ===
+  reps: video2_f2[arm_closeup,['none'],q=0.7375]
+  summary: {"scene_types": {"arm_closeup": 2}, "view_types": {"arm_closeup": 2}, "held_objects": {}, "table_objects": {"white_container": 2, "yellow_other": 1, "blue_other": 1, "yellow_container": 1}, "top_keywords": {"robot_arm": 2, "green_mat": 2, "arm_closeup": 2, "piper_arm": 1, "white_sensor": 1, "wood_desk": 1, "oblique": 1, "red_camera_mount": 1, "gripper": 1, "depth_camera": 1}}
+  keys: video2_f2,video2_f3
+
+=== C13 n=1 dom_scene=handheld_closeup dom_view=handheld_closeup ===
+  reps: photo_129[handheld_closeup,['white_cup'],q=0.8654]
+  summary: {"scene_types": {"handheld_closeup": 1}, "view_types": {"handheld_closeup": 1}, "held_objects": {"white_cup": 1}, "table_objects": {"orange_ring_mesh": 1, "black_bracket": 1}, "top_keywords": {"white_cup": 1, "held_in_hand": 1, "green_mat": 1, "robot_arm": 1, "red_camera_mount": 1, "orange_part": 1, "black_part": 1}}
+  keys: photo_129

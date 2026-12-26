@@ -1,0 +1,101 @@
+[bc-evo s0] ep  1 train_mse 0.1276 val_mse 0.0929 t=0.6s
+[bc-evo s0] ep  5 train_mse 0.0382 val_mse 0.0358 t=1.7s
+[bc-evo s0] ep 10 train_mse 0.0264 val_mse 0.0257 t=3.0s
+[bc-evo s0] ep 15 train_mse 0.0230 val_mse 0.0230 t=4.3s
+[bc-evo s0] ep 20 train_mse 0.0221 val_mse 0.0224 t=5.6s
+[evo] round0 base seed 0: held 0.967 pool 0.973 fails 16
+[bc-evo s1] ep  1 train_mse 0.1279 val_mse 0.0965 t=0.3s
+[bc-evo s1] ep  5 train_mse 0.0386 val_mse 0.0386 t=1.3s
+[bc-evo s1] ep 10 train_mse 0.0259 val_mse 0.0269 t=2.7s
+[bc-evo s1] ep 15 train_mse 0.0223 val_mse 0.0234 t=4.0s
+[bc-evo s1] ep 20 train_mse 0.0214 val_mse 0.0228 t=5.3s
+[evo] round0 base seed 1: held 0.633 pool 0.678 fails 193
+[bc-evo s2] ep  1 train_mse 0.1287 val_mse 0.0917 t=0.3s
+[bc-evo s2] ep  5 train_mse 0.0396 val_mse 0.0340 t=1.3s
+[bc-evo s2] ep 10 train_mse 0.0273 val_mse 0.0244 t=2.6s
+[bc-evo s2] ep 15 train_mse 0.0238 val_mse 0.0218 t=4.0s
+[bc-evo s2] ep 20 train_mse 0.0230 val_mse 0.0211 t=5.2s
+[evo] round0 base seed 2: held 0.823 pool 0.845 fails 93
+[bc-evo s0] ep  1 train_mse 0.1264 val_mse 0.0934 t=0.3s
+[bc-evo s0] ep  5 train_mse 0.0383 val_mse 0.0357 t=1.4s
+[bc-evo s0] ep 10 train_mse 0.0264 val_mse 0.0262 t=2.7s
+[bc-evo s0] ep 15 train_mse 0.0230 val_mse 0.0233 t=4.1s
+[bc-evo s0] ep 20 train_mse 0.0222 val_mse 0.0227 t=5.4s
+[evo] round1 A seed 0: n_new 16 held 0.917 pool 0.947 fails 32 t=64s
+[bc-evo s1] ep  1 train_mse 0.1230 val_mse 0.0858 t=0.3s
+[bc-evo s1] ep  5 train_mse 0.0348 val_mse 0.0321 t=1.6s
+[bc-evo s1] ep 10 train_mse 0.0240 val_mse 0.0233 t=3.3s
+[bc-evo s1] ep 15 train_mse 0.0199 val_mse 0.0198 t=5.0s
+[bc-evo s1] ep 20 train_mse 0.0189 val_mse 0.0191 t=6.6s
+[evo] round1 A seed 1: n_new 193 held 0.833 pool 0.830 fails 102 t=85s
+[bc-evo s2] ep  1 train_mse 0.1267 val_mse 0.0920 t=0.2s
+[bc-evo s2] ep  5 train_mse 0.0386 val_mse 0.0370 t=1.5s
+[bc-evo s2] ep 10 train_mse 0.0264 val_mse 0.0261 t=3.2s
+[bc-evo s2] ep 15 train_mse 0.0222 val_mse 0.0218 t=4.8s
+[bc-evo s2] ep 20 train_mse 0.0213 val_mse 0.0210 t=6.6s
+[evo] round1 A seed 2: n_new 93 held 0.623 pool 0.692 fails 185 t=105s
+[bc-evo s0] ep  1 train_mse 0.1264 val_mse 0.0940 t=0.3s
+[bc-evo s0] ep  5 train_mse 0.0387 val_mse 0.0375 t=1.3s
+[bc-evo s0] ep 10 train_mse 0.0271 val_mse 0.0273 t=2.7s
+[bc-evo s0] ep 15 train_mse 0.0233 val_mse 0.0233 t=4.3s
+[bc-evo s0] ep 20 train_mse 0.0223 val_mse 0.0226 t=5.9s
+[evo] round1 B seed 0: n_new 16 held 0.950 pool 0.925 fails 45 t=121s
+[bc-evo s1] ep  1 train_mse 0.1238 val_mse 0.0877 t=0.4s
+[bc-evo s1] ep  5 train_mse 0.0355 val_mse 0.0331 t=1.7s
+[bc-evo s1] ep 10 train_mse 0.0240 val_mse 0.0236 t=3.3s
+[bc-evo s1] ep 15 train_mse 0.0200 val_mse 0.0199 t=5.0s
+[bc-evo s1] ep 20 train_mse 0.0190 val_mse 0.0192 t=6.6s
+[evo] round1 B seed 1: n_new 193 held 0.840 pool 0.845 fails 93 t=141s
+[bc-evo s2] ep  1 train_mse 0.1259 val_mse 0.0897 t=0.3s
+[bc-evo s2] ep  5 train_mse 0.0382 val_mse 0.0346 t=1.5s
+[bc-evo s2] ep 10 train_mse 0.0255 val_mse 0.0242 t=2.9s
+[bc-evo s2] ep 15 train_mse 0.0219 val_mse 0.0209 t=4.4s
+[bc-evo s2] ep 20 train_mse 0.0210 val_mse 0.0200 t=5.9s
+[evo] round1 B seed 2: n_new 93 held 0.563 pool 0.575 fails 255 t=160s
+[bc-evo s0] ep  1 train_mse 0.1254 val_mse 0.0932 t=0.2s
+[bc-evo s0] ep  5 train_mse 0.0378 val_mse 0.0346 t=1.4s
+[bc-evo s0] ep 10 train_mse 0.0260 val_mse 0.0242 t=2.8s
+[bc-evo s0] ep 15 train_mse 0.0225 val_mse 0.0209 t=4.2s
+[bc-evo s0] ep 20 train_mse 0.0217 val_mse 0.0202 t=5.6s
+[evo] round2 A seed 0: n_new 45 held 0.923 pool 0.927 fails 44 t=175s
+[bc-evo s1] ep  1 train_mse 0.1266 val_mse 0.0884 t=0.2s
+[bc-evo s1] ep  5 train_mse 0.0364 val_mse 0.0342 t=1.5s
+[bc-evo s1] ep 10 train_mse 0.0246 val_mse 0.0241 t=3.1s
+[bc-evo s1] ep 15 train_mse 0.0209 val_mse 0.0209 t=4.7s
+[bc-evo s1] ep 20 train_mse 0.0200 val_mse 0.0201 t=6.4s
+[evo] round2 A seed 1: n_new 93 held 0.637 pool 0.667 fails 200 t=194s
+[bc-evo s2] ep  1 train_mse 0.1199 val_mse 0.0824 t=0.4s
+[bc-evo s2] ep  5 train_mse 0.0356 val_mse 0.0339 t=1.9s
+[bc-evo s2] ep 10 train_mse 0.0238 val_mse 0.0229 t=3.7s
+[bc-evo s2] ep 15 train_mse 0.0198 val_mse 0.0190 t=5.5s
+[bc-evo s2] ep 20 train_mse 0.0187 val_mse 0.0182 t=7.3s
+[evo] round2 A seed 2: n_new 255 held 0.710 pool 0.740 fails 156 t=217s
+[bc-evo s0] ep  1 train_mse 0.1275 val_mse 0.0930 t=0.3s
+[bc-evo s0] ep  5 train_mse 0.0382 val_mse 0.0356 t=1.4s
+[bc-evo s0] ep 10 train_mse 0.0263 val_mse 0.0253 t=2.8s
+[bc-evo s0] ep 15 train_mse 0.0225 val_mse 0.0218 t=4.3s
+[bc-evo s0] ep 20 train_mse 0.0215 val_mse 0.0210 t=5.7s
+[evo] round2 B seed 0: n_new 45 held 0.850 pool 0.867 fails 80 t=234s
+[bc-evo s1] ep  1 train_mse 0.1244 val_mse 0.0953 t=0.3s
+[bc-evo s1] ep  5 train_mse 0.0381 val_mse 0.0392 t=1.5s
+[bc-evo s1] ep 10 train_mse 0.0261 val_mse 0.0291 t=3.0s
+[bc-evo s1] ep 15 train_mse 0.0226 val_mse 0.0237 t=4.4s
+[bc-evo s1] ep 20 train_mse 0.0216 val_mse 0.0223 t=5.9s
+[evo] round2 B seed 1: n_new 93 held 0.687 pool 0.730 fails 162 t=251s
+[bc-evo s2] ep  1 train_mse 0.1209 val_mse 0.0852 t=0.4s
+[bc-evo s2] ep  5 train_mse 0.0360 val_mse 0.0353 t=1.8s
+[bc-evo s2] ep 10 train_mse 0.0236 val_mse 0.0240 t=3.9s
+[bc-evo s2] ep 15 train_mse 0.0194 val_mse 0.0202 t=5.9s
+[bc-evo s2] ep 20 train_mse 0.0184 val_mse 0.0191 t=8.0s
+[evo] round2 B seed 2: n_new 255 held 0.763 pool 0.758 fails 145 t=275s
+[evolve] done wall 275.1s
+base: {'held_sr_mean': 0.808, 'pool_sr_mean': 0.832, 'held_fails_mean': 57.667}
+round1 A: {'held_sr_mean': 0.791, 'pool_sr_mean': 0.823, 'held_fails_mean': 62.667} n_new {'0': 16, '1': 193, '2': 93}
+round1 B: {'held_sr_mean': 0.784, 'pool_sr_mean': 0.782, 'held_fails_mean': 64.667} n_new {'0': 16, '1': 193, '2': 93}
+round2 A: {'held_sr_mean': 0.757, 'pool_sr_mean': 0.778, 'held_fails_mean': 73.0} n_new {'0': 45, '1': 93, '2': 255}
+round2 B: {'held_sr_mean': 0.767, 'pool_sr_mean': 0.785, 'held_fails_mean': 70.0} n_new {'0': 45, '1': 93, '2': 255}
+Exception ignored while calling deallocator <function Pool.__del__ at 0x70b7162b4510>:
+Traceback (most recent call last):
+  File "/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/multiprocessing/pool.py", line 271, in __del__
+  File "/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/multiprocessing/queues.py", line 391, in put
+AttributeError: 'NoneType' object has no attribute 'dumps'

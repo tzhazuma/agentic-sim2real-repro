@@ -1,0 +1,238 @@
+{
+  "index": 30,
+  "key": "photo_112",
+  "media_type": "photo",
+  "input_file": "微信图片_20261225012155_112_2.jpg",
+  "image_size": [
+    3840,
+    2160
+  ],
+  "photo_number": 112,
+  "video": null,
+  "video_idx": null,
+  "frame_idx": null,
+  "t_s": null,
+  "video_duration_s": null,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 23.19,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 23.5,
+      "model_latency_s": 23.19,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 50
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "手持蓝色四孔积木零件展示",
+    "keywords": [
+      "blue_block",
+      "held_in_hand",
+      "green_mat",
+      "light_blue_cup",
+      "red_bracket",
+      "black_bracket",
+      "plastic_parts"
+    ],
+    "arms_visible": {
+      "count": 0,
+      "mount_red": false
+    },
+    "objects": [
+      {
+        "id": "blue_4hole_block",
+        "role": "held_object",
+        "held": true,
+        "color_en": "blue",
+        "shape_zh": "四孔长条塑料块",
+        "bbox_1000": [
+          272,
+          208,
+          500,
+          700
+        ],
+        "size_est_cm": [
+          13,
+          3,
+          2
+        ],
+        "pos_xy_cm": null,
+        "pos_confidence": "low"
+      },
+      {
+        "id": "light_blue_cup",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "light blue",
+        "shape_zh": "圆形塑料杯",
+        "bbox_1000": [
+          556,
+          592,
+          649,
+          795
+        ],
+        "size_est_cm": [
+          7,
+          7,
+          9
+        ],
+        "pos_xy_cm": [
+          10,
+          -15
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "red_bracket",
+        "role": "target",
+        "held": false,
+        "color_en": "red",
+        "shape_zh": "L形塑料支架",
+        "bbox_1000": [
+          638,
+          743,
+          701,
+          932
+        ],
+        "size_est_cm": [
+          6,
+          4,
+          5
+        ],
+        "pos_xy_cm": [
+          16,
+          -28
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "black_bracket",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "black",
+        "shape_zh": "黑色塑料支架",
+        "bbox_1000": [
+          646,
+          565,
+          721,
+          722
+        ],
+        "size_est_cm": [
+          7,
+          5,
+          4
+        ],
+        "pos_xy_cm": [
+          18,
+          -10
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "blue_box_tray",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "方形蓝色塑料盒",
+        "bbox_1000": [
+          279,
+          565,
+          405,
+          762
+        ],
+        "size_est_cm": [
+          12,
+          10,
+          4
+        ],
+        "pos_xy_cm": [
+          -16,
+          -14
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "light_blue_bar",
+        "role": "tool",
+        "held": false,
+        "color_en": "light blue",
+        "shape_zh": "浅蓝长条卡槽件",
+        "bbox_1000": [
+          520,
+          574,
+          565,
+          792
+        ],
+        "size_est_cm": [
+          12,
+          3,
+          1.5
+        ],
+        "pos_xy_cm": [
+          4,
+          -16
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "orange_ring_band",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "orange",
+        "shape_zh": "橙色螺旋圈",
+        "bbox_1000": [
+          599,
+          560,
+          679,
+          628
+        ],
+        "size_est_cm": [
+          5,
+          5,
+          1
+        ],
+        "pos_xy_cm": [
+          14,
+          -6
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "black_screw",
+        "role": "tool",
+        "held": false,
+        "color_en": "black",
+        "shape_zh": "黑色长螺丝",
+        "bbox_1000": [
+          542,
+          882,
+          561,
+          981
+        ],
+        "size_est_cm": [
+          4,
+          0.8,
+          0.8
+        ],
+        "pos_xy_cm": [
+          5,
+          -35
+        ],
+        "pos_confidence": "medium"
+      }
+    ],
+    "expected_goal_state_zh": "展示蓝色四孔积木"
+  },
+  "cluster_id": "C04",
+  "is_scene_representative": false
+}

@@ -1,0 +1,242 @@
+{
+  "index": 44,
+  "key": "photo_126",
+  "media_type": "photo",
+  "input_file": "微信图片_20261225012155_126_2.jpg",
+  "image_size": [
+    3840,
+    2160
+  ],
+  "photo_number": 126,
+  "video": null,
+  "video_idx": null,
+  "frame_idx": null,
+  "t_s": null,
+  "video_duration_s": null,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 22.36,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 22.62,
+      "model_latency_s": 22.36,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "tabletop_layout",
+    "view_angle": {
+      "type": "top_down",
+      "pitch_deg": 75
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "绿垫桌面摆放蓝布盒杯具与黄泥袋",
+    "keywords": [
+      "green_mat",
+      "blue_cloth",
+      "blue_tray",
+      "yellow_clay_bag",
+      "plastic_cup",
+      "foam_net",
+      "tabletop_layout",
+      "hand_in_frame"
+    ],
+    "arms_visible": {
+      "count": 0,
+      "mount_red": false
+    },
+    "objects": [
+      {
+        "id": "blue_cloth",
+        "role": "target",
+        "held": true,
+        "color_en": "blue",
+        "shape_zh": "折叠抹布",
+        "bbox_1000": [
+          340,
+          485,
+          634,
+          805
+        ],
+        "size_est_cm": [
+          18,
+          12,
+          3
+        ],
+        "pos_xy_cm": [
+          -2,
+          -8
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "blue_tray",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "长方收纳盒",
+        "bbox_1000": [
+          334,
+          501,
+          595,
+          856
+        ],
+        "size_est_cm": [
+          20,
+          14,
+          6
+        ],
+        "pos_xy_cm": [
+          -4,
+          -12
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "yellow_clay_bag",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "袋装彩泥",
+        "bbox_1000": [
+          390,
+          30,
+          805,
+          522
+        ],
+        "size_est_cm": [
+          25,
+          18,
+          5
+        ],
+        "pos_xy_cm": [
+          5,
+          14
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "light_blue_bar",
+        "role": "tool",
+        "held": false,
+        "color_en": "light_blue",
+        "shape_zh": "带缺口长条",
+        "bbox_1000": [
+          634,
+          421,
+          724,
+          808
+        ],
+        "size_est_cm": [
+          15,
+          4,
+          2
+        ],
+        "pos_xy_cm": [
+          14,
+          -6
+        ],
+        "pos_confidence": "high"
+      },
+      {
+        "id": "light_blue_cup",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "light_blue",
+        "shape_zh": "圆形塑料杯",
+        "bbox_1000": [
+          740,
+          569,
+          895,
+          845
+        ],
+        "size_est_cm": [
+          8,
+          8,
+          9
+        ],
+        "pos_xy_cm": [
+          22,
+          -11
+        ],
+        "pos_confidence": "high"
+      },
+      {
+        "id": "red_foam_net",
+        "role": "target",
+        "held": false,
+        "color_en": "red",
+        "shape_zh": "网状泡沫套",
+        "bbox_1000": [
+          782,
+          473,
+          926,
+          625
+        ],
+        "size_est_cm": [
+          10,
+          8,
+          5
+        ],
+        "pos_xy_cm": [
+          24,
+          -2
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "blue_block",
+        "role": "target",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "凸点积木块",
+        "bbox_1000": [
+          545,
+          844,
+          634,
+          1000
+        ],
+        "size_est_cm": [
+          10,
+          5,
+          3
+        ],
+        "pos_xy_cm": [
+          6,
+          -24
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "red_mount_part",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "red",
+        "shape_zh": "打印支架件",
+        "bbox_1000": [
+          838,
+          852,
+          938,
+          1000
+        ],
+        "size_est_cm": [
+          8,
+          6,
+          5
+        ],
+        "pos_xy_cm": [
+          28,
+          -25
+        ],
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "抹布整理放入蓝盒"
+  },
+  "cluster_id": "C01",
+  "is_scene_representative": false
+}

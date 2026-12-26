@@ -1,0 +1,22 @@
+{
+  "method": "Lucas-Kanade rigid-gripper feature tracking + frame-exact FK sparse Bundle Adjustment (p_loc per track free in link6 frame)",
+  "n_tracks": 112,
+  "n_inlier_tracks": 100,
+  "median_track_reproj_err_px": 4.534064658298879,
+  "mean_reproj_err_on_inliers_px": 4.348921560611897,
+  "params": {
+    "f": 913.11571,
+    "cx": 0.04045,
+    "cy": 0.01582,
+    "cz": 1.29317,
+    "cam_yaw": 0.81418,
+    "bxL": -0.0687,
+    "byL": -0.12238,
+    "yawL": 35.49706,
+    "bxR": 0.25309,
+    "byR": -0.11858,
+    "yawR": 130.25438
+  },
+  "L_median_track_err_px": 3.65090277533778,
+  "R_median_track_err_px": 4.784340616987322
+}

@@ -1,0 +1,21 @@
+[OK] C01_photo_124  mode=pixel_backprojection_topdown  objs=8  -> C:\Users\tzh03\Downloads\复现结果\实验室媒体批量建模\previews\compare_C01_photo_124.jpg
+[OK] C01_photo_092  mode=vlm_spatial_layout_approx  objs=8  -> C:\Users\tzh03\Downloads\复现结果\实验室媒体批量建模\previews\compare_C01_photo_092.jpg
+[OK] C02_photo_165  mode=custom_lab_panorama_layout_vlm_approx  objs=2  -> C:\Users\tzh03\Downloads\复现结果\实验室媒体批量建模\previews\compare_C02_photo_165.jpg
+[OK] C02_photo_158  mode=custom_lab_panorama_layout_vlm_approx  objs=2  -> C:\Users\tzh03\Downloads\复现结果\实验室媒体批量建模\previews\compare_C02_photo_158.jpg
+[OK] C03_photo_087  mode=vlm_spatial_layout_approx  objs=2  -> C:\Users\tzh03\Downloads\复现结果\实验室媒体批量建模\previews\compare_C03_photo_087.jpg
+[OK] C03_photo_104  mode=vlm_spatial_layout_approx  objs=8  -> C:\Users\tzh03\Downloads\复现结果\实验室媒体批量建模\previews\compare_C03_photo_104.jpg
+[OK] C04_photo_117  mode=vlm_spatial_layout_approx  objs=8  -> C:\Users\tzh03\Downloads\复现结果\实验室媒体批量建模\previews\compare_C04_photo_117.jpg
+[OK] C04_photo_095  mode=vlm_spatial_layout_approx  objs=8  -> C:\Users\tzh03\Downloads\复现结果\实验室媒体批量建模\previews\compare_C04_photo_095.jpg
+[OK] C05_photo_131  mode=vlm_spatial_layout_approx  objs=7  -> C:\Users\tzh03\Downloads\复现结果\实验室媒体批量建模\previews\compare_C05_photo_131.jpg
+[OK] C05_photo_134  mode=vlm_spatial_layout_approx  objs=7  -> C:\Users\tzh03\Downloads\复现结果\实验室媒体批量建模\previews\compare_C05_photo_134.jpg
+[OK] C06_photo_144  mode=vlm_spatial_layout_approx  objs=7  -> C:\Users\tzh03\Downloads\复现结果\实验室媒体批量建模\previews\compare_C06_photo_144.jpg
+[OK] C06_photo_148  mode=vlm_spatial_layout_approx  objs=7  -> C:\Users\tzh03\Downloads\复现结果\实验室媒体批量建模\previews\compare_C06_photo_148.jpg
+[OK] C07_photo_139  mode=vlm_spatial_layout_approx  objs=6  -> C:\Users\tzh03\Downloads\复现结果\实验室媒体批量建模\previews\compare_C07_photo_139.jpg
+[OK] C07_photo_143  mode=vlm_spatial_layout_approx  objs=6  -> C:\Users\tzh03\Downloads\复现结果\实验室媒体批量建模\previews\compare_C07_photo_143.jpg
+[OK] C08_photo_123  mode=vlm_spatial_layout_approx  objs=4  -> C:\Users\tzh03\Downloads\复现结果\实验室媒体批量建模\previews\compare_C08_photo_123.jpg
+[OK] C09_photo_102  mode=vlm_spatial_layout_approx  objs=8  -> C:\Users\tzh03\Downloads\复现结果\实验室媒体批量建模\previews\compare_C09_photo_102.jpg
+[OK] C10_photo_107  mode=vlm_spatial_layout_approx  objs=6  -> C:\Users\tzh03\Downloads\复现结果\实验室媒体批量建模\previews\compare_C10_photo_107.jpg
+[OK] C11_photo_138  mode=vlm_spatial_layout_approx  objs=5  -> C:\Users\tzh03\Downloads\复现结果\实验室媒体批量建模\previews\compare_C11_photo_138.jpg
+[OK] C12_video2_f2  mode=custom_arm_closeup_layout_approx  objs=3  -> C:\Users\tzh03\Downloads\复现结果\实验室媒体批量建模\previews\compare_C12_video2_f2.jpg
+[OK] C13_photo_129  mode=vlm_spatial_layout_approx  objs=3  -> C:\Users\tzh03\Downloads\复现结果\实验室媒体批量建模\previews\compare_C13_photo_129.jpg
+TOTAL scenes: 20 all xml ok: True

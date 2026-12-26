@@ -1,0 +1,53 @@
+{
+  "n": 200,
+  "syntax_legal_rate": 1.0,
+  "semantic_accuracy": 1.0,
+  "exact_match_rate": 1.0,
+  "avg_gen_tokens": 30.08,
+  "avg_decode_time_s": 0.2871,
+  "total_gen_time_s": 57.4,
+  "avg_batch_decode_time_s": 4.415,
+  "by_category": {
+    "area_single": {
+      "n": 22,
+      "syntax_legal_rate": 1.0,
+      "semantic_accuracy": 1.0,
+      "exact_match_rate": 1.0,
+      "avg_gen_tokens": 21.82,
+      "avg_decode_time_s": 0.279
+    },
+    "handoff": {
+      "n": 32,
+      "syntax_legal_rate": 1.0,
+      "semantic_accuracy": 1.0,
+      "exact_match_rate": 1.0,
+      "avg_gen_tokens": 36.38,
+      "avg_decode_time_s": 0.2886
+    },
+    "inside_single": {
+      "n": 63,
+      "syntax_legal_rate": 1.0,
+      "semantic_accuracy": 1.0,
+      "exact_match_rate": 1.0,
+      "avg_gen_tokens": 18.65,
+      "avg_decode_time_s": 0.2886
+    },
+    "relative_single": {
+      "n": 48,
+      "syntax_legal_rate": 1.0,
+      "semantic_accuracy": 1.0,
+      "exact_match_rate": 1.0,
+      "avg_gen_tokens": 30.33,
+      "avg_decode_time_s": 0.2854
+    },
+    "two_step": {
+      "n": 35,
+      "syntax_legal_rate": 1.0,
+      "semantic_accuracy": 1.0,
+      "exact_match_rate": 1.0,
+      "avg_gen_tokens": 49.74,
+      "avg_decode_time_s": 0.2903
+    }
+  },
+  "peak_eval_mem_gb": 20.74
+}

@@ -1,0 +1,121 @@
+{
+  "index": 87,
+  "key": "video0_f2",
+  "media_type": "video_frame",
+  "input_file": "vid_0_1b6b4cef_f2.jpg",
+  "image_size": [
+    1920,
+    1080
+  ],
+  "photo_number": null,
+  "video": "1b6b4cef49143cc27f105c82a67587f9.mp4",
+  "video_idx": 0,
+  "frame_idx": 2,
+  "t_s": 8.4,
+  "video_duration_s": 12.54,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 21.05,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 21.32,
+      "model_latency_s": 21.05,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 35
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "手持黄色物体特写，背景绿垫双臂",
+    "keywords": [
+      "yellow_object",
+      "held_in_hand",
+      "green_mat",
+      "robot_arm",
+      "red_camera_mount",
+      "handheld_closeup",
+      "yellow_lid",
+      "lab_table"
+    ],
+    "arms_visible": {
+      "count": 2,
+      "mount_red": true
+    },
+    "objects": [
+      {
+        "id": "yellow_held_object",
+        "role": "held_object",
+        "held": true,
+        "color_en": "yellow",
+        "shape_zh": "黄色弧形厚块状物体",
+        "bbox_1000": [
+          353,
+          123,
+          557,
+          681
+        ],
+        "size_est_cm": [
+          12,
+          8,
+          5
+        ],
+        "pos_xy_cm": null,
+        "pos_confidence": "low"
+      },
+      {
+        "id": "yellow_round_lid",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色圆形浅盖或小盘",
+        "bbox_1000": [
+          532,
+          444,
+          622,
+          686
+        ],
+        "size_est_cm": [
+          10,
+          10,
+          2
+        ],
+        "pos_xy_cm": [
+          -5,
+          5
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "yellow_left_blob",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "左侧模糊黄色软包或物体",
+        "bbox_1000": [
+          0,
+          678,
+          204,
+          995
+        ],
+        "size_est_cm": [
+          18,
+          10,
+          6
+        ],
+        "pos_xy_cm": null,
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "展示手持黄色物体"
+  },
+  "cluster_id": "C03",
+  "is_scene_representative": false
+}

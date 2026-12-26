@@ -1,0 +1,1426 @@
+{
+  "timestamp": "2026-12-26 14:12:41",
+  "method": "paramiko SSH (Python 3.15); 仅单层 ls 顶层目录 + 顶层 venv 的 importlib.util.find_spec；未做递归 find、未下载/安装任何包、未启动仿真",
+  "candidate_pkgs": [
+    "robosuite",
+    "sapien",
+    "mani_skill",
+    "libero",
+    "robodreamer",
+    "RoboTwin",
+    "robotwin",
+    "isaacgym",
+    "isaaclab",
+    "omni",
+    "omniverse",
+    "mujoco",
+    "gymnasium",
+    "gym",
+    "robocasa",
+    "metaworld",
+    "rlbench",
+    "pybullet",
+    "dm_control",
+    "habitat",
+    "calvin_env",
+    "tacsl",
+    "serl_launcher",
+    "franka_sim",
+    "robosuite_models"
+  ],
+  "hosts": {
+    "10.19.138.148": {
+      "host": "10.19.138.148",
+      "connected": true,
+      "commands": [
+        {
+          "cmd": "hostname; uname -sr; nproc; free -g | head -2",
+          "rc": 0,
+          "stdout": "user-MD72-HB3-00\nLinux 6.14.0-29-generic\n112\n               total        used        free      shared  buff/cache   available\nMem:             503         184          79         152         395         318",
+          "stderr": ""
+        },
+        {
+          "cmd": "nvidia-smi --query-gpu=index,name,memory.total,memory.used --format=csv,noheader 2>/dev/null | head -8",
+          "rc": 0,
+          "stdout": "0, NVIDIA GeForce RTX 5090, 32607 MiB, 9778 MiB\n1, NVIDIA GeForce RTX 5090, 32607 MiB, 13572 MiB\n2, NVIDIA GeForce RTX 5090, 32607 MiB, 2 MiB\n3, NVIDIA GeForce RTX 5090, 32607 MiB, 2 MiB",
+          "stderr": ""
+        },
+        {
+          "cmd": "df -h / /home /data 2>/dev/null | head -8",
+          "rc": 0,
+          "stdout": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  879G  825G  9.5G  99% /\n/dev/nvme0n1p2  879G  825G  9.5G  99% /",
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -1 /home/tangzh (top-level only)",
+          "rc": 0,
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -1 /data/tangzh (top-level only)",
+          "rc": 0,
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -1 /opt (top-level only)",
+          "rc": 0,
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -d top-level venv pythons (glob depth<=2)",
+          "rc": 0,
+          "stderr": ""
+        }
+      ],
+      "dirs": {
+        "/home/tangzh": {
+          "exists": true,
+          "entries": [
+            "314venv.sh",
+            "aclpaper",
+            "agilex-experiments",
+            "api.log",
+            "Applications",
+            "backend.log",
+            "bin",
+            "bmebrainproj",
+            "cf.log",
+            "checkpoints",
+            "cloudflared",
+            "data",
+            "delivery",
+            "Desktop",
+            "dl9b.pid",
+            "dl_klein.log",
+            "dl_klein.sh",
+            "Documents",
+            "download_gemma.log",
+            "Downloads",
+            "exp23",
+            "exp23_test_data_20260914.tar.gz",
+            "exp31",
+            "fix_mask.py",
+            "frontend.log",
+            "gpu_monitor.log",
+            "kdy-art",
+            "kdy-art-venv",
+            "kdy-gen",
+            "kdy-h3",
+            "kdy-tunnel-restart.sh",
+            "kdy-tunnel-stop.sh",
+            "kdy-venv",
+            "kedaya-api",
+            "kedaya-backup-20261129-1741.tgz",
+            "kedaya-db-20261129-1741.sql",
+            "kedaya-new",
+            "kedaya-proxy",
+            "kedaya-web",
+            "kimi-vlm-backend",
+            "llama-b10507",
+            "llama_server.log",
+            "llama-vulkan.tar.gz",
+            "lms.sh",
+            "mocap-backend",
+            "model-hub",
+            "models",
+            "Music",
+            "npmci.log",
+            "pgdump.err",
+            "Pictures",
+            "post_qwen_complete.sh",
+            "proxy.log",
+            "public",
+            "Public",
+            "__pycache__",
+            "qwen35_4b.pid",
+            "qwen35_9b.pid",
+            "rd2.sh",
+            "rd.sh",
+            "remote_check_env.sh",
+            "remote_deploy_chat_fix.sh",
+            "remote_deploy_email.sh",
+            "remote_deploy.sh",
+            "remote_fix_env2.sh",
+            "remote_fix_env.sh",
+            "remote_fix_nginx_cf.sh",
+            "remote_full_test.sh",
+            "remote_get_url.sh",
+            "remote_rebuild_fe.sh",
+            "remote_smoke_chat.sh",
+            "remote_test_email.sh",
+            "restart-unimatch.sh",
+            "rncf.sh",
+            "rs_smoke.log",
+            "run_gemma4.sh",
+            "run_minimal.sh",
+            "run_qwen35.sh",
+            "scheduled_post_qwen.log",
+            "setup_systemd.sh"
+          ]
+        },
+        "/data/tangzh": {
+          "exists": false,
+          "entries": []
+        },
+        "/opt": {
+          "exists": true,
+          "entries": [
+            "clash-party",
+            "containerd",
+            "kingsoft",
+            "microsoft",
+            "nvidia",
+            "oidn",
+            "QQ"
+          ]
+        }
+      },
+      "pythons": {
+        "/home/tangzh/kdy-art-venv/bin/python": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/kdy-art-venv/bin/python\", \"ver\": \"3.12.3\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.12.3",
+          "exe": "/home/tangzh/kdy-art-venv/bin/python"
+        },
+        "/home/tangzh/kdy-art-venv/bin/python3": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/kdy-art-venv/bin/python3\", \"ver\": \"3.12.3\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.12.3",
+          "exe": "/home/tangzh/kdy-art-venv/bin/python3"
+        },
+        "/home/tangzh/kdy-art-venv/bin/python3.12": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/kdy-art-venv/bin/python3.12\", \"ver\": \"3.12.3\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.12.3",
+          "exe": "/home/tangzh/kdy-art-venv/bin/python3.12"
+        },
+        "/home/tangzh/kdy-venv/bin/python": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/kdy-venv/bin/python\", \"ver\": \"3.12.3\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.12.3",
+          "exe": "/home/tangzh/kdy-venv/bin/python"
+        },
+        "/home/tangzh/kdy-venv/bin/python3": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/kdy-venv/bin/python3\", \"ver\": \"3.12.3\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.12.3",
+          "exe": "/home/tangzh/kdy-venv/bin/python3"
+        },
+        "/home/tangzh/kdy-venv/bin/python3.12": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/kdy-venv/bin/python3.12\", \"ver\": \"3.12.3\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.12.3",
+          "exe": "/home/tangzh/kdy-venv/bin/python3.12"
+        },
+        "/home/tangzh/venv314/bin/python": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/venv314/bin/python\", \"ver\": \"3.14.8\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.14.8",
+          "exe": "/home/tangzh/venv314/bin/python"
+        },
+        "/home/tangzh/venv314/bin/python3": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/venv314/bin/python3\", \"ver\": \"3.14.8\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.14.8",
+          "exe": "/home/tangzh/venv314/bin/python3"
+        },
+        "/home/tangzh/venv314/bin/python3.14": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/venv314/bin/python3.14\", \"ver\": \"3.14.8\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.14.8",
+          "exe": "/home/tangzh/venv314/bin/python3.14"
+        },
+        "/usr/bin/python3": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/usr/bin/python3\", \"ver\": \"3.12.3\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.12.3",
+          "exe": "/usr/bin/python3"
+        },
+        "python3(default)": {
+          "rc": 0,
+          "found": {},
+          "version": "3.12.3"
+        }
+      },
+      "findings": {
+        "dir_name_hits": [
+          {
+            "dir": "/home/tangzh",
+            "entry": "314venv.sh"
+          },
+          {
+            "dir": "/home/tangzh",
+            "entry": "kdy-art-venv"
+          },
+          {
+            "dir": "/home/tangzh",
+            "entry": "kdy-venv"
+          },
+          {
+            "dir": "/home/tangzh",
+            "entry": "remote_check_env.sh"
+          },
+          {
+            "dir": "/home/tangzh",
+            "entry": "remote_fix_env2.sh"
+          },
+          {
+            "dir": "/home/tangzh",
+            "entry": "remote_fix_env.sh"
+          }
+        ]
+      },
+      "gpus": [
+        "0, NVIDIA GeForce RTX 5090, 32607 MiB, 9778 MiB",
+        "1, NVIDIA GeForce RTX 5090, 32607 MiB, 13572 MiB",
+        "2, NVIDIA GeForce RTX 5090, 32607 MiB, 2 MiB",
+        "3, NVIDIA GeForce RTX 5090, 32607 MiB, 2 MiB"
+      ],
+      "disk": [
+        "Filesystem      Size  Used Avail Use% Mounted on",
+        "/dev/nvme0n1p2  879G  825G  9.5G  99% /",
+        "/dev/nvme0n1p2  879G  825G  9.5G  99% /"
+      ],
+      "python_candidates": [
+        "/home/tangzh/kdy-art-venv/bin/python",
+        "/home/tangzh/kdy-art-venv/bin/python3",
+        "/home/tangzh/kdy-art-venv/bin/python3.12",
+        "/home/tangzh/kdy-venv/bin/python",
+        "/home/tangzh/kdy-venv/bin/python3",
+        "/home/tangzh/kdy-venv/bin/python3.12",
+        "/home/tangzh/venv314/bin/python",
+        "/home/tangzh/venv314/bin/python3",
+        "/home/tangzh/venv314/bin/python3.14",
+        "/usr/bin/python3"
+      ]
+    },
+    "10.19.138.149": {
+      "host": "10.19.138.149",
+      "connected": true,
+      "commands": [
+        {
+          "cmd": "hostname; uname -sr; nproc; free -g | head -2",
+          "rc": 0,
+          "stdout": "user-MD72-HB3-00\nLinux 6.14.0-36-generic\n112\n               total        used        free      shared  buff/cache   available\nMem:             503         269          82         233         388         233",
+          "stderr": ""
+        },
+        {
+          "cmd": "nvidia-smi --query-gpu=index,name,memory.total,memory.used --format=csv,noheader 2>/dev/null | head -8",
+          "rc": 0,
+          "stdout": "0, NVIDIA GeForce RTX 5090, 32607 MiB, 2357 MiB\n1, NVIDIA GeForce RTX 5090, 32607 MiB, 16 MiB\n2, NVIDIA GeForce RTX 5090, 32607 MiB, 817 MiB\n3, NVIDIA GeForce RTX 5090, 32607 MiB, 17 MiB",
+          "stderr": ""
+        },
+        {
+          "cmd": "df -h / /home /data 2>/dev/null | head -8",
+          "rc": 0,
+          "stdout": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  879G  829G  5.2G 100% /\n/dev/nvme0n1p2  879G  829G  5.2G 100% /\n/dev/sda1       1.8T  1.6T  139G  93% /data",
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -1 /home/tangzh (top-level only)",
+          "rc": 0,
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -1 /data/tangzh (top-level only)",
+          "rc": 0,
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -1 /opt (top-level only)",
+          "rc": 0,
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -d top-level venv pythons (glob depth<=2)",
+          "rc": 0,
+          "stderr": ""
+        }
+      ],
+      "dirs": {
+        "/home/tangzh": {
+          "exists": true,
+          "entries": [
+            "314venv.sh",
+            "agilex-coach",
+            "audio",
+            "C:",
+            "Desktop",
+            "Documents",
+            "Downloads",
+            "Files",
+            "kedaya-node",
+            "kws-venv",
+            "kws_work",
+            "MUJOCO_LOG.TXT",
+            "Music",
+            "Pictures",
+            "Public",
+            "qwen4-5090",
+            "snap",
+            "src",
+            "Templates",
+            "venv314",
+            "Videos",
+            "voice-models",
+            "voice-venv",
+            "yt-venv"
+          ]
+        },
+        "/data/tangzh": {
+          "exists": true,
+          "entries": [
+            "basalt",
+            "cache",
+            "dl_assets_curl.py",
+            "dl_ruabench_assets2.sh",
+            "dl_ruabench_assets.sh",
+            "hf",
+            "IsaacLab",
+            "liberoplus_dl",
+            "LIBERO-plus-main",
+            "liberoplus_venv",
+            "link_sos.sh",
+            "logs",
+            "minimax",
+            "models-basalt",
+            "pipcache",
+            "qwen4-5090",
+            "r2s2r",
+            "r2s2r_basalt2.log",
+            "r2s2r_basalt2_results.jsonl",
+            "r2s2r_basalt2_status.json",
+            "r2s2r_basalt_runner2.py",
+            "r2s2r_bench",
+            "r2s2r_data",
+            "r2s2r_data_v2",
+            "r2s2r_modelbench",
+            "r2s2r_modelbench2_jobs.json",
+            "r2s2r_setup.sh",
+            "roma_libero_pro",
+            "ruabench",
+            "ruabench_asset_files.json",
+            "ruabench_assets",
+            "ruabench_src",
+            "ruabench_src.tgz",
+            "run_bench_mega.sh",
+            "run_ruabench.sh",
+            "skydive_lab",
+            "spar_5090d",
+            "src",
+            "summ_ruabench.py",
+            "tmp",
+            "tmp_dummy",
+            "tools",
+            "uv_cache",
+            "uvcache",
+            "uv_python",
+            "zero_policy.py"
+          ]
+        },
+        "/opt": {
+          "exists": true,
+          "entries": [
+            "clash-party",
+            "containerd",
+            "kingsoft",
+            "microsoft",
+            "nvidia",
+            "sogoupinyin",
+            "todesk",
+            "wechat"
+          ]
+        }
+      },
+      "pythons": {
+        "/data/tangzh/liberoplus_venv/bin/python": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/data/tangzh/liberoplus_venv/bin/python\", \"ver\": \"3.11.18\", \"found\": {\"robosuite\": true, \"mujoco\": true, \"gym\": true}}",
+          "stderr": "",
+          "found": {
+            "robosuite": true,
+            "mujoco": true,
+            "gym": true
+          },
+          "version": "3.11.18",
+          "exe": "/data/tangzh/liberoplus_venv/bin/python"
+        },
+        "/data/tangzh/liberoplus_venv/bin/python3": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/data/tangzh/liberoplus_venv/bin/python3\", \"ver\": \"3.11.18\", \"found\": {\"robosuite\": true, \"mujoco\": true, \"gym\": true}}",
+          "stderr": "",
+          "found": {
+            "robosuite": true,
+            "mujoco": true,
+            "gym": true
+          },
+          "version": "3.11.18",
+          "exe": "/data/tangzh/liberoplus_venv/bin/python3"
+        },
+        "/data/tangzh/liberoplus_venv/bin/python3.11": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/data/tangzh/liberoplus_venv/bin/python3.11\", \"ver\": \"3.11.18\", \"found\": {\"robosuite\": true, \"mujoco\": true, \"gym\": true}}",
+          "stderr": "",
+          "found": {
+            "robosuite": true,
+            "mujoco": true,
+            "gym": true
+          },
+          "version": "3.11.18",
+          "exe": "/data/tangzh/liberoplus_venv/bin/python3.11"
+        },
+        "/data/tangzh/minimax/envs/dl/bin/python": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/data/tangzh/minimax/envs/dl/bin/python\", \"ver\": \"3.12.3\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.12.3",
+          "exe": "/data/tangzh/minimax/envs/dl/bin/python"
+        },
+        "/data/tangzh/minimax/envs/mm/bin/python": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/data/tangzh/minimax/envs/mm/bin/python\", \"ver\": \"3.12.3\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.12.3",
+          "exe": "/data/tangzh/minimax/envs/mm/bin/python"
+        },
+        "/home/tangzh/kws-venv/bin/python": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/kws-venv/bin/python\", \"ver\": \"3.12.3\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.12.3",
+          "exe": "/home/tangzh/kws-venv/bin/python"
+        },
+        "/home/tangzh/kws-venv/bin/python3": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/kws-venv/bin/python3\", \"ver\": \"3.12.3\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.12.3",
+          "exe": "/home/tangzh/kws-venv/bin/python3"
+        },
+        "/home/tangzh/kws-venv/bin/python3.12": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/kws-venv/bin/python3.12\", \"ver\": \"3.12.3\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.12.3",
+          "exe": "/home/tangzh/kws-venv/bin/python3.12"
+        },
+        "/home/tangzh/venv314/bin/python": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/venv314/bin/python\", \"ver\": \"3.14.5\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.14.5",
+          "exe": "/home/tangzh/venv314/bin/python"
+        },
+        "/home/tangzh/venv314/bin/python3": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/venv314/bin/python3\", \"ver\": \"3.14.5\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.14.5",
+          "exe": "/home/tangzh/venv314/bin/python3"
+        },
+        "/home/tangzh/venv314/bin/python3.14": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/venv314/bin/python3.14\", \"ver\": \"3.14.5\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.14.5",
+          "exe": "/home/tangzh/venv314/bin/python3.14"
+        },
+        "/home/tangzh/voice-venv/bin/python": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/voice-venv/bin/python\", \"ver\": \"3.12.3\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.12.3",
+          "exe": "/home/tangzh/voice-venv/bin/python"
+        },
+        "/home/tangzh/voice-venv/bin/python3": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/voice-venv/bin/python3\", \"ver\": \"3.12.3\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.12.3",
+          "exe": "/home/tangzh/voice-venv/bin/python3"
+        },
+        "/home/tangzh/voice-venv/bin/python3.12": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/voice-venv/bin/python3.12\", \"ver\": \"3.12.3\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.12.3",
+          "exe": "/home/tangzh/voice-venv/bin/python3.12"
+        },
+        "/home/tangzh/yt-venv/bin/python": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/yt-venv/bin/python\", \"ver\": \"3.12.3\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.12.3",
+          "exe": "/home/tangzh/yt-venv/bin/python"
+        },
+        "/home/tangzh/yt-venv/bin/python3": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/yt-venv/bin/python3\", \"ver\": \"3.12.3\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.12.3",
+          "exe": "/home/tangzh/yt-venv/bin/python3"
+        },
+        "/home/tangzh/yt-venv/bin/python3.12": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/home/tangzh/yt-venv/bin/python3.12\", \"ver\": \"3.12.3\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.12.3",
+          "exe": "/home/tangzh/yt-venv/bin/python3.12"
+        },
+        "/usr/bin/python3": {
+          "rc": 0,
+          "stdout": "{\"exe\": \"/usr/bin/python3\", \"ver\": \"3.12.3\", \"found\": {}}",
+          "stderr": "",
+          "found": {},
+          "version": "3.12.3",
+          "exe": "/usr/bin/python3"
+        },
+        "python3(default)": {
+          "rc": 0,
+          "found": {},
+          "version": "3.12.3"
+        }
+      },
+      "findings": {
+        "dir_name_hits": [
+          {
+            "dir": "/home/tangzh",
+            "entry": "314venv.sh"
+          },
+          {
+            "dir": "/home/tangzh",
+            "entry": "kws-venv"
+          },
+          {
+            "dir": "/home/tangzh",
+            "entry": "MUJOCO_LOG.TXT"
+          },
+          {
+            "dir": "/home/tangzh",
+            "entry": "venv314"
+          },
+          {
+            "dir": "/home/tangzh",
+            "entry": "voice-venv"
+          },
+          {
+            "dir": "/home/tangzh",
+            "entry": "yt-venv"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "dl_ruabench_assets2.sh"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "dl_ruabench_assets.sh"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "IsaacLab"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "liberoplus_dl"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "LIBERO-plus-main"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "liberoplus_venv"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "r2s2r"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "r2s2r_basalt2.log"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "r2s2r_basalt2_results.jsonl"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "r2s2r_basalt2_status.json"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "r2s2r_basalt_runner2.py"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "r2s2r_bench"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "r2s2r_data"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "r2s2r_data_v2"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "r2s2r_modelbench"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "r2s2r_modelbench2_jobs.json"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "r2s2r_setup.sh"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "roma_libero_pro"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "ruabench"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "ruabench_asset_files.json"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "ruabench_assets"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "ruabench_src"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "ruabench_src.tgz"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "run_bench_mega.sh"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "run_ruabench.sh"
+          },
+          {
+            "dir": "/data/tangzh",
+            "entry": "summ_ruabench.py"
+          }
+        ]
+      },
+      "gpus": [
+        "0, NVIDIA GeForce RTX 5090, 32607 MiB, 2357 MiB",
+        "1, NVIDIA GeForce RTX 5090, 32607 MiB, 16 MiB",
+        "2, NVIDIA GeForce RTX 5090, 32607 MiB, 817 MiB",
+        "3, NVIDIA GeForce RTX 5090, 32607 MiB, 17 MiB"
+      ],
+      "disk": [
+        "Filesystem      Size  Used Avail Use% Mounted on",
+        "/dev/nvme0n1p2  879G  829G  5.2G 100% /",
+        "/dev/nvme0n1p2  879G  829G  5.2G 100% /",
+        "/dev/sda1       1.8T  1.6T  139G  93% /data"
+      ],
+      "python_candidates": [
+        "/data/tangzh/liberoplus_venv/bin/python",
+        "/data/tangzh/liberoplus_venv/bin/python3",
+        "/data/tangzh/liberoplus_venv/bin/python3.11",
+        "/data/tangzh/minimax/envs/dl/bin/python",
+        "/data/tangzh/minimax/envs/mm/bin/python",
+        "/home/tangzh/kws-venv/bin/python",
+        "/home/tangzh/kws-venv/bin/python3",
+        "/home/tangzh/kws-venv/bin/python3.12",
+        "/home/tangzh/venv314/bin/python",
+        "/home/tangzh/venv314/bin/python3",
+        "/home/tangzh/venv314/bin/python3.14",
+        "/home/tangzh/voice-venv/bin/python",
+        "/home/tangzh/voice-venv/bin/python3",
+        "/home/tangzh/voice-venv/bin/python3.12",
+        "/home/tangzh/yt-venv/bin/python",
+        "/home/tangzh/yt-venv/bin/python3",
+        "/home/tangzh/yt-venv/bin/python3.12",
+        "/usr/bin/python3"
+      ]
+    }
+  },
+  "summary": {
+    "10.19.138.148": {
+      "connected": true,
+      "gpus": [
+        "0, NVIDIA GeForce RTX 5090, 32607 MiB, 9778 MiB",
+        "1, NVIDIA GeForce RTX 5090, 32607 MiB, 13572 MiB",
+        "2, NVIDIA GeForce RTX 5090, 32607 MiB, 2 MiB",
+        "3, NVIDIA GeForce RTX 5090, 32607 MiB, 2 MiB"
+      ],
+      "disk": [
+        "Filesystem      Size  Used Avail Use% Mounted on",
+        "/dev/nvme0n1p2  879G  825G  9.5G  99% /",
+        "/dev/nvme0n1p2  879G  825G  9.5G  99% /"
+      ],
+      "top_dirs": {
+        "/home/tangzh": [
+          true,
+          [
+            "314venv.sh",
+            "aclpaper",
+            "agilex-experiments",
+            "api.log",
+            "Applications",
+            "backend.log",
+            "bin",
+            "bmebrainproj",
+            "cf.log",
+            "checkpoints",
+            "cloudflared",
+            "data",
+            "delivery",
+            "Desktop",
+            "dl9b.pid",
+            "dl_klein.log",
+            "dl_klein.sh",
+            "Documents",
+            "download_gemma.log",
+            "Downloads",
+            "exp23",
+            "exp23_test_data_20260914.tar.gz",
+            "exp31",
+            "fix_mask.py",
+            "frontend.log",
+            "gpu_monitor.log",
+            "kdy-art",
+            "kdy-art-venv",
+            "kdy-gen",
+            "kdy-h3",
+            "kdy-tunnel-restart.sh",
+            "kdy-tunnel-stop.sh",
+            "kdy-venv",
+            "kedaya-api",
+            "kedaya-backup-20261129-1741.tgz",
+            "kedaya-db-20261129-1741.sql",
+            "kedaya-new",
+            "kedaya-proxy",
+            "kedaya-web",
+            "kimi-vlm-backend"
+          ]
+        ],
+        "/data/tangzh": [
+          false,
+          []
+        ],
+        "/opt": [
+          true,
+          [
+            "clash-party",
+            "containerd",
+            "kingsoft",
+            "microsoft",
+            "nvidia",
+            "oidn",
+            "QQ"
+          ]
+        ]
+      },
+      "packages_found": {},
+      "python_candidates": [
+        "/home/tangzh/kdy-art-venv/bin/python",
+        "/home/tangzh/kdy-art-venv/bin/python3",
+        "/home/tangzh/kdy-art-venv/bin/python3.12",
+        "/home/tangzh/kdy-venv/bin/python",
+        "/home/tangzh/kdy-venv/bin/python3",
+        "/home/tangzh/kdy-venv/bin/python3.12",
+        "/home/tangzh/venv314/bin/python",
+        "/home/tangzh/venv314/bin/python3",
+        "/home/tangzh/venv314/bin/python3.14",
+        "/usr/bin/python3"
+      ],
+      "dir_name_hits": [
+        {
+          "dir": "/home/tangzh",
+          "entry": "314venv.sh"
+        },
+        {
+          "dir": "/home/tangzh",
+          "entry": "kdy-art-venv"
+        },
+        {
+          "dir": "/home/tangzh",
+          "entry": "kdy-venv"
+        },
+        {
+          "dir": "/home/tangzh",
+          "entry": "remote_check_env.sh"
+        },
+        {
+          "dir": "/home/tangzh",
+          "entry": "remote_fix_env2.sh"
+        },
+        {
+          "dir": "/home/tangzh",
+          "entry": "remote_fix_env.sh"
+        }
+      ]
+    },
+    "10.19.138.149": {
+      "connected": true,
+      "gpus": [
+        "0, NVIDIA GeForce RTX 5090, 32607 MiB, 2357 MiB",
+        "1, NVIDIA GeForce RTX 5090, 32607 MiB, 16 MiB",
+        "2, NVIDIA GeForce RTX 5090, 32607 MiB, 817 MiB",
+        "3, NVIDIA GeForce RTX 5090, 32607 MiB, 17 MiB"
+      ],
+      "disk": [
+        "Filesystem      Size  Used Avail Use% Mounted on",
+        "/dev/nvme0n1p2  879G  829G  5.2G 100% /",
+        "/dev/nvme0n1p2  879G  829G  5.2G 100% /",
+        "/dev/sda1       1.8T  1.6T  139G  93% /data"
+      ],
+      "top_dirs": {
+        "/home/tangzh": [
+          true,
+          [
+            "314venv.sh",
+            "agilex-coach",
+            "audio",
+            "C:",
+            "Desktop",
+            "Documents",
+            "Downloads",
+            "Files",
+            "kedaya-node",
+            "kws-venv",
+            "kws_work",
+            "MUJOCO_LOG.TXT",
+            "Music",
+            "Pictures",
+            "Public",
+            "qwen4-5090",
+            "snap",
+            "src",
+            "Templates",
+            "venv314",
+            "Videos",
+            "voice-models",
+            "voice-venv",
+            "yt-venv"
+          ]
+        ],
+        "/data/tangzh": [
+          true,
+          [
+            "basalt",
+            "cache",
+            "dl_assets_curl.py",
+            "dl_ruabench_assets2.sh",
+            "dl_ruabench_assets.sh",
+            "hf",
+            "IsaacLab",
+            "liberoplus_dl",
+            "LIBERO-plus-main",
+            "liberoplus_venv",
+            "link_sos.sh",
+            "logs",
+            "minimax",
+            "models-basalt",
+            "pipcache",
+            "qwen4-5090",
+            "r2s2r",
+            "r2s2r_basalt2.log",
+            "r2s2r_basalt2_results.jsonl",
+            "r2s2r_basalt2_status.json",
+            "r2s2r_basalt_runner2.py",
+            "r2s2r_bench",
+            "r2s2r_data",
+            "r2s2r_data_v2",
+            "r2s2r_modelbench",
+            "r2s2r_modelbench2_jobs.json",
+            "r2s2r_setup.sh",
+            "roma_libero_pro",
+            "ruabench",
+            "ruabench_asset_files.json",
+            "ruabench_assets",
+            "ruabench_src",
+            "ruabench_src.tgz",
+            "run_bench_mega.sh",
+            "run_ruabench.sh",
+            "skydive_lab",
+            "spar_5090d",
+            "src",
+            "summ_ruabench.py",
+            "tmp"
+          ]
+        ],
+        "/opt": [
+          true,
+          [
+            "clash-party",
+            "containerd",
+            "kingsoft",
+            "microsoft",
+            "nvidia",
+            "sogoupinyin",
+            "todesk",
+            "wechat"
+          ]
+        ]
+      },
+      "packages_found": {
+        "robosuite": [
+          "/data/tangzh/liberoplus_venv/bin/python",
+          "/data/tangzh/liberoplus_venv/bin/python3",
+          "/data/tangzh/liberoplus_venv/bin/python3.11"
+        ],
+        "mujoco": [
+          "/data/tangzh/liberoplus_venv/bin/python",
+          "/data/tangzh/liberoplus_venv/bin/python3",
+          "/data/tangzh/liberoplus_venv/bin/python3.11"
+        ],
+        "gym": [
+          "/data/tangzh/liberoplus_venv/bin/python",
+          "/data/tangzh/liberoplus_venv/bin/python3",
+          "/data/tangzh/liberoplus_venv/bin/python3.11"
+        ]
+      },
+      "python_candidates": [
+        "/data/tangzh/liberoplus_venv/bin/python",
+        "/data/tangzh/liberoplus_venv/bin/python3",
+        "/data/tangzh/liberoplus_venv/bin/python3.11",
+        "/data/tangzh/minimax/envs/dl/bin/python",
+        "/data/tangzh/minimax/envs/mm/bin/python",
+        "/home/tangzh/kws-venv/bin/python",
+        "/home/tangzh/kws-venv/bin/python3",
+        "/home/tangzh/kws-venv/bin/python3.12",
+        "/home/tangzh/venv314/bin/python",
+        "/home/tangzh/venv314/bin/python3",
+        "/home/tangzh/venv314/bin/python3.14",
+        "/home/tangzh/voice-venv/bin/python",
+        "/home/tangzh/voice-venv/bin/python3",
+        "/home/tangzh/voice-venv/bin/python3.12",
+        "/home/tangzh/yt-venv/bin/python",
+        "/home/tangzh/yt-venv/bin/python3",
+        "/home/tangzh/yt-venv/bin/python3.12",
+        "/usr/bin/python3"
+      ],
+      "dir_name_hits": [
+        {
+          "dir": "/home/tangzh",
+          "entry": "314venv.sh"
+        },
+        {
+          "dir": "/home/tangzh",
+          "entry": "kws-venv"
+        },
+        {
+          "dir": "/home/tangzh",
+          "entry": "MUJOCO_LOG.TXT"
+        },
+        {
+          "dir": "/home/tangzh",
+          "entry": "venv314"
+        },
+        {
+          "dir": "/home/tangzh",
+          "entry": "voice-venv"
+        },
+        {
+          "dir": "/home/tangzh",
+          "entry": "yt-venv"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "dl_ruabench_assets2.sh"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "dl_ruabench_assets.sh"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "IsaacLab"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "liberoplus_dl"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "LIBERO-plus-main"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "liberoplus_venv"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "r2s2r"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "r2s2r_basalt2.log"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "r2s2r_basalt2_results.jsonl"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "r2s2r_basalt2_status.json"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "r2s2r_basalt_runner2.py"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "r2s2r_bench"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "r2s2r_data"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "r2s2r_data_v2"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "r2s2r_modelbench"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "r2s2r_modelbench2_jobs.json"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "r2s2r_setup.sh"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "roma_libero_pro"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "ruabench"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "ruabench_asset_files.json"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "ruabench_assets"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "ruabench_src"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "ruabench_src.tgz"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "run_bench_mega.sh"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "run_ruabench.sh"
+        },
+        {
+          "dir": "/data/tangzh",
+          "entry": "summ_ruabench.py"
+        }
+      ]
+    }
+  },
+  "followup_depth2_probe": {
+    "10.19.138.148": {
+      "commands": [
+        {
+          "cmd": "ls -d /data/tangzh/*/*/bin/python* 2>/dev/null | head -30",
+          "rc": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -d /data/tangzh/IsaacLab/* 2>/dev/null | head -30",
+          "rc": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -1 /data/tangzh/r2s2r_bench 2>/dev/null | head -30",
+          "rc": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -1 /data/tangzh/ruabench 2>/dev/null | head -25",
+          "rc": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -1 /data/tangzh/r2s2r 2>/dev/null | head -30",
+          "rc": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -d /home/tangzh/*/*/bin/python* /home/tangzh/data/* 2>/dev/null | head -30",
+          "rc": 0,
+          "stdout": "/home/tangzh/data/vlm-training-data-cold-start-portable-20260608\n/home/tangzh/exp23/venv312/bin/python\n/home/tangzh/exp23/venv312/bin/python3\n/home/tangzh/exp23/venv312/bin/python3.12\n/home/tangzh/kdy-h3/venv/bin/python\n/home/tangzh/kdy-h3/venv/bin/python3\n/home/tangzh/kdy-h3/venv/bin/python3.12\n/home/tangzh/specdec/vllm_env/bin/python\n/home/tangzh/specdec/vllm_env/bin/python3\n/home/tangzh/specdec/vllm_env/bin/python3.12",
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -d /home/tangzh/*isaac* /home/tangzh/*robo* /home/tangzh/*sim* /home/tangzh/*conda* /home/tangzh/.*conda* 2>/dev/null | head -20",
+          "rc": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -d /data/tangzh/*isaac* /data/tangzh/*robo* /data/tangzh/*sim* /data/tangzh/*sapien* /data/tangzh/*mani* /data/tangzh/*dream* 2>/dev/null | head -30",
+          "rc": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -1 /data/tangzh/skydive_lab 2>/dev/null | head -20",
+          "rc": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "pythons": {
+        "/home/tangzh/exp23/venv312/bin/python": {
+          "ver": "3.12.3",
+          "found": {}
+        },
+        "/home/tangzh/kdy-h3/venv/bin/python": {
+          "ver": "3.12.3",
+          "found": {}
+        },
+        "/home/tangzh/specdec/vllm_env/bin/python": {
+          "ver": "3.12.3",
+          "found": {}
+        }
+      }
+    },
+    "10.19.138.149": {
+      "commands": [
+        {
+          "cmd": "ls -d /data/tangzh/*/*/bin/python* 2>/dev/null | head -30",
+          "rc": 0,
+          "stdout": "/data/tangzh/r2s2r/venv/bin/python\n/data/tangzh/r2s2r/venv/bin/python3\n/data/tangzh/r2s2r/venv/bin/python3.12\n/data/tangzh/roma_libero_pro/sim_env/bin/python\n/data/tangzh/roma_libero_pro/sim_env/bin/python3\n/data/tangzh/roma_libero_pro/sim_env/bin/python3.11\n/data/tangzh/ruabench/venv-isaac/bin/python\n/data/tangzh/ruabench/venv-isaac/bin/python3\n/data/tangzh/ruabench/venv-isaac/bin/python3.11\n/data/tangzh/skydive_lab/venv_sim/bin/python\n/data/tangzh/skydive_lab/venv_sim/bin/python3\n/data/tangzh/skydive_lab/venv_sim/bin/python3.12\n/data/tangzh/spar_5090d/venv/bin/python\n/data/tangzh/spar_5090d/venv/bin/python3\n/data/tangzh/spar_5090d/venv/bin/python3.12\n/data/tangzh/tools/hf-download-venv/bin/python\n/data/tangzh/tools/hf-download-venv/bin/python3\n/data/tangzh/tools/hf-download-venv/bin/python3.12\n/data/tangzh/uv_python/cpython-3.11.18-linux-x86_64-gnu/bin/python\n/data/tangzh/uv_python/cpython-3.11.18-linux-x86_64-gnu/bin/python3\n/data/tangzh/uv_python/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11\n/data/tangzh/uv_python/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11-config\n/data/tangzh/uv_python/cpython-3.11.18-linux-x86_64-gnu/bin/python3-config\n/data/tangzh/uv_python/cpython-3.11-linux-x86_64-gnu/bin/python\n/data/tangzh/uv_python/cpython-3.11-linux-x86_64-gnu/bin/python3\n/data/tangzh/uv_python/cpython-3.11-linux-x86_64-gnu/bin/python3.11\n/data/tangzh/uv_python/cpython-3.11-linux-x86_64-gnu/bin/python3.11-config\n/data/tangzh/uv_python/cpython-3.11-linux-x86_64-gnu/bin/python3-config",
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -d /data/tangzh/IsaacLab/* 2>/dev/null | head -30",
+          "rc": 0,
+          "stdout": "/data/tangzh/IsaacLab/apps\n/data/tangzh/IsaacLab/CITATION.cff\n/data/tangzh/IsaacLab/CONTRIBUTING.md\n/data/tangzh/IsaacLab/CONTRIBUTORS.md\n/data/tangzh/IsaacLab/docker\n/data/tangzh/IsaacLab/docs\n/data/tangzh/IsaacLab/environment.yml\n/data/tangzh/IsaacLab/greptile.json\n/data/tangzh/IsaacLab/isaaclab.bat\n/data/tangzh/IsaacLab/isaaclab.sh\n/data/tangzh/IsaacLab/LICENSE\n/data/tangzh/IsaacLab/LICENSE-mimic\n/data/tangzh/IsaacLab/pyproject.toml\n/data/tangzh/IsaacLab/README.md\n/data/tangzh/IsaacLab/scripts\n/data/tangzh/IsaacLab/SECURITY.md\n/data/tangzh/IsaacLab/source\n/data/tangzh/IsaacLab/tools\n/data/tangzh/IsaacLab/VERSION",
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -1 /data/tangzh/r2s2r_bench 2>/dev/null | head -30",
+          "rc": 0,
+          "stdout": "eval_add1.log\neval_baseline.log\neval_light1.log\neval.log\nliberoplus_cfg\nliberoplus_sim_server_18092.log\nliberoplus_sim_server_18093.log\nliberoplus_sim_server.log\nlpprobe2.py\nlp_smoke.log\nlp_smoke.py\nreal2sim2real\nresults\nresults_liberoplus\nrun_lp_eval.log\nrun_lp_eval.sh\nsim_server.log",
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -1 /data/tangzh/ruabench 2>/dev/null | head -25",
+          "rc": 0,
+          "stdout": "build-constraints.txt\nruns\nstep1_env.sh\nstep2_isaaclab.sh\nvenv-isaac",
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -1 /data/tangzh/r2s2r 2>/dev/null | head -30",
+          "rc": 0,
+          "stdout": "out_smoke\nr2s2r\nREADME.md\nvenv",
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -d /home/tangzh/*/*/bin/python* /home/tangzh/data/* 2>/dev/null | head -30",
+          "rc": 0,
+          "stdout": "/home/tangzh/qwen4-5090/hf-env/bin/python\n/home/tangzh/qwen4-5090/hf-env/bin/python3\n/home/tangzh/qwen4-5090/hf-env/bin/python3.12\n/home/tangzh/qwen4-5090/sglang-env/bin/python\n/home/tangzh/qwen4-5090/sglang-env/bin/python3\n/home/tangzh/qwen4-5090/sglang-env/bin/python3.12",
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -d /home/tangzh/*isaac* /home/tangzh/*robo* /home/tangzh/*sim* /home/tangzh/*conda* /home/tangzh/.*conda* 2>/dev/null | head -20",
+          "rc": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -d /data/tangzh/*isaac* /data/tangzh/*robo* /data/tangzh/*sim* /data/tangzh/*sapien* /data/tangzh/*mani* /data/tangzh/*dream* 2>/dev/null | head -30",
+          "rc": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "cmd": "ls -1 /data/tangzh/skydive_lab 2>/dev/null | head -20",
+          "rc": 0,
+          "stdout": "cache\nenv_safe.sh\nKIMI_HANDOFF.md\noss\np0_async_dual\np1_agentic_timebench\np3_multi_backend\nresults\nruabench_runs\ntmp\nvenv_sim",
+          "stderr": ""
+        }
+      ],
+      "pythons": {
+        "/data/tangzh/r2s2r/venv/bin/python": {
+          "ver": "3.12.3",
+          "found": {
+            "mujoco": true
+          }
+        },
+        "/data/tangzh/r2s2r/venv/bin/python3": {
+          "ver": "3.12.3",
+          "found": {
+            "mujoco": true
+          }
+        },
+        "/data/tangzh/r2s2r/venv/bin/python3.12": {
+          "ver": "3.12.3",
+          "found": {
+            "mujoco": true
+          }
+        },
+        "/data/tangzh/roma_libero_pro/sim_env/bin/python": {
+          "ver": "3.11.18",
+          "found": {
+            "robosuite": true,
+            "libero": true,
+            "mujoco": true,
+            "gym": true,
+            "bddl": true
+          }
+        },
+        "/data/tangzh/roma_libero_pro/sim_env/bin/python3": {
+          "ver": "3.11.18",
+          "found": {
+            "robosuite": true,
+            "libero": true,
+            "mujoco": true,
+            "gym": true,
+            "bddl": true
+          }
+        },
+        "/data/tangzh/roma_libero_pro/sim_env/bin/python3.11": {
+          "ver": "3.11.18",
+          "found": {
+            "robosuite": true,
+            "libero": true,
+            "mujoco": true,
+            "gym": true,
+            "bddl": true
+          }
+        },
+        "/data/tangzh/ruabench/venv-isaac/bin/python": {
+          "ver": "3.11.18",
+          "found": {
+            "isaaclab": true,
+            "gymnasium": true
+          }
+        },
+        "/data/tangzh/ruabench/venv-isaac/bin/python3": {
+          "ver": "3.11.18",
+          "found": {
+            "isaaclab": true,
+            "gymnasium": true
+          }
+        },
+        "/data/tangzh/ruabench/venv-isaac/bin/python3.11": {
+          "ver": "3.11.18",
+          "found": {
+            "isaaclab": true,
+            "gymnasium": true
+          }
+        },
+        "/data/tangzh/skydive_lab/venv_sim/bin/python": {
+          "ver": "3.12.3",
+          "found": {
+            "mujoco": true
+          }
+        },
+        "/data/tangzh/skydive_lab/venv_sim/bin/python3": {
+          "ver": "3.12.3",
+          "found": {
+            "mujoco": true
+          }
+        },
+        "/data/tangzh/skydive_lab/venv_sim/bin/python3.12": {
+          "ver": "3.12.3",
+          "found": {
+            "mujoco": true
+          }
+        },
+        "/data/tangzh/spar_5090d/venv/bin/python": {
+          "ver": "3.12.3",
+          "found": {}
+        },
+        "/data/tangzh/spar_5090d/venv/bin/python3": {
+          "ver": "3.12.3",
+          "found": {}
+        },
+        "/data/tangzh/spar_5090d/venv/bin/python3.12": {
+          "ver": "3.12.3",
+          "found": {}
+        },
+        "/data/tangzh/tools/hf-download-venv/bin/python": {
+          "ver": "3.12.3",
+          "found": {}
+        },
+        "/data/tangzh/tools/hf-download-venv/bin/python3": {
+          "ver": "3.12.3",
+          "found": {}
+        },
+        "/data/tangzh/tools/hf-download-venv/bin/python3.12": {
+          "ver": "3.12.3",
+          "found": {}
+        },
+        "/data/tangzh/uv_python/cpython-3.11.18-linux-x86_64-gnu/bin/python": {
+          "ver": "3.11.18",
+          "found": {}
+        },
+        "/data/tangzh/uv_python/cpython-3.11.18-linux-x86_64-gnu/bin/python3": {
+          "ver": "3.11.18",
+          "found": {}
+        }
+      }
+    }
+  }
+}

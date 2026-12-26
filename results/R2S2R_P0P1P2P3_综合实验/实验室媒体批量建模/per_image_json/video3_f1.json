@@ -1,0 +1,193 @@
+{
+  "index": 98,
+  "key": "video3_f1",
+  "media_type": "video_frame",
+  "input_file": "vid_3_e4c48b18_f1.jpg",
+  "image_size": [
+    1920,
+    1080
+  ],
+  "photo_number": null,
+  "video": "e4c48b1801dd71c1ffc8b921c7257025.mp4",
+  "video_idx": 3,
+  "frame_idx": 1,
+  "t_s": 29.73,
+  "video_duration_s": 87.43,
+  "model": "gemini-helium-low",
+  "parse_ok": true,
+  "latency_s": 19.93,
+  "attempts": [
+    {
+      "attempt": 1,
+      "wall_s": 20.17,
+      "model_latency_s": 19.93,
+      "ok": true,
+      "repaired_truncated_json": false,
+      "error": null,
+      "raw_tail": ""
+    }
+  ],
+  "recognition": {
+    "scene_type": "handheld_closeup",
+    "view_angle": {
+      "type": "handheld_closeup",
+      "pitch_deg": 50
+    },
+    "table_surface": "green_mat",
+    "scene_summary_zh": "手持浅蓝塑料杯特写旁有机械臂",
+    "keywords": [
+      "light_blue_cup",
+      "held_in_hand",
+      "green_mat",
+      "robot_arm",
+      "red_camera_mount",
+      "blue_basket",
+      "yellow_bag",
+      "handheld_closeup"
+    ],
+    "arms_visible": {
+      "count": 1,
+      "mount_red": true
+    },
+    "objects": [
+      {
+        "id": "light_blue_cup",
+        "role": "held_object",
+        "held": true,
+        "color_en": "light_blue",
+        "shape_zh": "浅蓝塑料杯",
+        "bbox_1000": [
+          393,
+          343,
+          547,
+          651
+        ],
+        "size_est_cm": [
+          7,
+          7,
+          9
+        ],
+        "pos_xy_cm": null,
+        "pos_confidence": "low"
+      },
+      {
+        "id": "blue_storage_basket",
+        "role": "goal_container",
+        "held": false,
+        "color_en": "blue",
+        "shape_zh": "蓝色收纳筐",
+        "bbox_1000": [
+          76,
+          641,
+          284,
+          992
+        ],
+        "size_est_cm": [
+          20,
+          15,
+          10
+        ],
+        "pos_xy_cm": [
+          -35,
+          -25
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "yellow_ball_bag",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "yellow",
+        "shape_zh": "黄色袋装物体",
+        "bbox_1000": [
+          224,
+          504,
+          347,
+          778
+        ],
+        "size_est_cm": [
+          18,
+          14,
+          10
+        ],
+        "pos_xy_cm": [
+          -25,
+          -10
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "black_plastic_part",
+        "role": "target",
+        "held": false,
+        "color_en": "black",
+        "shape_zh": "黑色塑料小件",
+        "bbox_1000": [
+          531,
+          694,
+          625,
+          863
+        ],
+        "size_est_cm": [
+          6,
+          5,
+          4
+        ],
+        "pos_xy_cm": [
+          2,
+          -20
+        ],
+        "pos_confidence": "medium"
+      },
+      {
+        "id": "red_mount_part",
+        "role": "tool",
+        "held": false,
+        "color_en": "red",
+        "shape_zh": "红色支架小件",
+        "bbox_1000": [
+          519,
+          913,
+          589,
+          1000
+        ],
+        "size_est_cm": [
+          6,
+          5,
+          4
+        ],
+        "pos_xy_cm": [
+          0,
+          -32
+        ],
+        "pos_confidence": "low"
+      },
+      {
+        "id": "red_ribbed_part",
+        "role": "obstacle_or_other",
+        "held": false,
+        "color_en": "red",
+        "shape_zh": "红色格栅小件",
+        "bbox_1000": [
+          521,
+          683,
+          564,
+          791
+        ],
+        "size_est_cm": [
+          5,
+          4,
+          3
+        ],
+        "pos_xy_cm": [
+          -1,
+          -18
+        ],
+        "pos_confidence": "low"
+      }
+    ],
+    "expected_goal_state_zh": "将塑料杯放回绿色桌面"
+  },
+  "cluster_id": "C05",
+  "is_scene_representative": false
+}
