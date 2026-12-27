@@ -1,0 +1,1128 @@
+{
+ "model": "/home/tangzh/specdec/models/Llama-3.1-8B-Instruct",
+ "adapter": "/tmp/r2s2r_hier_e2/lora_adapter",
+ "n": 50,
+ "load_time_s": 3.72,
+ "lora": {
+  "summary": {
+   "tag": "lora",
+   "n": 50,
+   "batch_size": 8,
+   "max_new_tokens": 96,
+   "gen_time_s": 20.73,
+   "wall_s": 20.853,
+   "mean_gen_s_per_item": 0.4146,
+   "mean_tokens": 31.96,
+   "peak_alloc_gb": 17.918,
+   "peak_reserved_gb": 19.164,
+   "batches": [
+    {
+     "batch": 0,
+     "bs": 8,
+     "dt_s": 2.954,
+     "peak_alloc_gb": 17.817
+    },
+    {
+     "batch": 1,
+     "bs": 8,
+     "dt_s": 2.657,
+     "peak_alloc_gb": 17.833
+    },
+    {
+     "batch": 2,
+     "bs": 8,
+     "dt_s": 2.153,
+     "peak_alloc_gb": 17.833
+    },
+    {
+     "batch": 3,
+     "bs": 8,
+     "dt_s": 3.836,
+     "peak_alloc_gb": 17.918
+    },
+    {
+     "batch": 4,
+     "bs": 8,
+     "dt_s": 4.471,
+     "peak_alloc_gb": 17.918
+    },
+    {
+     "batch": 5,
+     "bs": 8,
+     "dt_s": 2.517,
+     "peak_alloc_gb": 17.918
+    },
+    {
+     "batch": 6,
+     "bs": 2,
+     "dt_s": 2.142,
+     "peak_alloc_gb": 17.918
+    }
+   ]
+  },
+  "results": [
+   {
+    "id": "ht_00",
+    "category": "inside_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_01",
+    "category": "inside_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_02",
+    "category": "inside_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_03",
+    "category": "inside_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_04",
+    "category": "inside_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_05",
+    "category": "inside_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_06",
+    "category": "inside_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_07",
+    "category": "inside_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_08",
+    "category": "inside_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_09",
+    "category": "inside_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_10",
+    "category": "relative_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, 0, 6))",
+    "gen_tokens": 30,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_11",
+    "category": "relative_single",
+    "raw": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(blue_box, 0, 5))",
+    "gen_tokens": 30,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_12",
+    "category": "relative_single",
+    "raw": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -4, 0))",
+    "gen_tokens": 31,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_13",
+    "category": "relative_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, 0, -4))",
+    "gen_tokens": 30,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_14",
+    "category": "relative_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 6, 0))",
+    "gen_tokens": 31,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_15",
+    "category": "relative_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(white_basket, -7, 0))",
+    "gen_tokens": 31,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_16",
+    "category": "relative_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(white_basket, -8, 0))",
+    "gen_tokens": 31,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_17",
+    "category": "relative_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 4, 0))",
+    "gen_tokens": 31,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_18",
+    "category": "relative_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 8, 0))",
+    "gen_tokens": 31,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_19",
+    "category": "relative_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 8, 0))",
+    "gen_tokens": 31,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_20",
+    "category": "area_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+    "gen_tokens": 22,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_21",
+    "category": "area_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+    "gen_tokens": 22,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_22",
+    "category": "area_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+    "gen_tokens": 22,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_23",
+    "category": "area_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+    "gen_tokens": 22,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_24",
+    "category": "area_single",
+    "raw": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, AREA(left_area))",
+    "gen_tokens": 22,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_25",
+    "category": "area_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+    "gen_tokens": 22,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_26",
+    "category": "area_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+    "gen_tokens": 22,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_27",
+    "category": "area_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+    "gen_tokens": 22,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_28",
+    "category": "area_single",
+    "raw": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, AREA(left_area))",
+    "gen_tokens": 22,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_29",
+    "category": "area_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+    "gen_tokens": 22,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_30",
+    "category": "two_step",
+    "raw": "PICK(L, blue_box, 0)\nPLACE_IN(L, white_basket)\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 8, 0))",
+    "gen_tokens": 49,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_31",
+    "category": "two_step",
+    "raw": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -5, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 8, 0))",
+    "gen_tokens": 61,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_32",
+    "category": "two_step",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(white_basket, -5, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_block, 0, -5))",
+    "gen_tokens": 60,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_33",
+    "category": "two_step",
+    "raw": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, AREA(left_area))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 5, 0))",
+    "gen_tokens": 52,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_34",
+    "category": "two_step",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+    "gen_tokens": 37,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_35",
+    "category": "two_step",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 6, 0))",
+    "gen_tokens": 49,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_36",
+    "category": "two_step",
+    "raw": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -8, 0))\nPICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+    "gen_tokens": 52,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_37",
+    "category": "two_step",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))\nPICK(L, blue_box, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 40,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_38",
+    "category": "two_step",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(white_basket, -8, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+    "gen_tokens": 52,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_39",
+    "category": "two_step",
+    "raw": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -6, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 5, 0))",
+    "gen_tokens": 61,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_40",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(37.6, -14.6))",
+    "gen_tokens": 37,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_41",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(32.7, -15.9))",
+    "gen_tokens": 37,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_42",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(29.4, -14.4))",
+    "gen_tokens": 37,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_43",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(33.2, -14.1))",
+    "gen_tokens": 37,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_44",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(33.3, -10.8))",
+    "gen_tokens": 37,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_45",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35.9, -11.3))",
+    "gen_tokens": 37,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_46",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(36, -12.1))",
+    "gen_tokens": 35,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_47",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(33.6, -10.4))",
+    "gen_tokens": 37,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_48",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(29.2, -10.1))",
+    "gen_tokens": 37,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_49",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(32.1, -14.9))",
+    "gen_tokens": 37,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   }
+  ]
+ },
+ "base": {
+  "summary": {
+   "tag": "base",
+   "n": 50,
+   "batch_size": 8,
+   "max_new_tokens": 96,
+   "gen_time_s": 19.938,
+   "wall_s": 20.057,
+   "mean_gen_s_per_item": 0.3988,
+   "mean_tokens": 43.28,
+   "peak_alloc_gb": 17.918,
+   "peak_reserved_gb": 19.164,
+   "batches": [
+    {
+     "batch": 0,
+     "bs": 8,
+     "dt_s": 1.864,
+     "peak_alloc_gb": 17.918
+    },
+    {
+     "batch": 1,
+     "bs": 8,
+     "dt_s": 2.547,
+     "peak_alloc_gb": 17.918
+    },
+    {
+     "batch": 2,
+     "bs": 8,
+     "dt_s": 2.261,
+     "peak_alloc_gb": 17.918
+    },
+    {
+     "batch": 3,
+     "bs": 8,
+     "dt_s": 3.533,
+     "peak_alloc_gb": 17.918
+    },
+    {
+     "batch": 4,
+     "bs": 8,
+     "dt_s": 4.291,
+     "peak_alloc_gb": 17.918
+    },
+    {
+     "batch": 5,
+     "bs": 8,
+     "dt_s": 3.024,
+     "peak_alloc_gb": 17.918
+    },
+    {
+     "batch": 6,
+     "bs": 2,
+     "dt_s": 2.418,
+     "peak_alloc_gb": 17.918
+    }
+   ]
+  },
+  "results": [
+   {
+    "id": "ht_00",
+    "category": "inside_single",
+    "raw": "PICK(L, orange_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": null
+   },
+   {
+    "id": "ht_01",
+    "category": "inside_single",
+    "raw": "PICK(L, yellow_block, 0)\nOFFSET_FROM(yellow_block, -10, 0)\nPLACE_IN(L, white_basket)\nOFFSET_FROM(white_basket, 0, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 52,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 2: syntax error 'OFFSET_FROM(yellow_block, -10, 0)'"
+   },
+   {
+    "id": "ht_02",
+    "category": "inside_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_03",
+    "category": "inside_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_04",
+    "category": "inside_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_05",
+    "category": "inside_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_06",
+    "category": "inside_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_07",
+    "category": "inside_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_08",
+    "category": "inside_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "ht_09",
+    "category": "inside_single",
+    "raw": "PICK(R, yellow_block, 0)\nPLACE_IN(R, white_basket)\nHANDOFF_TO_L(R, L)\nPICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(white_basket, -32, 0))",
+    "gen_tokens": 57,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "unit must start with PICK"
+   },
+   {
+    "id": "ht_10",
+    "category": "relative_single",
+    "raw": "PICK(L, yellow_block, 0)\nOFFSET_FROM(yellow_block, 0, -6)\nPLACE_AT(L, yellow_block, yellow_block)\nOFFSET_FROM(yellow_block, 0, -6)\nPLACE_AT(L, yellow_block, yellow_block)",
+    "gen_tokens": 55,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 2: syntax error 'OFFSET_FROM(yellow_block, 0, -6)'"
+   },
+   {
+    "id": "ht_11",
+    "category": "relative_single",
+    "raw": "PICK(L, blue_box, 0)\nOFFSET_FROM(blue_box, 0, -5)\nPLACE_AT(L, blue_box, ABS(0, -5))\nPLACE_IN(L, white_bag)",
+    "gen_tokens": 44,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 2: syntax error 'OFFSET_FROM(blue_box, 0, -5)'"
+   },
+   {
+    "id": "ht_12",
+    "category": "relative_single",
+    "raw": "PICK(L, blue_box, 0)\nOFFSET_FROM(blue_box, -4, 0)\nPLACE_AT(L, blue_box, AREA(left_area))\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 42,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 2: syntax error 'OFFSET_FROM(blue_box, -4, 0)'"
+   },
+   {
+    "id": "ht_13",
+    "category": "relative_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, 0, -4))\nPLACE_IN(L, white_bag)",
+    "gen_tokens": 37,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "unit must start with PICK"
+   },
+   {
+    "id": "ht_14",
+    "category": "relative_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_block, 6, 0))\nPLACE_IN(R, white_basket)",
+    "gen_tokens": 38,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "unit must start with PICK"
+   },
+   {
+    "id": "ht_15",
+    "category": "relative_single",
+    "raw": "PICK(L, yellow_block, 0)\nOFFSET_FROM(yellow_block, -7, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 42,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 2: syntax error 'OFFSET_FROM(yellow_block, -7, 0)'"
+   },
+   {
+    "id": "ht_16",
+    "category": "relative_single",
+    "raw": "PICK(R, yellow_block, 0)\nOFFSET_FROM(yellow_block, -8, 0)\nPLACE_AT(R, yellow_block, AREA(left_area))\nPLACE_IN(R, white_basket)",
+    "gen_tokens": 42,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 2: syntax error 'OFFSET_FROM(yellow_block, -8, 0)'"
+   },
+   {
+    "id": "ht_17",
+    "category": "relative_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_block, 4, 0))\nPLACE_IN(R, white_bag)",
+    "gen_tokens": 37,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "unit must start with PICK"
+   },
+   {
+    "id": "ht_18",
+    "category": "relative_single",
+    "raw": "PICK(R, orange_block, 0)\nOFFSET_FROM(orange_block, 8, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+    "gen_tokens": 34,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 2: syntax error 'OFFSET_FROM(orange_block, 8, 0)'"
+   },
+   {
+    "id": "ht_19",
+    "category": "relative_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_block, 8, 0))\nPLACE_IN(R, white_basket)",
+    "gen_tokens": 38,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "unit must start with PICK"
+   },
+   {
+    "id": "ht_20",
+    "category": "area_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_block, 0, 10))\nPLACE_IN(R, right_area)",
+    "gen_tokens": 37,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 3: unknown container 'right_area'"
+   },
+   {
+    "id": "ht_21",
+    "category": "area_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(right_area, 0, 0))\nPICK(L, blue_box, 0)\nPLACE_IN(L, yellow_basket)\nPICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 65,
+    "syntax_ok": true,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": null
+   },
+   {
+    "id": "ht_22",
+    "category": "area_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(right_area, 0, 0))\nPLACE_IN(R, right_area)",
+    "gen_tokens": 36,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 3: unknown container 'right_area'"
+   },
+   {
+    "id": "ht_23",
+    "category": "area_single",
+    "raw": "PICK(L, orange_block, 0)\nPLACE_AT(L, orange_block, OFFSET_FROM(yellow_basket, 0, -28))\nHANDOFF_TO_R(L, R)\nPICK(R, orange_block, 0)\nPLACE_IN(R, right_area)",
+    "gen_tokens": 56,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 5: unknown container 'right_area'"
+   },
+   {
+    "id": "ht_24",
+    "category": "area_single",
+    "raw": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(left_area, -5, 0))\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 37,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "unit must start with PICK"
+   },
+   {
+    "id": "ht_25",
+    "category": "area_single",
+    "raw": "PICK(R, yellow_block, 0)\nPLACE_AT(R, yellow_block, OFFSET_FROM(left_area, -19, 15))\nHANDOFF_TO_L(R, L)\nPLACE_IN(L, left_area)",
+    "gen_tokens": 44,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 4: unknown container 'left_area'"
+   },
+   {
+    "id": "ht_26",
+    "category": "area_single",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(left_area, -3, 0))\nPLACE_IN(L, left_area)",
+    "gen_tokens": 36,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 3: unknown container 'left_area'"
+   },
+   {
+    "id": "ht_27",
+    "category": "area_single",
+    "raw": "PICK(R, yellow_block, 0)\nPLACE_AT(R, yellow_block, OFFSET_FROM(left_area, -19, 0))\nHANDOFF_TO_L(R, L)\nPICK(L, yellow_block, 0)\nPLACE_IN(L, left_area)",
+    "gen_tokens": 54,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 5: unknown container 'left_area'"
+   },
+   {
+    "id": "ht_28",
+    "category": "area_single",
+    "raw": "PICK(L, blue_box, 0)\nPLACE_IN(L, left_area)",
+    "gen_tokens": 18,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 2: unknown container 'left_area'"
+   },
+   {
+    "id": "ht_29",
+    "category": "area_single",
+    "raw": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(right_area, 0, 0))\nPICK(R, orange_block, 0)\nPLACE_IN(R, right_area)",
+    "gen_tokens": 46,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 4: unknown container 'right_area'"
+   },
+   {
+    "id": "ht_30",
+    "category": "two_step",
+    "raw": "PICK(L, blue_box, 0)\nPLACE_IN(L, white_basket)\nPICK(R, orange_block, 0)\nOFFSET_FROM(white_basket, 8, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 8, 0))",
+    "gen_tokens": 62,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 4: syntax error 'OFFSET_FROM(white_basket, 8, 0)'"
+   },
+   {
+    "id": "ht_31",
+    "category": "two_step",
+    "raw": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(left_area, -5, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(left_area, 8, 0))",
+    "gen_tokens": 57,
+    "syntax_ok": true,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": null
+   },
+   {
+    "id": "ht_32",
+    "category": "two_step",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(white_basket, -5, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_block, 0, 5))",
+    "gen_tokens": 60,
+    "syntax_ok": true,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": null
+   },
+   {
+    "id": "ht_33",
+    "category": "two_step",
+    "raw": "PICK(L, blue_box, 0)\nPLACE_IN(L, left_area)\nPICK(R, orange_block, 0)\nPLACE_AT(R, white_basket, OFFSET_FROM(white_basket, 5, 0))",
+    "gen_tokens": 49,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 2: unknown container 'left_area'"
+   },
+   {
+    "id": "ht_34",
+    "category": "two_step",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+    "gen_tokens": 36,
+    "syntax_ok": true,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": null
+   },
+   {
+    "id": "ht_35",
+    "category": "two_step",
+    "raw": "PICK(R, yellow_block, 0)\nPLACE_IN(R, yellow_basket)\nPICK(L, orange_block, 0)\nPLACE_AT(L, white_bag, OFFSET_FROM(white_bag, 6, 0))\nHANDOFF_TO_L(R, L)",
+    "gen_tokens": 56,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 4: unknown object 'white_bag'"
+   },
+   {
+    "id": "ht_36",
+    "category": "two_step",
+    "raw": "PICK(L, blue_box, 0)\nOFFSET_FROM(white_basket, -8, 0)\nPLACE_AT(L, blue_box, white_basket)\nPICK(L, yellow_block, 0)\nPLACE_IN(L, left_area)\nHANDOFF_TO_R(L, R)\nPICK(R, yellow_block, 0)\nPLACE_IN(R, left_area)",
+    "gen_tokens": 77,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 2: syntax error 'OFFSET_FROM(white_basket, -8, 0)'"
+   },
+   {
+    "id": "ht_37",
+    "category": "two_step",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(left_area, -5, 0))\nPICK(L, blue_box, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 47,
+    "syntax_ok": true,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": null
+   },
+   {
+    "id": "ht_38",
+    "category": "two_step",
+    "raw": "PICK(L, yellow_block, 0)\nOFFSET_FROM(yellow_block, -8, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))\nPICK(R, orange_block, 0)\nPLACE_IN(R, right_area)",
+    "gen_tokens": 51,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 2: syntax error 'OFFSET_FROM(yellow_block, -8, 0)'"
+   },
+   {
+    "id": "ht_39",
+    "category": "two_step",
+    "raw": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(left_area, -6, 0))\nPICK(R, orange_block, 0)\nPLACE_IN(R, white_bag)",
+    "gen_tokens": 46,
+    "syntax_ok": true,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": null
+   },
+   {
+    "id": "ht_40",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, ABS(37.6, -14.6))",
+    "gen_tokens": 47,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "PICK not followed by placement"
+   },
+   {
+    "id": "ht_41",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 32.7, -15.9))",
+    "gen_tokens": 52,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "PICK not followed by placement"
+   },
+   {
+    "id": "ht_42",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 0, -14.4))",
+    "gen_tokens": 50,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "PICK not followed by placement"
+   },
+   {
+    "id": "ht_43",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 0, -14.1))",
+    "gen_tokens": 50,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "PICK not followed by placement"
+   },
+   {
+    "id": "ht_44",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 0, -10.8))\nPLACE_IN(R, white_bag)",
+    "gen_tokens": 57,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "PICK not followed by placement"
+   },
+   {
+    "id": "ht_45",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 0, -11.3))\nPLACE_IN(R, white_bag)",
+    "gen_tokens": 57,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "PICK not followed by placement"
+   },
+   {
+    "id": "ht_46",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 0, -12.1))\nPLACE_IN(R, white_bag)",
+    "gen_tokens": 57,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "PICK not followed by placement"
+   },
+   {
+    "id": "ht_47",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(yellow_block, 0, -10.4))",
+    "gen_tokens": 50,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "PICK not followed by placement"
+   },
+   {
+    "id": "ht_48",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 0, -10.1))\nPLACE_IN(R, white_bag)",
+    "gen_tokens": 57,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "PICK not followed by placement"
+   },
+   {
+    "id": "ht_49",
+    "category": "handoff",
+    "raw": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPICK(R, blue_box, 0)\nPLACE_AT(R, blue_box, ABS(32.1, -14.9))",
+    "gen_tokens": 47,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "PICK not followed by placement"
+   }
+  ]
+ },
+ "gpu_peak_memory_allocated_gb": 17.918,
+ "gpu_peak_memory_reserved_gb": 19.164
+}

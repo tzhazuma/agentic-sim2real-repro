@@ -1,0 +1,249 @@
+{
+  "E_hard": {
+    "bc_init_sr": 0.6583,
+    "bc_init_n": 120,
+    "groups": {
+      "U": {
+        "n_seeds": 5,
+        "mean": 0.6683,
+        "std": 0.0216,
+        "per_seed": [
+          0.6667,
+          0.6917,
+          0.675,
+          0.6333,
+          0.675
+        ],
+        "pooled_mcnemar_vs_bc_init": {
+          "group_only_ok": 74,
+          "bc_init_only_ok": 68,
+          "p": 0.674935
+        },
+        "pooled_mc_note": "b_first_only = 本组成功而bc_init失败，c_second_only = bc_init成功而本组失败",
+        "pooled_mc_swapped_direction": "pooled_mcnemar_vs_bc_init 中 first=本组, second=bc_init"
+      },
+      "E": {
+        "n_seeds": 5,
+        "mean": 0.6383,
+        "std": 0.024,
+        "per_seed": [
+          0.675,
+          0.6333,
+          0.6083,
+          0.6417,
+          0.6333
+        ],
+        "pooled_mcnemar_vs_bc_init": {
+          "group_only_ok": 66,
+          "bc_init_only_ok": 78,
+          "p": 0.359364
+        },
+        "pooled_mc_note": "b_first_only = 本组成功而bc_init失败，c_second_only = bc_init成功而本组失败",
+        "pooled_mc_swapped_direction": "pooled_mcnemar_vs_bc_init 中 first=本组, second=bc_init"
+      }
+    },
+    "E_vs_U_paired_t": {
+      "E_mean": 0.6383,
+      "U_mean": 0.6683,
+      "mean_diff": -0.03,
+      "p_t": 0.136952
+    }
+  },
+  "E_ood": {
+    "bc_init_sr": 0.4875,
+    "bc_init_n": 80,
+    "groups": {
+      "U": {
+        "n_seeds": 5,
+        "mean": 0.515,
+        "std": 0.0256,
+        "per_seed": [
+          0.4875,
+          0.525,
+          0.4875,
+          0.5375,
+          0.5375
+        ],
+        "pooled_mcnemar_vs_bc_init": {
+          "group_only_ok": 55,
+          "bc_init_only_ok": 44,
+          "p": 0.31488
+        },
+        "pooled_mc_note": "b_first_only = 本组成功而bc_init失败，c_second_only = bc_init成功而本组失败",
+        "pooled_mc_swapped_direction": "pooled_mcnemar_vs_bc_init 中 first=本组, second=bc_init"
+      },
+      "E": {
+        "n_seeds": 5,
+        "mean": 0.5425,
+        "std": 0.0401,
+        "per_seed": [
+          0.5875,
+          0.5375,
+          0.525,
+          0.4875,
+          0.575
+        ],
+        "pooled_mcnemar_vs_bc_init": {
+          "group_only_ok": 74,
+          "bc_init_only_ok": 52,
+          "p": 0.060938
+        },
+        "pooled_mc_note": "b_first_only = 本组成功而bc_init失败，c_second_only = bc_init成功而本组失败",
+        "pooled_mc_swapped_direction": "pooled_mcnemar_vs_bc_init 中 first=本组, second=bc_init"
+      }
+    },
+    "E_vs_U_paired_t": {
+      "E_mean": 0.5425,
+      "U_mean": 0.515,
+      "mean_diff": 0.0275,
+      "p_t": 0.318808
+    }
+  },
+  "obs_noise_ft": {
+    "E1_seed0_E_r3_noiseFT_1x": {
+      "E_mid": {
+        "sr": 0.72667,
+        "bc_sr": 0.78,
+        "mcnemar": {
+          "variant_only_ok": 9,
+          "bc_only_ok": 17,
+          "p": 0.168638
+        }
+      },
+      "E_hard": {
+        "sr": 0.69167,
+        "bc_sr": 0.6583,
+        "mcnemar": {
+          "variant_only_ok": 19,
+          "bc_only_ok": 15,
+          "p": 0.607591
+        }
+      },
+      "E_ood": {
+        "sr": 0.6125,
+        "bc_sr": 0.4875,
+        "mcnemar": {
+          "variant_only_ok": 20,
+          "bc_only_ok": 10,
+          "p": 0.098737
+        }
+      }
+    },
+    "E1_seed0_E_r3_noiseFT_1x_baseOnly": {
+      "E_mid": {
+        "sr": 0.74667,
+        "bc_sr": 0.78,
+        "mcnemar": {
+          "variant_only_ok": 13,
+          "bc_only_ok": 18,
+          "p": 0.47313
+        }
+      },
+      "E_hard": {
+        "sr": 0.59167,
+        "bc_sr": 0.6583,
+        "mcnemar": {
+          "variant_only_ok": 11,
+          "bc_only_ok": 19,
+          "p": 0.200488
+        }
+      },
+      "E_ood": {
+        "sr": 0.5,
+        "bc_sr": 0.4875,
+        "mcnemar": {
+          "variant_only_ok": 14,
+          "bc_only_ok": 13,
+          "p": 1.0
+        }
+      }
+    },
+    "pi0_noiseFT_1.5x": {
+      "E_mid": {
+        "sr": 0.76667,
+        "bc_sr": 0.78,
+        "mcnemar": {
+          "variant_only_ok": 19,
+          "bc_only_ok": 21,
+          "p": 0.874629
+        }
+      },
+      "E_hard": {
+        "sr": 0.61667,
+        "bc_sr": 0.6583,
+        "mcnemar": {
+          "variant_only_ok": 15,
+          "bc_only_ok": 20,
+          "p": 0.49956
+        }
+      },
+      "E_ood": {
+        "sr": 0.4625,
+        "bc_sr": 0.4875,
+        "mcnemar": {
+          "variant_only_ok": 11,
+          "bc_only_ok": 13,
+          "p": 0.83882
+        }
+      }
+    },
+    "pi0_noiseFT_1x": {
+      "E_mid": {
+        "sr": 0.82667,
+        "bc_sr": 0.78,
+        "mcnemar": {
+          "variant_only_ok": 18,
+          "bc_only_ok": 11,
+          "p": 0.264931
+        }
+      },
+      "E_hard": {
+        "sr": 0.60833,
+        "bc_sr": 0.6583,
+        "mcnemar": {
+          "variant_only_ok": 13,
+          "bc_only_ok": 19,
+          "p": 0.377086
+        }
+      },
+      "E_ood": {
+        "sr": 0.4625,
+        "bc_sr": 0.4875,
+        "mcnemar": {
+          "variant_only_ok": 8,
+          "bc_only_ok": 10,
+          "p": 0.814529
+        }
+      }
+    },
+    "pi0_noiseFT_expertBank_1x": {
+      "E_mid": {
+        "sr": 0.68667,
+        "bc_sr": 0.78,
+        "mcnemar": {
+          "variant_only_ok": 10,
+          "bc_only_ok": 24,
+          "p": 0.024307
+        }
+      },
+      "E_hard": {
+        "sr": 0.63333,
+        "bc_sr": 0.6583,
+        "mcnemar": {
+          "variant_only_ok": 16,
+          "bc_only_ok": 19,
+          "p": 0.735879
+        }
+      },
+      "E_ood": {
+        "sr": 0.5625,
+        "bc_sr": 0.4875,
+        "mcnemar": {
+          "variant_only_ok": 17,
+          "bc_only_ok": 11,
+          "p": 0.344928
+        }
+      }
+    }
+  }
+}

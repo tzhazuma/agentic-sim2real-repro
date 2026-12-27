@@ -1,0 +1,1340 @@
+{
+ "model": "/home/tangzh/specdec/models/Llama-3.1-8B-Instruct",
+ "adapter": "/tmp/r2s2r_hier_e2/lora_adapter",
+ "n": 60,
+ "load_time_s": 4.54,
+ "lora": {
+  "summary": {
+   "tag": "lora",
+   "n": 60,
+   "batch_size": 8,
+   "max_new_tokens": 96,
+   "gen_time_s": 13.989,
+   "wall_s": 14.093,
+   "mean_gen_s_per_item": 0.2331,
+   "mean_tokens": 21.5,
+   "peak_alloc_gb": 17.741,
+   "peak_reserved_gb": 18.983,
+   "batches": [
+    {
+     "batch": 0,
+     "bs": 8,
+     "dt_s": 2.525,
+     "peak_alloc_gb": 17.726
+    },
+    {
+     "batch": 1,
+     "bs": 8,
+     "dt_s": 1.429,
+     "peak_alloc_gb": 17.726
+    },
+    {
+     "batch": 2,
+     "bs": 8,
+     "dt_s": 1.431,
+     "peak_alloc_gb": 17.726
+    },
+    {
+     "batch": 3,
+     "bs": 8,
+     "dt_s": 1.769,
+     "peak_alloc_gb": 17.738
+    },
+    {
+     "batch": 4,
+     "bs": 8,
+     "dt_s": 1.767,
+     "peak_alloc_gb": 17.741
+    },
+    {
+     "batch": 5,
+     "bs": 8,
+     "dt_s": 1.766,
+     "peak_alloc_gb": 17.741
+    },
+    {
+     "batch": 6,
+     "bs": 8,
+     "dt_s": 1.765,
+     "peak_alloc_gb": 17.741
+    },
+    {
+     "batch": 7,
+     "bs": 4,
+     "dt_s": 1.537,
+     "peak_alloc_gb": 17.741
+    }
+   ]
+  },
+  "results": [
+   {
+    "id": "hy_00",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_01",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_02",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_03",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_04",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_05",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_06",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_07",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_08",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_09",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_10",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_11",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_12",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_13",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_14",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_15",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_16",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_17",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_18",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_19",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_20",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_21",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_22",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_23",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_24",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_25",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_26",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_27",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_28",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_29",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_30",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-14, -9))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_31",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-17, -1))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_32",
+    "category": "at_area",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+    "gen_tokens": 22,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_33",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-19, 5))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_34",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-23, -3))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_35",
+    "category": "at_area",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+    "gen_tokens": 22,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_36",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-10, -12))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_37",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-21, 12))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_38",
+    "category": "at_area",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+    "gen_tokens": 22,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_39",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-21, -6))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_40",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-22, 8))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_41",
+    "category": "at_area",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+    "gen_tokens": 22,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_42",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-23, -11))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_43",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-17, 12))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_44",
+    "category": "at_area",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+    "gen_tokens": 22,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_45",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-21, 12))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_46",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-24, -9))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_47",
+    "category": "at_area",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+    "gen_tokens": 22,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_48",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-19, 5))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_49",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-16, -6))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_50",
+    "category": "at_area",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+    "gen_tokens": 22,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_51",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-23, 11))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_52",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-24, 6))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_53",
+    "category": "at_area",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+    "gen_tokens": 22,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_54",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-21, -3))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_55",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-19, 3))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_56",
+    "category": "at_area",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+    "gen_tokens": 22,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_57",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-17, 5))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_58",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-15, -4))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_59",
+    "category": "at_area",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+    "gen_tokens": 22,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   }
+  ]
+ },
+ "base": {
+  "summary": {
+   "tag": "base",
+   "n": 60,
+   "batch_size": 8,
+   "max_new_tokens": 96,
+   "gen_time_s": 10.365,
+   "wall_s": 10.451,
+   "mean_gen_s_per_item": 0.1727,
+   "mean_tokens": 27.25,
+   "peak_alloc_gb": 17.741,
+   "peak_reserved_gb": 18.983,
+   "batches": [
+    {
+     "batch": 0,
+     "bs": 8,
+     "dt_s": 0.849,
+     "peak_alloc_gb": 17.741
+    },
+    {
+     "batch": 1,
+     "bs": 8,
+     "dt_s": 0.858,
+     "peak_alloc_gb": 17.741
+    },
+    {
+     "batch": 2,
+     "bs": 8,
+     "dt_s": 0.866,
+     "peak_alloc_gb": 17.741
+    },
+    {
+     "batch": 3,
+     "bs": 8,
+     "dt_s": 1.385,
+     "peak_alloc_gb": 17.741
+    },
+    {
+     "batch": 4,
+     "bs": 8,
+     "dt_s": 1.978,
+     "peak_alloc_gb": 17.741
+    },
+    {
+     "batch": 5,
+     "bs": 8,
+     "dt_s": 1.515,
+     "peak_alloc_gb": 17.741
+    },
+    {
+     "batch": 6,
+     "bs": 8,
+     "dt_s": 1.524,
+     "peak_alloc_gb": 17.741
+    },
+    {
+     "batch": 7,
+     "bs": 4,
+     "dt_s": 1.389,
+     "peak_alloc_gb": 17.741
+    }
+   ]
+  },
+  "results": [
+   {
+    "id": "hy_00",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_01",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_02",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_03",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_04",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_05",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_06",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_07",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_08",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_09",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_10",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_11",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_12",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_13",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_14",
+    "category": "in_mid",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_15",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_16",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_17",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_18",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_19",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_20",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_21",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_22",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_23",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_24",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_25",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_26",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_27",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_28",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_29",
+    "category": "in_hard",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 19,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_30",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(ABS(-14, -9), 0, 0))",
+    "gen_tokens": 34,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 2: bad target 'OFFSET_FROM(ABS(-14, -9), 0, 0)'"
+   },
+   {
+    "id": "hy_31",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-17, -1))\nOFFSET_FROM(yellow_block, 0, -1)",
+    "gen_tokens": 37,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 3: syntax error 'OFFSET_FROM(yellow_block, 0, -1)'"
+   },
+   {
+    "id": "hy_32",
+    "category": "at_area",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(left_area, -19, 15))",
+    "gen_tokens": 29,
+    "syntax_ok": true,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": null
+   },
+   {
+    "id": "hy_33",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, -19, 5))\nPLACE_IN(L, left_area)",
+    "gen_tokens": 37,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 3: unknown container 'left_area'"
+   },
+   {
+    "id": "hy_34",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(ABS(-23, -3), 0, 0))\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 42,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 2: bad target 'OFFSET_FROM(ABS(-23, -3), 0, 0)'"
+   },
+   {
+    "id": "hy_35",
+    "category": "at_area",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(left_area, -1, 0))\nPLACE_IN(L, left_area)",
+    "gen_tokens": 36,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 3: unknown container 'left_area'"
+   },
+   {
+    "id": "hy_36",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, -10, -12))\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 38,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "unit must start with PICK"
+   },
+   {
+    "id": "hy_37",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, -21, 12))\nPLACE_IN(L, left_area)",
+    "gen_tokens": 37,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 3: unknown container 'left_area'"
+   },
+   {
+    "id": "hy_38",
+    "category": "at_area",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(left_area, -3, 0))\nPLACE_IN(L, left_area)",
+    "gen_tokens": 36,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 3: unknown container 'left_area'"
+   },
+   {
+    "id": "hy_39",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, -3, -6))\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 38,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "unit must start with PICK"
+   },
+   {
+    "id": "hy_40",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, -3, 17))\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 38,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "unit must start with PICK"
+   },
+   {
+    "id": "hy_41",
+    "category": "at_area",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(left_area, -19, 15))",
+    "gen_tokens": 29,
+    "syntax_ok": true,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": null
+   },
+   {
+    "id": "hy_42",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(ABS(-23, -11), 0, 0))\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 42,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 2: bad target 'OFFSET_FROM(ABS(-23, -11), 0, 0)'"
+   },
+   {
+    "id": "hy_43",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-17, 12))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_44",
+    "category": "at_area",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(left_area, -19, 15))",
+    "gen_tokens": 29,
+    "syntax_ok": true,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": null
+   },
+   {
+    "id": "hy_45",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, -21, 12))\nPLACE_IN(L, right_area)",
+    "gen_tokens": 37,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 3: unknown container 'right_area'"
+   },
+   {
+    "id": "hy_46",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(ABS(-24, -9), 0, 0))\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 42,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 2: bad target 'OFFSET_FROM(ABS(-24, -9), 0, 0)'"
+   },
+   {
+    "id": "hy_47",
+    "category": "at_area",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(left_area, -3, 0))\nPLACE_IN(L, left_area)",
+    "gen_tokens": 36,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 3: unknown container 'left_area'"
+   },
+   {
+    "id": "hy_48",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(left_area, -4, -10))\nPLACE_IN(L, left_area)",
+    "gen_tokens": 36,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 3: unknown container 'left_area'"
+   },
+   {
+    "id": "hy_49",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, -16, -6))\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 38,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "unit must start with PICK"
+   },
+   {
+    "id": "hy_50",
+    "category": "at_area",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(left_area, -0.6, 0))\nPLACE_IN(L, left_area)",
+    "gen_tokens": 38,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 3: unknown container 'left_area'"
+   },
+   {
+    "id": "hy_51",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-23, 11))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_52",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, -3, 3))\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 38,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "unit must start with PICK"
+   },
+   {
+    "id": "hy_53",
+    "category": "at_area",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(left_area, -1, 0))\nPLACE_IN(L, left_area)",
+    "gen_tokens": 36,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 3: unknown container 'left_area'"
+   },
+   {
+    "id": "hy_54",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(ABS(-21, -3), 0, 0))\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 42,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 2: bad target 'OFFSET_FROM(ABS(-21, -3), 0, 0)'"
+   },
+   {
+    "id": "hy_55",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, ABS(-19, 3))",
+    "gen_tokens": 25,
+    "syntax_ok": true,
+    "semantic_ok": true,
+    "exact_ok": true,
+    "error": null
+   },
+   {
+    "id": "hy_56",
+    "category": "at_area",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(left_area, -10, 0))\nPLACE_IN(L, left_area)",
+    "gen_tokens": 36,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 3: unknown container 'left_area'"
+   },
+   {
+    "id": "hy_57",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, -17, 5))\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 38,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "unit must start with PICK"
+   },
+   {
+    "id": "hy_58",
+    "category": "at_abs",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(ABS(-15, -4), 0, 0))\nPLACE_IN(L, white_basket)",
+    "gen_tokens": 42,
+    "syntax_ok": false,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": "line 2: bad target 'OFFSET_FROM(ABS(-15, -4), 0, 0)'"
+   },
+   {
+    "id": "hy_59",
+    "category": "at_area",
+    "raw": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(left_area, -19, 15))",
+    "gen_tokens": 29,
+    "syntax_ok": true,
+    "semantic_ok": false,
+    "exact_ok": false,
+    "error": null
+   }
+  ]
+ },
+ "gpu_peak_memory_allocated_gb": 17.741,
+ "gpu_peak_memory_reserved_gb": 18.983
+}
