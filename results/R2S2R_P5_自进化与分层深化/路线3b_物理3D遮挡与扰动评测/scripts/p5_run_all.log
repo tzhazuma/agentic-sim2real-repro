@@ -1,0 +1,37 @@
+n seeds 40
+L0_clean 10/40 elapsed=10s
+L0_clean 20/40 elapsed=20s
+L0_clean 30/40 elapsed=30s
+L0_clean 40/40 elapsed=40s
+  L0_clean OpenLoop_IK            succ=100.0% coll=  0.0% avg_coll_steps=   0.0 avg_sim=5.27s
+  L0_clean WristServo_std         succ=100.0% coll=  0.0% avg_coll_steps=   0.0 avg_sim=6.32s
+  L0_clean WristServo_highClear   succ=100.0% coll=  0.0% avg_coll_steps=   0.0 avg_sim=8.74s
+L1_cam_calib 10/40 elapsed=51s
+L1_cam_calib 20/40 elapsed=62s
+L1_cam_calib 30/40 elapsed=72s
+L1_cam_calib 40/40 elapsed=84s
+  L1_cam_calib OpenLoop_IK            succ= 20.0% coll=  0.0% avg_coll_steps=   0.0 avg_sim=5.28s
+  L1_cam_calib WristServo_std         succ=100.0% coll=  0.0% avg_coll_steps=   0.0 avg_sim=6.50s
+  L1_cam_calib WristServo_highClear   succ=100.0% coll=  0.0% avg_coll_steps=   0.0 avg_sim=9.06s
+L2_occluder 10/40 elapsed=97s
+L2_occluder 20/40 elapsed=112s
+L2_occluder 30/40 elapsed=128s
+L2_occluder 40/40 elapsed=148s
+  L2_occluder OpenLoop_IK            succ=  5.0% coll=100.0% avg_coll_steps=3166.5 avg_sim=5.34s
+  L2_occluder WristServo_std         succ= 97.5% coll=100.0% avg_coll_steps=4767.8 avg_sim=8.57s
+  L2_occluder WristServo_highClear   succ=100.0% coll= 65.0% avg_coll_steps= 182.9 avg_sim=9.26s
+L3_clutter_friction 10/40 elapsed=164s
+L3_clutter_friction 20/40 elapsed=182s
+L3_clutter_friction 30/40 elapsed=198s
+L3_clutter_friction 40/40 elapsed=220s
+  L3_clutter_friction OpenLoop_IK            succ=  0.0% coll=100.0% avg_coll_steps=3303.4 avg_sim=5.35s
+  L3_clutter_friction WristServo_std         succ=100.0% coll=100.0% avg_coll_steps=5584.8 avg_sim=8.80s
+  L3_clutter_friction WristServo_highClear   succ=100.0% coll= 95.0% avg_coll_steps= 516.8 avg_sim=9.04s
+L4_severe_physics 10/40 elapsed=237s
+L4_severe_physics 20/40 elapsed=259s
+L4_severe_physics 30/40 elapsed=275s
+L4_severe_physics 40/40 elapsed=302s
+  L4_severe_physics OpenLoop_IK            succ=  0.0% coll=100.0% avg_coll_steps=4740.1 avg_sim=5.43s
+  L4_severe_physics WristServo_std         succ= 95.0% coll=100.0% avg_coll_steps=8723.0 avg_sim=9.60s
+  L4_severe_physics WristServo_highClear   succ= 97.5% coll= 92.5% avg_coll_steps=1061.2 avg_sim=9.37s
+SAVED C:\Users\tzh03\Downloads\复现结果\P5_物理3D遮挡与扰动评测\physics_occlusion_results.json elapsed 302.2

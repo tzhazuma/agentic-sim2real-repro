@@ -1,0 +1,173 @@
+{
+ "vocab": [
+  "<S>",
+  "<E>",
+  "<ARM_L>",
+  "<ARM_R>",
+  "<G0>",
+  "<G1>",
+  "<O_YELLOW_BLOCK>",
+  "<O_ORANGE_BLOCK>",
+  "<O_BLUE_BLOCK>",
+  "<O_RED_BLOCK>",
+  "<O_BREAD>",
+  "<O_BLUE_BOX>",
+  "<C_WHITE_BASKET>",
+  "<C_YELLOW_BASKET>",
+  "<C_WHITE_BAG>",
+  "<C_ORANGE_BOX>",
+  "<A_LEFT_AREA>",
+  "<A_RIGHT_AREA>",
+  "<PLACE_IN>",
+  "<PLACE_AT>",
+  "<HANDOFF_R>",
+  "<HANDOFF_L>",
+  "<OFFSET_FROM>",
+  "<ABS>",
+  "<AREA>",
+  "<POS>",
+  "<NEG>",
+  "<DOT>",
+  "<D0>",
+  "<D1>",
+  "<D2>",
+  "<D3>",
+  "<D4>",
+  "<D5>",
+  "<D6>",
+  "<D7>",
+  "<D8>",
+  "<D9>"
+ ],
+ "stats": {
+  "train": {
+   "n": 8000,
+   "mean": 13.9,
+   "median": 14.0,
+   "p95": 23.0,
+   "max": 23,
+   "mean_content": 12.9,
+   "inside_single": {
+    "n": 1589,
+    "mean": 7.0,
+    "median": 7.0,
+    "p95": 7.0,
+    "max": 7
+   },
+   "relative_single": {
+    "n": 1810,
+    "mean": 12.0,
+    "median": 12.0,
+    "p95": 12.0,
+    "max": 12
+   },
+   "area_single": {
+    "n": 413,
+    "mean": 8.0,
+    "median": 8.0,
+    "p95": 8.0,
+    "max": 8
+   },
+   "two_step": {
+    "n": 2546,
+    "mean": 18.31,
+    "median": 18.0,
+    "p95": 23.0,
+    "max": 23
+   },
+   "handoff": {
+    "n": 1642,
+    "mean": 17.3,
+    "median": 18.0,
+    "p95": 18.0,
+    "max": 18
+   }
+  },
+  "val": {
+   "n": 500,
+   "mean": 12.78,
+   "median": 12.0,
+   "p95": 23.0,
+   "max": 23,
+   "mean_content": 11.78,
+   "inside_single": {
+    "n": 139,
+    "mean": 7.0,
+    "median": 7.0,
+    "p95": 7.0,
+    "max": 7
+   },
+   "relative_single": {
+    "n": 100,
+    "mean": 12.0,
+    "median": 12.0,
+    "p95": 12.0,
+    "max": 12
+   },
+   "area_single": {
+    "n": 47,
+    "mean": 8.0,
+    "median": 8.0,
+    "p95": 8.0,
+    "max": 8
+   },
+   "two_step": {
+    "n": 127,
+    "mean": 18.35,
+    "median": 19.0,
+    "p95": 23.0,
+    "max": 23
+   },
+   "handoff": {
+    "n": 87,
+    "mean": 17.36,
+    "median": 18.0,
+    "p95": 18.0,
+    "max": 18
+   }
+  },
+  "test": {
+   "n": 200,
+   "mean": 12.29,
+   "median": 12.0,
+   "p95": 19.0,
+   "max": 23,
+   "mean_content": 11.29,
+   "inside_single": {
+    "n": 54,
+    "mean": 7.0,
+    "median": 7.0,
+    "p95": 7.0,
+    "max": 7
+   },
+   "relative_single": {
+    "n": 48,
+    "mean": 12.0,
+    "median": 12.0,
+    "p95": 12.0,
+    "max": 12
+   },
+   "area_single": {
+    "n": 20,
+    "mean": 8.0,
+    "median": 8.0,
+    "p95": 8.0,
+    "max": 8
+   },
+   "two_step": {
+    "n": 48,
+    "mean": 17.25,
+    "median": 18.0,
+    "p95": 23.0,
+    "max": 23
+   },
+   "handoff": {
+    "n": 30,
+    "mean": 17.17,
+    "median": 17.5,
+    "p95": 18.0,
+    "max": 18
+   }
+  }
+ }
+}

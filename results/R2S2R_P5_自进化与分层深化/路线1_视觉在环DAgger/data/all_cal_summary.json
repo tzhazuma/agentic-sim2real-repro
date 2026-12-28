@@ -1,0 +1,37 @@
+{
+  "bc_init_on_V3": {
+    "C_mid": 0.925,
+    "C_hard": 0.725,
+    "C_ood": 0.45
+  },
+  "warm_lr5e-5_ep8": {
+    "C_mid": 0.775,
+    "C_hard": 0.60833,
+    "C_ood": 0.45
+  },
+  "warm_lr1e-4_ep10": {
+    "C_mid": 0.8625,
+    "C_hard": 0.78333,
+    "C_ood": 0.63
+  },
+  "warm_lr2e-4_ep12": {
+    "C_mid": 0.9125,
+    "C_hard": 0.83333,
+    "C_ood": 0.76
+  },
+  "scratch_lr1e-3_ep25": {
+    "C_mid": 1.0,
+    "C_hard": 0.89167,
+    "C_ood": 0.85
+  },
+  "scratch_lr1e-3_ep35": {
+    "C_mid": 1.0,
+    "C_hard": 0.89167,
+    "C_ood": 0.87
+  },
+  "scratch_lr1.5e-3_ep30": {
+    "C_mid": 1.0,
+    "C_hard": 0.88333,
+    "C_ood": 0.86
+  }
+}

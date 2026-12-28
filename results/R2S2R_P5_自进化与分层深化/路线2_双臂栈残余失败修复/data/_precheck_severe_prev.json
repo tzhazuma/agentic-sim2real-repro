@@ -1,0 +1,2375 @@
+[
+ {
+  "config": "H_prev",
+  "condition": "severe",
+  "id": "ht_05",
+  "category": "inside_single",
+  "instruction": "Using the left arm, move the yellow block into the white hamper.",
+  "raw_dsl": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+  "parsed_ok": true,
+  "semantic_ok": true,
+  "success": true,
+  "goals_ok": true,
+  "stage": "success",
+  "retries": 0,
+  "pick_retries": 0,
+  "place_retries": 0,
+  "handoff_retries": 0,
+  "n_basket_fits": 0,
+  "n_obs": 3,
+  "fix_flags": {
+   "use_wrist_basket_fit": false,
+   "use_handoff_retry": false,
+   "use_self_ref_refresh": false,
+   "use_robust_obs": false,
+   "use_relocate_retry": false
+  },
+  "perception_init": {
+   "biases_cm": [
+    0.38,
+    3.25
+   ],
+   "est_basket_cm": [
+    7.38,
+    4.4
+   ],
+   "basket_err_mm": 33.7,
+   "est_objects_cm": {
+    "yellow_block": [
+     -25.0,
+     -12.0
+    ],
+    "orange_block": [
+     30.5,
+     1.5
+    ],
+    "blue_box": [
+     -28.0,
+     13.0
+    ]
+   },
+   "err_mm": {
+    "yellow_block": 19.3,
+    "orange_block": 8.1,
+    "blue_box": 16.1
+   },
+   "misses": [
+    "yellow_block",
+    "orange_block",
+    "blue_box"
+   ]
+  },
+  "goals": [
+   {
+    "kind": "PLACE_IN",
+    "obj": "yellow_block",
+    "container": "white_basket",
+    "achieved": true,
+    "final_xy_cm": [
+     5.94,
+     4.45
+    ],
+    "final_z_cm": 2.79,
+    "cont_xy_cm": [
+     7.08,
+     1.04
+    ]
+   }
+  ],
+  "units": [
+   {
+    "unit": 0,
+    "obj": "yellow_block",
+    "arm_pick": "L",
+    "arm_place": "L",
+    "handoff": false,
+    "ok": true,
+    "stage": null,
+    "target_xy_cm": [
+     2.38,
+     4.4
+    ],
+    "kind": "PLACE_IN",
+    "retries": 0,
+    "pick_retries": 0,
+    "place_retries": 0,
+    "handoff_retries": 0,
+    "place_check": {
+     "ok": true,
+     "err_cm": 1.75,
+     "block_xy_cm": [
+      5.64,
+      4.51
+     ]
+    },
+    "n_handoff_attempts": 0,
+    "handoff_held": [],
+    "relocate": [],
+    "basket_fit": null,
+    "pick_obs": [
+     {
+      "found": true,
+      "area": 13572,
+      "frame": 0,
+      "fallback_partial": null,
+      "world_m": [
+       -0.26802027244850735,
+       -0.1273703104186018
+      ]
+     }
+    ]
+   }
+  ],
+  "final_positions_cm": {
+   "yellow_block": [
+    5.94,
+    4.45,
+    2.79
+   ],
+   "orange_block": [
+    31.3,
+    1.4,
+    2.72
+   ],
+   "blue_box": [
+    -28.8,
+    11.6,
+    2.47
+   ],
+   "white_basket": [
+    7.08,
+    1.04,
+    -0.0
+   ]
+  },
+  "sim_time_s": 7.08,
+  "wall_time_s": 2.54,
+  "worker_wall_s": 2.7
+ },
+ {
+  "config": "H_prev",
+  "condition": "severe",
+  "id": "ht_09",
+  "category": "inside_single",
+  "instruction": "我需要黄积木待在大白筐中。",
+  "raw_dsl": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)",
+  "parsed_ok": true,
+  "semantic_ok": true,
+  "success": true,
+  "goals_ok": true,
+  "stage": "success",
+  "retries": 0,
+  "pick_retries": 0,
+  "place_retries": 0,
+  "handoff_retries": 0,
+  "n_basket_fits": 0,
+  "n_obs": 3,
+  "fix_flags": {
+   "use_wrist_basket_fit": false,
+   "use_handoff_retry": false,
+   "use_self_ref_refresh": false,
+   "use_robust_obs": false,
+   "use_relocate_retry": false
+  },
+  "perception_init": {
+   "biases_cm": [
+    -3.12,
+    0.98
+   ],
+   "est_basket_cm": [
+    3.89,
+    2.13
+   ],
+   "basket_err_mm": 33.7,
+   "est_objects_cm": {
+    "yellow_block": [
+     -25.0,
+     -12.0
+    ],
+    "orange_block": [
+     30.5,
+     1.5
+    ],
+    "blue_box": [
+     -28.0,
+     13.0
+    ]
+   },
+   "err_mm": {
+    "yellow_block": 14.9,
+    "orange_block": 7.1,
+    "blue_box": 17.0
+   },
+   "misses": [
+    "yellow_block",
+    "orange_block",
+    "blue_box"
+   ]
+  },
+  "goals": [
+   {
+    "kind": "PLACE_IN",
+    "obj": "yellow_block",
+    "container": "white_basket",
+    "achieved": true,
+    "final_xy_cm": [
+     2.55,
+     2.09
+    ],
+    "final_z_cm": 2.79,
+    "cont_xy_cm": [
+     7.08,
+     1.04
+    ]
+   }
+  ],
+  "units": [
+   {
+    "unit": 0,
+    "obj": "yellow_block",
+    "arm_pick": "L",
+    "arm_place": "L",
+    "handoff": false,
+    "ok": true,
+    "stage": null,
+    "target_xy_cm": [
+     -1.11,
+     2.13
+    ],
+    "kind": "PLACE_IN",
+    "retries": 0,
+    "pick_retries": 0,
+    "place_retries": 0,
+    "handoff_retries": 0,
+    "place_check": {
+     "ok": true,
+     "err_cm": 1.67,
+     "block_xy_cm": [
+      2.22,
+      2.15
+     ]
+    },
+    "n_handoff_attempts": 0,
+    "handoff_held": [],
+    "relocate": [],
+    "basket_fit": null,
+    "pick_obs": [
+     {
+      "found": true,
+      "area": 14971,
+      "frame": 0,
+      "fallback_partial": null,
+      "world_m": [
+       -0.23599812223931896,
+       -0.11524688522631503
+      ]
+     }
+    ]
+   }
+  ],
+  "final_positions_cm": {
+   "yellow_block": [
+    2.55,
+    2.09,
+    2.79
+   ],
+   "orange_block": [
+    30.4,
+    0.8,
+    2.72
+   ],
+   "blue_box": [
+    -28.8,
+    11.5,
+    2.47
+   ],
+   "white_basket": [
+    7.08,
+    1.04,
+    -0.0
+   ]
+  },
+  "sim_time_s": 6.87,
+  "wall_time_s": 2.58,
+  "worker_wall_s": 2.72
+ },
+ {
+  "config": "H_prev",
+  "condition": "severe",
+  "id": "ht_00",
+  "category": "inside_single",
+  "instruction": "Kindly relocate the orange brick into the white basket.",
+  "raw_dsl": "PICK(R, orange_block, 0)\nPLACE_IN(R, white_basket)",
+  "parsed_ok": true,
+  "semantic_ok": true,
+  "success": true,
+  "goals_ok": true,
+  "stage": "success",
+  "retries": 0,
+  "pick_retries": 0,
+  "place_retries": 0,
+  "handoff_retries": 0,
+  "n_basket_fits": 0,
+  "n_obs": 3,
+  "fix_flags": {
+   "use_wrist_basket_fit": false,
+   "use_handoff_retry": false,
+   "use_self_ref_refresh": false,
+   "use_robust_obs": false,
+   "use_relocate_retry": false
+  },
+  "perception_init": {
+   "biases_cm": [
+    2.68,
+    0.97
+   ],
+   "est_basket_cm": [
+    9.69,
+    2.06
+   ],
+   "basket_err_mm": 28.0,
+   "est_objects_cm": {
+    "yellow_block": [
+     -25.0,
+     -12.0
+    ],
+    "orange_block": [
+     30.5,
+     1.5
+    ],
+    "blue_box": [
+     -28.0,
+     13.0
+    ]
+   },
+   "err_mm": {
+    "yellow_block": 15.6,
+    "orange_block": 11.7,
+    "blue_box": 20.2
+   },
+   "misses": [
+    "yellow_block",
+    "orange_block",
+    "blue_box"
+   ]
+  },
+  "goals": [
+   {
+    "kind": "PLACE_IN",
+    "obj": "orange_block",
+    "container": "white_basket",
+    "achieved": true,
+    "final_xy_cm": [
+     15.11,
+     0.06
+    ],
+    "final_z_cm": 3.21,
+    "cont_xy_cm": [
+     7.08,
+     1.04
+    ]
+   }
+  ],
+  "units": [
+   {
+    "unit": 0,
+    "obj": "orange_block",
+    "arm_pick": "R",
+    "arm_place": "R",
+    "handoff": false,
+    "ok": true,
+    "stage": null,
+    "target_xy_cm": [
+     14.69,
+     2.06
+    ],
+    "kind": "PLACE_IN",
+    "retries": 0,
+    "pick_retries": 0,
+    "place_retries": 0,
+    "handoff_retries": 0,
+    "place_check": {
+     "ok": true,
+     "err_cm": 5.86,
+     "block_xy_cm": [
+      15.11,
+      -0.15
+     ]
+    },
+    "n_handoff_attempts": 0,
+    "handoff_held": [],
+    "relocate": [],
+    "basket_fit": null,
+    "pick_obs": [
+     {
+      "found": true,
+      "area": 26344,
+      "frame": 0,
+      "fallback_partial": null,
+      "world_m": [
+       0.31143607777664656,
+       0.004500600087339978
+      ]
+     }
+    ]
+   }
+  ],
+  "final_positions_cm": {
+   "yellow_block": [
+    -24.0,
+    -13.2,
+    2.54
+   ],
+   "orange_block": [
+    15.11,
+    0.06,
+    3.21
+   ],
+   "blue_box": [
+    -28.3,
+    11.0,
+    2.47
+   ],
+   "white_basket": [
+    7.08,
+    1.04,
+    -0.0
+   ]
+  },
+  "sim_time_s": 6.75,
+  "wall_time_s": 2.61,
+  "worker_wall_s": 2.76
+ },
+ {
+  "config": "H_prev",
+  "condition": "severe",
+  "id": "ht_10",
+  "category": "relative_single",
+  "instruction": "将黄色方块向后平移 6 cm，放在它原来位置后面。",
+  "raw_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, 0, 6))",
+  "parsed_ok": true,
+  "semantic_ok": true,
+  "success": true,
+  "goals_ok": true,
+  "stage": "success",
+  "retries": 0,
+  "pick_retries": 0,
+  "place_retries": 0,
+  "handoff_retries": 0,
+  "n_basket_fits": 0,
+  "n_obs": 3,
+  "fix_flags": {
+   "use_wrist_basket_fit": false,
+   "use_handoff_retry": false,
+   "use_self_ref_refresh": false,
+   "use_robust_obs": false,
+   "use_relocate_retry": false
+  },
+  "perception_init": {
+   "biases_cm": [
+    -2.06,
+    1.63
+   ],
+   "est_basket_cm": [
+    4.94,
+    2.72
+   ],
+   "basket_err_mm": 27.2,
+   "est_objects_cm": {
+    "yellow_block": [
+     -25.0,
+     -12.0
+    ],
+    "orange_block": [
+     30.5,
+     1.5
+    ],
+    "blue_box": [
+     -28.0,
+     13.0
+    ]
+   },
+   "err_mm": {
+    "yellow_block": 17.0,
+    "orange_block": 23.9,
+    "blue_box": 22.4
+   },
+   "misses": [
+    "yellow_block",
+    "orange_block",
+    "blue_box"
+   ]
+  },
+  "goals": [
+   {
+    "kind": "PLACE_AT:OFFSET_FROM",
+    "obj": "yellow_block",
+    "achieved": true,
+    "target_xy_cm": [
+     -23.3,
+     -0.5
+    ],
+    "final_xy_cm": [
+     -25.35,
+     -0.11
+    ],
+    "err_cm": 2.09,
+    "final_z_cm": 2.54,
+    "released": true
+   }
+  ],
+  "units": [
+   {
+    "unit": 0,
+    "obj": "yellow_block",
+    "arm_pick": "L",
+    "arm_place": "L",
+    "handoff": false,
+    "ok": true,
+    "stage": null,
+    "target_xy_cm": [
+     -25.0,
+     -0.4
+    ],
+    "kind": "OFFSET_FROM",
+    "retries": 0,
+    "pick_retries": 0,
+    "place_retries": 0,
+    "handoff_retries": 0,
+    "place_check": {
+     "ok": true,
+     "err_cm": 0.59,
+     "block_xy_cm": [
+      -25.57,
+      -0.24
+     ]
+    },
+    "n_handoff_attempts": 0,
+    "handoff_held": [],
+    "relocate": [],
+    "basket_fit": null,
+    "pick_obs": [
+     {
+      "found": true,
+      "area": 15160,
+      "frame": 0,
+      "fallback_partial": null,
+      "world_m": [
+       -0.2330016904572983,
+       -0.12098011590870705
+      ]
+     }
+    ]
+   }
+  ],
+  "final_positions_cm": {
+   "yellow_block": [
+    -25.35,
+    -0.11,
+    2.54
+   ],
+   "orange_block": [
+    32.5,
+    2.8,
+    2.72
+   ],
+   "blue_box": [
+    -30.0,
+    12.0,
+    2.47
+   ],
+   "white_basket": [
+    7.08,
+    1.04,
+    -0.0
+   ]
+  },
+  "sim_time_s": 6.57,
+  "wall_time_s": 2.0,
+  "worker_wall_s": 2.09
+ },
+ {
+  "config": "H_prev",
+  "condition": "severe",
+  "id": "ht_15",
+  "category": "relative_single",
+  "instruction": "将黄色积木放在大白筐左边缘外 7 厘米的桌面空隙。",
+  "raw_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(white_basket, -7, 0))",
+  "parsed_ok": true,
+  "semantic_ok": true,
+  "success": true,
+  "goals_ok": true,
+  "stage": "success",
+  "retries": 0,
+  "pick_retries": 0,
+  "place_retries": 0,
+  "handoff_retries": 0,
+  "n_basket_fits": 0,
+  "n_obs": 3,
+  "fix_flags": {
+   "use_wrist_basket_fit": false,
+   "use_handoff_retry": false,
+   "use_self_ref_refresh": false,
+   "use_robust_obs": false,
+   "use_relocate_retry": false
+  },
+  "perception_init": {
+   "biases_cm": [
+    2.57,
+    1.49
+   ],
+   "est_basket_cm": [
+    9.58,
+    2.64
+   ],
+   "basket_err_mm": 29.7,
+   "est_objects_cm": {
+    "yellow_block": [
+     -25.0,
+     -12.0
+    ],
+    "orange_block": [
+     30.5,
+     1.5
+    ],
+    "blue_box": [
+     -22.82,
+     13.59
+    ]
+   },
+   "err_mm": {
+    "yellow_block": 15.1,
+    "orange_block": 13.0,
+    "blue_box": 61.9
+   },
+   "misses": [
+    "yellow_block",
+    "orange_block"
+   ]
+  },
+  "goals": [
+   {
+    "kind": "PLACE_AT:OFFSET_FROM",
+    "obj": "yellow_block",
+    "achieved": true,
+    "target_xy_cm": [
+     -18.77,
+     1.04
+    ],
+    "final_xy_cm": [
+     -16.69,
+     2.79
+    ],
+    "err_cm": 2.72,
+    "final_z_cm": 2.54,
+    "released": true
+   }
+  ],
+  "units": [
+   {
+    "unit": 0,
+    "obj": "yellow_block",
+    "arm_pick": "L",
+    "arm_place": "L",
+    "handoff": false,
+    "ok": true,
+    "stage": null,
+    "target_xy_cm": [
+     -16.27,
+     2.64
+    ],
+    "kind": "OFFSET_FROM",
+    "retries": 0,
+    "pick_retries": 0,
+    "place_retries": 0,
+    "handoff_retries": 0,
+    "place_check": {
+     "ok": true,
+     "err_cm": 0.64,
+     "block_xy_cm": [
+      -16.91,
+      2.69
+     ]
+    },
+    "n_handoff_attempts": 0,
+    "handoff_held": [],
+    "relocate": [],
+    "basket_fit": null,
+    "pick_obs": [
+     {
+      "found": true,
+      "area": 15627,
+      "frame": 0,
+      "fallback_partial": null,
+      "world_m": [
+       -0.26489195058867954,
+       -0.11843529688010176
+      ]
+     }
+    ]
+   }
+  ],
+  "final_positions_cm": {
+   "yellow_block": [
+    -16.69,
+    2.79,
+    2.54
+   ],
+   "orange_block": [
+    29.3,
+    1.0,
+    2.72
+   ],
+   "blue_box": [
+    -28.9,
+    12.4,
+    2.47
+   ],
+   "white_basket": [
+    7.08,
+    1.04,
+    -0.0
+   ]
+  },
+  "sim_time_s": 6.66,
+  "wall_time_s": 2.1,
+  "worker_wall_s": 2.22
+ },
+ {
+  "config": "H_prev",
+  "condition": "severe",
+  "id": "ht_19",
+  "category": "relative_single",
+  "instruction": "将橙色木块放在大白筐右边缘外 8 厘米的桌面空隙。",
+  "raw_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 8, 0))",
+  "parsed_ok": true,
+  "semantic_ok": true,
+  "success": true,
+  "goals_ok": true,
+  "stage": "success",
+  "retries": 0,
+  "pick_retries": 0,
+  "place_retries": 0,
+  "handoff_retries": 0,
+  "n_basket_fits": 0,
+  "n_obs": 3,
+  "fix_flags": {
+   "use_wrist_basket_fit": false,
+   "use_handoff_retry": false,
+   "use_self_ref_refresh": false,
+   "use_robust_obs": false,
+   "use_relocate_retry": false
+  },
+  "perception_init": {
+   "biases_cm": [
+    0.44,
+    3.0
+   ],
+   "est_basket_cm": [
+    7.44,
+    4.09
+   ],
+   "basket_err_mm": 30.7,
+   "est_objects_cm": {
+    "yellow_block": [
+     -25.0,
+     -12.0
+    ],
+    "orange_block": [
+     30.5,
+     1.5
+    ],
+    "blue_box": [
+     -28.0,
+     13.0
+    ]
+   },
+   "err_mm": {
+    "yellow_block": 21.1,
+    "orange_block": 6.4,
+    "blue_box": 2.2
+   },
+   "misses": [
+    "yellow_block",
+    "orange_block",
+    "blue_box"
+   ]
+  },
+  "goals": [
+   {
+    "kind": "PLACE_AT:OFFSET_FROM",
+    "obj": "orange_block",
+    "achieved": true,
+    "target_xy_cm": [
+     34.58,
+     1.04
+    ],
+    "final_xy_cm": [
+     35.27,
+     3.84
+    ],
+    "err_cm": 2.89,
+    "final_z_cm": 2.72,
+    "released": true
+   }
+  ],
+  "units": [
+   {
+    "unit": 0,
+    "obj": "orange_block",
+    "arm_pick": "R",
+    "arm_place": "R",
+    "handoff": false,
+    "ok": true,
+    "stage": null,
+    "target_xy_cm": [
+     34.94,
+     4.09
+    ],
+    "kind": "OFFSET_FROM",
+    "retries": 0,
+    "pick_retries": 0,
+    "place_retries": 0,
+    "handoff_retries": 0,
+    "place_check": {
+     "ok": true,
+     "err_cm": 0.65,
+     "block_xy_cm": [
+      35.43,
+      3.66
+     ]
+    },
+    "n_handoff_attempts": 0,
+    "handoff_held": [],
+    "relocate": [],
+    "basket_fit": null,
+    "pick_obs": [
+     {
+      "found": true,
+      "area": 24315,
+      "frame": 0,
+      "fallback_partial": null,
+      "world_m": [
+       0.3092736563541775,
+       0.019268217275799564
+      ]
+     }
+    ]
+   }
+  ],
+  "final_positions_cm": {
+   "yellow_block": [
+    -26.1,
+    -13.8,
+    2.54
+   ],
+   "orange_block": [
+    35.27,
+    3.84,
+    2.72
+   ],
+   "blue_box": [
+    -28.2,
+    13.1,
+    2.47
+   ],
+   "white_basket": [
+    7.08,
+    1.04,
+    -0.0
+   ]
+  },
+  "sim_time_s": 6.72,
+  "wall_time_s": 2.14,
+  "worker_wall_s": 2.24
+ },
+ {
+  "config": "H_prev",
+  "condition": "severe",
+  "id": "ht_20",
+  "category": "area_single",
+  "instruction": "把橙积木送到桌面右边的空位放好。",
+  "raw_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+  "parsed_ok": true,
+  "semantic_ok": true,
+  "success": true,
+  "goals_ok": true,
+  "stage": "success",
+  "retries": 0,
+  "pick_retries": 0,
+  "place_retries": 0,
+  "handoff_retries": 0,
+  "n_basket_fits": 0,
+  "n_obs": 3,
+  "fix_flags": {
+   "use_wrist_basket_fit": false,
+   "use_handoff_retry": false,
+   "use_self_ref_refresh": false,
+   "use_robust_obs": false,
+   "use_relocate_retry": false
+  },
+  "perception_init": {
+   "biases_cm": [
+    1.91,
+    -2.24
+   ],
+   "est_basket_cm": [
+    8.91,
+    -1.16
+   ],
+   "basket_err_mm": 28.6,
+   "est_objects_cm": {
+    "yellow_block": [
+     -25.0,
+     -12.0
+    ],
+    "orange_block": [
+     30.5,
+     1.5
+    ],
+    "blue_box": [
+     -24.8,
+     11.03
+    ]
+   },
+   "err_mm": {
+    "yellow_block": 18.4,
+    "orange_block": 18.4,
+    "blue_box": 58.9
+   },
+   "misses": [
+    "yellow_block",
+    "orange_block"
+   ]
+  },
+  "goals": [
+   {
+    "kind": "PLACE_AT:AREA",
+    "obj": "orange_block",
+    "achieved": true,
+    "target_xy_cm": [
+     32.0,
+     12.0
+    ],
+    "final_xy_cm": [
+     32.33,
+     11.76
+    ],
+    "err_cm": 0.4,
+    "final_z_cm": 2.72,
+    "released": true
+   }
+  ],
+  "units": [
+   {
+    "unit": 0,
+    "obj": "orange_block",
+    "arm_pick": "R",
+    "arm_place": "R",
+    "handoff": false,
+    "ok": true,
+    "stage": null,
+    "target_xy_cm": [
+     32.0,
+     12.0
+    ],
+    "kind": "AREA",
+    "retries": 0,
+    "pick_retries": 0,
+    "place_retries": 0,
+    "handoff_retries": 0,
+    "place_check": {
+     "ok": true,
+     "err_cm": 0.61,
+     "block_xy_cm": [
+      32.39,
+      11.53
+     ]
+    },
+    "n_handoff_attempts": 0,
+    "handoff_held": [],
+    "relocate": [],
+    "basket_fit": null,
+    "pick_obs": [
+     {
+      "found": true,
+      "area": 23497,
+      "frame": 0,
+      "fallback_partial": null,
+      "world_m": [
+       0.2985504233776348,
+       -0.0026342018955830514
+      ]
+     }
+    ]
+   }
+  ],
+  "final_positions_cm": {
+   "yellow_block": [
+    -24.1,
+    -10.4,
+    2.54
+   ],
+   "orange_block": [
+    32.33,
+    11.76,
+    2.72
+   ],
+   "blue_box": [
+    -30.1,
+    13.6,
+    2.47
+   ],
+   "white_basket": [
+    7.06,
+    1.04,
+    -0.0
+   ]
+  },
+  "sim_time_s": 6.87,
+  "wall_time_s": 1.99,
+  "worker_wall_s": 2.07
+ },
+ {
+  "config": "H_prev",
+  "condition": "severe",
+  "id": "ht_25",
+  "category": "area_single",
+  "instruction": "将黄块归置到左区。",
+  "raw_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(left_area))",
+  "parsed_ok": true,
+  "semantic_ok": true,
+  "success": true,
+  "goals_ok": true,
+  "stage": "success",
+  "retries": 0,
+  "pick_retries": 0,
+  "place_retries": 0,
+  "handoff_retries": 0,
+  "n_basket_fits": 0,
+  "n_obs": 3,
+  "fix_flags": {
+   "use_wrist_basket_fit": false,
+   "use_handoff_retry": false,
+   "use_self_ref_refresh": false,
+   "use_robust_obs": false,
+   "use_relocate_retry": false
+  },
+  "perception_init": {
+   "biases_cm": [
+    2.16,
+    -1.25
+   ],
+   "est_basket_cm": [
+    9.17,
+    -0.11
+   ],
+   "basket_err_mm": 23.8,
+   "est_objects_cm": {
+    "yellow_block": [
+     -25.0,
+     -12.0
+    ],
+    "orange_block": [
+     30.5,
+     1.5
+    ],
+    "blue_box": [
+     -28.0,
+     13.0
+    ]
+   },
+   "err_mm": {
+    "yellow_block": 8.5,
+    "orange_block": 15.3,
+    "blue_box": 20.9
+   },
+   "misses": [
+    "yellow_block",
+    "orange_block",
+    "blue_box"
+   ]
+  },
+  "goals": [
+   {
+    "kind": "PLACE_AT:AREA",
+    "obj": "yellow_block",
+    "achieved": true,
+    "target_xy_cm": [
+     -19.0,
+     15.0
+    ],
+    "final_xy_cm": [
+     -19.34,
+     14.99
+    ],
+    "err_cm": 0.34,
+    "final_z_cm": 2.54,
+    "released": true
+   }
+  ],
+  "units": [
+   {
+    "unit": 0,
+    "obj": "yellow_block",
+    "arm_pick": "L",
+    "arm_place": "L",
+    "handoff": false,
+    "ok": true,
+    "stage": null,
+    "target_xy_cm": [
+     -19.0,
+     15.0
+    ],
+    "kind": "AREA",
+    "retries": 0,
+    "pick_retries": 0,
+    "place_retries": 0,
+    "handoff_retries": 0,
+    "place_check": {
+     "ok": true,
+     "err_cm": 0.48,
+     "block_xy_cm": [
+      -19.46,
+      14.87
+     ]
+    },
+    "n_handoff_attempts": 0,
+    "handoff_held": [],
+    "relocate": [],
+    "basket_fit": null,
+    "pick_obs": [
+     {
+      "found": true,
+      "area": 13608,
+      "frame": 0,
+      "fallback_partial": null,
+      "world_m": [
+       -0.24235646204302172,
+       -0.12330849234995482
+      ]
+     }
+    ]
+   }
+  ],
+  "final_positions_cm": {
+   "yellow_block": [
+    -19.34,
+    14.99,
+    2.54
+   ],
+   "orange_block": [
+    30.8,
+    0.0,
+    2.72
+   ],
+   "blue_box": [
+    -30.0,
+    12.4,
+    2.47
+   ],
+   "white_basket": [
+    7.08,
+    1.04,
+    -0.0
+   ]
+  },
+  "sim_time_s": 7.08,
+  "wall_time_s": 2.04,
+  "worker_wall_s": 2.14
+ },
+ {
+  "config": "H_prev",
+  "condition": "severe",
+  "id": "ht_29",
+  "category": "area_single",
+  "instruction": "将橙积木归置到右侧区域。",
+  "raw_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+  "parsed_ok": true,
+  "semantic_ok": true,
+  "success": true,
+  "goals_ok": true,
+  "stage": "success",
+  "retries": 0,
+  "pick_retries": 0,
+  "place_retries": 0,
+  "handoff_retries": 0,
+  "n_basket_fits": 0,
+  "n_obs": 3,
+  "fix_flags": {
+   "use_wrist_basket_fit": false,
+   "use_handoff_retry": false,
+   "use_self_ref_refresh": false,
+   "use_robust_obs": false,
+   "use_relocate_retry": false
+  },
+  "perception_init": {
+   "biases_cm": [
+    -2.55,
+    -0.86
+   ],
+   "est_basket_cm": [
+    4.45,
+    0.22
+   ],
+   "basket_err_mm": 27.5,
+   "est_objects_cm": {
+    "yellow_block": [
+     -25.0,
+     -12.0
+    ],
+    "orange_block": [
+     30.5,
+     1.5
+    ],
+    "blue_box": [
+     -29.3,
+     9.93
+    ]
+   },
+   "err_mm": {
+    "yellow_block": 13.9,
+    "orange_block": 21.9,
+    "blue_box": 18.1
+   },
+   "misses": [
+    "yellow_block",
+    "orange_block"
+   ]
+  },
+  "goals": [
+   {
+    "kind": "PLACE_AT:AREA",
+    "obj": "orange_block",
+    "achieved": true,
+    "target_xy_cm": [
+     32.0,
+     12.0
+    ],
+    "final_xy_cm": [
+     32.33,
+     11.74
+    ],
+    "err_cm": 0.42,
+    "final_z_cm": 2.72,
+    "released": true
+   }
+  ],
+  "units": [
+   {
+    "unit": 0,
+    "obj": "orange_block",
+    "arm_pick": "R",
+    "arm_place": "R",
+    "handoff": false,
+    "ok": true,
+    "stage": null,
+    "target_xy_cm": [
+     32.0,
+     12.0
+    ],
+    "kind": "AREA",
+    "retries": 0,
+    "pick_retries": 0,
+    "place_retries": 0,
+    "handoff_retries": 0,
+    "place_check": {
+     "ok": true,
+     "err_cm": 0.61,
+     "block_xy_cm": [
+      32.39,
+      11.53
+     ]
+    },
+    "n_handoff_attempts": 0,
+    "handoff_held": [],
+    "relocate": [],
+    "basket_fit": null,
+    "pick_obs": [
+     {
+      "found": true,
+      "area": 20635,
+      "frame": 0,
+      "fallback_partial": null,
+      "world_m": [
+       0.28537232899359327,
+       0.02326557830798745
+      ]
+     }
+    ]
+   }
+  ],
+  "final_positions_cm": {
+   "yellow_block": [
+    -25.5,
+    -13.3,
+    2.54
+   ],
+   "orange_block": [
+    32.33,
+    11.74,
+    2.72
+   ],
+   "blue_box": [
+    -30.0,
+    11.6,
+    2.47
+   ],
+   "white_basket": [
+    6.96,
+    1.01,
+    -0.0
+   ]
+  },
+  "sim_time_s": 6.87,
+  "wall_time_s": 2.08,
+  "worker_wall_s": 2.17
+ },
+ {
+  "config": "H_prev",
+  "condition": "severe",
+  "id": "ht_30",
+  "category": "two_step",
+  "instruction": "Do this first: put the blue box away in the white hamper. After that, place the orange block on the tabletop 8 cm to the right of the big white basket.",
+  "raw_dsl": "PICK(L, blue_box, 0)\nPLACE_IN(L, white_basket)\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 8, 0))",
+  "parsed_ok": true,
+  "semantic_ok": true,
+  "success": false,
+  "goals_ok": false,
+  "stage": "execution_failure",
+  "retries": 0,
+  "pick_retries": 0,
+  "place_retries": 0,
+  "handoff_retries": 0,
+  "n_basket_fits": 0,
+  "n_obs": 5,
+  "fix_flags": {
+   "use_wrist_basket_fit": false,
+   "use_handoff_retry": false,
+   "use_self_ref_refresh": false,
+   "use_robust_obs": false,
+   "use_relocate_retry": false
+  },
+  "perception_init": {
+   "biases_cm": [
+    0.13,
+    3.17
+   ],
+   "est_basket_cm": [
+    7.13,
+    4.26
+   ],
+   "basket_err_mm": 32.2,
+   "est_objects_cm": {
+    "yellow_block": [
+     -25.0,
+     -12.0
+    ],
+    "orange_block": [
+     30.5,
+     1.5
+    ],
+    "blue_box": [
+     -25.58,
+     18.57
+    ]
+   },
+   "err_mm": {
+    "yellow_block": 21.4,
+    "orange_block": 18.9,
+    "blue_box": 46.5
+   },
+   "misses": [
+    "yellow_block",
+    "orange_block"
+   ]
+  },
+  "goals": [
+   {
+    "kind": "PLACE_IN",
+    "obj": "blue_box",
+    "container": "white_basket",
+    "achieved": true,
+    "final_xy_cm": [
+     3.24,
+     7.05
+    ],
+    "final_z_cm": 3.46,
+    "cont_xy_cm": [
+     7.06,
+     1.04
+    ]
+   },
+   {
+    "kind": "PLACE_AT:OFFSET_FROM",
+    "obj": "orange_block",
+    "achieved": false,
+    "target_xy_cm": [
+     34.58,
+     1.04
+    ],
+    "final_xy_cm": [
+     34.98,
+     4.13
+    ],
+    "err_cm": 3.11,
+    "final_z_cm": 2.72,
+    "released": true
+   }
+  ],
+  "units": [
+   {
+    "unit": 0,
+    "obj": "blue_box",
+    "arm_pick": "L",
+    "arm_place": "L",
+    "handoff": false,
+    "ok": true,
+    "stage": null,
+    "target_xy_cm": [
+     2.13,
+     4.26
+    ],
+    "kind": "PLACE_IN",
+    "retries": 0,
+    "pick_retries": 0,
+    "place_retries": 0,
+    "handoff_retries": 0,
+    "place_check": {
+     "ok": true,
+     "err_cm": 5.31,
+     "block_xy_cm": [
+      2.72,
+      7.2
+     ]
+    },
+    "n_handoff_attempts": 0,
+    "handoff_held": [],
+    "relocate": [],
+    "basket_fit": null,
+    "pick_obs": [
+     {
+      "found": true,
+      "area": 25900,
+      "frame": 0,
+      "fallback_partial": null,
+      "world_m": [
+       -0.28332151647247517,
+       0.14689217839910026
+      ]
+     }
+    ]
+   },
+   {
+    "unit": 1,
+    "obj": "orange_block",
+    "arm_pick": "R",
+    "arm_place": "R",
+    "handoff": false,
+    "ok": true,
+    "stage": null,
+    "target_xy_cm": [
+     34.63,
+     4.26
+    ],
+    "kind": "OFFSET_FROM",
+    "retries": 0,
+    "pick_retries": 0,
+    "place_retries": 0,
+    "handoff_retries": 0,
+    "place_check": {
+     "ok": true,
+     "err_cm": 0.6,
+     "block_xy_cm": [
+      35.11,
+      3.91
+     ]
+    },
+    "n_handoff_attempts": 0,
+    "handoff_held": [],
+    "relocate": [],
+    "basket_fit": null,
+    "pick_obs": [
+     {
+      "found": true,
+      "area": 25026,
+      "frame": 0,
+      "fallback_partial": null,
+      "world_m": [
+       0.2954957367767088,
+       -0.0016885063704211688
+      ]
+     }
+    ]
+   }
+  ],
+  "final_positions_cm": {
+   "yellow_block": [
+    -27.1,
+    -11.6,
+    2.54
+   ],
+   "orange_block": [
+    34.98,
+    4.13,
+    2.72
+   ],
+   "blue_box": [
+    3.24,
+    7.05,
+    3.46
+   ],
+   "white_basket": [
+    7.06,
+    1.04,
+    -0.0
+   ]
+  },
+  "sim_time_s": 13.8,
+  "wall_time_s": 3.67,
+  "worker_wall_s": 3.75
+ },
+ {
+  "config": "H_prev",
+  "condition": "severe",
+  "id": "ht_39",
+  "category": "two_step",
+  "instruction": "需要按顺序完成：将蓝盒子放在大白筐左侧外间隔 6 cm 处，然后把橙色木块摆在白色收纳篮右壁外 5 cm 的桌面空位。",
+  "raw_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -6, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 5, 0))",
+  "parsed_ok": true,
+  "semantic_ok": true,
+  "success": false,
+  "goals_ok": false,
+  "stage": "execution_failure",
+  "retries": 0,
+  "pick_retries": 0,
+  "place_retries": 0,
+  "handoff_retries": 0,
+  "n_basket_fits": 0,
+  "n_obs": 5,
+  "fix_flags": {
+   "use_wrist_basket_fit": false,
+   "use_handoff_retry": false,
+   "use_self_ref_refresh": false,
+   "use_robust_obs": false,
+   "use_relocate_retry": false
+  },
+  "perception_init": {
+   "biases_cm": [
+    -2.74,
+    -0.72
+   ],
+   "est_basket_cm": [
+    4.26,
+    0.37
+   ],
+   "basket_err_mm": 29.0,
+   "est_objects_cm": {
+    "yellow_block": [
+     -25.0,
+     -12.0
+    ],
+    "orange_block": [
+     30.5,
+     1.5
+    ],
+    "blue_box": [
+     -28.0,
+     13.0
+    ]
+   },
+   "err_mm": {
+    "yellow_block": 22.8,
+    "orange_block": 20.2,
+    "blue_box": 5.4
+   },
+   "misses": [
+    "yellow_block",
+    "orange_block",
+    "blue_box"
+   ]
+  },
+  "goals": [
+   {
+    "kind": "PLACE_AT:OFFSET_FROM",
+    "obj": "blue_box",
+    "achieved": false,
+    "target_xy_cm": [
+     -18.44,
+     1.04
+    ],
+    "final_xy_cm": [
+     -21.61,
+     0.41
+    ],
+    "err_cm": 3.23,
+    "final_z_cm": 2.47,
+    "released": true
+   },
+   {
+    "kind": "PLACE_AT:OFFSET_FROM",
+    "obj": "orange_block",
+    "achieved": true,
+    "target_xy_cm": [
+     31.58,
+     1.04
+    ],
+    "final_xy_cm": [
+     29.14,
+     0.0
+    ],
+    "err_cm": 2.65,
+    "final_z_cm": 2.72,
+    "released": true
+   }
+  ],
+  "units": [
+   {
+    "unit": 0,
+    "obj": "blue_box",
+    "arm_pick": "L",
+    "arm_place": "L",
+    "handoff": false,
+    "ok": true,
+    "stage": null,
+    "target_xy_cm": [
+     -21.26,
+     0.37
+    ],
+    "kind": "OFFSET_FROM",
+    "retries": 0,
+    "pick_retries": 0,
+    "place_retries": 0,
+    "handoff_retries": 0,
+    "place_check": {
+     "ok": true,
+     "err_cm": 1.36,
+     "block_xy_cm": [
+      -21.82,
+      1.61
+     ]
+    },
+    "n_handoff_attempts": 0,
+    "handoff_held": [],
+    "relocate": [],
+    "basket_fit": null,
+    "pick_obs": [
+     {
+      "found": true,
+      "area": 16378,
+      "frame": 0,
+      "fallback_partial": null,
+      "world_m": [
+       -0.2853493773740649,
+       0.1259243399610325
+      ]
+     }
+    ]
+   },
+   {
+    "unit": 1,
+    "obj": "orange_block",
+    "arm_pick": "R",
+    "arm_place": "R",
+    "handoff": false,
+    "ok": true,
+    "stage": null,
+    "target_xy_cm": [
+     28.76,
+     0.37
+    ],
+    "kind": "OFFSET_FROM",
+    "retries": 0,
+    "pick_retries": 0,
+    "place_retries": 0,
+    "handoff_retries": 0,
+    "place_check": {
+     "ok": true,
+     "err_cm": 1.12,
+     "block_xy_cm": [
+      29.27,
+      1.37
+     ]
+    },
+    "n_handoff_attempts": 0,
+    "handoff_held": [],
+    "relocate": [],
+    "basket_fit": null,
+    "pick_obs": [
+     {
+      "found": true,
+      "area": 21205,
+      "frame": 0,
+      "fallback_partial": null,
+      "world_m": [
+       0.3222674504154207,
+       0.025006399574632934
+      ]
+     }
+    ]
+   }
+  ],
+  "final_positions_cm": {
+   "yellow_block": [
+    -25.6,
+    -14.2,
+    2.54
+   ],
+   "orange_block": [
+    29.14,
+    0.0,
+    2.72
+   ],
+   "blue_box": [
+    -21.61,
+    0.41,
+    2.47
+   ],
+   "white_basket": [
+    7.08,
+    1.04,
+    -0.0
+   ]
+  },
+  "sim_time_s": 13.14,
+  "wall_time_s": 3.7,
+  "worker_wall_s": 3.82
+ },
+ {
+  "config": "H_prev",
+  "condition": "severe",
+  "id": "ht_35",
+  "category": "two_step",
+  "instruction": "需要按顺序完成：把黄块安置到白篮里，然后将橙块放在白色篮子右侧外间隔 6 cm 处。",
+  "raw_dsl": "PICK(L, yellow_block, 0)\nPLACE_IN(L, white_basket)\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 6, 0))",
+  "parsed_ok": true,
+  "semantic_ok": true,
+  "success": true,
+  "goals_ok": true,
+  "stage": "success",
+  "retries": 0,
+  "pick_retries": 0,
+  "place_retries": 0,
+  "handoff_retries": 0,
+  "n_basket_fits": 0,
+  "n_obs": 5,
+  "fix_flags": {
+   "use_wrist_basket_fit": false,
+   "use_handoff_retry": false,
+   "use_self_ref_refresh": false,
+   "use_robust_obs": false,
+   "use_relocate_retry": false
+  },
+  "perception_init": {
+   "biases_cm": [
+    -1.87,
+    1.68
+   ],
+   "est_basket_cm": [
+    5.14,
+    2.77
+   ],
+   "basket_err_mm": 26.0,
+   "est_objects_cm": {
+    "yellow_block": [
+     -25.0,
+     -12.0
+    ],
+    "orange_block": [
+     30.5,
+     1.5
+    ],
+    "blue_box": [
+     -28.0,
+     13.0
+    ]
+   },
+   "err_mm": {
+    "yellow_block": 16.3,
+    "orange_block": 21.4,
+    "blue_box": 2.0
+   },
+   "misses": [
+    "yellow_block",
+    "orange_block",
+    "blue_box"
+   ]
+  },
+  "goals": [
+   {
+    "kind": "PLACE_IN",
+    "obj": "yellow_block",
+    "container": "white_basket",
+    "achieved": true,
+    "final_xy_cm": [
+     3.67,
+     2.82
+    ],
+    "final_z_cm": 2.79,
+    "cont_xy_cm": [
+     7.08,
+     1.04
+    ]
+   },
+   {
+    "kind": "PLACE_AT:OFFSET_FROM",
+    "obj": "orange_block",
+    "achieved": true,
+    "target_xy_cm": [
+     32.58,
+     1.04
+    ],
+    "final_xy_cm": [
+     30.98,
+     2.92
+    ],
+    "err_cm": 2.47,
+    "final_z_cm": 2.72,
+    "released": true
+   }
+  ],
+  "units": [
+   {
+    "unit": 0,
+    "obj": "yellow_block",
+    "arm_pick": "L",
+    "arm_place": "L",
+    "handoff": false,
+    "ok": true,
+    "stage": null,
+    "target_xy_cm": [
+     0.14,
+     2.77
+    ],
+    "kind": "PLACE_IN",
+    "retries": 0,
+    "pick_retries": 0,
+    "place_retries": 0,
+    "handoff_retries": 0,
+    "place_check": {
+     "ok": true,
+     "err_cm": 1.76,
+     "block_xy_cm": [
+      3.38,
+      2.85
+     ]
+    },
+    "n_handoff_attempts": 0,
+    "handoff_held": [],
+    "relocate": [],
+    "basket_fit": null,
+    "pick_obs": [
+     {
+      "found": true,
+      "area": 12582,
+      "frame": 0,
+      "fallback_partial": null,
+      "world_m": [
+       -0.23452050239815755,
+       -0.11702908827589807
+      ]
+     }
+    ]
+   },
+   {
+    "unit": 1,
+    "obj": "orange_block",
+    "arm_pick": "R",
+    "arm_place": "R",
+    "handoff": false,
+    "ok": true,
+    "stage": null,
+    "target_xy_cm": [
+     30.64,
+     2.77
+    ],
+    "kind": "OFFSET_FROM",
+    "retries": 0,
+    "pick_retries": 0,
+    "place_retries": 0,
+    "handoff_retries": 0,
+    "place_check": {
+     "ok": true,
+     "err_cm": 0.46,
+     "block_xy_cm": [
+      31.1,
+      2.77
+     ]
+    },
+    "n_handoff_attempts": 0,
+    "handoff_held": [],
+    "relocate": [],
+    "basket_fit": null,
+    "pick_obs": [
+     {
+      "found": true,
+      "area": 25646,
+      "frame": 0,
+      "fallback_partial": null,
+      "world_m": [
+       0.3223705154351828,
+       0.0014083073255988891
+      ]
+     }
+    ]
+   }
+  ],
+  "final_positions_cm": {
+   "yellow_block": [
+    3.67,
+    2.82,
+    2.79
+   ],
+   "orange_block": [
+    30.98,
+    2.92,
+    2.72
+   ],
+   "blue_box": [
+    -28.0,
+    12.8,
+    2.47
+   ],
+   "white_basket": [
+    7.08,
+    1.04,
+    -0.0
+   ]
+  },
+  "sim_time_s": 13.29,
+  "wall_time_s": 3.75,
+  "worker_wall_s": 3.87
+ },
+ {
+  "config": "H_prev",
+  "condition": "severe",
+  "id": "ht_49",
+  "category": "handoff",
+  "instruction": "蓝盒由左臂拿起后转交右臂，最后右臂放到 (32.1, -14.9) 的位置。",
+  "raw_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(32.1, -14.9))",
+  "parsed_ok": true,
+  "semantic_ok": true,
+  "success": true,
+  "goals_ok": true,
+  "stage": "success",
+  "retries": 0,
+  "pick_retries": 0,
+  "place_retries": 0,
+  "handoff_retries": 0,
+  "n_basket_fits": 0,
+  "n_obs": 4,
+  "fix_flags": {
+   "use_wrist_basket_fit": false,
+   "use_handoff_retry": false,
+   "use_self_ref_refresh": false,
+   "use_robust_obs": false,
+   "use_relocate_retry": false
+  },
+  "perception_init": {
+   "biases_cm": [
+    -2.32,
+    -2.3
+   ],
+   "est_basket_cm": [
+    4.68,
+    -1.22
+   ],
+   "basket_err_mm": 32.9,
+   "est_objects_cm": {
+    "yellow_block": [
+     -25.0,
+     -12.0
+    ],
+    "orange_block": [
+     30.5,
+     1.5
+    ],
+    "blue_box": [
+     -28.0,
+     13.0
+    ]
+   },
+   "err_mm": {
+    "yellow_block": 6.3,
+    "orange_block": 17.1,
+    "blue_box": 17.5
+   },
+   "misses": [
+    "yellow_block",
+    "orange_block",
+    "blue_box"
+   ]
+  },
+  "goals": [
+   {
+    "kind": "PLACE_AT:ABS",
+    "obj": "blue_box",
+    "achieved": true,
+    "target_xy_cm": [
+     32.1,
+     -14.9
+    ],
+    "final_xy_cm": [
+     32.4,
+     -14.26
+    ],
+    "err_cm": 0.7,
+    "final_z_cm": 2.97,
+    "released": true
+   }
+  ],
+  "units": [
+   {
+    "unit": 0,
+    "obj": "blue_box",
+    "arm_pick": "L",
+    "arm_place": "R",
+    "handoff": true,
+    "ok": true,
+    "stage": null,
+    "target_xy_cm": [
+     32.1,
+     -14.9
+    ],
+    "kind": "ABS",
+    "retries": 0,
+    "pick_retries": 0,
+    "place_retries": 0,
+    "handoff_retries": 0,
+    "place_check": {
+     "ok": true,
+     "err_cm": 0.92,
+     "block_xy_cm": [
+      31.9,
+      -14.0
+     ]
+    },
+    "n_handoff_attempts": 1,
+    "handoff_held": [
+     true
+    ],
+    "relocate": [],
+    "basket_fit": null,
+    "pick_obs": [
+     {
+      "found": true,
+      "area": 14709,
+      "frame": 0,
+      "fallback_partial": true,
+      "world_m": [
+       -0.29734651080769453,
+       0.12470655064875888
+      ]
+     }
+    ]
+   }
+  ],
+  "final_positions_cm": {
+   "yellow_block": [
+    -25.2,
+    -12.6,
+    2.54
+   ],
+   "orange_block": [
+    29.9,
+    -0.1,
+    2.72
+   ],
+   "blue_box": [
+    32.4,
+    -14.26,
+    2.97
+   ],
+   "white_basket": [
+    7.08,
+    1.04,
+    -0.0
+   ]
+  },
+  "sim_time_s": 13.5,
+  "wall_time_s": 4.4,
+  "worker_wall_s": 4.49
+ },
+ {
+  "config": "H_prev",
+  "condition": "severe",
+  "id": "ht_40",
+  "category": "handoff",
+  "instruction": "请让左臂抓起蓝盒子递给右臂，然后右臂将其安置在 (37.6, -14.6)。",
+  "raw_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(37.6, -14.6))",
+  "parsed_ok": true,
+  "semantic_ok": true,
+  "success": false,
+  "goals_ok": false,
+  "stage": "execution_failure",
+  "retries": 0,
+  "pick_retries": 0,
+  "place_retries": 0,
+  "handoff_retries": 0,
+  "n_basket_fits": 0,
+  "n_obs": 4,
+  "fix_flags": {
+   "use_wrist_basket_fit": false,
+   "use_handoff_retry": false,
+   "use_self_ref_refresh": false,
+   "use_robust_obs": false,
+   "use_relocate_retry": false
+  },
+  "perception_init": {
+   "biases_cm": [
+    2.44,
+    -2.49
+   ],
+   "est_basket_cm": [
+    9.44,
+    -1.4
+   ],
+   "basket_err_mm": 34.0,
+   "est_objects_cm": {
+    "yellow_block": [
+     -25.0,
+     -12.0
+    ],
+    "orange_block": [
+     30.5,
+     1.5
+    ],
+    "blue_box": [
+     -23.19,
+     11.96
+    ]
+   },
+   "err_mm": {
+    "yellow_block": 21.2,
+    "orange_block": 21.1,
+    "blue_box": 66.0
+   },
+   "misses": [
+    "yellow_block",
+    "orange_block"
+   ]
+  },
+  "goals": [
+   {
+    "kind": "PLACE_AT:ABS",
+    "obj": "blue_box",
+    "achieved": false,
+    "target_xy_cm": [
+     37.6,
+     -14.6
+    ],
+    "final_xy_cm": [
+     -25.51,
+     14.99
+    ],
+    "err_cm": 69.7,
+    "final_z_cm": 2.97,
+    "released": true
+   }
+  ],
+  "units": [
+   {
+    "unit": 0,
+    "obj": "blue_box",
+    "arm_pick": "L",
+    "arm_place": "R",
+    "handoff": true,
+    "ok": false,
+    "stage": "handoff_failed",
+    "target_xy_cm": [
+     37.6,
+     -14.6
+    ],
+    "kind": "ABS",
+    "retries": 0,
+    "pick_retries": 0,
+    "place_retries": 0,
+    "handoff_retries": 0,
+    "place_check": null,
+    "n_handoff_attempts": 1,
+    "handoff_held": [
+     false
+    ],
+    "relocate": [],
+    "basket_fit": null,
+    "pick_obs": [
+     {
+      "found": false,
+      "area": null,
+      "frame": 3,
+      "fallback_partial": null,
+      "world_m": null
+     }
+    ]
+   }
+  ],
+  "final_positions_cm": {
+   "yellow_block": [
+    -25.7,
+    -10.0,
+    2.54
+   ],
+   "orange_block": [
+    28.7,
+    2.6,
+    2.72
+   ],
+   "blue_box": [
+    -25.51,
+    14.99,
+    2.97
+   ],
+   "white_basket": [
+    7.08,
+    1.04,
+    -0.0
+   ]
+  },
+  "sim_time_s": 20.07,
+  "wall_time_s": 5.16,
+  "worker_wall_s": 5.25
+ },
+ {
+  "config": "H_prev",
+  "condition": "severe",
+  "id": "ht_45",
+  "category": "handoff",
+  "instruction": "left arm 拿起 blue caddy 交接给 right arm，最后放到 (35.9, -11.3)",
+  "raw_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35.9, -11.3))",
+  "parsed_ok": true,
+  "semantic_ok": true,
+  "success": false,
+  "goals_ok": false,
+  "stage": "execution_failure",
+  "retries": 0,
+  "pick_retries": 0,
+  "place_retries": 0,
+  "handoff_retries": 0,
+  "n_basket_fits": 0,
+  "n_obs": 4,
+  "fix_flags": {
+   "use_wrist_basket_fit": false,
+   "use_handoff_retry": false,
+   "use_self_ref_refresh": false,
+   "use_robust_obs": false,
+   "use_relocate_retry": false
+  },
+  "perception_init": {
+   "biases_cm": [
+    0.59,
+    -3.19
+   ],
+   "est_basket_cm": [
+    7.59,
+    -2.1
+   ],
+   "basket_err_mm": 31.8,
+   "est_objects_cm": {
+    "yellow_block": [
+     -25.0,
+     -12.0
+    ],
+    "orange_block": [
+     30.5,
+     1.5
+    ],
+    "blue_box": [
+     -28.0,
+     13.0
+    ]
+   },
+   "err_mm": {
+    "yellow_block": 8.1,
+    "orange_block": 8.5,
+    "blue_box": 22.8
+   },
+   "misses": [
+    "yellow_block",
+    "orange_block",
+    "blue_box"
+   ]
+  },
+  "goals": [
+   {
+    "kind": "PLACE_AT:ABS",
+    "obj": "blue_box",
+    "achieved": false,
+    "target_xy_cm": [
+     35.9,
+     -11.3
+    ],
+    "final_xy_cm": [
+     0.67,
+     -2.26
+    ],
+    "err_cm": 36.37,
+    "final_z_cm": 3.46,
+    "released": true
+   }
+  ],
+  "units": [
+   {
+    "unit": 0,
+    "obj": "blue_box",
+    "arm_pick": "L",
+    "arm_place": "R",
+    "handoff": true,
+    "ok": false,
+    "stage": "handoff_failed",
+    "target_xy_cm": [
+     35.9,
+     -11.3
+    ],
+    "kind": "ABS",
+    "retries": 0,
+    "pick_retries": 0,
+    "place_retries": 0,
+    "handoff_retries": 0,
+    "place_check": null,
+    "n_handoff_attempts": 1,
+    "handoff_held": [
+     false
+    ],
+    "relocate": [],
+    "basket_fit": null,
+    "pick_obs": [
+     {
+      "found": true,
+      "area": 6152,
+      "frame": 0,
+      "fallback_partial": true,
+      "world_m": [
+       -0.28435572846837315,
+       0.1361124483855764
+      ]
+     }
+    ]
+   }
+  ],
+  "final_positions_cm": {
+   "yellow_block": [
+    -24.9,
+    -12.8,
+    2.54
+   ],
+   "orange_block": [
+    30.2,
+    2.3,
+    2.72
+   ],
+   "blue_box": [
+    0.67,
+    -2.26,
+    3.46
+   ],
+   "white_basket": [
+    7.08,
+    1.04,
+    -0.0
+   ]
+  },
+  "sim_time_s": 20.61,
+  "wall_time_s": 5.51,
+  "worker_wall_s": 5.61
+ }
+]

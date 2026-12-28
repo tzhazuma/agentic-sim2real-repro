@@ -1,0 +1,1288 @@
+{
+  "levels": {
+    "L0_clean": {
+      "n": 40,
+      "occluder_height": null,
+      "occluder_cov_est": null,
+      "occluder_gap": null,
+      "clutter_count_mean": 0.0,
+      "clutter_count_max": 0,
+      "mu_scale": [
+        1.0,
+        1.0
+      ],
+      "mass_scale": [
+        1.0,
+        1.0
+      ],
+      "bias_mag": [
+        0.0,
+        0.0
+      ],
+      "noise": 0.0
+    },
+    "L1_cam_calib": {
+      "n": 40,
+      "occluder_height": null,
+      "occluder_cov_est": null,
+      "occluder_gap": null,
+      "clutter_count_mean": 0.0,
+      "clutter_count_max": 0,
+      "mu_scale": [
+        1.0,
+        1.0
+      ],
+      "mass_scale": [
+        1.0,
+        1.0
+      ],
+      "bias_mag": [
+        0.025559934330335113,
+        0.03464086171686655
+      ],
+      "noise": 8.0
+    },
+    "L2_occluder": {
+      "n": 40,
+      "occluder_height": [
+        0.24473621053874017,
+        0.33
+      ],
+      "occluder_cov_est": [
+        0.3109224243245627,
+        0.49695100056116975
+      ],
+      "occluder_gap": 0.045,
+      "clutter_count_mean": 0.0,
+      "clutter_count_max": 0,
+      "mu_scale": [
+        1.0,
+        1.0
+      ],
+      "mass_scale": [
+        1.0,
+        1.0
+      ],
+      "bias_mag": [
+        0.02,
+        0.02
+      ],
+      "noise": 8.0
+    },
+    "L3_clutter_friction": {
+      "n": 40,
+      "occluder_height": [
+        0.24860062667769667,
+        0.33
+      ],
+      "occluder_cov_est": [
+        0.30214715662491465,
+        0.4696633339442038
+      ],
+      "occluder_gap": 0.045,
+      "clutter_count_mean": 3.0,
+      "clutter_count_max": 3,
+      "mu_scale": [
+        0.5355325073257892,
+        1.4851338310486435
+      ],
+      "mass_scale": [
+        0.7000480143629637,
+        1.359401575881819
+      ],
+      "bias_mag": [
+        0.019999999999999997,
+        0.02
+      ],
+      "noise": 8.0
+    },
+    "L4_severe_physics": {
+      "n": 40,
+      "occluder_height": [
+        0.2658455216716553,
+        0.36
+      ],
+      "occluder_cov_est": [
+        0.4569302789267493,
+        0.6493418547772555
+      ],
+      "occluder_gap": 0.045,
+      "clutter_count_mean": 5.0,
+      "clutter_count_max": 5,
+      "mu_scale": [
+        0.48982831956410855,
+        1.5919218687195693
+      ],
+      "mass_scale": [
+        0.6004792477500012,
+        1.486915808432332
+      ],
+      "bias_mag": [
+        0.04,
+        0.04000000000000001
+      ],
+      "noise": 8.0
+    }
+  },
+  "summary": {
+    "L0_clean": {
+      "methods": {
+        "OpenLoop_IK": {
+          "n": 40,
+          "n_success": 40,
+          "success_rate": 1.0,
+          "success_ci": [
+            0.9123754607496077,
+            1.0
+          ],
+          "n_collided": 0,
+          "collision_rate": 0.0,
+          "collision_ci": [
+            0.0,
+            0.08762453925039232
+          ],
+          "occ_collision_rate": 0.0,
+          "clutter_collision_rate": 0.0,
+          "heavy_collision_rate": 0.0,
+          "coll_steps_mean": 0.0,
+          "coll_steps_median": 0.0,
+          "occ_steps_mean": 0.0,
+          "clutter_steps_mean": 0.0,
+          "coll_steps_max": 0.0,
+          "coll_events_mean": 0.0,
+          "impulse_max_mean": 0.0,
+          "force_max_mean": 0.0,
+          "force_max_p50": 0.0,
+          "force_max_p90": 0.0,
+          "impulse_max_p50": 0.0,
+          "impulse_max_p90": 0.0,
+          "severe_rate": 0.0,
+          "strong_force_rate": 0.0,
+          "pre_grasp_collision_rate": 0.0,
+          "carry_collision_rate": 0.0,
+          "n_retries_mean": 0.0,
+          "n_retries_total": 0,
+          "grasp_fail_trials": 0,
+          "scan_triggered_rate": 0.0,
+          "top_area_ratio_mean": null,
+          "sim_time_mean": 5.27325,
+          "wall_time_mean": 0.181075,
+          "fail_types": {
+            "success": 40
+          }
+        },
+        "WristServo_std": {
+          "n": 40,
+          "n_success": 40,
+          "success_rate": 1.0,
+          "success_ci": [
+            0.9123754607496077,
+            1.0
+          ],
+          "n_collided": 0,
+          "collision_rate": 0.0,
+          "collision_ci": [
+            0.0,
+            0.08762453925039232
+          ],
+          "occ_collision_rate": 0.0,
+          "clutter_collision_rate": 0.0,
+          "heavy_collision_rate": 0.0,
+          "coll_steps_mean": 0.0,
+          "coll_steps_median": 0.0,
+          "occ_steps_mean": 0.0,
+          "clutter_steps_mean": 0.0,
+          "coll_steps_max": 0.0,
+          "coll_events_mean": 0.0,
+          "impulse_max_mean": 0.0,
+          "force_max_mean": 0.0,
+          "force_max_p50": 0.0,
+          "force_max_p90": 0.0,
+          "impulse_max_p50": 0.0,
+          "impulse_max_p90": 0.0,
+          "severe_rate": 0.0,
+          "strong_force_rate": 0.0,
+          "pre_grasp_collision_rate": 0.0,
+          "carry_collision_rate": 0.0,
+          "n_retries_mean": 0.0,
+          "n_retries_total": 0,
+          "grasp_fail_trials": 0,
+          "scan_triggered_rate": 0.0,
+          "top_area_ratio_mean": null,
+          "sim_time_mean": 6.3248999999999995,
+          "wall_time_mean": 0.41357499999999997,
+          "fail_types": {
+            "success": 40
+          }
+        },
+        "WristServo_highClear": {
+          "n": 40,
+          "n_success": 40,
+          "success_rate": 1.0,
+          "success_ci": [
+            0.9123754607496077,
+            1.0
+          ],
+          "n_collided": 0,
+          "collision_rate": 0.0,
+          "collision_ci": [
+            0.0,
+            0.08762453925039232
+          ],
+          "occ_collision_rate": 0.0,
+          "clutter_collision_rate": 0.0,
+          "heavy_collision_rate": 0.0,
+          "coll_steps_mean": 0.0,
+          "coll_steps_median": 0.0,
+          "occ_steps_mean": 0.0,
+          "clutter_steps_mean": 0.0,
+          "coll_steps_max": 0.0,
+          "coll_events_mean": 0.0,
+          "impulse_max_mean": 0.0,
+          "force_max_mean": 0.0,
+          "force_max_p50": 0.0,
+          "force_max_p90": 0.0,
+          "impulse_max_p50": 0.0,
+          "impulse_max_p90": 0.0,
+          "severe_rate": 0.0,
+          "strong_force_rate": 0.0,
+          "pre_grasp_collision_rate": 0.0,
+          "carry_collision_rate": 0.0,
+          "n_retries_mean": 0.0,
+          "n_retries_total": 0,
+          "grasp_fail_trials": 0,
+          "scan_triggered_rate": 0.0,
+          "top_area_ratio_mean": 1.096175,
+          "sim_time_mean": 8.741249999999999,
+          "wall_time_mean": 0.397475,
+          "fail_types": {
+            "success": 40
+          }
+        }
+      },
+      "tests": {
+        "OpenLoop_IK_vs_WristServo_std|success": {
+          "a_only": 0,
+          "b_only": 0,
+          "n_discordant": 0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_std|collided": {
+          "a_only": 0,
+          "b_only": 0,
+          "n_discordant": 0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_std|coll_steps": {
+          "stat": 0.0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_std|force_max": {
+          "stat": 0.0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_std|impulse_max": {
+          "stat": 0.0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_std|sim_time": {
+          "stat": 0.0,
+          "p_value": 3.5092560476821164e-08
+        },
+        "WristServo_std_vs_WristServo_highClear|success": {
+          "a_only": 0,
+          "b_only": 0,
+          "n_discordant": 0,
+          "p_value": 1.0
+        },
+        "WristServo_std_vs_WristServo_highClear|collided": {
+          "a_only": 0,
+          "b_only": 0,
+          "n_discordant": 0,
+          "p_value": 1.0
+        },
+        "WristServo_std_vs_WristServo_highClear|coll_steps": {
+          "stat": 0.0,
+          "p_value": 1.0
+        },
+        "WristServo_std_vs_WristServo_highClear|force_max": {
+          "stat": 0.0,
+          "p_value": 1.0
+        },
+        "WristServo_std_vs_WristServo_highClear|impulse_max": {
+          "stat": 0.0,
+          "p_value": 1.0
+        },
+        "WristServo_std_vs_WristServo_highClear|sim_time": {
+          "stat": 0.0,
+          "p_value": 3.561822768321922e-08
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|success": {
+          "a_only": 0,
+          "b_only": 0,
+          "n_discordant": 0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|collided": {
+          "a_only": 0,
+          "b_only": 0,
+          "n_discordant": 0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|coll_steps": {
+          "stat": 0.0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|force_max": {
+          "stat": 0.0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|impulse_max": {
+          "stat": 0.0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|sim_time": {
+          "stat": 0.0,
+          "p_value": 3.521710022963309e-08
+        },
+        "friedman_success": {
+          "stat": NaN,
+          "p_value": NaN
+        },
+        "friedman_coll_steps": {
+          "stat": NaN,
+          "p_value": NaN
+        }
+      }
+    },
+    "L1_cam_calib": {
+      "methods": {
+        "OpenLoop_IK": {
+          "n": 40,
+          "n_success": 8,
+          "success_rate": 0.2,
+          "success_ci": [
+            0.10499864973166874,
+            0.34757607381856676
+          ],
+          "n_collided": 0,
+          "collision_rate": 0.0,
+          "collision_ci": [
+            0.0,
+            0.08762453925039232
+          ],
+          "occ_collision_rate": 0.0,
+          "clutter_collision_rate": 0.0,
+          "heavy_collision_rate": 0.0,
+          "coll_steps_mean": 0.0,
+          "coll_steps_median": 0.0,
+          "occ_steps_mean": 0.0,
+          "clutter_steps_mean": 0.0,
+          "coll_steps_max": 0.0,
+          "coll_events_mean": 0.0,
+          "impulse_max_mean": 0.0,
+          "force_max_mean": 0.0,
+          "force_max_p50": 0.0,
+          "force_max_p90": 0.0,
+          "impulse_max_p50": 0.0,
+          "impulse_max_p90": 0.0,
+          "severe_rate": 0.0,
+          "strong_force_rate": 0.0,
+          "pre_grasp_collision_rate": 0.0,
+          "carry_collision_rate": 0.0,
+          "n_retries_mean": 0.0,
+          "n_retries_total": 0,
+          "grasp_fail_trials": 0,
+          "scan_triggered_rate": 0.0,
+          "top_area_ratio_mean": null,
+          "sim_time_mean": 5.2755,
+          "wall_time_mean": 0.1894,
+          "fail_types": {
+            "drop_missed": 5,
+            "grasp_miss": 27,
+            "success": 8
+          }
+        },
+        "WristServo_std": {
+          "n": 40,
+          "n_success": 40,
+          "success_rate": 1.0,
+          "success_ci": [
+            0.9123754607496077,
+            1.0
+          ],
+          "n_collided": 0,
+          "collision_rate": 0.0,
+          "collision_ci": [
+            0.0,
+            0.08762453925039232
+          ],
+          "occ_collision_rate": 0.0,
+          "clutter_collision_rate": 0.0,
+          "heavy_collision_rate": 0.0,
+          "coll_steps_mean": 0.0,
+          "coll_steps_median": 0.0,
+          "occ_steps_mean": 0.0,
+          "clutter_steps_mean": 0.0,
+          "coll_steps_max": 0.0,
+          "coll_events_mean": 0.0,
+          "impulse_max_mean": 0.0,
+          "force_max_mean": 0.0,
+          "force_max_p50": 0.0,
+          "force_max_p90": 0.0,
+          "impulse_max_p50": 0.0,
+          "impulse_max_p90": 0.0,
+          "severe_rate": 0.0,
+          "strong_force_rate": 0.0,
+          "pre_grasp_collision_rate": 0.0,
+          "carry_collision_rate": 0.0,
+          "n_retries_mean": 0.0,
+          "n_retries_total": 0,
+          "grasp_fail_trials": 0,
+          "scan_triggered_rate": 0.0,
+          "top_area_ratio_mean": null,
+          "sim_time_mean": 6.50145,
+          "wall_time_mean": 0.4771500000000001,
+          "fail_types": {
+            "success": 40
+          }
+        },
+        "WristServo_highClear": {
+          "n": 40,
+          "n_success": 40,
+          "success_rate": 1.0,
+          "success_ci": [
+            0.9123754607496077,
+            1.0
+          ],
+          "n_collided": 0,
+          "collision_rate": 0.0,
+          "collision_ci": [
+            0.0,
+            0.08762453925039232
+          ],
+          "occ_collision_rate": 0.0,
+          "clutter_collision_rate": 0.0,
+          "heavy_collision_rate": 0.0,
+          "coll_steps_mean": 0.0,
+          "coll_steps_median": 0.0,
+          "occ_steps_mean": 0.0,
+          "clutter_steps_mean": 0.0,
+          "coll_steps_max": 0.0,
+          "coll_events_mean": 0.0,
+          "impulse_max_mean": 0.0,
+          "force_max_mean": 0.0,
+          "force_max_p50": 0.0,
+          "force_max_p90": 0.0,
+          "impulse_max_p50": 0.0,
+          "impulse_max_p90": 0.0,
+          "severe_rate": 0.0,
+          "strong_force_rate": 0.0,
+          "pre_grasp_collision_rate": 0.0,
+          "carry_collision_rate": 0.0,
+          "n_retries_mean": 0.0,
+          "n_retries_total": 0,
+          "grasp_fail_trials": 0,
+          "scan_triggered_rate": 0.0,
+          "top_area_ratio_mean": 1.0412499999999998,
+          "sim_time_mean": 9.064499999999999,
+          "wall_time_mean": 0.42355,
+          "fail_types": {
+            "success": 40
+          }
+        }
+      },
+      "tests": {
+        "OpenLoop_IK_vs_WristServo_std|success": {
+          "a_only": 0,
+          "b_only": 32,
+          "n_discordant": 32,
+          "p_value": 4.656612873077393e-10
+        },
+        "OpenLoop_IK_vs_WristServo_std|collided": {
+          "a_only": 0,
+          "b_only": 0,
+          "n_discordant": 0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_std|coll_steps": {
+          "stat": 0.0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_std|force_max": {
+          "stat": 0.0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_std|impulse_max": {
+          "stat": 0.0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_std|sim_time": {
+          "stat": 0.0,
+          "p_value": 3.5429704676183515e-08
+        },
+        "WristServo_std_vs_WristServo_highClear|success": {
+          "a_only": 0,
+          "b_only": 0,
+          "n_discordant": 0,
+          "p_value": 1.0
+        },
+        "WristServo_std_vs_WristServo_highClear|collided": {
+          "a_only": 0,
+          "b_only": 0,
+          "n_discordant": 0,
+          "p_value": 1.0
+        },
+        "WristServo_std_vs_WristServo_highClear|coll_steps": {
+          "stat": 0.0,
+          "p_value": 1.0
+        },
+        "WristServo_std_vs_WristServo_highClear|force_max": {
+          "stat": 0.0,
+          "p_value": 1.0
+        },
+        "WristServo_std_vs_WristServo_highClear|impulse_max": {
+          "stat": 0.0,
+          "p_value": 1.0
+        },
+        "WristServo_std_vs_WristServo_highClear|sim_time": {
+          "stat": 0.0,
+          "p_value": 3.564343021499709e-08
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|success": {
+          "a_only": 0,
+          "b_only": 32,
+          "n_discordant": 32,
+          "p_value": 4.656612873077393e-10
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|collided": {
+          "a_only": 0,
+          "b_only": 0,
+          "n_discordant": 0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|coll_steps": {
+          "stat": 0.0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|force_max": {
+          "stat": 0.0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|impulse_max": {
+          "stat": 0.0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|sim_time": {
+          "stat": 0.0,
+          "p_value": 3.506769878106212e-08
+        },
+        "friedman_success": {
+          "stat": 63.999999999999964,
+          "p_value": 1.2664165549094395e-14
+        },
+        "friedman_coll_steps": {
+          "stat": NaN,
+          "p_value": NaN
+        }
+      }
+    },
+    "L2_occluder": {
+      "methods": {
+        "OpenLoop_IK": {
+          "n": 40,
+          "n_success": 2,
+          "success_rate": 0.05,
+          "success_ci": [
+            0.013820377146101098,
+            0.165041708179252
+          ],
+          "n_collided": 40,
+          "collision_rate": 1.0,
+          "collision_ci": [
+            0.9123754607496077,
+            1.0
+          ],
+          "occ_collision_rate": 1.0,
+          "clutter_collision_rate": 0.0,
+          "heavy_collision_rate": 1.0,
+          "coll_steps_mean": 3166.475,
+          "coll_steps_median": 2366.0,
+          "occ_steps_mean": 3166.475,
+          "clutter_steps_mean": 0.0,
+          "coll_steps_max": 10667.0,
+          "coll_events_mean": 11.675,
+          "impulse_max_mean": 0.33245482291434153,
+          "force_max_mean": 166.22741145717077,
+          "force_max_p50": 139.0614329215989,
+          "force_max_p90": 308.6580287315762,
+          "impulse_max_p50": 0.27812286584319784,
+          "impulse_max_p90": 0.6173160574631524,
+          "severe_rate": 1.0,
+          "strong_force_rate": 0.975,
+          "pre_grasp_collision_rate": 1.0,
+          "carry_collision_rate": 0.05,
+          "n_retries_mean": 0.0,
+          "n_retries_total": 0,
+          "grasp_fail_trials": 0,
+          "scan_triggered_rate": 0.0,
+          "top_area_ratio_mean": null,
+          "sim_time_mean": 5.34375,
+          "wall_time_mean": 0.20990000000000003,
+          "fail_types": {
+            "collision_knocked_block": 15,
+            "success": 2,
+            "grasp_miss_blocked": 23
+          }
+        },
+        "WristServo_std": {
+          "n": 40,
+          "n_success": 39,
+          "success_rate": 0.975,
+          "success_ci": [
+            0.8711834051199223,
+            0.9955732825922052
+          ],
+          "n_collided": 40,
+          "collision_rate": 1.0,
+          "collision_ci": [
+            0.9123754607496077,
+            1.0
+          ],
+          "occ_collision_rate": 1.0,
+          "clutter_collision_rate": 0.0,
+          "heavy_collision_rate": 1.0,
+          "coll_steps_mean": 4767.825,
+          "coll_steps_median": 2482.0,
+          "occ_steps_mean": 4767.825,
+          "clutter_steps_mean": 0.0,
+          "coll_steps_max": 39613.0,
+          "coll_events_mean": 18.175,
+          "impulse_max_mean": 0.2979965833206236,
+          "force_max_mean": 148.99829166031182,
+          "force_max_p50": 125.84753345204919,
+          "force_max_p90": 264.16987100870693,
+          "impulse_max_p50": 0.2516950669040984,
+          "impulse_max_p90": 0.5283397420174138,
+          "severe_rate": 1.0,
+          "strong_force_rate": 1.0,
+          "pre_grasp_collision_rate": 1.0,
+          "carry_collision_rate": 0.975,
+          "n_retries_mean": 0.15,
+          "n_retries_total": 6,
+          "grasp_fail_trials": 1,
+          "scan_triggered_rate": 0.0,
+          "top_area_ratio_mean": null,
+          "sim_time_mean": 8.57165,
+          "wall_time_mean": 0.9614499999999999,
+          "fail_types": {
+            "success": 39,
+            "grasp_miss_blocked": 1
+          }
+        },
+        "WristServo_highClear": {
+          "n": 40,
+          "n_success": 40,
+          "success_rate": 1.0,
+          "success_ci": [
+            0.9123754607496077,
+            1.0
+          ],
+          "n_collided": 26,
+          "collision_rate": 0.65,
+          "collision_ci": [
+            0.4950559699353738,
+            0.7786566682895086
+          ],
+          "occ_collision_rate": 0.65,
+          "clutter_collision_rate": 0.0,
+          "heavy_collision_rate": 0.225,
+          "coll_steps_mean": 182.875,
+          "coll_steps_median": 45.0,
+          "occ_steps_mean": 182.875,
+          "clutter_steps_mean": 0.0,
+          "coll_steps_max": 1081.0,
+          "coll_events_mean": 1.825,
+          "impulse_max_mean": 0.04936410755636881,
+          "force_max_mean": 24.682053778184404,
+          "force_max_p50": 25.879079873827585,
+          "force_max_p90": 47.62241853916417,
+          "impulse_max_p50": 0.05175815974765517,
+          "impulse_max_p90": 0.09524483707832834,
+          "severe_rate": 0.05,
+          "strong_force_rate": 0.05,
+          "pre_grasp_collision_rate": 0.5,
+          "carry_collision_rate": 0.325,
+          "n_retries_mean": 0.05,
+          "n_retries_total": 2,
+          "grasp_fail_trials": 0,
+          "scan_triggered_rate": 0.75,
+          "top_area_ratio_mean": 0.6426999999999999,
+          "sim_time_mean": 9.26,
+          "wall_time_mean": 0.444975,
+          "fail_types": {
+            "success": 40
+          }
+        }
+      },
+      "tests": {
+        "OpenLoop_IK_vs_WristServo_std|success": {
+          "a_only": 0,
+          "b_only": 37,
+          "n_discordant": 37,
+          "p_value": 1.4551915228366852e-11
+        },
+        "OpenLoop_IK_vs_WristServo_std|collided": {
+          "a_only": 0,
+          "b_only": 0,
+          "n_discordant": 0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_std|coll_steps": {
+          "stat": 245.0,
+          "p_value": 0.02589861064188881
+        },
+        "OpenLoop_IK_vs_WristServo_std|force_max": {
+          "stat": 307.0,
+          "p_value": 0.17008811905543553
+        },
+        "OpenLoop_IK_vs_WristServo_std|impulse_max": {
+          "stat": 307.0,
+          "p_value": 0.17008811905543553
+        },
+        "OpenLoop_IK_vs_WristServo_std|sim_time": {
+          "stat": 0.0,
+          "p_value": 3.559304072927713e-08
+        },
+        "WristServo_std_vs_WristServo_highClear|success": {
+          "a_only": 0,
+          "b_only": 1,
+          "n_discordant": 1,
+          "p_value": 1.0
+        },
+        "WristServo_std_vs_WristServo_highClear|collided": {
+          "a_only": 14,
+          "b_only": 0,
+          "n_discordant": 14,
+          "p_value": 0.0001220703125
+        },
+        "WristServo_std_vs_WristServo_highClear|coll_steps": {
+          "stat": 0.0,
+          "p_value": 1.8189894035458565e-12
+        },
+        "WristServo_std_vs_WristServo_highClear|force_max": {
+          "stat": 0.0,
+          "p_value": 1.8189894035458565e-12
+        },
+        "WristServo_std_vs_WristServo_highClear|impulse_max": {
+          "stat": 0.0,
+          "p_value": 1.8189894035458565e-12
+        },
+        "WristServo_std_vs_WristServo_highClear|sim_time": {
+          "stat": 151.0,
+          "p_value": 0.0004988472539650027
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|success": {
+          "a_only": 0,
+          "b_only": 38,
+          "n_discordant": 38,
+          "p_value": 7.275957614183426e-12
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|collided": {
+          "a_only": 14,
+          "b_only": 0,
+          "n_discordant": 14,
+          "p_value": 0.0001220703125
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|coll_steps": {
+          "stat": 0.0,
+          "p_value": 1.8189894035458565e-12
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|force_max": {
+          "stat": 0.0,
+          "p_value": 1.8189894035458565e-12
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|impulse_max": {
+          "stat": 0.0,
+          "p_value": 1.8189894035458565e-12
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|sim_time": {
+          "stat": 0.0,
+          "p_value": 3.521710022963309e-08
+        },
+        "friedman_success": {
+          "stat": 74.05263157894743,
+          "p_value": 8.311422648817377e-17
+        },
+        "friedman_coll_steps": {
+          "stat": 63.200000000000045,
+          "p_value": 1.8892714941155968e-14
+        }
+      }
+    },
+    "L3_clutter_friction": {
+      "methods": {
+        "OpenLoop_IK": {
+          "n": 40,
+          "n_success": 0,
+          "success_rate": 0.0,
+          "success_ci": [
+            0.0,
+            0.08762453925039232
+          ],
+          "n_collided": 40,
+          "collision_rate": 1.0,
+          "collision_ci": [
+            0.9123754607496077,
+            1.0
+          ],
+          "occ_collision_rate": 1.0,
+          "clutter_collision_rate": 0.075,
+          "heavy_collision_rate": 1.0,
+          "coll_steps_mean": 3303.4,
+          "coll_steps_median": 2257.0,
+          "occ_steps_mean": 3251.825,
+          "clutter_steps_mean": 51.575,
+          "coll_steps_max": 7512.0,
+          "coll_events_mean": 11.25,
+          "impulse_max_mean": 0.3405715795989092,
+          "force_max_mean": 170.2857897994546,
+          "force_max_p50": 147.63043139690313,
+          "force_max_p90": 304.3669376671124,
+          "impulse_max_p50": 0.29526086279380626,
+          "impulse_max_p90": 0.6087338753342248,
+          "severe_rate": 1.0,
+          "strong_force_rate": 0.975,
+          "pre_grasp_collision_rate": 1.0,
+          "carry_collision_rate": 0.0,
+          "n_retries_mean": 0.0,
+          "n_retries_total": 0,
+          "grasp_fail_trials": 0,
+          "scan_triggered_rate": 0.0,
+          "top_area_ratio_mean": null,
+          "sim_time_mean": 5.3505,
+          "wall_time_mean": 0.228275,
+          "fail_types": {
+            "grasp_miss_blocked": 31,
+            "collision_knocked_block": 9
+          }
+        },
+        "WristServo_std": {
+          "n": 40,
+          "n_success": 40,
+          "success_rate": 1.0,
+          "success_ci": [
+            0.9123754607496077,
+            1.0
+          ],
+          "n_collided": 40,
+          "collision_rate": 1.0,
+          "collision_ci": [
+            0.9123754607496077,
+            1.0
+          ],
+          "occ_collision_rate": 1.0,
+          "clutter_collision_rate": 0.625,
+          "heavy_collision_rate": 1.0,
+          "coll_steps_mean": 5584.775,
+          "coll_steps_median": 2803.0,
+          "occ_steps_mean": 5231.8,
+          "clutter_steps_mean": 352.975,
+          "coll_steps_max": 23084.0,
+          "coll_events_mean": 20.35,
+          "impulse_max_mean": 0.3190079083390348,
+          "force_max_mean": 159.5039541695174,
+          "force_max_p50": 125.40664060700576,
+          "force_max_p90": 297.5248809801431,
+          "impulse_max_p50": 0.2508132812140115,
+          "impulse_max_p90": 0.5950497619602864,
+          "severe_rate": 1.0,
+          "strong_force_rate": 1.0,
+          "pre_grasp_collision_rate": 1.0,
+          "carry_collision_rate": 1.0,
+          "n_retries_mean": 0.125,
+          "n_retries_total": 5,
+          "grasp_fail_trials": 0,
+          "scan_triggered_rate": 0.0,
+          "top_area_ratio_mean": null,
+          "sim_time_mean": 8.795150000000001,
+          "wall_time_mean": 1.070725,
+          "fail_types": {
+            "success": 40
+          }
+        },
+        "WristServo_highClear": {
+          "n": 40,
+          "n_success": 40,
+          "success_rate": 1.0,
+          "success_ci": [
+            0.9123754607496077,
+            1.0
+          ],
+          "n_collided": 38,
+          "collision_rate": 0.95,
+          "collision_ci": [
+            0.834958291820748,
+            0.9861796228538989
+          ],
+          "occ_collision_rate": 0.725,
+          "clutter_collision_rate": 0.625,
+          "heavy_collision_rate": 0.525,
+          "coll_steps_mean": 516.775,
+          "coll_steps_median": 305.5,
+          "occ_steps_mean": 176.75,
+          "clutter_steps_mean": 340.025,
+          "coll_steps_max": 3066.0,
+          "coll_events_mean": 3.55,
+          "impulse_max_mean": 0.04470375675776014,
+          "force_max_mean": 22.351878378880066,
+          "force_max_p50": 22.77197110244208,
+          "force_max_p90": 47.966808957975466,
+          "impulse_max_p50": 0.045543942204884155,
+          "impulse_max_p90": 0.09593361791595094,
+          "severe_rate": 0.05,
+          "strong_force_rate": 0.05,
+          "pre_grasp_collision_rate": 0.825,
+          "carry_collision_rate": 0.3,
+          "n_retries_mean": 0.0,
+          "n_retries_total": 0,
+          "grasp_fail_trials": 0,
+          "scan_triggered_rate": 0.7,
+          "top_area_ratio_mean": 0.6657,
+          "sim_time_mean": 9.03675,
+          "wall_time_mean": 0.46972499999999995,
+          "fail_types": {
+            "success": 40
+          }
+        }
+      },
+      "tests": {
+        "OpenLoop_IK_vs_WristServo_std|success": {
+          "a_only": 0,
+          "b_only": 40,
+          "n_discordant": 40,
+          "p_value": 1.8189894035458565e-12
+        },
+        "OpenLoop_IK_vs_WristServo_std|collided": {
+          "a_only": 0,
+          "b_only": 0,
+          "n_discordant": 0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_std|coll_steps": {
+          "stat": 125.0,
+          "p_value": 0.0001277205532777568
+        },
+        "OpenLoop_IK_vs_WristServo_std|force_max": {
+          "stat": 302.0,
+          "p_value": 0.14990237551683094
+        },
+        "OpenLoop_IK_vs_WristServo_std|impulse_max": {
+          "stat": 302.0,
+          "p_value": 0.14990237551683094
+        },
+        "OpenLoop_IK_vs_WristServo_std|sim_time": {
+          "stat": 0.0,
+          "p_value": 3.554271352232285e-08
+        },
+        "WristServo_std_vs_WristServo_highClear|success": {
+          "a_only": 0,
+          "b_only": 0,
+          "n_discordant": 0,
+          "p_value": 1.0
+        },
+        "WristServo_std_vs_WristServo_highClear|collided": {
+          "a_only": 2,
+          "b_only": 0,
+          "n_discordant": 2,
+          "p_value": 0.5
+        },
+        "WristServo_std_vs_WristServo_highClear|coll_steps": {
+          "stat": 0.0,
+          "p_value": 1.8189894035458565e-12
+        },
+        "WristServo_std_vs_WristServo_highClear|force_max": {
+          "stat": 0.0,
+          "p_value": 1.8189894035458565e-12
+        },
+        "WristServo_std_vs_WristServo_highClear|impulse_max": {
+          "stat": 0.0,
+          "p_value": 1.8189894035458565e-12
+        },
+        "WristServo_std_vs_WristServo_highClear|sim_time": {
+          "stat": 245.0,
+          "p_value": 0.02656580512716756
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|success": {
+          "a_only": 0,
+          "b_only": 40,
+          "n_discordant": 40,
+          "p_value": 1.8189894035458565e-12
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|collided": {
+          "a_only": 2,
+          "b_only": 0,
+          "n_discordant": 2,
+          "p_value": 0.5
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|coll_steps": {
+          "stat": 0.0,
+          "p_value": 3.568126323893353e-08
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|force_max": {
+          "stat": 0.0,
+          "p_value": 1.8189894035458565e-12
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|impulse_max": {
+          "stat": 0.0,
+          "p_value": 1.8189894035458565e-12
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|sim_time": {
+          "stat": 0.0,
+          "p_value": 3.5429704676183515e-08
+        },
+        "friedman_success": {
+          "stat": 80.0,
+          "p_value": 4.248354255291595e-18
+        },
+        "friedman_coll_steps": {
+          "stat": 66.05000000000007,
+          "p_value": 4.543857836330651e-15
+        }
+      }
+    },
+    "L4_severe_physics": {
+      "methods": {
+        "OpenLoop_IK": {
+          "n": 40,
+          "n_success": 0,
+          "success_rate": 0.0,
+          "success_ci": [
+            0.0,
+            0.08762453925039232
+          ],
+          "n_collided": 40,
+          "collision_rate": 1.0,
+          "collision_ci": [
+            0.9123754607496077,
+            1.0
+          ],
+          "occ_collision_rate": 1.0,
+          "clutter_collision_rate": 0.2,
+          "heavy_collision_rate": 1.0,
+          "coll_steps_mean": 4740.1,
+          "coll_steps_median": 4167.0,
+          "occ_steps_mean": 4653.675,
+          "clutter_steps_mean": 86.425,
+          "coll_steps_max": 11235.0,
+          "coll_events_mean": 12.0,
+          "impulse_max_mean": 0.3360510285148316,
+          "force_max_mean": 168.0255142574158,
+          "force_max_p50": 167.71619909346526,
+          "force_max_p90": 260.26947400722645,
+          "impulse_max_p50": 0.33543239818693055,
+          "impulse_max_p90": 0.5205389480144529,
+          "severe_rate": 1.0,
+          "strong_force_rate": 1.0,
+          "pre_grasp_collision_rate": 1.0,
+          "carry_collision_rate": 0.0,
+          "n_retries_mean": 0.0,
+          "n_retries_total": 0,
+          "grasp_fail_trials": 0,
+          "scan_triggered_rate": 0.0,
+          "top_area_ratio_mean": null,
+          "sim_time_mean": 5.4285000000000005,
+          "wall_time_mean": 0.24579999999999996,
+          "fail_types": {
+            "grasp_miss_blocked": 38,
+            "collision_knocked_block": 2
+          }
+        },
+        "WristServo_std": {
+          "n": 40,
+          "n_success": 38,
+          "success_rate": 0.95,
+          "success_ci": [
+            0.834958291820748,
+            0.9861796228538989
+          ],
+          "n_collided": 40,
+          "collision_rate": 1.0,
+          "collision_ci": [
+            0.9123754607496077,
+            1.0
+          ],
+          "occ_collision_rate": 1.0,
+          "clutter_collision_rate": 0.75,
+          "heavy_collision_rate": 1.0,
+          "coll_steps_mean": 8723.05,
+          "coll_steps_median": 3817.5,
+          "occ_steps_mean": 8216.575,
+          "clutter_steps_mean": 506.475,
+          "coll_steps_max": 52997.0,
+          "coll_events_mean": 24.35,
+          "impulse_max_mean": 0.32913723582079213,
+          "force_max_mean": 164.56861791039606,
+          "force_max_p50": 160.92767129373973,
+          "force_max_p90": 253.2441656063607,
+          "impulse_max_p50": 0.3218553425874795,
+          "impulse_max_p90": 0.5064883312127214,
+          "severe_rate": 1.0,
+          "strong_force_rate": 1.0,
+          "pre_grasp_collision_rate": 1.0,
+          "carry_collision_rate": 0.95,
+          "n_retries_mean": 0.325,
+          "n_retries_total": 13,
+          "grasp_fail_trials": 2,
+          "scan_triggered_rate": 0.0,
+          "top_area_ratio_mean": null,
+          "sim_time_mean": 9.60275,
+          "wall_time_mean": 1.2363250000000001,
+          "fail_types": {
+            "success": 38,
+            "grasp_miss_blocked": 2
+          }
+        },
+        "WristServo_highClear": {
+          "n": 40,
+          "n_success": 39,
+          "success_rate": 0.975,
+          "success_ci": [
+            0.8711834051199223,
+            0.9955732825922052
+          ],
+          "n_collided": 37,
+          "collision_rate": 0.925,
+          "collision_ci": [
+            0.8013546984090248,
+            0.9741644432281419
+          ],
+          "occ_collision_rate": 0.7,
+          "clutter_collision_rate": 0.8,
+          "heavy_collision_rate": 0.825,
+          "coll_steps_mean": 1061.15,
+          "coll_steps_median": 918.5,
+          "occ_steps_mean": 503.15,
+          "clutter_steps_mean": 558.0,
+          "coll_steps_max": 2606.0,
+          "coll_events_mean": 4.55,
+          "impulse_max_mean": 0.08095380331075337,
+          "force_max_mean": 40.476901655376686,
+          "force_max_p50": 39.35487933892552,
+          "force_max_p90": 80.92392059498644,
+          "impulse_max_p50": 0.07870975867785104,
+          "impulse_max_p90": 0.1618478411899729,
+          "severe_rate": 0.325,
+          "strong_force_rate": 0.25,
+          "pre_grasp_collision_rate": 0.9,
+          "carry_collision_rate": 0.35,
+          "n_retries_mean": 0.025,
+          "n_retries_total": 1,
+          "grasp_fail_trials": 0,
+          "scan_triggered_rate": 1.0,
+          "top_area_ratio_mean": 0.38689999999999997,
+          "sim_time_mean": 9.373000000000001,
+          "wall_time_mean": 0.543525,
+          "fail_types": {
+            "success": 39,
+            "collision_knocked_block": 1
+          }
+        }
+      },
+      "tests": {
+        "OpenLoop_IK_vs_WristServo_std|success": {
+          "a_only": 0,
+          "b_only": 38,
+          "n_discordant": 38,
+          "p_value": 7.275957614183426e-12
+        },
+        "OpenLoop_IK_vs_WristServo_std|collided": {
+          "a_only": 0,
+          "b_only": 0,
+          "n_discordant": 0,
+          "p_value": 1.0
+        },
+        "OpenLoop_IK_vs_WristServo_std|coll_steps": {
+          "stat": 205.0,
+          "p_value": 0.005860303065534225
+        },
+        "OpenLoop_IK_vs_WristServo_std|force_max": {
+          "stat": 350.0,
+          "p_value": 0.42797189528209856
+        },
+        "OpenLoop_IK_vs_WristServo_std|impulse_max": {
+          "stat": 350.0,
+          "p_value": 0.42797189528209856
+        },
+        "OpenLoop_IK_vs_WristServo_std|sim_time": {
+          "stat": 0.0,
+          "p_value": 3.568126323893353e-08
+        },
+        "WristServo_std_vs_WristServo_highClear|success": {
+          "a_only": 1,
+          "b_only": 2,
+          "n_discordant": 3,
+          "p_value": 1.0
+        },
+        "WristServo_std_vs_WristServo_highClear|collided": {
+          "a_only": 3,
+          "b_only": 0,
+          "n_discordant": 3,
+          "p_value": 0.25
+        },
+        "WristServo_std_vs_WristServo_highClear|coll_steps": {
+          "stat": 1.0,
+          "p_value": 3.850982975394219e-08
+        },
+        "WristServo_std_vs_WristServo_highClear|force_max": {
+          "stat": 5.0,
+          "p_value": 1.8189894035458565e-11
+        },
+        "WristServo_std_vs_WristServo_highClear|impulse_max": {
+          "stat": 5.0,
+          "p_value": 1.8189894035458565e-11
+        },
+        "WristServo_std_vs_WristServo_highClear|sim_time": {
+          "stat": 313.0,
+          "p_value": 0.19228974926318332
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|success": {
+          "a_only": 0,
+          "b_only": 39,
+          "n_discordant": 39,
+          "p_value": 3.637978807091713e-12
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|collided": {
+          "a_only": 3,
+          "b_only": 0,
+          "n_discordant": 3,
+          "p_value": 0.25
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|coll_steps": {
+          "stat": 19.0,
+          "p_value": 5.584297468885779e-10
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|force_max": {
+          "stat": 3.0,
+          "p_value": 9.094947017729282e-12
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|impulse_max": {
+          "stat": 3.0,
+          "p_value": 9.094947017729282e-12
+        },
+        "OpenLoop_IK_vs_WristServo_highClear|sim_time": {
+          "stat": 0.0,
+          "p_value": 3.559304072927713e-08
+        },
+        "friedman_success": {
+          "stat": 74.15000000000009,
+          "p_value": 7.916479353314998e-17
+        },
+        "friedman_coll_steps": {
+          "stat": 55.85000000000002,
+          "p_value": 7.452922288145763e-13
+        }
+      }
+    }
+  }
+}

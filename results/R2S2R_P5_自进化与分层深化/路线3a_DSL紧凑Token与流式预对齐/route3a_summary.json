@@ -1,0 +1,1707 @@
+{
+  "vocab_size": 38,
+  "n_test_acc": 200,
+  "n_timing": 80,
+  "compact": {
+    "token_mean": 12.305,
+    "token_median": 12.0,
+    "token_p95": 19.0,
+    "token_max": 23,
+    "syntax_ok": 0.985,
+    "semantic_ok": 0.98,
+    "exact_ok": 0.95,
+    "t_full_mean_s": 0.6006,
+    "t_full_median_s": 0.428,
+    "ttft_mean_s": 0.0951
+  },
+  "bpe": {
+    "token_mean": 30.34,
+    "token_median": 30.0,
+    "token_p95": 51.0,
+    "token_max": 60,
+    "syntax_ok": 1.0,
+    "semantic_ok": 1.0,
+    "exact_ok": 1.0,
+    "t_full_mean_s": 1.3852,
+    "t_full_median_s": 1.0098,
+    "ttft_mean_s": 0.077
+  },
+  "token_ratio": 2.47,
+  "t_full_speedup": 2.31,
+  "ttft_speedup": 0.81,
+  "stream_sim": {
+    "n_tasks": 40,
+    "cells": {
+      "bpe_non_stream": {
+        "n": 40,
+        "n_ok": 39,
+        "success_rate": 0.975,
+        "onset_mean_s": 0.9688,
+        "t_total_mean_s": 5.3228,
+        "per_task": [
+          {
+            "success": true,
+            "t_total_s": 5.6205,
+            "first_motion_t_s": 1.3205,
+            "prealign_done_s": 1.6105,
+            "grasp_done_s": 2.8205,
+            "t_full_s": 1.3205,
+            "tau_onset_s": 0.9048,
+            "idx": 0
+          },
+          {
+            "success": true,
+            "t_total_s": 5.1993,
+            "first_motion_t_s": 0.9593,
+            "prealign_done_s": 1.2493,
+            "grasp_done_s": 2.4593,
+            "t_full_s": 0.9593,
+            "tau_onset_s": 0.5438,
+            "idx": 1
+          },
+          {
+            "success": true,
+            "t_total_s": 5.3545,
+            "first_motion_t_s": 0.9645,
+            "prealign_done_s": 1.2545,
+            "grasp_done_s": 2.4645,
+            "t_full_s": 0.9645,
+            "tau_onset_s": 0.5445,
+            "idx": 2
+          },
+          {
+            "success": true,
+            "t_total_s": 5.2285,
+            "first_motion_t_s": 0.9585,
+            "prealign_done_s": 1.2485,
+            "grasp_done_s": 2.4585,
+            "t_full_s": 0.9585,
+            "tau_onset_s": 0.543,
+            "idx": 3
+          },
+          {
+            "success": true,
+            "t_total_s": 5.2577,
+            "first_motion_t_s": 0.9577,
+            "prealign_done_s": 1.2477,
+            "grasp_done_s": 2.4577,
+            "t_full_s": 0.9577,
+            "tau_onset_s": 0.5427,
+            "idx": 4
+          },
+          {
+            "success": true,
+            "t_total_s": 5.3228,
+            "first_motion_t_s": 0.9628,
+            "prealign_done_s": 1.2528,
+            "grasp_done_s": 2.4628,
+            "t_full_s": 0.9628,
+            "tau_onset_s": 0.543,
+            "idx": 5
+          },
+          {
+            "success": true,
+            "t_total_s": 5.2285,
+            "first_motion_t_s": 0.9585,
+            "prealign_done_s": 1.2485,
+            "grasp_done_s": 2.4585,
+            "t_full_s": 0.9585,
+            "tau_onset_s": 0.5441,
+            "idx": 6
+          },
+          {
+            "success": true,
+            "t_total_s": 5.4118,
+            "first_motion_t_s": 0.9618,
+            "prealign_done_s": 1.2518,
+            "grasp_done_s": 2.4918,
+            "t_full_s": 0.9618,
+            "tau_onset_s": 0.5468,
+            "idx": 7
+          },
+          {
+            "success": true,
+            "t_total_s": 5.3523,
+            "first_motion_t_s": 0.9623,
+            "prealign_done_s": 1.2523,
+            "grasp_done_s": 2.4923,
+            "t_full_s": 0.9623,
+            "tau_onset_s": 0.5435,
+            "idx": 8
+          },
+          {
+            "success": true,
+            "t_total_s": 5.2889,
+            "first_motion_t_s": 0.9589,
+            "prealign_done_s": 1.249,
+            "grasp_done_s": 2.4589,
+            "t_full_s": 0.9589,
+            "tau_onset_s": 0.5431,
+            "idx": 9
+          },
+          {
+            "success": true,
+            "t_total_s": 5.3497,
+            "first_motion_t_s": 0.9597,
+            "prealign_done_s": 1.2497,
+            "grasp_done_s": 2.4897,
+            "t_full_s": 0.9597,
+            "tau_onset_s": 0.5442,
+            "idx": 10
+          },
+          {
+            "success": true,
+            "t_total_s": 5.3822,
+            "first_motion_t_s": 0.9622,
+            "prealign_done_s": 1.2522,
+            "grasp_done_s": 2.4922,
+            "t_full_s": 0.9622,
+            "tau_onset_s": 0.5466,
+            "idx": 11
+          },
+          {
+            "success": true,
+            "t_total_s": 5.3488,
+            "first_motion_t_s": 0.9588,
+            "prealign_done_s": 1.2488,
+            "grasp_done_s": 2.4888,
+            "t_full_s": 0.9588,
+            "tau_onset_s": 0.5433,
+            "idx": 12
+          },
+          {
+            "success": true,
+            "t_total_s": 5.1995,
+            "first_motion_t_s": 0.9595,
+            "prealign_done_s": 1.2495,
+            "grasp_done_s": 2.4595,
+            "t_full_s": 0.9595,
+            "tau_onset_s": 0.5434,
+            "idx": 13
+          },
+          {
+            "success": true,
+            "t_total_s": 5.3181,
+            "first_motion_t_s": 0.9581,
+            "prealign_done_s": 1.2481,
+            "grasp_done_s": 2.4581,
+            "t_full_s": 0.9581,
+            "tau_onset_s": 0.5431,
+            "idx": 14
+          },
+          {
+            "success": true,
+            "t_total_s": 5.4982,
+            "first_motion_t_s": 0.9582,
+            "prealign_done_s": 1.2482,
+            "grasp_done_s": 2.4882,
+            "t_full_s": 0.9582,
+            "tau_onset_s": 0.5431,
+            "idx": 15
+          },
+          {
+            "success": true,
+            "t_total_s": 5.3478,
+            "first_motion_t_s": 0.9578,
+            "prealign_done_s": 1.2478,
+            "grasp_done_s": 2.4878,
+            "t_full_s": 0.9578,
+            "tau_onset_s": 0.5429,
+            "idx": 16
+          },
+          {
+            "success": false,
+            "t_total_s": 5.1392,
+            "first_motion_t_s": 0.9592,
+            "prealign_done_s": 1.2492,
+            "grasp_done_s": 2.4592,
+            "t_full_s": 0.9592,
+            "tau_onset_s": 0.5428,
+            "idx": 17
+          },
+          {
+            "success": true,
+            "t_total_s": 5.3497,
+            "first_motion_t_s": 0.9597,
+            "prealign_done_s": 1.2497,
+            "grasp_done_s": 2.4897,
+            "t_full_s": 0.9597,
+            "tau_onset_s": 0.5447,
+            "idx": 18
+          },
+          {
+            "success": true,
+            "t_total_s": 5.3491,
+            "first_motion_t_s": 0.9591,
+            "prealign_done_s": 1.2491,
+            "grasp_done_s": 2.4591,
+            "t_full_s": 0.9591,
+            "tau_onset_s": 0.5432,
+            "idx": 19
+          },
+          {
+            "success": true,
+            "t_total_s": 5.3188,
+            "first_motion_t_s": 0.9588,
+            "prealign_done_s": 1.2488,
+            "grasp_done_s": 2.4588,
+            "t_full_s": 0.9588,
+            "tau_onset_s": 0.5436,
+            "idx": 20
+          },
+          {
+            "success": true,
+            "t_total_s": 5.2906,
+            "first_motion_t_s": 0.9606,
+            "prealign_done_s": 1.2506,
+            "grasp_done_s": 2.4606,
+            "t_full_s": 0.9606,
+            "tau_onset_s": 0.5436,
+            "idx": 21
+          },
+          {
+            "success": true,
+            "t_total_s": 5.2283,
+            "first_motion_t_s": 0.9583,
+            "prealign_done_s": 1.2483,
+            "grasp_done_s": 2.4583,
+            "t_full_s": 0.9583,
+            "tau_onset_s": 0.5432,
+            "idx": 22
+          },
+          {
+            "success": true,
+            "t_total_s": 5.2887,
+            "first_motion_t_s": 0.9587,
+            "prealign_done_s": 1.2487,
+            "grasp_done_s": 2.4587,
+            "t_full_s": 0.9587,
+            "tau_onset_s": 0.5433,
+            "idx": 23
+          },
+          {
+            "success": true,
+            "t_total_s": 5.2282,
+            "first_motion_t_s": 0.9582,
+            "prealign_done_s": 1.2482,
+            "grasp_done_s": 2.4582,
+            "t_full_s": 0.9582,
+            "tau_onset_s": 0.5432,
+            "idx": 24
+          },
+          {
+            "success": true,
+            "t_total_s": 5.4126,
+            "first_motion_t_s": 0.9626,
+            "prealign_done_s": 1.2526,
+            "grasp_done_s": 2.4926,
+            "t_full_s": 0.9626,
+            "tau_onset_s": 0.5459,
+            "idx": 25
+          },
+          {
+            "success": true,
+            "t_total_s": 5.4089,
+            "first_motion_t_s": 0.9589,
+            "prealign_done_s": 1.2489,
+            "grasp_done_s": 2.4889,
+            "t_full_s": 0.9589,
+            "tau_onset_s": 0.5433,
+            "idx": 26
+          },
+          {
+            "success": true,
+            "t_total_s": 5.439,
+            "first_motion_t_s": 0.959,
+            "prealign_done_s": 1.249,
+            "grasp_done_s": 2.489,
+            "t_full_s": 0.959,
+            "tau_onset_s": 0.5436,
+            "idx": 27
+          },
+          {
+            "success": true,
+            "t_total_s": 5.2317,
+            "first_motion_t_s": 0.9617,
+            "prealign_done_s": 1.2517,
+            "grasp_done_s": 2.4617,
+            "t_full_s": 0.9617,
+            "tau_onset_s": 0.5441,
+            "idx": 28
+          },
+          {
+            "success": true,
+            "t_total_s": 5.2902,
+            "first_motion_t_s": 0.9602,
+            "prealign_done_s": 1.2502,
+            "grasp_done_s": 2.4602,
+            "t_full_s": 0.9602,
+            "tau_onset_s": 0.5431,
+            "idx": 29
+          },
+          {
+            "success": true,
+            "t_total_s": 5.2286,
+            "first_motion_t_s": 0.9586,
+            "prealign_done_s": 1.2486,
+            "grasp_done_s": 2.4586,
+            "t_full_s": 0.9586,
+            "tau_onset_s": 0.5433,
+            "idx": 30
+          },
+          {
+            "success": true,
+            "t_total_s": 5.3182,
+            "first_motion_t_s": 0.9582,
+            "prealign_done_s": 1.2482,
+            "grasp_done_s": 2.4582,
+            "t_full_s": 0.9582,
+            "tau_onset_s": 0.5432,
+            "idx": 31
+          },
+          {
+            "success": true,
+            "t_total_s": 5.4108,
+            "first_motion_t_s": 0.9608,
+            "prealign_done_s": 1.2508,
+            "grasp_done_s": 2.4908,
+            "t_full_s": 0.9608,
+            "tau_onset_s": 0.5452,
+            "idx": 32
+          },
+          {
+            "success": true,
+            "t_total_s": 5.4404,
+            "first_motion_t_s": 0.9604,
+            "prealign_done_s": 1.2504,
+            "grasp_done_s": 2.4904,
+            "t_full_s": 0.9604,
+            "tau_onset_s": 0.5443,
+            "idx": 33
+          },
+          {
+            "success": true,
+            "t_total_s": 5.3802,
+            "first_motion_t_s": 0.9602,
+            "prealign_done_s": 1.2502,
+            "grasp_done_s": 2.4902,
+            "t_full_s": 0.9602,
+            "tau_onset_s": 0.5448,
+            "idx": 34
+          },
+          {
+            "success": true,
+            "t_total_s": 5.1985,
+            "first_motion_t_s": 0.9585,
+            "prealign_done_s": 1.2485,
+            "grasp_done_s": 2.4585,
+            "t_full_s": 0.9585,
+            "tau_onset_s": 0.5434,
+            "idx": 35
+          },
+          {
+            "success": true,
+            "t_total_s": 5.289,
+            "first_motion_t_s": 0.959,
+            "prealign_done_s": 1.249,
+            "grasp_done_s": 2.459,
+            "t_full_s": 0.959,
+            "tau_onset_s": 0.5437,
+            "idx": 36
+          },
+          {
+            "success": true,
+            "t_total_s": 5.3218,
+            "first_motion_t_s": 0.9618,
+            "prealign_done_s": 1.2518,
+            "grasp_done_s": 2.4918,
+            "t_full_s": 0.9618,
+            "tau_onset_s": 0.5445,
+            "idx": 37
+          },
+          {
+            "success": true,
+            "t_total_s": 5.259,
+            "first_motion_t_s": 0.959,
+            "prealign_done_s": 1.249,
+            "grasp_done_s": 2.489,
+            "t_full_s": 0.959,
+            "tau_onset_s": 0.5434,
+            "idx": 38
+          },
+          {
+            "success": true,
+            "t_total_s": 5.3806,
+            "first_motion_t_s": 0.9606,
+            "prealign_done_s": 1.2506,
+            "grasp_done_s": 2.4906,
+            "t_full_s": 0.9606,
+            "tau_onset_s": 0.5431,
+            "idx": 39
+          }
+        ]
+      },
+      "bpe_stream": {
+        "n": 40,
+        "n_ok": 39,
+        "success_rate": 0.975,
+        "onset_mean_s": 0.5528,
+        "t_total_mean_s": 5.0328,
+        "per_task": [
+          {
+            "success": true,
+            "t_total_s": 5.3305,
+            "first_motion_t_s": 0.9048,
+            "prealign_done_s": 1.3205,
+            "grasp_done_s": 2.5305,
+            "t_full_s": 1.3205,
+            "tau_onset_s": 0.9048,
+            "idx": 0
+          },
+          {
+            "success": true,
+            "t_total_s": 4.9093,
+            "first_motion_t_s": 0.5438,
+            "prealign_done_s": 0.9593,
+            "grasp_done_s": 2.1693,
+            "t_full_s": 0.9593,
+            "tau_onset_s": 0.5438,
+            "idx": 1
+          },
+          {
+            "success": true,
+            "t_total_s": 5.0645,
+            "first_motion_t_s": 0.5445,
+            "prealign_done_s": 0.9645,
+            "grasp_done_s": 2.1745,
+            "t_full_s": 0.9645,
+            "tau_onset_s": 0.5445,
+            "idx": 2
+          },
+          {
+            "success": true,
+            "t_total_s": 4.9385,
+            "first_motion_t_s": 0.543,
+            "prealign_done_s": 0.9585,
+            "grasp_done_s": 2.1685,
+            "t_full_s": 0.9585,
+            "tau_onset_s": 0.543,
+            "idx": 3
+          },
+          {
+            "success": true,
+            "t_total_s": 4.9677,
+            "first_motion_t_s": 0.5427,
+            "prealign_done_s": 0.9577,
+            "grasp_done_s": 2.1677,
+            "t_full_s": 0.9577,
+            "tau_onset_s": 0.5427,
+            "idx": 4
+          },
+          {
+            "success": true,
+            "t_total_s": 5.0328,
+            "first_motion_t_s": 0.543,
+            "prealign_done_s": 0.9628,
+            "grasp_done_s": 2.1728,
+            "t_full_s": 0.9628,
+            "tau_onset_s": 0.543,
+            "idx": 5
+          },
+          {
+            "success": true,
+            "t_total_s": 4.9385,
+            "first_motion_t_s": 0.5441,
+            "prealign_done_s": 0.9585,
+            "grasp_done_s": 2.1685,
+            "t_full_s": 0.9585,
+            "tau_onset_s": 0.5441,
+            "idx": 6
+          },
+          {
+            "success": true,
+            "t_total_s": 5.1218,
+            "first_motion_t_s": 0.5468,
+            "prealign_done_s": 0.9618,
+            "grasp_done_s": 2.2018,
+            "t_full_s": 0.9618,
+            "tau_onset_s": 0.5468,
+            "idx": 7
+          },
+          {
+            "success": true,
+            "t_total_s": 5.0623,
+            "first_motion_t_s": 0.5435,
+            "prealign_done_s": 0.9623,
+            "grasp_done_s": 2.2023,
+            "t_full_s": 0.9623,
+            "tau_onset_s": 0.5435,
+            "idx": 8
+          },
+          {
+            "success": true,
+            "t_total_s": 4.9989,
+            "first_motion_t_s": 0.5431,
+            "prealign_done_s": 0.9589,
+            "grasp_done_s": 2.1689,
+            "t_full_s": 0.9589,
+            "tau_onset_s": 0.5431,
+            "idx": 9
+          },
+          {
+            "success": true,
+            "t_total_s": 5.0597,
+            "first_motion_t_s": 0.5442,
+            "prealign_done_s": 0.9597,
+            "grasp_done_s": 2.1997,
+            "t_full_s": 0.9597,
+            "tau_onset_s": 0.5442,
+            "idx": 10
+          },
+          {
+            "success": true,
+            "t_total_s": 5.0922,
+            "first_motion_t_s": 0.5466,
+            "prealign_done_s": 0.9622,
+            "grasp_done_s": 2.2022,
+            "t_full_s": 0.9622,
+            "tau_onset_s": 0.5466,
+            "idx": 11
+          },
+          {
+            "success": true,
+            "t_total_s": 5.0588,
+            "first_motion_t_s": 0.5433,
+            "prealign_done_s": 0.9588,
+            "grasp_done_s": 2.1988,
+            "t_full_s": 0.9588,
+            "tau_onset_s": 0.5433,
+            "idx": 12
+          },
+          {
+            "success": true,
+            "t_total_s": 4.9095,
+            "first_motion_t_s": 0.5434,
+            "prealign_done_s": 0.9595,
+            "grasp_done_s": 2.1695,
+            "t_full_s": 0.9595,
+            "tau_onset_s": 0.5434,
+            "idx": 13
+          },
+          {
+            "success": true,
+            "t_total_s": 5.0281,
+            "first_motion_t_s": 0.5431,
+            "prealign_done_s": 0.9581,
+            "grasp_done_s": 2.1681,
+            "t_full_s": 0.9581,
+            "tau_onset_s": 0.5431,
+            "idx": 14
+          },
+          {
+            "success": true,
+            "t_total_s": 5.2082,
+            "first_motion_t_s": 0.5431,
+            "prealign_done_s": 0.9582,
+            "grasp_done_s": 2.1982,
+            "t_full_s": 0.9582,
+            "tau_onset_s": 0.5431,
+            "idx": 15
+          },
+          {
+            "success": true,
+            "t_total_s": 5.0578,
+            "first_motion_t_s": 0.5429,
+            "prealign_done_s": 0.9578,
+            "grasp_done_s": 2.1978,
+            "t_full_s": 0.9578,
+            "tau_onset_s": 0.5429,
+            "idx": 16
+          },
+          {
+            "success": false,
+            "t_total_s": 4.8492,
+            "first_motion_t_s": 0.5428,
+            "prealign_done_s": 0.9592,
+            "grasp_done_s": 2.1692,
+            "t_full_s": 0.9592,
+            "tau_onset_s": 0.5428,
+            "idx": 17
+          },
+          {
+            "success": true,
+            "t_total_s": 5.0597,
+            "first_motion_t_s": 0.5447,
+            "prealign_done_s": 0.9597,
+            "grasp_done_s": 2.1997,
+            "t_full_s": 0.9597,
+            "tau_onset_s": 0.5447,
+            "idx": 18
+          },
+          {
+            "success": true,
+            "t_total_s": 5.0591,
+            "first_motion_t_s": 0.5432,
+            "prealign_done_s": 0.9591,
+            "grasp_done_s": 2.1691,
+            "t_full_s": 0.9591,
+            "tau_onset_s": 0.5432,
+            "idx": 19
+          },
+          {
+            "success": true,
+            "t_total_s": 5.0288,
+            "first_motion_t_s": 0.5436,
+            "prealign_done_s": 0.9588,
+            "grasp_done_s": 2.1688,
+            "t_full_s": 0.9588,
+            "tau_onset_s": 0.5436,
+            "idx": 20
+          },
+          {
+            "success": true,
+            "t_total_s": 5.0006,
+            "first_motion_t_s": 0.5436,
+            "prealign_done_s": 0.9606,
+            "grasp_done_s": 2.1706,
+            "t_full_s": 0.9606,
+            "tau_onset_s": 0.5436,
+            "idx": 21
+          },
+          {
+            "success": true,
+            "t_total_s": 4.9383,
+            "first_motion_t_s": 0.5432,
+            "prealign_done_s": 0.9583,
+            "grasp_done_s": 2.1683,
+            "t_full_s": 0.9583,
+            "tau_onset_s": 0.5432,
+            "idx": 22
+          },
+          {
+            "success": true,
+            "t_total_s": 4.9987,
+            "first_motion_t_s": 0.5433,
+            "prealign_done_s": 0.9587,
+            "grasp_done_s": 2.1687,
+            "t_full_s": 0.9587,
+            "tau_onset_s": 0.5433,
+            "idx": 23
+          },
+          {
+            "success": true,
+            "t_total_s": 4.9382,
+            "first_motion_t_s": 0.5432,
+            "prealign_done_s": 0.9582,
+            "grasp_done_s": 2.1682,
+            "t_full_s": 0.9582,
+            "tau_onset_s": 0.5432,
+            "idx": 24
+          },
+          {
+            "success": true,
+            "t_total_s": 5.1226,
+            "first_motion_t_s": 0.5459,
+            "prealign_done_s": 0.9626,
+            "grasp_done_s": 2.2026,
+            "t_full_s": 0.9626,
+            "tau_onset_s": 0.5459,
+            "idx": 25
+          },
+          {
+            "success": true,
+            "t_total_s": 5.1189,
+            "first_motion_t_s": 0.5433,
+            "prealign_done_s": 0.9589,
+            "grasp_done_s": 2.1989,
+            "t_full_s": 0.9589,
+            "tau_onset_s": 0.5433,
+            "idx": 26
+          },
+          {
+            "success": true,
+            "t_total_s": 5.149,
+            "first_motion_t_s": 0.5436,
+            "prealign_done_s": 0.959,
+            "grasp_done_s": 2.199,
+            "t_full_s": 0.959,
+            "tau_onset_s": 0.5436,
+            "idx": 27
+          },
+          {
+            "success": true,
+            "t_total_s": 4.9417,
+            "first_motion_t_s": 0.5441,
+            "prealign_done_s": 0.9617,
+            "grasp_done_s": 2.1717,
+            "t_full_s": 0.9617,
+            "tau_onset_s": 0.5441,
+            "idx": 28
+          },
+          {
+            "success": true,
+            "t_total_s": 5.0002,
+            "first_motion_t_s": 0.5431,
+            "prealign_done_s": 0.9602,
+            "grasp_done_s": 2.1702,
+            "t_full_s": 0.9602,
+            "tau_onset_s": 0.5431,
+            "idx": 29
+          },
+          {
+            "success": true,
+            "t_total_s": 4.9386,
+            "first_motion_t_s": 0.5433,
+            "prealign_done_s": 0.9586,
+            "grasp_done_s": 2.1686,
+            "t_full_s": 0.9586,
+            "tau_onset_s": 0.5433,
+            "idx": 30
+          },
+          {
+            "success": true,
+            "t_total_s": 5.0282,
+            "first_motion_t_s": 0.5432,
+            "prealign_done_s": 0.9582,
+            "grasp_done_s": 2.1682,
+            "t_full_s": 0.9582,
+            "tau_onset_s": 0.5432,
+            "idx": 31
+          },
+          {
+            "success": true,
+            "t_total_s": 5.1208,
+            "first_motion_t_s": 0.5452,
+            "prealign_done_s": 0.9608,
+            "grasp_done_s": 2.2008,
+            "t_full_s": 0.9608,
+            "tau_onset_s": 0.5452,
+            "idx": 32
+          },
+          {
+            "success": true,
+            "t_total_s": 5.1504,
+            "first_motion_t_s": 0.5443,
+            "prealign_done_s": 0.9604,
+            "grasp_done_s": 2.2004,
+            "t_full_s": 0.9604,
+            "tau_onset_s": 0.5443,
+            "idx": 33
+          },
+          {
+            "success": true,
+            "t_total_s": 5.0902,
+            "first_motion_t_s": 0.5448,
+            "prealign_done_s": 0.9602,
+            "grasp_done_s": 2.2002,
+            "t_full_s": 0.9602,
+            "tau_onset_s": 0.5448,
+            "idx": 34
+          },
+          {
+            "success": true,
+            "t_total_s": 4.9085,
+            "first_motion_t_s": 0.5434,
+            "prealign_done_s": 0.9585,
+            "grasp_done_s": 2.1685,
+            "t_full_s": 0.9585,
+            "tau_onset_s": 0.5434,
+            "idx": 35
+          },
+          {
+            "success": true,
+            "t_total_s": 4.999,
+            "first_motion_t_s": 0.5437,
+            "prealign_done_s": 0.959,
+            "grasp_done_s": 2.169,
+            "t_full_s": 0.959,
+            "tau_onset_s": 0.5437,
+            "idx": 36
+          },
+          {
+            "success": true,
+            "t_total_s": 5.0318,
+            "first_motion_t_s": 0.5445,
+            "prealign_done_s": 0.9618,
+            "grasp_done_s": 2.2018,
+            "t_full_s": 0.9618,
+            "tau_onset_s": 0.5445,
+            "idx": 37
+          },
+          {
+            "success": true,
+            "t_total_s": 4.969,
+            "first_motion_t_s": 0.5434,
+            "prealign_done_s": 0.959,
+            "grasp_done_s": 2.199,
+            "t_full_s": 0.959,
+            "tau_onset_s": 0.5434,
+            "idx": 38
+          },
+          {
+            "success": true,
+            "t_total_s": 5.0906,
+            "first_motion_t_s": 0.5431,
+            "prealign_done_s": 0.9606,
+            "grasp_done_s": 2.2006,
+            "t_full_s": 0.9606,
+            "tau_onset_s": 0.5431,
+            "idx": 39
+          }
+        ]
+      },
+      "compact_non_stream": {
+        "n": 40,
+        "n_ok": 39,
+        "success_rate": 0.975,
+        "onset_mean_s": 0.4582,
+        "t_total_mean_s": 4.8122,
+        "per_task": [
+          {
+            "success": true,
+            "t_total_s": 5.5745,
+            "first_motion_t_s": 1.2745,
+            "prealign_done_s": 1.5645,
+            "grasp_done_s": 2.7745,
+            "t_full_s": 1.2745,
+            "tau_onset_s": 0.8963,
+            "idx": 0
+          },
+          {
+            "success": true,
+            "t_total_s": 4.9002,
+            "first_motion_t_s": 0.6602,
+            "prealign_done_s": 0.9502,
+            "grasp_done_s": 2.1602,
+            "t_full_s": 0.6602,
+            "tau_onset_s": 0.2858,
+            "idx": 1
+          },
+          {
+            "success": true,
+            "t_total_s": 5.0511,
+            "first_motion_t_s": 0.6611,
+            "prealign_done_s": 0.9511,
+            "grasp_done_s": 2.1611,
+            "t_full_s": 0.6611,
+            "tau_onset_s": 0.2895,
+            "idx": 2
+          },
+          {
+            "success": true,
+            "t_total_s": 4.9281,
+            "first_motion_t_s": 0.6581,
+            "prealign_done_s": 0.9481,
+            "grasp_done_s": 2.1581,
+            "t_full_s": 0.6581,
+            "tau_onset_s": 0.2862,
+            "idx": 3
+          },
+          {
+            "success": true,
+            "t_total_s": 4.9625,
+            "first_motion_t_s": 0.6625,
+            "prealign_done_s": 0.9525,
+            "grasp_done_s": 2.1625,
+            "t_full_s": 0.6625,
+            "tau_onset_s": 0.2896,
+            "idx": 4
+          },
+          {
+            "success": true,
+            "t_total_s": 5.0043,
+            "first_motion_t_s": 0.6443,
+            "prealign_done_s": 0.9343,
+            "grasp_done_s": 2.1443,
+            "t_full_s": 0.6443,
+            "tau_onset_s": 0.2831,
+            "idx": 5
+          },
+          {
+            "success": true,
+            "t_total_s": 4.8655,
+            "first_motion_t_s": 0.5955,
+            "prealign_done_s": 0.8855,
+            "grasp_done_s": 2.0955,
+            "t_full_s": 0.5955,
+            "tau_onset_s": 0.282,
+            "idx": 6
+          },
+          {
+            "success": true,
+            "t_total_s": 4.8456,
+            "first_motion_t_s": 0.3956,
+            "prealign_done_s": 0.6856,
+            "grasp_done_s": 1.9256,
+            "t_full_s": 0.3956,
+            "tau_onset_s": 0.1874,
+            "idx": 7
+          },
+          {
+            "success": true,
+            "t_total_s": 4.7852,
+            "first_motion_t_s": 0.3952,
+            "prealign_done_s": 0.6852,
+            "grasp_done_s": 1.9252,
+            "t_full_s": 0.3952,
+            "tau_onset_s": 0.1874,
+            "idx": 8
+          },
+          {
+            "success": true,
+            "t_total_s": 4.7263,
+            "first_motion_t_s": 0.3963,
+            "prealign_done_s": 0.6863,
+            "grasp_done_s": 1.8963,
+            "t_full_s": 0.3963,
+            "tau_onset_s": 0.1882,
+            "idx": 9
+          },
+          {
+            "success": true,
+            "t_total_s": 4.7915,
+            "first_motion_t_s": 0.4015,
+            "prealign_done_s": 0.6915,
+            "grasp_done_s": 1.9315,
+            "t_full_s": 0.4015,
+            "tau_onset_s": 0.1888,
+            "idx": 10
+          },
+          {
+            "success": true,
+            "t_total_s": 4.8208,
+            "first_motion_t_s": 0.4008,
+            "prealign_done_s": 0.6908,
+            "grasp_done_s": 1.9308,
+            "t_full_s": 0.4008,
+            "tau_onset_s": 0.1892,
+            "idx": 11
+          },
+          {
+            "success": true,
+            "t_total_s": 4.7897,
+            "first_motion_t_s": 0.3997,
+            "prealign_done_s": 0.6897,
+            "grasp_done_s": 1.9297,
+            "t_full_s": 0.3997,
+            "tau_onset_s": 0.1893,
+            "idx": 12
+          },
+          {
+            "success": true,
+            "t_total_s": 4.6389,
+            "first_motion_t_s": 0.3989,
+            "prealign_done_s": 0.6889,
+            "grasp_done_s": 1.8989,
+            "t_full_s": 0.3989,
+            "tau_onset_s": 0.1886,
+            "idx": 13
+          },
+          {
+            "success": true,
+            "t_total_s": 4.7582,
+            "first_motion_t_s": 0.3982,
+            "prealign_done_s": 0.6882,
+            "grasp_done_s": 1.8982,
+            "t_full_s": 0.3982,
+            "tau_onset_s": 0.1883,
+            "idx": 14
+          },
+          {
+            "success": true,
+            "t_total_s": 4.9388,
+            "first_motion_t_s": 0.3988,
+            "prealign_done_s": 0.6888,
+            "grasp_done_s": 1.9288,
+            "t_full_s": 0.3988,
+            "tau_onset_s": 0.1886,
+            "idx": 15
+          },
+          {
+            "success": true,
+            "t_total_s": 4.7884,
+            "first_motion_t_s": 0.3984,
+            "prealign_done_s": 0.6884,
+            "grasp_done_s": 1.9284,
+            "t_full_s": 0.3984,
+            "tau_onset_s": 0.1887,
+            "idx": 16
+          },
+          {
+            "success": false,
+            "t_total_s": 4.5799,
+            "first_motion_t_s": 0.3999,
+            "prealign_done_s": 0.6899,
+            "grasp_done_s": 1.8999,
+            "t_full_s": 0.3999,
+            "tau_onset_s": 0.1892,
+            "idx": 17
+          },
+          {
+            "success": true,
+            "t_total_s": 4.7907,
+            "first_motion_t_s": 0.4007,
+            "prealign_done_s": 0.6907,
+            "grasp_done_s": 1.9307,
+            "t_full_s": 0.4007,
+            "tau_onset_s": 0.189,
+            "idx": 18
+          },
+          {
+            "success": true,
+            "t_total_s": 4.7881,
+            "first_motion_t_s": 0.3981,
+            "prealign_done_s": 0.6881,
+            "grasp_done_s": 1.8981,
+            "t_full_s": 0.3981,
+            "tau_onset_s": 0.1884,
+            "idx": 19
+          },
+          {
+            "success": true,
+            "t_total_s": 4.7593,
+            "first_motion_t_s": 0.3993,
+            "prealign_done_s": 0.6893,
+            "grasp_done_s": 1.8993,
+            "t_full_s": 0.3993,
+            "tau_onset_s": 0.1886,
+            "idx": 20
+          },
+          {
+            "success": true,
+            "t_total_s": 4.7294,
+            "first_motion_t_s": 0.3994,
+            "prealign_done_s": 0.6894,
+            "grasp_done_s": 1.8994,
+            "t_full_s": 0.3994,
+            "tau_onset_s": 0.1887,
+            "idx": 21
+          },
+          {
+            "success": true,
+            "t_total_s": 4.6695,
+            "first_motion_t_s": 0.3995,
+            "prealign_done_s": 0.6895,
+            "grasp_done_s": 1.8995,
+            "t_full_s": 0.3995,
+            "tau_onset_s": 0.189,
+            "idx": 22
+          },
+          {
+            "success": true,
+            "t_total_s": 4.7309,
+            "first_motion_t_s": 0.4009,
+            "prealign_done_s": 0.6909,
+            "grasp_done_s": 1.9009,
+            "t_full_s": 0.4009,
+            "tau_onset_s": 0.1887,
+            "idx": 23
+          },
+          {
+            "success": true,
+            "t_total_s": 4.6704,
+            "first_motion_t_s": 0.4004,
+            "prealign_done_s": 0.6904,
+            "grasp_done_s": 1.9004,
+            "t_full_s": 0.4004,
+            "tau_onset_s": 0.1886,
+            "idx": 24
+          },
+          {
+            "success": true,
+            "t_total_s": 4.8501,
+            "first_motion_t_s": 0.4001,
+            "prealign_done_s": 0.6901,
+            "grasp_done_s": 1.9301,
+            "t_full_s": 0.4001,
+            "tau_onset_s": 0.1888,
+            "idx": 25
+          },
+          {
+            "success": true,
+            "t_total_s": 4.8497,
+            "first_motion_t_s": 0.3997,
+            "prealign_done_s": 0.6897,
+            "grasp_done_s": 1.9297,
+            "t_full_s": 0.3997,
+            "tau_onset_s": 0.1885,
+            "idx": 26
+          },
+          {
+            "success": true,
+            "t_total_s": 4.8793,
+            "first_motion_t_s": 0.3993,
+            "prealign_done_s": 0.6893,
+            "grasp_done_s": 1.9293,
+            "t_full_s": 0.3993,
+            "tau_onset_s": 0.1889,
+            "idx": 27
+          },
+          {
+            "success": true,
+            "t_total_s": 4.6675,
+            "first_motion_t_s": 0.3975,
+            "prealign_done_s": 0.6875,
+            "grasp_done_s": 1.8975,
+            "t_full_s": 0.3975,
+            "tau_onset_s": 0.1875,
+            "idx": 28
+          },
+          {
+            "success": true,
+            "t_total_s": 4.7269,
+            "first_motion_t_s": 0.3969,
+            "prealign_done_s": 0.6869,
+            "grasp_done_s": 1.8969,
+            "t_full_s": 0.3969,
+            "tau_onset_s": 0.1875,
+            "idx": 29
+          },
+          {
+            "success": true,
+            "t_total_s": 4.6654,
+            "first_motion_t_s": 0.3954,
+            "prealign_done_s": 0.6854,
+            "grasp_done_s": 1.8954,
+            "t_full_s": 0.3954,
+            "tau_onset_s": 0.1874,
+            "idx": 30
+          },
+          {
+            "success": true,
+            "t_total_s": 4.7628,
+            "first_motion_t_s": 0.4028,
+            "prealign_done_s": 0.6928,
+            "grasp_done_s": 1.9028,
+            "t_full_s": 0.4028,
+            "tau_onset_s": 0.1875,
+            "idx": 31
+          },
+          {
+            "success": true,
+            "t_total_s": 4.8503,
+            "first_motion_t_s": 0.4003,
+            "prealign_done_s": 0.6903,
+            "grasp_done_s": 1.9303,
+            "t_full_s": 0.4003,
+            "tau_onset_s": 0.1891,
+            "idx": 32
+          },
+          {
+            "success": true,
+            "t_total_s": 4.8792,
+            "first_motion_t_s": 0.3992,
+            "prealign_done_s": 0.6892,
+            "grasp_done_s": 1.9292,
+            "t_full_s": 0.3992,
+            "tau_onset_s": 0.1891,
+            "idx": 33
+          },
+          {
+            "success": true,
+            "t_total_s": 4.8184,
+            "first_motion_t_s": 0.3984,
+            "prealign_done_s": 0.6884,
+            "grasp_done_s": 1.9284,
+            "t_full_s": 0.3984,
+            "tau_onset_s": 0.1884,
+            "idx": 34
+          },
+          {
+            "success": true,
+            "t_total_s": 4.6402,
+            "first_motion_t_s": 0.4002,
+            "prealign_done_s": 0.6902,
+            "grasp_done_s": 1.9002,
+            "t_full_s": 0.4002,
+            "tau_onset_s": 0.1895,
+            "idx": 35
+          },
+          {
+            "success": true,
+            "t_total_s": 4.7304,
+            "first_motion_t_s": 0.4004,
+            "prealign_done_s": 0.6904,
+            "grasp_done_s": 1.9004,
+            "t_full_s": 0.4004,
+            "tau_onset_s": 0.1887,
+            "idx": 36
+          },
+          {
+            "success": true,
+            "t_total_s": 4.7586,
+            "first_motion_t_s": 0.3986,
+            "prealign_done_s": 0.6886,
+            "grasp_done_s": 1.9286,
+            "t_full_s": 0.3986,
+            "tau_onset_s": 0.1885,
+            "idx": 37
+          },
+          {
+            "success": true,
+            "t_total_s": 4.7031,
+            "first_motion_t_s": 0.4031,
+            "prealign_done_s": 0.6931,
+            "grasp_done_s": 1.9331,
+            "t_full_s": 0.4031,
+            "tau_onset_s": 0.1888,
+            "idx": 38
+          },
+          {
+            "success": true,
+            "t_total_s": 4.8186,
+            "first_motion_t_s": 0.3986,
+            "prealign_done_s": 0.6886,
+            "grasp_done_s": 1.9286,
+            "t_full_s": 0.3986,
+            "tau_onset_s": 0.1884,
+            "idx": 39
+          }
+        ]
+      },
+      "compact_stream": {
+        "n": 40,
+        "n_ok": 39,
+        "success_rate": 0.975,
+        "onset_mean_s": 0.2208,
+        "t_total_mean_s": 4.5877,
+        "per_task": [
+          {
+            "success": true,
+            "t_total_s": 5.2845,
+            "first_motion_t_s": 0.8963,
+            "prealign_done_s": 1.2745,
+            "grasp_done_s": 2.4845,
+            "t_full_s": 1.2745,
+            "tau_onset_s": 0.8963,
+            "idx": 0
+          },
+          {
+            "success": true,
+            "t_total_s": 4.6102,
+            "first_motion_t_s": 0.2858,
+            "prealign_done_s": 0.6602,
+            "grasp_done_s": 1.8702,
+            "t_full_s": 0.6602,
+            "tau_onset_s": 0.2858,
+            "idx": 1
+          },
+          {
+            "success": true,
+            "t_total_s": 4.7611,
+            "first_motion_t_s": 0.2895,
+            "prealign_done_s": 0.6611,
+            "grasp_done_s": 1.8711,
+            "t_full_s": 0.6611,
+            "tau_onset_s": 0.2895,
+            "idx": 2
+          },
+          {
+            "success": true,
+            "t_total_s": 4.6381,
+            "first_motion_t_s": 0.2862,
+            "prealign_done_s": 0.6581,
+            "grasp_done_s": 1.8681,
+            "t_full_s": 0.6581,
+            "tau_onset_s": 0.2862,
+            "idx": 3
+          },
+          {
+            "success": true,
+            "t_total_s": 4.6725,
+            "first_motion_t_s": 0.2896,
+            "prealign_done_s": 0.6625,
+            "grasp_done_s": 1.8725,
+            "t_full_s": 0.6625,
+            "tau_onset_s": 0.2896,
+            "idx": 4
+          },
+          {
+            "success": true,
+            "t_total_s": 4.7143,
+            "first_motion_t_s": 0.2831,
+            "prealign_done_s": 0.6443,
+            "grasp_done_s": 1.8543,
+            "t_full_s": 0.6443,
+            "tau_onset_s": 0.2831,
+            "idx": 5
+          },
+          {
+            "success": true,
+            "t_total_s": 4.5755,
+            "first_motion_t_s": 0.282,
+            "prealign_done_s": 0.5955,
+            "grasp_done_s": 1.8055,
+            "t_full_s": 0.5955,
+            "tau_onset_s": 0.282,
+            "idx": 6
+          },
+          {
+            "success": true,
+            "t_total_s": 4.6374,
+            "first_motion_t_s": 0.1874,
+            "prealign_done_s": 0.4774,
+            "grasp_done_s": 1.7174,
+            "t_full_s": 0.3956,
+            "tau_onset_s": 0.1874,
+            "idx": 7
+          },
+          {
+            "success": true,
+            "t_total_s": 4.5774,
+            "first_motion_t_s": 0.1874,
+            "prealign_done_s": 0.4774,
+            "grasp_done_s": 1.7174,
+            "t_full_s": 0.3952,
+            "tau_onset_s": 0.1874,
+            "idx": 8
+          },
+          {
+            "success": true,
+            "t_total_s": 4.5182,
+            "first_motion_t_s": 0.1882,
+            "prealign_done_s": 0.4782,
+            "grasp_done_s": 1.6882,
+            "t_full_s": 0.3963,
+            "tau_onset_s": 0.1882,
+            "idx": 9
+          },
+          {
+            "success": true,
+            "t_total_s": 4.5788,
+            "first_motion_t_s": 0.1888,
+            "prealign_done_s": 0.4788,
+            "grasp_done_s": 1.7188,
+            "t_full_s": 0.4015,
+            "tau_onset_s": 0.1888,
+            "idx": 10
+          },
+          {
+            "success": true,
+            "t_total_s": 4.6092,
+            "first_motion_t_s": 0.1892,
+            "prealign_done_s": 0.4792,
+            "grasp_done_s": 1.7192,
+            "t_full_s": 0.4008,
+            "tau_onset_s": 0.1892,
+            "idx": 11
+          },
+          {
+            "success": true,
+            "t_total_s": 4.5793,
+            "first_motion_t_s": 0.1893,
+            "prealign_done_s": 0.4793,
+            "grasp_done_s": 1.7193,
+            "t_full_s": 0.3997,
+            "tau_onset_s": 0.1893,
+            "idx": 12
+          },
+          {
+            "success": true,
+            "t_total_s": 4.4286,
+            "first_motion_t_s": 0.1886,
+            "prealign_done_s": 0.4786,
+            "grasp_done_s": 1.6886,
+            "t_full_s": 0.3989,
+            "tau_onset_s": 0.1886,
+            "idx": 13
+          },
+          {
+            "success": true,
+            "t_total_s": 4.5483,
+            "first_motion_t_s": 0.1883,
+            "prealign_done_s": 0.4783,
+            "grasp_done_s": 1.6883,
+            "t_full_s": 0.3982,
+            "tau_onset_s": 0.1883,
+            "idx": 14
+          },
+          {
+            "success": true,
+            "t_total_s": 4.7286,
+            "first_motion_t_s": 0.1886,
+            "prealign_done_s": 0.4786,
+            "grasp_done_s": 1.7186,
+            "t_full_s": 0.3988,
+            "tau_onset_s": 0.1886,
+            "idx": 15
+          },
+          {
+            "success": true,
+            "t_total_s": 4.5787,
+            "first_motion_t_s": 0.1887,
+            "prealign_done_s": 0.4787,
+            "grasp_done_s": 1.7187,
+            "t_full_s": 0.3984,
+            "tau_onset_s": 0.1887,
+            "idx": 16
+          },
+          {
+            "success": false,
+            "t_total_s": 4.3692,
+            "first_motion_t_s": 0.1892,
+            "prealign_done_s": 0.4792,
+            "grasp_done_s": 1.6892,
+            "t_full_s": 0.3999,
+            "tau_onset_s": 0.1892,
+            "idx": 17
+          },
+          {
+            "success": true,
+            "t_total_s": 4.579,
+            "first_motion_t_s": 0.189,
+            "prealign_done_s": 0.479,
+            "grasp_done_s": 1.719,
+            "t_full_s": 0.4007,
+            "tau_onset_s": 0.189,
+            "idx": 18
+          },
+          {
+            "success": true,
+            "t_total_s": 4.5784,
+            "first_motion_t_s": 0.1884,
+            "prealign_done_s": 0.4784,
+            "grasp_done_s": 1.6884,
+            "t_full_s": 0.3981,
+            "tau_onset_s": 0.1884,
+            "idx": 19
+          },
+          {
+            "success": true,
+            "t_total_s": 4.5486,
+            "first_motion_t_s": 0.1886,
+            "prealign_done_s": 0.4786,
+            "grasp_done_s": 1.6886,
+            "t_full_s": 0.3993,
+            "tau_onset_s": 0.1886,
+            "idx": 20
+          },
+          {
+            "success": true,
+            "t_total_s": 4.5187,
+            "first_motion_t_s": 0.1887,
+            "prealign_done_s": 0.4787,
+            "grasp_done_s": 1.6887,
+            "t_full_s": 0.3994,
+            "tau_onset_s": 0.1887,
+            "idx": 21
+          },
+          {
+            "success": true,
+            "t_total_s": 4.459,
+            "first_motion_t_s": 0.189,
+            "prealign_done_s": 0.479,
+            "grasp_done_s": 1.689,
+            "t_full_s": 0.3995,
+            "tau_onset_s": 0.189,
+            "idx": 22
+          },
+          {
+            "success": true,
+            "t_total_s": 4.5187,
+            "first_motion_t_s": 0.1887,
+            "prealign_done_s": 0.4787,
+            "grasp_done_s": 1.6887,
+            "t_full_s": 0.4009,
+            "tau_onset_s": 0.1887,
+            "idx": 23
+          },
+          {
+            "success": true,
+            "t_total_s": 4.4586,
+            "first_motion_t_s": 0.1886,
+            "prealign_done_s": 0.4786,
+            "grasp_done_s": 1.6886,
+            "t_full_s": 0.4004,
+            "tau_onset_s": 0.1886,
+            "idx": 24
+          },
+          {
+            "success": true,
+            "t_total_s": 4.6388,
+            "first_motion_t_s": 0.1888,
+            "prealign_done_s": 0.4788,
+            "grasp_done_s": 1.7188,
+            "t_full_s": 0.4001,
+            "tau_onset_s": 0.1888,
+            "idx": 25
+          },
+          {
+            "success": true,
+            "t_total_s": 4.6385,
+            "first_motion_t_s": 0.1885,
+            "prealign_done_s": 0.4785,
+            "grasp_done_s": 1.7185,
+            "t_full_s": 0.3997,
+            "tau_onset_s": 0.1885,
+            "idx": 26
+          },
+          {
+            "success": true,
+            "t_total_s": 4.6689,
+            "first_motion_t_s": 0.1889,
+            "prealign_done_s": 0.4789,
+            "grasp_done_s": 1.7189,
+            "t_full_s": 0.3993,
+            "tau_onset_s": 0.1889,
+            "idx": 27
+          },
+          {
+            "success": true,
+            "t_total_s": 4.4575,
+            "first_motion_t_s": 0.1875,
+            "prealign_done_s": 0.4775,
+            "grasp_done_s": 1.6875,
+            "t_full_s": 0.3975,
+            "tau_onset_s": 0.1875,
+            "idx": 28
+          },
+          {
+            "success": true,
+            "t_total_s": 4.5175,
+            "first_motion_t_s": 0.1875,
+            "prealign_done_s": 0.4775,
+            "grasp_done_s": 1.6875,
+            "t_full_s": 0.3969,
+            "tau_onset_s": 0.1875,
+            "idx": 29
+          },
+          {
+            "success": true,
+            "t_total_s": 4.4574,
+            "first_motion_t_s": 0.1874,
+            "prealign_done_s": 0.4774,
+            "grasp_done_s": 1.6874,
+            "t_full_s": 0.3954,
+            "tau_onset_s": 0.1874,
+            "idx": 30
+          },
+          {
+            "success": true,
+            "t_total_s": 4.5475,
+            "first_motion_t_s": 0.1875,
+            "prealign_done_s": 0.4775,
+            "grasp_done_s": 1.6875,
+            "t_full_s": 0.4028,
+            "tau_onset_s": 0.1875,
+            "idx": 31
+          },
+          {
+            "success": true,
+            "t_total_s": 4.6391,
+            "first_motion_t_s": 0.1891,
+            "prealign_done_s": 0.4791,
+            "grasp_done_s": 1.7191,
+            "t_full_s": 0.4003,
+            "tau_onset_s": 0.1891,
+            "idx": 32
+          },
+          {
+            "success": true,
+            "t_total_s": 4.6691,
+            "first_motion_t_s": 0.1891,
+            "prealign_done_s": 0.4791,
+            "grasp_done_s": 1.7191,
+            "t_full_s": 0.3992,
+            "tau_onset_s": 0.1891,
+            "idx": 33
+          },
+          {
+            "success": true,
+            "t_total_s": 4.6084,
+            "first_motion_t_s": 0.1884,
+            "prealign_done_s": 0.4784,
+            "grasp_done_s": 1.7184,
+            "t_full_s": 0.3984,
+            "tau_onset_s": 0.1884,
+            "idx": 34
+          },
+          {
+            "success": true,
+            "t_total_s": 4.4295,
+            "first_motion_t_s": 0.1895,
+            "prealign_done_s": 0.4795,
+            "grasp_done_s": 1.6895,
+            "t_full_s": 0.4002,
+            "tau_onset_s": 0.1895,
+            "idx": 35
+          },
+          {
+            "success": true,
+            "t_total_s": 4.5187,
+            "first_motion_t_s": 0.1887,
+            "prealign_done_s": 0.4787,
+            "grasp_done_s": 1.6887,
+            "t_full_s": 0.4004,
+            "tau_onset_s": 0.1887,
+            "idx": 36
+          },
+          {
+            "success": true,
+            "t_total_s": 4.5485,
+            "first_motion_t_s": 0.1885,
+            "prealign_done_s": 0.4785,
+            "grasp_done_s": 1.7185,
+            "t_full_s": 0.3986,
+            "tau_onset_s": 0.1885,
+            "idx": 37
+          },
+          {
+            "success": true,
+            "t_total_s": 4.4888,
+            "first_motion_t_s": 0.1888,
+            "prealign_done_s": 0.4788,
+            "grasp_done_s": 1.7188,
+            "t_full_s": 0.4031,
+            "tau_onset_s": 0.1888,
+            "idx": 38
+          },
+          {
+            "success": true,
+            "t_total_s": 4.6084,
+            "first_motion_t_s": 0.1884,
+            "prealign_done_s": 0.4784,
+            "grasp_done_s": 1.7184,
+            "t_full_s": 0.3986,
+            "tau_onset_s": 0.1884,
+            "idx": 39
+          }
+        ]
+      }
+    },
+    "compact_onset_speedup": 2.08,
+    "compact_saved_time_pct": 4.67,
+    "bpe_saved_time_pct": 5.45,
+    "end_to_end_onset_speedup": 4.39,
+    "end_to_end_saved_pct": 13.81,
+    "paired_tests": {
+      "compact_non_vs_stream": [
+        46.441,
+        0.0
+      ],
+      "bpe_non_vs_compact_stream": [
+        52.16,
+        0.0
+      ]
+    },
+    "sensitivity": {
+      "0.5": {
+        "compact_saved_time_pct": 2.59,
+        "bpe_saved_time_pct": 4.3
+      },
+      "2.0": {
+        "compact_saved_time_pct": 5.5,
+        "bpe_saved_time_pct": 4.61
+      }
+    },
+    "stream_bench_semantic_ok": {
+      "compact": 1.0,
+      "bpe": 1.0
+    },
+    "stream_bench_t_full_mean_s": {
+      "compact": 0.4582,
+      "bpe": 0.9688
+    }
+  },
+  "fig_gantt_path": "C:\\Users\\tzh03\\Downloads\\复现结果\\P5_DSL紧凑Token与流式预对齐\\figs\\fig_stream_gantt.png"
+}

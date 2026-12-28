@@ -1,0 +1,133 @@
+C:\Users\tzh03\AppData\Roaming\Python\Python314\site-packages\scipy\stats\_stats_py.py:8776: RuntimeWarning: invalid value encountered in scalar divide
+  statistic = (12.0 / (k*count*(k+1)) * ssbn - 3*count*(k+1)) / c
+=== GEOMETRY ===
+L0_clean {'n': 40, 'occluder_height': None, 'occluder_cov_est': None, 'occluder_gap': None, 'clutter_count_mean': 0.0, 'clutter_count_max': 0, 'mu_scale': [1.0, 1.0], 'mass_scale': [1.0, 1.0], 'bias_mag': [0.0, 0.0], 'noise': 0.0}
+L1_cam_calib {'n': 40, 'occluder_height': None, 'occluder_cov_est': None, 'occluder_gap': None, 'clutter_count_mean': 0.0, 'clutter_count_max': 0, 'mu_scale': [1.0, 1.0], 'mass_scale': [1.0, 1.0], 'bias_mag': [0.026, 0.035], 'noise': 8.0}
+L2_occluder {'n': 40, 'occluder_height': [0.245, 0.33], 'occluder_cov_est': [0.311, 0.497], 'occluder_gap': 0.045, 'clutter_count_mean': 0.0, 'clutter_count_max': 0, 'mu_scale': [1.0, 1.0], 'mass_scale': [1.0, 1.0], 'bias_mag': [0.02, 0.02], 'noise': 8.0}
+L3_clutter_friction {'n': 40, 'occluder_height': [0.249, 0.33], 'occluder_cov_est': [0.302, 0.47], 'occluder_gap': 0.045, 'clutter_count_mean': 3.0, 'clutter_count_max': 3, 'mu_scale': [0.536, 1.485], 'mass_scale': [0.7, 1.359], 'bias_mag': [0.02, 0.02], 'noise': 8.0}
+L4_severe_physics {'n': 40, 'occluder_height': [0.266, 0.36], 'occluder_cov_est': [0.457, 0.649], 'occluder_gap': 0.045, 'clutter_count_mean': 5.0, 'clutter_count_max': 5, 'mu_scale': [0.49, 1.592], 'mass_scale': [0.6, 1.487], 'bias_mag': [0.04, 0.04], 'noise': 8.0}
+
+=== SUCCESS / COLLISION ===
+L0_clean
+  OpenLoop_IK            succ 40/40 (100.0%)  coll  0/40 (  0.0%) [occ  0.0% clut  0.0%] steps_mean     0.0 med    0.0 ev  0.0 Fmax   0.0 retries  0 sim  5.27s fails {'success': 40}
+  WristServo_std         succ 40/40 (100.0%)  coll  0/40 (  0.0%) [occ  0.0% clut  0.0%] steps_mean     0.0 med    0.0 ev  0.0 Fmax   0.0 retries  0 sim  6.32s fails {'success': 40}
+  WristServo_highClear   succ 40/40 (100.0%)  coll  0/40 (  0.0%) [occ  0.0% clut  0.0%] steps_mean     0.0 med    0.0 ev  0.0 Fmax   0.0 retries  0 sim  8.74s fails {'success': 40}
+L1_cam_calib
+  OpenLoop_IK            succ  8/40 ( 20.0%)  coll  0/40 (  0.0%) [occ  0.0% clut  0.0%] steps_mean     0.0 med    0.0 ev  0.0 Fmax   0.0 retries  0 sim  5.28s fails {'drop_missed': 5, 'grasp_miss': 27, 'success': 8}
+  WristServo_std         succ 40/40 (100.0%)  coll  0/40 (  0.0%) [occ  0.0% clut  0.0%] steps_mean     0.0 med    0.0 ev  0.0 Fmax   0.0 retries  0 sim  6.50s fails {'success': 40}
+  WristServo_highClear   succ 40/40 (100.0%)  coll  0/40 (  0.0%) [occ  0.0% clut  0.0%] steps_mean     0.0 med    0.0 ev  0.0 Fmax   0.0 retries  0 sim  9.06s fails {'success': 40}
+L2_occluder
+  OpenLoop_IK            succ  2/40 (  5.0%)  coll 40/40 (100.0%) [occ 100.0% clut  0.0%] steps_mean  3166.5 med 2366.0 ev 11.7 Fmax 166.2 retries  0 sim  5.34s fails {'collision_knocked_block': 15, 'success': 2, 'grasp_miss_blocked': 23}
+  WristServo_std         succ 39/40 ( 97.5%)  coll 40/40 (100.0%) [occ 100.0% clut  0.0%] steps_mean  4767.8 med 2482.0 ev 18.2 Fmax 149.0 retries  6 sim  8.57s fails {'success': 39, 'grasp_miss_blocked': 1}
+  WristServo_highClear   succ 40/40 (100.0%)  coll 26/40 ( 65.0%) [occ 65.0% clut  0.0%] steps_mean   182.9 med   45.0 ev  1.8 Fmax  24.7 retries  2 sim  9.26s fails {'success': 40}
+L3_clutter_friction
+  OpenLoop_IK            succ  0/40 (  0.0%)  coll 40/40 (100.0%) [occ 100.0% clut  7.5%] steps_mean  3303.4 med 2257.0 ev 11.2 Fmax 170.3 retries  0 sim  5.35s fails {'grasp_miss_blocked': 31, 'collision_knocked_block': 9}
+  WristServo_std         succ 40/40 (100.0%)  coll 40/40 (100.0%) [occ 100.0% clut 62.5%] steps_mean  5584.8 med 2803.0 ev 20.4 Fmax 159.5 retries  5 sim  8.80s fails {'success': 40}
+  WristServo_highClear   succ 40/40 (100.0%)  coll 38/40 ( 95.0%) [occ 72.5% clut 62.5%] steps_mean   516.8 med  305.5 ev  3.5 Fmax  22.4 retries  0 sim  9.04s fails {'success': 40}
+L4_severe_physics
+  OpenLoop_IK            succ  0/40 (  0.0%)  coll 40/40 (100.0%) [occ 100.0% clut 20.0%] steps_mean  4740.1 med 4167.0 ev 12.0 Fmax 168.0 retries  0 sim  5.43s fails {'grasp_miss_blocked': 38, 'collision_knocked_block': 2}
+  WristServo_std         succ 38/40 ( 95.0%)  coll 40/40 (100.0%) [occ 100.0% clut 75.0%] steps_mean  8723.0 med 3817.5 ev 24.4 Fmax 164.6 retries 13 sim  9.60s fails {'success': 38, 'grasp_miss_blocked': 2}
+  WristServo_highClear   succ 39/40 ( 97.5%)  coll 37/40 ( 92.5%) [occ 70.0% clut 80.0%] steps_mean  1061.2 med  918.5 ev  4.5 Fmax  40.5 retries  1 sim  9.37s fails {'success': 39, 'collision_knocked_block': 1}
+
+=== TESTS (selected) ===
+L0_clean               OpenLoop_IK_vs_WristServo_std|success                p=1 {'a_only': 0, 'b_only': 0, 'n_discordant': 0}
+L0_clean               OpenLoop_IK_vs_WristServo_std|collided               p=1 {'a_only': 0, 'b_only': 0, 'n_discordant': 0}
+L0_clean               OpenLoop_IK_vs_WristServo_std|coll_steps             p=1 {}
+L0_clean               OpenLoop_IK_vs_WristServo_std|force_max              p=1 {}
+L0_clean               OpenLoop_IK_vs_WristServo_std|impulse_max            p=1 {}
+L0_clean               OpenLoop_IK_vs_WristServo_std|sim_time               p=3.509e-08 {}
+L0_clean               WristServo_std_vs_WristServo_highClear|success       p=1 {'a_only': 0, 'b_only': 0, 'n_discordant': 0}
+L0_clean               WristServo_std_vs_WristServo_highClear|collided      p=1 {'a_only': 0, 'b_only': 0, 'n_discordant': 0}
+L0_clean               WristServo_std_vs_WristServo_highClear|coll_steps    p=1 {}
+L0_clean               WristServo_std_vs_WristServo_highClear|force_max     p=1 {}
+L0_clean               WristServo_std_vs_WristServo_highClear|impulse_max   p=1 {}
+L0_clean               WristServo_std_vs_WristServo_highClear|sim_time      p=3.562e-08 {}
+L0_clean               OpenLoop_IK_vs_WristServo_highClear|success          p=1 {'a_only': 0, 'b_only': 0, 'n_discordant': 0}
+L0_clean               OpenLoop_IK_vs_WristServo_highClear|collided         p=1 {'a_only': 0, 'b_only': 0, 'n_discordant': 0}
+L0_clean               OpenLoop_IK_vs_WristServo_highClear|coll_steps       p=1 {}
+L0_clean               OpenLoop_IK_vs_WristServo_highClear|force_max        p=1 {}
+L0_clean               OpenLoop_IK_vs_WristServo_highClear|impulse_max      p=1 {}
+L0_clean               OpenLoop_IK_vs_WristServo_highClear|sim_time         p=3.522e-08 {}
+L0_clean               friedman_success                                     p=nan {}
+L0_clean               friedman_coll_steps                                  p=nan {}
+L1_cam_calib           OpenLoop_IK_vs_WristServo_std|success                p=4.657e-10 {'a_only': 0, 'b_only': 32, 'n_discordant': 32}
+L1_cam_calib           OpenLoop_IK_vs_WristServo_std|collided               p=1 {'a_only': 0, 'b_only': 0, 'n_discordant': 0}
+L1_cam_calib           OpenLoop_IK_vs_WristServo_std|coll_steps             p=1 {}
+L1_cam_calib           OpenLoop_IK_vs_WristServo_std|force_max              p=1 {}
+L1_cam_calib           OpenLoop_IK_vs_WristServo_std|impulse_max            p=1 {}
+L1_cam_calib           OpenLoop_IK_vs_WristServo_std|sim_time               p=3.543e-08 {}
+L1_cam_calib           WristServo_std_vs_WristServo_highClear|success       p=1 {'a_only': 0, 'b_only': 0, 'n_discordant': 0}
+L1_cam_calib           WristServo_std_vs_WristServo_highClear|collided      p=1 {'a_only': 0, 'b_only': 0, 'n_discordant': 0}
+L1_cam_calib           WristServo_std_vs_WristServo_highClear|coll_steps    p=1 {}
+L1_cam_calib           WristServo_std_vs_WristServo_highClear|force_max     p=1 {}
+L1_cam_calib           WristServo_std_vs_WristServo_highClear|impulse_max   p=1 {}
+L1_cam_calib           WristServo_std_vs_WristServo_highClear|sim_time      p=3.564e-08 {}
+L1_cam_calib           OpenLoop_IK_vs_WristServo_highClear|success          p=4.657e-10 {'a_only': 0, 'b_only': 32, 'n_discordant': 32}
+L1_cam_calib           OpenLoop_IK_vs_WristServo_highClear|collided         p=1 {'a_only': 0, 'b_only': 0, 'n_discordant': 0}
+L1_cam_calib           OpenLoop_IK_vs_WristServo_highClear|coll_steps       p=1 {}
+L1_cam_calib           OpenLoop_IK_vs_WristServo_highClear|force_max        p=1 {}
+L1_cam_calib           OpenLoop_IK_vs_WristServo_highClear|impulse_max      p=1 {}
+L1_cam_calib           OpenLoop_IK_vs_WristServo_highClear|sim_time         p=3.507e-08 {}
+L1_cam_calib           friedman_success                                     p=1.266e-14 {}
+L1_cam_calib           friedman_coll_steps                                  p=nan {}
+L2_occluder            OpenLoop_IK_vs_WristServo_std|success                p=1.455e-11 {'a_only': 0, 'b_only': 37, 'n_discordant': 37}
+L2_occluder            OpenLoop_IK_vs_WristServo_std|collided               p=1 {'a_only': 0, 'b_only': 0, 'n_discordant': 0}
+L2_occluder            OpenLoop_IK_vs_WristServo_std|coll_steps             p=0.0259 {}
+L2_occluder            OpenLoop_IK_vs_WristServo_std|force_max              p=0.1701 {}
+L2_occluder            OpenLoop_IK_vs_WristServo_std|impulse_max            p=0.1701 {}
+L2_occluder            OpenLoop_IK_vs_WristServo_std|sim_time               p=3.559e-08 {}
+L2_occluder            WristServo_std_vs_WristServo_highClear|success       p=1 {'a_only': 0, 'b_only': 1, 'n_discordant': 1}
+L2_occluder            WristServo_std_vs_WristServo_highClear|collided      p=0.0001221 {'a_only': 14, 'b_only': 0, 'n_discordant': 14}
+L2_occluder            WristServo_std_vs_WristServo_highClear|coll_steps    p=1.819e-12 {}
+L2_occluder            WristServo_std_vs_WristServo_highClear|force_max     p=1.819e-12 {}
+L2_occluder            WristServo_std_vs_WristServo_highClear|impulse_max   p=1.819e-12 {}
+L2_occluder            WristServo_std_vs_WristServo_highClear|sim_time      p=0.0004988 {}
+L2_occluder            OpenLoop_IK_vs_WristServo_highClear|success          p=7.276e-12 {'a_only': 0, 'b_only': 38, 'n_discordant': 38}
+L2_occluder            OpenLoop_IK_vs_WristServo_highClear|collided         p=0.0001221 {'a_only': 14, 'b_only': 0, 'n_discordant': 14}
+L2_occluder            OpenLoop_IK_vs_WristServo_highClear|coll_steps       p=1.819e-12 {}
+L2_occluder            OpenLoop_IK_vs_WristServo_highClear|force_max        p=1.819e-12 {}
+L2_occluder            OpenLoop_IK_vs_WristServo_highClear|impulse_max      p=1.819e-12 {}
+L2_occluder            OpenLoop_IK_vs_WristServo_highClear|sim_time         p=3.522e-08 {}
+L2_occluder            friedman_success                                     p=8.311e-17 {}
+L2_occluder            friedman_coll_steps                                  p=1.889e-14 {}
+L3_clutter_friction    OpenLoop_IK_vs_WristServo_std|success                p=1.819e-12 {'a_only': 0, 'b_only': 40, 'n_discordant': 40}
+L3_clutter_friction    OpenLoop_IK_vs_WristServo_std|collided               p=1 {'a_only': 0, 'b_only': 0, 'n_discordant': 0}
+L3_clutter_friction    OpenLoop_IK_vs_WristServo_std|coll_steps             p=0.0001277 {}
+L3_clutter_friction    OpenLoop_IK_vs_WristServo_std|force_max              p=0.1499 {}
+L3_clutter_friction    OpenLoop_IK_vs_WristServo_std|impulse_max            p=0.1499 {}
+L3_clutter_friction    OpenLoop_IK_vs_WristServo_std|sim_time               p=3.554e-08 {}
+L3_clutter_friction    WristServo_std_vs_WristServo_highClear|success       p=1 {'a_only': 0, 'b_only': 0, 'n_discordant': 0}
+L3_clutter_friction    WristServo_std_vs_WristServo_highClear|collided      p=0.5 {'a_only': 2, 'b_only': 0, 'n_discordant': 2}
+L3_clutter_friction    WristServo_std_vs_WristServo_highClear|coll_steps    p=1.819e-12 {}
+L3_clutter_friction    WristServo_std_vs_WristServo_highClear|force_max     p=1.819e-12 {}
+L3_clutter_friction    WristServo_std_vs_WristServo_highClear|impulse_max   p=1.819e-12 {}
+L3_clutter_friction    WristServo_std_vs_WristServo_highClear|sim_time      p=0.02657 {}
+L3_clutter_friction    OpenLoop_IK_vs_WristServo_highClear|success          p=1.819e-12 {'a_only': 0, 'b_only': 40, 'n_discordant': 40}
+L3_clutter_friction    OpenLoop_IK_vs_WristServo_highClear|collided         p=0.5 {'a_only': 2, 'b_only': 0, 'n_discordant': 2}
+L3_clutter_friction    OpenLoop_IK_vs_WristServo_highClear|coll_steps       p=3.568e-08 {}
+L3_clutter_friction    OpenLoop_IK_vs_WristServo_highClear|force_max        p=1.819e-12 {}
+L3_clutter_friction    OpenLoop_IK_vs_WristServo_highClear|impulse_max      p=1.819e-12 {}
+L3_clutter_friction    OpenLoop_IK_vs_WristServo_highClear|sim_time         p=3.543e-08 {}
+L3_clutter_friction    friedman_success                                     p=4.248e-18 {}
+L3_clutter_friction    friedman_coll_steps                                  p=4.544e-15 {}
+L4_severe_physics      OpenLoop_IK_vs_WristServo_std|success                p=7.276e-12 {'a_only': 0, 'b_only': 38, 'n_discordant': 38}
+L4_severe_physics      OpenLoop_IK_vs_WristServo_std|collided               p=1 {'a_only': 0, 'b_only': 0, 'n_discordant': 0}
+L4_severe_physics      OpenLoop_IK_vs_WristServo_std|coll_steps             p=0.00586 {}
+L4_severe_physics      OpenLoop_IK_vs_WristServo_std|force_max              p=0.428 {}
+L4_severe_physics      OpenLoop_IK_vs_WristServo_std|impulse_max            p=0.428 {}
+L4_severe_physics      OpenLoop_IK_vs_WristServo_std|sim_time               p=3.568e-08 {}
+L4_severe_physics      WristServo_std_vs_WristServo_highClear|success       p=1 {'a_only': 1, 'b_only': 2, 'n_discordant': 3}
+L4_severe_physics      WristServo_std_vs_WristServo_highClear|collided      p=0.25 {'a_only': 3, 'b_only': 0, 'n_discordant': 3}
+L4_severe_physics      WristServo_std_vs_WristServo_highClear|coll_steps    p=3.851e-08 {}
+L4_severe_physics      WristServo_std_vs_WristServo_highClear|force_max     p=1.819e-11 {}
+L4_severe_physics      WristServo_std_vs_WristServo_highClear|impulse_max   p=1.819e-11 {}
+L4_severe_physics      WristServo_std_vs_WristServo_highClear|sim_time      p=0.1923 {}
+L4_severe_physics      OpenLoop_IK_vs_WristServo_highClear|success          p=3.638e-12 {'a_only': 0, 'b_only': 39, 'n_discordant': 39}
+L4_severe_physics      OpenLoop_IK_vs_WristServo_highClear|collided         p=0.25 {'a_only': 3, 'b_only': 0, 'n_discordant': 3}
+L4_severe_physics      OpenLoop_IK_vs_WristServo_highClear|coll_steps       p=5.584e-10 {}
+L4_severe_physics      OpenLoop_IK_vs_WristServo_highClear|force_max        p=9.095e-12 {}
+L4_severe_physics      OpenLoop_IK_vs_WristServo_highClear|impulse_max      p=9.095e-12 {}
+L4_severe_physics      OpenLoop_IK_vs_WristServo_highClear|sim_time         p=3.559e-08 {}
+L4_severe_physics      friedman_success                                     p=7.916e-17 {}
+L4_severe_physics      friedman_coll_steps                                  p=7.453e-13 {}
+SAVED C:\Users\tzh03\Downloads\复现结果\P5_物理3D遮挡与扰动评测\scripts\p5_summary.json

@@ -1,0 +1,29 @@
+{
+  "expert_v3_eval": {
+    "E_mid": {
+      "n": 150,
+      "ok": 147,
+      "sr": 0.98,
+      "avg_steps": 60.3,
+      "avg_regrasp": 0.21
+    },
+    "E_hard": {
+      "n": 200,
+      "ok": 179,
+      "sr": 0.895,
+      "avg_steps": 70.5,
+      "avg_regrasp": 0.72
+    },
+    "E_ood": {
+      "n": 150,
+      "ok": 131,
+      "sr": 0.8733,
+      "avg_steps": 73.8,
+      "avg_regrasp": 0.48
+    }
+  },
+  "train_pool_kept": 2215,
+  "train_pool_attempted": 2400,
+  "train_pool_transitions": 133253,
+  "wall_pool_s": 104.2
+}

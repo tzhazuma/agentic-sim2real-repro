@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "bc_init_on_V3": {
+      "baseline": true
+    },
+    "warm_lr5e-5_ep8": {
+      "init": "/data/tangzh/visdagger_p5_1/ckpts/bc.pt",
+      "lr": 5e-05,
+      "epochs": 8,
+      "ema": 0.98,
+      "val_mse": 0.024897577241063118
+    },
+    "warm_lr1e-4_ep10": {
+      "init": "/data/tangzh/visdagger_p5_1/ckpts/bc.pt",
+      "lr": 0.0001,
+      "epochs": 10,
+      "ema": 0.98,
+      "val_mse": 0.019544590264558792
+    },
+    "warm_lr2e-4_ep12": {
+      "init": "/data/tangzh/visdagger_p5_1/ckpts/bc.pt",
+      "lr": 0.0002,
+      "epochs": 12,
+      "ema": 0.98,
+      "val_mse": 0.01458379253745079
+    },
+    "scratch_lr1e-3_ep25": {
+      "init": null,
+      "lr": 0.001,
+      "epochs": 25,
+      "ema": 0.99,
+      "val_mse": 0.006776895374059677
+    }
+  },
+  "cal_summary": {
+    "bc_init_on_V3": {
+      "C_mid": {
+        "n": 80,
+        "ok": 74,
+        "sr": 0.925
+      },
+      "C_hard": {
+        "n": 120,
+        "ok": 87,
+        "sr": 0.725
+      },
+      "C_ood": {
+        "n": 100,
+        "ok": 45,
+        "sr": 0.45
+      }
+    },
+    "warm_lr5e-5_ep8": {
+      "C_mid": {
+        "n": 80,
+        "ok": 62,
+        "sr": 0.775
+      },
+      "C_hard": {
+        "n": 120,
+        "ok": 73,
+        "sr": 0.60833
+      },
+      "C_ood": {
+        "n": 100,
+        "ok": 45,
+        "sr": 0.45
+      }
+    },
+    "warm_lr1e-4_ep10": {
+      "C_mid": {
+        "n": 80,
+        "ok": 69,
+        "sr": 0.8625
+      },
+      "C_hard": {
+        "n": 120,
+        "ok": 94,
+        "sr": 0.78333
+      },
+      "C_ood": {
+        "n": 100,
+        "ok": 63,
+        "sr": 0.63
+      }
+    },
+    "warm_lr2e-4_ep12": {
+      "C_mid": {
+        "n": 80,
+        "ok": 73,
+        "sr": 0.9125
+      },
+      "C_hard": {
+        "n": 120,
+        "ok": 100,
+        "sr": 0.83333
+      },
+      "C_ood": {
+        "n": 100,
+        "ok": 76,
+        "sr": 0.76
+      }
+    },
+    "scratch_lr1e-3_ep25": {
+      "C_mid": {
+        "n": 80,
+        "ok": 80,
+        "sr": 1.0
+      },
+      "C_hard": {
+        "n": 120,
+        "ok": 107,
+        "sr": 0.89167
+      },
+      "C_ood": {
+        "n": 100,
+        "ok": 85,
+        "sr": 0.85
+      }
+    }
+  },
+  "wall_s": 157.55
+}

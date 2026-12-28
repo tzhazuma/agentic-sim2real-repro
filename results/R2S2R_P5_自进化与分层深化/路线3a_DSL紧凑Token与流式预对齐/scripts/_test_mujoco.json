@@ -1,0 +1,2118 @@
+{
+ "summary": {
+  "n": 6,
+  "seed": 20261228,
+  "k_onset": 3,
+  "timing_pool_ids": [
+   "fake0"
+  ],
+  "base": {
+   "scale": 1.0,
+   "n": 6,
+   "non_stream_success_rate": 1.0,
+   "stream_success_rate": 1.0,
+   "non_stream_first_motion_mean": 2.4,
+   "stream_first_motion_mean": 1.5,
+   "non_stream_total_mean": 15.66,
+   "stream_total_mean": 14.76,
+   "saved_mean": 0.9,
+   "saved_median": 0.9,
+   "saved_pct_mean": 5.77,
+   "T_A_mean": 2.305,
+   "T_B_mean": 1.845,
+   "T_C_mean": 9.11,
+   "prealign_done_rate": 0.0,
+   "per_episode": [
+    {
+     "ep": 0,
+     "t_full": 2.4,
+     "tau_onset": 1.5,
+     "T_A": 2.46,
+     "T_B": 1.62,
+     "T_C": 9.72,
+     "non_stream_total": 16.2,
+     "stream_total": 15.3,
+     "saved": 0.8999999999999986,
+     "saved_pct": 5.555555555555547,
+     "non_stream_first_motion": 2.4,
+     "stream_first_motion": 1.5
+    },
+    {
+     "ep": 1,
+     "t_full": 2.4,
+     "tau_onset": 1.5,
+     "T_A": 2.22,
+     "T_B": 2.01,
+     "T_C": 9.0,
+     "non_stream_total": 15.629999999999999,
+     "stream_total": 14.73,
+     "saved": 0.8999999999999986,
+     "saved_pct": 5.758157389635308,
+     "non_stream_first_motion": 2.4,
+     "stream_first_motion": 1.5
+    },
+    {
+     "ep": 2,
+     "t_full": 2.4,
+     "tau_onset": 1.5,
+     "T_A": 2.34,
+     "T_B": 1.83,
+     "T_C": 9.9,
+     "non_stream_total": 16.47,
+     "stream_total": 15.57,
+     "saved": 0.8999999999999986,
+     "saved_pct": 5.464480874316932,
+     "non_stream_first_motion": 2.4,
+     "stream_first_motion": 1.5
+    },
+    {
+     "ep": 3,
+     "t_full": 2.4,
+     "tau_onset": 1.5,
+     "T_A": 2.28,
+     "T_B": 1.98,
+     "T_C": 7.02,
+     "non_stream_total": 13.68,
+     "stream_total": 12.78,
+     "saved": 0.9000000000000004,
+     "saved_pct": 6.578947368421055,
+     "non_stream_first_motion": 2.4,
+     "stream_first_motion": 1.5
+    },
+    {
+     "ep": 4,
+     "t_full": 2.4,
+     "tau_onset": 1.5,
+     "T_A": 2.13,
+     "T_B": 1.98,
+     "T_C": 10.26,
+     "non_stream_total": 16.77,
+     "stream_total": 15.87,
+     "saved": 0.9000000000000004,
+     "saved_pct": 5.3667262969588565,
+     "non_stream_first_motion": 2.4,
+     "stream_first_motion": 1.5
+    },
+    {
+     "ep": 5,
+     "t_full": 2.4,
+     "tau_onset": 1.5,
+     "T_A": 2.4,
+     "T_B": 1.65,
+     "T_C": 8.76,
+     "non_stream_total": 15.209999999999999,
+     "stream_total": 14.309999999999999,
+     "saved": 0.9000000000000004,
+     "saved_pct": 5.917159763313611,
+     "non_stream_first_motion": 2.4,
+     "stream_first_motion": 1.5
+    }
+   ]
+  },
+  "sensitivity": [
+   {
+    "scale": 0.5,
+    "n": 6,
+    "non_stream_success_rate": 1.0,
+    "stream_success_rate": 1.0,
+    "non_stream_first_motion_mean": 1.2,
+    "stream_first_motion_mean": 0.75,
+    "non_stream_total_mean": 14.46,
+    "stream_total_mean": 14.01,
+    "saved_mean": 0.45,
+    "saved_median": 0.45,
+    "saved_pct_mean": 3.13,
+    "T_A_mean": 2.305,
+    "T_B_mean": 1.845,
+    "T_C_mean": 9.11,
+    "prealign_done_rate": 0.0,
+    "per_episode": [
+     {
+      "ep": 0,
+      "t_full": 1.2,
+      "tau_onset": 0.75,
+      "T_A": 2.46,
+      "T_B": 1.62,
+      "T_C": 9.72,
+      "non_stream_total": 15.0,
+      "stream_total": 14.55,
+      "saved": 0.4499999999999993,
+      "saved_pct": 2.999999999999995,
+      "non_stream_first_motion": 1.2,
+      "stream_first_motion": 0.75
+     },
+     {
+      "ep": 1,
+      "t_full": 1.2,
+      "tau_onset": 0.75,
+      "T_A": 2.22,
+      "T_B": 2.01,
+      "T_C": 9.0,
+      "non_stream_total": 14.43,
+      "stream_total": 13.98,
+      "saved": 0.4499999999999993,
+      "saved_pct": 3.1185031185031136,
+      "non_stream_first_motion": 1.2,
+      "stream_first_motion": 0.75
+     },
+     {
+      "ep": 2,
+      "t_full": 1.2,
+      "tau_onset": 0.75,
+      "T_A": 2.34,
+      "T_B": 1.83,
+      "T_C": 9.9,
+      "non_stream_total": 15.27,
+      "stream_total": 14.82,
+      "saved": 0.4499999999999993,
+      "saved_pct": 2.946954813359524,
+      "non_stream_first_motion": 1.2,
+      "stream_first_motion": 0.75
+     },
+     {
+      "ep": 3,
+      "t_full": 1.2,
+      "tau_onset": 0.75,
+      "T_A": 2.28,
+      "T_B": 1.98,
+      "T_C": 7.02,
+      "non_stream_total": 12.479999999999999,
+      "stream_total": 12.03,
+      "saved": 0.4499999999999993,
+      "saved_pct": 3.6057692307692255,
+      "non_stream_first_motion": 1.2,
+      "stream_first_motion": 0.75
+     },
+     {
+      "ep": 4,
+      "t_full": 1.2,
+      "tau_onset": 0.75,
+      "T_A": 2.13,
+      "T_B": 1.98,
+      "T_C": 10.26,
+      "non_stream_total": 15.57,
+      "stream_total": 15.12,
+      "saved": 0.45000000000000107,
+      "saved_pct": 2.890173410404631,
+      "non_stream_first_motion": 1.2,
+      "stream_first_motion": 0.75
+     },
+     {
+      "ep": 5,
+      "t_full": 1.2,
+      "tau_onset": 0.75,
+      "T_A": 2.4,
+      "T_B": 1.65,
+      "T_C": 8.76,
+      "non_stream_total": 14.01,
+      "stream_total": 13.559999999999999,
+      "saved": 0.45000000000000107,
+      "saved_pct": 3.2119914346895153,
+      "non_stream_first_motion": 1.2,
+      "stream_first_motion": 0.75
+     }
+    ]
+   },
+   {
+    "scale": 2.0,
+    "n": 6,
+    "non_stream_success_rate": 1.0,
+    "stream_success_rate": 1.0,
+    "non_stream_first_motion_mean": 4.8,
+    "stream_first_motion_mean": 3.0,
+    "non_stream_total_mean": 18.06,
+    "stream_total_mean": 16.26,
+    "saved_mean": 1.8,
+    "saved_median": 1.8,
+    "saved_pct_mean": 10.0,
+    "T_A_mean": 2.305,
+    "T_B_mean": 1.845,
+    "T_C_mean": 9.11,
+    "prealign_done_rate": 0.0,
+    "per_episode": [
+     {
+      "ep": 0,
+      "t_full": 4.8,
+      "tau_onset": 3.0,
+      "T_A": 2.46,
+      "T_B": 1.62,
+      "T_C": 9.72,
+      "non_stream_total": 18.6,
+      "stream_total": 16.8,
+      "saved": 1.8000000000000007,
+      "saved_pct": 9.677419354838712,
+      "non_stream_first_motion": 4.8,
+      "stream_first_motion": 3.0
+     },
+     {
+      "ep": 1,
+      "t_full": 4.8,
+      "tau_onset": 3.0,
+      "T_A": 2.22,
+      "T_B": 2.01,
+      "T_C": 9.0,
+      "non_stream_total": 18.03,
+      "stream_total": 16.23,
+      "saved": 1.8000000000000007,
+      "saved_pct": 9.983361064891849,
+      "non_stream_first_motion": 4.8,
+      "stream_first_motion": 3.0
+     },
+     {
+      "ep": 2,
+      "t_full": 4.8,
+      "tau_onset": 3.0,
+      "T_A": 2.34,
+      "T_B": 1.83,
+      "T_C": 9.9,
+      "non_stream_total": 18.869999999999997,
+      "stream_total": 17.07,
+      "saved": 1.7999999999999972,
+      "saved_pct": 9.53895071542129,
+      "non_stream_first_motion": 4.8,
+      "stream_first_motion": 3.0
+     },
+     {
+      "ep": 3,
+      "t_full": 4.8,
+      "tau_onset": 3.0,
+      "T_A": 2.28,
+      "T_B": 1.98,
+      "T_C": 7.02,
+      "non_stream_total": 16.08,
+      "stream_total": 14.28,
+      "saved": 1.799999999999999,
+      "saved_pct": 11.194029850746263,
+      "non_stream_first_motion": 4.8,
+      "stream_first_motion": 3.0
+     },
+     {
+      "ep": 4,
+      "t_full": 4.8,
+      "tau_onset": 3.0,
+      "T_A": 2.13,
+      "T_B": 1.98,
+      "T_C": 10.26,
+      "non_stream_total": 19.17,
+      "stream_total": 17.369999999999997,
+      "saved": 1.8000000000000043,
+      "saved_pct": 9.38967136150237,
+      "non_stream_first_motion": 4.8,
+      "stream_first_motion": 3.0
+     },
+     {
+      "ep": 5,
+      "t_full": 4.8,
+      "tau_onset": 3.0,
+      "T_A": 2.4,
+      "T_B": 1.65,
+      "T_C": 8.76,
+      "non_stream_total": 17.61,
+      "stream_total": 15.81,
+      "saved": 1.799999999999999,
+      "saved_pct": 10.221465076660982,
+      "non_stream_first_motion": 4.8,
+      "stream_first_motion": 3.0
+     }
+    ]
+   }
+  ],
+  "equiv_max_dxy_mm": 0.0,
+  "drops": [
+   46.97,
+   37.55,
+   29.59,
+   37.78,
+   46.0,
+   35.36
+  ],
+  "topcam_err_mm": [
+   0.71,
+   1.17,
+   0.78,
+   0.85,
+   0.72,
+   0.42
+  ],
+  "wrist_err_mm": [
+   0.65,
+   0.41,
+   0.52,
+   0.36,
+   0.24,
+   0.55
+  ]
+ },
+ "episodes": [
+  {
+   "idx": 0,
+   "seed": 20261228,
+   "bx": -0.1469,
+   "by": 0.0501,
+   "tx": 0.0868,
+   "ty": 0.0399,
+   "timing_id": "fake0",
+   "timing_category": "inside_single",
+   "t_full_s": 2.4,
+   "tau_onset_s": 1.5,
+   "n_tokens": 7,
+   "non_stream": {
+    "schedule": "non_stream",
+    "final_xy": [
+     0.13373,
+     0.04184
+    ],
+    "final_z": 0.02787,
+    "in_basket": true,
+    "drop_err_mm": 46.97,
+    "success": true,
+    "T_A_s": 2.46,
+    "T_B_s": 1.62,
+    "T_C_s": 9.72,
+    "d_time_s": 13.8,
+    "stage_a_pre_s": 0.0,
+    "first_motion_s": 2.4,
+    "completion_s": 16.2,
+    "n_ticks": {
+     "A": 82,
+     "B": 54,
+     "C": 324
+    },
+    "exec_info": {
+     "obs": [
+      {
+       "stage": "A",
+       "kind": "topcam",
+       "est": [
+        -0.1471,
+        0.0508
+       ],
+       "err_mm": 0.71
+      },
+      {
+       "iter": 0,
+       "prior": [
+        -0.1471,
+        0.0508
+       ],
+       "found": true,
+       "world": [
+        -0.1475,
+        0.0498
+       ],
+       "err_after_mm": 0.65,
+       "clipped": false,
+       "area": 19292,
+       "stage": "B",
+       "kind": "wrist"
+      }
+     ],
+     "misses": [],
+     "moves": [
+      {
+       "stage": "A",
+       "name": "A",
+       "target": [
+        -0.1471,
+        0.0508,
+        0.14
+       ],
+       "ik_pe_mm": 17.65
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.1475,
+        0.0498,
+        0.05
+       ],
+       "ik_pe_mm": 0.03
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.1475,
+        0.0498,
+        0.19
+       ],
+       "ik_pe_mm": 13.26
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0868,
+        0.0399,
+        0.2
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0643,
+        0.0439,
+        0.1527
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0868,
+        0.0399,
+        0.22
+       ],
+       "ik_pe_mm": 9.73
+      }
+     ],
+     "stage_b": {
+      "xy_used": [
+       -0.1475,
+       0.0498
+      ],
+      "xy_used_err_mm": 0.65
+     },
+     "release_block_pred": [
+      0.0847,
+      0.0424,
+      0.1542
+     ],
+     "stage_c": {
+      "target": [
+       0.0868,
+       0.0399
+      ],
+      "final_tcp": [
+       -0.5101,
+       0.675,
+       0.3808
+      ]
+     }
+    }
+   },
+   "stream": {
+    "schedule": "stream",
+    "final_xy": [
+     0.13373,
+     0.04184
+    ],
+    "final_z": 0.02787,
+    "in_basket": true,
+    "drop_err_mm": 46.97,
+    "success": true,
+    "T_A_s": 2.46,
+    "T_B_s": 1.62,
+    "T_C_s": 9.72,
+    "d_time_s": 13.8,
+    "stage_a_pre_s": 0.9,
+    "first_motion_s": 1.5,
+    "completion_s": 15.3,
+    "n_ticks": {
+     "A": 82,
+     "B": 54,
+     "C": 324
+    },
+    "exec_info": {
+     "obs": [
+      {
+       "stage": "A",
+       "kind": "topcam",
+       "est": [
+        -0.1471,
+        0.0508
+       ],
+       "err_mm": 0.71
+      },
+      {
+       "iter": 0,
+       "prior": [
+        -0.1471,
+        0.0508
+       ],
+       "found": true,
+       "world": [
+        -0.1475,
+        0.0498
+       ],
+       "err_after_mm": 0.65,
+       "clipped": false,
+       "area": 19292,
+       "stage": "B",
+       "kind": "wrist"
+      }
+     ],
+     "misses": [],
+     "moves": [
+      {
+       "stage": "A",
+       "name": "A",
+       "target": [
+        -0.1471,
+        0.0508,
+        0.14
+       ],
+       "ik_pe_mm": 17.65
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.1475,
+        0.0498,
+        0.05
+       ],
+       "ik_pe_mm": 0.03
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.1475,
+        0.0498,
+        0.19
+       ],
+       "ik_pe_mm": 13.26
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0868,
+        0.0399,
+        0.2
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0643,
+        0.0439,
+        0.1527
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0868,
+        0.0399,
+        0.22
+       ],
+       "ik_pe_mm": 9.73
+      }
+     ],
+     "stage_b": {
+      "xy_used": [
+       -0.1475,
+       0.0498
+      ],
+      "xy_used_err_mm": 0.65
+     },
+     "release_block_pred": [
+      0.0847,
+      0.0424,
+      0.1542
+     ],
+     "stage_c": {
+      "target": [
+       0.0868,
+       0.0399
+      ],
+      "final_tcp": [
+       -0.5101,
+       0.675,
+       0.3808
+      ]
+     }
+    }
+   },
+   "equiv_dxy_mm": 0.0,
+   "saved_s": 0.9,
+   "non_stream_success": true,
+   "stream_success": true
+  },
+  {
+   "idx": 1,
+   "seed": 20261229,
+   "bx": -0.2362,
+   "by": 0.0264,
+   "tx": 0.0713,
+   "ty": 0.0105,
+   "timing_id": "fake0",
+   "timing_category": "inside_single",
+   "t_full_s": 2.4,
+   "tau_onset_s": 1.5,
+   "n_tokens": 7,
+   "non_stream": {
+    "schedule": "non_stream",
+    "final_xy": [
+     0.10879,
+     0.00835
+    ],
+    "final_z": 0.02787,
+    "in_basket": true,
+    "drop_err_mm": 37.55,
+    "success": true,
+    "T_A_s": 2.22,
+    "T_B_s": 2.01,
+    "T_C_s": 9.0,
+    "d_time_s": 13.23,
+    "stage_a_pre_s": 0.0,
+    "first_motion_s": 2.4,
+    "completion_s": 15.63,
+    "n_ticks": {
+     "A": 74,
+     "B": 67,
+     "C": 300
+    },
+    "exec_info": {
+     "obs": [
+      {
+       "stage": "A",
+       "kind": "topcam",
+       "est": [
+        -0.2371,
+        0.0271
+       ],
+       "err_mm": 1.17
+      },
+      {
+       "iter": 0,
+       "prior": [
+        -0.2371,
+        0.0271
+       ],
+       "found": true,
+       "world": [
+        -0.2364,
+        0.026
+       ],
+       "err_after_mm": 0.41,
+       "clipped": false,
+       "area": 18764,
+       "stage": "B",
+       "kind": "wrist"
+      }
+     ],
+     "misses": [],
+     "moves": [
+      {
+       "stage": "A",
+       "name": "A",
+       "target": [
+        -0.2371,
+        0.0271,
+        0.14
+       ],
+       "ik_pe_mm": 1.01
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.2364,
+        0.026,
+        0.05
+       ],
+       "ik_pe_mm": 0.06
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.2364,
+        0.026,
+        0.19
+       ],
+       "ik_pe_mm": 13.35
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0713,
+        0.0105,
+        0.2
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.049,
+        0.0163,
+        0.1609
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0713,
+        0.0105,
+        0.22
+       ],
+       "ik_pe_mm": 14.04
+      }
+     ],
+     "stage_b": {
+      "xy_used": [
+       -0.2364,
+       0.026
+      ],
+      "xy_used_err_mm": 0.41
+     },
+     "release_block_pred": [
+      0.0702,
+      0.0125,
+      0.1561
+     ],
+     "stage_c": {
+      "target": [
+       0.0713,
+       0.0105
+      ],
+      "final_tcp": [
+       -0.5101,
+       0.6749,
+       0.381
+      ]
+     }
+    }
+   },
+   "stream": {
+    "schedule": "stream",
+    "final_xy": [
+     0.10879,
+     0.00835
+    ],
+    "final_z": 0.02787,
+    "in_basket": true,
+    "drop_err_mm": 37.55,
+    "success": true,
+    "T_A_s": 2.22,
+    "T_B_s": 2.01,
+    "T_C_s": 9.0,
+    "d_time_s": 13.23,
+    "stage_a_pre_s": 0.9,
+    "first_motion_s": 1.5,
+    "completion_s": 14.73,
+    "n_ticks": {
+     "A": 74,
+     "B": 67,
+     "C": 300
+    },
+    "exec_info": {
+     "obs": [
+      {
+       "stage": "A",
+       "kind": "topcam",
+       "est": [
+        -0.2371,
+        0.0271
+       ],
+       "err_mm": 1.17
+      },
+      {
+       "iter": 0,
+       "prior": [
+        -0.2371,
+        0.0271
+       ],
+       "found": true,
+       "world": [
+        -0.2364,
+        0.026
+       ],
+       "err_after_mm": 0.41,
+       "clipped": false,
+       "area": 18764,
+       "stage": "B",
+       "kind": "wrist"
+      }
+     ],
+     "misses": [],
+     "moves": [
+      {
+       "stage": "A",
+       "name": "A",
+       "target": [
+        -0.2371,
+        0.0271,
+        0.14
+       ],
+       "ik_pe_mm": 1.01
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.2364,
+        0.026,
+        0.05
+       ],
+       "ik_pe_mm": 0.06
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.2364,
+        0.026,
+        0.19
+       ],
+       "ik_pe_mm": 13.35
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0713,
+        0.0105,
+        0.2
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.049,
+        0.0163,
+        0.1609
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0713,
+        0.0105,
+        0.22
+       ],
+       "ik_pe_mm": 14.04
+      }
+     ],
+     "stage_b": {
+      "xy_used": [
+       -0.2364,
+       0.026
+      ],
+      "xy_used_err_mm": 0.41
+     },
+     "release_block_pred": [
+      0.0702,
+      0.0125,
+      0.1561
+     ],
+     "stage_c": {
+      "target": [
+       0.0713,
+       0.0105
+      ],
+      "final_tcp": [
+       -0.5101,
+       0.6749,
+       0.381
+      ]
+     }
+    }
+   },
+   "equiv_dxy_mm": 0.0,
+   "saved_s": 0.9,
+   "non_stream_success": true,
+   "stream_success": true
+  },
+  {
+   "idx": 2,
+   "seed": 20261230,
+   "bx": -0.1718,
+   "by": -0.0009,
+   "tx": 0.0854,
+   "ty": 0.0001,
+   "timing_id": "fake0",
+   "timing_category": "inside_single",
+   "t_full_s": 2.4,
+   "tau_onset_s": 1.5,
+   "n_tokens": 7,
+   "non_stream": {
+    "schedule": "non_stream",
+    "final_xy": [
+     0.11494,
+     0.00172
+    ],
+    "final_z": 0.02787,
+    "in_basket": true,
+    "drop_err_mm": 29.59,
+    "success": true,
+    "T_A_s": 2.34,
+    "T_B_s": 1.83,
+    "T_C_s": 9.9,
+    "d_time_s": 14.07,
+    "stage_a_pre_s": 0.0,
+    "first_motion_s": 2.4,
+    "completion_s": 16.47,
+    "n_ticks": {
+     "A": 78,
+     "B": 61,
+     "C": 330
+    },
+    "exec_info": {
+     "obs": [
+      {
+       "stage": "A",
+       "kind": "topcam",
+       "est": [
+        -0.1725,
+        -0.0006
+       ],
+       "err_mm": 0.78
+      },
+      {
+       "iter": 0,
+       "prior": [
+        -0.1725,
+        -0.0006
+       ],
+       "found": true,
+       "world": [
+        -0.1722,
+        -0.0012
+       ],
+       "err_after_mm": 0.52,
+       "clipped": false,
+       "area": 19160,
+       "stage": "B",
+       "kind": "wrist"
+      }
+     ],
+     "misses": [],
+     "moves": [
+      {
+       "stage": "A",
+       "name": "A",
+       "target": [
+        -0.1725,
+        -0.0006,
+        0.14
+       ],
+       "ik_pe_mm": 9.94
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.1722,
+        -0.0012,
+        0.05
+       ],
+       "ik_pe_mm": 0.02
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.1722,
+        -0.0012,
+        0.19
+       ],
+       "ik_pe_mm": 12.77
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0854,
+        0.0001,
+        0.2
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0617,
+        0.0064,
+        0.1616
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0854,
+        0.0001,
+        0.22
+       ],
+       "ik_pe_mm": 10.58
+      }
+     ],
+     "stage_b": {
+      "xy_used": [
+       -0.1722,
+       -0.0012
+      ],
+      "xy_used_err_mm": 0.52
+     },
+     "release_block_pred": [
+      0.0841,
+      0.0024,
+      0.1563
+     ],
+     "stage_c": {
+      "target": [
+       0.0854,
+       0.0001
+      ],
+      "final_tcp": [
+       -0.5097,
+       0.675,
+       0.3808
+      ]
+     }
+    }
+   },
+   "stream": {
+    "schedule": "stream",
+    "final_xy": [
+     0.11494,
+     0.00172
+    ],
+    "final_z": 0.02787,
+    "in_basket": true,
+    "drop_err_mm": 29.59,
+    "success": true,
+    "T_A_s": 2.34,
+    "T_B_s": 1.83,
+    "T_C_s": 9.9,
+    "d_time_s": 14.07,
+    "stage_a_pre_s": 0.9,
+    "first_motion_s": 1.5,
+    "completion_s": 15.57,
+    "n_ticks": {
+     "A": 78,
+     "B": 61,
+     "C": 330
+    },
+    "exec_info": {
+     "obs": [
+      {
+       "stage": "A",
+       "kind": "topcam",
+       "est": [
+        -0.1725,
+        -0.0006
+       ],
+       "err_mm": 0.78
+      },
+      {
+       "iter": 0,
+       "prior": [
+        -0.1725,
+        -0.0006
+       ],
+       "found": true,
+       "world": [
+        -0.1722,
+        -0.0012
+       ],
+       "err_after_mm": 0.52,
+       "clipped": false,
+       "area": 19160,
+       "stage": "B",
+       "kind": "wrist"
+      }
+     ],
+     "misses": [],
+     "moves": [
+      {
+       "stage": "A",
+       "name": "A",
+       "target": [
+        -0.1725,
+        -0.0006,
+        0.14
+       ],
+       "ik_pe_mm": 9.94
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.1722,
+        -0.0012,
+        0.05
+       ],
+       "ik_pe_mm": 0.02
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.1722,
+        -0.0012,
+        0.19
+       ],
+       "ik_pe_mm": 12.77
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0854,
+        0.0001,
+        0.2
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0617,
+        0.0064,
+        0.1616
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0854,
+        0.0001,
+        0.22
+       ],
+       "ik_pe_mm": 10.58
+      }
+     ],
+     "stage_b": {
+      "xy_used": [
+       -0.1722,
+       -0.0012
+      ],
+      "xy_used_err_mm": 0.52
+     },
+     "release_block_pred": [
+      0.0841,
+      0.0024,
+      0.1563
+     ],
+     "stage_c": {
+      "target": [
+       0.0854,
+       0.0001
+      ],
+      "final_tcp": [
+       -0.5097,
+       0.675,
+       0.3808
+      ]
+     }
+    }
+   },
+   "equiv_dxy_mm": 0.0,
+   "saved_s": 0.9,
+   "non_stream_success": true,
+   "stream_success": true
+  },
+  {
+   "idx": 3,
+   "seed": 20261231,
+   "bx": -0.2187,
+   "by": 0.0374,
+   "tx": 0.0507,
+   "ty": 0.0028,
+   "timing_id": "fake0",
+   "timing_category": "inside_single",
+   "t_full_s": 2.4,
+   "tau_onset_s": 1.5,
+   "n_tokens": 7,
+   "non_stream": {
+    "schedule": "non_stream",
+    "final_xy": [
+     0.08843,
+     0.00078
+    ],
+    "final_z": 0.02787,
+    "in_basket": true,
+    "drop_err_mm": 37.78,
+    "success": true,
+    "T_A_s": 2.28,
+    "T_B_s": 1.98,
+    "T_C_s": 7.02,
+    "d_time_s": 11.28,
+    "stage_a_pre_s": 0.0,
+    "first_motion_s": 2.4,
+    "completion_s": 13.68,
+    "n_ticks": {
+     "A": 76,
+     "B": 66,
+     "C": 234
+    },
+    "exec_info": {
+     "obs": [
+      {
+       "stage": "A",
+       "kind": "topcam",
+       "est": [
+        -0.2192,
+        0.0381
+       ],
+       "err_mm": 0.85
+      },
+      {
+       "iter": 0,
+       "prior": [
+        -0.2192,
+        0.0381
+       ],
+       "found": true,
+       "world": [
+        -0.2188,
+        0.0371
+       ],
+       "err_after_mm": 0.36,
+       "clipped": false,
+       "area": 18810,
+       "stage": "B",
+       "kind": "wrist"
+      }
+     ],
+     "misses": [],
+     "moves": [
+      {
+       "stage": "A",
+       "name": "A",
+       "target": [
+        -0.2192,
+        0.0381,
+        0.14
+       ],
+       "ik_pe_mm": 2.61
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.2188,
+        0.0371,
+        0.05
+       ],
+       "ik_pe_mm": 0.04
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.2188,
+        0.0371,
+        0.19
+       ],
+       "ik_pe_mm": 12.87
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0507,
+        0.0028,
+        0.2
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0283,
+        0.0091,
+        0.1617
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0507,
+        0.0028,
+        0.22
+       ],
+       "ik_pe_mm": 9.89
+      }
+     ],
+     "stage_b": {
+      "xy_used": [
+       -0.2188,
+       0.0371
+      ],
+      "xy_used_err_mm": 0.36
+     },
+     "release_block_pred": [
+      0.0496,
+      0.0047,
+      0.155
+     ],
+     "stage_c": {
+      "target": [
+       0.0507,
+       0.0028
+      ],
+      "final_tcp": [
+       -0.5135,
+       0.6748,
+       0.3814
+      ]
+     }
+    }
+   },
+   "stream": {
+    "schedule": "stream",
+    "final_xy": [
+     0.08843,
+     0.00078
+    ],
+    "final_z": 0.02787,
+    "in_basket": true,
+    "drop_err_mm": 37.78,
+    "success": true,
+    "T_A_s": 2.28,
+    "T_B_s": 1.98,
+    "T_C_s": 7.02,
+    "d_time_s": 11.28,
+    "stage_a_pre_s": 0.9,
+    "first_motion_s": 1.5,
+    "completion_s": 12.78,
+    "n_ticks": {
+     "A": 76,
+     "B": 66,
+     "C": 234
+    },
+    "exec_info": {
+     "obs": [
+      {
+       "stage": "A",
+       "kind": "topcam",
+       "est": [
+        -0.2192,
+        0.0381
+       ],
+       "err_mm": 0.85
+      },
+      {
+       "iter": 0,
+       "prior": [
+        -0.2192,
+        0.0381
+       ],
+       "found": true,
+       "world": [
+        -0.2188,
+        0.0371
+       ],
+       "err_after_mm": 0.36,
+       "clipped": false,
+       "area": 18810,
+       "stage": "B",
+       "kind": "wrist"
+      }
+     ],
+     "misses": [],
+     "moves": [
+      {
+       "stage": "A",
+       "name": "A",
+       "target": [
+        -0.2192,
+        0.0381,
+        0.14
+       ],
+       "ik_pe_mm": 2.61
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.2188,
+        0.0371,
+        0.05
+       ],
+       "ik_pe_mm": 0.04
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.2188,
+        0.0371,
+        0.19
+       ],
+       "ik_pe_mm": 12.87
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0507,
+        0.0028,
+        0.2
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0283,
+        0.0091,
+        0.1617
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0507,
+        0.0028,
+        0.22
+       ],
+       "ik_pe_mm": 9.89
+      }
+     ],
+     "stage_b": {
+      "xy_used": [
+       -0.2188,
+       0.0371
+      ],
+      "xy_used_err_mm": 0.36
+     },
+     "release_block_pred": [
+      0.0496,
+      0.0047,
+      0.155
+     ],
+     "stage_c": {
+      "target": [
+       0.0507,
+       0.0028
+      ],
+      "final_tcp": [
+       -0.5135,
+       0.6748,
+       0.3814
+      ]
+     }
+    }
+   },
+   "equiv_dxy_mm": 0.0,
+   "saved_s": 0.9,
+   "non_stream_success": true,
+   "stream_success": true
+  },
+  {
+   "idx": 4,
+   "seed": 20261232,
+   "bx": -0.228,
+   "by": 0.0058,
+   "tx": 0.087,
+   "ty": -0.0032,
+   "timing_id": "fake0",
+   "timing_category": "inside_single",
+   "t_full_s": 2.4,
+   "tau_onset_s": 1.5,
+   "n_tokens": 7,
+   "non_stream": {
+    "schedule": "non_stream",
+    "final_xy": [
+     0.133,
+     -0.00261
+    ],
+    "final_z": 0.02787,
+    "in_basket": true,
+    "drop_err_mm": 46.0,
+    "success": true,
+    "T_A_s": 2.13,
+    "T_B_s": 1.98,
+    "T_C_s": 10.26,
+    "d_time_s": 14.37,
+    "stage_a_pre_s": 0.0,
+    "first_motion_s": 2.4,
+    "completion_s": 16.77,
+    "n_ticks": {
+     "A": 71,
+     "B": 66,
+     "C": 342
+    },
+    "exec_info": {
+     "obs": [
+      {
+       "stage": "A",
+       "kind": "topcam",
+       "est": [
+        -0.2285,
+        0.0063
+       ],
+       "err_mm": 0.72
+      },
+      {
+       "iter": 0,
+       "prior": [
+        -0.2285,
+        0.0063
+       ],
+       "found": true,
+       "world": [
+        -0.2282,
+        0.0057
+       ],
+       "err_after_mm": 0.24,
+       "clipped": false,
+       "area": 18777,
+       "stage": "B",
+       "kind": "wrist"
+      }
+     ],
+     "misses": [],
+     "moves": [
+      {
+       "stage": "A",
+       "name": "A",
+       "target": [
+        -0.2285,
+        0.0063,
+        0.14
+       ],
+       "ik_pe_mm": 1.51
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.2282,
+        0.0057,
+        0.05
+       ],
+       "ik_pe_mm": 0.05
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.2282,
+        0.0057,
+        0.19
+       ],
+       "ik_pe_mm": 13.13
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.087,
+        -0.0032,
+        0.2
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0645,
+        0.0031,
+        0.1605
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.087,
+        -0.0032,
+        0.22
+       ],
+       "ik_pe_mm": 10.09
+      }
+     ],
+     "stage_b": {
+      "xy_used": [
+       -0.2282,
+       0.0057
+      ],
+      "xy_used_err_mm": 0.24
+     },
+     "release_block_pred": [
+      0.0857,
+      -0.0009,
+      0.1564
+     ],
+     "stage_c": {
+      "target": [
+       0.087,
+       -0.0032
+      ],
+      "final_tcp": [
+       -0.5097,
+       0.675,
+       0.3808
+      ]
+     }
+    }
+   },
+   "stream": {
+    "schedule": "stream",
+    "final_xy": [
+     0.133,
+     -0.00261
+    ],
+    "final_z": 0.02787,
+    "in_basket": true,
+    "drop_err_mm": 46.0,
+    "success": true,
+    "T_A_s": 2.13,
+    "T_B_s": 1.98,
+    "T_C_s": 10.26,
+    "d_time_s": 14.37,
+    "stage_a_pre_s": 0.9,
+    "first_motion_s": 1.5,
+    "completion_s": 15.87,
+    "n_ticks": {
+     "A": 71,
+     "B": 66,
+     "C": 342
+    },
+    "exec_info": {
+     "obs": [
+      {
+       "stage": "A",
+       "kind": "topcam",
+       "est": [
+        -0.2285,
+        0.0063
+       ],
+       "err_mm": 0.72
+      },
+      {
+       "iter": 0,
+       "prior": [
+        -0.2285,
+        0.0063
+       ],
+       "found": true,
+       "world": [
+        -0.2282,
+        0.0057
+       ],
+       "err_after_mm": 0.24,
+       "clipped": false,
+       "area": 18777,
+       "stage": "B",
+       "kind": "wrist"
+      }
+     ],
+     "misses": [],
+     "moves": [
+      {
+       "stage": "A",
+       "name": "A",
+       "target": [
+        -0.2285,
+        0.0063,
+        0.14
+       ],
+       "ik_pe_mm": 1.51
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.2282,
+        0.0057,
+        0.05
+       ],
+       "ik_pe_mm": 0.05
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.2282,
+        0.0057,
+        0.19
+       ],
+       "ik_pe_mm": 13.13
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.087,
+        -0.0032,
+        0.2
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0645,
+        0.0031,
+        0.1605
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.087,
+        -0.0032,
+        0.22
+       ],
+       "ik_pe_mm": 10.09
+      }
+     ],
+     "stage_b": {
+      "xy_used": [
+       -0.2282,
+       0.0057
+      ],
+      "xy_used_err_mm": 0.24
+     },
+     "release_block_pred": [
+      0.0857,
+      -0.0009,
+      0.1564
+     ],
+     "stage_c": {
+      "target": [
+       0.087,
+       -0.0032
+      ],
+      "final_tcp": [
+       -0.5097,
+       0.675,
+       0.3808
+      ]
+     }
+    }
+   },
+   "equiv_dxy_mm": 0.0,
+   "saved_s": 0.9,
+   "non_stream_success": true,
+   "stream_success": true
+  },
+  {
+   "idx": 5,
+   "seed": 20261233,
+   "bx": -0.1577,
+   "by": -0.0296,
+   "tx": 0.0639,
+   "ty": 0.0103,
+   "timing_id": "fake0",
+   "timing_category": "inside_single",
+   "t_full_s": 2.4,
+   "tau_onset_s": 1.5,
+   "n_tokens": 7,
+   "non_stream": {
+    "schedule": "non_stream",
+    "final_xy": [
+     0.09926,
+     0.00956
+    ],
+    "final_z": 0.02787,
+    "in_basket": true,
+    "drop_err_mm": 35.36,
+    "success": true,
+    "T_A_s": 2.4,
+    "T_B_s": 1.65,
+    "T_C_s": 8.76,
+    "d_time_s": 12.81,
+    "stage_a_pre_s": 0.0,
+    "first_motion_s": 2.4,
+    "completion_s": 15.21,
+    "n_ticks": {
+     "A": 80,
+     "B": 55,
+     "C": 292
+    },
+    "exec_info": {
+     "obs": [
+      {
+       "stage": "A",
+       "kind": "topcam",
+       "est": [
+        -0.1581,
+        -0.0294
+       ],
+       "err_mm": 0.42
+      },
+      {
+       "iter": 0,
+       "prior": [
+        -0.1581,
+        -0.0294
+       ],
+       "found": true,
+       "world": [
+        -0.1582,
+        -0.0296
+       ],
+       "err_after_mm": 0.55,
+       "clipped": false,
+       "area": 19280,
+       "stage": "B",
+       "kind": "wrist"
+      }
+     ],
+     "misses": [],
+     "moves": [
+      {
+       "stage": "A",
+       "name": "A",
+       "target": [
+        -0.1581,
+        -0.0294,
+        0.14
+       ],
+       "ik_pe_mm": 13.81
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.1582,
+        -0.0296,
+        0.05
+       ],
+       "ik_pe_mm": 0.03
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.1582,
+        -0.0296,
+        0.19
+       ],
+       "ik_pe_mm": 13.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0639,
+        0.0103,
+        0.2
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0417,
+        0.0152,
+        0.1536
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0639,
+        0.0103,
+        0.22
+       ],
+       "ik_pe_mm": 15.4
+      }
+     ],
+     "stage_b": {
+      "xy_used": [
+       -0.1582,
+       -0.0296
+      ],
+      "xy_used_err_mm": 0.55
+     },
+     "release_block_pred": [
+      0.0622,
+      0.0126,
+      0.1536
+     ],
+     "stage_c": {
+      "target": [
+       0.0639,
+       0.0103
+      ],
+      "final_tcp": [
+       -0.5103,
+       0.6749,
+       0.381
+      ]
+     }
+    }
+   },
+   "stream": {
+    "schedule": "stream",
+    "final_xy": [
+     0.09926,
+     0.00956
+    ],
+    "final_z": 0.02787,
+    "in_basket": true,
+    "drop_err_mm": 35.36,
+    "success": true,
+    "T_A_s": 2.4,
+    "T_B_s": 1.65,
+    "T_C_s": 8.76,
+    "d_time_s": 12.81,
+    "stage_a_pre_s": 0.9,
+    "first_motion_s": 1.5,
+    "completion_s": 14.31,
+    "n_ticks": {
+     "A": 80,
+     "B": 55,
+     "C": 292
+    },
+    "exec_info": {
+     "obs": [
+      {
+       "stage": "A",
+       "kind": "topcam",
+       "est": [
+        -0.1581,
+        -0.0294
+       ],
+       "err_mm": 0.42
+      },
+      {
+       "iter": 0,
+       "prior": [
+        -0.1581,
+        -0.0294
+       ],
+       "found": true,
+       "world": [
+        -0.1582,
+        -0.0296
+       ],
+       "err_after_mm": 0.55,
+       "clipped": false,
+       "area": 19280,
+       "stage": "B",
+       "kind": "wrist"
+      }
+     ],
+     "misses": [],
+     "moves": [
+      {
+       "stage": "A",
+       "name": "A",
+       "target": [
+        -0.1581,
+        -0.0294,
+        0.14
+       ],
+       "ik_pe_mm": 13.81
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.1582,
+        -0.0296,
+        0.05
+       ],
+       "ik_pe_mm": 0.03
+      },
+      {
+       "stage": "B",
+       "name": "B",
+       "target": [
+        -0.1582,
+        -0.0296,
+        0.19
+       ],
+       "ik_pe_mm": 13.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0639,
+        0.0103,
+        0.2
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0417,
+        0.0152,
+        0.1536
+       ],
+       "ik_pe_mm": 0.0
+      },
+      {
+       "stage": "C",
+       "name": "C",
+       "target": [
+        0.0639,
+        0.0103,
+        0.22
+       ],
+       "ik_pe_mm": 15.4
+      }
+     ],
+     "stage_b": {
+      "xy_used": [
+       -0.1582,
+       -0.0296
+      ],
+      "xy_used_err_mm": 0.55
+     },
+     "release_block_pred": [
+      0.0622,
+      0.0126,
+      0.1536
+     ],
+     "stage_c": {
+      "target": [
+       0.0639,
+       0.0103
+      ],
+      "final_tcp": [
+       -0.5103,
+       0.6749,
+       0.381
+      ]
+     }
+    }
+   },
+   "equiv_dxy_mm": 0.0,
+   "saved_s": 0.9,
+   "non_stream_success": true,
+   "stream_success": true
+  }
+ ]
+}

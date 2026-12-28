@@ -1,0 +1,5234 @@
+{
+  "ckpt": "C:\\Users\\tzh03\\Downloads\\复现结果\\P5_视觉在环DAgger\\ckpts\\formal_s0_r1.pt",
+  "n_tasks": 60,
+  "dsl_equiv_count": {
+    "lora": 60,
+    "qwen3vl": 60
+  },
+  "summary": {
+    "oracle|clean": {
+      "B1_ik_openloop": {
+        "n": 60,
+        "n_ok": 39,
+        "success_rate": 0.65,
+        "sim_time_mean_s": 4.886,
+        "by_category": {
+          "at_abs": "16/20",
+          "at_area": "5/10",
+          "in_hard": "11/15",
+          "in_mid": "7/15"
+        }
+      },
+      "B2_ik_closedloop": {
+        "n": 60,
+        "n_ok": 53,
+        "success_rate": 0.8833,
+        "sim_time_mean_s": 5.988,
+        "by_category": {
+          "at_abs": "18/20",
+          "at_area": "8/10",
+          "in_hard": "12/15",
+          "in_mid": "15/15"
+        }
+      },
+      "P_policy_only": {
+        "n": 60,
+        "n_ok": 26,
+        "success_rate": 0.4333,
+        "sim_time_mean_s": 8.8,
+        "time_to_first_success_mean_s": 4.791,
+        "monitor_confusion": {
+          "TP": 26,
+          "FP": 0,
+          "TN": 34,
+          "FN": 0
+        },
+        "monitor_precision": 1.0,
+        "monitor_recall": 1.0,
+        "by_category": {
+          "at_abs": "0/20",
+          "at_area": "0/10",
+          "in_hard": "12/15",
+          "in_mid": "14/15"
+        }
+      },
+      "H_router_hybrid": {
+        "n": 60,
+        "n_ok": 54,
+        "success_rate": 0.9,
+        "sim_time_mean_s": 7.731,
+        "n_fallback": 4,
+        "n_rescued": 2,
+        "policy_stage_success_rate": 0.8667,
+        "by_category": {
+          "at_abs": "18/20",
+          "at_area": "8/10",
+          "in_hard": "14/15",
+          "in_mid": "14/15"
+        }
+      },
+      "H_all_policy_first_hybrid": {
+        "n": 60,
+        "n_ok": 55,
+        "success_rate": 0.9167,
+        "sim_time_mean_s": 12.483,
+        "n_fallback": 34,
+        "n_rescued": 29,
+        "policy_stage_success_rate": 0.4333,
+        "by_category": {
+          "at_abs": "19/20",
+          "at_area": "8/10",
+          "in_hard": "14/15",
+          "in_mid": "14/15"
+        }
+      }
+    },
+    "oracle|bias2cm_glare": {
+      "B1_ik_openloop": {
+        "n": 60,
+        "n_ok": 1,
+        "success_rate": 0.0167,
+        "sim_time_mean_s": 4.902,
+        "by_category": {
+          "at_abs": "0/20",
+          "at_area": "1/10",
+          "in_hard": "0/15",
+          "in_mid": "0/15"
+        }
+      },
+      "B2_ik_closedloop": {
+        "n": 60,
+        "n_ok": 54,
+        "success_rate": 0.9,
+        "sim_time_mean_s": 6.425,
+        "by_category": {
+          "at_abs": "18/20",
+          "at_area": "9/10",
+          "in_hard": "12/15",
+          "in_mid": "15/15"
+        }
+      },
+      "P_policy_only": {
+        "n": 60,
+        "n_ok": 25,
+        "success_rate": 0.4167,
+        "sim_time_mean_s": 8.8,
+        "time_to_first_success_mean_s": 4.851,
+        "monitor_confusion": {
+          "TP": 25,
+          "FP": 0,
+          "TN": 35,
+          "FN": 0
+        },
+        "monitor_precision": 1.0,
+        "monitor_recall": 1.0,
+        "by_category": {
+          "at_abs": "0/20",
+          "at_area": "0/10",
+          "in_hard": "11/15",
+          "in_mid": "14/15"
+        }
+      },
+      "H_router_hybrid": {
+        "n": 60,
+        "n_ok": 56,
+        "success_rate": 0.9333,
+        "sim_time_mean_s": 8.129,
+        "n_fallback": 5,
+        "n_rescued": 4,
+        "policy_stage_success_rate": 0.8333,
+        "by_category": {
+          "at_abs": "18/20",
+          "at_area": "9/10",
+          "in_hard": "14/15",
+          "in_mid": "15/15"
+        }
+      },
+      "H_all_policy_first_hybrid": {
+        "n": 60,
+        "n_ok": 58,
+        "success_rate": 0.9667,
+        "sim_time_mean_s": 12.683,
+        "n_fallback": 35,
+        "n_rescued": 33,
+        "policy_stage_success_rate": 0.4167,
+        "by_category": {
+          "at_abs": "19/20",
+          "at_area": "9/10",
+          "in_hard": "15/15",
+          "in_mid": "15/15"
+        }
+      }
+    },
+    "base_llama|clean": {
+      "B2_ik_closedloop": {
+        "n": 60,
+        "n_ok": 30,
+        "success_rate": 0.5,
+        "sim_time_mean_s": 3.439,
+        "by_category": {
+          "at_abs": "3/20",
+          "at_area": "0/10",
+          "in_hard": "12/15",
+          "in_mid": "15/15"
+        }
+      },
+      "H_router_hybrid": {
+        "n": 60,
+        "n_ok": 31,
+        "success_rate": 0.5167,
+        "sim_time_mean_s": 5.181,
+        "n_fallback": 4,
+        "n_rescued": 2,
+        "by_category": {
+          "at_abs": "3/20",
+          "at_area": "0/10",
+          "in_hard": "14/15",
+          "in_mid": "14/15"
+        }
+      }
+    }
+  },
+  "per_task": [
+    [
+      "hy_00",
+      "in_mid",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.13
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 8.44
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 6.32,
+            "infer_ms_mean": 0.091,
+            "first_phys_step": 79
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.16
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 8.53
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 5.84,
+            "infer_ms_mean": 0.1,
+            "first_phys_step": 73
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 8.44
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_01",
+      "in_mid",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 5.1
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.82
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 3.92,
+            "infer_ms_mean": 0.109,
+            "first_phys_step": 49
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.19
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.91
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.0,
+            "infer_ms_mean": 0.103,
+            "first_phys_step": 50
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.82
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_02",
+      "in_mid",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.16
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.85
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.24,
+            "infer_ms_mean": 0.106,
+            "first_phys_step": 53
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.22
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.94
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.48,
+            "infer_ms_mean": 0.103,
+            "first_phys_step": 56
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.85
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_03",
+      "in_mid",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 5.1
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.82
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.4,
+            "infer_ms_mean": 0.096,
+            "first_phys_step": 55
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.13
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.88
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.48,
+            "infer_ms_mean": 0.099,
+            "first_phys_step": 56
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.82
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_04",
+      "in_mid",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 5.1
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.76
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.24,
+            "infer_ms_mean": 0.095,
+            "first_phys_step": 53
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.13
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.88
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.4,
+            "infer_ms_mean": 0.081,
+            "first_phys_step": 55
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.76
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_05",
+      "in_mid",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.16
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.82
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.092,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "vis_ok_final": false,
+            "sim_time_s": 14.59,
+            "fallback": true,
+            "phys_after_policy": false
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": false,
+            "vis_ok_final": false,
+            "sim_time_s": 16.192,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.22
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.91
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.084,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.74,
+            "fallback": true,
+            "phys_after_policy": false
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 18.202,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.82
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 14.59,
+            "fallback": true
+          }
+        }
+      }
+    ],
+    [
+      "hy_06",
+      "in_mid",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.16
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.88
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.0,
+            "infer_ms_mean": 0.084,
+            "first_phys_step": 50
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.25
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.94
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.0,
+            "infer_ms_mean": 0.095,
+            "first_phys_step": 50
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.88
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_07",
+      "in_mid",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.98
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.7
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.56,
+            "infer_ms_mean": 0.094,
+            "first_phys_step": 57
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.04
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.76
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.24,
+            "infer_ms_mean": 0.095,
+            "first_phys_step": 53
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.7
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_08",
+      "in_mid",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.95
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.7
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.16,
+            "infer_ms_mean": 0.09,
+            "first_phys_step": 52
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.98
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.76
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 3.84,
+            "infer_ms_mean": 0.095,
+            "first_phys_step": 48
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.7
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_09",
+      "in_mid",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.07
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.85
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.24,
+            "infer_ms_mean": 0.1,
+            "first_phys_step": 53
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.16
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.94
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.32,
+            "infer_ms_mean": 0.095,
+            "first_phys_step": 54
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.85
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_10",
+      "in_mid",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 5.37
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.354
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 5.2,
+            "infer_ms_mean": 0.095,
+            "first_phys_step": 65
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.37
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 9.318
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 5.36,
+            "infer_ms_mean": 0.09,
+            "first_phys_step": 67
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.354
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_11",
+      "in_mid",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 5.13
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.114
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.4,
+            "infer_ms_mean": 0.087,
+            "first_phys_step": 55
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.13
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 7.23
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.48,
+            "infer_ms_mean": 0.09,
+            "first_phys_step": 56
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.114
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_12",
+      "in_mid",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 5.31
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.264
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 5.12,
+            "infer_ms_mean": 0.088,
+            "first_phys_step": 64
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.34
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.882
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 5.12,
+            "infer_ms_mean": 0.085,
+            "first_phys_step": 64
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.264
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_13",
+      "in_mid",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.95
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.786
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.48,
+            "infer_ms_mean": 0.091,
+            "first_phys_step": 56
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.98
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 7.14
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.64,
+            "infer_ms_mean": 0.111,
+            "first_phys_step": 58
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.786
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_14",
+      "in_mid",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 5.16
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.114
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.32,
+            "infer_ms_mean": 0.104,
+            "first_phys_step": 54
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.19
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.756
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.24,
+            "infer_ms_mean": 0.103,
+            "first_phys_step": 53
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.114
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_15",
+      "in_hard",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 5.25
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.174
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.56,
+            "infer_ms_mean": 0.102,
+            "first_phys_step": 57
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.25
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.792
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.72,
+            "infer_ms_mean": 0.105,
+            "first_phys_step": 59
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.174
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_16",
+      "in_hard",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 5.31
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.0
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.08,
+            "infer_ms_mean": 0.097,
+            "first_phys_step": 51
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.28
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.0
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.08,
+            "infer_ms_mean": 0.091,
+            "first_phys_step": 51
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.0
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_17",
+      "in_hard",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.1
+          },
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 6.366
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.097,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 15.196,
+            "fallback": true,
+            "phys_after_policy": false
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 19.472,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.19
+          },
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 7.002
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.092,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "vis_ok_final": false,
+            "sim_time_s": 14.986,
+            "fallback": true,
+            "phys_after_policy": false
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 15.49,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 6.366
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 15.196,
+            "fallback": true
+          }
+        }
+      }
+    ],
+    [
+      "hy_18",
+      "in_hard",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 5.46
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.372
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 5.28,
+            "infer_ms_mean": 0.097,
+            "first_phys_step": 66
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.49
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.726
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 5.36,
+            "infer_ms_mean": 0.096,
+            "first_phys_step": 67
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.372
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_19",
+      "in_hard",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 5.01
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.73
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.24,
+            "infer_ms_mean": 0.091,
+            "first_phys_step": 53
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.07
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.79
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.4,
+            "infer_ms_mean": 0.09,
+            "first_phys_step": 55
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.73
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_20",
+      "in_hard",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.04
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.73
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.24,
+            "infer_ms_mean": 0.091,
+            "first_phys_step": 53
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.07
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.82
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.32,
+            "infer_ms_mean": 0.096,
+            "first_phys_step": 54
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.73
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_21",
+      "in_hard",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 5.4
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.282
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 5.2,
+            "infer_ms_mean": 0.093,
+            "first_phys_step": 65
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.52
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.66
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.96,
+            "infer_ms_mean": 0.093,
+            "first_phys_step": 62
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.282
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_22",
+      "in_hard",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.07
+          },
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 6.312
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.096,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "vis_ok_final": false,
+            "sim_time_s": 15.19,
+            "fallback": true,
+            "phys_after_policy": false
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": false,
+            "vis_ok_final": false,
+            "sim_time_s": 15.874,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.16
+          },
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 6.948
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.09,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 20.436,
+            "fallback": true,
+            "phys_after_policy": false
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 18.172,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 6.312
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 15.19,
+            "fallback": true
+          }
+        }
+      }
+    ],
+    [
+      "hy_23",
+      "in_hard",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 5.25
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.94
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 6.24,
+            "infer_ms_mean": 0.089,
+            "first_phys_step": 78
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.37
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.94
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 6.56,
+            "infer_ms_mean": 0.087,
+            "first_phys_step": 82
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.94
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_24",
+      "in_hard",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 5.64
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.492
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 5.84,
+            "infer_ms_mean": 0.094,
+            "first_phys_step": 73
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.55
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 7.02
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 6.0,
+            "infer_ms_mean": 0.093,
+            "first_phys_step": 75
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.492
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_25",
+      "in_hard",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 5.28
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.768
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.72,
+            "infer_ms_mean": 0.112,
+            "first_phys_step": 59
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.28
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 7.08
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.102,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 15.88,
+            "fallback": true,
+            "phys_after_policy": false
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 16.09,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.768
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_26",
+      "in_hard",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 5.31
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.234
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.64,
+            "infer_ms_mean": 0.102,
+            "first_phys_step": 58
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.28
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 7.41
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.64,
+            "infer_ms_mean": 0.092,
+            "first_phys_step": 58
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.234
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_27",
+      "in_hard",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 5.13
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.048
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.8,
+            "infer_ms_mean": 0.087,
+            "first_phys_step": 60
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.16
+          },
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 9.744
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 4.8,
+            "infer_ms_mean": 0.086,
+            "first_phys_step": 60
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.048
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_28",
+      "in_hard",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.95
+          },
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 5.904
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.094,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 15.856,
+            "fallback": true,
+            "phys_after_policy": false
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 21.858,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.98
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 8.644
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.089,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 19.478,
+            "fallback": true,
+            "phys_after_policy": false
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 24.204,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 5.904
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 15.856,
+            "fallback": true
+          }
+        }
+      }
+    ],
+    [
+      "hy_29",
+      "in_hard",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 5.55
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.444
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 7.12,
+            "infer_ms_mean": 0.092,
+            "first_phys_step": 89
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 5.46
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.972
+          },
+          "P_policy_only": {
+            "ok": true,
+            "vis_ok": true,
+            "sim_time_s": 8.8,
+            "time_to_success_s": 8.0,
+            "infer_ms_mean": 0.097,
+            "first_phys_step": 100
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.8,
+            "fallback": false,
+            "phys_after_policy": true
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.444
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 8.8,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_30",
+      "at_abs",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.53
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.6
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.11,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 6.6,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.944,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.53
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 8.682
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.109,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.682,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 15.256,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "line 2: bad target 'OFFSET_FROM(ABS(-14, -9), 0, 0)'"
+        }
+      }
+    ],
+    [
+      "hy_31",
+      "at_abs",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.56
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.448
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.099,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.448,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.248,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.53
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.982
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.096,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": false,
+            "sim_time_s": 5.982,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": false,
+            "sim_time_s": 14.782,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": false,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.448
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 5.448,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_32",
+      "at_area",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.65
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.31
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.097,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.31,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.11,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.71
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.31
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.093,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.31,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.11,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "\"unknown ref 'left_area'\""
+        }
+      }
+    ],
+    [
+      "hy_33",
+      "at_abs",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.53
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.454
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.088,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.454,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.254,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.5
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.454
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.086,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.454,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.782,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "line 3: unknown container 'left_area'"
+        }
+      }
+    ],
+    [
+      "hy_34",
+      "at_abs",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.56
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.454
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.082,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.454,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 15.31,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.5
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 8.622
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.09,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": false,
+            "sim_time_s": 8.622,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": false,
+            "sim_time_s": 17.422,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "line 2: bad target 'OFFSET_FROM(ABS(-23, -3), 0, 0)'"
+        }
+      }
+    ],
+    [
+      "hy_35",
+      "at_area",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.62
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.25
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.081,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.25,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.05,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.59
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.25
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.094,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.25,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.05,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "line 3: unknown container 'left_area'"
+        }
+      }
+    ],
+    [
+      "hy_36",
+      "at_abs",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.65
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.396
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.107,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 6.396,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 15.358,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.62
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.396
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.106,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 6.396,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 15.694,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "unit must start with PICK"
+        }
+      }
+    ],
+    [
+      "hy_37",
+      "at_abs",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.62
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.28
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.087,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.28,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.08,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.59
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.28
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.111,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.28,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.08,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "line 3: unknown container 'left_area'"
+        }
+      }
+    ],
+    [
+      "hy_38",
+      "at_area",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.65
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.31
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.106,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.31,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.11,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.62
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.31
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.093,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.31,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.11,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "line 3: unknown container 'left_area'"
+        }
+      }
+    ],
+    [
+      "hy_39",
+      "at_abs",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.53
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.19
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.096,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.19,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 13.99,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.5
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.19
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.104,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.19,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 13.99,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "unit must start with PICK"
+        }
+      }
+    ],
+    [
+      "hy_40",
+      "at_abs",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.59
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.25
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.095,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.25,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.05,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.56
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.25
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.087,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.25,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.05,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "unit must start with PICK"
+        }
+      }
+    ],
+    [
+      "hy_41",
+      "at_area",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.65
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 11.414
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.088,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 11.414,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 19.686,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.71
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 11.726
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.091,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 11.726,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 20.526,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "\"unknown ref 'left_area'\""
+        }
+      }
+    ],
+    [
+      "hy_42",
+      "at_abs",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.65
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.114
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.086,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 6.114,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.914,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.74
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.162
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.088,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 6.162,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": false,
+            "vis_ok_final": false,
+            "sim_time_s": 14.932,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "line 2: bad target 'OFFSET_FROM(ABS(-23, -11), 0, 0)'"
+        }
+      }
+    ],
+    [
+      "hy_43",
+      "at_abs",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.53
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.19
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.09,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.19,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 13.99,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.53
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.19
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.083,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.19,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 13.99,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.19
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 5.19,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_44",
+      "at_area",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.65
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.28
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.08,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.28,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.08,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.71
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.28
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.089,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.28,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.08,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "\"unknown ref 'left_area'\""
+        }
+      }
+    ],
+    [
+      "hy_45",
+      "at_abs",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.53
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.19
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.09,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.19,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 13.99,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.53
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.19
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.103,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.19,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 13.99,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "line 3: unknown container 'right_area'"
+        }
+      }
+    ],
+    [
+      "hy_46",
+      "at_abs",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.62
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.28
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.101,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.28,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.08,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.62
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.28
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.097,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.28,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.08,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "line 2: bad target 'OFFSET_FROM(ABS(-24, -9), 0, 0)'"
+        }
+      }
+    ],
+    [
+      "hy_47",
+      "at_area",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.77
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.658
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.095,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.658,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.458,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.74
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.192
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.096,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 6.192,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.992,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "line 3: unknown container 'left_area'"
+        }
+      }
+    ],
+    [
+      "hy_48",
+      "at_abs",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.5
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.16
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.088,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.16,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 13.96,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.5
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.16
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.1,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.16,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 13.96,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "line 3: unknown container 'left_area'"
+        }
+      }
+    ],
+    [
+      "hy_49",
+      "at_abs",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.5
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.16
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.099,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.16,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 13.96,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.56
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.16
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.089,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.16,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 13.96,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "unit must start with PICK"
+        }
+      }
+    ],
+    [
+      "hy_50",
+      "at_area",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.71
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.634
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.093,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.634,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.434,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.68
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 6.162
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.087,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 6.162,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.962,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "line 3: unknown container 'left_area'"
+        }
+      }
+    ],
+    [
+      "hy_51",
+      "at_abs",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.5
+          },
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 5.16
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.083,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "vis_ok_final": false,
+            "sim_time_s": 5.16,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 16.61,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.5
+          },
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 5.16
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.084,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "vis_ok_final": true,
+            "sim_time_s": 5.16,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 16.61,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 5.16
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 5.16,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_52",
+      "at_abs",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.5
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.16
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.087,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.16,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 13.96,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.5
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.16
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.092,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.16,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 13.96,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "unit must start with PICK"
+        }
+      }
+    ],
+    [
+      "hy_53",
+      "at_area",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.59
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.22
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.093,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.22,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.02,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.59
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.22
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.105,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.22,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.02,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "line 3: unknown container 'left_area'"
+        }
+      }
+    ],
+    [
+      "hy_54",
+      "at_abs",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.62
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.502
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.094,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.502,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.302,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.56
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.742
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.098,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.742,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 14.542,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "line 2: bad target 'OFFSET_FROM(ABS(-21, -3), 0, 0)'"
+        }
+      }
+    ],
+    [
+      "hy_55",
+      "at_abs",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.53
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.454
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.101,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": false,
+            "sim_time_s": 5.454,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": false,
+            "sim_time_s": 14.254,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.59
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.718
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.088,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": false,
+            "sim_time_s": 5.718,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": false,
+            "sim_time_s": 14.518,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": true,
+          "plan_semantic_ok_vs_intended": true,
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.454
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "sim_time_s": 5.454,
+            "fallback": false
+          }
+        }
+      }
+    ],
+    [
+      "hy_56",
+      "at_area",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.56
+          },
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 8.418
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.088,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "vis_ok_final": false,
+            "sim_time_s": 8.418,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": false,
+            "vis_ok_final": false,
+            "sim_time_s": 17.218,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.59
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 8.682
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.09,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 8.682,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 17.482,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "line 3: unknown container 'left_area'"
+        }
+      }
+    ],
+    [
+      "hy_57",
+      "at_abs",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.5
+          },
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 7.84
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.093,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "vis_ok_final": false,
+            "sim_time_s": 7.84,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": false,
+            "vis_ok_final": false,
+            "sim_time_s": 16.64,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.56
+          },
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 7.84
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.086,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "vis_ok_final": true,
+            "sim_time_s": 7.84,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 16.64,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "unit must start with PICK"
+        }
+      }
+    ],
+    [
+      "hy_58",
+      "at_abs",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": true,
+            "sim_time_s": 4.53
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.16
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.085,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.16,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 13.96,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.5
+          },
+          "B2_ik_closedloop": {
+            "ok": true,
+            "sim_time_s": 5.16
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.088,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 5.16,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": true,
+            "vis_ok_final": true,
+            "sim_time_s": 13.96,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "line 2: bad target 'OFFSET_FROM(ABS(-15, -4), 0, 0)'"
+        }
+      }
+    ],
+    [
+      "hy_59",
+      "at_area",
+      {
+        "oracle|clean": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.68
+          },
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 5.28
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.086,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "vis_ok_final": false,
+            "sim_time_s": 5.28,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": false,
+            "vis_ok_final": false,
+            "sim_time_s": 19.74,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "oracle|bias2cm_glare": {
+          "B1_ik_openloop": {
+            "ok": false,
+            "sim_time_s": 4.59
+          },
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 5.28
+          },
+          "P_policy_only": {
+            "ok": false,
+            "vis_ok": false,
+            "sim_time_s": 8.8,
+            "time_to_success_s": null,
+            "infer_ms_mean": 0.087,
+            "first_phys_step": null
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "vis_ok_final": false,
+            "sim_time_s": 5.28,
+            "fallback": false,
+            "routed_to_ik": true,
+            "phys_after_policy": null
+          },
+          "H_all_policy_first_hybrid": {
+            "final_phys": false,
+            "vis_ok_final": false,
+            "sim_time_s": 15.28,
+            "fallback": true,
+            "phys_after_policy": false
+          }
+        },
+        "base_llama|clean": {
+          "plan_valid": false,
+          "B2_ik_closedloop": {
+            "ok": false,
+            "sim_time_s": 0.0
+          },
+          "H_router_hybrid": {
+            "final_phys": false,
+            "sim_time_s": 0.0,
+            "fallback": false
+          },
+          "err": "\"unknown ref 'left_area'\""
+        }
+      }
+    ]
+  ]
+}
