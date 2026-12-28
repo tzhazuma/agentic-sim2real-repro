@@ -1,0 +1,8630 @@
+{
+ "summary": {
+  "clean": {
+   "n": 50,
+   "n_ok": 50,
+   "sr": 1.0,
+   "mean_retries": 0.0,
+   "mean_sim_time_s": 11.24,
+   "n_global_recoveries": 0,
+   "failures": []
+  },
+  "disturbed": {
+   "n": 50,
+   "n_ok": 50,
+   "sr": 1.0,
+   "mean_retries": 0.02,
+   "mean_sim_time_s": 11.72,
+   "n_global_recoveries": 0,
+   "failures": []
+  },
+  "severe": {
+   "n": 50,
+   "n_ok": 50,
+   "sr": 1.0,
+   "mean_retries": 0.14,
+   "mean_sim_time_s": 12.92,
+   "n_global_recoveries": 1,
+   "failures": []
+  }
+ },
+ "paired_vs_p5": {
+  "H_prev": {
+   "clean": {
+    "sr_ref": 1.0,
+    "sr_new": 1.0,
+    "n_discord_new_only": 0,
+    "n_discord_ref_only": 0,
+    "mcnemar_p": 1.0
+   },
+   "disturbed": {
+    "sr_ref": 0.96,
+    "sr_new": 1.0,
+    "n_discord_new_only": 2,
+    "n_discord_ref_only": 0,
+    "mcnemar_p": 0.5
+   },
+   "severe": {
+    "sr_ref": 0.76,
+    "sr_new": 1.0,
+    "n_discord_new_only": 12,
+    "n_discord_ref_only": 0,
+    "mcnemar_p": 0.00048828125
+   }
+  },
+  "H_fix": {
+   "clean": {
+    "sr_ref": 1.0,
+    "sr_new": 1.0,
+    "n_discord_new_only": 0,
+    "n_discord_ref_only": 0,
+    "mcnemar_p": 1.0
+   },
+   "disturbed": {
+    "sr_ref": 1.0,
+    "sr_new": 1.0,
+    "n_discord_new_only": 0,
+    "n_discord_ref_only": 0,
+    "mcnemar_p": 1.0
+   },
+   "severe": {
+    "sr_ref": 0.98,
+    "sr_new": 1.0,
+    "n_discord_new_only": 1,
+    "n_discord_ref_only": 0,
+    "mcnemar_p": 1.0
+   }
+  }
+ },
+ "results": [
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_00",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.0,
+     -13.2,
+     2.54
+    ],
+    "orange_block": [
+     12.26,
+     -0.35,
+     3.21
+    ],
+    "blue_box": [
+     -28.3,
+     11.0,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "orange_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      12.26,
+      -0.35
+     ],
+     "final_z_cm": 3.21,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.66,
+   "wall_time_s": 1.69
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_01",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     5.12,
+     0.08,
+     2.79
+    ],
+    "orange_block": [
+     29.5,
+     -0.5,
+     2.72
+    ],
+    "blue_box": [
+     -29.8,
+     13.3,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      5.12,
+      0.08
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.6,
+   "wall_time_s": 1.23
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_00",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.0,
+     -13.2,
+     2.54
+    ],
+    "orange_block": [
+     11.75,
+     -0.59,
+     3.21
+    ],
+    "blue_box": [
+     -28.3,
+     11.0,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "orange_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      11.75,
+      -0.59
+     ],
+     "final_z_cm": 3.21,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.66,
+   "wall_time_s": 2.99
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_00",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.0,
+     -13.2,
+     2.54
+    ],
+    "orange_block": [
+     12.51,
+     -1.39,
+     3.21
+    ],
+    "blue_box": [
+     -28.3,
+     11.0,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "orange_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      12.51,
+      -1.39
+     ],
+     "final_z_cm": 3.21,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.66,
+   "wall_time_s": 3.0
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_02",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     4.79,
+     0.13,
+     2.79
+    ],
+    "orange_block": [
+     30.2,
+     0.2,
+     2.72
+    ],
+    "blue_box": [
+     -29.4,
+     14.3,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      4.79,
+      0.13
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.6,
+   "wall_time_s": 1.27
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_01",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     5.14,
+     0.08,
+     2.79
+    ],
+    "orange_block": [
+     29.5,
+     -0.5,
+     2.72
+    ],
+    "blue_box": [
+     -29.8,
+     13.3,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      5.14,
+      0.08
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.63,
+   "wall_time_s": 2.22
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_01",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     5.55,
+     0.38,
+     2.79
+    ],
+    "orange_block": [
+     29.5,
+     -0.5,
+     2.72
+    ],
+    "blue_box": [
+     -29.8,
+     13.3,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      5.55,
+      0.38
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.66,
+   "wall_time_s": 2.33
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_02",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     4.98,
+     0.54,
+     2.79
+    ],
+    "orange_block": [
+     30.2,
+     0.2,
+     2.72
+    ],
+    "blue_box": [
+     -29.4,
+     14.3,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      4.98,
+      0.54
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.6,
+   "wall_time_s": 2.21
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_03",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.5,
+     -13.4,
+     2.54
+    ],
+    "orange_block": [
+     12.37,
+     -0.88,
+     3.21
+    ],
+    "blue_box": [
+     -29.1,
+     14.2,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "orange_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      12.37,
+      -0.88
+     ],
+     "final_z_cm": 3.21,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.66,
+   "wall_time_s": 1.17
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_02",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     4.88,
+     1.58,
+     2.79
+    ],
+    "orange_block": [
+     30.2,
+     0.2,
+     2.72
+    ],
+    "blue_box": [
+     -29.4,
+     14.3,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      4.88,
+      1.58
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.6,
+   "wall_time_s": 2.25
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_04",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     4.98,
+     0.15,
+     2.79
+    ],
+    "orange_block": [
+     29.9,
+     2.5,
+     2.72
+    ],
+    "blue_box": [
+     -30.1,
+     13.5,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      4.98,
+      0.15
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.63,
+   "wall_time_s": 1.15
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_03",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.5,
+     -13.4,
+     2.54
+    ],
+    "orange_block": [
+     12.63,
+     -1.88,
+     3.21
+    ],
+    "blue_box": [
+     -29.1,
+     14.2,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "orange_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      12.63,
+      -1.88
+     ],
+     "final_z_cm": 3.21,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.63,
+   "wall_time_s": 2.26
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_03",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.5,
+     -13.4,
+     2.54
+    ],
+    "orange_block": [
+     11.95,
+     -2.5,
+     3.21
+    ],
+    "blue_box": [
+     -29.1,
+     14.2,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "orange_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      11.95,
+      -2.5
+     ],
+     "final_z_cm": 3.21,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.72,
+   "wall_time_s": 2.79
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_05",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     5.03,
+     0.1,
+     2.79
+    ],
+    "orange_block": [
+     31.3,
+     1.4,
+     2.72
+    ],
+    "blue_box": [
+     -28.8,
+     11.6,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      5.03,
+      0.1
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.63,
+   "wall_time_s": 1.22
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_04",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     6.14,
+     1.56,
+     2.79
+    ],
+    "orange_block": [
+     29.9,
+     2.5,
+     2.72
+    ],
+    "blue_box": [
+     -30.1,
+     13.5,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      6.14,
+      1.56
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.72,
+   "wall_time_s": 2.22
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_04",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     5.51,
+     1.05,
+     2.79
+    ],
+    "orange_block": [
+     29.9,
+     2.5,
+     2.72
+    ],
+    "blue_box": [
+     -30.1,
+     13.5,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      5.51,
+      1.05
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.63,
+   "wall_time_s": 2.29
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_06",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     4.98,
+     0.12,
+     2.79
+    ],
+    "orange_block": [
+     32.6,
+     -0.6,
+     2.72
+    ],
+    "blue_box": [
+     -28.5,
+     13.1,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      4.98,
+      0.12
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.6,
+   "wall_time_s": 1.16
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_05",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     5.03,
+     0.11,
+     2.79
+    ],
+    "orange_block": [
+     31.3,
+     1.4,
+     2.72
+    ],
+    "blue_box": [
+     -28.8,
+     11.6,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      5.03,
+      0.11
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.66,
+   "wall_time_s": 2.19
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_05",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     6.16,
+     1.33,
+     2.79
+    ],
+    "orange_block": [
+     31.3,
+     1.4,
+     2.72
+    ],
+    "blue_box": [
+     -28.8,
+     11.6,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      6.16,
+      1.33
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.72,
+   "wall_time_s": 2.21
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_07",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -23.7,
+     -10.3,
+     2.54
+    ],
+    "orange_block": [
+     12.85,
+     -0.34,
+     3.21
+    ],
+    "blue_box": [
+     -29.4,
+     14.0,
+     2.47
+    ],
+    "white_basket": [
+     6.97,
+     1.02,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "orange_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      12.85,
+      -0.34
+     ],
+     "final_z_cm": 3.21,
+     "cont_xy_cm": [
+      6.97,
+      1.02
+     ]
+    }
+   ],
+   "sim_time_s": 9.63,
+   "wall_time_s": 1.23
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_06",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     5.92,
+     1.33,
+     2.79
+    ],
+    "orange_block": [
+     32.6,
+     -0.6,
+     2.72
+    ],
+    "blue_box": [
+     -28.5,
+     13.1,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      5.92,
+      1.33
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.69,
+   "wall_time_s": 2.23
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_06",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     5.95,
+     1.64,
+     2.79
+    ],
+    "orange_block": [
+     32.6,
+     -0.6,
+     2.72
+    ],
+    "blue_box": [
+     -28.5,
+     13.1,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      5.95,
+      1.64
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.72,
+   "wall_time_s": 2.33
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_08",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     5.0,
+     0.12,
+     2.79
+    ],
+    "orange_block": [
+     29.7,
+     -0.4,
+     2.72
+    ],
+    "blue_box": [
+     -28.6,
+     14.1,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      5.0,
+      0.12
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.6,
+   "wall_time_s": 1.2
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_07",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -23.7,
+     -10.3,
+     2.54
+    ],
+    "orange_block": [
+     12.44,
+     -1.54,
+     3.21
+    ],
+    "blue_box": [
+     -29.4,
+     14.0,
+     2.47
+    ],
+    "white_basket": [
+     6.96,
+     1.01,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "orange_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      12.44,
+      -1.54
+     ],
+     "final_z_cm": 3.21,
+     "cont_xy_cm": [
+      6.96,
+      1.01
+     ]
+    }
+   ],
+   "sim_time_s": 9.63,
+   "wall_time_s": 2.21
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_07",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -23.7,
+     -10.3,
+     2.54
+    ],
+    "orange_block": [
+     12.68,
+     -1.91,
+     3.21
+    ],
+    "blue_box": [
+     -29.4,
+     14.0,
+     2.47
+    ],
+    "white_basket": [
+     6.96,
+     1.01,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "orange_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      12.68,
+      -1.91
+     ],
+     "final_z_cm": 3.21,
+     "cont_xy_cm": [
+      6.96,
+      1.01
+     ]
+    }
+   ],
+   "sim_time_s": 9.6,
+   "wall_time_s": 2.26
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_09",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     4.8,
+     0.09,
+     2.79
+    ],
+    "orange_block": [
+     30.4,
+     0.8,
+     2.72
+    ],
+    "blue_box": [
+     -28.8,
+     11.5,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      4.8,
+      0.09
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.6,
+   "wall_time_s": 1.21
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_08",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     4.81,
+     1.06,
+     2.79
+    ],
+    "orange_block": [
+     29.7,
+     -0.4,
+     2.72
+    ],
+    "blue_box": [
+     -28.6,
+     14.1,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      4.81,
+      1.06
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.57,
+   "wall_time_s": 2.3
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_08",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     5.83,
+     1.03,
+     2.79
+    ],
+    "orange_block": [
+     29.7,
+     -0.4,
+     2.72
+    ],
+    "blue_box": [
+     -28.6,
+     14.1,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      5.83,
+      1.03
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.72,
+   "wall_time_s": 2.3
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_10",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -23.71,
+     -0.27,
+     2.54
+    ],
+    "orange_block": [
+     32.5,
+     2.8,
+     2.72
+    ],
+    "blue_box": [
+     -30.0,
+     12.0,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -23.3,
+      -0.5
+     ],
+     "final_xy_cm": [
+      -23.71,
+      -0.27
+     ],
+     "err_cm": 0.47,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.6,
+   "wall_time_s": 0.98
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_09",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     5.62,
+     0.11,
+     2.79
+    ],
+    "orange_block": [
+     30.4,
+     0.8,
+     2.72
+    ],
+    "blue_box": [
+     -28.8,
+     11.5,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      5.62,
+      0.11
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.66,
+   "wall_time_s": 2.32
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_09",
+   "category": "inside_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     6.13,
+     1.56,
+     2.79
+    ],
+    "orange_block": [
+     30.4,
+     0.8,
+     2.72
+    ],
+    "blue_box": [
+     -28.8,
+     11.5,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      6.13,
+      1.56
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 9.69,
+   "wall_time_s": 2.49
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_10",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -23.72,
+     -0.25,
+     2.54
+    ],
+    "orange_block": [
+     32.5,
+     2.8,
+     2.72
+    ],
+    "blue_box": [
+     -30.0,
+     12.0,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -23.3,
+      -0.5
+     ],
+     "final_xy_cm": [
+      -23.72,
+      -0.25
+     ],
+     "err_cm": 0.49,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.6,
+   "wall_time_s": 1.64
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_10",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -23.7,
+     -0.24,
+     2.54
+    ],
+    "orange_block": [
+     32.5,
+     2.8,
+     2.72
+    ],
+    "blue_box": [
+     -30.0,
+     12.0,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -23.3,
+      -0.5
+     ],
+     "final_xy_cm": [
+      -23.7,
+      -0.24
+     ],
+     "err_cm": 0.48,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.57,
+   "wall_time_s": 1.72
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_11",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.4,
+     -13.6,
+     2.54
+    ],
+    "orange_block": [
+     29.2,
+     0.6,
+     2.72
+    ],
+    "blue_box": [
+     -29.52,
+     21.92,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -29.2,
+      22.7
+     ],
+     "final_xy_cm": [
+      -29.52,
+      21.92
+     ],
+     "err_cm": 0.84,
+     "final_z_cm": 2.47,
+     "released": true
+    }
+   ],
+   "sim_time_s": 7.26,
+   "wall_time_s": 1.15
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_12",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.8,
+     -13.3,
+     2.54
+    ],
+    "orange_block": [
+     32.3,
+     0.2,
+     2.72
+    ],
+    "blue_box": [
+     -17.51,
+     -0.2,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -16.44,
+      1.04
+     ],
+     "final_xy_cm": [
+      -17.51,
+      -0.2
+     ],
+     "err_cm": 1.64,
+     "final_z_cm": 2.47,
+     "released": true
+    }
+   ],
+   "sim_time_s": 9.54,
+   "wall_time_s": 1.18
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_11",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.4,
+     -13.6,
+     2.54
+    ],
+    "orange_block": [
+     29.2,
+     0.6,
+     2.72
+    ],
+    "blue_box": [
+     -28.46,
+     21.72,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -29.2,
+      22.7
+     ],
+     "final_xy_cm": [
+      -28.46,
+      21.72
+     ],
+     "err_cm": 1.23,
+     "final_z_cm": 2.47,
+     "released": true
+    }
+   ],
+   "sim_time_s": 7.23,
+   "wall_time_s": 2.18
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_11",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.4,
+     -13.6,
+     2.54
+    ],
+    "orange_block": [
+     29.2,
+     0.6,
+     2.72
+    ],
+    "blue_box": [
+     -29.56,
+     22.43,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -29.2,
+      22.7
+     ],
+     "final_xy_cm": [
+      -29.56,
+      22.43
+     ],
+     "err_cm": 0.44,
+     "final_z_cm": 2.47,
+     "released": true
+    }
+   ],
+   "sim_time_s": 7.26,
+   "wall_time_s": 1.69
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_13",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -23.27,
+     -20.22,
+     2.54
+    ],
+    "orange_block": [
+     28.7,
+     1.9,
+     2.72
+    ],
+    "blue_box": [
+     -29.2,
+     14.5,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -22.8,
+      -20.5
+     ],
+     "final_xy_cm": [
+      -23.27,
+      -20.22
+     ],
+     "err_cm": 0.55,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.51,
+   "wall_time_s": 1.02
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_12",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.8,
+     -13.3,
+     2.54
+    ],
+    "orange_block": [
+     32.3,
+     0.2,
+     2.72
+    ],
+    "blue_box": [
+     -16.09,
+     -0.27,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -16.44,
+      1.04
+     ],
+     "final_xy_cm": [
+      -16.09,
+      -0.27
+     ],
+     "err_cm": 1.36,
+     "final_z_cm": 2.47,
+     "released": true
+    }
+   ],
+   "sim_time_s": 9.42,
+   "wall_time_s": 2.79
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_13",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -23.22,
+     -20.19,
+     2.54
+    ],
+    "orange_block": [
+     28.7,
+     1.9,
+     2.72
+    ],
+    "blue_box": [
+     -29.2,
+     14.5,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -22.8,
+      -20.5
+     ],
+     "final_xy_cm": [
+      -23.22,
+      -20.19
+     ],
+     "err_cm": 0.52,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.54,
+   "wall_time_s": 1.53
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_14",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.5,
+     -11.5,
+     2.54
+    ],
+    "orange_block": [
+     32.6,
+     1.33,
+     2.72
+    ],
+    "blue_box": [
+     -27.9,
+     10.8,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      32.6,
+      1.33
+     ],
+     "err_cm": 0.29,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 9.39,
+   "wall_time_s": 1.19
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_13",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -23.19,
+     -20.2,
+     2.54
+    ],
+    "orange_block": [
+     28.7,
+     1.9,
+     2.72
+    ],
+    "blue_box": [
+     -29.2,
+     14.5,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -22.8,
+      -20.5
+     ],
+     "final_xy_cm": [
+      -23.19,
+      -20.2
+     ],
+     "err_cm": 0.49,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.48,
+   "wall_time_s": 1.66
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_12",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 1,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.8,
+     -13.3,
+     2.54
+    ],
+    "orange_block": [
+     32.3,
+     0.2,
+     2.72
+    ],
+    "blue_box": [
+     -16.83,
+     0.38,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -16.44,
+      1.04
+     ],
+     "final_xy_cm": [
+      -16.83,
+      0.38
+     ],
+     "err_cm": 0.76,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 16.32,
+   "wall_time_s": 4.7
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_15",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -19.78,
+     0.44,
+     2.54
+    ],
+    "orange_block": [
+     29.3,
+     1.0,
+     2.72
+    ],
+    "blue_box": [
+     -28.9,
+     12.4,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -18.77,
+      1.04
+     ],
+     "final_xy_cm": [
+      -19.78,
+      0.44
+     ],
+     "err_cm": 1.17,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 9.15,
+   "wall_time_s": 1.19
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_14",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.5,
+     -11.5,
+     2.54
+    ],
+    "orange_block": [
+     32.61,
+     1.32,
+     2.72
+    ],
+    "blue_box": [
+     -27.9,
+     10.8,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      32.61,
+      1.32
+     ],
+     "err_cm": 0.28,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 9.39,
+   "wall_time_s": 2.27
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_14",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.5,
+     -11.5,
+     2.54
+    ],
+    "orange_block": [
+     32.43,
+     1.1,
+     2.72
+    ],
+    "blue_box": [
+     -27.9,
+     10.8,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      32.43,
+      1.1
+     ],
+     "err_cm": 0.16,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 9.39,
+   "wall_time_s": 2.33
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_16",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -20.81,
+     0.4,
+     2.54
+    ],
+    "orange_block": [
+     31.3,
+     -0.5,
+     2.72
+    ],
+    "blue_box": [
+     -29.2,
+     11.1,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.77,
+      1.04
+     ],
+     "final_xy_cm": [
+      -20.81,
+      0.4
+     ],
+     "err_cm": 1.22,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 9.18,
+   "wall_time_s": 1.15
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_15",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -18.33,
+     0.83,
+     2.54
+    ],
+    "orange_block": [
+     29.3,
+     1.0,
+     2.72
+    ],
+    "blue_box": [
+     -28.9,
+     12.4,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -18.77,
+      1.04
+     ],
+     "final_xy_cm": [
+      -18.33,
+      0.83
+     ],
+     "err_cm": 0.49,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 9.24,
+   "wall_time_s": 2.23
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_15",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -18.83,
+     1.13,
+     2.54
+    ],
+    "orange_block": [
+     29.3,
+     1.0,
+     2.72
+    ],
+    "blue_box": [
+     -28.9,
+     12.4,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -18.77,
+      1.04
+     ],
+     "final_xy_cm": [
+      -18.83,
+      1.13
+     ],
+     "err_cm": 0.1,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 9.27,
+   "wall_time_s": 2.29
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_17",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -23.8,
+     -13.3,
+     2.54
+    ],
+    "orange_block": [
+     30.65,
+     1.28,
+     2.72
+    ],
+    "blue_box": [
+     -29.0,
+     12.3,
+     2.47
+    ],
+    "white_basket": [
+     7.06,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      30.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      30.65,
+      1.28
+     ],
+     "err_cm": 0.25,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 9.42,
+   "wall_time_s": 1.16
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_16",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -19.37,
+     1.75,
+     2.54
+    ],
+    "orange_block": [
+     31.3,
+     -0.5,
+     2.72
+    ],
+    "blue_box": [
+     -29.2,
+     11.1,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.77,
+      1.04
+     ],
+     "final_xy_cm": [
+      -19.37,
+      1.75
+     ],
+     "err_cm": 0.82,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 9.21,
+   "wall_time_s": 2.25
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_16",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -20.81,
+     1.0,
+     2.54
+    ],
+    "orange_block": [
+     31.3,
+     -0.5,
+     2.72
+    ],
+    "blue_box": [
+     -29.2,
+     11.1,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.77,
+      1.04
+     ],
+     "final_xy_cm": [
+      -20.81,
+      1.0
+     ],
+     "err_cm": 1.04,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 9.24,
+   "wall_time_s": 2.29
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_18",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.5,
+     -10.5,
+     2.54
+    ],
+    "orange_block": [
+     34.61,
+     1.17,
+     2.72
+    ],
+    "blue_box": [
+     -27.4,
+     10.8,
+     2.47
+    ],
+    "white_basket": [
+     7.06,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      34.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      34.61,
+      1.17
+     ],
+     "err_cm": 0.14,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 9.42,
+   "wall_time_s": 1.15
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_17",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -23.8,
+     -13.3,
+     2.54
+    ],
+    "orange_block": [
+     30.74,
+     0.17,
+     2.72
+    ],
+    "blue_box": [
+     -29.0,
+     12.3,
+     2.47
+    ],
+    "white_basket": [
+     7.06,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      30.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      30.74,
+      0.17
+     ],
+     "err_cm": 0.88,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 9.39,
+   "wall_time_s": 2.26
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_17",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -23.8,
+     -13.3,
+     2.54
+    ],
+    "orange_block": [
+     30.17,
+     1.6,
+     2.72
+    ],
+    "blue_box": [
+     -29.0,
+     12.3,
+     2.47
+    ],
+    "white_basket": [
+     7.06,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      30.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      30.17,
+      1.6
+     ],
+     "err_cm": 0.69,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 9.39,
+   "wall_time_s": 2.26
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_19",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.1,
+     -13.8,
+     2.54
+    ],
+    "orange_block": [
+     34.63,
+     1.18,
+     2.72
+    ],
+    "blue_box": [
+     -28.2,
+     13.1,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      34.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      34.63,
+      1.18
+     ],
+     "err_cm": 0.15,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 9.39,
+   "wall_time_s": 1.17
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_18",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.5,
+     -10.5,
+     2.54
+    ],
+    "orange_block": [
+     34.17,
+     0.42,
+     2.72
+    ],
+    "blue_box": [
+     -27.4,
+     10.8,
+     2.47
+    ],
+    "white_basket": [
+     7.06,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      34.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      34.17,
+      0.42
+     ],
+     "err_cm": 0.75,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 9.39,
+   "wall_time_s": 2.18
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_18",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.5,
+     -10.5,
+     2.54
+    ],
+    "orange_block": [
+     34.18,
+     0.42,
+     2.72
+    ],
+    "blue_box": [
+     -27.4,
+     10.8,
+     2.47
+    ],
+    "white_basket": [
+     7.06,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      34.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      34.18,
+      0.42
+     ],
+     "err_cm": 0.74,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 9.36,
+   "wall_time_s": 2.29
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_20",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.1,
+     -10.4,
+     2.54
+    ],
+    "orange_block": [
+     32.35,
+     11.76,
+     2.72
+    ],
+    "blue_box": [
+     -30.1,
+     13.6,
+     2.47
+    ],
+    "white_basket": [
+     7.06,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.0,
+      12.0
+     ],
+     "final_xy_cm": [
+      32.35,
+      11.76
+     ],
+     "err_cm": 0.42,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.9,
+   "wall_time_s": 0.99
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_19",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.1,
+     -13.8,
+     2.54
+    ],
+    "orange_block": [
+     35.35,
+     0.69,
+     2.72
+    ],
+    "blue_box": [
+     -28.2,
+     13.1,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      34.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      35.35,
+      0.69
+     ],
+     "err_cm": 0.84,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 9.39,
+   "wall_time_s": 2.19
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_19",
+   "category": "relative_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.1,
+     -13.8,
+     2.54
+    ],
+    "orange_block": [
+     34.14,
+     0.42,
+     2.72
+    ],
+    "blue_box": [
+     -28.2,
+     13.1,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      34.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      34.14,
+      0.42
+     ],
+     "err_cm": 0.76,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 9.36,
+   "wall_time_s": 2.25
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_20",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.1,
+     -10.4,
+     2.54
+    ],
+    "orange_block": [
+     32.37,
+     11.78,
+     2.72
+    ],
+    "blue_box": [
+     -30.1,
+     13.6,
+     2.47
+    ],
+    "white_basket": [
+     7.06,
+     1.02,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.0,
+      12.0
+     ],
+     "final_xy_cm": [
+      32.37,
+      11.78
+     ],
+     "err_cm": 0.43,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.93,
+   "wall_time_s": 1.6
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_21",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.0,
+     -9.9,
+     2.54
+    ],
+    "orange_block": [
+     32.35,
+     11.74,
+     2.72
+    ],
+    "blue_box": [
+     -30.1,
+     12.8,
+     2.47
+    ],
+    "white_basket": [
+     7.05,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.0,
+      12.0
+     ],
+     "final_xy_cm": [
+      32.35,
+      11.74
+     ],
+     "err_cm": 0.44,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.9,
+   "wall_time_s": 1.0
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_20",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.1,
+     -10.4,
+     2.54
+    ],
+    "orange_block": [
+     32.33,
+     11.76,
+     2.72
+    ],
+    "blue_box": [
+     -30.1,
+     13.6,
+     2.47
+    ],
+    "white_basket": [
+     7.06,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.0,
+      12.0
+     ],
+     "final_xy_cm": [
+      32.33,
+      11.76
+     ],
+     "err_cm": 0.4,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.87,
+   "wall_time_s": 1.74
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_21",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.0,
+     -9.9,
+     2.54
+    ],
+    "orange_block": [
+     32.35,
+     11.72,
+     2.72
+    ],
+    "blue_box": [
+     -30.1,
+     12.8,
+     2.47
+    ],
+    "white_basket": [
+     7.05,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.0,
+      12.0
+     ],
+     "final_xy_cm": [
+      32.35,
+      11.72
+     ],
+     "err_cm": 0.44,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.93,
+   "wall_time_s": 1.76
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_22",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.2,
+     -12.5,
+     2.54
+    ],
+    "orange_block": [
+     32.36,
+     11.8,
+     2.72
+    ],
+    "blue_box": [
+     -29.5,
+     15.0,
+     2.47
+    ],
+    "white_basket": [
+     7.05,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.0,
+      12.0
+     ],
+     "final_xy_cm": [
+      32.36,
+      11.8
+     ],
+     "err_cm": 0.41,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.87,
+   "wall_time_s": 1.12
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_21",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.0,
+     -9.9,
+     2.54
+    ],
+    "orange_block": [
+     32.35,
+     11.74,
+     2.72
+    ],
+    "blue_box": [
+     -30.1,
+     12.8,
+     2.47
+    ],
+    "white_basket": [
+     7.05,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.0,
+      12.0
+     ],
+     "final_xy_cm": [
+      32.35,
+      11.74
+     ],
+     "err_cm": 0.44,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.87,
+   "wall_time_s": 1.75
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_23",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.7,
+     -10.8,
+     2.54
+    ],
+    "orange_block": [
+     32.31,
+     11.71,
+     2.72
+    ],
+    "blue_box": [
+     -28.6,
+     11.1,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.0,
+      12.0
+     ],
+     "final_xy_cm": [
+      32.31,
+      11.71
+     ],
+     "err_cm": 0.43,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.87,
+   "wall_time_s": 1.12
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_22",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.2,
+     -12.5,
+     2.54
+    ],
+    "orange_block": [
+     32.36,
+     11.79,
+     2.72
+    ],
+    "blue_box": [
+     -29.5,
+     15.0,
+     2.47
+    ],
+    "white_basket": [
+     7.05,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.0,
+      12.0
+     ],
+     "final_xy_cm": [
+      32.36,
+      11.79
+     ],
+     "err_cm": 0.42,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.87,
+   "wall_time_s": 1.91
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_22",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.2,
+     -12.5,
+     2.54
+    ],
+    "orange_block": [
+     32.36,
+     11.8,
+     2.72
+    ],
+    "blue_box": [
+     -29.5,
+     15.0,
+     2.47
+    ],
+    "white_basket": [
+     7.05,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.0,
+      12.0
+     ],
+     "final_xy_cm": [
+      32.36,
+      11.8
+     ],
+     "err_cm": 0.41,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.9,
+   "wall_time_s": 1.93
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_24",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -23.0,
+     -11.1,
+     2.54
+    ],
+    "orange_block": [
+     31.6,
+     -0.7,
+     2.72
+    ],
+    "blue_box": [
+     -19.36,
+     14.59,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.36,
+      14.59
+     ],
+     "err_cm": 0.55,
+     "final_z_cm": 2.47,
+     "released": true
+    }
+   ],
+   "sim_time_s": 7.08,
+   "wall_time_s": 1.22
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_23",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.7,
+     -10.8,
+     2.54
+    ],
+    "orange_block": [
+     32.33,
+     11.69,
+     2.72
+    ],
+    "blue_box": [
+     -28.6,
+     11.1,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.0,
+      12.0
+     ],
+     "final_xy_cm": [
+      32.33,
+      11.69
+     ],
+     "err_cm": 0.45,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.9,
+   "wall_time_s": 1.79
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_23",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.7,
+     -10.8,
+     2.54
+    ],
+    "orange_block": [
+     32.31,
+     11.71,
+     2.72
+    ],
+    "blue_box": [
+     -28.6,
+     11.1,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.0,
+      12.0
+     ],
+     "final_xy_cm": [
+      32.31,
+      11.71
+     ],
+     "err_cm": 0.43,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.87,
+   "wall_time_s": 1.83
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_25",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -19.34,
+     14.99,
+     2.54
+    ],
+    "orange_block": [
+     30.8,
+     0.0,
+     2.72
+    ],
+    "blue_box": [
+     -30.0,
+     12.4,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.34,
+      14.99
+     ],
+     "err_cm": 0.34,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 7.11,
+   "wall_time_s": 0.99
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_24",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -23.0,
+     -11.1,
+     2.54
+    ],
+    "orange_block": [
+     31.6,
+     -0.7,
+     2.72
+    ],
+    "blue_box": [
+     -19.36,
+     14.57,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.36,
+      14.57
+     ],
+     "err_cm": 0.57,
+     "final_z_cm": 2.47,
+     "released": true
+    }
+   ],
+   "sim_time_s": 7.02,
+   "wall_time_s": 2.23
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_24",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -23.0,
+     -11.1,
+     2.54
+    ],
+    "orange_block": [
+     31.6,
+     -0.7,
+     2.72
+    ],
+    "blue_box": [
+     -19.37,
+     14.58,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.37,
+      14.58
+     ],
+     "err_cm": 0.56,
+     "final_z_cm": 2.47,
+     "released": true
+    }
+   ],
+   "sim_time_s": 7.05,
+   "wall_time_s": 2.23
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_25",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -19.33,
+     14.97,
+     2.54
+    ],
+    "orange_block": [
+     30.8,
+     0.0,
+     2.72
+    ],
+    "blue_box": [
+     -30.0,
+     12.4,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.33,
+      14.97
+     ],
+     "err_cm": 0.33,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 7.11,
+   "wall_time_s": 1.6
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_26",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -19.34,
+     14.99,
+     2.54
+    ],
+    "orange_block": [
+     29.4,
+     -0.3,
+     2.72
+    ],
+    "blue_box": [
+     -30.0,
+     12.5,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.34,
+      14.99
+     ],
+     "err_cm": 0.34,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 7.11,
+   "wall_time_s": 1.13
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_25",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -19.34,
+     14.99,
+     2.54
+    ],
+    "orange_block": [
+     30.8,
+     0.0,
+     2.72
+    ],
+    "blue_box": [
+     -30.0,
+     12.4,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.34,
+      14.99
+     ],
+     "err_cm": 0.34,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 7.08,
+   "wall_time_s": 1.71
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_26",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -19.34,
+     15.0,
+     2.54
+    ],
+    "orange_block": [
+     29.4,
+     -0.3,
+     2.72
+    ],
+    "blue_box": [
+     -30.0,
+     12.5,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.34,
+      15.0
+     ],
+     "err_cm": 0.34,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 7.08,
+   "wall_time_s": 1.78
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_27",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -19.34,
+     15.09,
+     2.54
+    ],
+    "orange_block": [
+     31.3,
+     1.0,
+     2.72
+    ],
+    "blue_box": [
+     -29.8,
+     11.1,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.34,
+      15.09
+     ],
+     "err_cm": 0.36,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 7.05,
+   "wall_time_s": 1.08
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_26",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -19.34,
+     15.0,
+     2.54
+    ],
+    "orange_block": [
+     29.4,
+     -0.3,
+     2.72
+    ],
+    "blue_box": [
+     -30.0,
+     12.5,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.34,
+      15.0
+     ],
+     "err_cm": 0.34,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 7.08,
+   "wall_time_s": 1.73
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_28",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.3,
+     -11.1,
+     2.54
+    ],
+    "orange_block": [
+     31.3,
+     0.6,
+     2.72
+    ],
+    "blue_box": [
+     -19.36,
+     14.57,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.36,
+      14.57
+     ],
+     "err_cm": 0.56,
+     "final_z_cm": 2.47,
+     "released": true
+    }
+   ],
+   "sim_time_s": 7.11,
+   "wall_time_s": 1.09
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_27",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -19.34,
+     15.09,
+     2.54
+    ],
+    "orange_block": [
+     31.3,
+     1.0,
+     2.72
+    ],
+    "blue_box": [
+     -29.8,
+     11.1,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.34,
+      15.09
+     ],
+     "err_cm": 0.36,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 7.05,
+   "wall_time_s": 1.74
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_27",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -19.34,
+     15.09,
+     2.54
+    ],
+    "orange_block": [
+     31.3,
+     1.0,
+     2.72
+    ],
+    "blue_box": [
+     -29.8,
+     11.1,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.34,
+      15.09
+     ],
+     "err_cm": 0.36,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 7.08,
+   "wall_time_s": 1.79
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_29",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.5,
+     -13.3,
+     2.54
+    ],
+    "orange_block": [
+     32.33,
+     11.75,
+     2.72
+    ],
+    "blue_box": [
+     -30.0,
+     11.6,
+     2.47
+    ],
+    "white_basket": [
+     6.97,
+     1.02,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.0,
+      12.0
+     ],
+     "final_xy_cm": [
+      32.33,
+      11.75
+     ],
+     "err_cm": 0.42,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.9,
+   "wall_time_s": 1.11
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_28",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.3,
+     -11.1,
+     2.54
+    ],
+    "orange_block": [
+     31.3,
+     0.6,
+     2.72
+    ],
+    "blue_box": [
+     -19.38,
+     14.55,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.38,
+      14.55
+     ],
+     "err_cm": 0.59,
+     "final_z_cm": 2.47,
+     "released": true
+    }
+   ],
+   "sim_time_s": 7.08,
+   "wall_time_s": 2.2
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_28",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.3,
+     -11.1,
+     2.54
+    ],
+    "orange_block": [
+     31.3,
+     0.6,
+     2.72
+    ],
+    "blue_box": [
+     -19.35,
+     14.65,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.35,
+      14.65
+     ],
+     "err_cm": 0.49,
+     "final_z_cm": 2.47,
+     "released": true
+    }
+   ],
+   "sim_time_s": 7.11,
+   "wall_time_s": 1.76
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_29",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.5,
+     -13.3,
+     2.54
+    ],
+    "orange_block": [
+     32.33,
+     11.76,
+     2.72
+    ],
+    "blue_box": [
+     -30.0,
+     11.6,
+     2.47
+    ],
+    "white_basket": [
+     6.96,
+     1.02,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.0,
+      12.0
+     ],
+     "final_xy_cm": [
+      32.33,
+      11.76
+     ],
+     "err_cm": 0.41,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.93,
+   "wall_time_s": 1.67
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_29",
+   "category": "area_single",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.5,
+     -13.3,
+     2.54
+    ],
+    "orange_block": [
+     32.37,
+     11.73,
+     2.72
+    ],
+    "blue_box": [
+     -30.0,
+     11.6,
+     2.47
+    ],
+    "white_basket": [
+     6.96,
+     1.02,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.0,
+      12.0
+     ],
+     "final_xy_cm": [
+      32.37,
+      11.73
+     ],
+     "err_cm": 0.46,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 6.87,
+   "wall_time_s": 1.7
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_30",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -27.1,
+     -11.6,
+     2.54
+    ],
+    "orange_block": [
+     34.41,
+     0.69,
+     2.72
+    ],
+    "blue_box": [
+     2.19,
+     -0.19,
+     3.46
+    ],
+    "white_basket": [
+     7.06,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "blue_box",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      2.19,
+      -0.19
+     ],
+     "final_z_cm": 3.46,
+     "cont_xy_cm": [
+      7.06,
+      1.04
+     ]
+    },
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      34.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      34.41,
+      0.69
+     ],
+     "err_cm": 0.39,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 19.02,
+   "wall_time_s": 2.27
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_31",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.8,
+     -10.7,
+     2.54
+    ],
+    "orange_block": [
+     34.63,
+     1.22,
+     2.72
+    ],
+    "blue_box": [
+     -18.52,
+     -0.21,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -17.44,
+      1.04
+     ],
+     "final_xy_cm": [
+      -18.52,
+      -0.21
+     ],
+     "err_cm": 1.65,
+     "final_z_cm": 2.47,
+     "released": true
+    },
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      34.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      34.63,
+      1.22
+     ],
+     "err_cm": 0.18,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 18.6,
+   "wall_time_s": 2.18
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_30",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -27.1,
+     -11.6,
+     2.54
+    ],
+    "orange_block": [
+     34.41,
+     0.7,
+     2.72
+    ],
+    "blue_box": [
+     2.21,
+     0.66,
+     3.46
+    ],
+    "white_basket": [
+     7.06,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "blue_box",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      2.21,
+      0.66
+     ],
+     "final_z_cm": 3.46,
+     "cont_xy_cm": [
+      7.06,
+      1.04
+     ]
+    },
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      34.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      34.41,
+      0.7
+     ],
+     "err_cm": 0.38,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 19.02,
+   "wall_time_s": 4.88
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_30",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -27.1,
+     -11.6,
+     2.54
+    ],
+    "orange_block": [
+     34.11,
+     1.28,
+     2.72
+    ],
+    "blue_box": [
+     3.58,
+     0.01,
+     3.46
+    ],
+    "white_basket": [
+     7.06,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "blue_box",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      3.58,
+      0.01
+     ],
+     "final_z_cm": 3.46,
+     "cont_xy_cm": [
+      7.06,
+      1.04
+     ]
+    },
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      34.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      34.11,
+      1.28
+     ],
+     "err_cm": 0.53,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 19.02,
+   "wall_time_s": 4.96
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_32",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -17.82,
+     0.45,
+     2.54
+    ],
+    "orange_block": [
+     32.62,
+     -10.89,
+     2.72
+    ],
+    "blue_box": [
+     -29.8,
+     12.5,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -16.77,
+      1.04
+     ],
+     "final_xy_cm": [
+      -17.82,
+      0.45
+     ],
+     "err_cm": 1.21,
+     "final_z_cm": 2.54,
+     "released": true
+    },
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.3,
+      -11.02
+     ],
+     "final_xy_cm": [
+      32.62,
+      -10.89
+     ],
+     "err_cm": 0.35,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 15.75,
+   "wall_time_s": 1.95
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_31",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.8,
+     -10.7,
+     2.54
+    ],
+    "orange_block": [
+     34.63,
+     1.18,
+     2.72
+    ],
+    "blue_box": [
+     -18.47,
+     0.48,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -17.44,
+      1.04
+     ],
+     "final_xy_cm": [
+      -18.47,
+      0.48
+     ],
+     "err_cm": 1.18,
+     "final_z_cm": 2.47,
+     "released": true
+    },
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      34.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      34.63,
+      1.18
+     ],
+     "err_cm": 0.15,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 18.6,
+   "wall_time_s": 4.56
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_31",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.8,
+     -10.7,
+     2.54
+    ],
+    "orange_block": [
+     34.43,
+     1.27,
+     2.72
+    ],
+    "blue_box": [
+     -17.11,
+     -0.04,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -17.44,
+      1.04
+     ],
+     "final_xy_cm": [
+      -17.11,
+      -0.04
+     ],
+     "err_cm": 1.13,
+     "final_z_cm": 2.47,
+     "released": true
+    },
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      34.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      34.43,
+      1.27
+     ],
+     "err_cm": 0.27,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 18.6,
+   "wall_time_s": 4.15
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_32",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -16.57,
+     1.88,
+     2.54
+    ],
+    "orange_block": [
+     32.62,
+     -10.71,
+     2.72
+    ],
+    "blue_box": [
+     -29.8,
+     12.5,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -16.77,
+      1.04
+     ],
+     "final_xy_cm": [
+      -16.57,
+      1.88
+     ],
+     "err_cm": 0.86,
+     "final_z_cm": 2.54,
+     "released": true
+    },
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.3,
+      -11.02
+     ],
+     "final_xy_cm": [
+      32.62,
+      -10.71
+     ],
+     "err_cm": 0.44,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 15.93,
+   "wall_time_s": 3.39
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_33",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.2,
+     -12.6,
+     2.54
+    ],
+    "orange_block": [
+     31.64,
+     1.26,
+     2.72
+    ],
+    "blue_box": [
+     -19.37,
+     14.58,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.37,
+      14.58
+     ],
+     "err_cm": 0.56,
+     "final_z_cm": 2.47,
+     "released": true
+    },
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      31.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      31.64,
+      1.26
+     ],
+     "err_cm": 0.22,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 16.2,
+   "wall_time_s": 1.92
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_32",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -17.77,
+     1.89,
+     2.54
+    ],
+    "orange_block": [
+     32.61,
+     -10.78,
+     2.72
+    ],
+    "blue_box": [
+     -29.8,
+     12.5,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -16.77,
+      1.04
+     ],
+     "final_xy_cm": [
+      -17.77,
+      1.89
+     ],
+     "err_cm": 1.31,
+     "final_z_cm": 2.54,
+     "released": true
+    },
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.3,
+      -11.02
+     ],
+     "final_xy_cm": [
+      32.61,
+      -10.78
+     ],
+     "err_cm": 0.39,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 15.87,
+   "wall_time_s": 3.48
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_34",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     4.96,
+     0.14,
+     2.79
+    ],
+    "orange_block": [
+     12.0,
+     -0.31,
+     3.21
+    ],
+    "blue_box": [
+     -28.5,
+     13.7,
+     2.47
+    ],
+    "white_basket": [
+     7.06,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      4.96,
+      0.14
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.06,
+      1.04
+     ]
+    },
+    {
+     "kind": "PLACE_IN",
+     "obj": "orange_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      12.0,
+      -0.31
+     ],
+     "final_z_cm": 3.21,
+     "cont_xy_cm": [
+      7.06,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 18.99,
+   "wall_time_s": 2.16
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_33",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.2,
+     -12.6,
+     2.54
+    ],
+    "orange_block": [
+     31.96,
+     1.09,
+     2.72
+    ],
+    "blue_box": [
+     -19.38,
+     14.66,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.38,
+      14.66
+     ],
+     "err_cm": 0.51,
+     "final_z_cm": 2.47,
+     "released": true
+    },
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      31.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      31.96,
+      1.09
+     ],
+     "err_cm": 0.39,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 16.2,
+   "wall_time_s": 3.58
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_33",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.2,
+     -12.6,
+     2.54
+    ],
+    "orange_block": [
+     32.01,
+     0.75,
+     2.72
+    ],
+    "blue_box": [
+     -19.35,
+     14.68,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.35,
+      14.68
+     ],
+     "err_cm": 0.48,
+     "final_z_cm": 2.47,
+     "released": true
+    },
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      31.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      32.01,
+      0.75
+     ],
+     "err_cm": 0.52,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 16.2,
+   "wall_time_s": 3.62
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_35",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     4.8,
+     0.11,
+     2.79
+    ],
+    "orange_block": [
+     32.14,
+     1.01,
+     2.72
+    ],
+    "blue_box": [
+     -28.0,
+     12.8,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      4.8,
+      0.11
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    },
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      32.14,
+      1.01
+     ],
+     "err_cm": 0.44,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 18.66,
+   "wall_time_s": 2.11
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_34",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     5.27,
+     0.2,
+     2.79
+    ],
+    "orange_block": [
+     12.2,
+     -0.15,
+     3.21
+    ],
+    "blue_box": [
+     -28.5,
+     13.7,
+     2.47
+    ],
+    "white_basket": [
+     7.06,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      5.27,
+      0.2
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.06,
+      1.04
+     ]
+    },
+    {
+     "kind": "PLACE_IN",
+     "obj": "orange_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      12.2,
+      -0.15
+     ],
+     "final_z_cm": 3.21,
+     "cont_xy_cm": [
+      7.06,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 18.96,
+   "wall_time_s": 4.15
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_34",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     6.11,
+     0.07,
+     2.79
+    ],
+    "orange_block": [
+     15.46,
+     -1.5,
+     3.44
+    ],
+    "blue_box": [
+     -28.5,
+     13.7,
+     2.47
+    ],
+    "white_basket": [
+     7.06,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      6.11,
+      0.07
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.06,
+      1.04
+     ]
+    },
+    {
+     "kind": "PLACE_IN",
+     "obj": "orange_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      15.46,
+      -1.5
+     ],
+     "final_z_cm": 3.44,
+     "cont_xy_cm": [
+      7.06,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 19.08,
+   "wall_time_s": 4.33
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_36",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -19.34,
+     14.96,
+     2.54
+    ],
+    "orange_block": [
+     29.0,
+     3.0,
+     2.72
+    ],
+    "blue_box": [
+     -21.45,
+     0.09,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -20.44,
+      1.04
+     ],
+     "final_xy_cm": [
+      -21.45,
+      0.09
+     ],
+     "err_cm": 1.39,
+     "final_z_cm": 2.47,
+     "released": true
+    },
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.34,
+      14.96
+     ],
+     "err_cm": 0.34,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 16.2,
+   "wall_time_s": 1.9
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_35",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     6.13,
+     0.1,
+     2.79
+    ],
+    "orange_block": [
+     33.35,
+     0.45,
+     2.72
+    ],
+    "blue_box": [
+     -28.0,
+     12.8,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      6.13,
+      0.1
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    },
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      33.35,
+      0.45
+     ],
+     "err_cm": 0.97,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 18.78,
+   "wall_time_s": 4.56
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_35",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     6.26,
+     0.49,
+     2.79
+    ],
+    "orange_block": [
+     33.28,
+     1.57,
+     2.72
+    ],
+    "blue_box": [
+     -28.0,
+     12.8,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_IN",
+     "obj": "yellow_block",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      6.26,
+      0.49
+     ],
+     "final_z_cm": 2.79,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    },
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      33.28,
+      1.57
+     ],
+     "err_cm": 0.88,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 18.78,
+   "wall_time_s": 4.14
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_37",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -19.34,
+     14.95,
+     2.54
+    ],
+    "orange_block": [
+     29.2,
+     2.8,
+     2.72
+    ],
+    "blue_box": [
+     2.21,
+     -1.26,
+     3.46
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.34,
+      14.95
+     ],
+     "err_cm": 0.34,
+     "final_z_cm": 2.54,
+     "released": true
+    },
+    {
+     "kind": "PLACE_IN",
+     "obj": "blue_box",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      2.21,
+      -1.26
+     ],
+     "final_z_cm": 3.46,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 16.77,
+   "wall_time_s": 1.93
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_36",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -19.33,
+     14.94,
+     2.54
+    ],
+    "orange_block": [
+     29.0,
+     3.0,
+     2.72
+    ],
+    "blue_box": [
+     -20.89,
+     0.1,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -20.44,
+      1.04
+     ],
+     "final_xy_cm": [
+      -20.89,
+      0.1
+     ],
+     "err_cm": 1.04,
+     "final_z_cm": 2.47,
+     "released": true
+    },
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.33,
+      14.94
+     ],
+     "err_cm": 0.33,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 16.14,
+   "wall_time_s": 3.91
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_36",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -19.34,
+     14.96,
+     2.54
+    ],
+    "orange_block": [
+     29.0,
+     3.0,
+     2.72
+    ],
+    "blue_box": [
+     -21.34,
+     0.75,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -20.44,
+      1.04
+     ],
+     "final_xy_cm": [
+      -21.34,
+      0.75
+     ],
+     "err_cm": 0.95,
+     "final_z_cm": 2.47,
+     "released": true
+    },
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.34,
+      14.96
+     ],
+     "err_cm": 0.35,
+     "final_z_cm": 2.54,
+     "released": true
+    }
+   ],
+   "sim_time_s": 16.23,
+   "wall_time_s": 3.88
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_38",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -20.81,
+     0.44,
+     2.54
+    ],
+    "orange_block": [
+     32.33,
+     11.68,
+     2.72
+    ],
+    "blue_box": [
+     -29.7,
+     11.0,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.77,
+      1.04
+     ],
+     "final_xy_cm": [
+      -20.81,
+      0.44
+     ],
+     "err_cm": 1.2,
+     "final_z_cm": 2.54,
+     "released": true
+    },
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.0,
+      12.0
+     ],
+     "final_xy_cm": [
+      32.33,
+      11.68
+     ],
+     "err_cm": 0.46,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 15.75,
+   "wall_time_s": 1.99
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_37",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -19.34,
+     14.95,
+     2.54
+    ],
+    "orange_block": [
+     29.2,
+     2.8,
+     2.72
+    ],
+    "blue_box": [
+     3.25,
+     0.37,
+     3.46
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.34,
+      14.95
+     ],
+     "err_cm": 0.34,
+     "final_z_cm": 2.54,
+     "released": true
+    },
+    {
+     "kind": "PLACE_IN",
+     "obj": "blue_box",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      3.25,
+      0.37
+     ],
+     "final_z_cm": 3.46,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 16.8,
+   "wall_time_s": 4.02
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_37",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -19.34,
+     14.95,
+     2.54
+    ],
+    "orange_block": [
+     29.2,
+     2.8,
+     2.72
+    ],
+    "blue_box": [
+     3.25,
+     0.34,
+     3.46
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.0,
+      15.0
+     ],
+     "final_xy_cm": [
+      -19.34,
+      14.95
+     ],
+     "err_cm": 0.34,
+     "final_z_cm": 2.54,
+     "released": true
+    },
+    {
+     "kind": "PLACE_IN",
+     "obj": "blue_box",
+     "container": "white_basket",
+     "achieved": true,
+     "final_xy_cm": [
+      3.25,
+      0.34
+     ],
+     "final_z_cm": 3.46,
+     "cont_xy_cm": [
+      7.08,
+      1.04
+     ]
+    }
+   ],
+   "sim_time_s": 16.71,
+   "wall_time_s": 4.17
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_38",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -20.81,
+     0.44,
+     2.54
+    ],
+    "orange_block": [
+     32.33,
+     11.68,
+     2.72
+    ],
+    "blue_box": [
+     -29.7,
+     11.0,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.77,
+      1.04
+     ],
+     "final_xy_cm": [
+      -20.81,
+      0.44
+     ],
+     "err_cm": 1.2,
+     "final_z_cm": 2.54,
+     "released": true
+    },
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.0,
+      12.0
+     ],
+     "final_xy_cm": [
+      32.33,
+      11.68
+     ],
+     "err_cm": 0.46,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 15.81,
+   "wall_time_s": 3.38
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_39",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.6,
+     -14.2,
+     2.54
+    ],
+    "orange_block": [
+     31.6,
+     1.43,
+     2.72
+    ],
+    "blue_box": [
+     -19.52,
+     -0.2,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -18.44,
+      1.04
+     ],
+     "final_xy_cm": [
+      -19.52,
+      -0.2
+     ],
+     "err_cm": 1.65,
+     "final_z_cm": 2.47,
+     "released": true
+    },
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      31.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      31.6,
+      1.43
+     ],
+     "err_cm": 0.39,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 18.51,
+   "wall_time_s": 2.1
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_38",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -21.02,
+     1.15,
+     2.54
+    ],
+    "orange_block": [
+     32.33,
+     11.68,
+     2.72
+    ],
+    "blue_box": [
+     -29.7,
+     11.0,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "yellow_block",
+     "achieved": true,
+     "target_xy_cm": [
+      -19.77,
+      1.04
+     ],
+     "final_xy_cm": [
+      -21.02,
+      1.15
+     ],
+     "err_cm": 1.25,
+     "final_z_cm": 2.54,
+     "released": true
+    },
+    {
+     "kind": "PLACE_AT:AREA",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      32.0,
+      12.0
+     ],
+     "final_xy_cm": [
+      32.33,
+      11.68
+     ],
+     "err_cm": 0.46,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 15.81,
+   "wall_time_s": 3.43
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_40",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.7,
+     -10.0,
+     2.54
+    ],
+    "orange_block": [
+     28.7,
+     2.6,
+     2.72
+    ],
+    "blue_box": [
+     37.87,
+     -14.0,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      37.6,
+      -14.6
+     ],
+     "final_xy_cm": [
+      37.87,
+      -14.0
+     ],
+     "err_cm": 0.65,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.74,
+   "wall_time_s": 1.88
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_39",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.6,
+     -14.2,
+     2.54
+    ],
+    "orange_block": [
+     32.32,
+     0.95,
+     2.72
+    ],
+    "blue_box": [
+     -19.37,
+     1.13,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -18.44,
+      1.04
+     ],
+     "final_xy_cm": [
+      -19.37,
+      1.13
+     ],
+     "err_cm": 0.93,
+     "final_z_cm": 2.47,
+     "released": true
+    },
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      31.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      32.32,
+      0.95
+     ],
+     "err_cm": 0.75,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 18.6,
+   "wall_time_s": 4.11
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_39",
+   "category": "two_step",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.6,
+     -14.2,
+     2.54
+    ],
+    "orange_block": [
+     31.99,
+     0.97,
+     2.72
+    ],
+    "blue_box": [
+     -19.2,
+     0.56,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      -18.44,
+      1.04
+     ],
+     "final_xy_cm": [
+      -19.2,
+      0.56
+     ],
+     "err_cm": 0.9,
+     "final_z_cm": 2.47,
+     "released": true
+    },
+    {
+     "kind": "PLACE_AT:OFFSET_FROM",
+     "obj": "orange_block",
+     "achieved": true,
+     "target_xy_cm": [
+      31.58,
+      1.04
+     ],
+     "final_xy_cm": [
+      31.99,
+      0.97
+     ],
+     "err_cm": 0.42,
+     "final_z_cm": 2.72,
+     "released": true
+    }
+   ],
+   "sim_time_s": 18.57,
+   "wall_time_s": 4.58
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_40",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.7,
+     -10.0,
+     2.54
+    ],
+    "orange_block": [
+     28.7,
+     2.6,
+     2.72
+    ],
+    "blue_box": [
+     37.9,
+     -14.02,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      37.6,
+      -14.6
+     ],
+     "final_xy_cm": [
+      37.9,
+      -14.02
+     ],
+     "err_cm": 0.65,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.74,
+   "wall_time_s": 2.88
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_41",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.0,
+     -12.5,
+     2.54
+    ],
+    "orange_block": [
+     28.4,
+     1.2,
+     2.72
+    ],
+    "blue_box": [
+     32.93,
+     -15.18,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      32.7,
+      -15.9
+     ],
+     "final_xy_cm": [
+      32.93,
+      -15.18
+     ],
+     "err_cm": 0.76,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.53,
+   "wall_time_s": 1.86
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_41",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.0,
+     -12.5,
+     2.54
+    ],
+    "orange_block": [
+     28.4,
+     1.2,
+     2.72
+    ],
+    "blue_box": [
+     33.0,
+     -15.16,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      32.7,
+      -15.9
+     ],
+     "final_xy_cm": [
+      33.0,
+      -15.16
+     ],
+     "err_cm": 0.8,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.53,
+   "wall_time_s": 3.02
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_41",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -26.0,
+     -12.5,
+     2.54
+    ],
+    "orange_block": [
+     28.4,
+     1.2,
+     2.72
+    ],
+    "blue_box": [
+     33.01,
+     -15.19,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      32.7,
+      -15.9
+     ],
+     "final_xy_cm": [
+      33.01,
+      -15.19
+     ],
+     "err_cm": 0.78,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.53,
+   "wall_time_s": 2.8
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_42",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -22.9,
+     -10.6,
+     2.54
+    ],
+    "orange_block": [
+     30.3,
+     -0.5,
+     2.72
+    ],
+    "blue_box": [
+     29.67,
+     -13.81,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      29.4,
+      -14.4
+     ],
+     "final_xy_cm": [
+      29.67,
+      -13.81
+     ],
+     "err_cm": 0.65,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.38,
+   "wall_time_s": 1.87
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_40",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 1,
+   "handoff_retries": 1,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.7,
+     -10.0,
+     2.54
+    ],
+    "orange_block": [
+     28.7,
+     2.6,
+     2.72
+    ],
+    "blue_box": [
+     37.9,
+     -14.09,
+     2.47
+    ],
+    "white_basket": [
+     7.03,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      37.6,
+      -14.6
+     ],
+     "final_xy_cm": [
+      37.9,
+      -14.09
+     ],
+     "err_cm": 0.59,
+     "final_z_cm": 2.47,
+     "released": true
+    }
+   ],
+   "sim_time_s": 36.93,
+   "wall_time_s": 7.41
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_42",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -22.9,
+     -10.6,
+     2.54
+    ],
+    "orange_block": [
+     30.3,
+     -0.5,
+     2.72
+    ],
+    "blue_box": [
+     29.73,
+     -13.8,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      29.4,
+      -14.4
+     ],
+     "final_xy_cm": [
+      29.73,
+      -13.8
+     ],
+     "err_cm": 0.69,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.44,
+   "wall_time_s": 2.94
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_42",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -22.9,
+     -10.6,
+     2.54
+    ],
+    "orange_block": [
+     30.3,
+     -0.5,
+     2.72
+    ],
+    "blue_box": [
+     29.73,
+     -13.8,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      29.4,
+      -14.4
+     ],
+     "final_xy_cm": [
+      29.73,
+      -13.8
+     ],
+     "err_cm": 0.69,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.44,
+   "wall_time_s": 2.85
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_43",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -27.2,
+     -11.1,
+     2.54
+    ],
+    "orange_block": [
+     30.9,
+     0.5,
+     2.72
+    ],
+    "blue_box": [
+     33.5,
+     -13.3,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      33.2,
+      -14.1
+     ],
+     "final_xy_cm": [
+      33.5,
+      -13.3
+     ],
+     "err_cm": 0.85,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.59,
+   "wall_time_s": 1.95
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_44",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.6,
+     -14.1,
+     2.54
+    ],
+    "orange_block": [
+     29.1,
+     2.2,
+     2.72
+    ],
+    "blue_box": [
+     33.55,
+     -10.37,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      33.3,
+      -10.8
+     ],
+     "final_xy_cm": [
+      33.55,
+      -10.37
+     ],
+     "err_cm": 0.5,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.56,
+   "wall_time_s": 1.86
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_43",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -27.2,
+     -11.1,
+     2.54
+    ],
+    "orange_block": [
+     30.9,
+     0.5,
+     2.72
+    ],
+    "blue_box": [
+     33.46,
+     -13.35,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      33.2,
+      -14.1
+     ],
+     "final_xy_cm": [
+      33.46,
+      -13.35
+     ],
+     "err_cm": 0.79,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.59,
+   "wall_time_s": 3.46
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_44",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.6,
+     -14.1,
+     2.54
+    ],
+    "orange_block": [
+     29.1,
+     2.2,
+     2.72
+    ],
+    "blue_box": [
+     33.62,
+     -10.33,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      33.3,
+      -10.8
+     ],
+     "final_xy_cm": [
+      33.62,
+      -10.33
+     ],
+     "err_cm": 0.57,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.62,
+   "wall_time_s": 2.96
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_44",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.6,
+     -14.1,
+     2.54
+    ],
+    "orange_block": [
+     29.1,
+     2.2,
+     2.72
+    ],
+    "blue_box": [
+     33.56,
+     -10.35,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      33.3,
+      -10.8
+     ],
+     "final_xy_cm": [
+      33.56,
+      -10.35
+     ],
+     "err_cm": 0.51,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.53,
+   "wall_time_s": 3.52
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_45",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.9,
+     -12.8,
+     2.54
+    ],
+    "orange_block": [
+     30.2,
+     2.3,
+     2.72
+    ],
+    "blue_box": [
+     36.16,
+     -10.84,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      35.9,
+      -11.3
+     ],
+     "final_xy_cm": [
+      36.16,
+      -10.84
+     ],
+     "err_cm": 0.53,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.65,
+   "wall_time_s": 1.96
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_43",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 1,
+   "handoff_retries": 1,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -27.2,
+     -11.1,
+     2.54
+    ],
+    "orange_block": [
+     30.9,
+     0.5,
+     2.72
+    ],
+    "blue_box": [
+     33.49,
+     -13.36,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.06,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      33.2,
+      -14.1
+     ],
+     "final_xy_cm": [
+      33.49,
+      -13.36
+     ],
+     "err_cm": 0.79,
+     "final_z_cm": 2.47,
+     "released": true
+    }
+   ],
+   "sim_time_s": 36.81,
+   "wall_time_s": 7.76
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_46",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.9,
+     -11.8,
+     2.54
+    ],
+    "orange_block": [
+     31.5,
+     0.4,
+     2.72
+    ],
+    "blue_box": [
+     36.26,
+     -11.64,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      36.0,
+      -12.1
+     ],
+     "final_xy_cm": [
+      36.26,
+      -11.64
+     ],
+     "err_cm": 0.53,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.62,
+   "wall_time_s": 2.07
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_45",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.9,
+     -12.8,
+     2.54
+    ],
+    "orange_block": [
+     30.2,
+     2.3,
+     2.72
+    ],
+    "blue_box": [
+     36.22,
+     -10.85,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      35.9,
+      -11.3
+     ],
+     "final_xy_cm": [
+      36.22,
+      -10.85
+     ],
+     "err_cm": 0.55,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.68,
+   "wall_time_s": 3.03
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_46",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.9,
+     -11.8,
+     2.54
+    ],
+    "orange_block": [
+     31.5,
+     0.4,
+     2.72
+    ],
+    "blue_box": [
+     36.33,
+     -11.72,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      36.0,
+      -12.1
+     ],
+     "final_xy_cm": [
+      36.33,
+      -11.72
+     ],
+     "err_cm": 0.5,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.62,
+   "wall_time_s": 3.1
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_46",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.9,
+     -11.8,
+     2.54
+    ],
+    "orange_block": [
+     31.5,
+     0.4,
+     2.72
+    ],
+    "blue_box": [
+     36.33,
+     -11.73,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      36.0,
+      -12.1
+     ],
+     "final_xy_cm": [
+      36.33,
+      -11.73
+     ],
+     "err_cm": 0.5,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.62,
+   "wall_time_s": 2.96
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_47",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.2,
+     -10.4,
+     2.54
+    ],
+    "orange_block": [
+     32.0,
+     1.5,
+     2.72
+    ],
+    "blue_box": [
+     33.86,
+     -9.94,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      33.6,
+      -10.4
+     ],
+     "final_xy_cm": [
+      33.86,
+      -9.94
+     ],
+     "err_cm": 0.53,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.53,
+   "wall_time_s": 1.95
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_45",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 1,
+   "handoff_retries": 1,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.9,
+     -12.8,
+     2.54
+    ],
+    "orange_block": [
+     30.2,
+     2.3,
+     2.72
+    ],
+    "blue_box": [
+     36.19,
+     -11.23,
+     2.47
+    ],
+    "white_basket": [
+     7.08,
+     1.06,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      35.9,
+      -11.3
+     ],
+     "final_xy_cm": [
+      36.19,
+      -11.23
+     ],
+     "err_cm": 0.3,
+     "final_z_cm": 2.47,
+     "released": true
+    }
+   ],
+   "sim_time_s": 36.78,
+   "wall_time_s": 7.65
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_47",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.2,
+     -10.4,
+     2.54
+    ],
+    "orange_block": [
+     32.0,
+     1.5,
+     2.72
+    ],
+    "blue_box": [
+     33.93,
+     -9.95,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      33.6,
+      -10.4
+     ],
+     "final_xy_cm": [
+      33.93,
+      -9.95
+     ],
+     "err_cm": 0.56,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.56,
+   "wall_time_s": 2.93
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_48",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.2,
+     -10.4,
+     2.54
+    ],
+    "orange_block": [
+     30.3,
+     2.7,
+     2.72
+    ],
+    "blue_box": [
+     29.76,
+     -9.51,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      29.2,
+      -10.1
+     ],
+     "final_xy_cm": [
+      29.76,
+      -9.51
+     ],
+     "err_cm": 0.81,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.38,
+   "wall_time_s": 1.99
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_48",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.2,
+     -10.4,
+     2.54
+    ],
+    "orange_block": [
+     30.3,
+     2.7,
+     2.72
+    ],
+    "blue_box": [
+     29.67,
+     -9.48,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      29.2,
+      -10.1
+     ],
+     "final_xy_cm": [
+      29.67,
+      -9.48
+     ],
+     "err_cm": 0.77,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.44,
+   "wall_time_s": 2.93
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_48",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.2,
+     -10.4,
+     2.54
+    ],
+    "orange_block": [
+     30.3,
+     2.7,
+     2.72
+    ],
+    "blue_box": [
+     29.67,
+     -9.48,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      29.2,
+      -10.1
+     ],
+     "final_xy_cm": [
+      29.67,
+      -9.48
+     ],
+     "err_cm": 0.78,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.38,
+   "wall_time_s": 2.84
+  },
+  {
+   "config": "H_global",
+   "condition": "clean",
+   "id": "ht_49",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.2,
+     -12.6,
+     2.54
+    ],
+    "orange_block": [
+     29.9,
+     -0.1,
+     2.72
+    ],
+    "blue_box": [
+     32.32,
+     -14.25,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      32.1,
+      -14.9
+     ],
+     "final_xy_cm": [
+      32.32,
+      -14.25
+     ],
+     "err_cm": 0.69,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.53,
+   "wall_time_s": 1.87
+  },
+  {
+   "config": "H_global",
+   "condition": "disturbed",
+   "id": "ht_49",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.2,
+     -12.6,
+     2.54
+    ],
+    "orange_block": [
+     29.9,
+     -0.1,
+     2.72
+    ],
+    "blue_box": [
+     32.39,
+     -14.26,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      32.1,
+      -14.9
+     ],
+     "final_xy_cm": [
+      32.39,
+      -14.26
+     ],
+     "err_cm": 0.7,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.53,
+   "wall_time_s": 3.09
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_49",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 0,
+   "handoff_retries": 0,
+   "global_recoveries": 0,
+   "recovery_actions": null,
+   "final_positions_cm": {
+    "yellow_block": [
+     -25.2,
+     -12.6,
+     2.54
+    ],
+    "orange_block": [
+     29.9,
+     -0.1,
+     2.72
+    ],
+    "blue_box": [
+     32.4,
+     -14.26,
+     2.97
+    ],
+    "white_basket": [
+     7.08,
+     1.04,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      32.1,
+      -14.9
+     ],
+     "final_xy_cm": [
+      32.4,
+      -14.26
+     ],
+     "err_cm": 0.71,
+     "final_z_cm": 2.97,
+     "released": true
+    }
+   ],
+   "sim_time_s": 13.5,
+   "wall_time_s": 3.28
+  },
+  {
+   "config": "H_global",
+   "condition": "severe",
+   "id": "ht_47",
+   "category": "handoff",
+   "success": true,
+   "stage": "success",
+   "retries": 4,
+   "handoff_retries": 2,
+   "global_recoveries": 1,
+   "recovery_actions": [
+    {
+     "type": "cross_arm_takeover_bracket_wrist",
+     "from_arm": "L",
+     "to_arm": "R",
+     "loc_init_m": [
+      0.0794,
+      -0.0593
+     ],
+     "loc_refined_m": [
+      0.0806,
+      -0.0603
+     ]
+    }
+   ],
+   "final_positions_cm": {
+    "yellow_block": [
+     -24.2,
+     -10.4,
+     2.54
+    ],
+    "orange_block": [
+     32.0,
+     1.5,
+     2.72
+    ],
+    "blue_box": [
+     33.92,
+     -10.1,
+     2.47
+    ],
+    "white_basket": [
+     7.18,
+     1.06,
+     -0.0
+    ]
+   },
+   "goals": [
+    {
+     "kind": "PLACE_AT:ABS",
+     "obj": "blue_box",
+     "achieved": true,
+     "target_xy_cm": [
+      33.6,
+      -10.4
+     ],
+     "final_xy_cm": [
+      33.92,
+      -10.1
+     ],
+     "err_cm": 0.44,
+     "final_z_cm": 2.47,
+     "released": true
+    }
+   ],
+   "sim_time_s": 44.07,
+   "wall_time_s": 10.15
+  }
+ ]
+}
