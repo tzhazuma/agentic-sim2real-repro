@@ -1,0 +1,10 @@
+{
+  "sft_train_rollout_try": 14,
+  "success": 0,
+  "near_miss_kept": 11,
+  "student_chunks_kept": 414,
+  "keep_rule": "episode success OR (block lifted above z=0.10 and block-basket xy distance < 0.16)",
+  "rollout_wall_s": 218.4,
+  "teacher_steps_mixed": 1635,
+  "mixed_total_steps": 3291
+}

@@ -1,0 +1,111 @@
+{
+  "n_photos_total": 85,
+  "n_board_views": 15,
+  "n_train_views": 11,
+  "n_held_out_views": 4,
+  "work_width_px": 1920,
+  "shared_f_px": 2964.94,
+  "held_out_inlier_reproj_mean_px": 1.3783,
+  "held_out_all_point_reproj_mean_px": 2.297,
+  "held_out_lt_1p5px_pass": true,
+  "held_out_per_view_inlier_err_px": [
+    1.306,
+    1.339,
+    1.539,
+    1.33
+  ],
+  "triangulated_objects": {
+    "blue_brick": {
+      "n_inlier_views": 7,
+      "inlier_files": [
+        "微信图片_20261225012155_100_2.jpg",
+        "微信图片_20261225012155_102_2.jpg",
+        "微信图片_20261225012155_103_2.jpg",
+        "微信图片_20261225012155_110_2.jpg",
+        "微信图片_20261225012155_92_2.jpg",
+        "微信图片_20261225012155_96_2.jpg",
+        "微信图片_20261225012155_99_2.jpg"
+      ],
+      "ray_residual_m": 0.0044,
+      "pos_m": [
+        -0.0446,
+        -0.0812,
+        0.0087
+      ],
+      "size_m": [
+        0.0514,
+        0.0159,
+        0.0087
+      ],
+      "yaw_deg": 168.5
+    },
+    "red_holder": {
+      "n_inlier_views": 9,
+      "inlier_files": [
+        "微信图片_20261225012155_100_2.jpg",
+        "微信图片_20261225012155_102_2.jpg",
+        "微信图片_20261225012155_103_2.jpg",
+        "微信图片_20261225012155_110_2.jpg",
+        "微信图片_20261225012155_130_2.jpg",
+        "微信图片_20261225012155_132_2.jpg",
+        "微信图片_20261225012155_135_2.jpg",
+        "微信图片_20261225012155_96_2.jpg",
+        "微信图片_20261225012155_99_2.jpg"
+      ],
+      "ray_residual_m": 0.00935,
+      "pos_m": [
+        -0.0453,
+        -0.1999,
+        0.0248
+      ],
+      "size_m": [
+        0.0267,
+        0.0197,
+        0.0248
+      ],
+      "yaw_deg": -177.3
+    }
+  },
+  "held_out_3d_box_projection_iou_mean": 0.5846,
+  "held_out_3d_box_projection_iou_max": 0.8322,
+  "held_out_iou_records": [
+    {
+      "view": "微信图片_20261225012155_100_2.jpg",
+      "obj": "blue_brick",
+      "iou": 0.8322,
+      "center_err_px": 27.8
+    },
+    {
+      "view": "微信图片_20261225012155_100_2.jpg",
+      "obj": "red_holder",
+      "iou": 0.5509,
+      "center_err_px": 91.2
+    },
+    {
+      "view": "微信图片_20261225012155_102_2.jpg",
+      "obj": "blue_brick",
+      "iou": 0.5628,
+      "center_err_px": 39.3
+    },
+    {
+      "view": "微信图片_20261225012155_102_2.jpg",
+      "obj": "red_holder",
+      "iou": 0.4053,
+      "center_err_px": 111.2
+    },
+    {
+      "view": "微信图片_20261225012155_132_2.jpg",
+      "obj": "red_holder",
+      "iou": 0.4995,
+      "center_err_px": 147.0
+    },
+    {
+      "view": "微信图片_20261225012155_135_2.jpg",
+      "obj": "red_holder",
+      "iou": 0.6568,
+      "center_err_px": 169.7
+    }
+  ],
+  "mask_iou_note": "仅用标定内参在训练视图拟合，留出视图只解外参（真实非循环角点）。物体IoU在留出机位上对已三角化并在该视图中可见的物体投影盒掩码计算。",
+  "wall_s": 7.9
+}

@@ -1,0 +1,424 @@
+{
+ "source": "LIBERO-plus official libero_object bddl + init files",
+ "policy": "StateOracle scripted pick-and-place (eval_libero_p3.ScriptedPickPlace, GT state) -- same as P6 object run",
+ "groups": {
+  "tb_floor_textures": {
+   "source": "official_bddl",
+   "note": "official LIBERO-plus *_tb_* combined table/wall/floor texture scenes (libero_object)",
+   "files": [
+    "pick_up_the_cream_cheese_and_place_it_in_the_basket_tb_7.bddl",
+    "pick_up_the_butter_and_place_it_in_the_basket_tb_14.bddl",
+    "pick_up_the_ketchup_and_place_it_in_the_basket_tb_21.bddl",
+    "pick_up_the_cream_cheese_and_place_it_in_the_basket_tb_8.bddl",
+    "pick_up_the_tomato_sauce_and_place_it_in_the_basket_tb_20.bddl",
+    "pick_up_the_bbq_sauce_and_place_it_in_the_basket_tb_5.bddl",
+    "pick_up_the_ketchup_and_place_it_in_the_basket_tb_23.bddl",
+    "pick_up_the_salad_dressing_and_place_it_in_the_basket_tb_7.bddl",
+    "pick_up_the_alphabet_soup_and_place_it_in_the_basket_tb_18.bddl",
+    "pick_up_the_alphabet_soup_and_place_it_in_the_basket_tb_4.bddl",
+    "pick_up_the_salad_dressing_and_place_it_in_the_basket_tb_2.bddl",
+    "pick_up_the_milk_and_place_it_in_the_basket_tb_13.bddl"
+   ]
+  },
+  "level45_hard": {
+   "source": "official_bddl",
+   "note": "official LIBERO-plus *_level4/_level5_sample* difficulty-level tasks (libero_object)",
+   "files": [
+    "pick_up_the_orange_juice_and_place_it_in_the_basket_level5_sample1.bddl",
+    "pick_up_the_alphabet_soup_and_place_it_in_the_basket_level4_sample3.bddl",
+    "pick_up_the_ketchup_and_place_it_in_the_basket_level5_sample4.bddl",
+    "pick_up_the_orange_juice_and_place_it_in_the_basket_level4_sample1.bddl",
+    "pick_up_the_alphabet_soup_and_place_it_in_the_basket_level5_sample3.bddl",
+    "pick_up_the_ketchup_and_place_it_in_the_basket_level5_sample2.bddl",
+    "pick_up_the_salad_dressing_and_place_it_in_the_basket_level4_sample4.bddl",
+    "pick_up_the_tomato_sauce_and_place_it_in_the_basket_level4_sample2.bddl",
+    "pick_up_the_milk_and_place_it_in_the_basket_level5_sample3.bddl",
+    "pick_up_the_ketchup_and_place_it_in_the_basket_level5_sample3.bddl",
+    "pick_up_the_butter_and_place_it_in_the_basket_level4_sample1.bddl",
+    "pick_up_the_bbq_sauce_and_place_it_in_the_basket_level5_sample4.bddl"
+   ]
+  }
+ },
+ "summary": {
+  "tb_floor_textures": {
+   "n": 12,
+   "n_ok": 9,
+   "n_errors": 0,
+   "SR": 0.75,
+   "sim_time_success_mean_s": 7.83,
+   "steps_mean": 217.5
+  },
+  "level45_hard": {
+   "n": 12,
+   "n_ok": 11,
+   "n_errors": 0,
+   "SR": 0.9167,
+   "sim_time_success_mean_s": 7.84,
+   "steps_mean": 177.1
+  }
+ },
+ "results": [
+  {
+   "group": "tb_floor_textures",
+   "task": "pick_up_the_cream_cheese_and_place_it_in_the_basket_tb_7.bddl",
+   "init_file": "pick_up_the_cream_cheese_and_place_it_in_the_basket.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 0,
+   "success": false,
+   "steps": 400,
+   "sim_time_s": 20.0,
+   "instruction": "pick up the cream cheese and place it in the basket tb 7",
+   "goal_objects": [
+    "cream_cheese"
+   ],
+   "wall_s": 46.65
+  },
+  {
+   "group": "tb_floor_textures",
+   "task": "pick_up_the_butter_and_place_it_in_the_basket_tb_14.bddl",
+   "init_file": "pick_up_the_butter_and_place_it_in_the_basket.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 1,
+   "success": false,
+   "steps": 400,
+   "sim_time_s": 20.0,
+   "instruction": "pick up the butter and place it in the basket tb 14",
+   "goal_objects": [
+    "butter"
+   ],
+   "wall_s": 43.85
+  },
+  {
+   "group": "tb_floor_textures",
+   "task": "pick_up_the_ketchup_and_place_it_in_the_basket_tb_21.bddl",
+   "init_file": "pick_up_the_ketchup_and_place_it_in_the_basket.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 2,
+   "success": true,
+   "steps": 171,
+   "sim_time_s": 8.55,
+   "instruction": "pick up the ketchup and place it in the basket tb 21",
+   "goal_objects": [
+    "ketchup"
+   ],
+   "wall_s": 41.28
+  },
+  {
+   "group": "tb_floor_textures",
+   "task": "pick_up_the_cream_cheese_and_place_it_in_the_basket_tb_8.bddl",
+   "init_file": "pick_up_the_cream_cheese_and_place_it_in_the_basket.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 3,
+   "success": false,
+   "steps": 400,
+   "sim_time_s": 20.0,
+   "instruction": "pick up the cream cheese and place it in the basket tb 8",
+   "goal_objects": [
+    "cream_cheese"
+   ],
+   "wall_s": 46.28
+  },
+  {
+   "group": "tb_floor_textures",
+   "task": "pick_up_the_tomato_sauce_and_place_it_in_the_basket_tb_20.bddl",
+   "init_file": "pick_up_the_tomato_sauce_and_place_it_in_the_basket.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 4,
+   "success": true,
+   "steps": 138,
+   "sim_time_s": 6.9,
+   "instruction": "pick up the tomato sauce and place it in the basket tb 20",
+   "goal_objects": [
+    "tomato_sauce"
+   ],
+   "wall_s": 6.03
+  },
+  {
+   "group": "tb_floor_textures",
+   "task": "pick_up_the_bbq_sauce_and_place_it_in_the_basket_tb_5.bddl",
+   "init_file": "pick_up_the_bbq_sauce_and_place_it_in_the_basket.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 5,
+   "success": true,
+   "steps": 140,
+   "sim_time_s": 7.0,
+   "instruction": "pick up the bbq sauce and place it in the basket tb 5",
+   "goal_objects": [
+    "bbq_sauce"
+   ],
+   "wall_s": 4.87
+  },
+  {
+   "group": "tb_floor_textures",
+   "task": "pick_up_the_ketchup_and_place_it_in_the_basket_tb_23.bddl",
+   "init_file": "pick_up_the_ketchup_and_place_it_in_the_basket.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 6,
+   "success": true,
+   "steps": 169,
+   "sim_time_s": 8.45,
+   "instruction": "pick up the ketchup and place it in the basket tb 23",
+   "goal_objects": [
+    "ketchup"
+   ],
+   "wall_s": 7.48
+  },
+  {
+   "group": "tb_floor_textures",
+   "task": "pick_up_the_salad_dressing_and_place_it_in_the_basket_tb_7.bddl",
+   "init_file": "pick_up_the_salad_dressing_and_place_it_in_the_basket.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 7,
+   "success": true,
+   "steps": 161,
+   "sim_time_s": 8.05,
+   "instruction": "pick up the salad dressing and place it in the basket tb 7",
+   "goal_objects": [
+    "salad_dressing"
+   ],
+   "wall_s": 7.77
+  },
+  {
+   "group": "tb_floor_textures",
+   "task": "pick_up_the_alphabet_soup_and_place_it_in_the_basket_tb_18.bddl",
+   "init_file": "pick_up_the_alphabet_soup_and_place_it_in_the_basket.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 8,
+   "success": true,
+   "steps": 149,
+   "sim_time_s": 7.45,
+   "instruction": "pick up the alphabet soup and place it in the basket tb 18",
+   "goal_objects": [
+    "alphabet_soup"
+   ],
+   "wall_s": 5.08
+  },
+  {
+   "group": "tb_floor_textures",
+   "task": "pick_up_the_alphabet_soup_and_place_it_in_the_basket_tb_4.bddl",
+   "init_file": "pick_up_the_alphabet_soup_and_place_it_in_the_basket.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 9,
+   "success": true,
+   "steps": 150,
+   "sim_time_s": 7.5,
+   "instruction": "pick up the alphabet soup and place it in the basket tb 4",
+   "goal_objects": [
+    "alphabet_soup"
+   ],
+   "wall_s": 4.91
+  },
+  {
+   "group": "tb_floor_textures",
+   "task": "pick_up_the_salad_dressing_and_place_it_in_the_basket_tb_2.bddl",
+   "init_file": "pick_up_the_salad_dressing_and_place_it_in_the_basket.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 10,
+   "success": true,
+   "steps": 160,
+   "sim_time_s": 8.0,
+   "instruction": "pick up the salad dressing and place it in the basket tb 2",
+   "goal_objects": [
+    "salad_dressing"
+   ],
+   "wall_s": 5.43
+  },
+  {
+   "group": "tb_floor_textures",
+   "task": "pick_up_the_milk_and_place_it_in_the_basket_tb_13.bddl",
+   "init_file": "pick_up_the_milk_and_place_it_in_the_basket.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 11,
+   "success": true,
+   "steps": 172,
+   "sim_time_s": 8.6,
+   "instruction": "pick up the milk and place it in the basket tb 13",
+   "goal_objects": [
+    "milk"
+   ],
+   "wall_s": 6.72
+  },
+  {
+   "group": "level45_hard",
+   "task": "pick_up_the_orange_juice_and_place_it_in_the_basket_level5_sample1.bddl",
+   "init_file": "pick_up_the_orange_juice_and_place_it_in_the_basket_level5_sample1.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 0,
+   "success": true,
+   "steps": 161,
+   "sim_time_s": 8.05,
+   "instruction": "pick up the orange juice and place it in the basket level5 sample1",
+   "goal_objects": [
+    "orange_juice"
+   ],
+   "wall_s": 6.68
+  },
+  {
+   "group": "level45_hard",
+   "task": "pick_up_the_alphabet_soup_and_place_it_in_the_basket_level4_sample3.bddl",
+   "init_file": "pick_up_the_alphabet_soup_and_place_it_in_the_basket_level4_sample3.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 1,
+   "success": true,
+   "steps": 153,
+   "sim_time_s": 7.65,
+   "instruction": "pick up the alphabet soup and place it in the basket level4 sample3",
+   "goal_objects": [
+    "alphabet_soup"
+   ],
+   "wall_s": 5.12
+  },
+  {
+   "group": "level45_hard",
+   "task": "pick_up_the_ketchup_and_place_it_in_the_basket_level5_sample4.bddl",
+   "init_file": "pick_up_the_ketchup_and_place_it_in_the_basket_level5_sample4.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 2,
+   "success": true,
+   "steps": 164,
+   "sim_time_s": 8.2,
+   "instruction": "pick up the ketchup and place it in the basket level5 sample4",
+   "goal_objects": [
+    "ketchup"
+   ],
+   "wall_s": 6.76
+  },
+  {
+   "group": "level45_hard",
+   "task": "pick_up_the_orange_juice_and_place_it_in_the_basket_level4_sample1.bddl",
+   "init_file": "pick_up_the_orange_juice_and_place_it_in_the_basket_level4_sample1.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 3,
+   "success": true,
+   "steps": 163,
+   "sim_time_s": 8.15,
+   "instruction": "pick up the orange juice and place it in the basket level4 sample1",
+   "goal_objects": [
+    "orange_juice"
+   ],
+   "wall_s": 5.64
+  },
+  {
+   "group": "level45_hard",
+   "task": "pick_up_the_alphabet_soup_and_place_it_in_the_basket_level5_sample3.bddl",
+   "init_file": "pick_up_the_alphabet_soup_and_place_it_in_the_basket_level5_sample3.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 4,
+   "success": true,
+   "steps": 152,
+   "sim_time_s": 7.6,
+   "instruction": "pick up the alphabet soup and place it in the basket level5 sample3",
+   "goal_objects": [
+    "alphabet_soup"
+   ],
+   "wall_s": 6.52
+  },
+  {
+   "group": "level45_hard",
+   "task": "pick_up_the_ketchup_and_place_it_in_the_basket_level5_sample2.bddl",
+   "init_file": "pick_up_the_ketchup_and_place_it_in_the_basket_level5_sample2.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 5,
+   "success": true,
+   "steps": 163,
+   "sim_time_s": 8.15,
+   "instruction": "pick up the ketchup and place it in the basket level5 sample2",
+   "goal_objects": [
+    "ketchup"
+   ],
+   "wall_s": 6.85
+  },
+  {
+   "group": "level45_hard",
+   "task": "pick_up_the_salad_dressing_and_place_it_in_the_basket_level4_sample4.bddl",
+   "init_file": "pick_up_the_salad_dressing_and_place_it_in_the_basket_level4_sample4.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 6,
+   "success": true,
+   "steps": 170,
+   "sim_time_s": 8.5,
+   "instruction": "pick up the salad dressing and place it in the basket level4 sample4",
+   "goal_objects": [
+    "salad_dressing"
+   ],
+   "wall_s": 6.97
+  },
+  {
+   "group": "level45_hard",
+   "task": "pick_up_the_tomato_sauce_and_place_it_in_the_basket_level4_sample2.bddl",
+   "init_file": "pick_up_the_tomato_sauce_and_place_it_in_the_basket_level4_sample2.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 7,
+   "success": true,
+   "steps": 143,
+   "sim_time_s": 7.15,
+   "instruction": "pick up the tomato sauce and place it in the basket level4 sample2",
+   "goal_objects": [
+    "tomato_sauce"
+   ],
+   "wall_s": 5.88
+  },
+  {
+   "group": "level45_hard",
+   "task": "pick_up_the_milk_and_place_it_in_the_basket_level5_sample3.bddl",
+   "init_file": "pick_up_the_milk_and_place_it_in_the_basket_level5_sample3.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 8,
+   "success": true,
+   "steps": 163,
+   "sim_time_s": 8.15,
+   "instruction": "pick up the milk and place it in the basket level5 sample3",
+   "goal_objects": [
+    "milk"
+   ],
+   "wall_s": 7.11
+  },
+  {
+   "group": "level45_hard",
+   "task": "pick_up_the_ketchup_and_place_it_in_the_basket_level5_sample3.bddl",
+   "init_file": "pick_up_the_ketchup_and_place_it_in_the_basket_level5_sample3.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 9,
+   "success": true,
+   "steps": 156,
+   "sim_time_s": 7.8,
+   "instruction": "pick up the ketchup and place it in the basket level5 sample3",
+   "goal_objects": [
+    "ketchup"
+   ],
+   "wall_s": 5.54
+  },
+  {
+   "group": "level45_hard",
+   "task": "pick_up_the_butter_and_place_it_in_the_basket_level4_sample1.bddl",
+   "init_file": "pick_up_the_butter_and_place_it_in_the_basket_level4_sample1.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 10,
+   "success": false,
+   "steps": 400,
+   "sim_time_s": 20.0,
+   "instruction": "pick up the butter and place it in the basket level4 sample1",
+   "goal_objects": [
+    "butter"
+   ],
+   "wall_s": 9.02
+  },
+  {
+   "group": "level45_hard",
+   "task": "pick_up_the_bbq_sauce_and_place_it_in_the_basket_level5_sample4.bddl",
+   "init_file": "pick_up_the_bbq_sauce_and_place_it_in_the_basket_level5_sample4.pruned_init",
+   "used_init": "pruned_init",
+   "init_idx": 11,
+   "success": true,
+   "steps": 137,
+   "sim_time_s": 6.85,
+   "instruction": "pick up the bbq sauce and place it in the basket level5 sample4",
+   "goal_objects": [
+    "bbq_sauce"
+   ],
+   "wall_s": 4.74
+  }
+ ],
+ "partial": false,
+ "wall_s": 184.1
+}

@@ -1,0 +1,8 @@
+Using Python 3.10.22 environment at: /data/tangzh/f12_robotwin/venv
+Resolved 73 packages in 14.56s
+   Building nvidia-curobo @ file:///data/tangzh/f12_robotwin/curobo
+      Built nvidia-curobo @ file:///data/tangzh/f12_robotwin/curobo
+Prepared 1 package in 5m 55s
+Uninstalled 1 package in 58ms
+Installed 1 package in 30ms
+ ~ nvidia-curobo==0.7.8 (from file:///data/tangzh/f12_robotwin/curobo)

@@ -1,0 +1,2482 @@
+{
+  "ck_pure_init_B": {
+    "summary": {
+      "tag": "mcn_ck_pure_init_B_new200",
+      "n": 200,
+      "syntax": 0.995,
+      "semantic": 0.505,
+      "exact": 0.37,
+      "tok_mean": 13.27,
+      "wall_s": 65.9,
+      "by_cat": {
+        "area_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.625
+        },
+        "handoff": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.875
+        },
+        "inside_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.95
+        },
+        "relative_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.075
+        },
+        "two_step": {
+          "n": 40,
+          "syntax": 0.975,
+          "semantic": 0.0
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "pool_777001_00000",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00001",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00002",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00003",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00004",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00005",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00006",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00007",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00008",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00009",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00010",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00011",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00012",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00013",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00014",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00015",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00016",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00017",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00018",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00019",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00020",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00021",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00022",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00023",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00024",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00025",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00026",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00027",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00028",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00029",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00030",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00031",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00032",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00033",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00034",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00035",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00036",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00037",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00038",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00039",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 24
+      },
+      {
+        "id": "pool_777001_00040",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00041",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00042",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 17
+      },
+      {
+        "id": "pool_777001_00043",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00044",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00045",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00046",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00047",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00048",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00049",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00050",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00051",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00052",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00053",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00054",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00055",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00056",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00057",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 17
+      },
+      {
+        "id": "pool_777001_00058",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00059",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 15
+      },
+      {
+        "id": "pool_777001_00060",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00061",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00062",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00063",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00064",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00065",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00066",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00067",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00068",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00069",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00070",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00071",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00072",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00073",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00074",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00075",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00076",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00077",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00078",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00079",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00080",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00081",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 15
+      },
+      {
+        "id": "pool_777001_00082",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00083",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00084",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00085",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00086",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00087",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00088",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00089",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00090",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00091",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00092",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00093",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00094",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00095",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00096",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00097",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00098",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00099",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00100",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00101",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00102",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 17
+      },
+      {
+        "id": "pool_777001_00103",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00104",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00105",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00106",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00107",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00108",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00109",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00110",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00111",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00112",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00113",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00114",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00115",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00116",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00117",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00118",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00119",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00120",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00121",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00122",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 17
+      },
+      {
+        "id": "pool_777001_00123",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00124",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00125",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00126",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00127",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00128",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00129",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00130",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00131",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00132",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 17
+      },
+      {
+        "id": "pool_777001_00133",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00134",
+        "success": false,
+        "syntax": false,
+        "n_tokens": 28
+      },
+      {
+        "id": "pool_777001_00135",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00136",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00137",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00138",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00139",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00140",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00141",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00142",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 17
+      },
+      {
+        "id": "pool_777001_00143",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00144",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00145",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00146",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00147",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00148",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00149",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00150",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00151",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00152",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00153",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00154",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 24
+      },
+      {
+        "id": "pool_777001_00155",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00156",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00157",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00158",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00159",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00160",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00161",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00162",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00163",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00164",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00165",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00166",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00167",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 17
+      },
+      {
+        "id": "pool_777001_00168",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00169",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00170",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00171",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 15
+      },
+      {
+        "id": "pool_777001_00172",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00173",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00174",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00175",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00176",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00177",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00178",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00179",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00180",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00181",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00182",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 17
+      },
+      {
+        "id": "pool_777001_00183",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00184",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00185",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00186",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00187",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00188",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00189",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00190",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00191",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 15
+      },
+      {
+        "id": "pool_777001_00192",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00193",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00194",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00195",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00196",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00197",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00198",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00199",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      }
+    ]
+  },
+  "ck_pure_brl_B": {
+    "summary": {
+      "tag": "mcn_ck_pure_brl_B_new200",
+      "n": 200,
+      "syntax": 0.985,
+      "semantic": 0.78,
+      "exact": 0.68,
+      "tok_mean": 13.665,
+      "wall_s": 79.6,
+      "by_cat": {
+        "area_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "handoff": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.95
+        },
+        "inside_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "relative_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.725
+        },
+        "two_step": {
+          "n": 40,
+          "syntax": 0.925,
+          "semantic": 0.225
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "pool_777001_00000",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00001",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 14
+      },
+      {
+        "id": "pool_777001_00002",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00003",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00004",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 26
+      },
+      {
+        "id": "pool_777001_00005",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00006",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 14
+      },
+      {
+        "id": "pool_777001_00007",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00008",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00009",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00010",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00011",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00012",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00013",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00014",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00015",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00016",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00017",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00018",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00019",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 25
+      },
+      {
+        "id": "pool_777001_00020",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00021",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00022",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00023",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00024",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 28
+      },
+      {
+        "id": "pool_777001_00025",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00026",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 17
+      },
+      {
+        "id": "pool_777001_00027",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00028",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00029",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 26
+      },
+      {
+        "id": "pool_777001_00030",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00031",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 17
+      },
+      {
+        "id": "pool_777001_00032",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00033",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00034",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 14
+      },
+      {
+        "id": "pool_777001_00035",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00036",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 14
+      },
+      {
+        "id": "pool_777001_00037",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00038",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00039",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 27
+      },
+      {
+        "id": "pool_777001_00040",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00041",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00042",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00043",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00044",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 25
+      },
+      {
+        "id": "pool_777001_00045",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00046",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 15
+      },
+      {
+        "id": "pool_777001_00047",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00048",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00049",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 27
+      },
+      {
+        "id": "pool_777001_00050",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00051",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 17
+      },
+      {
+        "id": "pool_777001_00052",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00053",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00054",
+        "success": false,
+        "syntax": false,
+        "n_tokens": 28
+      },
+      {
+        "id": "pool_777001_00055",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00056",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 13
+      },
+      {
+        "id": "pool_777001_00057",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 17
+      },
+      {
+        "id": "pool_777001_00058",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00059",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00060",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00061",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00062",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00063",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00064",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 14
+      },
+      {
+        "id": "pool_777001_00065",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00066",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 17
+      },
+      {
+        "id": "pool_777001_00067",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00068",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00069",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 26
+      },
+      {
+        "id": "pool_777001_00070",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00071",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 14
+      },
+      {
+        "id": "pool_777001_00072",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00073",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00074",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 14
+      },
+      {
+        "id": "pool_777001_00075",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00076",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 17
+      },
+      {
+        "id": "pool_777001_00077",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00078",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00079",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 25
+      },
+      {
+        "id": "pool_777001_00080",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00081",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00082",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00083",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00084",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 25
+      },
+      {
+        "id": "pool_777001_00085",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00086",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 14
+      },
+      {
+        "id": "pool_777001_00087",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00088",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00089",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 28
+      },
+      {
+        "id": "pool_777001_00090",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00091",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00092",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00093",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00094",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 14
+      },
+      {
+        "id": "pool_777001_00095",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00096",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 14
+      },
+      {
+        "id": "pool_777001_00097",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00098",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00099",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 27
+      },
+      {
+        "id": "pool_777001_00100",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00101",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 14
+      },
+      {
+        "id": "pool_777001_00102",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 17
+      },
+      {
+        "id": "pool_777001_00103",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00104",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00105",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00106",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00107",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00108",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00109",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      },
+      {
+        "id": "pool_777001_00110",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00111",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00112",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00113",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00114",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 15
+      },
+      {
+        "id": "pool_777001_00115",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00116",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00117",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00118",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00119",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 28
+      },
+      {
+        "id": "pool_777001_00120",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00121",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 13
+      },
+      {
+        "id": "pool_777001_00122",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 15
+      },
+      {
+        "id": "pool_777001_00123",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00124",
+        "success": false,
+        "syntax": false,
+        "n_tokens": 28
+      },
+      {
+        "id": "pool_777001_00125",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00126",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 14
+      },
+      {
+        "id": "pool_777001_00127",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00128",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00129",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 15
+      },
+      {
+        "id": "pool_777001_00130",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00131",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 14
+      },
+      {
+        "id": "pool_777001_00132",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 15
+      },
+      {
+        "id": "pool_777001_00133",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00134",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 28
+      },
+      {
+        "id": "pool_777001_00135",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00136",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00137",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00138",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00139",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 15
+      },
+      {
+        "id": "pool_777001_00140",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00141",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00142",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 15
+      },
+      {
+        "id": "pool_777001_00143",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00144",
+        "success": false,
+        "syntax": false,
+        "n_tokens": 28
+      },
+      {
+        "id": "pool_777001_00145",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00146",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 14
+      },
+      {
+        "id": "pool_777001_00147",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00148",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00149",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 27
+      },
+      {
+        "id": "pool_777001_00150",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00151",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 14
+      },
+      {
+        "id": "pool_777001_00152",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00153",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00154",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 15
+      },
+      {
+        "id": "pool_777001_00155",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00156",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 14
+      },
+      {
+        "id": "pool_777001_00157",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00158",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00159",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 26
+      },
+      {
+        "id": "pool_777001_00160",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00161",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 15
+      },
+      {
+        "id": "pool_777001_00162",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00163",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00164",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 26
+      },
+      {
+        "id": "pool_777001_00165",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00166",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 14
+      },
+      {
+        "id": "pool_777001_00167",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 15
+      },
+      {
+        "id": "pool_777001_00168",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00169",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 14
+      },
+      {
+        "id": "pool_777001_00170",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00171",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 15
+      },
+      {
+        "id": "pool_777001_00172",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00173",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00174",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 25
+      },
+      {
+        "id": "pool_777001_00175",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00176",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00177",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00178",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00179",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 28
+      },
+      {
+        "id": "pool_777001_00180",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00181",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 15
+      },
+      {
+        "id": "pool_777001_00182",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 17
+      },
+      {
+        "id": "pool_777001_00183",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00184",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00185",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00186",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 17
+      },
+      {
+        "id": "pool_777001_00187",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00188",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00189",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 28
+      },
+      {
+        "id": "pool_777001_00190",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00191",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 13
+      },
+      {
+        "id": "pool_777001_00192",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 16
+      },
+      {
+        "id": "pool_777001_00193",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00194",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 14
+      },
+      {
+        "id": "pool_777001_00195",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 7
+      },
+      {
+        "id": "pool_777001_00196",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 12
+      },
+      {
+        "id": "pool_777001_00197",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 18
+      },
+      {
+        "id": "pool_777001_00198",
+        "success": true,
+        "syntax": true,
+        "n_tokens": 8
+      },
+      {
+        "id": "pool_777001_00199",
+        "success": false,
+        "syntax": true,
+        "n_tokens": 23
+      }
+    ]
+  }
+}

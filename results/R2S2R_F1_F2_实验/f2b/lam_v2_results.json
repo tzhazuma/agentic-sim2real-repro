@@ -1,0 +1,119 @@
+{
+  "task": "LAM v2 latent action model on 8-task local PiPER videos (delta-action labels in degrees, H=6 steps = 0.2s)",
+  "n_train": 8508,
+  "n_test": 1910,
+  "K": 256,
+  "emb_dim": 64,
+  "codebook_perplexity": 222.26,
+  "codebook_perplexity_frac": 0.8682,
+  "codebook_non_collapse_ok": true,
+  "codes_used_te": 255,
+  "aligner_ridge_on_true_codes_delta_mae": 7.0553,
+  "policy_latent_code_top1_acc": null,
+  "bc_delta_mae_deg": 1.0561,
+  "lam_policy_delta_mae_deg": 5.9818,
+  "hold_still_delta0_baseline_mae_deg": 8.1114,
+  "mean_train_chunk_baseline_mae_deg": 7.12,
+  "ratio_lam_quality_over_bc": 0.1765,
+  "lam_policy_vs_bc_90pct_pass": false,
+  "note": "\u79bb\u7ebf\u95ed\u73af\u524d\u7684\u52a8\u4f5c\u5757\u4fdd\u771f\u5ea6\u5bf9\u7167\uff08\u975e\u4eff\u771f\u95ed\u73af\u6210\u529f\u7387\uff09\uff1a\u6807\u7b7e\u4e3a\u672a\u67656\u6b65\u5173\u8282\u589e\u91cf(\u5ea6)\uff0c\u8f93\u5165\u5f53\u524d\u56fe\u50cf+\u672c\u4f53\u72b6\u6001+\u672c\u4f53\u901f\u5ea6\uff1bMAE\u5355\u4f4d\u4e3a\u5ea6\u3002\u5224\u636e MAE_LAM <= MAE_BC/0.9\u3002",
+  "n_params_bc": 122628,
+  "n_params_lam": 117488,
+  "single_sample_policy_latency_ms_bc": 0.108,
+  "single_sample_lam_full_decode_latency_ms": 0.19,
+  "latent_action_tokens_per_chunk": 1,
+  "lam_train_history": [
+    {
+      "step": 1,
+      "recon_l1": 0.21646,
+      "ppl": 215.12,
+      "ppl_frac": 0.84,
+      "used": 252
+    },
+    {
+      "step": 250,
+      "recon_l1": 0.06538,
+      "ppl": 227.41,
+      "ppl_frac": 0.888,
+      "used": 254
+    },
+    {
+      "step": 500,
+      "recon_l1": 0.04844,
+      "ppl": 229.33,
+      "ppl_frac": 0.896,
+      "used": 255
+    },
+    {
+      "step": 750,
+      "recon_l1": 0.04362,
+      "ppl": 228.5,
+      "ppl_frac": 0.893,
+      "used": 256
+    },
+    {
+      "step": 1000,
+      "recon_l1": 0.04153,
+      "ppl": 228.28,
+      "ppl_frac": 0.892,
+      "used": 256
+    },
+    {
+      "step": 1250,
+      "recon_l1": 0.03985,
+      "ppl": 227.02,
+      "ppl_frac": 0.887,
+      "used": 255
+    },
+    {
+      "step": 1500,
+      "recon_l1": 0.03885,
+      "ppl": 225.3,
+      "ppl_frac": 0.88,
+      "used": 255
+    },
+    {
+      "step": 1750,
+      "recon_l1": 0.03837,
+      "ppl": 228.18,
+      "ppl_frac": 0.891,
+      "used": 255
+    },
+    {
+      "step": 2000,
+      "recon_l1": 0.03747,
+      "ppl": 225.86,
+      "ppl_frac": 0.882,
+      "used": 256
+    },
+    {
+      "step": 2250,
+      "recon_l1": 0.03702,
+      "ppl": 224.5,
+      "ppl_frac": 0.877,
+      "used": 255
+    },
+    {
+      "step": 2500,
+      "recon_l1": 0.03668,
+      "ppl": 223.28,
+      "ppl_frac": 0.872,
+      "used": 256
+    },
+    {
+      "step": 2750,
+      "recon_l1": 0.03643,
+      "ppl": 223.34,
+      "ppl_frac": 0.872,
+      "used": 256
+    },
+    {
+      "step": 3000,
+      "recon_l1": 0.03619,
+      "ppl": 222.26,
+      "ppl_frac": 0.868,
+      "used": 255
+    }
+  ],
+  "wall_s": 48.2
+}

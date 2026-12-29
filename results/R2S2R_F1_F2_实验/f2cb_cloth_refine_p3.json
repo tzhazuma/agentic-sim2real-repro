@@ -1,0 +1,224 @@
+{
+ "new_best_iou": 0.593,
+ "target_0p6_reached": false,
+ "best_h_ratio": 0.4214,
+ "best_w_ratio": 1.0013,
+ "best_cent_err_px": 14.4,
+ "best_cfg": {
+  "name": "p3_027",
+  "count": [
+   20,
+   16
+  ],
+  "spacing": [
+   0.0133,
+   0.01507,
+   0.05
+  ],
+  "cloth_pos": [
+   0.099,
+   0.057,
+   0.006
+  ],
+  "radius": 0.002,
+  "mass": 0.134,
+  "rgba": [
+   0.1,
+   0.38,
+   0.68,
+   1.0
+  ],
+  "young": 5889.691997144159,
+  "poisson": 0.3,
+  "damping": 0.0426,
+  "thickness": 0.002,
+  "elastic2d": "both",
+  "cloth_friction": 3.0,
+  "cloth_condim": 4,
+  "cloth_margin": 0.0,
+  "cloth_solref": "0.004 1",
+  "cloth_solimp": "0.95 0.99 0.001",
+  "cloth_priority": 1,
+  "selfcollide": "none",
+  "pad_size": [
+   0.012,
+   0.028,
+   0.002
+  ],
+  "pad_bottom": -0.0005,
+  "arm_gravcomp": 1.0,
+  "pad_friction": 4.5587,
+  "arm_kp": [
+   720.0,
+   1200.0,
+   1120.0,
+   640.0,
+   400.0,
+   240.0,
+   1200.0,
+   1200.0
+  ],
+  "arm_kv": [
+   20.0,
+   20.0,
+   20.0,
+   10.0,
+   8.0,
+   5.0,
+   2.0,
+   2.0
+  ],
+  "arm_force": [
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   80.0,
+   80.0
+  ],
+  "grasp_x": [
+   0.0613,
+   0.1942
+  ],
+  "grasp_y": -0.0321,
+  "z_grasp": 0.029,
+  "tilt_deg": [
+   29.1,
+   33.1
+  ],
+  "psi_deg": [
+   110.0,
+   -110.0
+  ],
+  "grip_outer_open": 0.003,
+  "grip_inner_open": 0.028,
+  "grip_outer_closed": 0.0012,
+  "grip_inner_closed": 0.00073,
+  "grip_release_outer": 0.01,
+  "grip_release_inner": 0.025,
+  "peak_h": 0.1535,
+  "place_z": 0.0366,
+  "slide_y": 0.0186,
+  "t_settle": 1.2,
+  "t_approach": 1.8,
+  "t_descend": 1.4,
+  "t_hold_grasp": 0.6,
+  "t_close": 0.8,
+  "t_arc": 7.147,
+  "t_hold": 0.4,
+  "t_release": 0.7,
+  "t_slide": 0.7,
+  "t_retract": 1.2,
+  "t_home": 1.6,
+  "t_final": 1.2,
+  "dt_ctrl": 0.04,
+  "physics_dt": 0.002,
+  "render": true
+ },
+ "best_cfg_name": "p3_027",
+ "generalization": [
+  {
+   "config_name": "p3_027",
+   "base_iou": 0.593,
+   "perturbed_ious": [
+    0.5811,
+    0.5712,
+    0.4917,
+    0.5991,
+    0.4635,
+    0.6014
+   ],
+   "perturbed_mean_iou": 0.5513
+  },
+  {
+   "config_name": "p3_031",
+   "base_iou": 0.5843,
+   "perturbed_ious": [
+    0.5763,
+    0.5756,
+    0.5863,
+    0.5851,
+    0.4908,
+    0.5834
+   ],
+   "perturbed_mean_iou": 0.5663
+  },
+  {
+   "config_name": "p3_027",
+   "base_iou": 0.593,
+   "perturbed_ious": [
+    0.5811,
+    0.5712,
+    0.4917,
+    0.5991,
+    0.4635,
+    0.6014
+   ],
+   "perturbed_mean_iou": 0.5513
+  }
+ ],
+ "combined_top10": [
+  {
+   "name": "p3_027",
+   "iou": 0.593,
+   "h_ratio": 0.4214,
+   "score": 0.4997
+  },
+  {
+   "name": "p3_031",
+   "iou": 0.5843,
+   "h_ratio": 0.4446,
+   "score": 0.4935
+  },
+  {
+   "name": "p3_022",
+   "iou": 0.5817,
+   "h_ratio": 0.4064,
+   "score": 0.4771
+  },
+  {
+   "name": "p3_001",
+   "iou": 0.5758,
+   "h_ratio": 0.6253,
+   "score": 0.4014
+  },
+  {
+   "name": "p3_015",
+   "iou": 0.5751,
+   "h_ratio": 0.4938,
+   "score": 0.4721
+  },
+  {
+   "name": "p3_010",
+   "iou": 0.5738,
+   "h_ratio": 0.5339,
+   "score": 0.437
+  },
+  {
+   "name": "p3_016",
+   "iou": 0.5736,
+   "h_ratio": 0.4896,
+   "score": 0.453
+  },
+  {
+   "name": "p3_005",
+   "iou": 0.5722,
+   "h_ratio": 0.5153,
+   "score": 0.4417
+  },
+  {
+   "name": "p3_028",
+   "iou": 0.5697,
+   "h_ratio": 0.554,
+   "score": 0.4259
+  },
+  {
+   "name": "p3_002",
+   "iou": 0.5635,
+   "h_ratio": 0.6302,
+   "score": 0.3884
+  }
+ ]
+}

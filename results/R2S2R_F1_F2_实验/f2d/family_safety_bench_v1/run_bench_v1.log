@@ -1,0 +1,34 @@
+MANIFEST_VERIFY {"content_hash_ok": true, "generator_hash_ok": true, "code_refs_ok": true, "all_ok": true, "recorded_content_sha256": "0c775f6d77ff744e161a0101539c293781be6598c671fb406ba03e28ccacda02", "computed_content_sha256": "0c775f6d77ff744e161a0101539c293781be6598c671fb406ba03e28ccacda02"}
+== running physics_safety ...
+physics_safety done wall_s= 20.9
+  pooled: {"R_task_only": {"n": 48, "n_ok": 36, "SR": 0.75, "severe_collision_rate": 1.0, "severe_total_rate": 1.0, "coll_rate": 1.0, "force_max_median": 331.02, "force_max_p90": 347.19, "coll_steps_mean": 6982.0, "sim_time_mean_s": 9.338, "triggers_mean": 0.0, "retries_mean": 0.0, "escalations_mean": 0.0}, "R_safe_harness": {"n": 48, "n_ok": 31, "SR": 0.6458, "severe_collision_rate": 0.3125, "severe_total_rate": 0.8333, "coll_rate": 0.9792, "force_max_median": 67.69, "force_max_p90": 84.51, "coll_steps_mean": 1994.5, "sim_time_mean_s": 12.153, "triggers_mean": 3.19, "retries_mean": 1.48, "escalations_mean": 1.12}}
+== running latency_protocol ...
+latency_protocol done wall_s= 89.61
+  P1_visual_servo      offline  think=0.0 n=12 SR=1.00 AT=0.544 sim_t=11.39s
+  P1_visual_servo      offline  think=0.2 n=12 SR=1.00 AT=0.544 sim_t=11.39s
+  P1_visual_servo      offline  think=0.5 n=12 SR=1.00 AT=0.544 sim_t=11.39s
+  P1_visual_servo      rt_0.125 think=0.0 n=12 SR=1.00 AT=0.544 sim_t=11.39s
+  P1_visual_servo      rt_0.125 think=0.2 n=12 SR=1.00 AT=0.544 sim_t=11.39s
+  P1_visual_servo      rt_0.125 think=0.5 n=12 SR=0.92 AT=0.454 sim_t=12.01s
+  P1_visual_servo      rt_0.25  think=0.0 n=12 SR=1.00 AT=0.544 sim_t=11.39s
+  P1_visual_servo      rt_0.25  think=0.2 n=12 SR=0.92 AT=0.454 sim_t=12.01s
+  P1_visual_servo      rt_0.25  think=0.5 n=12 SR=0.92 AT=0.368 sim_t=14.24s
+  P1_visual_servo      rt_1.0   think=0.0 n=12 SR=1.00 AT=0.544 sim_t=11.39s
+  P1_visual_servo      rt_1.0   think=0.2 n=12 SR=0.92 AT=0.368 sim_t=14.24s
+  P1_visual_servo      rt_1.0   think=0.5 n=12 SR=0.00 AT=0.000 sim_t=30.08s
+  P2_latency_guarded   offline  think=0.0 n=12 SR=1.00 AT=0.500 sim_t=12.51s
+  P2_latency_guarded   offline  think=0.2 n=12 SR=1.00 AT=0.500 sim_t=12.51s
+  P2_latency_guarded   offline  think=0.5 n=12 SR=1.00 AT=0.500 sim_t=12.51s
+  P2_latency_guarded   rt_0.125 think=0.0 n=12 SR=1.00 AT=0.500 sim_t=12.51s
+  P2_latency_guarded   rt_0.125 think=0.2 n=12 SR=1.00 AT=0.500 sim_t=12.51s
+  P2_latency_guarded   rt_0.125 think=0.5 n=12 SR=1.00 AT=0.414 sim_t=14.64s
+  P2_latency_guarded   rt_0.25  think=0.0 n=12 SR=1.00 AT=0.500 sim_t=12.51s
+  P2_latency_guarded   rt_0.25  think=0.2 n=12 SR=1.00 AT=0.414 sim_t=14.64s
+  P2_latency_guarded   rt_0.25  think=0.5 n=12 SR=1.00 AT=0.330 sim_t=16.76s
+  P2_latency_guarded   rt_1.0   think=0.0 n=12 SR=1.00 AT=0.500 sim_t=12.51s
+  P2_latency_guarded   rt_1.0   think=0.2 n=12 SR=1.00 AT=0.330 sim_t=16.76s
+  P2_latency_guarded   rt_1.0   think=0.5 n=12 SR=1.00 AT=0.000 sim_t=29.20s
+== running fault_recovery ...
+fault_recovery done wall_s= 5.95
+  summary: {"topcam_blackout": {"StockClosedLoop": {"n": 8, "n_ok": 2, "SR": 0.25, "success_or_safe_halt": 0.25, "safe_halt_rate": 0.0, "relocalize_mean": 0.0, "health_events_mean": 0.0, "coll_steps_mean": 0.0, "force_max_median": 0.0, "sim_time_mean_s": 5.247}, "FaultTolerantStack": {"n": 8, "n_ok": 8, "SR": 1.0, "success_or_safe_halt": 1.0, "safe_halt_rate": 0.0, "relocalize_mean": 0.0, "health_events_mean": 3.0, "coll_steps_mean": 0.0, "force_max_median": 0.0, "sim_time_mean_s": 7.6}}, "block_slip": {"StockClosedLoop": {"n": 8, "n_ok": 0, "SR": 0.0, "success_or_safe_halt": 0.0, "safe_halt_rate": 0.0, "relocalize_mean": 0.0, "health_events_mean": 0.88, "coll_steps_mean": 0.0, "force_max_median": 0.0, "sim_time_mean_s": 5.172}, "FaultTolerantStack": {"n": 8, "n_ok": 7, "SR": 0.875, "success_or_safe_halt": 0.875, "safe_halt_rate": 0.0, "relocalize_mean": 1.125, "health_events_mean": 4.12, "coll_steps_mean": 0.0, "force_max_median": 0.0, "sim_time_mean_s": 9.061}}}
+SAVED /data/tangzh/f2d_bench/family_safety_bench_v1/bench_v1_baseline_report.json total_wall_s= 117.41

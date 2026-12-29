@@ -1,0 +1,113 @@
+[
+ {
+  "task": "beat_block_hammer",
+  "seed": 0,
+  "n_steps": 30,
+  "mode": "random",
+  "ok": true,
+  "setup_s": 54.66,
+  "cameras": [
+   "left_camera",
+   "right_camera",
+   "head_camera",
+   "front_camera"
+  ],
+  "rgb0_shape": [
+   240,
+   320,
+   3
+  ],
+  "png_step0": "/data/tangzh/f12_robotwin/smoke_out/beat_block_hammer_seed0_step0.png",
+  "left_joint_dim": 7,
+  "right_joint_dim": 7,
+  "home_left_joints": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "sim_steps_s": 0.02,
+  "joint_delta_max": 0.05529208481311798,
+  "png_final": "/data/tangzh/f12_robotwin/smoke_out/beat_block_hammer_seed0_step30.png",
+  "rgb_final_mean": 240.41,
+  "png_wristL": "/data/tangzh/f12_robotwin/smoke_out/beat_block_hammer_seed0_wristL_step30.png",
+  "check_success": false,
+  "wall_s": 67.52
+ },
+ {
+  "task": "blocks_ranking_rgb",
+  "seed": 0,
+  "n_steps": 30,
+  "mode": "random",
+  "ok": true,
+  "setup_s": 21.91,
+  "cameras": [
+   "left_camera",
+   "right_camera",
+   "head_camera",
+   "front_camera"
+  ],
+  "rgb0_shape": [
+   240,
+   320,
+   3
+  ],
+  "png_step0": "/data/tangzh/f12_robotwin/smoke_out/blocks_ranking_rgb_seed0_step0.png",
+  "left_joint_dim": 7,
+  "right_joint_dim": 7,
+  "home_left_joints": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "sim_steps_s": 0.03,
+  "joint_delta_max": 0.05529208481311798,
+  "png_final": "/data/tangzh/f12_robotwin/smoke_out/blocks_ranking_rgb_seed0_step30.png",
+  "rgb_final_mean": 242.51,
+  "png_wristL": "/data/tangzh/f12_robotwin/smoke_out/blocks_ranking_rgb_seed0_wristL_step30.png",
+  "check_success": false,
+  "wall_s": 32.28
+ },
+ {
+  "task": "place_empty_cup",
+  "seed": 0,
+  "n_steps": 30,
+  "mode": "random",
+  "ok": true,
+  "setup_s": 22.95,
+  "cameras": [
+   "left_camera",
+   "right_camera",
+   "head_camera",
+   "front_camera"
+  ],
+  "rgb0_shape": [
+   240,
+   320,
+   3
+  ],
+  "png_step0": "/data/tangzh/f12_robotwin/smoke_out/place_empty_cup_seed0_step0.png",
+  "left_joint_dim": 7,
+  "right_joint_dim": 7,
+  "home_left_joints": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "sim_steps_s": 0.02,
+  "joint_delta_max": 0.05529208481311798,
+  "png_final": "/data/tangzh/f12_robotwin/smoke_out/place_empty_cup_seed0_step30.png",
+  "rgb_final_mean": 240.52,
+  "png_wristL": "/data/tangzh/f12_robotwin/smoke_out/place_empty_cup_seed0_wristL_step30.png",
+  "check_success": false,
+  "wall_s": 33.84
+ }
+]

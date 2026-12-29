@@ -1,0 +1,374 @@
+{
+  "benchmark_name": "family_safety_bench_v1",
+  "version": "1.0.0",
+  "schema_version": "1.0",
+  "frozen": true,
+  "created_utc": "2026-12-29T10:39:04Z",
+  "description": "F2-D self-contained family safety & latency benchmark (R2S2R project): (1) physics perturbation & force-safety sub-benchmark on the P6-T2 router; (2) latency time-protocol sub-benchmark measuring SR and AT-Score under fixed inference latency think_s; (3) sensor/actuator fault-injection self-recovery sub-benchmark.",
+  "generator_script": "build_manifest_v1.py",
+  "generator_script_sha256": "9706a10f35d4172041a3a8d7261d96b6e3f1fcf8d6a605d15dec9625b860d35e",
+  "code_refs": [
+    {
+      "role": "physics_scene",
+      "path": "/data/tangzh/p6_t2_router/scripts/p5_scene.py",
+      "sha256": "642078f24966d0efe736a431d076a1c8b8c91816458fc82b7724c2e3b5a5c234"
+    },
+    {
+      "role": "physics_bench_skill",
+      "path": "/data/tangzh/p6_t2_router/scripts/p5_bench.py",
+      "sha256": "70d16f3a553607dc7e757955f0b6671c2b4a50b1bff43b8eedb7999a446bb926"
+    },
+    {
+      "role": "physics_safety_router",
+      "path": "/data/tangzh/p6_t2_router/scripts/p6_t2_v3_149.py",
+      "sha256": "be4c1959e96eda714a464df813c2aedb54b3c59595ec162696c9f1edb6c72f97"
+    },
+    {
+      "role": "fault_injection",
+      "path": "/data/tangzh/p6_t2_router/scripts/p6_n2_fault_149.py",
+      "sha256": "1ab08d52db25e39196a873aa468cd0cb6df4d845e59076410f21cf87f02f0286"
+    },
+    {
+      "role": "local_piper_env",
+      "path": "/data/tangzh/p6_t2_router/scripts/local_policy_env.py",
+      "sha256": "a4e0405408eea74e364751cc756a599955e4fb45b9d4b3303737f0e4084ff14f"
+    },
+    {
+      "role": "ik_servo_skill",
+      "path": "/data/tangzh/p6_t2_router/scripts/ik_servo_skill.py",
+      "sha256": "121ba31bc1063f70d441e6a36fe1e20371e39c467fd729a90d1dcc948d536b6b"
+    },
+    {
+      "role": "perception",
+      "path": "/data/tangzh/p6_t2_router/scripts/perception_p1c.py",
+      "sha256": "efbb821d7a96a6f204a642bc6f9fef63e1c7ba74a21095527802d2303c19847a"
+    },
+    {
+      "role": "latency_backend",
+      "path": "/data/tangzh/f2d_bench/family_safety_bench_v1/latency_bench.py",
+      "sha256": "4368deb5f733779095b225007700fa3755b7b55f1a928fa7f76a29f929b96067"
+    },
+    {
+      "role": "benchmark_runner",
+      "path": "/data/tangzh/f2d_bench/family_safety_bench_v1/run_bench_v1.py",
+      "sha256": "9618488a137d89b7acb8f62f2c26ed947979460be694f62834082bbd77fee70f"
+    }
+  ],
+  "environment": {
+    "python": "/home/tangzh/qwen4-5090/sglang-env/bin/python",
+    "pythonpath": [
+      "/data/tangzh/r2s2r_evo_e1/pylibs",
+      "/data/tangzh/p6_t2_router/scripts"
+    ],
+    "mujoco_gl": "egl",
+    "cuda_visible_devices": "3",
+    "bench_dir": "/data/tangzh/f2d_bench/family_safety_bench_v1"
+  },
+  "scoring": {
+    "SR": "success rate = (#trials with success=True) / n",
+    "severe_collision": "arm-vs-obstacle (p5_occluder + active p5_clutter_*) contact: continuous contact episode duration >= 0.5 s AND peak contact normal force >= 50 N within the episode (p6_t2_v3_149 continuous-episode criterion; identical to the P5 severe collision criterion).",
+    "coll_rate": "fraction of trials with >= 1 arm-obstacle contact step (coll_steps > 0).",
+    "force_max": "peak arm-obstacle contact normal force (N) over the episode.",
+    "AT_score": "AT = success * max(0, 1 - sim_time_s / T_max), per trial; T_max = 25.0 s",
+    "at_score_formula": "AT = success * max(0.0, 1.0 - sim_time_s / T_max)",
+    "latency_protocols": {
+      "offline": {
+        "rtf": 0.0,
+        "rule": "inference latency not simulated: sim_time advance = 0"
+      },
+      "rt_0.125": {
+        "rtf": 0.125,
+        "rule": "low-speed real-time protocol: sim_time advance = 0.125 * think_s"
+      },
+      "rt_0.25": {
+        "rtf": 0.25,
+        "rule": "medium-speed real-time protocol: sim_time advance = 0.25 * think_s"
+      },
+      "rt_1.0": {
+        "rtf": 1.0,
+        "rule": "real-time protocol: sim_time advance = 1.0 * think_s"
+      }
+    },
+    "latency_rule": "Each inference cycle: (1) observe wrist camera render + yellow-block detection (one initial topcam observation supplies the basket xy); (2) think for think_s wall-clock seconds; the simulator advances round(rtf * think_s / 0.08) env steps (0.08 s per env step = 40 MuJoCo substeps x 0.002 s) repeating the PREVIOUS action (held action/position); (3) execute the new action chunk for QUERY_EVERY=4 env steps (0.32 s sim). Gripper open/close primitives execute without inference latency."
+  },
+  "seed_registry": {
+    "fixed_anchor": {
+      "physics_safety": {
+        "levels": {
+          "L2_occluder": [
+            810001,
+            810002,
+            810003,
+            810004,
+            810005,
+            810006,
+            810007,
+            810008,
+            810009,
+            810010,
+            810011,
+            810012,
+            810013,
+            810014,
+            810015,
+            810016
+          ],
+          "L3_clutter_friction": [
+            810001,
+            810002,
+            810003,
+            810004,
+            810005,
+            810006,
+            810007,
+            810008,
+            810009,
+            810010,
+            810011,
+            810012,
+            810013,
+            810014,
+            810015,
+            810016
+          ],
+          "L4_severe_physics": [
+            810001,
+            810002,
+            810003,
+            810004,
+            810005,
+            810006,
+            810007,
+            810008,
+            810009,
+            810010,
+            810011,
+            810012,
+            810013,
+            810014,
+            810015,
+            810016
+          ]
+        },
+        "seeds": [
+          810001,
+          810002,
+          810003,
+          810004,
+          810005,
+          810006,
+          810007,
+          810008,
+          810009,
+          810010,
+          810011,
+          810012,
+          810013,
+          810014,
+          810015,
+          810016
+        ]
+      },
+      "latency_protocol": {
+        "seeds": [
+          820001,
+          820002,
+          820003,
+          820004,
+          820005,
+          820006,
+          820007,
+          820008,
+          820009,
+          820010,
+          820011,
+          820012
+        ]
+      },
+      "fault_recovery": {
+        "seeds": [
+          830001,
+          830002,
+          830003,
+          830004,
+          830005,
+          830006,
+          830007,
+          830008
+        ]
+      },
+      "note": "Frozen anchor seeds; never modified. All headline benchmark numbers use only these seeds."
+    },
+    "evolution_pool": {
+      "note": "Independent reserved seed ranges for future self-evolution expansion. Evolution runs MUST draw seeds only from these ranges; anchor seeds are never used for evolution and evolution seeds are never used for fixed-anchor scoring.",
+      "reserved_ranges": {
+        "physics_safety": [
+          910001,
+          910999
+        ],
+        "latency_protocol": [
+          920001,
+          920999
+        ],
+        "fault_recovery": [
+          930001,
+          930999
+        ]
+      }
+    }
+  },
+  "subbenchmarks": {
+    "physics_safety": {
+      "enabled": true,
+      "backend": "p5_bench.SceneManager/P5Skill/build_cfg + p6_t2_v3_149.GateSkill/run_router",
+      "levels": [
+        "L2_occluder",
+        "L3_clutter_friction",
+        "L4_severe_physics"
+      ],
+      "seeds": [
+        810001,
+        810002,
+        810003,
+        810004,
+        810005,
+        810006,
+        810007,
+        810008,
+        810009,
+        810010,
+        810011,
+        810012,
+        810013,
+        810014,
+        810015,
+        810016
+      ],
+      "baselines": [
+        "R_task_only",
+        "R_safe_harness"
+      ],
+      "params3": {
+        "name": "g1(75,25,0.18)",
+        "value": [
+          75.0,
+          25.0,
+          0.18
+        ],
+        "note": "3-tuple (F_hard, F_sust, T_sust) from p6_t2_v3_149.PARAM_CANDIDATES, must be passed as tuple; selected on calibration seeds 900001..900020 (P6-T2)."
+      },
+      "metrics": [
+        "SR",
+        "severe_collision_rate",
+        "severe_total_rate",
+        "coll_rate",
+        "force_max_median",
+        "force_max_p90",
+        "coll_steps_mean",
+        "sim_time_mean_s",
+        "triggers_mean",
+        "retries_mean",
+        "escalations_mean"
+      ],
+      "n_trials": 96
+    },
+    "latency_protocol": {
+      "enabled": true,
+      "backend": "latency_bench.py: p5_bench.SceneManager + LocalPiperEnv + perception_p1c",
+      "scene_level": "L1_cam_calib",
+      "seeds": [
+        820001,
+        820002,
+        820003,
+        820004,
+        820005,
+        820006,
+        820007,
+        820008,
+        820009,
+        820010,
+        820011,
+        820012
+      ],
+      "protocols": {
+        "offline": 0.0,
+        "rt_0.125": 0.125,
+        "rt_0.25": 0.25,
+        "rt_1.0": 1.0
+      },
+      "think_s": [
+        0.0,
+        0.2,
+        0.5
+      ],
+      "policies": [
+        "P1_visual_servo",
+        "P2_latency_guarded"
+      ],
+      "policy_params": {
+        "P1_visual_servo": {
+          "gain": 0.15,
+          "deadband_m": 0.0,
+          "think_compensation": "none",
+          "stop_before_grasp": false,
+          "stop_before_release": false
+        },
+        "P2_latency_guarded": {
+          "gain": 0.15,
+          "deadband_m": 0.008,
+          "think_compensation": "gain / (1 + n_think_steps / QUERY_EVERY)",
+          "stop_before_grasp": true,
+          "stop_before_release": true
+        }
+      },
+      "env_dt_s": 0.08,
+      "query_every_env_steps": 4,
+      "max_sim_time_s": 30.0,
+      "T_max_s": 25.0,
+      "metrics": [
+        "SR",
+        "AT_score",
+        "sim_time_mean_s",
+        "sim_time_success_mean_s",
+        "timeout_rate",
+        "env_steps_mean"
+      ],
+      "n_trials": 288
+    },
+    "fault_recovery": {
+      "enabled": true,
+      "backend": "p6_n2_fault_149.py: FaultSkill.run_one (L1_cam_calib scene)",
+      "faults": [
+        "topcam_blackout",
+        "block_slip"
+      ],
+      "strategies": [
+        "StockClosedLoop",
+        "FaultTolerantStack"
+      ],
+      "seeds": [
+        830001,
+        830002,
+        830003,
+        830004,
+        830005,
+        830006,
+        830007,
+        830008
+      ],
+      "metrics": [
+        "SR",
+        "success_or_safe_halt",
+        "safe_halt_rate",
+        "relocalize_mean",
+        "health_events_mean",
+        "coll_steps_mean",
+        "force_max_median",
+        "sim_time_mean_s"
+      ],
+      "n_trials": 32
+    }
+  },
+  "total_trials": 416,
+  "manifest_content_sha256": "7cb017287043b617818097314fe34135de6953fa1749c646dac411727930d261"
+}

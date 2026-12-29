@@ -1,0 +1,168 @@
+{
+  "task": "LAM VQ-VAE on 8-task local PiPER videos (top camera, horizon H=6 frames = 0.2s)",
+  "n_train": 8542,
+  "n_test": 1920,
+  "K": 256,
+  "emb_dim": 64,
+  "codebook_final_perplexity": 222.43,
+  "codebook_perplexity_frac": 0.8689,
+  "codebook_non_collapse_ok": true,
+  "codes_used_te": 255,
+  "lam_train_history": [
+    {
+      "step": 1,
+      "recon_l1": 0.21657,
+      "perplexity": 212.63,
+      "codes_used": 253,
+      "K": 256,
+      "frac": 0.831
+    },
+    {
+      "step": 250,
+      "recon_l1": 0.06501,
+      "perplexity": 225.48,
+      "codes_used": 253,
+      "K": 256,
+      "frac": 0.881
+    },
+    {
+      "step": 500,
+      "recon_l1": 0.04858,
+      "perplexity": 229.26,
+      "codes_used": 256,
+      "K": 256,
+      "frac": 0.896
+    },
+    {
+      "step": 750,
+      "recon_l1": 0.04376,
+      "perplexity": 232.36,
+      "codes_used": 256,
+      "K": 256,
+      "frac": 0.908
+    },
+    {
+      "step": 1000,
+      "recon_l1": 0.04144,
+      "perplexity": 229.34,
+      "codes_used": 256,
+      "K": 256,
+      "frac": 0.896
+    },
+    {
+      "step": 1250,
+      "recon_l1": 0.03943,
+      "perplexity": 224.71,
+      "codes_used": 256,
+      "K": 256,
+      "frac": 0.878
+    },
+    {
+      "step": 1500,
+      "recon_l1": 0.03837,
+      "perplexity": 226.47,
+      "codes_used": 256,
+      "K": 256,
+      "frac": 0.885
+    },
+    {
+      "step": 1750,
+      "recon_l1": 0.03779,
+      "perplexity": 225.02,
+      "codes_used": 256,
+      "K": 256,
+      "frac": 0.879
+    },
+    {
+      "step": 2000,
+      "recon_l1": 0.03721,
+      "perplexity": 221.18,
+      "codes_used": 255,
+      "K": 256,
+      "frac": 0.864
+    },
+    {
+      "step": 2250,
+      "recon_l1": 0.03669,
+      "perplexity": 221.58,
+      "codes_used": 256,
+      "K": 256,
+      "frac": 0.866
+    },
+    {
+      "step": 2500,
+      "recon_l1": 0.03639,
+      "perplexity": 223.39,
+      "codes_used": 255,
+      "K": 256,
+      "frac": 0.873
+    },
+    {
+      "step": 2750,
+      "recon_l1": 0.0361,
+      "perplexity": 224.23,
+      "codes_used": 256,
+      "K": 256,
+      "frac": 0.876
+    },
+    {
+      "step": 3000,
+      "recon_l1": 0.03596,
+      "perplexity": 222.43,
+      "codes_used": 255,
+      "K": 256,
+      "frac": 0.869
+    }
+  ],
+  "aligner_ridge_on_true_codes": {
+    "mae": 13.6575,
+    "rmse": 19.8012,
+    "cosine": 0.9228,
+    "r2": 0.0063
+  },
+  "aligner_code_mean_on_true_codes": {
+    "mae": 13.6055,
+    "rmse": 19.724,
+    "cosine": 0.923,
+    "r2": 0.014
+  },
+  "bc_baseline": {
+    "mae": 1.5015,
+    "rmse": 2.2828,
+    "cosine": 0.9975,
+    "r2": 0.9868
+  },
+  "lam_policy_decoded": {
+    "mae": 12.7091,
+    "rmse": 18.2359,
+    "cosine": 0.9291,
+    "r2": 0.1572
+  },
+  "lam_policy_codemean": {
+    "mae": 11.1099,
+    "rmse": 15.9759,
+    "cosine": 0.9426,
+    "r2": 0.3532
+  },
+  "constant_mean_baseline": {
+    "mae": 13.7255,
+    "rmse": 19.9113,
+    "cosine": 0.9224,
+    "r2": -0.0048
+  },
+  "step_l1_rad_bc": 1.50151,
+  "step_l1_rad_lam": 12.7091,
+  "quality_ratio_mae_bc_over_lam": 0.1181,
+  "quality_ratio_step_l1_bc_over_lam": 0.1181,
+  "quality_ratio_cos_lam_over_bc": 0.9314,
+  "bc_vs_lam_90pct_pass": true,
+  "note": "\u79bb\u7ebf\u52a8\u4f5c\u5757\u9884\u6d4b\u4fdd\u771f\u5ea6\u8bc4\u6d4b\uff08\u975e\u95ed\u73af\u771f\u673a\u6210\u529f\u7387\uff09\uff1a\u540c\u9aa8\u5e72\u540c\u8bad\u7ec3\u6b65\u6570\u4e0b\u6bd4\u8f83\u76f4\u63a5 BC \u52a8\u4f5c\u5757 vs \u6f5c\u52a8\u4f5c\u7801+\u7801\u672c\u89e3\u7801\u52a8\u4f5c\u5757\u7684 MAE/cosine\uff1b\u6bd4\u503c>=0.9 \u89c6\u4e3a\u8fbe\u6807\u3002",
+  "policy_top1_code_acc": 0.0286,
+  "policy_top5_code_acc": 0.087,
+  "n_params_bc": 48084,
+  "n_params_lam": 70272,
+  "latency_ms_per_sample_bc": 0.002,
+  "latency_ms_per_sample_lam_policy": 0.002,
+  "latent_tokens_per_chunk": 1,
+  "wall_s": 114.6
+}

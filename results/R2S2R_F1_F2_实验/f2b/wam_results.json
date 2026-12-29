@@ -1,0 +1,27 @@
+{
+  "experiment": "FastWAM WAM execution precheck on local recorded windows (episodes 90..93, 4 tasks)",
+  "n_windows": 96,
+  "horizon_steps_eval": 16,
+  "tasks": [
+    "hand_blue_box",
+    "fold_the_towel",
+    "put_block_inside_basket",
+    "put_bread_inside_the_basket_new"
+  ],
+  "gt_error_mean": 0.3986,
+  "gt_error_p75": 0.4749,
+  "auroc_high_error_from_seed_divergence": 0.9045138888888888,
+  "auroc_high_error_from_uncond_joint_divergence": 0.90625,
+  "auroc_high_error_from_state_jump": 0.4097222222222222,
+  "auroc_state_drift_ood_from_jump": 0.5291883680555556,
+  "auroc_state_drift_ood_from_cross_model_div": 0.6788194444444444,
+  "mean_seed_divergence": 0.2285,
+  "mean_cross_model_divergence": 0.3616,
+  "jump_clean_mean": 7.7537,
+  "jump_drift_mean": 7.9765,
+  "latency_s_uncond_mean": 0.1322,
+  "latency_s_joint_mean": 0.3549,
+  "precheck_pass_pair_latency_s": 0.6194,
+  "note": "WAM \u6267\u884c\u524d\u9884\u68c0\u79bb\u7ebf\u5b9e\u9a8c\uff1a\u6a21\u578b\u4fe1\u53f7\u4ec5\u542b\u591a\u6b21\u53bb\u566a\u79cd\u5b50\u5206\u6b67\u3001uncond/joint \u53cc\u6a21\u578b\u52a8\u4f5c\u5206\u6b67\u3001\u52a8\u4f5c\u4e0e\u672c\u4f53\u72b6\u6001\u8df3\u53d8\u91cf\uff08\u5747\u4e0d\u9700\u8981\u672a\u6765\u771f\u503c\uff09\u3002AUROC \u4e3a\u4e8b\u540e\u7528\u8bb0\u5f55\u672a\u6765\u52a8\u4f5c\u8bef\u5dee/\u5408\u6210\u5173\u8282\u6f02\u79fb\u6807\u7b7e\u8bc4\u4f30\u7684\u533a\u5206\u5ea6\u3002",
+  "wall_s": 163.6
+}

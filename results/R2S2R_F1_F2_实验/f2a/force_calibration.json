@@ -1,0 +1,43 @@
+{
+  "calib_seeds": 24,
+  "teacher_sr_calib": 0.4583,
+  "n_steps": 2678,
+  "normal_contact_force_N": {
+    "max": 8.6912,
+    "p50": 0.2122,
+    "p90": 3.0911,
+    "p95": 3.3639,
+    "p99": 4.8595,
+    "p995": 5.7317,
+    "n_nonzero_steps": 2678
+  },
+  "collision_contact_force_N": {
+    "max": 28.6491,
+    "p90": 11.0685,
+    "p95": 16.1291,
+    "p99": 19.0029,
+    "n_steps_above_gate": 27,
+    "frac_steps_above_gate": 0.0101,
+    "n_episodes_above_gate": 3,
+    "episode_peaks_sorted_desc": [
+      28.65,
+      25.05,
+      19.15,
+      18.94,
+      17.07,
+      16.77,
+      0.0,
+      0.0
+    ],
+    "n_episodes_with_collision": 6,
+    "episode_peak_max": 28.6491,
+    "episode_peak_mean": 5.2343
+  },
+  "max_collision_force_by_pair": {
+    "('L_link6', 'white_basket')": 28.649,
+    "('L_link8', 'white_basket')": 25.048
+  },
+  "F_gate_N": 19.0,
+  "F_gate_rule": "F_gate = max(2.0 N, p99(per-step max non-target robot-obstacle contact force over 24 independent calibration teacher rollouts [seed 77001, bounds_at(0.75)])), rounded to nearest 0.5 N. The p99 captures the teacher's own normal wrist-basket-wall brushing contacts (median nonzero ~12 N) so the shell only interrupts severe collisions beyond normal operation.",
+  "definition": "Collision contact = any MuJoCo contact involving a left-arm body (baseL, L_link1..8) that is not a finger-block grasp contact (L_link7/L_link8 vs yellow_block), not an object resting/placement contact (yellow_block vs world/white_basket, white_basket vs world, orange_block vs world) and not finger-finger self contact. Peak collision force = max ||contact force|| over such contacts per control step. When peak > F_gate: abort current action/chunk, execute fixed retreat (move EEF +z at full speed, keep current gripper state) for 6 control steps, then resume policy."
+}

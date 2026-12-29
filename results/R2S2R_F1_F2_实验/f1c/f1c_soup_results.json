@@ -1,0 +1,2774 @@
+{
+  "pure_init_B": {
+    "alpha": -1.0,
+    "orig200": {
+      "tag": "pure_init_B_orig200",
+      "n": 200,
+      "syntax": 1.0,
+      "semantic": 0.995,
+      "exact": 0.965,
+      "tok_mean": 12.355,
+      "wall_s": 50.9,
+      "by_cat": {
+        "area_single": {
+          "n": 20,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "handoff": {
+          "n": 30,
+          "syntax": 1.0,
+          "semantic": 0.9667
+        },
+        "inside_single": {
+          "n": 54,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "relative_single": {
+          "n": 48,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "two_step": {
+          "n": 48,
+          "syntax": 1.0,
+          "semantic": 1.0
+        }
+      },
+      "failures": [
+        {
+          "id": "te5_0194",
+          "category": "handoff",
+          "instruction": "请左臂抓取蓝色小箱子并移交给右臂，由右臂把它放到桌面点 (34.4, -9)。",
+          "n_tokens": 17,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(34.4, -9.9))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(34.4, -9))",
+          "err": null
+        }
+      ]
+    },
+    "new200": {
+      "tag": "pure_init_B_new200",
+      "n": 200,
+      "syntax": 0.995,
+      "semantic": 0.505,
+      "exact": 0.37,
+      "tok_mean": 13.27,
+      "wall_s": 65.3,
+      "by_cat": {
+        "area_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.625
+        },
+        "handoff": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.875
+        },
+        "inside_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.95
+        },
+        "relative_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.075
+        },
+        "two_step": {
+          "n": 40,
+          "syntax": 0.975,
+          "semantic": 0.0
+        }
+      },
+      "failures": [
+        {
+          "id": "pool_777001_00001",
+          "category": "relative_single",
+          "instruction": "New layout: position yellow block 4.3 cm to the left of 白袋 with clearance.",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, 0, -4))",
+          "gt_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(white_bag, -4.3, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00002",
+          "category": "handoff",
+          "instruction": "接力放置任务，交接完成后落桌坐标为 (28.4, -15)，物体为 blue box。",
+          "n_tokens": 18,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(38.4, -15.5))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(28.4, -15))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00003",
+          "category": "area_single",
+          "instruction": "区域指派：橙色方块 属于 左侧区域，请移过去。",
+          "n_tokens": 8,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(left_area))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00004",
+          "category": "two_step",
+          "instruction": "步骤甲：把 blue block 放在 白色篮子 左侧外 10.5 cm 的位置 ；步骤乙：把 红积木 放在 大白篮 右侧外 6 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -0, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 6, 0))",
+          "gt_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -10.5, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 6, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00006",
+          "category": "relative_single",
+          "instruction": "落点要求：玩具面包 距离 大白篮 右壁外 8.4 厘米。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -8, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, 8.4, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00009",
+          "category": "two_step",
+          "instruction": "步骤甲：把 bread 放在 黄色篮子 左侧外 8 cm 的位置 ；步骤乙：把 orange block 放在 橙盒 右侧外 8 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -8, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 8, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(yellow_basket, -8, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00011",
+          "category": "relative_single",
+          "instruction": "New layout: position red block 4 cm to the right of white bag with clearance.",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(red_block, 0, -4))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, 4, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00013",
+          "category": "area_single",
+          "instruction": "蓝色方块 的新位置是 右侧区域。",
+          "n_tokens": 8,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, AREA(left_area))",
+          "gt_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, AREA(right_area))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00014",
+          "category": "two_step",
+          "instruction": "步骤甲：把 red block 放在 yellow basket 右侧外 10.5 cm 的位置 ；步骤乙：把 黄色方块 放在 橙色盒子 右侧外 5.2 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))\nPICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(white_basket, -5, 0))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 10.5, 0))\nPICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_box, 5.2, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00016",
+          "category": "relative_single",
+          "instruction": "落点要求：蓝色方块 距离 黄色篮子 左壁外 4.6 厘米。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -4, 0))",
+          "gt_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(yellow_basket, -4.6, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00019",
+          "category": "two_step",
+          "instruction": "先执行：把 bread 放在 橙色盒子 左侧外 7 cm 的位置；再执行：把 orange block 放在 橙色盒子 左侧外 5.5 cm 的位置。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_block, 0, -7))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -7, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, -5.5, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00021",
+          "category": "relative_single",
+          "instruction": "落点要求：橙积木 距离 橙色盒子 右壁外 6.6 厘米。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_block, 0, -6))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 6.6, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00024",
+          "category": "two_step",
+          "instruction": "步骤甲：把 橙积木 放在 大白篮 右侧外 5 cm 的位置 ；步骤乙：把 bread 放在 黄篮子 左侧外 7.9 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 5, 0))\nPICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -7, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 5, 0))\nPICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(yellow_basket, -7.9, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00026",
+          "category": "relative_single",
+          "instruction": "落点要求：蓝色方块 距离 white basket 右壁外 10.8 厘米。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -0, 0))",
+          "gt_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, 10.8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00027",
+          "category": "handoff",
+          "instruction": "传递再落点：左手取 blue box 递给右手，右手放到坐标 (31, -13.5)。",
+          "n_tokens": 18,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(31.8, -13.5))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(31, -13.5))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00029",
+          "category": "two_step",
+          "instruction": "先执行：把 蓝盒 放在 白色篮子 右侧外 7 cm 的位置；再执行：把 红积木 放在 white bag 左侧外 5.3 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, 7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, -5.3, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00031",
+          "category": "relative_single",
+          "instruction": "落点要求：黄色方块 距离 白袋 左壁外 4.1 厘米。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_block, 0, -4))",
+          "gt_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(white_bag, -4.1, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00034",
+          "category": "two_step",
+          "instruction": "先执行：把 蓝盒 放在 黄篮子 右侧外 8.7 cm 的位置；再执行：把 红色方块 放在 yellow basket 右侧外 9.4 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -8, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 4, 0))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(yellow_basket, 8.7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 9.4, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00036",
+          "category": "relative_single",
+          "instruction": "New layout: position blue block 8.3 cm to the left of 白袋 with clearance.",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(blue_block, 0, -8))",
+          "gt_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_bag, -8.3, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00038",
+          "category": "area_single",
+          "instruction": "橙色方块 的新位置是 左区桌面。",
+          "n_tokens": 8,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(left_area))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00039",
+          "category": "two_step",
+          "instruction": "步骤甲：把 yellow block 放在 橙色盒子 右侧外 10.7 cm 的位置 ；步骤乙：把 红色方块 放在 white basket 左侧外 10 cm 的位置。",
+          "n_tokens": 24,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(white_basket, -10, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 0, 0))",
+          "gt_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_box, 10.7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, -10, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00041",
+          "category": "relative_single",
+          "instruction": "以 orange box 为参照，把 玩具面包 放在它的左外侧 9 cm 处。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(blue_box, 0, -9))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -9, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00044",
+          "category": "two_step",
+          "instruction": "步骤甲：把 面包 放在 white basket 右侧外 6.2 cm 的位置 ；步骤乙：把 红色方块 放在 黄篮子 左侧外 8 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -6, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 8, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, 6.2, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, -8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00046",
+          "category": "relative_single",
+          "instruction": "以 orange box 为参照，把 橙积木 放在它的左外侧 8.7 cm 处。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(blue_box, 0, -8))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, -8.7, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00048",
+          "category": "area_single",
+          "instruction": "桌面分区指令 -> 将 橙色方块 转移至左侧区域。",
+          "n_tokens": 8,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(left_area))",
+          "err": null
+        }
+      ]
+    },
+    "wall_s": 124.3
+  },
+  "soup_a30": {
+    "alpha": 0.3,
+    "orig200": {
+      "tag": "soup_a30_orig200",
+      "n": 200,
+      "syntax": 1.0,
+      "semantic": 0.965,
+      "exact": 0.93,
+      "tok_mean": 12.295,
+      "wall_s": 50.3,
+      "by_cat": {
+        "area_single": {
+          "n": 20,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "handoff": {
+          "n": 30,
+          "syntax": 1.0,
+          "semantic": 0.7667
+        },
+        "inside_single": {
+          "n": 54,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "relative_single": {
+          "n": 48,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "two_step": {
+          "n": 48,
+          "syntax": 1.0,
+          "semantic": 1.0
+        }
+      },
+      "failures": [
+        {
+          "id": "te5_0174",
+          "category": "handoff",
+          "instruction": "让左臂把左边的蓝色小箱子递给右臂，再由右臂放置到 (29.8, -12.1) 处。",
+          "n_tokens": 16,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(29, -12.1))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(29.8, -12.1))",
+          "err": null
+        },
+        {
+          "id": "te5_0181",
+          "category": "handoff",
+          "instruction": "让左臂把左边的蓝色盒子递给右臂，再由右臂放置到 (35.7, -12.9) 处。",
+          "n_tokens": 16,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35, -12.9))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35.7, -12.9))",
+          "err": null
+        },
+        {
+          "id": "te5_0185",
+          "category": "handoff",
+          "instruction": "让左臂把左边的蓝盒子递给右臂，再由右臂放置到 (38, -8.4) 处。",
+          "n_tokens": 17,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(38.8, -8.4))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(38, -8.4))",
+          "err": null
+        },
+        {
+          "id": "te5_0186",
+          "category": "handoff",
+          "instruction": "请左臂抓取蓝色小箱子并移交给右臂，由右臂把它放到桌面点 (37, -13.4)。",
+          "n_tokens": 18,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(37.7, -13.4))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(37, -13.4))",
+          "err": null
+        },
+        {
+          "id": "te5_0194",
+          "category": "handoff",
+          "instruction": "请左臂抓取蓝色小箱子并移交给右臂，由右臂把它放到桌面点 (34.4, -9)。",
+          "n_tokens": 17,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(34.4, -9.9))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(34.4, -9))",
+          "err": null
+        },
+        {
+          "id": "te5_0195",
+          "category": "handoff",
+          "instruction": "蓝色小盒放在左侧，需要左臂拿起后交给右臂，最后落在 (35.8, -9.3)。",
+          "n_tokens": 15,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35, -9.3))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35.8, -9.3))",
+          "err": null
+        },
+        {
+          "id": "te5_0199",
+          "category": "handoff",
+          "instruction": "蓝盒放在左侧，需要左臂拿起后交给右臂，最后落在 (35.7, -14)。",
+          "n_tokens": 16,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35, -14.7))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35.7, -14))",
+          "err": null
+        }
+      ]
+    },
+    "new200": {
+      "tag": "soup_a30_new200",
+      "n": 200,
+      "syntax": 1.0,
+      "semantic": 0.565,
+      "exact": 0.415,
+      "tok_mean": 13.305,
+      "wall_s": 66.1,
+      "by_cat": {
+        "area_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.7
+        },
+        "handoff": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.875
+        },
+        "inside_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "relative_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.225
+        },
+        "two_step": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.025
+        }
+      },
+      "failures": [
+        {
+          "id": "pool_777001_00003",
+          "category": "area_single",
+          "instruction": "区域指派：橙色方块 属于 左侧区域，请移过去。",
+          "n_tokens": 8,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(left_area))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00006",
+          "category": "relative_single",
+          "instruction": "落点要求：玩具面包 距离 大白篮 右壁外 8.4 厘米。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -8, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, 8.4, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00009",
+          "category": "two_step",
+          "instruction": "步骤甲：把 bread 放在 黄色篮子 左侧外 8 cm 的位置 ；步骤乙：把 orange block 放在 橙盒 右侧外 8 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -8, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 8, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(yellow_basket, -8, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00013",
+          "category": "area_single",
+          "instruction": "蓝色方块 的新位置是 右侧区域。",
+          "n_tokens": 8,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, AREA(left_area))",
+          "gt_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, AREA(right_area))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00014",
+          "category": "two_step",
+          "instruction": "步骤甲：把 red block 放在 yellow basket 右侧外 10.5 cm 的位置 ；步骤乙：把 黄色方块 放在 橙色盒子 右侧外 5.2 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 0, 0))\nPICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(white_basket, -5, 0))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 10.5, 0))\nPICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_box, 5.2, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00016",
+          "category": "relative_single",
+          "instruction": "落点要求：蓝色方块 距离 黄色篮子 左壁外 4.6 厘米。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -4, 0))",
+          "gt_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(yellow_basket, -4.6, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00019",
+          "category": "two_step",
+          "instruction": "先执行：把 bread 放在 橙色盒子 左侧外 7 cm 的位置；再执行：把 orange block 放在 橙色盒子 左侧外 5.5 cm 的位置。",
+          "n_tokens": 14,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_block, 0, -7.5))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -7, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, -5.5, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00021",
+          "category": "relative_single",
+          "instruction": "落点要求：橙积木 距离 橙色盒子 右壁外 6.6 厘米。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_block, 0, 6))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 6.6, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00024",
+          "category": "two_step",
+          "instruction": "步骤甲：把 橙积木 放在 大白篮 右侧外 5 cm 的位置 ；步骤乙：把 bread 放在 黄篮子 左侧外 7.9 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 5, 0))\nPICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -7, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 5, 0))\nPICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(yellow_basket, -7.9, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00026",
+          "category": "relative_single",
+          "instruction": "落点要求：蓝色方块 距离 white basket 右壁外 10.8 厘米。",
+          "n_tokens": 15,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -10.8, 0))",
+          "gt_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, 10.8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00029",
+          "category": "two_step",
+          "instruction": "先执行：把 蓝盒 放在 白色篮子 右侧外 7 cm 的位置；再执行：把 红积木 放在 white bag 左侧外 5.3 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, 7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, -5.3, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00034",
+          "category": "two_step",
+          "instruction": "先执行：把 蓝盒 放在 黄篮子 右侧外 8.7 cm 的位置；再执行：把 红色方块 放在 yellow basket 右侧外 9.4 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -8, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 9, 0))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(yellow_basket, 8.7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 9.4, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00038",
+          "category": "area_single",
+          "instruction": "橙色方块 的新位置是 左区桌面。",
+          "n_tokens": 8,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(left_area))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00039",
+          "category": "two_step",
+          "instruction": "步骤甲：把 yellow block 放在 橙色盒子 右侧外 10.7 cm 的位置 ；步骤乙：把 红色方块 放在 white basket 左侧外 10 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(blue_box, 0, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 0, 0))",
+          "gt_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_box, 10.7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, -10, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00041",
+          "category": "relative_single",
+          "instruction": "以 orange box 为参照，把 玩具面包 放在它的左外侧 9 cm 处。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(blue_box, 0, 9))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -9, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00044",
+          "category": "two_step",
+          "instruction": "步骤甲：把 面包 放在 white basket 右侧外 6.2 cm 的位置 ；步骤乙：把 红色方块 放在 黄篮子 左侧外 8 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -6, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 8, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, 6.2, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, -8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00046",
+          "category": "relative_single",
+          "instruction": "以 orange box 为参照，把 橙积木 放在它的左外侧 8.7 cm 处。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(blue_box, 0, -8))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, -8.7, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00048",
+          "category": "area_single",
+          "instruction": "桌面分区指令 -> 将 橙色方块 转移至左侧区域。",
+          "n_tokens": 8,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(left_area))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00049",
+          "category": "two_step",
+          "instruction": "先执行：把 blue block 放在 白袋 左侧外 10.4 cm 的位置；再执行：把 红色方块 放在 white basket 右侧外 10 cm 的位置。",
+          "n_tokens": 26,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_bag, -10.4, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 0, 0))",
+          "gt_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_bag, -10.4, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 10, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00051",
+          "category": "relative_single",
+          "instruction": "New layout: position 红色方块 10.4 cm to the right of white bag with clearance.",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, 0, 0))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, 10.4, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00054",
+          "category": "two_step",
+          "instruction": "先执行：把 bread 放在 橙盒 左侧外 9 cm 的位置；再执行：把 红积木 放在 白色篮子 右侧外 10.4 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -9, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 0, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -9, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 10.4, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00056",
+          "category": "relative_single",
+          "instruction": "以 大白篮 为参照，把 橙色方块 放在它的左外侧 10 cm 处。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 0, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, -10, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00059",
+          "category": "two_step",
+          "instruction": "先执行：把 蓝积木 放在 orange box 左侧外 6 cm 的位置；再执行：把 orange block 放在 橙色盒子 右侧外 8 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(blue_box, 0, 6))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 8, 0))",
+          "gt_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(orange_box, -6, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00061",
+          "category": "relative_single",
+          "instruction": "落点要求：玩具面包 距离 黄篮子 右壁外 7 厘米。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -7, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(yellow_basket, 7, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00064",
+          "category": "two_step",
+          "instruction": "先执行：把 blue box 放在 白色篮子 左侧外 9 cm 的位置；再执行：把 红积木 放在 orange box 左侧外 6.5 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -9, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 6, 0))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -9, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(orange_box, -6.5, 0))",
+          "err": null
+        }
+      ]
+    },
+    "wall_s": 123.3
+  },
+  "soup_a50": {
+    "alpha": 0.5,
+    "orig200": {
+      "tag": "soup_a50_orig200",
+      "n": 200,
+      "syntax": 1.0,
+      "semantic": 0.95,
+      "exact": 0.895,
+      "tok_mean": 12.365,
+      "wall_s": 53.3,
+      "by_cat": {
+        "area_single": {
+          "n": 20,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "handoff": {
+          "n": 30,
+          "syntax": 1.0,
+          "semantic": 0.7333
+        },
+        "inside_single": {
+          "n": 54,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "relative_single": {
+          "n": 48,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "two_step": {
+          "n": 48,
+          "syntax": 1.0,
+          "semantic": 0.9583
+        }
+      },
+      "failures": [
+        {
+          "id": "te5_0139",
+          "category": "two_step",
+          "instruction": "Step 1: drop the little bread into the orange storage box. Step 2: shift the red brick 5 cm forward.",
+          "n_tokens": 20,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_IN(L, orange_box)\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(red_block, 0, -5.9))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_IN(L, orange_box)\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(red_block, 0, -5))",
+          "err": null
+        },
+        {
+          "id": "te5_0143",
+          "category": "two_step",
+          "instruction": "Carry out the following sequence: set the blue block 5 cm clear to the left of the big white basket, and then shift the orange cube 5 cm forward.",
+          "n_tokens": 25,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -5, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_block, 0, -5.6))",
+          "gt_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -5, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_block, 0, -5))",
+          "err": null
+        },
+        {
+          "id": "te5_0174",
+          "category": "handoff",
+          "instruction": "让左臂把左边的蓝色小箱子递给右臂，再由右臂放置到 (29.8, -12.1) 处。",
+          "n_tokens": 16,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(29, -12.1))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(29.8, -12.1))",
+          "err": null
+        },
+        {
+          "id": "te5_0181",
+          "category": "handoff",
+          "instruction": "让左臂把左边的蓝色盒子递给右臂，再由右臂放置到 (35.7, -12.9) 处。",
+          "n_tokens": 16,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35, -12.9))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35.7, -12.9))",
+          "err": null
+        },
+        {
+          "id": "te5_0184",
+          "category": "handoff",
+          "instruction": "Take the blue box with the left arm, transfer it to the right arm, and finish at table coordinates (36, -15.9).",
+          "n_tokens": 18,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(36.6, -15.9))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(36, -15.9))",
+          "err": null
+        },
+        {
+          "id": "te5_0185",
+          "category": "handoff",
+          "instruction": "让左臂把左边的蓝盒子递给右臂，再由右臂放置到 (38, -8.4) 处。",
+          "n_tokens": 17,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(38.8, -8.4))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(38, -8.4))",
+          "err": null
+        },
+        {
+          "id": "te5_0186",
+          "category": "handoff",
+          "instruction": "请左臂抓取蓝色小箱子并移交给右臂，由右臂把它放到桌面点 (37, -13.4)。",
+          "n_tokens": 18,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(37.7, -13.4))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(37, -13.4))",
+          "err": null
+        },
+        {
+          "id": "te5_0194",
+          "category": "handoff",
+          "instruction": "请左臂抓取蓝色小箱子并移交给右臂，由右臂把它放到桌面点 (34.4, -9)。",
+          "n_tokens": 17,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(34.4, -9.9))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(34.4, -9))",
+          "err": null
+        },
+        {
+          "id": "te5_0195",
+          "category": "handoff",
+          "instruction": "蓝色小盒放在左侧，需要左臂拿起后交给右臂，最后落在 (35.8, -9.3)。",
+          "n_tokens": 15,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35, -9.3))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35.8, -9.3))",
+          "err": null
+        },
+        {
+          "id": "te5_0199",
+          "category": "handoff",
+          "instruction": "蓝盒放在左侧，需要左臂拿起后交给右臂，最后落在 (35.7, -14)。",
+          "n_tokens": 16,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35, -14.7))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35.7, -14))",
+          "err": null
+        }
+      ]
+    },
+    "new200": {
+      "tag": "soup_a50_new200",
+      "n": 200,
+      "syntax": 0.995,
+      "semantic": 0.675,
+      "exact": 0.515,
+      "tok_mean": 13.465,
+      "wall_s": 69.7,
+      "by_cat": {
+        "area_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.925
+        },
+        "handoff": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.875
+        },
+        "inside_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "relative_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.5
+        },
+        "two_step": {
+          "n": 40,
+          "syntax": 0.975,
+          "semantic": 0.075
+        }
+      },
+      "failures": [
+        {
+          "id": "pool_777001_00003",
+          "category": "area_single",
+          "instruction": "区域指派：橙色方块 属于 左侧区域，请移过去。",
+          "n_tokens": 8,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(left_area))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00009",
+          "category": "two_step",
+          "instruction": "步骤甲：把 bread 放在 黄色篮子 左侧外 8 cm 的位置 ；步骤乙：把 orange block 放在 橙盒 右侧外 8 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -8, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 8, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(yellow_basket, -8, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00014",
+          "category": "two_step",
+          "instruction": "步骤甲：把 red block 放在 yellow basket 右侧外 10.5 cm 的位置 ；步骤乙：把 黄色方块 放在 橙色盒子 右侧外 5.2 cm 的位置。",
+          "n_tokens": 17,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 10.5, -5.2))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 10.5, 0))\nPICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_box, 5.2, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00016",
+          "category": "relative_single",
+          "instruction": "落点要求：蓝色方块 距离 黄色篮子 左壁外 4.6 厘米。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(yellow_basket, -4, 0))",
+          "gt_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(yellow_basket, -4.6, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00019",
+          "category": "two_step",
+          "instruction": "先执行：把 bread 放在 橙色盒子 左侧外 7 cm 的位置；再执行：把 orange block 放在 橙色盒子 左侧外 5.5 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -7, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 5, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -7, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, -5.5, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00021",
+          "category": "relative_single",
+          "instruction": "落点要求：橙积木 距离 橙色盒子 右壁外 6.6 厘米。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 6, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 6.6, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00024",
+          "category": "two_step",
+          "instruction": "步骤甲：把 橙积木 放在 大白篮 右侧外 5 cm 的位置 ；步骤乙：把 bread 放在 黄篮子 左侧外 7.9 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 5, 0))\nPICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -7, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 5, 0))\nPICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(yellow_basket, -7.9, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00029",
+          "category": "two_step",
+          "instruction": "先执行：把 蓝盒 放在 白色篮子 右侧外 7 cm 的位置；再执行：把 红积木 放在 white bag 左侧外 5.3 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, 7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 5, 0))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, 7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, -5.3, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00034",
+          "category": "two_step",
+          "instruction": "先执行：把 蓝盒 放在 黄篮子 右侧外 8.7 cm 的位置；再执行：把 红色方块 放在 yellow basket 右侧外 9.4 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, 8, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 9, 0))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(yellow_basket, 8.7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 9.4, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00039",
+          "category": "two_step",
+          "instruction": "步骤甲：把 yellow block 放在 橙色盒子 右侧外 10.7 cm 的位置 ；步骤乙：把 红色方块 放在 white basket 左侧外 10 cm 的位置。",
+          "n_tokens": 26,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_box, 10.7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 0, 0))",
+          "gt_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_box, 10.7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, -10, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00044",
+          "category": "two_step",
+          "instruction": "步骤甲：把 面包 放在 white basket 右侧外 6.2 cm 的位置 ；步骤乙：把 红色方块 放在 黄篮子 左侧外 8 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, 6, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 8, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, 6.2, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, -8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00046",
+          "category": "relative_single",
+          "instruction": "以 orange box 为参照，把 橙积木 放在它的左外侧 8.7 cm 处。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 8, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, -8.7, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00048",
+          "category": "area_single",
+          "instruction": "桌面分区指令 -> 将 橙色方块 转移至左侧区域。",
+          "n_tokens": 8,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(right_area))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, AREA(left_area))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00051",
+          "category": "relative_single",
+          "instruction": "New layout: position 红色方块 10.4 cm to the right of white bag with clearance.",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, 0, 0))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, 10.4, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00056",
+          "category": "relative_single",
+          "instruction": "以 大白篮 为参照，把 橙色方块 放在它的左外侧 10 cm 处。",
+          "n_tokens": 13,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 10, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, -10, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00059",
+          "category": "two_step",
+          "instruction": "先执行：把 蓝积木 放在 orange box 左侧外 6 cm 的位置；再执行：把 orange block 放在 橙色盒子 右侧外 8 cm 的位置。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(blue_box, 0, -6))",
+          "gt_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(orange_box, -6, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00064",
+          "category": "two_step",
+          "instruction": "先执行：把 blue box 放在 白色篮子 左侧外 9 cm 的位置；再执行：把 红积木 放在 orange box 左侧外 6.5 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -9, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 6, 0))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -9, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(orange_box, -6.5, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00069",
+          "category": "two_step",
+          "instruction": "步骤甲：把 bread 放在 白色篮子 右侧外 10 cm 的位置 ；步骤乙：把 orange block 放在 橙色盒子 右侧外 9.8 cm 的位置。",
+          "n_tokens": 24,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, 10, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 9, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, 10, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 9.8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00071",
+          "category": "relative_single",
+          "instruction": "以 黄色篮子 为参照，把 橙积木 放在它的右外侧 6.9 cm 处。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 6, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(yellow_basket, 6.9, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00074",
+          "category": "two_step",
+          "instruction": "先执行：把 面包 放在 orange box 右侧外 5.9 cm 的位置；再执行：把 蓝色方块 放在 黄色篮子 右侧外 10 cm 的位置。",
+          "n_tokens": 14,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(blue_box, 0, 5.9))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, 5.9, 0))\nPICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(yellow_basket, 10, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00076",
+          "category": "relative_single",
+          "instruction": "落点要求：红积木 距离 黄篮子 右壁外 10.1 厘米。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 0, 0))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 10.1, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00079",
+          "category": "two_step",
+          "instruction": "先执行：把 红色方块 放在 orange box 右侧外 6.2 cm 的位置；再执行：把 blue box 放在 white basket 左侧外 4.8 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(orange_box, 6, 0))\nPICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -4, 0))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(orange_box, 6.2, 0))\nPICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -4.8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00084",
+          "category": "two_step",
+          "instruction": "先执行：把 面包 放在 orange box 左侧外 7.9 cm 的位置；再执行：把 红积木 放在 白色篮子 右侧外 4 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 4, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -7.9, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 4, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00086",
+          "category": "relative_single",
+          "instruction": "New layout: position 橙色方块 9.8 cm to the left of yellow basket with clearance.",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(yellow_basket, 9, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(yellow_basket, -9.8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00087",
+          "category": "handoff",
+          "instruction": "接力放置任务，交接完成后落桌坐标为 (37, -12.9)，物体为 blue box。",
+          "n_tokens": 18,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(37.7, -12.9))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(37, -12.9))",
+          "err": null
+        }
+      ]
+    },
+    "wall_s": 130.1
+  },
+  "soup_a65": {
+    "alpha": 0.65,
+    "orig200": {
+      "tag": "soup_a65_orig200",
+      "n": 200,
+      "syntax": 1.0,
+      "semantic": 0.955,
+      "exact": 0.895,
+      "tok_mean": 12.365,
+      "wall_s": 53.4,
+      "by_cat": {
+        "area_single": {
+          "n": 20,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "handoff": {
+          "n": 30,
+          "syntax": 1.0,
+          "semantic": 0.7667
+        },
+        "inside_single": {
+          "n": 54,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "relative_single": {
+          "n": 48,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "two_step": {
+          "n": 48,
+          "syntax": 1.0,
+          "semantic": 0.9583
+        }
+      },
+      "failures": [
+        {
+          "id": "te5_0139",
+          "category": "two_step",
+          "instruction": "Step 1: drop the little bread into the orange storage box. Step 2: shift the red brick 5 cm forward.",
+          "n_tokens": 20,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_IN(L, orange_box)\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(red_block, 0, -5.9))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_IN(L, orange_box)\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(red_block, 0, -5))",
+          "err": null
+        },
+        {
+          "id": "te5_0143",
+          "category": "two_step",
+          "instruction": "Carry out the following sequence: set the blue block 5 cm clear to the left of the big white basket, and then shift the orange cube 5 cm forward.",
+          "n_tokens": 25,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -5, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_block, 0, -5.6))",
+          "gt_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -5, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_block, 0, -5))",
+          "err": null
+        },
+        {
+          "id": "te5_0174",
+          "category": "handoff",
+          "instruction": "让左臂把左边的蓝色小箱子递给右臂，再由右臂放置到 (29.8, -12.1) 处。",
+          "n_tokens": 16,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(29, -12.1))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(29.8, -12.1))",
+          "err": null
+        },
+        {
+          "id": "te5_0181",
+          "category": "handoff",
+          "instruction": "让左臂把左边的蓝色盒子递给右臂，再由右臂放置到 (35.7, -12.9) 处。",
+          "n_tokens": 16,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35, -12.9))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35.7, -12.9))",
+          "err": null
+        },
+        {
+          "id": "te5_0184",
+          "category": "handoff",
+          "instruction": "Take the blue box with the left arm, transfer it to the right arm, and finish at table coordinates (36, -15.9).",
+          "n_tokens": 18,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(36.6, -15.9))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(36, -15.9))",
+          "err": null
+        },
+        {
+          "id": "te5_0185",
+          "category": "handoff",
+          "instruction": "让左臂把左边的蓝盒子递给右臂，再由右臂放置到 (38, -8.4) 处。",
+          "n_tokens": 17,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(38.8, -8.4))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(38, -8.4))",
+          "err": null
+        },
+        {
+          "id": "te5_0194",
+          "category": "handoff",
+          "instruction": "请左臂抓取蓝色小箱子并移交给右臂，由右臂把它放到桌面点 (34.4, -9)。",
+          "n_tokens": 17,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(34.4, -9.9))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(34.4, -9))",
+          "err": null
+        },
+        {
+          "id": "te5_0195",
+          "category": "handoff",
+          "instruction": "蓝色小盒放在左侧，需要左臂拿起后交给右臂，最后落在 (35.8, -9.3)。",
+          "n_tokens": 15,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35, -9.3))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35.8, -9.3))",
+          "err": null
+        },
+        {
+          "id": "te5_0199",
+          "category": "handoff",
+          "instruction": "蓝盒放在左侧，需要左臂拿起后交给右臂，最后落在 (35.7, -14)。",
+          "n_tokens": 16,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35, -14.7))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35.7, -14))",
+          "err": null
+        }
+      ]
+    },
+    "new200": {
+      "tag": "soup_a65_new200",
+      "n": 200,
+      "syntax": 1.0,
+      "semantic": 0.745,
+      "exact": 0.565,
+      "tok_mean": 13.665,
+      "wall_s": 72.8,
+      "by_cat": {
+        "area_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "handoff": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.85
+        },
+        "inside_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "relative_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.65
+        },
+        "two_step": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.225
+        }
+      },
+      "failures": [
+        {
+          "id": "pool_777001_00009",
+          "category": "two_step",
+          "instruction": "步骤甲：把 bread 放在 黄色篮子 左侧外 8 cm 的位置 ；步骤乙：把 orange block 放在 橙盒 右侧外 8 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(yellow_basket, -8, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 8, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(yellow_basket, -8, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00014",
+          "category": "two_step",
+          "instruction": "步骤甲：把 red block 放在 yellow basket 右侧外 10.5 cm 的位置 ；步骤乙：把 黄色方块 放在 橙色盒子 右侧外 5.2 cm 的位置。",
+          "n_tokens": 17,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 10.5, -5.5))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 10.5, 0))\nPICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_box, 5.2, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00016",
+          "category": "relative_single",
+          "instruction": "落点要求：蓝色方块 距离 黄色篮子 左壁外 4.6 厘米。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(yellow_basket, -4, 0))",
+          "gt_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(yellow_basket, -4.6, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00019",
+          "category": "two_step",
+          "instruction": "先执行：把 bread 放在 橙色盒子 左侧外 7 cm 的位置；再执行：把 orange block 放在 橙色盒子 左侧外 5.5 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -7, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 5, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -7, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, -5.5, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00021",
+          "category": "relative_single",
+          "instruction": "落点要求：橙积木 距离 橙色盒子 右壁外 6.6 厘米。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 6, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 6.6, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00024",
+          "category": "two_step",
+          "instruction": "步骤甲：把 橙积木 放在 大白篮 右侧外 5 cm 的位置 ；步骤乙：把 bread 放在 黄篮子 左侧外 7.9 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 5, 0))\nPICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(yellow_basket, -7, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 5, 0))\nPICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(yellow_basket, -7.9, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00029",
+          "category": "two_step",
+          "instruction": "先执行：把 蓝盒 放在 白色篮子 右侧外 7 cm 的位置；再执行：把 红积木 放在 white bag 左侧外 5.3 cm 的位置。",
+          "n_tokens": 25,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, 7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, 5, -5.3))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, 7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, -5.3, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00034",
+          "category": "two_step",
+          "instruction": "先执行：把 蓝盒 放在 黄篮子 右侧外 8.7 cm 的位置；再执行：把 红色方块 放在 yellow basket 右侧外 9.4 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(yellow_basket, 8, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 9, 0))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(yellow_basket, 8.7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 9.4, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00039",
+          "category": "two_step",
+          "instruction": "步骤甲：把 yellow block 放在 橙色盒子 右侧外 10.7 cm 的位置 ；步骤乙：把 红色方块 放在 white basket 左侧外 10 cm 的位置。",
+          "n_tokens": 26,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_box, 10.7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 0, 0))",
+          "gt_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_box, 10.7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, -10, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00044",
+          "category": "two_step",
+          "instruction": "步骤甲：把 面包 放在 white basket 右侧外 6.2 cm 的位置 ；步骤乙：把 红色方块 放在 黄篮子 左侧外 8 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, 6, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 8, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, 6.2, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, -8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00046",
+          "category": "relative_single",
+          "instruction": "以 orange box 为参照，把 橙积木 放在它的左外侧 8.7 cm 处。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 8, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, -8.7, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00056",
+          "category": "relative_single",
+          "instruction": "以 大白篮 为参照，把 橙色方块 放在它的左外侧 10 cm 处。",
+          "n_tokens": 13,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 10, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, -10, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00064",
+          "category": "two_step",
+          "instruction": "先执行：把 blue box 放在 白色篮子 左侧外 9 cm 的位置；再执行：把 红积木 放在 orange box 左侧外 6.5 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -9, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(orange_box, 6, 0))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -9, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(orange_box, -6.5, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00069",
+          "category": "two_step",
+          "instruction": "步骤甲：把 bread 放在 白色篮子 右侧外 10 cm 的位置 ；步骤乙：把 orange block 放在 橙色盒子 右侧外 9.8 cm 的位置。",
+          "n_tokens": 24,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, 10, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 9, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, 10, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 9.8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00071",
+          "category": "relative_single",
+          "instruction": "以 黄色篮子 为参照，把 橙积木 放在它的右外侧 6.9 cm 处。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 6, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(yellow_basket, 6.9, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00074",
+          "category": "two_step",
+          "instruction": "先执行：把 面包 放在 orange box 右侧外 5.9 cm 的位置；再执行：把 蓝色方块 放在 黄色篮子 右侧外 10 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, 5, 0))\nPICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(yellow_basket, 0, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, 5.9, 0))\nPICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(yellow_basket, 10, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00079",
+          "category": "two_step",
+          "instruction": "先执行：把 红色方块 放在 orange box 右侧外 6.2 cm 的位置；再执行：把 blue box 放在 white basket 左侧外 4.8 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(orange_box, 6, 0))\nPICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -4, 0))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(orange_box, 6.2, 0))\nPICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -4.8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00084",
+          "category": "two_step",
+          "instruction": "先执行：把 面包 放在 orange box 左侧外 7.9 cm 的位置；再执行：把 红积木 放在 白色篮子 右侧外 4 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 4, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -7.9, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 4, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00086",
+          "category": "relative_single",
+          "instruction": "New layout: position 橙色方块 9.8 cm to the left of yellow basket with clearance.",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(yellow_basket, 9, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(yellow_basket, -9.8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00087",
+          "category": "handoff",
+          "instruction": "接力放置任务，交接完成后落桌坐标为 (37, -12.9)，物体为 blue box。",
+          "n_tokens": 18,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(37.7, -12.9))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(37, -12.9))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00089",
+          "category": "two_step",
+          "instruction": "步骤甲：把 红积木 放在 yellow basket 右侧外 4 cm 的位置 ；步骤乙：把 orange block 放在 yellow basket 右侧外 3.7 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 4, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 3, 0))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 4, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(yellow_basket, 3.7, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00094",
+          "category": "two_step",
+          "instruction": "步骤甲：把 yellow block 放在 白色袋子 右侧外 8 cm 的位置 ；步骤乙：把 橙色方块 放在 白色袋子 右侧外 5.8 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(white_bag, 8, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 5, 0))",
+          "gt_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(white_bag, 8, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_bag, 5.8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00096",
+          "category": "relative_single",
+          "instruction": "New layout: position 红积木 4.6 cm to the right of 大白篮 with clearance.",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 4, 0))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 4.6, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00099",
+          "category": "two_step",
+          "instruction": "步骤甲：把 红色方块 放在 白袋 右侧外 10 cm 的位置 ；步骤乙：把 blue block 放在 橙盒 左侧外 8.9 cm 的位置。",
+          "n_tokens": 24,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, 10, 0))\nPICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(orange_box, -8, 0))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, 10, 0))\nPICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(orange_box, -8.9, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00101",
+          "category": "relative_single",
+          "instruction": "落点要求：yellow block 距离 orange box 左壁外 7.7 厘米。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_box, -7, 0))",
+          "gt_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_box, -7.7, 0))",
+          "err": null
+        }
+      ]
+    },
+    "wall_s": 132.5
+  },
+  "soup_a80": {
+    "alpha": 0.8,
+    "orig200": {
+      "tag": "soup_a80_orig200",
+      "n": 200,
+      "syntax": 1.0,
+      "semantic": 0.96,
+      "exact": 0.895,
+      "tok_mean": 12.37,
+      "wall_s": 53.1,
+      "by_cat": {
+        "area_single": {
+          "n": 20,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "handoff": {
+          "n": 30,
+          "syntax": 1.0,
+          "semantic": 0.8
+        },
+        "inside_single": {
+          "n": 54,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "relative_single": {
+          "n": 48,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "two_step": {
+          "n": 48,
+          "syntax": 1.0,
+          "semantic": 0.9583
+        }
+      },
+      "failures": [
+        {
+          "id": "te5_0139",
+          "category": "two_step",
+          "instruction": "Step 1: drop the little bread into the orange storage box. Step 2: shift the red brick 5 cm forward.",
+          "n_tokens": 20,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_IN(L, orange_box)\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(red_block, 0, -5.9))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_IN(L, orange_box)\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(red_block, 0, -5))",
+          "err": null
+        },
+        {
+          "id": "te5_0143",
+          "category": "two_step",
+          "instruction": "Carry out the following sequence: set the blue block 5 cm clear to the left of the big white basket, and then shift the orange cube 5 cm forward.",
+          "n_tokens": 25,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -5, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_block, 0, -5.6))",
+          "gt_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -5, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_block, 0, -5))",
+          "err": null
+        },
+        {
+          "id": "te5_0174",
+          "category": "handoff",
+          "instruction": "让左臂把左边的蓝色小箱子递给右臂，再由右臂放置到 (29.8, -12.1) 处。",
+          "n_tokens": 16,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(29, -12.1))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(29.8, -12.1))",
+          "err": null
+        },
+        {
+          "id": "te5_0181",
+          "category": "handoff",
+          "instruction": "让左臂把左边的蓝色盒子递给右臂，再由右臂放置到 (35.7, -12.9) 处。",
+          "n_tokens": 16,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35, -12.9))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35.7, -12.9))",
+          "err": null
+        },
+        {
+          "id": "te5_0184",
+          "category": "handoff",
+          "instruction": "Take the blue box with the left arm, transfer it to the right arm, and finish at table coordinates (36, -15.9).",
+          "n_tokens": 18,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(36.6, -15.9))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(36, -15.9))",
+          "err": null
+        },
+        {
+          "id": "te5_0194",
+          "category": "handoff",
+          "instruction": "请左臂抓取蓝色小箱子并移交给右臂，由右臂把它放到桌面点 (34.4, -9)。",
+          "n_tokens": 18,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(34.4, -9.9))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(34.4, -9))",
+          "err": null
+        },
+        {
+          "id": "te5_0195",
+          "category": "handoff",
+          "instruction": "蓝色小盒放在左侧，需要左臂拿起后交给右臂，最后落在 (35.8, -9.3)。",
+          "n_tokens": 15,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35, -9.3))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35.8, -9.3))",
+          "err": null
+        },
+        {
+          "id": "te5_0199",
+          "category": "handoff",
+          "instruction": "蓝盒放在左侧，需要左臂拿起后交给右臂，最后落在 (35.7, -14)。",
+          "n_tokens": 16,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35, -14.7))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35.7, -14))",
+          "err": null
+        }
+      ]
+    },
+    "new200": {
+      "tag": "soup_a80_new200",
+      "n": 200,
+      "syntax": 0.995,
+      "semantic": 0.78,
+      "exact": 0.61,
+      "tok_mean": 13.84,
+      "wall_s": 72.1,
+      "by_cat": {
+        "area_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "handoff": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.85
+        },
+        "inside_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "relative_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.75
+        },
+        "two_step": {
+          "n": 40,
+          "syntax": 0.975,
+          "semantic": 0.3
+        }
+      },
+      "failures": [
+        {
+          "id": "pool_777001_00014",
+          "category": "two_step",
+          "instruction": "步骤甲：把 red block 放在 yellow basket 右侧外 10.5 cm 的位置 ；步骤乙：把 黄色方块 放在 橙色盒子 右侧外 5.2 cm 的位置。",
+          "n_tokens": 18,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 10.5, -10.2))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 10.5, 0))\nPICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_box, 5.2, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00019",
+          "category": "two_step",
+          "instruction": "先执行：把 bread 放在 橙色盒子 左侧外 7 cm 的位置；再执行：把 orange block 放在 橙色盒子 左侧外 5.5 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -7, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 5, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -7, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, -5.5, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00024",
+          "category": "two_step",
+          "instruction": "步骤甲：把 橙积木 放在 大白篮 右侧外 5 cm 的位置 ；步骤乙：把 bread 放在 黄篮子 左侧外 7.9 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 5, 0))\nPICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(yellow_basket, -7, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 5, 0))\nPICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(yellow_basket, -7.9, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00029",
+          "category": "two_step",
+          "instruction": "先执行：把 蓝盒 放在 白色篮子 右侧外 7 cm 的位置；再执行：把 红积木 放在 white bag 左侧外 5.3 cm 的位置。",
+          "n_tokens": 25,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, 7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, 5, -5.3))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, 7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, -5.3, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00034",
+          "category": "two_step",
+          "instruction": "先执行：把 蓝盒 放在 黄篮子 右侧外 8.7 cm 的位置；再执行：把 红色方块 放在 yellow basket 右侧外 9.4 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(yellow_basket, 8, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 9, 0))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(yellow_basket, 8.7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 9.4, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00039",
+          "category": "two_step",
+          "instruction": "步骤甲：把 yellow block 放在 橙色盒子 右侧外 10.7 cm 的位置 ；步骤乙：把 红色方块 放在 white basket 左侧外 10 cm 的位置。",
+          "n_tokens": 27,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_box, 10.7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 10, 0))",
+          "gt_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_box, 10.7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, -10, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00044",
+          "category": "two_step",
+          "instruction": "步骤甲：把 面包 放在 white basket 右侧外 6.2 cm 的位置 ；步骤乙：把 红色方块 放在 黄篮子 左侧外 8 cm 的位置。",
+          "n_tokens": 25,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, 6.2, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 8, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, 6.2, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, -8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00046",
+          "category": "relative_single",
+          "instruction": "以 orange box 为参照，把 橙积木 放在它的左外侧 8.7 cm 处。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 8, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, -8.7, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00056",
+          "category": "relative_single",
+          "instruction": "以 大白篮 为参照，把 橙色方块 放在它的左外侧 10 cm 处。",
+          "n_tokens": 13,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 10, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, -10, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00064",
+          "category": "two_step",
+          "instruction": "先执行：把 blue box 放在 白色篮子 左侧外 9 cm 的位置；再执行：把 红积木 放在 orange box 左侧外 6.5 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -9, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(orange_box, 6, 0))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -9, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(orange_box, -6.5, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00069",
+          "category": "two_step",
+          "instruction": "步骤甲：把 bread 放在 白色篮子 右侧外 10 cm 的位置 ；步骤乙：把 orange block 放在 橙色盒子 右侧外 9.8 cm 的位置。",
+          "n_tokens": 24,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, 10, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 9, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, 10, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 9.8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00071",
+          "category": "relative_single",
+          "instruction": "以 黄色篮子 为参照，把 橙积木 放在它的右外侧 6.9 cm 处。",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 6, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(yellow_basket, 6.9, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00074",
+          "category": "two_step",
+          "instruction": "先执行：把 面包 放在 orange box 右侧外 5.9 cm 的位置；再执行：把 蓝色方块 放在 黄色篮子 右侧外 10 cm 的位置。",
+          "n_tokens": 24,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, 5, 0))\nPICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(yellow_basket, 10, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, 5.9, 0))\nPICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(yellow_basket, 10, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00079",
+          "category": "two_step",
+          "instruction": "先执行：把 红色方块 放在 orange box 右侧外 6.2 cm 的位置；再执行：把 blue box 放在 white basket 左侧外 4.8 cm 的位置。",
+          "n_tokens": 25,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(orange_box, 6.2, 0))\nPICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -4, 0))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(orange_box, 6.2, 0))\nPICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -4.8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00084",
+          "category": "two_step",
+          "instruction": "先执行：把 面包 放在 orange box 左侧外 7.9 cm 的位置；再执行：把 红积木 放在 白色篮子 右侧外 4 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 4, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -7.9, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 4, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00086",
+          "category": "relative_single",
+          "instruction": "New layout: position 橙色方块 9.8 cm to the left of yellow basket with clearance.",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(yellow_basket, 9, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(yellow_basket, -9.8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00087",
+          "category": "handoff",
+          "instruction": "接力放置任务，交接完成后落桌坐标为 (37, -12.9)，物体为 blue box。",
+          "n_tokens": 18,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(37.9, -12.9))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(37, -12.9))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00089",
+          "category": "two_step",
+          "instruction": "步骤甲：把 红积木 放在 yellow basket 右侧外 4 cm 的位置 ；步骤乙：把 orange block 放在 yellow basket 右侧外 3.7 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 4, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 3, 0))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 4, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(yellow_basket, 3.7, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00094",
+          "category": "two_step",
+          "instruction": "步骤甲：把 yellow block 放在 白色袋子 右侧外 8 cm 的位置 ；步骤乙：把 橙色方块 放在 白色袋子 右侧外 5.8 cm 的位置。",
+          "n_tokens": 25,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(white_bag, 8, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 5, -5.8))",
+          "gt_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(white_bag, 8, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_bag, 5.8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00096",
+          "category": "relative_single",
+          "instruction": "New layout: position 红积木 4.6 cm to the right of 大白篮 with clearance.",
+          "n_tokens": 12,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 4, 0))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 4.6, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00099",
+          "category": "two_step",
+          "instruction": "步骤甲：把 红色方块 放在 白袋 右侧外 10 cm 的位置 ；步骤乙：把 blue block 放在 橙盒 左侧外 8.9 cm 的位置。",
+          "n_tokens": 24,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, 10, 0))\nPICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(orange_box, -8, 0))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, 10, 0))\nPICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(orange_box, -8.9, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00104",
+          "category": "two_step",
+          "instruction": "步骤甲：把 红积木 放在 黄篮子 左侧外 5.1 cm 的位置 ；步骤乙：把 蓝积木 放在 黄色篮子 左侧外 5.4 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 5, 0))\nPICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(yellow_basket, -5, 0))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, -5.1, 0))\nPICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(yellow_basket, -5.4, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00109",
+          "category": "two_step",
+          "instruction": "先执行：把 面包 放在 大白篮 左侧外 9 cm 的位置；再执行：把 红积木 放在 yellow basket 右侧外 8.7 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -9, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 8, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -9, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 8.7, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00112",
+          "category": "handoff",
+          "instruction": "传递再落点：左手取 蓝色盒子 递给右手，右手放到坐标 (37, -14.1)。",
+          "n_tokens": 18,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(37.7, -14.1))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(37, -14.1))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00117",
+          "category": "handoff",
+          "instruction": "接力放置任务，交接完成后落桌坐标为 (29.9, -15.5)，物体为 蓝盒。",
+          "n_tokens": 16,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(29, -15.5))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(29.9, -15.5))",
+          "err": null
+        }
+      ]
+    },
+    "wall_s": 132.3
+  },
+  "pure_brl_B": {
+    "alpha": 1.0,
+    "orig200": {
+      "tag": "pure_brl_B_orig200",
+      "n": 200,
+      "syntax": 1.0,
+      "semantic": 0.97,
+      "exact": 0.905,
+      "tok_mean": 12.365,
+      "wall_s": 54.7,
+      "by_cat": {
+        "area_single": {
+          "n": 20,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "handoff": {
+          "n": 30,
+          "syntax": 1.0,
+          "semantic": 0.8667
+        },
+        "inside_single": {
+          "n": 54,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "relative_single": {
+          "n": 48,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "two_step": {
+          "n": 48,
+          "syntax": 1.0,
+          "semantic": 0.9583
+        }
+      },
+      "failures": [
+        {
+          "id": "te5_0143",
+          "category": "two_step",
+          "instruction": "Carry out the following sequence: set the blue block 5 cm clear to the left of the big white basket, and then shift the orange cube 5 cm forward.",
+          "n_tokens": 25,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -5, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_block, 0, -5.9))",
+          "gt_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, -5, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_block, 0, -5))",
+          "err": null
+        },
+        {
+          "id": "te5_0165",
+          "category": "two_step",
+          "instruction": "按顺序操作：先把黄积木收进黄色圆篮，接着将红色木块置入大白筐。",
+          "n_tokens": 18,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, yellow_block, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 6, 0))",
+          "gt_dsl": "PICK(L, yellow_block, 0)\nPLACE_IN(L, yellow_basket)\nPICK(R, red_block, 0)\nPLACE_IN(R, white_basket)",
+          "err": null
+        },
+        {
+          "id": "te5_0174",
+          "category": "handoff",
+          "instruction": "让左臂把左边的蓝色小箱子递给右臂，再由右臂放置到 (29.8, -12.1) 处。",
+          "n_tokens": 16,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(29, -12.1))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(29.8, -12.1))",
+          "err": null
+        },
+        {
+          "id": "te5_0181",
+          "category": "handoff",
+          "instruction": "让左臂把左边的蓝色盒子递给右臂，再由右臂放置到 (35.7, -12.9) 处。",
+          "n_tokens": 16,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35, -12.9))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35.7, -12.9))",
+          "err": null
+        },
+        {
+          "id": "te5_0195",
+          "category": "handoff",
+          "instruction": "蓝色小盒放在左侧，需要左臂拿起后交给右臂，最后落在 (35.8, -9.3)。",
+          "n_tokens": 15,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35, -9.3))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35.8, -9.3))",
+          "err": null
+        },
+        {
+          "id": "te5_0199",
+          "category": "handoff",
+          "instruction": "蓝盒放在左侧，需要左臂拿起后交给右臂，最后落在 (35.7, -14)。",
+          "n_tokens": 16,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35, -14.7))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, blue_box, ABS(35.7, -14))",
+          "err": null
+        }
+      ]
+    },
+    "new200": {
+      "tag": "pure_brl_B_new200",
+      "n": 200,
+      "syntax": 0.985,
+      "semantic": 0.78,
+      "exact": 0.68,
+      "tok_mean": 13.665,
+      "wall_s": 77.7,
+      "by_cat": {
+        "area_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "handoff": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.95
+        },
+        "inside_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 1.0
+        },
+        "relative_single": {
+          "n": 40,
+          "syntax": 1.0,
+          "semantic": 0.725
+        },
+        "two_step": {
+          "n": 40,
+          "syntax": 0.925,
+          "semantic": 0.225
+        }
+      },
+      "failures": [
+        {
+          "id": "pool_777001_00014",
+          "category": "two_step",
+          "instruction": "步骤甲：把 red block 放在 yellow basket 右侧外 10.5 cm 的位置 ；步骤乙：把 黄色方块 放在 橙色盒子 右侧外 5.2 cm 的位置。",
+          "n_tokens": 18,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 10.5, -10.5))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 10.5, 0))\nPICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_box, 5.2, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00016",
+          "category": "relative_single",
+          "instruction": "落点要求：蓝色方块 距离 黄色篮子 左壁外 4.6 厘米。",
+          "n_tokens": 16,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(yellow_basket, -4.6, 0.6))",
+          "gt_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(yellow_basket, -4.6, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00019",
+          "category": "two_step",
+          "instruction": "先执行：把 bread 放在 橙色盒子 左侧外 7 cm 的位置；再执行：把 orange block 放在 橙色盒子 左侧外 5.5 cm 的位置。",
+          "n_tokens": 25,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -7, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 5, 0.5))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -7, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, -5.5, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00021",
+          "category": "relative_single",
+          "instruction": "落点要求：橙积木 距离 橙色盒子 右壁外 6.6 厘米。",
+          "n_tokens": 16,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 6.6, 0.6))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 6.6, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00024",
+          "category": "two_step",
+          "instruction": "步骤甲：把 橙积木 放在 大白篮 右侧外 5 cm 的位置 ；步骤乙：把 bread 放在 黄篮子 左侧外 7.9 cm 的位置。",
+          "n_tokens": 28,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 5, 0.9))\nPICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(yellow_basket, -7.9, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 5, 0))\nPICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(yellow_basket, -7.9, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00026",
+          "category": "relative_single",
+          "instruction": "落点要求：蓝色方块 距离 white basket 右壁外 10.8 厘米。",
+          "n_tokens": 17,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, 10.8, 0.8))",
+          "gt_dsl": "PICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(white_basket, 10.8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00029",
+          "category": "two_step",
+          "instruction": "先执行：把 蓝盒 放在 白色篮子 右侧外 7 cm 的位置；再执行：把 红积木 放在 white bag 左侧外 5.3 cm 的位置。",
+          "n_tokens": 26,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, 7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, 5, -5.3))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, 7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, -5.3, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00034",
+          "category": "two_step",
+          "instruction": "先执行：把 蓝盒 放在 黄篮子 右侧外 8.7 cm 的位置；再执行：把 红色方块 放在 yellow basket 右侧外 9.4 cm 的位置。",
+          "n_tokens": 14,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(yellow_basket, 8, 0.7))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(yellow_basket, 8.7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 9.4, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00039",
+          "category": "two_step",
+          "instruction": "步骤甲：把 yellow block 放在 橙色盒子 右侧外 10.7 cm 的位置 ；步骤乙：把 红色方块 放在 white basket 左侧外 10 cm 的位置。",
+          "n_tokens": 27,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_box, 10.7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 10, 0))",
+          "gt_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_box, 10.7, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, -10, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00044",
+          "category": "two_step",
+          "instruction": "步骤甲：把 面包 放在 white basket 右侧外 6.2 cm 的位置 ；步骤乙：把 红色方块 放在 黄篮子 左侧外 8 cm 的位置。",
+          "n_tokens": 25,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, 6.2, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 8, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, 6.2, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, -8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00046",
+          "category": "relative_single",
+          "instruction": "以 orange box 为参照，把 橙积木 放在它的左外侧 8.7 cm 处。",
+          "n_tokens": 15,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 8, 0.7))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, -8.7, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00054",
+          "category": "two_step",
+          "instruction": "先执行：把 bread 放在 橙盒 左侧外 9 cm 的位置；再执行：把 红积木 放在 白色篮子 右侧外 10.4 cm 的位置。",
+          "n_tokens": 28,
+          "syntax_ok": false,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": null,
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, -9, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 10.4, 0))",
+          "err": "truncated sequence"
+        },
+        {
+          "id": "pool_777001_00056",
+          "category": "relative_single",
+          "instruction": "以 大白篮 为参照，把 橙色方块 放在它的左外侧 10 cm 处。",
+          "n_tokens": 13,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 10, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, -10, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00064",
+          "category": "two_step",
+          "instruction": "先执行：把 blue box 放在 白色篮子 左侧外 9 cm 的位置；再执行：把 红积木 放在 orange box 左侧外 6.5 cm 的位置。",
+          "n_tokens": 14,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -9, 0.5))",
+          "gt_dsl": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -9, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(orange_box, -6.5, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00069",
+          "category": "two_step",
+          "instruction": "步骤甲：把 bread 放在 白色篮子 右侧外 10 cm 的位置 ；步骤乙：把 orange block 放在 橙色盒子 右侧外 9.8 cm 的位置。",
+          "n_tokens": 26,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, 10, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 9, 0.8))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, 10, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(orange_box, 9.8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00071",
+          "category": "relative_single",
+          "instruction": "以 黄色篮子 为参照，把 橙积木 放在它的右外侧 6.9 cm 处。",
+          "n_tokens": 14,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 6.9, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(yellow_basket, 6.9, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00074",
+          "category": "two_step",
+          "instruction": "先执行：把 面包 放在 orange box 右侧外 5.9 cm 的位置；再执行：把 蓝色方块 放在 黄色篮子 右侧外 10 cm 的位置。",
+          "n_tokens": 14,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, 5, 5.9))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(orange_box, 5.9, 0))\nPICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(yellow_basket, 10, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00079",
+          "category": "two_step",
+          "instruction": "先执行：把 红色方块 放在 orange box 右侧外 6.2 cm 的位置；再执行：把 blue box 放在 white basket 左侧外 4.8 cm 的位置。",
+          "n_tokens": 25,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(orange_box, 6.2, 0))\nPICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -4, 0))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(orange_box, 6.2, 0))\nPICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(white_basket, -4.8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00086",
+          "category": "relative_single",
+          "instruction": "New layout: position 橙色方块 9.8 cm to the left of yellow basket with clearance.",
+          "n_tokens": 14,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(yellow_basket, 9.8, 0))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(yellow_basket, -9.8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00089",
+          "category": "two_step",
+          "instruction": "步骤甲：把 红积木 放在 yellow basket 右侧外 4 cm 的位置 ；步骤乙：把 orange block 放在 yellow basket 右侧外 3.7 cm 的位置。",
+          "n_tokens": 28,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_basket, 4, 0.7))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 3.7, 0))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 4, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(yellow_basket, 3.7, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00094",
+          "category": "two_step",
+          "instruction": "步骤甲：把 yellow block 放在 白色袋子 右侧外 8 cm 的位置 ；步骤乙：把 橙色方块 放在 白色袋子 右侧外 5.8 cm 的位置。",
+          "n_tokens": 14,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(white_bag, 8, 0.8))",
+          "gt_dsl": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(white_bag, 8, 0))\nPICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(white_bag, 5.8, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00099",
+          "category": "two_step",
+          "instruction": "步骤甲：把 红色方块 放在 白袋 右侧外 10 cm 的位置 ；步骤乙：把 blue block 放在 橙盒 左侧外 8.9 cm 的位置。",
+          "n_tokens": 27,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, 10, 0))\nPICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(orange_box, -8, 0.9))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(white_bag, 10, 0))\nPICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(orange_box, -8.9, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00104",
+          "category": "two_step",
+          "instruction": "步骤甲：把 红积木 放在 黄篮子 左侧外 5.1 cm 的位置 ；步骤乙：把 蓝积木 放在 黄色篮子 左侧外 5.4 cm 的位置。",
+          "n_tokens": 16,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 5, 5.1))",
+          "gt_dsl": "PICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, -5.1, 0))\nPICK(L, blue_block, 0)\nPLACE_AT(L, blue_block, OFFSET_FROM(yellow_basket, -5.4, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00109",
+          "category": "two_step",
+          "instruction": "先执行：把 面包 放在 大白篮 左侧外 9 cm 的位置；再执行：把 红积木 放在 yellow basket 右侧外 8.7 cm 的位置。",
+          "n_tokens": 23,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -9, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 8, 0))",
+          "gt_dsl": "PICK(L, bread, 0)\nPLACE_AT(L, bread, OFFSET_FROM(white_basket, -9, 0))\nPICK(R, red_block, 0)\nPLACE_AT(R, red_block, OFFSET_FROM(yellow_basket, 8.7, 0))",
+          "err": null
+        },
+        {
+          "id": "pool_777001_00114",
+          "category": "two_step",
+          "instruction": "步骤甲：把 橙积木 放在 yellow basket 右侧外 7.5 cm 的位置 ；步骤乙：把 蓝色盒子 放在 橙盒 左侧外 9.4 cm 的位置。",
+          "n_tokens": 15,
+          "syntax_ok": true,
+          "semantic_ok": false,
+          "exact_ok": false,
+          "pred_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(yellow_basket, 7, 0.4))",
+          "gt_dsl": "PICK(R, orange_block, 0)\nPLACE_AT(R, orange_block, OFFSET_FROM(yellow_basket, 7.5, 0))\nPICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, OFFSET_FROM(orange_box, -9.4, 0))",
+          "err": null
+        }
+      ]
+    },
+    "wall_s": 152.1
+  }
+}

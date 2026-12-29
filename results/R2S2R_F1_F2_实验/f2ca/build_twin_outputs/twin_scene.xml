@@ -1,0 +1,10 @@
+<mujoco model="calibrated_twin">
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <worldbody>
+    <light pos="0.1 0.05 0.8" dir="0 0 -1"/>
+    <geom name="table_plane" type="plane" pos="0 0 -0.004" size="2 2 0.1" rgba="0.25 0.52 0.48 1"/>
+    <geom name="board_pad" type="box" pos="0.0875 0.0625 -0.0015" size="0.105 0.080 0.0015" rgba="0.94 0.94 0.92 1"/>
+    <geom name="blue_brick" type="box" pos="-0.0446 -0.0812 0.0087" quat="0.10063 0 0 0.99492" size="0.0514 0.0159 0.0087" rgba="0.05 0.38 0.95 1" mass="0.05"/>
+    <geom name="red_holder" type="box" pos="-0.0453 -0.1999 0.0248" quat="0.02369 0 0 -0.99972" size="0.0267 0.0197 0.0248" rgba="0.88 0.18 0.12 1" mass="0.04"/>
+  </worldbody>
+</mujoco>

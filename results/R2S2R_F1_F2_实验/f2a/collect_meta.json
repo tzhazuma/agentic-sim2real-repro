@@ -1,0 +1,8 @@
+{
+  "n_attempt": 80,
+  "n_success_traj": 40,
+  "train_teacher_sr": 0.5,
+  "n_windows_steps": 2392,
+  "img_size": 84,
+  "wall_s": 54.7
+}

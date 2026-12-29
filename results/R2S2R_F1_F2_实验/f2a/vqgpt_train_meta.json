@@ -1,0 +1,26 @@
+{
+  "n_actions": 2392,
+  "n_windows": 2272,
+  "K": 256,
+  "D_CODE": 64,
+  "vq_steps": 3000,
+  "vq_batch": 512,
+  "vq_lr": 0.001,
+  "vq_recon_mse_full": 0.000974,
+  "gpt_steps": 2500,
+  "gpt_batch": 128,
+  "gpt_lr": 0.0003,
+  "gpt_layers": 6,
+  "gpt_d": 192,
+  "gpt_heads": 6,
+  "state_dim": 31,
+  "state_includes_pref": true,
+  "state_includes_close_steps": true,
+  "teacher_forced_token_acc": [
+    0.966,
+    0.975,
+    0.976,
+    0.981
+  ],
+  "train_wall_s": 17.7
+}

@@ -1,0 +1,16 @@
+{
+  "mode": "rft",
+  "data": "rft_mix.npz",
+  "n_samples": 1400,
+  "max_len": 265,
+  "epochs": 1.0,
+  "lr": 5e-05,
+  "batch": 8,
+  "accum": 1,
+  "lora_r": 16,
+  "adapter_in": "vlm_sft",
+  "steps": 175,
+  "final_loss_mean20": 0.0846,
+  "train_wall_s": 92.9,
+  "trainable_params_M": 29.934
+}

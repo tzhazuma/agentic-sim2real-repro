@@ -1,0 +1,131 @@
+{
+ "p4_best_iou": 0.61,
+ "p4_h_ratio": 0.4386,
+ "p4_w_ratio": 0.9908,
+ "p4_cent_err": 15.1,
+ "target_0p6_reached": true,
+ "best_cfg": {
+  "name": "p4_016",
+  "count": [
+   20,
+   16
+  ],
+  "spacing": [
+   0.0133,
+   0.01507,
+   0.05
+  ],
+  "cloth_pos": [
+   0.099,
+   0.057,
+   0.006
+  ],
+  "radius": 0.002,
+  "mass": 0.134,
+  "rgba": [
+   0.1,
+   0.38,
+   0.68,
+   1.0
+  ],
+  "young": 5889.691997144159,
+  "poisson": 0.3,
+  "damping": 0.0405,
+  "thickness": 0.002,
+  "elastic2d": "both",
+  "cloth_friction": 3.0804,
+  "cloth_condim": 4,
+  "cloth_margin": 0.0,
+  "cloth_solref": "0.004 1",
+  "cloth_solimp": "0.95 0.99 0.001",
+  "cloth_priority": 1,
+  "selfcollide": "none",
+  "pad_size": [
+   0.012,
+   0.028,
+   0.002
+  ],
+  "pad_bottom": -0.0005,
+  "arm_gravcomp": 1.0,
+  "pad_friction": 4.5587,
+  "arm_kp": [
+   720.0,
+   1200.0,
+   1120.0,
+   640.0,
+   400.0,
+   240.0,
+   1200.0,
+   1200.0
+  ],
+  "arm_kv": [
+   20.0,
+   20.0,
+   20.0,
+   10.0,
+   8.0,
+   5.0,
+   2.0,
+   2.0
+  ],
+  "arm_force": [
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   80.0,
+   80.0
+  ],
+  "grasp_x": [
+   0.06065,
+   0.19802
+  ],
+  "grasp_y": -0.03352,
+  "z_grasp": 0.02929,
+  "tilt_deg": [
+   29.1,
+   33.1
+  ],
+  "psi_deg": [
+   110.0,
+   -110.0
+  ],
+  "grip_outer_open": 0.003,
+  "grip_inner_open": 0.028,
+  "grip_outer_closed": 0.0012,
+  "grip_inner_closed": 0.00073,
+  "grip_release_outer": 0.01,
+  "grip_release_inner": 0.025,
+  "peak_h": 0.14756,
+  "place_z": 0.04172,
+  "slide_y": 0.02297,
+  "t_settle": 1.2,
+  "t_approach": 1.8,
+  "t_descend": 1.4,
+  "t_hold_grasp": 0.6,
+  "t_close": 0.8,
+  "t_arc": 7.147,
+  "t_hold": 0.4,
+  "t_release": 0.7,
+  "t_slide": 0.7,
+  "t_retract": 1.2,
+  "t_home": 1.6,
+  "t_final": 1.2,
+  "dt_ctrl": 0.04,
+  "physics_dt": 0.002,
+  "render": true
+ },
+ "best_name": "p4_016",
+ "perturbed_ious": [
+  0.5867,
+  0.5641,
+  0.5657,
+  0.5828,
+  0.6155,
+  0.575
+ ],
+ "perturbed_mean_iou": 0.5816,
+ "historical_best": 0.3752
+}

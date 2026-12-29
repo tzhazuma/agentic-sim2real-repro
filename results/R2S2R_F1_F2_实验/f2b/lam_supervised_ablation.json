@@ -1,0 +1,27 @@
+{
+  "experiment": "LAM K=128 unsupervised vs action-supervised VQ codebook on identical 8-task PiPER data (delta action labels in degrees, H=6)",
+  "hold_still_zero_delta_mae_deg": 8.1114,
+  "variants": {
+    "unsup_LAM_K128": {
+      "sup_weight": 0.0,
+      "codebook_perplexity": 5.04,
+      "ppl_frac": 0.039,
+      "oracle_true_code_action_table_mae_deg": 7.1082,
+      "bc_delta_mae_deg": 1.0529,
+      "lam_policy_delta_mae_deg": 6.8742,
+      "quality_ratio_bc_over_lam": 0.1532,
+      "ratio_0p9_pass": false
+    },
+    "action_sup_LAM_K128": {
+      "sup_weight": 3.0,
+      "codebook_perplexity": 2.64,
+      "ppl_frac": 0.021,
+      "oracle_true_code_action_table_mae_deg": 7.6878,
+      "bc_delta_mae_deg": 1.0538,
+      "lam_policy_delta_mae_deg": 5.4958,
+      "quality_ratio_bc_over_lam": 0.1918,
+      "ratio_0p9_pass": false
+    }
+  },
+  "wall_s": 82.9
+}

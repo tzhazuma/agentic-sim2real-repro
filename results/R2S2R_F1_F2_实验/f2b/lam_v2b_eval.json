@@ -1,0 +1,10 @@
+{
+  "aligner": "code-conditional mean delta-action chunk table (nonlinear, train-only lookup)",
+  "policy_training": "CE on code index + softmax expected chunk MSE (no hard argmax STE noise)",
+  "mae_true_codes_with_table_deg": 7.0106,
+  "bc_delta_mae_deg": 1.0567,
+  "lam_policy_delta_mae_deg": 6.5035,
+  "ratio_bc_over_lam": 0.1625,
+  "pass_90pct": false,
+  "code_top1_acc": 0.023
+}
