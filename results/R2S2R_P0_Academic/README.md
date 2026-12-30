@@ -1,0 +1,35 @@
+# R2S2R P0 Academic Report & Expansion Experiments
+
+归档内容：分层容错机器人与 Real2Sim2Real 自进化项目的 P0 阶段学术报告 Word 与 30 页学术汇报 PPT、全部核心结果 JSON、实验与复现脚本、图表以及 29 篇已核实 arXiv 文献清单（lit_refs.json）。
+
+## 目录结构
+
+- `report/`：学术报告 Word（`R2S2R_P0学术汇报报告.docx`）与汇报 PPT（`R2S2R_P0学术汇报.pptx`）。
+- `results_json/`：原子整数 DSL 干净重载结果、P0-1 StackV2 冻结基准结果、TFS 三代自进化结果、WAM 在线多臂消融结果、F1-D 旧基线与 v3 包裹编号 OCR 扩展结果。
+- `code/`：报告/PPT 构建脚本（`build_academic_all.py` + `academic_*.py`）、原子 DSL 训练与独立干净重载评测脚本（`atomic_sft.py`、`atomic_dsl.py`、`atomic_eval_only.py`）、P0-1 实验脚本、TFS 协同进化脚本、F1-D OCR v3 策略与批次脚本。
+- `figures/`：报告与 PPT 使用的高分辨率图。
+
+## 核心真实结果摘要
+
+1. **原子整数坐标紧凑 DSL（P0-2a，已达成全部验收指标）**
+   - 方法：坐标编码为 1 个原生多位整数 BPE token（`u = round(10*v_cm) + 500`），25 个结构符号复用；纯 LoRA SFT（lr=4e-5，数值 token 损失权重 2.0，6100 条训练样本，与测试集 instruction/user 零重叠），符号增量预烘焙进基座权重，无任何运行时 hook。
+   - 干净重载（独立进程磁盘加载）模型纯输出：orig200 语法/语义/精确 = 100.0%/100.0%/100.0%，平均 10.37 token；零重叠 new200 = 100.0%/100.0%/100.0%，平均 10.80 token（原指标：双集语法 100%、语义 ≥99.5%、token ≤13，全部达成）。
+   - 同脚本干净重载初始基线：orig/new 语义 99.50%/50.50%，token 12.36/13.27。
+   - McNemar（纯模型 vs 基线）：orig 改对 1/改错 0（p=1），new200 改对 99/改错 0（p=3.16e-30）。规则核对在本轮已足够强的模型输出上改对/误改均为 0（保持恒等，提供安全冗余）。
+
+2. **统一 FaultTolerantStack v2（P0-1）**
+   - 直接移植 v3 参数在冻结锚点负迁移（SR 33.33%，p=0.000275），消融定位到逐路点 IK 跳变与停顿误触发持续接触计时。
+   - 机理修正（端点平滑关节插值）+ 仅在独立校准种子 900001–900020 选参后，留出进化池（910001–910016）SR 达 85.42%（P6 58.33%，McNemar p=0.0044），CR_sev 39.58%（P6 41.67%，不更高）；冻结锚点 CR_sev 72.92% 仍偏高，如实写入报告讨论。
+
+3. **WAM 在线预检与失败定向自进化的负面边界**
+   - WAM 在线预检（B 同模型双种子分歧、D uncond/joint 跨模型分歧）以“停顿减速”干预在 32 配对种子上均未提升 SR（A 40.62% vs B 37.5% p=1.0，D 40.62% vs A p=1.0）；在线诊断显示分歧分数预测整回合失败 AUROC 0.760 但预测未来急碰撞 AUROC 仅 0.263，且触发率由标定 20.15% 漂移到 34.22% 形成自锁。
+   - TFS（多维物理分箱+失败类型加权采样）在 3 代后对比同预算均匀采样 U 合并 McNemar p=1.0（E 梯级 74.33% vs U 74.0%），说明固定演示预算与固定 MLP 容量下采样位置再分配收益饱和。
+
+4. **F1-D 包裹编号 OCR 扩展（v3）**
+   - 离线验证并修正了标签连通域提取（形态学闭运算桥接笔画、9% 去外框、细长条码排除、15° 步长旋转匹配），阈值（相关系数 0.60、前二名分差 0.05）在正式测试批次前固定。
+   - 正式批次统计摘要见 `results_json/ocr_v3_summary.json`；完整逐回合数据见 `results_json/f1d_v2_results.json`。
+
+## 复现环境说明
+
+- 原子 DSL：服务器 149，`PYTHONPATH=/data/tangzh/f12_work/pylibs:/data/tangzh/f12_work/peft_only` + Python3.12；训练脚本 `atomic_sft.py`，训练完成后可用 `atomic_eval_only.py` 独立重跑干净重载评测（结果写入 `atomic_dsl_results.json`）。
+- OCR 批次：RUABench v2 工作目录 `/data/tangzh/f1d_ruabench_v2/`，`f1d_policy_v2.py` 依赖同目录 `ocr_v2_core.py` 与 `ocr_templates.npz`（由 `ocr_templates_v2.npz` 重命名/上传），运行 `F1D_BATCH_GPU=0 F1D_GPU=0 python3 f1d_batch_v2.py spec_formal_v3.json`，采集汇总 `python3 f1d_collect_v2.py`。

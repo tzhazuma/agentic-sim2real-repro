@@ -1,0 +1,177 @@
+{
+ "max_parallel": 3,
+ "stagger_s": 40,
+ "job_timeout_s": 1200,
+ "min_free_mib": 6000,
+ "status_path": "/data/tangzh/f1d_ruabench_v2/logs/batch_formal_v3_status.json",
+ "jobs": [
+  {
+   "tag": "f1d_v2_ctr01_offline_ocr_servo_s42",
+   "task": "C-TR-01",
+   "policy": "f1d_policy_v2:build_ctr01_ocr_policy",
+   "difficulty": "offline",
+   "seed": 42,
+   "steps": 5000,
+   "annot_dir": "/data/tangzh/f1d_ruabench_v2/logs/annot_v2/f1d_v2_ctr01_offline_ocr_servo_s42",
+   "dump_dir": "/data/tangzh/f1d_ruabench_v2/logs/wristdump_v2/f1d_v2_ctr01_offline_ocr_servo_s42"
+  },
+  {
+   "tag": "f1d_v2_ctr01_offline_ocr_servo_s43",
+   "task": "C-TR-01",
+   "policy": "f1d_policy_v2:build_ctr01_ocr_policy",
+   "difficulty": "offline",
+   "seed": 43,
+   "steps": 5000,
+   "annot_dir": "/data/tangzh/f1d_ruabench_v2/logs/annot_v2/f1d_v2_ctr01_offline_ocr_servo_s43",
+   "dump_dir": "/data/tangzh/f1d_ruabench_v2/logs/wristdump_v2/f1d_v2_ctr01_offline_ocr_servo_s43"
+  },
+  {
+   "tag": "f1d_v2_ctr01_offline_ocr_servo_s44",
+   "task": "C-TR-01",
+   "policy": "f1d_policy_v2:build_ctr01_ocr_policy",
+   "difficulty": "offline",
+   "seed": 44,
+   "steps": 5000,
+   "annot_dir": "/data/tangzh/f1d_ruabench_v2/logs/annot_v2/f1d_v2_ctr01_offline_ocr_servo_s44",
+   "dump_dir": "/data/tangzh/f1d_ruabench_v2/logs/wristdump_v2/f1d_v2_ctr01_offline_ocr_servo_s44"
+  },
+  {
+   "tag": "f1d_v2_ctr01_low_ocr_servo_s42",
+   "task": "C-TR-01",
+   "policy": "f1d_policy_v2:build_ctr01_ocr_policy",
+   "difficulty": "low",
+   "seed": 42,
+   "steps": 5000,
+   "annot_dir": "/data/tangzh/f1d_ruabench_v2/logs/annot_v2/f1d_v2_ctr01_low_ocr_servo_s42",
+   "dump_dir": "/data/tangzh/f1d_ruabench_v2/logs/wristdump_v2/f1d_v2_ctr01_low_ocr_servo_s42"
+  },
+  {
+   "tag": "f1d_v2_ctr01_low_ocr_servo_s43",
+   "task": "C-TR-01",
+   "policy": "f1d_policy_v2:build_ctr01_ocr_policy",
+   "difficulty": "low",
+   "seed": 43,
+   "steps": 5000,
+   "annot_dir": "/data/tangzh/f1d_ruabench_v2/logs/annot_v2/f1d_v2_ctr01_low_ocr_servo_s43",
+   "dump_dir": "/data/tangzh/f1d_ruabench_v2/logs/wristdump_v2/f1d_v2_ctr01_low_ocr_servo_s43"
+  },
+  {
+   "tag": "f1d_v2_ctr01_low_ocr_servo_s44",
+   "task": "C-TR-01",
+   "policy": "f1d_policy_v2:build_ctr01_ocr_policy",
+   "difficulty": "low",
+   "seed": 44,
+   "steps": 5000,
+   "annot_dir": "/data/tangzh/f1d_ruabench_v2/logs/annot_v2/f1d_v2_ctr01_low_ocr_servo_s44",
+   "dump_dir": "/data/tangzh/f1d_ruabench_v2/logs/wristdump_v2/f1d_v2_ctr01_low_ocr_servo_s44"
+  },
+  {
+   "tag": "f1d_v2_ctr01_medium_ocr_servo_s42",
+   "task": "C-TR-01",
+   "policy": "f1d_policy_v2:build_ctr01_ocr_policy",
+   "difficulty": "medium",
+   "seed": 42,
+   "steps": 5000,
+   "annot_dir": "/data/tangzh/f1d_ruabench_v2/logs/annot_v2/f1d_v2_ctr01_medium_ocr_servo_s42",
+   "dump_dir": "/data/tangzh/f1d_ruabench_v2/logs/wristdump_v2/f1d_v2_ctr01_medium_ocr_servo_s42"
+  },
+  {
+   "tag": "f1d_v2_ctr01_medium_ocr_servo_s43",
+   "task": "C-TR-01",
+   "policy": "f1d_policy_v2:build_ctr01_ocr_policy",
+   "difficulty": "medium",
+   "seed": 43,
+   "steps": 5000,
+   "annot_dir": "/data/tangzh/f1d_ruabench_v2/logs/annot_v2/f1d_v2_ctr01_medium_ocr_servo_s43",
+   "dump_dir": "/data/tangzh/f1d_ruabench_v2/logs/wristdump_v2/f1d_v2_ctr01_medium_ocr_servo_s43"
+  },
+  {
+   "tag": "f1d_v2_ctr01_medium_ocr_servo_s44",
+   "task": "C-TR-01",
+   "policy": "f1d_policy_v2:build_ctr01_ocr_policy",
+   "difficulty": "medium",
+   "seed": 44,
+   "steps": 5000,
+   "annot_dir": "/data/tangzh/f1d_ruabench_v2/logs/annot_v2/f1d_v2_ctr01_medium_ocr_servo_s44",
+   "dump_dir": "/data/tangzh/f1d_ruabench_v2/logs/wristdump_v2/f1d_v2_ctr01_medium_ocr_servo_s44"
+  },
+  {
+   "tag": "f1d_v2_ctr01_realtime_ocr_servo_s42",
+   "task": "C-TR-01",
+   "policy": "f1d_policy_v2:build_ctr01_ocr_policy",
+   "difficulty": "realtime",
+   "seed": 42,
+   "steps": 5000,
+   "annot_dir": "/data/tangzh/f1d_ruabench_v2/logs/annot_v2/f1d_v2_ctr01_realtime_ocr_servo_s42",
+   "dump_dir": "/data/tangzh/f1d_ruabench_v2/logs/wristdump_v2/f1d_v2_ctr01_realtime_ocr_servo_s42"
+  },
+  {
+   "tag": "f1d_v2_ctr01_realtime_ocr_servo_s43",
+   "task": "C-TR-01",
+   "policy": "f1d_policy_v2:build_ctr01_ocr_policy",
+   "difficulty": "realtime",
+   "seed": 43,
+   "steps": 5000,
+   "annot_dir": "/data/tangzh/f1d_ruabench_v2/logs/annot_v2/f1d_v2_ctr01_realtime_ocr_servo_s43",
+   "dump_dir": "/data/tangzh/f1d_ruabench_v2/logs/wristdump_v2/f1d_v2_ctr01_realtime_ocr_servo_s43"
+  },
+  {
+   "tag": "f1d_v2_ctr01_realtime_ocr_servo_s44",
+   "task": "C-TR-01",
+   "policy": "f1d_policy_v2:build_ctr01_ocr_policy",
+   "difficulty": "realtime",
+   "seed": 44,
+   "steps": 5000,
+   "annot_dir": "/data/tangzh/f1d_ruabench_v2/logs/annot_v2/f1d_v2_ctr01_realtime_ocr_servo_s44",
+   "dump_dir": "/data/tangzh/f1d_ruabench_v2/logs/wristdump_v2/f1d_v2_ctr01_realtime_ocr_servo_s44"
+  },
+  {
+   "tag": "f1d_v2_base_ctr01_low_servo_s43",
+   "task": "C-TR-01",
+   "policy": "f1d_policy:build_ctr01_policy",
+   "difficulty": "low",
+   "seed": 43,
+   "steps": 5000
+  },
+  {
+   "tag": "f1d_v2_base_ctr01_low_servo_s44",
+   "task": "C-TR-01",
+   "policy": "f1d_policy:build_ctr01_policy",
+   "difficulty": "low",
+   "seed": 44,
+   "steps": 5000
+  },
+  {
+   "tag": "f1d_v2_base_ctr01_medium_servo_s43",
+   "task": "C-TR-01",
+   "policy": "f1d_policy:build_ctr01_policy",
+   "difficulty": "medium",
+   "seed": 43,
+   "steps": 5000
+  },
+  {
+   "tag": "f1d_v2_base_ctr01_medium_servo_s44",
+   "task": "C-TR-01",
+   "policy": "f1d_policy:build_ctr01_policy",
+   "difficulty": "medium",
+   "seed": 44,
+   "steps": 5000
+  },
+  {
+   "tag": "f1d_v2_base_ctr01_offline_servo_s44",
+   "task": "C-TR-01",
+   "policy": "f1d_policy:build_ctr01_policy",
+   "difficulty": "offline",
+   "seed": 44,
+   "steps": 5000
+  },
+  {
+   "tag": "f1d_v2_base_ctr01_realtime_servo_s44",
+   "task": "C-TR-01",
+   "policy": "f1d_policy:build_ctr01_policy",
+   "difficulty": "realtime",
+   "seed": 44,
+   "steps": 5000
+  }
+ ]
+}

@@ -1,0 +1,2777 @@
+{
+  "runs_root": "/data/tangzh/f1d_ruabench/runs",
+  "count": 21,
+  "runs": [
+    {
+      "tag": "f1d_ctr01_low_servo_s42",
+      "policy_label": "servo",
+      "task_id": "C-TR-01",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_ctr01_policy",
+      "protocol": "low",
+      "timing_mode": "realtime",
+      "time_scale": 0.125,
+      "seed": 42,
+      "valid": true,
+      "outcome": "success",
+      "terminal_outcome": "success",
+      "task_status": "success",
+      "task_reason": "delivered",
+      "score": 100,
+      "subtasks": {
+        "subtask_target_intercepted": true,
+        "subtask_inside_supported": true,
+        "subtask_released_stable": true,
+        "subtask_other_parcels_retained": true,
+        "subtask_finish": true
+      },
+      "subtask_scores": {
+        "score_target_intercepted": 35,
+        "score_inside_supported": 25,
+        "score_released_stable": 15,
+        "score_other_parcels_retained": 15,
+        "score_finish": 10,
+        "score_completion_adjustment": 0
+      },
+      "extra_metrics": {
+        "inside": 1.0,
+        "basket_supported": 1.0,
+        "all_other_parcels_returned": 1.0,
+        "target_on_belt": 0.0,
+        "dwell_s": 0.34999999999999964
+      },
+      "at_score": 0.532371279599145,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 200.0,
+      "at_area_wall_s": 106.474255919829,
+      "at_events": 4,
+      "at_final_progress": 1.0,
+      "sim_time_s": 13.8,
+      "wall_time_s": 110.05343530979007,
+      "rtf": 0.1253936322946603,
+      "target_rtf": 0.125,
+      "pace_ratio": 1.0031490583572824,
+      "physics_steps": 2760,
+      "max_env_steps": 5000,
+      "startup_and_execution_s": 170.4190525803715,
+      "max_lag_s": 0.0,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 276,
+        "mean_s": 0.032180392336896686,
+        "p95_s": 0.038163335993885994,
+        "max_s": 0.2307006842456758
+      },
+      "image_age_over_500ms_count": 0,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 56,
+        "mean_s": 0.042110189013848345,
+        "p95_s": 0.06321651209145784,
+        "max_s": 0.07000341126695275
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 56,
+        "mean_s": 0.0406616802044612,
+        "p50_s": 0.05176813784055412,
+        "p95_s": 0.06189173855818808,
+        "max_s": 0.06878517102450132
+      },
+      "policy_phases": [
+        {
+          "phase": "track",
+          "sim_s": 5.25,
+          "call": 21
+        },
+        {
+          "phase": "descend",
+          "sim_s": 7.5,
+          "call": 30
+        },
+        {
+          "phase": "grasp",
+          "sim_s": 8.5,
+          "call": 34
+        },
+        {
+          "phase": "lift",
+          "sim_s": 9.5,
+          "call": 38
+        },
+        {
+          "phase": "carry",
+          "sim_s": 10.25,
+          "call": 41
+        },
+        {
+          "phase": "place",
+          "sim_s": 11.75,
+          "call": 47
+        },
+        {
+          "phase": "release",
+          "sim_s": 13.0,
+          "call": 52
+        }
+      ],
+      "episode_timing": {
+        "run_s": 110.04917267570272,
+        "stop_s": 110.04852115362883,
+        "success_s": 110.04831192875281,
+        "observed_s": 110.04917267570272,
+        "terminal_sim_s": 13.8,
+        "success_sim_s": 13.8
+      },
+      "episode_execution": {
+        "time_scale": 0.125,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 2.0,
+        "realtime_overrun_grace_s": 0.25,
+        "background_texture": "/data/tangzh/ruabench_assets/asset/materials/hdr/abandoned_parking_4k.hdr",
+        "num_envs": 1
+      },
+      "em_status": "success",
+      "em_native_verdict": true,
+      "run_config": {
+        "mode": "realtime",
+        "difficulty": "low",
+        "time_scale": 0.125,
+        "max_env_steps": 5000,
+        "control_hz": 20,
+        "seed": 42,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_ctr01_policy"
+      }
+    },
+    {
+      "tag": "f1d_ctr01_low_zero_s42",
+      "policy_label": "zero",
+      "task_id": "C-TR-01",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_zero_policy",
+      "protocol": "low",
+      "timing_mode": "realtime",
+      "time_scale": 0.125,
+      "seed": 42,
+      "valid": true,
+      "outcome": "failure",
+      "terminal_outcome": "failure",
+      "task_status": "failure",
+      "task_reason": "task_step_budget_exhausted",
+      "score": 0,
+      "subtasks": {
+        "subtask_target_intercepted": false,
+        "subtask_inside_supported": false,
+        "subtask_released_stable": false,
+        "subtask_other_parcels_retained": false,
+        "subtask_finish": false
+      },
+      "subtask_scores": {
+        "score_target_intercepted": 0,
+        "score_inside_supported": 0,
+        "score_released_stable": 0,
+        "score_other_parcels_retained": 0,
+        "score_finish": 0,
+        "score_completion_adjustment": 0
+      },
+      "extra_metrics": {
+        "inside": 0.0,
+        "basket_supported": 0.0,
+        "all_other_parcels_returned": 1.0,
+        "target_on_belt": 1.0
+      },
+      "at_score": 0.0,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 160.0,
+      "at_area_wall_s": 0.0,
+      "at_events": 2,
+      "at_final_progress": 0.0,
+      "sim_time_s": 20.0,
+      "wall_time_s": 159.64666741201654,
+      "rtf": 0.12527665202295735,
+      "target_rtf": 0.125,
+      "pace_ratio": 1.0022132161836588,
+      "physics_steps": 4000,
+      "max_env_steps": 4000,
+      "startup_and_execution_s": 221.3526488468051,
+      "max_lag_s": 0.0,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 400,
+        "mean_s": 0.02973079536110163,
+        "p95_s": 0.036364815663546324,
+        "max_s": 0.15208688005805016
+      },
+      "image_age_over_500ms_count": 0,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 80,
+        "mean_s": 0.001908749749418348,
+        "p95_s": 0.0024506072513759136,
+        "max_s": 0.006764625199139118
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 80,
+        "mean_s": 0.00010121353552676738,
+        "p50_s": 9.974045678973198e-05,
+        "p95_s": 0.00014159113634377716,
+        "max_s": 0.0001751692034304142
+      },
+      "policy_phases": [],
+      "episode_timing": {
+        "run_s": 159.64282895904034,
+        "stop_s": 159.64229664579034,
+        "success_s": null,
+        "observed_s": 159.64282895904034,
+        "terminal_sim_s": 20.0,
+        "success_sim_s": null
+      },
+      "episode_execution": {
+        "time_scale": 0.125,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 2.0,
+        "realtime_overrun_grace_s": 0.25,
+        "background_texture": "/data/tangzh/ruabench_assets/asset/materials/hdr/abandoned_parking_4k.hdr",
+        "num_envs": 1
+      },
+      "em_status": "failure",
+      "em_native_verdict": false,
+      "run_config": {
+        "mode": "realtime",
+        "difficulty": "low",
+        "time_scale": 0.125,
+        "max_env_steps": 4000,
+        "control_hz": 20,
+        "seed": 42,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_zero_policy"
+      }
+    },
+    {
+      "tag": "f1d_ctr01_medium_servo_s42",
+      "policy_label": "servo",
+      "task_id": "C-TR-01",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_ctr01_policy",
+      "protocol": "medium",
+      "timing_mode": "realtime",
+      "time_scale": 0.25,
+      "seed": 42,
+      "valid": true,
+      "outcome": "success",
+      "terminal_outcome": "success",
+      "task_status": "success",
+      "task_reason": "delivered",
+      "score": 100,
+      "subtasks": {
+        "subtask_target_intercepted": true,
+        "subtask_inside_supported": true,
+        "subtask_released_stable": true,
+        "subtask_other_parcels_retained": true,
+        "subtask_finish": true
+      },
+      "subtask_scores": {
+        "score_target_intercepted": 35,
+        "score_inside_supported": 25,
+        "score_released_stable": 15,
+        "score_other_parcels_retained": 15,
+        "score_finish": 10,
+        "score_completion_adjustment": 0
+      },
+      "extra_metrics": {
+        "inside": 1.0,
+        "basket_supported": 1.0,
+        "all_other_parcels_returned": 1.0,
+        "target_on_belt": 0.0,
+        "dwell_s": 0.3000000000000007
+      },
+      "at_score": 0.5304128921534866,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 100.0,
+      "at_area_wall_s": 53.04128921534866,
+      "at_events": 4,
+      "at_final_progress": 1.0,
+      "sim_time_s": 13.8,
+      "wall_time_s": 55.052476526238024,
+      "rtf": 0.25066992205923594,
+      "target_rtf": 0.25,
+      "pace_ratio": 1.0026796882369438,
+      "physics_steps": 2760,
+      "max_env_steps": 5000,
+      "startup_and_execution_s": 117.46236550109461,
+      "max_lag_s": 0.0,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 276,
+        "mean_s": 0.03467563081337004,
+        "p95_s": 0.03938647173345089,
+        "max_s": 0.49089961871504784
+      },
+      "image_age_over_500ms_count": 0,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 55,
+        "mean_s": 0.04410186829892072,
+        "p95_s": 0.06888842303305864,
+        "max_s": 0.07753909798339009
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 55,
+        "mean_s": 0.042540465481579304,
+        "p50_s": 0.05101058119907975,
+        "p95_s": 0.06766420295462013,
+        "max_s": 0.07588549377396703
+      },
+      "policy_phases": [
+        {
+          "phase": "track",
+          "sim_s": 5.05,
+          "call": 20
+        },
+        {
+          "phase": "descend",
+          "sim_s": 7.55,
+          "call": 30
+        },
+        {
+          "phase": "grasp",
+          "sim_s": 8.55,
+          "call": 34
+        },
+        {
+          "phase": "lift",
+          "sim_s": 9.55,
+          "call": 38
+        },
+        {
+          "phase": "carry",
+          "sim_s": 10.3,
+          "call": 41
+        },
+        {
+          "phase": "place",
+          "sim_s": 11.8,
+          "call": 47
+        },
+        {
+          "phase": "release",
+          "sim_s": 13.05,
+          "call": 52
+        }
+      ],
+      "episode_timing": {
+        "run_s": 55.048032958991826,
+        "stop_s": 55.0474240728654,
+        "success_s": 55.046819526236504,
+        "observed_s": 55.048032958991826,
+        "terminal_sim_s": 13.8,
+        "success_sim_s": 13.8
+      },
+      "episode_execution": {
+        "time_scale": 0.25,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 1.0,
+        "realtime_overrun_grace_s": 0.25,
+        "background_texture": "/data/tangzh/ruabench_assets/asset/materials/hdr/abandoned_parking_4k.hdr",
+        "num_envs": 1
+      },
+      "em_status": "success",
+      "em_native_verdict": true,
+      "run_config": {
+        "mode": "realtime",
+        "difficulty": "medium",
+        "time_scale": 0.25,
+        "max_env_steps": 5000,
+        "control_hz": 20,
+        "seed": 42,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_ctr01_policy"
+      }
+    },
+    {
+      "tag": "f1d_ctr01_medium_zero_s42",
+      "policy_label": "zero",
+      "task_id": "C-TR-01",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_zero_policy",
+      "protocol": "medium",
+      "timing_mode": "realtime",
+      "time_scale": 0.25,
+      "seed": 42,
+      "valid": true,
+      "outcome": "failure",
+      "terminal_outcome": "failure",
+      "task_status": "failure",
+      "task_reason": "task_step_budget_exhausted",
+      "score": 0,
+      "subtasks": {
+        "subtask_target_intercepted": false,
+        "subtask_inside_supported": false,
+        "subtask_released_stable": false,
+        "subtask_other_parcels_retained": false,
+        "subtask_finish": false
+      },
+      "subtask_scores": {
+        "score_target_intercepted": 0,
+        "score_inside_supported": 0,
+        "score_released_stable": 0,
+        "score_other_parcels_retained": 0,
+        "score_finish": 0,
+        "score_completion_adjustment": 0
+      },
+      "extra_metrics": {
+        "inside": 0.0,
+        "basket_supported": 0.0,
+        "all_other_parcels_returned": 1.0,
+        "target_on_belt": 1.0
+      },
+      "at_score": 0.0,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 80.0,
+      "at_area_wall_s": 0.0,
+      "at_events": 2,
+      "at_final_progress": 0.0,
+      "sim_time_s": 20.0,
+      "wall_time_s": 79.84939508186653,
+      "rtf": 0.2504715280497086,
+      "target_rtf": 0.25,
+      "pace_ratio": 1.0018861121988345,
+      "physics_steps": 4000,
+      "max_env_steps": 4000,
+      "startup_and_execution_s": 142.13643536530435,
+      "max_lag_s": 0.0,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 400,
+        "mean_s": 0.03138596767326817,
+        "p95_s": 0.037898524198681116,
+        "max_s": 0.3588830870576203
+      },
+      "image_age_over_500ms_count": 0,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 80,
+        "mean_s": 0.0019572608231101184,
+        "p95_s": 0.002372459974139929,
+        "max_s": 0.007990607991814613
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 80,
+        "mean_s": 0.00010629235184751451,
+        "p50_s": 0.00010710186325013638,
+        "p95_s": 0.00013741173315793276,
+        "max_s": 0.00019251927733421326
+      },
+      "policy_phases": [],
+      "episode_timing": {
+        "run_s": 79.84503464121372,
+        "stop_s": 79.84443265292794,
+        "success_s": null,
+        "observed_s": 79.84503464121372,
+        "terminal_sim_s": 20.0,
+        "success_sim_s": null
+      },
+      "episode_execution": {
+        "time_scale": 0.25,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 1.0,
+        "realtime_overrun_grace_s": 0.25,
+        "background_texture": "/data/tangzh/ruabench_assets/asset/materials/hdr/abandoned_parking_4k.hdr",
+        "num_envs": 1
+      },
+      "em_status": "failure",
+      "em_native_verdict": false,
+      "run_config": {
+        "mode": "realtime",
+        "difficulty": "medium",
+        "time_scale": 0.25,
+        "max_env_steps": 4000,
+        "control_hz": 20,
+        "seed": 42,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_zero_policy"
+      }
+    },
+    {
+      "tag": "f1d_ctr01_offline_servo_s42",
+      "policy_label": "servo",
+      "task_id": "C-TR-01",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_ctr01_policy",
+      "protocol": "offline",
+      "timing_mode": "offline",
+      "time_scale": null,
+      "seed": 42,
+      "valid": true,
+      "outcome": "success",
+      "terminal_outcome": "success",
+      "task_status": "success",
+      "task_reason": "delivered",
+      "score": 100,
+      "subtasks": {
+        "subtask_target_intercepted": true,
+        "subtask_inside_supported": true,
+        "subtask_released_stable": true,
+        "subtask_other_parcels_retained": true,
+        "subtask_finish": true
+      },
+      "subtask_scores": {
+        "score_target_intercepted": 35,
+        "score_inside_supported": 25,
+        "score_released_stable": 15,
+        "score_other_parcels_retained": 15,
+        "score_finish": 10,
+        "score_completion_adjustment": 0
+      },
+      "extra_metrics": {
+        "inside": 1.0,
+        "basket_supported": 1.0,
+        "all_other_parcels_returned": 1.0,
+        "target_on_belt": 0.0,
+        "dwell_s": 0.34999999999999964
+      },
+      "at_score": 0.4061935884766281,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 25.0,
+      "at_area_wall_s": 10.154839711915702,
+      "at_events": 4,
+      "at_final_progress": 1.0,
+      "sim_time_s": 12.9,
+      "wall_time_s": 17.5398052460514,
+      "rtf": 0.7354699678266996,
+      "target_rtf": null,
+      "pace_ratio": null,
+      "physics_steps": 2580,
+      "max_env_steps": 5000,
+      "startup_and_execution_s": 77.76145232887939,
+      "max_lag_s": 0.0,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 258,
+        "mean_s": 0.039828717076876595,
+        "p95_s": 0.04966129083186388,
+        "max_s": 0.10611396888270974
+      },
+      "image_age_over_500ms_count": 0,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 65,
+        "mean_s": 0.05654375381194628,
+        "p95_s": 0.0655123982578516,
+        "max_s": 0.07682853005826473
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 65,
+        "mean_s": 0.055093305801542904,
+        "p50_s": 0.054428406059741974,
+        "p95_s": 0.06923512080684302,
+        "max_s": 0.07529677310958505
+      },
+      "policy_phases": [
+        {
+          "phase": "track",
+          "sim_s": 5.0,
+          "call": 25
+        },
+        {
+          "phase": "descend",
+          "sim_s": 7.4,
+          "call": 37
+        },
+        {
+          "phase": "grasp",
+          "sim_s": 8.2,
+          "call": 41
+        },
+        {
+          "phase": "lift",
+          "sim_s": 9.0,
+          "call": 45
+        },
+        {
+          "phase": "carry",
+          "sim_s": 9.6,
+          "call": 48
+        },
+        {
+          "phase": "place",
+          "sim_s": 11.0,
+          "call": 55
+        },
+        {
+          "phase": "release",
+          "sim_s": 12.2,
+          "call": 61
+        }
+      ],
+      "episode_timing": {
+        "run_s": 17.529133325908333,
+        "stop_s": 17.5289277266711,
+        "success_s": 17.52861021179706,
+        "observed_s": 17.529133325908333,
+        "terminal_sim_s": 12.9,
+        "success_sim_s": 12.9
+      },
+      "episode_execution": {
+        "time_scale": 1.0,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 0.25,
+        "num_envs": 1
+      },
+      "em_status": "success",
+      "em_native_verdict": true,
+      "run_config": {
+        "mode": "offline",
+        "difficulty": "offline",
+        "time_scale": 1.0,
+        "max_env_steps": 5000,
+        "control_hz": 20,
+        "seed": 42,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_ctr01_policy"
+      }
+    },
+    {
+      "tag": "f1d_ctr01_offline_servo_s43",
+      "policy_label": "servo",
+      "task_id": "C-TR-01",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_ctr01_policy",
+      "protocol": "offline",
+      "timing_mode": "offline",
+      "time_scale": null,
+      "seed": 43,
+      "valid": true,
+      "outcome": "failure",
+      "terminal_outcome": "failure",
+      "task_status": "failure",
+      "task_reason": "task_step_budget_exhausted",
+      "score": 0,
+      "subtasks": {
+        "subtask_target_intercepted": false,
+        "subtask_inside_supported": false,
+        "subtask_released_stable": false,
+        "subtask_other_parcels_retained": false,
+        "subtask_finish": false
+      },
+      "subtask_scores": {
+        "score_target_intercepted": 0,
+        "score_inside_supported": 0,
+        "score_released_stable": 0,
+        "score_other_parcels_retained": 0,
+        "score_finish": 0,
+        "score_completion_adjustment": 0
+      },
+      "extra_metrics": {
+        "inside": 0.0,
+        "basket_supported": 0.0,
+        "all_other_parcels_returned": 0.0,
+        "target_on_belt": 1.0
+      },
+      "at_score": 0.0,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 25.0,
+      "at_area_wall_s": 0.0,
+      "at_events": 2,
+      "at_final_progress": 0.0,
+      "sim_time_s": 25.0,
+      "wall_time_s": 34.39512878609821,
+      "rtf": 0.7268471112718867,
+      "target_rtf": null,
+      "pace_ratio": null,
+      "physics_steps": 5000,
+      "max_env_steps": 5000,
+      "startup_and_execution_s": 106.14193619834259,
+      "max_lag_s": 0.0,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 500,
+        "mean_s": 0.04011571262869984,
+        "p95_s": 0.05176408076658845,
+        "max_s": 0.05774625902995467
+      },
+      "image_age_over_500ms_count": 0,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 125,
+        "mean_s": 0.05610291471332312,
+        "p95_s": 0.06792513001710176,
+        "max_s": 0.1281211469322443
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 125,
+        "mean_s": 0.05464072812348604,
+        "p50_s": 0.05316809983924031,
+        "p95_s": 0.06651740679517389,
+        "max_s": 0.12647587386891246
+      },
+      "policy_phases": [
+        {
+          "phase": "track",
+          "sim_s": 0.0,
+          "call": 0
+        },
+        {
+          "phase": "descend",
+          "sim_s": 0.4,
+          "call": 2
+        },
+        {
+          "phase": "grasp",
+          "sim_s": 1.6,
+          "call": 8
+        },
+        {
+          "phase": "lift",
+          "sim_s": 2.4,
+          "call": 12
+        },
+        {
+          "phase": "track",
+          "sim_s": 3.0,
+          "call": 15
+        },
+        {
+          "phase": "descend",
+          "sim_s": 11.4,
+          "call": 57
+        },
+        {
+          "phase": "grasp",
+          "sim_s": 12.6,
+          "call": 63
+        },
+        {
+          "phase": "lift",
+          "sim_s": 13.4,
+          "call": 67
+        },
+        {
+          "phase": "carry",
+          "sim_s": 14.0,
+          "call": 70
+        },
+        {
+          "phase": "place",
+          "sim_s": 15.6,
+          "call": 78
+        },
+        {
+          "phase": "release",
+          "sim_s": 16.6,
+          "call": 83
+        },
+        {
+          "phase": "retreat",
+          "sim_s": 17.4,
+          "call": 87
+        },
+        {
+          "phase": "done",
+          "sim_s": 18.0,
+          "call": 90
+        }
+      ],
+      "episode_timing": {
+        "run_s": 34.388334764167666,
+        "stop_s": 34.3880580952391,
+        "success_s": null,
+        "observed_s": 34.388334764167666,
+        "terminal_sim_s": 25.0,
+        "success_sim_s": null
+      },
+      "episode_execution": {
+        "time_scale": 1.0,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 0.25,
+        "num_envs": 1
+      },
+      "em_status": "failure",
+      "em_native_verdict": false,
+      "run_config": {
+        "mode": "offline",
+        "difficulty": "offline",
+        "time_scale": 1.0,
+        "max_env_steps": 5000,
+        "control_hz": 20,
+        "seed": 43,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_ctr01_policy"
+      }
+    },
+    {
+      "tag": "f1d_ctr01_offline_slow_s42",
+      "policy_label": "servo_slow",
+      "task_id": "C-TR-01",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_ctr01_slow_policy",
+      "protocol": "offline",
+      "timing_mode": "offline",
+      "time_scale": null,
+      "seed": 42,
+      "valid": true,
+      "outcome": "success",
+      "terminal_outcome": "success",
+      "task_status": "success",
+      "task_reason": "delivered",
+      "score": 100,
+      "subtasks": {
+        "subtask_target_intercepted": true,
+        "subtask_inside_supported": true,
+        "subtask_released_stable": true,
+        "subtask_other_parcels_retained": true,
+        "subtask_finish": true
+      },
+      "subtask_scores": {
+        "score_target_intercepted": 35,
+        "score_inside_supported": 25,
+        "score_released_stable": 15,
+        "score_other_parcels_retained": 15,
+        "score_finish": 10,
+        "score_completion_adjustment": 0
+      },
+      "extra_metrics": {
+        "inside": 1.0,
+        "basket_supported": 1.0,
+        "all_other_parcels_returned": 1.0,
+        "target_on_belt": 0.0,
+        "dwell_s": 0.34999999999999964
+      },
+      "at_score": 0.0,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 20.0,
+      "at_area_wall_s": 0.0,
+      "at_events": 4,
+      "at_final_progress": 1.0,
+      "sim_time_s": 12.9,
+      "wall_time_s": 38.239981768187135,
+      "rtf": 0.33734325707058405,
+      "target_rtf": null,
+      "pace_ratio": null,
+      "physics_steps": 2580,
+      "max_env_steps": 4000,
+      "startup_and_execution_s": 116.02567042596638,
+      "max_lag_s": 0.0,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 258,
+        "mean_s": 0.04349670919062671,
+        "p95_s": 0.0524829151108861,
+        "max_s": 0.24322349904105067
+      },
+      "image_age_over_500ms_count": 0,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 65,
+        "mean_s": 0.35228854870566956,
+        "p95_s": 0.35320230573415756,
+        "max_s": 0.35725704627111554
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 65,
+        "mean_s": 0.05979232289470159,
+        "p50_s": 0.05609888304024935,
+        "p95_s": 0.06964637320488691,
+        "max_s": 0.28167808381840587
+      },
+      "policy_phases": [
+        {
+          "phase": "track",
+          "sim_s": 5.0,
+          "call": 25
+        },
+        {
+          "phase": "descend",
+          "sim_s": 7.4,
+          "call": 37
+        },
+        {
+          "phase": "grasp",
+          "sim_s": 8.2,
+          "call": 41
+        },
+        {
+          "phase": "lift",
+          "sim_s": 9.0,
+          "call": 45
+        },
+        {
+          "phase": "carry",
+          "sim_s": 9.6,
+          "call": 48
+        },
+        {
+          "phase": "place",
+          "sim_s": 11.0,
+          "call": 55
+        },
+        {
+          "phase": "release",
+          "sim_s": 12.2,
+          "call": 61
+        }
+      ],
+      "episode_timing": {
+        "run_s": 38.23616026295349,
+        "stop_s": 38.235935936216265,
+        "success_s": 38.235643414314836,
+        "observed_s": 38.23616026295349,
+        "terminal_sim_s": 12.9,
+        "success_sim_s": 12.9
+      },
+      "episode_execution": {
+        "time_scale": 1.0,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 0.25,
+        "num_envs": 1
+      },
+      "em_status": "success",
+      "em_native_verdict": true,
+      "run_config": {
+        "mode": "offline",
+        "difficulty": "offline",
+        "time_scale": 1.0,
+        "max_env_steps": 4000,
+        "control_hz": 20,
+        "seed": 42,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_ctr01_slow_policy"
+      }
+    },
+    {
+      "tag": "f1d_ctr01_offline_zero_s42",
+      "policy_label": "zero",
+      "task_id": "C-TR-01",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_zero_policy",
+      "protocol": "offline",
+      "timing_mode": "offline",
+      "time_scale": null,
+      "seed": 42,
+      "valid": true,
+      "outcome": "failure",
+      "terminal_outcome": "failure",
+      "task_status": "failure",
+      "task_reason": "task_step_budget_exhausted",
+      "score": 0,
+      "subtasks": {
+        "subtask_target_intercepted": false,
+        "subtask_inside_supported": false,
+        "subtask_released_stable": false,
+        "subtask_other_parcels_retained": false,
+        "subtask_finish": false
+      },
+      "subtask_scores": {
+        "score_target_intercepted": 0,
+        "score_inside_supported": 0,
+        "score_released_stable": 0,
+        "score_other_parcels_retained": 0,
+        "score_finish": 0,
+        "score_completion_adjustment": 0
+      },
+      "extra_metrics": {
+        "inside": 0.0,
+        "basket_supported": 0.0,
+        "all_other_parcels_returned": 1.0,
+        "target_on_belt": 1.0
+      },
+      "at_score": 0.0,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 20.0,
+      "at_area_wall_s": 0.0,
+      "at_events": 2,
+      "at_final_progress": 0.0,
+      "sim_time_s": 20.0,
+      "wall_time_s": 23.174410806037486,
+      "rtf": 0.8630208624242358,
+      "target_rtf": null,
+      "pace_ratio": null,
+      "physics_steps": 4000,
+      "max_env_steps": 4000,
+      "startup_and_execution_s": 87.70139031391591,
+      "max_lag_s": 0.0,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 400,
+        "mean_s": 0.0415094196528662,
+        "p95_s": 0.04893174720928073,
+        "max_s": 0.1683598579838872
+      },
+      "image_age_over_500ms_count": 0,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 100,
+        "mean_s": 0.00193946264218539,
+        "p95_s": 0.0024613747373223305,
+        "max_s": 0.004720325116068125
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 100,
+        "mean_s": 0.0001086255582049489,
+        "p50_s": 0.00010792049579322338,
+        "p95_s": 0.0001329689286649227,
+        "max_s": 0.0001510237343609333
+      },
+      "policy_phases": [],
+      "episode_timing": {
+        "run_s": 23.16851966502145,
+        "stop_s": 23.168163956142962,
+        "success_s": null,
+        "observed_s": 23.16851966502145,
+        "terminal_sim_s": 20.0,
+        "success_sim_s": null
+      },
+      "episode_execution": {
+        "time_scale": 1.0,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 0.25,
+        "num_envs": 1
+      },
+      "em_status": "failure",
+      "em_native_verdict": false,
+      "run_config": {
+        "mode": "offline",
+        "difficulty": "offline",
+        "time_scale": 1.0,
+        "max_env_steps": 4000,
+        "control_hz": 20,
+        "seed": 42,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_zero_policy"
+      }
+    },
+    {
+      "tag": "f1d_ctr01_offline_zero_s43",
+      "policy_label": "zero",
+      "task_id": "C-TR-01",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_zero_policy",
+      "protocol": "offline",
+      "timing_mode": "offline",
+      "time_scale": null,
+      "seed": 43,
+      "valid": true,
+      "outcome": "failure",
+      "terminal_outcome": "failure",
+      "task_status": "failure",
+      "task_reason": "task_step_budget_exhausted",
+      "score": 0,
+      "subtasks": {
+        "subtask_target_intercepted": false,
+        "subtask_inside_supported": false,
+        "subtask_released_stable": false,
+        "subtask_other_parcels_retained": false,
+        "subtask_finish": false
+      },
+      "subtask_scores": {
+        "score_target_intercepted": 0,
+        "score_inside_supported": 0,
+        "score_released_stable": 0,
+        "score_other_parcels_retained": 0,
+        "score_finish": 0,
+        "score_completion_adjustment": 0
+      },
+      "extra_metrics": {
+        "inside": 0.0,
+        "basket_supported": 0.0,
+        "all_other_parcels_returned": 1.0,
+        "target_on_belt": 1.0
+      },
+      "at_score": 0.0,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 20.0,
+      "at_area_wall_s": 0.0,
+      "at_events": 2,
+      "at_final_progress": 0.0,
+      "sim_time_s": 20.0,
+      "wall_time_s": 21.739431580994278,
+      "rtf": 0.9199872556688659,
+      "target_rtf": null,
+      "pace_ratio": null,
+      "physics_steps": 4000,
+      "max_env_steps": 4000,
+      "startup_and_execution_s": 240.11154209496453,
+      "max_lag_s": 0.0,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 400,
+        "mean_s": 0.03870239646290429,
+        "p95_s": 0.048313132021576166,
+        "max_s": 0.06286211917176843
+      },
+      "image_age_over_500ms_count": 0,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 100,
+        "mean_s": 0.0019602520624175668,
+        "p95_s": 0.002461961004883051,
+        "max_s": 0.006461131852120161
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 100,
+        "mean_s": 0.0001064299326390028,
+        "p50_s": 0.00010539451614022255,
+        "p95_s": 0.00013874273281544447,
+        "max_s": 0.00016393279656767845
+      },
+      "policy_phases": [],
+      "episode_timing": {
+        "run_s": 21.72397087700665,
+        "stop_s": 21.723716096952558,
+        "success_s": null,
+        "observed_s": 21.72397087700665,
+        "terminal_sim_s": 20.0,
+        "success_sim_s": null
+      },
+      "episode_execution": {
+        "time_scale": 1.0,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 0.25,
+        "num_envs": 1
+      },
+      "em_status": "failure",
+      "em_native_verdict": false,
+      "run_config": {
+        "mode": "offline",
+        "difficulty": "offline",
+        "time_scale": 1.0,
+        "max_env_steps": 4000,
+        "control_hz": 20,
+        "seed": 43,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_zero_policy"
+      }
+    },
+    {
+      "tag": "f1d_ctr01_realtime_servo_s42",
+      "policy_label": "servo",
+      "task_id": "C-TR-01",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_ctr01_policy",
+      "protocol": "realtime",
+      "timing_mode": "realtime",
+      "time_scale": 1.0,
+      "seed": 42,
+      "valid": true,
+      "outcome": "success",
+      "terminal_outcome": "success",
+      "task_status": "success",
+      "task_reason": "delivered",
+      "score": 100,
+      "subtasks": {
+        "subtask_target_intercepted": true,
+        "subtask_inside_supported": true,
+        "subtask_released_stable": true,
+        "subtask_other_parcels_retained": true,
+        "subtask_finish": true
+      },
+      "subtask_scores": {
+        "score_target_intercepted": 35,
+        "score_inside_supported": 25,
+        "score_released_stable": 15,
+        "score_other_parcels_retained": 15,
+        "score_finish": 10,
+        "score_completion_adjustment": 0
+      },
+      "extra_metrics": {
+        "inside": 1.0,
+        "basket_supported": 1.0,
+        "all_other_parcels_returned": 1.0,
+        "target_on_belt": 0.0,
+        "dwell_s": 0.3000000000000007
+      },
+      "at_score": 0.4854039531126618,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 25.0,
+      "at_area_wall_s": 12.135098827816545,
+      "at_events": 4,
+      "at_final_progress": 1.0,
+      "sim_time_s": 15.3,
+      "wall_time_s": 15.314856104552746,
+      "rtf": 0.9990299546759484,
+      "target_rtf": 1.0,
+      "pace_ratio": 0.9990299546759484,
+      "physics_steps": 3060,
+      "max_env_steps": 5000,
+      "startup_and_execution_s": 77.72082519810647,
+      "max_lag_s": 0.20341862179338932,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 306,
+        "mean_s": 0.05097285384659236,
+        "p95_s": 0.06019119406118989,
+        "max_s": 0.07250995514914393
+      },
+      "image_age_over_500ms_count": 0,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 51,
+        "mean_s": 0.0426034105521645,
+        "p95_s": 0.06186126917600632,
+        "max_s": 0.13069056067615747
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 51,
+        "mean_s": 0.04093702701742158,
+        "p50_s": 0.05008702911436558,
+        "p95_s": 0.061030028155073524,
+        "max_s": 0.1292807087302208
+      },
+      "policy_phases": [
+        {
+          "phase": "track",
+          "sim_s": 5.25,
+          "call": 17
+        },
+        {
+          "phase": "descend",
+          "sim_s": 7.6,
+          "call": 25
+        },
+        {
+          "phase": "grasp",
+          "sim_s": 8.8,
+          "call": 29
+        },
+        {
+          "phase": "lift",
+          "sim_s": 10.0,
+          "call": 33
+        },
+        {
+          "phase": "carry",
+          "sim_s": 10.95,
+          "call": 36
+        },
+        {
+          "phase": "place",
+          "sim_s": 12.95,
+          "call": 43
+        },
+        {
+          "phase": "release",
+          "sim_s": 14.4,
+          "call": 48
+        }
+      ],
+      "episode_timing": {
+        "run_s": 15.311257489956915,
+        "stop_s": 15.310847256798297,
+        "success_s": 15.310461817774922,
+        "observed_s": 15.311257489956915,
+        "terminal_sim_s": 15.3,
+        "success_sim_s": 15.3
+      },
+      "episode_execution": {
+        "time_scale": 1.0,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 0.25,
+        "realtime_overrun_grace_s": 0.25,
+        "background_texture": "/data/tangzh/ruabench_assets/asset/materials/hdr/abandoned_parking_4k.hdr",
+        "num_envs": 1
+      },
+      "em_status": "success",
+      "em_native_verdict": true,
+      "run_config": {
+        "mode": "realtime",
+        "difficulty": "realtime",
+        "time_scale": 1.0,
+        "max_env_steps": 5000,
+        "control_hz": 20,
+        "seed": 42,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_ctr01_policy"
+      }
+    },
+    {
+      "tag": "f1d_ctr01_realtime_servo_s43",
+      "policy_label": "servo",
+      "task_id": "C-TR-01",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_ctr01_policy",
+      "protocol": "realtime",
+      "timing_mode": "realtime",
+      "time_scale": 1.0,
+      "seed": 43,
+      "valid": true,
+      "outcome": "failure",
+      "terminal_outcome": "failure",
+      "task_status": "failure",
+      "task_reason": "task_step_budget_exhausted",
+      "score": 0,
+      "subtasks": {
+        "subtask_target_intercepted": false,
+        "subtask_inside_supported": false,
+        "subtask_released_stable": false,
+        "subtask_other_parcels_retained": false,
+        "subtask_finish": false
+      },
+      "subtask_scores": {
+        "score_target_intercepted": 0,
+        "score_inside_supported": 0,
+        "score_released_stable": 0,
+        "score_other_parcels_retained": 0,
+        "score_finish": 0,
+        "score_completion_adjustment": 0
+      },
+      "extra_metrics": {
+        "inside": 0.0,
+        "basket_supported": 0.0,
+        "all_other_parcels_returned": 0.0,
+        "target_on_belt": 1.0
+      },
+      "at_score": 0.0,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 25.0,
+      "at_area_wall_s": 0.0,
+      "at_events": 2,
+      "at_final_progress": 0.0,
+      "sim_time_s": 25.0,
+      "wall_time_s": 24.99434388196096,
+      "rtf": 1.000226295919819,
+      "target_rtf": 1.0,
+      "pace_ratio": 1.000226295919819,
+      "physics_steps": 5000,
+      "max_env_steps": 5000,
+      "startup_and_execution_s": 94.77792471088469,
+      "max_lag_s": 0.007032482884824276,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 500,
+        "mean_s": 0.05641290367301553,
+        "p95_s": 0.06416765227913857,
+        "max_s": 0.31570665491744876
+      },
+      "image_age_over_500ms_count": 0,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 94,
+        "mean_s": 0.017314419769582912,
+        "p95_s": 0.06024135882034898,
+        "max_s": 0.07129619410261512
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 94,
+        "mean_s": 0.015527051070982472,
+        "p50_s": 0.00036837393417954445,
+        "p95_s": 0.06056208799127487,
+        "max_s": 0.06980486400425434
+      },
+      "policy_phases": [
+        {
+          "phase": "track",
+          "sim_s": 0.1,
+          "call": 0
+        },
+        {
+          "phase": "descend",
+          "sim_s": 0.7,
+          "call": 2
+        },
+        {
+          "phase": "grasp",
+          "sim_s": 2.05,
+          "call": 6
+        },
+        {
+          "phase": "lift",
+          "sim_s": 3.25,
+          "call": 10
+        },
+        {
+          "phase": "track",
+          "sim_s": 4.05,
+          "call": 13
+        },
+        {
+          "phase": "descend",
+          "sim_s": 4.6,
+          "call": 15
+        },
+        {
+          "phase": "grasp",
+          "sim_s": 5.85,
+          "call": 19
+        },
+        {
+          "phase": "lift",
+          "sim_s": 7.1,
+          "call": 23
+        },
+        {
+          "phase": "carry",
+          "sim_s": 7.9,
+          "call": 26
+        },
+        {
+          "phase": "place",
+          "sim_s": 9.25,
+          "call": 31
+        },
+        {
+          "phase": "release",
+          "sim_s": 10.5,
+          "call": 36
+        },
+        {
+          "phase": "retreat",
+          "sim_s": 11.5,
+          "call": 40
+        },
+        {
+          "phase": "done",
+          "sim_s": 12.25,
+          "call": 43
+        }
+      ],
+      "episode_timing": {
+        "run_s": 24.989848239813,
+        "stop_s": 24.989352555014193,
+        "success_s": null,
+        "observed_s": 24.989848239813,
+        "terminal_sim_s": 25.0,
+        "success_sim_s": null
+      },
+      "episode_execution": {
+        "time_scale": 1.0,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 0.25,
+        "realtime_overrun_grace_s": 0.25,
+        "background_texture": "/data/tangzh/ruabench_assets/asset/materials/hdr/abandoned_parking_4k.hdr",
+        "num_envs": 1
+      },
+      "em_status": "failure",
+      "em_native_verdict": false,
+      "run_config": {
+        "mode": "realtime",
+        "difficulty": "realtime",
+        "time_scale": 1.0,
+        "max_env_steps": 5000,
+        "control_hz": 20,
+        "seed": 43,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_ctr01_policy"
+      }
+    },
+    {
+      "tag": "f1d_ctr01_realtime_slow_s42",
+      "policy_label": "servo_slow",
+      "task_id": "C-TR-01",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_ctr01_slow_policy",
+      "protocol": "realtime",
+      "timing_mode": "realtime",
+      "time_scale": 1.0,
+      "seed": 42,
+      "valid": true,
+      "outcome": "failure",
+      "terminal_outcome": "failure",
+      "task_status": "failure",
+      "task_reason": "task_step_budget_exhausted",
+      "score": 0,
+      "subtasks": {
+        "subtask_target_intercepted": false,
+        "subtask_inside_supported": false,
+        "subtask_released_stable": false,
+        "subtask_other_parcels_retained": false,
+        "subtask_finish": false
+      },
+      "subtask_scores": {
+        "score_target_intercepted": 0,
+        "score_inside_supported": 0,
+        "score_released_stable": 0,
+        "score_other_parcels_retained": 0,
+        "score_finish": 0,
+        "score_completion_adjustment": 0
+      },
+      "extra_metrics": {
+        "inside": 0.0,
+        "basket_supported": 0.0,
+        "all_other_parcels_returned": 1.0,
+        "target_on_belt": 1.0
+      },
+      "at_score": 0.0,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 20.0,
+      "at_area_wall_s": 0.0,
+      "at_events": 2,
+      "at_final_progress": 0.0,
+      "sim_time_s": 20.0,
+      "wall_time_s": 19.99247929919511,
+      "rtf": 1.0003761764957881,
+      "target_rtf": 1.0,
+      "pace_ratio": 1.0003761764957881,
+      "physics_steps": 4000,
+      "max_env_steps": 4000,
+      "startup_and_execution_s": 81.27182761626318,
+      "max_lag_s": 0.009936359710991383,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 400,
+        "mean_s": 0.050917759995209054,
+        "p95_s": 0.05890968581661582,
+        "max_s": 0.06846472900360823
+      },
+      "image_age_over_500ms_count": 0,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 34,
+        "mean_s": 0.3524103577467887,
+        "p95_s": 0.35280613880604506,
+        "max_s": 0.35738621838390827
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 34,
+        "mean_s": 0.05566829170429093,
+        "p50_s": 0.05524960299953818,
+        "p95_s": 0.06397258942015469,
+        "max_s": 0.08174202032387257
+      },
+      "policy_phases": [
+        {
+          "phase": "track",
+          "sim_s": 5.45,
+          "call": 9
+        },
+        {
+          "phase": "descend",
+          "sim_s": 7.9,
+          "call": 13
+        },
+        {
+          "phase": "grasp",
+          "sim_s": 9.7,
+          "call": 16
+        },
+        {
+          "phase": "lift",
+          "sim_s": 12.1,
+          "call": 20
+        },
+        {
+          "phase": "done",
+          "sim_s": 13.95,
+          "call": 23
+        }
+      ],
+      "episode_timing": {
+        "run_s": 20.25564346089959,
+        "stop_s": 19.986384179908782,
+        "success_s": null,
+        "observed_s": 20.25564346089959,
+        "terminal_sim_s": 20.0,
+        "success_sim_s": null
+      },
+      "episode_execution": {
+        "time_scale": 1.0,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 0.25,
+        "realtime_overrun_grace_s": 0.25,
+        "background_texture": "/data/tangzh/ruabench_assets/asset/materials/hdr/abandoned_parking_4k.hdr",
+        "num_envs": 1
+      },
+      "em_status": "failure",
+      "em_native_verdict": false,
+      "run_config": {
+        "mode": "realtime",
+        "difficulty": "realtime",
+        "time_scale": 1.0,
+        "max_env_steps": 4000,
+        "control_hz": 20,
+        "seed": 42,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_ctr01_slow_policy"
+      }
+    },
+    {
+      "tag": "f1d_ctr01_realtime_zero_s42",
+      "policy_label": "zero",
+      "task_id": "C-TR-01",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_zero_policy",
+      "protocol": "realtime",
+      "timing_mode": "realtime",
+      "time_scale": 1.0,
+      "seed": 42,
+      "valid": true,
+      "outcome": "failure",
+      "terminal_outcome": "failure",
+      "task_status": "failure",
+      "task_reason": "task_step_budget_exhausted",
+      "score": 0,
+      "subtasks": {
+        "subtask_target_intercepted": false,
+        "subtask_inside_supported": false,
+        "subtask_released_stable": false,
+        "subtask_other_parcels_retained": false,
+        "subtask_finish": false
+      },
+      "subtask_scores": {
+        "score_target_intercepted": 0,
+        "score_inside_supported": 0,
+        "score_released_stable": 0,
+        "score_other_parcels_retained": 0,
+        "score_finish": 0,
+        "score_completion_adjustment": 0
+      },
+      "extra_metrics": {
+        "inside": 0.0,
+        "basket_supported": 0.0,
+        "all_other_parcels_returned": 1.0,
+        "target_on_belt": 1.0
+      },
+      "at_score": 0.0,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 20.0,
+      "at_area_wall_s": 0.0,
+      "at_events": 2,
+      "at_final_progress": 0.0,
+      "sim_time_s": 20.0,
+      "wall_time_s": 19.9817349081859,
+      "rtf": 1.000914089387034,
+      "target_rtf": 1.0,
+      "pace_ratio": 1.000914089387034,
+      "physics_steps": 4000,
+      "max_env_steps": 4000,
+      "startup_and_execution_s": 82.79339959472418,
+      "max_lag_s": 0.0014856969937682152,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 400,
+        "mean_s": 0.05084452175302431,
+        "p95_s": 0.058693226892501116,
+        "max_s": 0.06396170472726226
+      },
+      "image_age_over_500ms_count": 0,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 79,
+        "mean_s": 0.0019540544599294662,
+        "p95_s": 0.0024558231234550476,
+        "max_s": 0.007555313874036074
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 79,
+        "mean_s": 0.00010466813758204256,
+        "p50_s": 0.00010494375601410866,
+        "p95_s": 0.00013503977097570889,
+        "max_s": 0.00019133882597088814
+      },
+      "policy_phases": [],
+      "episode_timing": {
+        "run_s": 19.97907265415415,
+        "stop_s": 19.978706855792552,
+        "success_s": null,
+        "observed_s": 19.97907265415415,
+        "terminal_sim_s": 20.0,
+        "success_sim_s": null
+      },
+      "episode_execution": {
+        "time_scale": 1.0,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 0.25,
+        "realtime_overrun_grace_s": 0.25,
+        "background_texture": "/data/tangzh/ruabench_assets/asset/materials/hdr/abandoned_parking_4k.hdr",
+        "num_envs": 1
+      },
+      "em_status": "failure",
+      "em_native_verdict": false,
+      "run_config": {
+        "mode": "realtime",
+        "difficulty": "realtime",
+        "time_scale": 1.0,
+        "max_env_steps": 4000,
+        "control_hz": 20,
+        "seed": 42,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_zero_policy"
+      }
+    },
+    {
+      "tag": "f1d_ctr01_realtime_zero_s43",
+      "policy_label": "zero",
+      "task_id": "C-TR-01",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_zero_policy",
+      "protocol": "realtime",
+      "timing_mode": "realtime",
+      "time_scale": 1.0,
+      "seed": 43,
+      "valid": true,
+      "outcome": "failure",
+      "terminal_outcome": "failure",
+      "task_status": "failure",
+      "task_reason": "task_step_budget_exhausted",
+      "score": 0,
+      "subtasks": {
+        "subtask_target_intercepted": false,
+        "subtask_inside_supported": false,
+        "subtask_released_stable": false,
+        "subtask_other_parcels_retained": false,
+        "subtask_finish": false
+      },
+      "subtask_scores": {
+        "score_target_intercepted": 0,
+        "score_inside_supported": 0,
+        "score_released_stable": 0,
+        "score_other_parcels_retained": 0,
+        "score_finish": 0,
+        "score_completion_adjustment": 0
+      },
+      "extra_metrics": {
+        "inside": 0.0,
+        "basket_supported": 0.0,
+        "all_other_parcels_returned": 1.0,
+        "target_on_belt": 1.0
+      },
+      "at_score": 0.0,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 20.0,
+      "at_area_wall_s": 0.0,
+      "at_events": 2,
+      "at_final_progress": 0.0,
+      "sim_time_s": 20.0,
+      "wall_time_s": 19.991448543965816,
+      "rtf": 1.0004277556984116,
+      "target_rtf": 1.0,
+      "pace_ratio": 1.0004277556984116,
+      "physics_steps": 4000,
+      "max_env_steps": 4000,
+      "startup_and_execution_s": 86.41366573609412,
+      "max_lag_s": 0.0,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 400,
+        "mean_s": 0.05030112143722363,
+        "p95_s": 0.0590836307965219,
+        "max_s": 0.0669255550019443
+      },
+      "image_age_over_500ms_count": 0,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 80,
+        "mean_s": 0.0018287643906660378,
+        "p95_s": 0.0024847122840583324,
+        "max_s": 0.007860752753913403
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 80,
+        "mean_s": 8.872992475517094e-05,
+        "p50_s": 7.817987352609634e-05,
+        "p95_s": 0.00013318941928446292,
+        "max_s": 0.0001977691426873207
+      },
+      "policy_phases": [],
+      "episode_timing": {
+        "run_s": 19.987016723956913,
+        "stop_s": 19.986488270107657,
+        "success_s": null,
+        "observed_s": 19.987016723956913,
+        "terminal_sim_s": 20.0,
+        "success_sim_s": null
+      },
+      "episode_execution": {
+        "time_scale": 1.0,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 0.25,
+        "realtime_overrun_grace_s": 0.25,
+        "background_texture": "/data/tangzh/ruabench_assets/asset/materials/hdr/abandoned_parking_4k.hdr",
+        "num_envs": 1
+      },
+      "em_status": "failure",
+      "em_native_verdict": false,
+      "run_config": {
+        "mode": "realtime",
+        "difficulty": "realtime",
+        "time_scale": 1.0,
+        "max_env_steps": 4000,
+        "control_hz": 20,
+        "seed": 43,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_zero_policy"
+      }
+    },
+    {
+      "tag": "f1d_wu12_low_btn_s43",
+      "policy_label": "button_servo",
+      "task_id": "W-U12",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_wu12_policy",
+      "protocol": "low",
+      "timing_mode": "realtime",
+      "time_scale": 0.125,
+      "seed": 43,
+      "valid": true,
+      "outcome": "success",
+      "terminal_outcome": "success",
+      "task_status": "success",
+      "task_reason": "routed",
+      "score": 100,
+      "subtasks": {
+        "subtask_button_triggered": 1.0,
+        "subtask_correct_route_seen": 1.0
+      },
+      "subtask_scores": {
+        "score_button_triggered": 20,
+        "score_correct_route_seen": 30,
+        "score_completion": 50
+      },
+      "extra_metrics": {
+        "button_triggered": true,
+        "release_time_reached": true,
+        "ball_manipulated": false,
+        "dwell_s": 0.49999999999999645
+      },
+      "at_score": 0.5538689696886285,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 320.0,
+      "at_area_wall_s": 177.23807030036113,
+      "at_events": 4,
+      "at_final_progress": 1.0,
+      "sim_time_s": 32.3,
+      "wall_time_s": 258.03776192478836,
+      "rtf": 0.12517547725985412,
+      "target_rtf": 0.125,
+      "pace_ratio": 1.001403818078833,
+      "physics_steps": 6460,
+      "max_env_steps": 8000,
+      "startup_and_execution_s": 335.07615159032866,
+      "max_lag_s": 0.0,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 646,
+        "mean_s": 0.02876388176269368,
+        "p95_s": 0.035779139026999474,
+        "max_s": 0.17742993496358395
+      },
+      "image_age_over_500ms_count": 0,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 130,
+        "mean_s": 0.003982427920429753,
+        "p95_s": 0.01471006404608488,
+        "max_s": 0.03286959929391742
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 130,
+        "mean_s": 0.002290157715861614,
+        "p50_s": 0.00018624751828610897,
+        "p95_s": 0.01299780139233917,
+        "max_s": 0.026959123089909554
+      },
+      "policy_phases": [
+        {
+          "phase": "press0",
+          "sim_s": 0.5,
+          "call": 2
+        },
+        {
+          "phase": "up0",
+          "sim_s": 1.75,
+          "call": 7
+        },
+        {
+          "phase": "to_b1",
+          "sim_s": 2.25,
+          "call": 9
+        },
+        {
+          "phase": "press1",
+          "sim_s": 3.25,
+          "call": 13
+        },
+        {
+          "phase": "up1",
+          "sim_s": 4.5,
+          "call": 18
+        },
+        {
+          "phase": "park",
+          "sim_s": 5.0,
+          "call": 20
+        },
+        {
+          "phase": "wait",
+          "sim_s": 5.75,
+          "call": 23
+        }
+      ],
+      "episode_timing": {
+        "run_s": 258.03360580978915,
+        "stop_s": 258.0331757441163,
+        "success_s": 258.0330202616751,
+        "observed_s": 258.03360580978915,
+        "terminal_sim_s": 32.3,
+        "success_sim_s": 32.3
+      },
+      "episode_execution": {
+        "time_scale": 0.125,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 2.0,
+        "realtime_overrun_grace_s": 0.25,
+        "background_texture": "/data/tangzh/ruabench_assets/asset/materials/hdr/abandoned_parking_4k.hdr",
+        "num_envs": 1
+      },
+      "em_status": "success",
+      "em_native_verdict": true,
+      "run_config": {
+        "mode": "realtime",
+        "difficulty": "low",
+        "time_scale": 0.125,
+        "max_env_steps": 8000,
+        "control_hz": 20,
+        "seed": 43,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_wu12_policy"
+      }
+    },
+    {
+      "tag": "f1d_wu12_medium_btn_s43",
+      "policy_label": "button_servo",
+      "task_id": "W-U12",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_wu12_policy",
+      "protocol": "medium",
+      "timing_mode": "realtime",
+      "time_scale": 0.25,
+      "seed": 43,
+      "valid": true,
+      "outcome": "success",
+      "terminal_outcome": "success",
+      "task_status": "success",
+      "task_reason": "routed",
+      "score": 100,
+      "subtasks": {
+        "subtask_button_triggered": 1.0,
+        "subtask_correct_route_seen": 1.0
+      },
+      "subtask_scores": {
+        "score_button_triggered": 20,
+        "score_correct_route_seen": 30,
+        "score_completion": 50
+      },
+      "extra_metrics": {
+        "button_triggered": true,
+        "release_time_reached": true,
+        "ball_manipulated": false,
+        "dwell_s": 0.49999999999999645
+      },
+      "at_score": 0.5530599127034657,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 160.0,
+      "at_area_wall_s": 88.48958603255451,
+      "at_events": 4,
+      "at_final_progress": 1.0,
+      "sim_time_s": 32.3,
+      "wall_time_s": 129.0595216182992,
+      "rtf": 0.2502721193677524,
+      "target_rtf": 0.25,
+      "pace_ratio": 1.0010884774710096,
+      "physics_steps": 6460,
+      "max_env_steps": 8000,
+      "startup_and_execution_s": 208.80600808281451,
+      "max_lag_s": 0.04950876487419009,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 646,
+        "mean_s": 0.030202114641747147,
+        "p95_s": 0.0373086859472096,
+        "max_s": 0.43292567366734147
+      },
+      "image_age_over_500ms_count": 0,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 129,
+        "mean_s": 0.00406091759891011,
+        "p95_s": 0.014379418920725584,
+        "max_s": 0.02708824584260583
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 129,
+        "mean_s": 0.0023970755120349485,
+        "p50_s": 0.00018647033721208572,
+        "p95_s": 0.01297225663438439,
+        "max_s": 0.02031571976840496
+      },
+      "policy_phases": [
+        {
+          "phase": "press0",
+          "sim_s": 0.55,
+          "call": 2
+        },
+        {
+          "phase": "up0",
+          "sim_s": 1.8,
+          "call": 7
+        },
+        {
+          "phase": "to_b1",
+          "sim_s": 2.3,
+          "call": 9
+        },
+        {
+          "phase": "press1",
+          "sim_s": 3.3,
+          "call": 13
+        },
+        {
+          "phase": "up1",
+          "sim_s": 4.55,
+          "call": 18
+        },
+        {
+          "phase": "park",
+          "sim_s": 5.05,
+          "call": 20
+        },
+        {
+          "phase": "wait",
+          "sim_s": 5.8,
+          "call": 23
+        }
+      ],
+      "episode_timing": {
+        "run_s": 129.05508698429912,
+        "stop_s": 129.0545329330489,
+        "success_s": 129.05407313490286,
+        "observed_s": 129.05508698429912,
+        "terminal_sim_s": 32.3,
+        "success_sim_s": 32.3
+      },
+      "episode_execution": {
+        "time_scale": 0.25,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 1.0,
+        "realtime_overrun_grace_s": 0.25,
+        "background_texture": "/data/tangzh/ruabench_assets/asset/materials/hdr/abandoned_parking_4k.hdr",
+        "num_envs": 1
+      },
+      "em_status": "success",
+      "em_native_verdict": true,
+      "run_config": {
+        "mode": "realtime",
+        "difficulty": "medium",
+        "time_scale": 0.25,
+        "max_env_steps": 8000,
+        "control_hz": 20,
+        "seed": 43,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_wu12_policy"
+      }
+    },
+    {
+      "tag": "f1d_wu12_offline_btn_s42",
+      "policy_label": "button_servo",
+      "task_id": "W-U12",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_wu12_policy",
+      "protocol": "offline",
+      "timing_mode": "offline",
+      "time_scale": null,
+      "seed": 42,
+      "valid": true,
+      "outcome": "failure",
+      "terminal_outcome": "failure",
+      "task_status": "failure",
+      "task_reason": "wrong_branch",
+      "score": 50,
+      "subtasks": {
+        "subtask_button_triggered": 1.0,
+        "subtask_correct_route_seen": 1.0
+      },
+      "subtask_scores": {
+        "score_button_triggered": 20,
+        "score_correct_route_seen": 30,
+        "score_completion": 0
+      },
+      "extra_metrics": {
+        "button_triggered": true,
+        "release_time_reached": true,
+        "ball_manipulated": false
+      },
+      "at_score": 0.4704087376361713,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 40.0,
+      "at_area_wall_s": 18.81634950544685,
+      "at_events": 3,
+      "at_final_progress": 0.5,
+      "sim_time_s": 32.25,
+      "wall_time_s": 35.01049610879272,
+      "rtf": 0.9211523281414046,
+      "target_rtf": null,
+      "pace_ratio": null,
+      "physics_steps": 6450,
+      "max_env_steps": 8000,
+      "startup_and_execution_s": 201.91988646704704,
+      "max_lag_s": 0.0,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 645,
+        "mean_s": 0.03714602386809943,
+        "p95_s": 0.046839069575071335,
+        "max_s": 0.11220214562490582
+      },
+      "image_age_over_500ms_count": 0,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 162,
+        "mean_s": 0.005426420824441277,
+        "p95_s": 0.015975763089954853,
+        "max_s": 0.0847886553965509
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 162,
+        "mean_s": 0.003756427645890249,
+        "p50_s": 0.00018349941819906235,
+        "p95_s": 0.0144737941911444,
+        "max_s": 0.07921074191108346
+      },
+      "policy_phases": [
+        {
+          "phase": "press0",
+          "sim_s": 0.4,
+          "call": 2
+        },
+        {
+          "phase": "up0",
+          "sim_s": 1.4,
+          "call": 7
+        },
+        {
+          "phase": "to_b1",
+          "sim_s": 1.8,
+          "call": 9
+        },
+        {
+          "phase": "press1",
+          "sim_s": 2.6,
+          "call": 13
+        },
+        {
+          "phase": "up1",
+          "sim_s": 3.6,
+          "call": 18
+        },
+        {
+          "phase": "park",
+          "sim_s": 4.0,
+          "call": 20
+        },
+        {
+          "phase": "wait",
+          "sim_s": 4.6,
+          "call": 23
+        }
+      ],
+      "episode_timing": {
+        "run_s": 35.005946836899966,
+        "stop_s": 35.00556900491938,
+        "success_s": null,
+        "observed_s": 35.005946836899966,
+        "terminal_sim_s": 32.25,
+        "success_sim_s": null
+      },
+      "episode_execution": {
+        "time_scale": 1.0,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 0.25,
+        "num_envs": 1
+      },
+      "em_status": "failure",
+      "em_native_verdict": false,
+      "run_config": {
+        "mode": "offline",
+        "difficulty": "offline",
+        "time_scale": 1.0,
+        "max_env_steps": 8000,
+        "control_hz": 20,
+        "seed": 42,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_wu12_policy"
+      }
+    },
+    {
+      "tag": "f1d_wu12_offline_btn_s43",
+      "policy_label": "button_servo",
+      "task_id": "W-U12",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_wu12_policy",
+      "protocol": "offline",
+      "timing_mode": "offline",
+      "time_scale": null,
+      "seed": 43,
+      "valid": true,
+      "outcome": "success",
+      "terminal_outcome": "success",
+      "task_status": "success",
+      "task_reason": "routed",
+      "score": 100,
+      "subtasks": {
+        "subtask_button_triggered": 1.0,
+        "subtask_correct_route_seen": 1.0
+      },
+      "subtask_scores": {
+        "score_button_triggered": 20,
+        "score_correct_route_seen": 30,
+        "score_completion": 50
+      },
+      "extra_metrics": {
+        "button_triggered": true,
+        "release_time_reached": true,
+        "ball_manipulated": false,
+        "dwell_s": 0.49999999999999645
+      },
+      "at_score": 0.5036908861645497,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 40.0,
+      "at_area_wall_s": 20.14763544658199,
+      "at_events": 4,
+      "at_final_progress": 1.0,
+      "sim_time_s": 32.3,
+      "wall_time_s": 35.764461307786405,
+      "rtf": 0.9031311760025825,
+      "target_rtf": null,
+      "pace_ratio": null,
+      "physics_steps": 6460,
+      "max_env_steps": 8000,
+      "startup_and_execution_s": 128.39532271120697,
+      "max_lag_s": 0.0,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 646,
+        "mean_s": 0.0389705219042225,
+        "p95_s": 0.04907643608748913,
+        "max_s": 0.5298743951134384
+      },
+      "image_age_over_500ms_count": 1,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 162,
+        "mean_s": 0.0038240061480735925,
+        "p95_s": 0.014306343626230955,
+        "max_s": 0.03320870501920581
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 162,
+        "mean_s": 0.0020286414576809347,
+        "p50_s": 0.00018502934835851192,
+        "p95_s": 0.012462367652915418,
+        "max_s": 0.026536521967500448
+      },
+      "policy_phases": [
+        {
+          "phase": "press0",
+          "sim_s": 0.4,
+          "call": 2
+        },
+        {
+          "phase": "up0",
+          "sim_s": 1.4,
+          "call": 7
+        },
+        {
+          "phase": "to_b1",
+          "sim_s": 1.8,
+          "call": 9
+        },
+        {
+          "phase": "press1",
+          "sim_s": 2.6,
+          "call": 13
+        },
+        {
+          "phase": "up1",
+          "sim_s": 3.6,
+          "call": 18
+        },
+        {
+          "phase": "park",
+          "sim_s": 4.0,
+          "call": 20
+        },
+        {
+          "phase": "wait",
+          "sim_s": 4.6,
+          "call": 23
+        }
+      ],
+      "episode_timing": {
+        "run_s": 35.75820692302659,
+        "stop_s": 35.757992579136044,
+        "success_s": 35.757695233915,
+        "observed_s": 35.75820692302659,
+        "terminal_sim_s": 32.3,
+        "success_sim_s": 32.3
+      },
+      "episode_execution": {
+        "time_scale": 1.0,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 0.25,
+        "num_envs": 1
+      },
+      "em_status": "success",
+      "em_native_verdict": true,
+      "run_config": {
+        "mode": "offline",
+        "difficulty": "offline",
+        "time_scale": 1.0,
+        "max_env_steps": 8000,
+        "control_hz": 20,
+        "seed": 43,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_wu12_policy"
+      }
+    },
+    {
+      "tag": "f1d_wu12_offline_zero_s42",
+      "policy_label": "zero",
+      "task_id": "W-U12",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_zero_policy",
+      "protocol": "offline",
+      "timing_mode": "offline",
+      "time_scale": null,
+      "seed": 42,
+      "valid": true,
+      "outcome": "failure",
+      "terminal_outcome": "failure",
+      "task_status": "failure",
+      "task_reason": "wrong_branch",
+      "score": 0,
+      "subtasks": {
+        "subtask_button_triggered": 0.0,
+        "subtask_correct_route_seen": 0.0
+      },
+      "subtask_scores": {
+        "score_button_triggered": 0,
+        "score_correct_route_seen": 0,
+        "score_completion": 0
+      },
+      "extra_metrics": {
+        "button_triggered": false,
+        "release_time_reached": true,
+        "ball_manipulated": false
+      },
+      "at_score": 0.0,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 40.0,
+      "at_area_wall_s": 0.0,
+      "at_events": 2,
+      "at_final_progress": 0.0,
+      "sim_time_s": 33.3,
+      "wall_time_s": 35.51735391188413,
+      "rtf": 0.9375698449443836,
+      "target_rtf": null,
+      "pace_ratio": null,
+      "physics_steps": 6660,
+      "max_env_steps": 8000,
+      "startup_and_execution_s": 168.19399500684813,
+      "max_lag_s": 0.0,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 666,
+        "mean_s": 0.03719078519174622,
+        "p95_s": 0.04800009587779641,
+        "max_s": 0.061818066984415054
+      },
+      "image_age_over_500ms_count": 0,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 167,
+        "mean_s": 0.0018148544846760656,
+        "p95_s": 0.0023084981366991997,
+        "max_s": 0.0047150119207799435
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 167,
+        "mean_s": 9.647511715392866e-05,
+        "p50_s": 9.805895388126373e-05,
+        "p95_s": 0.0001306293532252311,
+        "max_s": 0.00016876496374607086
+      },
+      "policy_phases": [],
+      "episode_timing": {
+        "run_s": 35.513616581913084,
+        "stop_s": 35.51343019399792,
+        "success_s": null,
+        "observed_s": 35.513616581913084,
+        "terminal_sim_s": 33.3,
+        "success_sim_s": null
+      },
+      "episode_execution": {
+        "time_scale": 1.0,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 0.25,
+        "num_envs": 1
+      },
+      "em_status": "failure",
+      "em_native_verdict": false,
+      "run_config": {
+        "mode": "offline",
+        "difficulty": "offline",
+        "time_scale": 1.0,
+        "max_env_steps": 8000,
+        "control_hz": 20,
+        "seed": 42,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_zero_policy"
+      }
+    },
+    {
+      "tag": "f1d_wu12_realtime_btn_s42",
+      "policy_label": "button_servo",
+      "task_id": "W-U12",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_wu12_policy",
+      "protocol": "realtime",
+      "timing_mode": "realtime",
+      "time_scale": 1.0,
+      "seed": 42,
+      "valid": true,
+      "outcome": "failure",
+      "terminal_outcome": "failure",
+      "task_status": "failure",
+      "task_reason": "wrong_branch",
+      "score": 50,
+      "subtasks": {
+        "subtask_button_triggered": 1.0,
+        "subtask_correct_route_seen": 1.0
+      },
+      "subtask_scores": {
+        "score_button_triggered": 20,
+        "score_correct_route_seen": 30,
+        "score_completion": 0
+      },
+      "extra_metrics": {
+        "button_triggered": true,
+        "release_time_reached": true,
+        "ball_manipulated": false
+      },
+      "at_score": 0.4727751610591076,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 40.0,
+      "at_area_wall_s": 18.911006442364304,
+      "at_events": 4,
+      "at_final_progress": 0.5,
+      "sim_time_s": 32.25,
+      "wall_time_s": 32.29240995179862,
+      "rtf": 0.9986866897867975,
+      "target_rtf": 1.0,
+      "pace_ratio": 0.9986866897867975,
+      "physics_steps": 6450,
+      "max_env_steps": 8000,
+      "startup_and_execution_s": 154.2514175181277,
+      "max_lag_s": 0.19001934817060828,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 645,
+        "mean_s": 0.05076196029233609,
+        "p95_s": 0.06031539477407932,
+        "max_s": 0.07546125538647175
+      },
+      "image_age_over_500ms_count": 0,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 127,
+        "mean_s": 0.004396858115453185,
+        "p95_s": 0.01512202201411128,
+        "max_s": 0.03375369403511286
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 127,
+        "mean_s": 0.002537389208863335,
+        "p50_s": 0.00019344501197338104,
+        "p95_s": 0.014021567162126292,
+        "max_s": 0.028039329685270786
+      },
+      "policy_phases": [
+        {
+          "phase": "press0",
+          "sim_s": 0.8,
+          "call": 2
+        },
+        {
+          "phase": "up0",
+          "sim_s": 2.1,
+          "call": 7
+        },
+        {
+          "phase": "to_b1",
+          "sim_s": 2.65,
+          "call": 9
+        },
+        {
+          "phase": "press1",
+          "sim_s": 3.65,
+          "call": 13
+        },
+        {
+          "phase": "up1",
+          "sim_s": 4.9,
+          "call": 18
+        },
+        {
+          "phase": "park",
+          "sim_s": 5.4,
+          "call": 20
+        },
+        {
+          "phase": "wait",
+          "sim_s": 6.15,
+          "call": 23
+        }
+      ],
+      "episode_timing": {
+        "run_s": 32.28737789671868,
+        "stop_s": 32.286810252815485,
+        "success_s": null,
+        "observed_s": 32.28737789671868,
+        "terminal_sim_s": 32.25,
+        "success_sim_s": null
+      },
+      "episode_execution": {
+        "time_scale": 1.0,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 0.25,
+        "realtime_overrun_grace_s": 0.25,
+        "background_texture": "/data/tangzh/ruabench_assets/asset/materials/hdr/abandoned_parking_4k.hdr",
+        "num_envs": 1
+      },
+      "em_status": "failure",
+      "em_native_verdict": false,
+      "run_config": {
+        "mode": "realtime",
+        "difficulty": "realtime",
+        "time_scale": 1.0,
+        "max_env_steps": 8000,
+        "control_hz": 20,
+        "seed": 42,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_wu12_policy"
+      }
+    },
+    {
+      "tag": "f1d_wu12_realtime_zero_s42",
+      "policy_label": "zero",
+      "task_id": "W-U12",
+      "policy_factory": null,
+      "evaluation_method": "f1d_policy:build_zero_policy",
+      "protocol": "realtime",
+      "timing_mode": "realtime",
+      "time_scale": 1.0,
+      "seed": 42,
+      "valid": true,
+      "outcome": "failure",
+      "terminal_outcome": "failure",
+      "task_status": "failure",
+      "task_reason": "wrong_branch",
+      "score": 0,
+      "subtasks": {
+        "subtask_button_triggered": 0.0,
+        "subtask_correct_route_seen": 0.0
+      },
+      "subtask_scores": {
+        "score_button_triggered": 0,
+        "score_correct_route_seen": 0,
+        "score_completion": 0
+      },
+      "extra_metrics": {
+        "button_triggered": false,
+        "release_time_reached": true,
+        "ball_manipulated": false
+      },
+      "at_score": 0.0,
+      "at_source": "env_0/episodes/<episode_id>/episode_metrics.json:anytime_progress.at_score (official ruabench.anytime-progress.v1, at_score = area_wall_s / t_max_wall_s, t_max_wall_s = budget.max_sim_time_s / execution.time_scale)",
+      "at_t_max_wall_s": 40.0,
+      "at_area_wall_s": 0.0,
+      "at_events": 2,
+      "at_final_progress": 0.0,
+      "sim_time_s": 33.3,
+      "wall_time_s": 33.31189720425755,
+      "rtf": 0.9996428541975679,
+      "target_rtf": 1.0,
+      "pace_ratio": 0.9996428541975679,
+      "physics_steps": 6660,
+      "max_env_steps": 8000,
+      "startup_and_execution_s": 143.95849848166108,
+      "max_lag_s": 0.17560482211411,
+      "max_lag_budget_s": 0.25,
+      "image_age_s": {
+        "count": 666,
+        "mean_s": 0.05070291469418989,
+        "p95_s": 0.060909120831638575,
+        "max_s": 0.07738020597025752
+      },
+      "image_age_over_500ms_count": 0,
+      "out_of_limit_count": 0,
+      "max_limit_violation": 0.0,
+      "inference_s": {
+        "count": 131,
+        "mean_s": 0.002097244392227353,
+        "p95_s": 0.0025726687163114548,
+        "max_s": 0.007623880635946989
+      },
+      "model_inference_s": null,
+      "rejected_replies": 0,
+      "policy_local_stats": {
+        "calls": 131,
+        "mean_s": 0.00011793194864769929,
+        "p50_s": 0.0001135808415710926,
+        "p95_s": 0.00014794711023569107,
+        "max_s": 0.00022888928651809692
+      },
+      "policy_phases": [],
+      "episode_timing": {
+        "run_s": 33.308806342072785,
+        "stop_s": 33.30848445603624,
+        "success_s": null,
+        "observed_s": 33.308806342072785,
+        "terminal_sim_s": 33.3,
+        "success_sim_s": null
+      },
+      "episode_execution": {
+        "time_scale": 1.0,
+        "physics_hz": 200,
+        "control_hz": 20,
+        "camera_hz": 20,
+        "max_lag_s": 0.25,
+        "max_image_age_s": 0.25,
+        "realtime_overrun_grace_s": 0.25,
+        "background_texture": "/data/tangzh/ruabench_assets/asset/materials/hdr/abandoned_parking_4k.hdr",
+        "num_envs": 1
+      },
+      "em_status": "failure",
+      "em_native_verdict": false,
+      "run_config": {
+        "mode": "realtime",
+        "difficulty": "realtime",
+        "time_scale": 1.0,
+        "max_env_steps": 8000,
+        "control_hz": 20,
+        "seed": 42,
+        "evaluation_method_kind": "vla",
+        "evaluation_method": "f1d_policy:build_zero_policy"
+      }
+    }
+  ]
+}

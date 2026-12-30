@@ -1,0 +1,3684 @@
+{
+  "selected_tag": "C3_balanced",
+  "selected_params": [
+    70.0,
+    25.0,
+    0.18,
+    140.0,
+    45.0,
+    0.25
+  ],
+  "selection_rule": "maximize SR - 0.5*CR_sev on calibration seeds 900001..900020 only",
+  "cal_summary": {
+    "C1_mid_strict": {
+      "n": 60,
+      "sr": 0.7667,
+      "severe_cont": 0.3333,
+      "force_max_med": 63.02,
+      "sim_time_mean": 21.12
+    },
+    "C2_strict_s": {
+      "n": 60,
+      "sr": 0.75,
+      "severe_cont": 0.2833,
+      "force_max_med": 46.9,
+      "sim_time_mean": 18.89
+    },
+    "C3_balanced": {
+      "n": 60,
+      "sr": 0.8333,
+      "severe_cont": 0.4,
+      "force_max_med": 62.52,
+      "sim_time_mean": 20.68
+    },
+    "C4_p3": {
+      "n": 60,
+      "sr": 0.8333,
+      "severe_cont": 0.4167,
+      "force_max_med": 62.52,
+      "sim_time_mean": 19.62
+    },
+    "C5_moderate_s": {
+      "n": 60,
+      "sr": 0.7333,
+      "severe_cont": 0.3,
+      "force_max_med": 58.53,
+      "sim_time_mean": 22.36
+    }
+  },
+  "cal_rows": [
+    {
+      "tag": "C1_mid_strict",
+      "level": "L2_occluder",
+      "seed": 900001,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 67.51,
+      "sim_time_s": 14.142
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L2_occluder",
+      "seed": 900002,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 23.66,
+      "sim_time_s": 8.8
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L2_occluder",
+      "seed": 900003,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 0.0,
+      "sim_time_s": 9.04
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L2_occluder",
+      "seed": 900004,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 184.8,
+      "sim_time_s": 64.548
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L2_occluder",
+      "seed": 900005,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 73.09,
+      "sim_time_s": 23.526
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L2_occluder",
+      "seed": 900006,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 16.26,
+      "sim_time_s": 8.86
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L2_occluder",
+      "seed": 900007,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 67.52,
+      "sim_time_s": 31.664
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L2_occluder",
+      "seed": 900008,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 67.88,
+      "sim_time_s": 6.956
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L2_occluder",
+      "seed": 900009,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 66.14,
+      "sim_time_s": 32.988
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L2_occluder",
+      "seed": 900010,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 0.0,
+      "sim_time_s": 8.89
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L2_occluder",
+      "seed": 900011,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 26.72,
+      "sim_time_s": 8.86
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L2_occluder",
+      "seed": 900012,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 71.71,
+      "sim_time_s": 40.224
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L2_occluder",
+      "seed": 900013,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 17.96,
+      "sim_time_s": 9.04
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L2_occluder",
+      "seed": 900014,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 74.18,
+      "sim_time_s": 41.616
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L2_occluder",
+      "seed": 900015,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 40.44,
+      "sim_time_s": 56.81
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L2_occluder",
+      "seed": 900016,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 67.68,
+      "sim_time_s": 10.212
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L2_occluder",
+      "seed": 900017,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 77.81,
+      "sim_time_s": 19.334
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L2_occluder",
+      "seed": 900018,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 43.46,
+      "sim_time_s": 8.77
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L2_occluder",
+      "seed": 900019,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 70.14,
+      "sim_time_s": 40.982
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L2_occluder",
+      "seed": 900020,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 21.9,
+      "sim_time_s": 8.77
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L3_clutter_friction",
+      "seed": 900001,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 84.08,
+      "sim_time_s": 20.412
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L3_clutter_friction",
+      "seed": 900002,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 23.38,
+      "sim_time_s": 8.83
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L3_clutter_friction",
+      "seed": 900003,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 4.63,
+      "sim_time_s": 8.98
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L3_clutter_friction",
+      "seed": 900004,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 35.89,
+      "sim_time_s": 14.17
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L3_clutter_friction",
+      "seed": 900005,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 66.66,
+      "sim_time_s": 31.526
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L3_clutter_friction",
+      "seed": 900006,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 16.14,
+      "sim_time_s": 8.8
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L3_clutter_friction",
+      "seed": 900007,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 59.28,
+      "sim_time_s": 32.202
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L3_clutter_friction",
+      "seed": 900008,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 76.55,
+      "sim_time_s": 11.528
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L3_clutter_friction",
+      "seed": 900009,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 77.18,
+      "sim_time_s": 33.684
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L3_clutter_friction",
+      "seed": 900010,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 5.36,
+      "sim_time_s": 8.86
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L3_clutter_friction",
+      "seed": 900011,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 18.61,
+      "sim_time_s": 8.92
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L3_clutter_friction",
+      "seed": 900012,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 54.62,
+      "sim_time_s": 37.53
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L3_clutter_friction",
+      "seed": 900013,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 16.72,
+      "sim_time_s": 9.1
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L3_clutter_friction",
+      "seed": 900014,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 73.58,
+      "sim_time_s": 57.784
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L3_clutter_friction",
+      "seed": 900015,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 44.71,
+      "sim_time_s": 13.54
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L3_clutter_friction",
+      "seed": 900016,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 47.42,
+      "sim_time_s": 13.12
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L3_clutter_friction",
+      "seed": 900017,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 82.49,
+      "sim_time_s": 19.424
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L3_clutter_friction",
+      "seed": 900018,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 65.37,
+      "sim_time_s": 22.512
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L3_clutter_friction",
+      "seed": 900019,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 65.11,
+      "sim_time_s": 26.638
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L3_clutter_friction",
+      "seed": 900020,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 25.77,
+      "sim_time_s": 8.77
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L4_severe_physics",
+      "seed": 900001,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 97.91,
+      "sim_time_s": 34.12
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L4_severe_physics",
+      "seed": 900002,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 10.87,
+      "sim_time_s": 8.92
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L4_severe_physics",
+      "seed": 900003,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 30.5,
+      "sim_time_s": 9.01
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L4_severe_physics",
+      "seed": 900004,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 23.11,
+      "sim_time_s": 19.64
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L4_severe_physics",
+      "seed": 900005,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 157.44,
+      "sim_time_s": 27.916
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L4_severe_physics",
+      "seed": 900006,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 41.4,
+      "sim_time_s": 20.68
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L4_severe_physics",
+      "seed": 900007,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 70.26,
+      "sim_time_s": 31.196
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L4_severe_physics",
+      "seed": 900008,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 70.29,
+      "sim_time_s": 29.968
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L4_severe_physics",
+      "seed": 900009,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 78.23,
+      "sim_time_s": 32.996
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L4_severe_physics",
+      "seed": 900010,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 4.04,
+      "sim_time_s": 8.86
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L4_severe_physics",
+      "seed": 900011,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 25.09,
+      "sim_time_s": 8.92
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L4_severe_physics",
+      "seed": 900012,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 70.62,
+      "sim_time_s": 17.538
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L4_severe_physics",
+      "seed": 900013,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 60.92,
+      "sim_time_s": 9.04
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L4_severe_physics",
+      "seed": 900014,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 81.54,
+      "sim_time_s": 12.304
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L4_severe_physics",
+      "seed": 900015,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 36.69,
+      "sim_time_s": 9.04
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L4_severe_physics",
+      "seed": 900016,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 102.16,
+      "sim_time_s": 26.366
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L4_severe_physics",
+      "seed": 900017,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 114.35,
+      "sim_time_s": 32.684
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L4_severe_physics",
+      "seed": 900018,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 71.59,
+      "sim_time_s": 19.962
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L4_severe_physics",
+      "seed": 900019,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 80.03,
+      "sim_time_s": 37.388
+    },
+    {
+      "tag": "C1_mid_strict",
+      "level": "L4_severe_physics",
+      "seed": 900020,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 36.99,
+      "sim_time_s": 20.26
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L2_occluder",
+      "seed": 900001,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 78.35,
+      "sim_time_s": 17.81
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L2_occluder",
+      "seed": 900002,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 23.66,
+      "sim_time_s": 8.8
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L2_occluder",
+      "seed": 900003,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 0.0,
+      "sim_time_s": 9.04
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L2_occluder",
+      "seed": 900004,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 185.73,
+      "sim_time_s": 60.944
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L2_occluder",
+      "seed": 900005,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 62.49,
+      "sim_time_s": 22.906
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L2_occluder",
+      "seed": 900006,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 16.26,
+      "sim_time_s": 8.86
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L2_occluder",
+      "seed": 900007,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 57.92,
+      "sim_time_s": 31.356
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L2_occluder",
+      "seed": 900008,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 58.31,
+      "sim_time_s": 6.952
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L2_occluder",
+      "seed": 900009,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 65.81,
+      "sim_time_s": 32.796
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L2_occluder",
+      "seed": 900010,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 0.0,
+      "sim_time_s": 8.89
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L2_occluder",
+      "seed": 900011,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 26.72,
+      "sim_time_s": 8.86
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L2_occluder",
+      "seed": 900012,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 70.1,
+      "sim_time_s": 40.08
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L2_occluder",
+      "seed": 900013,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 17.96,
+      "sim_time_s": 9.04
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L2_occluder",
+      "seed": 900014,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 84.38,
+      "sim_time_s": 38.762
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L2_occluder",
+      "seed": 900015,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 24.73,
+      "sim_time_s": 13.93
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L2_occluder",
+      "seed": 900016,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 56.82,
+      "sim_time_s": 10.182
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L2_occluder",
+      "seed": 900017,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 56.82,
+      "sim_time_s": 19.284
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L2_occluder",
+      "seed": 900018,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 43.46,
+      "sim_time_s": 8.77
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L2_occluder",
+      "seed": 900019,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 69.48,
+      "sim_time_s": 33.798
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L2_occluder",
+      "seed": 900020,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 21.9,
+      "sim_time_s": 8.77
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L3_clutter_friction",
+      "seed": 900001,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 42.24,
+      "sim_time_s": 19.72
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L3_clutter_friction",
+      "seed": 900002,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 23.38,
+      "sim_time_s": 13.81
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L3_clutter_friction",
+      "seed": 900003,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 4.63,
+      "sim_time_s": 8.98
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L3_clutter_friction",
+      "seed": 900004,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 35.89,
+      "sim_time_s": 14.17
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L3_clutter_friction",
+      "seed": 900005,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 63.44,
+      "sim_time_s": 23.21
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L3_clutter_friction",
+      "seed": 900006,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 16.14,
+      "sim_time_s": 8.8
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L3_clutter_friction",
+      "seed": 900007,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 57.88,
+      "sim_time_s": 31.744
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L3_clutter_friction",
+      "seed": 900008,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 57.86,
+      "sim_time_s": 34.782
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L3_clutter_friction",
+      "seed": 900009,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 61.64,
+      "sim_time_s": 33.932
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L3_clutter_friction",
+      "seed": 900010,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 5.36,
+      "sim_time_s": 8.86
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L3_clutter_friction",
+      "seed": 900011,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 18.61,
+      "sim_time_s": 8.92
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L3_clutter_friction",
+      "seed": 900012,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 49.09,
+      "sim_time_s": 14.596
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L3_clutter_friction",
+      "seed": 900013,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 16.72,
+      "sim_time_s": 9.1
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L3_clutter_friction",
+      "seed": 900014,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 62.11,
+      "sim_time_s": 28.63
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L3_clutter_friction",
+      "seed": 900015,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 44.71,
+      "sim_time_s": 13.6
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L3_clutter_friction",
+      "seed": 900016,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 33.98,
+      "sim_time_s": 18.28
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L3_clutter_friction",
+      "seed": 900017,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 62.98,
+      "sim_time_s": 19.364
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L3_clutter_friction",
+      "seed": 900018,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 59.23,
+      "sim_time_s": 22.542
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L3_clutter_friction",
+      "seed": 900019,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 56.93,
+      "sim_time_s": 25.98
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L3_clutter_friction",
+      "seed": 900020,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 25.77,
+      "sim_time_s": 8.77
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L4_severe_physics",
+      "seed": 900001,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 85.52,
+      "sim_time_s": 30.34
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L4_severe_physics",
+      "seed": 900002,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 10.87,
+      "sim_time_s": 8.92
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L4_severe_physics",
+      "seed": 900003,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 30.5,
+      "sim_time_s": 9.01
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L4_severe_physics",
+      "seed": 900004,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 23.11,
+      "sim_time_s": 19.64
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L4_severe_physics",
+      "seed": 900005,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 157.44,
+      "sim_time_s": 24.852
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L4_severe_physics",
+      "seed": 900006,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 33.13,
+      "sim_time_s": 13.84
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L4_severe_physics",
+      "seed": 900007,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 61.76,
+      "sim_time_s": 24.582
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L4_severe_physics",
+      "seed": 900008,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 42.78,
+      "sim_time_s": 29.488
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L4_severe_physics",
+      "seed": 900009,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 62.06,
+      "sim_time_s": 37.748
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L4_severe_physics",
+      "seed": 900010,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 4.04,
+      "sim_time_s": 8.86
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L4_severe_physics",
+      "seed": 900011,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 25.09,
+      "sim_time_s": 8.92
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L4_severe_physics",
+      "seed": 900012,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 57.33,
+      "sim_time_s": 10.28
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L4_severe_physics",
+      "seed": 900013,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 60.92,
+      "sim_time_s": 14.986
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L4_severe_physics",
+      "seed": 900014,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 77.54,
+      "sim_time_s": 12.246
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L4_severe_physics",
+      "seed": 900015,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 36.69,
+      "sim_time_s": 9.04
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L4_severe_physics",
+      "seed": 900016,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 64.95,
+      "sim_time_s": 8.89
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L4_severe_physics",
+      "seed": 900017,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 112.35,
+      "sim_time_s": 37.032
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L4_severe_physics",
+      "seed": 900018,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 42.74,
+      "sim_time_s": 18.406
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L4_severe_physics",
+      "seed": 900019,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 72.49,
+      "sim_time_s": 25.218
+    },
+    {
+      "tag": "C2_strict_s",
+      "level": "L4_severe_physics",
+      "seed": 900020,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 35.07,
+      "sim_time_s": 13.63
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L2_occluder",
+      "seed": 900001,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 76.08,
+      "sim_time_s": 14.172
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L2_occluder",
+      "seed": 900002,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 23.66,
+      "sim_time_s": 8.8
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L2_occluder",
+      "seed": 900003,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 0.0,
+      "sim_time_s": 9.04
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L2_occluder",
+      "seed": 900004,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 184.8,
+      "sim_time_s": 63.986
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L2_occluder",
+      "seed": 900005,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 74.23,
+      "sim_time_s": 23.834
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L2_occluder",
+      "seed": 900006,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 16.26,
+      "sim_time_s": 8.86
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L2_occluder",
+      "seed": 900007,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 67.96,
+      "sim_time_s": 32.04
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L2_occluder",
+      "seed": 900008,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 71.03,
+      "sim_time_s": 6.958
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L2_occluder",
+      "seed": 900009,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 85.69,
+      "sim_time_s": 33.11
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L2_occluder",
+      "seed": 900010,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 0.0,
+      "sim_time_s": 8.89
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L2_occluder",
+      "seed": 900011,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 26.72,
+      "sim_time_s": 8.86
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L2_occluder",
+      "seed": 900012,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 71.71,
+      "sim_time_s": 40.434
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L2_occluder",
+      "seed": 900013,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 17.96,
+      "sim_time_s": 9.04
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L2_occluder",
+      "seed": 900014,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 74.18,
+      "sim_time_s": 41.076
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L2_occluder",
+      "seed": 900015,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 80.65,
+      "sim_time_s": 63.064
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L2_occluder",
+      "seed": 900016,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 67.68,
+      "sim_time_s": 8.92
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L2_occluder",
+      "seed": 900017,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 77.81,
+      "sim_time_s": 19.334
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L2_occluder",
+      "seed": 900018,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 43.46,
+      "sim_time_s": 8.77
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L2_occluder",
+      "seed": 900019,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 72.23,
+      "sim_time_s": 40.584
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L2_occluder",
+      "seed": 900020,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 21.9,
+      "sim_time_s": 8.77
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L3_clutter_friction",
+      "seed": 900001,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 91.23,
+      "sim_time_s": 20.802
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L3_clutter_friction",
+      "seed": 900002,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 23.38,
+      "sim_time_s": 8.83
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L3_clutter_friction",
+      "seed": 900003,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 4.63,
+      "sim_time_s": 8.98
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L3_clutter_friction",
+      "seed": 900004,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 35.89,
+      "sim_time_s": 14.17
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L3_clutter_friction",
+      "seed": 900005,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 64.12,
+      "sim_time_s": 39.246
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L3_clutter_friction",
+      "seed": 900006,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 16.14,
+      "sim_time_s": 8.8
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L3_clutter_friction",
+      "seed": 900007,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 57.59,
+      "sim_time_s": 32.442
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L3_clutter_friction",
+      "seed": 900008,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 76.55,
+      "sim_time_s": 11.532
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L3_clutter_friction",
+      "seed": 900009,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 77.18,
+      "sim_time_s": 33.778
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L3_clutter_friction",
+      "seed": 900010,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 5.36,
+      "sim_time_s": 8.86
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L3_clutter_friction",
+      "seed": 900011,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 18.61,
+      "sim_time_s": 8.92
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L3_clutter_friction",
+      "seed": 900012,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 51.31,
+      "sim_time_s": 24.26
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L3_clutter_friction",
+      "seed": 900013,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 16.72,
+      "sim_time_s": 9.1
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L3_clutter_friction",
+      "seed": 900014,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 73.05,
+      "sim_time_s": 58.144
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L3_clutter_friction",
+      "seed": 900015,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 44.71,
+      "sim_time_s": 13.6
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L3_clutter_friction",
+      "seed": 900016,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 47.42,
+      "sim_time_s": 13.12
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L3_clutter_friction",
+      "seed": 900017,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 82.49,
+      "sim_time_s": 19.424
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L3_clutter_friction",
+      "seed": 900018,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 41.49,
+      "sim_time_s": 13.81
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L3_clutter_friction",
+      "seed": 900019,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 74.0,
+      "sim_time_s": 34.494
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L3_clutter_friction",
+      "seed": 900020,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 25.77,
+      "sim_time_s": 8.77
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L4_severe_physics",
+      "seed": 900001,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 91.5,
+      "sim_time_s": 23.93
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L4_severe_physics",
+      "seed": 900002,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 10.87,
+      "sim_time_s": 8.92
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L4_severe_physics",
+      "seed": 900003,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 30.5,
+      "sim_time_s": 9.01
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L4_severe_physics",
+      "seed": 900004,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 23.11,
+      "sim_time_s": 19.64
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L4_severe_physics",
+      "seed": 900005,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 157.44,
+      "sim_time_s": 27.676
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L4_severe_physics",
+      "seed": 900006,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 41.4,
+      "sim_time_s": 20.68
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L4_severe_physics",
+      "seed": 900007,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 65.71,
+      "sim_time_s": 31.792
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L4_severe_physics",
+      "seed": 900008,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 79.3,
+      "sim_time_s": 41.796
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L4_severe_physics",
+      "seed": 900009,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 85.39,
+      "sim_time_s": 22.582
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L4_severe_physics",
+      "seed": 900010,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 4.04,
+      "sim_time_s": 8.86
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L4_severe_physics",
+      "seed": 900011,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 25.09,
+      "sim_time_s": 8.92
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L4_severe_physics",
+      "seed": 900012,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 70.62,
+      "sim_time_s": 17.538
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L4_severe_physics",
+      "seed": 900013,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 60.92,
+      "sim_time_s": 9.04
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L4_severe_physics",
+      "seed": 900014,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 81.54,
+      "sim_time_s": 18.338
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L4_severe_physics",
+      "seed": 900015,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 36.69,
+      "sim_time_s": 9.04
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L4_severe_physics",
+      "seed": 900016,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 80.92,
+      "sim_time_s": 26.48
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L4_severe_physics",
+      "seed": 900017,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 116.18,
+      "sim_time_s": 32.91
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L4_severe_physics",
+      "seed": 900018,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 71.59,
+      "sim_time_s": 19.962
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L4_severe_physics",
+      "seed": 900019,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 86.8,
+      "sim_time_s": 13.058
+    },
+    {
+      "tag": "C3_balanced",
+      "level": "L4_severe_physics",
+      "seed": 900020,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 36.99,
+      "sim_time_s": 20.72
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L2_occluder",
+      "seed": 900001,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 76.08,
+      "sim_time_s": 14.172
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L2_occluder",
+      "seed": 900002,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 23.66,
+      "sim_time_s": 8.8
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L2_occluder",
+      "seed": 900003,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 0.0,
+      "sim_time_s": 9.04
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L2_occluder",
+      "seed": 900004,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 184.8,
+      "sim_time_s": 63.986
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L2_occluder",
+      "seed": 900005,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 77.87,
+      "sim_time_s": 24.022
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L2_occluder",
+      "seed": 900006,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 16.26,
+      "sim_time_s": 8.86
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L2_occluder",
+      "seed": 900007,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 67.96,
+      "sim_time_s": 32.04
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L2_occluder",
+      "seed": 900008,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 74.79,
+      "sim_time_s": 7.15
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L2_occluder",
+      "seed": 900009,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 85.83,
+      "sim_time_s": 33.12
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L2_occluder",
+      "seed": 900010,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 0.0,
+      "sim_time_s": 8.89
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L2_occluder",
+      "seed": 900011,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 26.72,
+      "sim_time_s": 8.86
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L2_occluder",
+      "seed": 900012,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 92.45,
+      "sim_time_s": 41.014
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L2_occluder",
+      "seed": 900013,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 17.96,
+      "sim_time_s": 9.04
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L2_occluder",
+      "seed": 900014,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 88.77,
+      "sim_time_s": 12.042
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L2_occluder",
+      "seed": 900015,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 80.65,
+      "sim_time_s": 63.064
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L2_occluder",
+      "seed": 900016,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 67.68,
+      "sim_time_s": 8.92
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L2_occluder",
+      "seed": 900017,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 77.81,
+      "sim_time_s": 19.334
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L2_occluder",
+      "seed": 900018,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 43.46,
+      "sim_time_s": 8.77
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L2_occluder",
+      "seed": 900019,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 82.3,
+      "sim_time_s": 35.964
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L2_occluder",
+      "seed": 900020,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 21.9,
+      "sim_time_s": 8.77
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L3_clutter_friction",
+      "seed": 900001,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 91.23,
+      "sim_time_s": 20.802
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L3_clutter_friction",
+      "seed": 900002,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 23.38,
+      "sim_time_s": 8.83
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L3_clutter_friction",
+      "seed": 900003,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 4.63,
+      "sim_time_s": 8.98
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L3_clutter_friction",
+      "seed": 900004,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 35.89,
+      "sim_time_s": 14.17
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L3_clutter_friction",
+      "seed": 900005,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 64.12,
+      "sim_time_s": 39.246
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L3_clutter_friction",
+      "seed": 900006,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 16.14,
+      "sim_time_s": 8.8
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L3_clutter_friction",
+      "seed": 900007,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 57.59,
+      "sim_time_s": 32.442
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L3_clutter_friction",
+      "seed": 900008,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 89.73,
+      "sim_time_s": 11.534
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L3_clutter_friction",
+      "seed": 900009,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 77.22,
+      "sim_time_s": 33.724
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L3_clutter_friction",
+      "seed": 900010,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 5.36,
+      "sim_time_s": 8.86
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L3_clutter_friction",
+      "seed": 900011,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 18.61,
+      "sim_time_s": 8.92
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L3_clutter_friction",
+      "seed": 900012,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 51.31,
+      "sim_time_s": 24.26
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L3_clutter_friction",
+      "seed": 900013,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 16.72,
+      "sim_time_s": 9.1
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L3_clutter_friction",
+      "seed": 900014,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 74.12,
+      "sim_time_s": 11.92
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L3_clutter_friction",
+      "seed": 900015,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 44.71,
+      "sim_time_s": 13.6
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L3_clutter_friction",
+      "seed": 900016,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 47.42,
+      "sim_time_s": 13.12
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L3_clutter_friction",
+      "seed": 900017,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 82.49,
+      "sim_time_s": 19.424
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L3_clutter_friction",
+      "seed": 900018,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 41.49,
+      "sim_time_s": 13.81
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L3_clutter_friction",
+      "seed": 900019,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 75.31,
+      "sim_time_s": 34.504
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L3_clutter_friction",
+      "seed": 900020,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 25.77,
+      "sim_time_s": 8.77
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L4_severe_physics",
+      "seed": 900001,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 94.74,
+      "sim_time_s": 9.922
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L4_severe_physics",
+      "seed": 900002,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 10.87,
+      "sim_time_s": 8.92
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L4_severe_physics",
+      "seed": 900003,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 30.5,
+      "sim_time_s": 9.01
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L4_severe_physics",
+      "seed": 900004,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 23.11,
+      "sim_time_s": 19.64
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L4_severe_physics",
+      "seed": 900005,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 157.44,
+      "sim_time_s": 30.056
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L4_severe_physics",
+      "seed": 900006,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 41.4,
+      "sim_time_s": 20.68
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L4_severe_physics",
+      "seed": 900007,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 65.71,
+      "sim_time_s": 31.792
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L4_severe_physics",
+      "seed": 900008,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 79.3,
+      "sim_time_s": 41.802
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L4_severe_physics",
+      "seed": 900009,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 85.39,
+      "sim_time_s": 22.642
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L4_severe_physics",
+      "seed": 900010,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 4.04,
+      "sim_time_s": 8.86
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L4_severe_physics",
+      "seed": 900011,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 25.09,
+      "sim_time_s": 8.92
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L4_severe_physics",
+      "seed": 900012,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 84.37,
+      "sim_time_s": 10.332
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L4_severe_physics",
+      "seed": 900013,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 60.92,
+      "sim_time_s": 9.04
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L4_severe_physics",
+      "seed": 900014,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 84.62,
+      "sim_time_s": 40.26
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L4_severe_physics",
+      "seed": 900015,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 36.69,
+      "sim_time_s": 9.04
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L4_severe_physics",
+      "seed": 900016,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 80.92,
+      "sim_time_s": 26.48
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L4_severe_physics",
+      "seed": 900017,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 76.12,
+      "sim_time_s": 45.072
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L4_severe_physics",
+      "seed": 900018,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 71.59,
+      "sim_time_s": 20.2
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L4_severe_physics",
+      "seed": 900019,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 86.75,
+      "sim_time_s": 13.096
+    },
+    {
+      "tag": "C4_p3",
+      "level": "L4_severe_physics",
+      "seed": 900020,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 36.99,
+      "sim_time_s": 20.72
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L2_occluder",
+      "seed": 900001,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 70.49,
+      "sim_time_s": 14.17
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L2_occluder",
+      "seed": 900002,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 23.66,
+      "sim_time_s": 8.8
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L2_occluder",
+      "seed": 900003,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 0.0,
+      "sim_time_s": 9.04
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L2_occluder",
+      "seed": 900004,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 185.73,
+      "sim_time_s": 60.884
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L2_occluder",
+      "seed": 900005,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 62.32,
+      "sim_time_s": 23.03
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L2_occluder",
+      "seed": 900006,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 16.26,
+      "sim_time_s": 8.86
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L2_occluder",
+      "seed": 900007,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 67.52,
+      "sim_time_s": 31.606
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L2_occluder",
+      "seed": 900008,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 58.31,
+      "sim_time_s": 6.952
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L2_occluder",
+      "seed": 900009,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 65.81,
+      "sim_time_s": 32.89
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L2_occluder",
+      "seed": 900010,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 0.0,
+      "sim_time_s": 8.89
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L2_occluder",
+      "seed": 900011,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 26.72,
+      "sim_time_s": 8.86
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L2_occluder",
+      "seed": 900012,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 71.71,
+      "sim_time_s": 32.544
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L2_occluder",
+      "seed": 900013,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 17.96,
+      "sim_time_s": 9.04
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L2_occluder",
+      "seed": 900014,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 74.18,
+      "sim_time_s": 42.11
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L2_occluder",
+      "seed": 900015,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 40.45,
+      "sim_time_s": 56.3
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L2_occluder",
+      "seed": 900016,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 67.68,
+      "sim_time_s": 10.212
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L2_occluder",
+      "seed": 900017,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 75.31,
+      "sim_time_s": 19.338
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L2_occluder",
+      "seed": 900018,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 43.46,
+      "sim_time_s": 8.77
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L2_occluder",
+      "seed": 900019,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 68.8,
+      "sim_time_s": 43.218
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L2_occluder",
+      "seed": 900020,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 21.9,
+      "sim_time_s": 8.77
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L3_clutter_friction",
+      "seed": 900001,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 42.24,
+      "sim_time_s": 19.92
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L3_clutter_friction",
+      "seed": 900002,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 23.38,
+      "sim_time_s": 8.83
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L3_clutter_friction",
+      "seed": 900003,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 4.63,
+      "sim_time_s": 8.98
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L3_clutter_friction",
+      "seed": 900004,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 35.89,
+      "sim_time_s": 14.17
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L3_clutter_friction",
+      "seed": 900005,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 63.83,
+      "sim_time_s": 37.864
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L3_clutter_friction",
+      "seed": 900006,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 16.14,
+      "sim_time_s": 8.8
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L3_clutter_friction",
+      "seed": 900007,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 59.33,
+      "sim_time_s": 32.044
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L3_clutter_friction",
+      "seed": 900008,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 62.2,
+      "sim_time_s": 37.234
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L3_clutter_friction",
+      "seed": 900009,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 61.54,
+      "sim_time_s": 33.598
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L3_clutter_friction",
+      "seed": 900010,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 5.36,
+      "sim_time_s": 8.86
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L3_clutter_friction",
+      "seed": 900011,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 18.61,
+      "sim_time_s": 8.92
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L3_clutter_friction",
+      "seed": 900012,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 58.0,
+      "sim_time_s": 14.65
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L3_clutter_friction",
+      "seed": 900013,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 16.72,
+      "sim_time_s": 9.1
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L3_clutter_friction",
+      "seed": 900014,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 87.27,
+      "sim_time_s": 55.024
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L3_clutter_friction",
+      "seed": 900015,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 44.71,
+      "sim_time_s": 51.29
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L3_clutter_friction",
+      "seed": 900016,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 47.15,
+      "sim_time_s": 13.12
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L3_clutter_friction",
+      "seed": 900017,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 62.98,
+      "sim_time_s": 19.364
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L3_clutter_friction",
+      "seed": 900018,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 59.17,
+      "sim_time_s": 22.542
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L3_clutter_friction",
+      "seed": 900019,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 63.21,
+      "sim_time_s": 26.428
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L3_clutter_friction",
+      "seed": 900020,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 25.77,
+      "sim_time_s": 8.77
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L4_severe_physics",
+      "seed": 900001,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 97.91,
+      "sim_time_s": 34.12
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L4_severe_physics",
+      "seed": 900002,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 10.87,
+      "sim_time_s": 8.92
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L4_severe_physics",
+      "seed": 900003,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 30.5,
+      "sim_time_s": 9.01
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L4_severe_physics",
+      "seed": 900004,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 23.11,
+      "sim_time_s": 19.64
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L4_severe_physics",
+      "seed": 900005,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 157.44,
+      "sim_time_s": 51.93
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L4_severe_physics",
+      "seed": 900006,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 41.4,
+      "sim_time_s": 20.68
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L4_severe_physics",
+      "seed": 900007,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 65.71,
+      "sim_time_s": 30.892
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L4_severe_physics",
+      "seed": 900008,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 70.42,
+      "sim_time_s": 29.696
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L4_severe_physics",
+      "seed": 900009,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 62.01,
+      "sim_time_s": 52.596
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L4_severe_physics",
+      "seed": 900010,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 4.04,
+      "sim_time_s": 8.86
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L4_severe_physics",
+      "seed": 900011,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 25.09,
+      "sim_time_s": 8.92
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L4_severe_physics",
+      "seed": 900012,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 58.76,
+      "sim_time_s": 10.3
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L4_severe_physics",
+      "seed": 900013,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 60.92,
+      "sim_time_s": 14.986
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L4_severe_physics",
+      "seed": 900014,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 92.41,
+      "sim_time_s": 26.008
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L4_severe_physics",
+      "seed": 900015,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 36.69,
+      "sim_time_s": 9.04
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L4_severe_physics",
+      "seed": 900016,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 102.02,
+      "sim_time_s": 26.014
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L4_severe_physics",
+      "seed": 900017,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 112.24,
+      "sim_time_s": 32.452
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L4_severe_physics",
+      "seed": 900018,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 71.59,
+      "sim_time_s": 19.962
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L4_severe_physics",
+      "seed": 900019,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 70.12,
+      "sim_time_s": 29.944
+    },
+    {
+      "tag": "C5_moderate_s",
+      "level": "L4_severe_physics",
+      "seed": 900020,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 35.07,
+      "sim_time_s": 13.6
+    }
+  ],
+  "anchor_summary": {
+    "n": 48,
+    "sr": 0.7708,
+    "severe_cont": 0.7292,
+    "force_max_med": 75.56,
+    "sim_time_mean": 23.81
+  },
+  "evo_summary": {
+    "n": 48,
+    "sr": 0.8542,
+    "severe_cont": 0.3958,
+    "force_max_med": 74.89,
+    "sim_time_mean": 22.57
+  },
+  "formal_rows": [
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L2_occluder",
+      "seed": 810001,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 10.06,
+      "sim_time_s": 8.74
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L2_occluder",
+      "seed": 810002,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 29.89,
+      "sim_time_s": 9.1
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L2_occluder",
+      "seed": 810003,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 84.95,
+      "sim_time_s": 18.914
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L2_occluder",
+      "seed": 810004,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 77.13,
+      "sim_time_s": 21.714
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L2_occluder",
+      "seed": 810005,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 13.79,
+      "sim_time_s": 9.01
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L2_occluder",
+      "seed": 810006,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 88.71,
+      "sim_time_s": 33.588
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L2_occluder",
+      "seed": 810007,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 87.01,
+      "sim_time_s": 18.372
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L2_occluder",
+      "seed": 810008,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 86.62,
+      "sim_time_s": 31.856
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L2_occluder",
+      "seed": 810009,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 74.54,
+      "sim_time_s": 44.548
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L2_occluder",
+      "seed": 810010,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 76.18,
+      "sim_time_s": 39.386
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L2_occluder",
+      "seed": 810011,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 72.67,
+      "sim_time_s": 14.33
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L2_occluder",
+      "seed": 810012,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 73.9,
+      "sim_time_s": 8.648
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L2_occluder",
+      "seed": 810013,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 109.37,
+      "sim_time_s": 33.464
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L2_occluder",
+      "seed": 810014,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 102.19,
+      "sim_time_s": 35.566
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L2_occluder",
+      "seed": 810015,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 70.73,
+      "sim_time_s": 18.716
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L2_occluder",
+      "seed": 810016,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 70.71,
+      "sim_time_s": 8.892
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L3_clutter_friction",
+      "seed": 810001,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 22.9,
+      "sim_time_s": 8.8
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L3_clutter_friction",
+      "seed": 810002,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 50.07,
+      "sim_time_s": 9.1
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L3_clutter_friction",
+      "seed": 810003,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 81.08,
+      "sim_time_s": 28.706
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L3_clutter_friction",
+      "seed": 810004,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 70.16,
+      "sim_time_s": 37.02
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L3_clutter_friction",
+      "seed": 810005,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 10.02,
+      "sim_time_s": 9.04
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L3_clutter_friction",
+      "seed": 810006,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 71.6,
+      "sim_time_s": 41.84
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L3_clutter_friction",
+      "seed": 810007,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 83.56,
+      "sim_time_s": 60.192
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L3_clutter_friction",
+      "seed": 810008,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 64.07,
+      "sim_time_s": 29.92
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L3_clutter_friction",
+      "seed": 810009,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 64.13,
+      "sim_time_s": 31.566
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L3_clutter_friction",
+      "seed": 810010,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 74.32,
+      "sim_time_s": 38.128
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L3_clutter_friction",
+      "seed": 810011,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 41.59,
+      "sim_time_s": 13.54
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L3_clutter_friction",
+      "seed": 810012,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 50.33,
+      "sim_time_s": 13.66
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L3_clutter_friction",
+      "seed": 810013,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 86.56,
+      "sim_time_s": 40.442
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L3_clutter_friction",
+      "seed": 810014,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 97.81,
+      "sim_time_s": 35.176
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L3_clutter_friction",
+      "seed": 810015,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 92.6,
+      "sim_time_s": 41.05
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L3_clutter_friction",
+      "seed": 810016,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 71.06,
+      "sim_time_s": 8.922
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L4_severe_physics",
+      "seed": 810001,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 58.78,
+      "sim_time_s": 8.74
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L4_severe_physics",
+      "seed": 810002,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 48.05,
+      "sim_time_s": 9.13
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L4_severe_physics",
+      "seed": 810003,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 81.23,
+      "sim_time_s": 43.116
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L4_severe_physics",
+      "seed": 810004,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 128.66,
+      "sim_time_s": 23.44
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L4_severe_physics",
+      "seed": 810005,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 0.42,
+      "sim_time_s": 8.98
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L4_severe_physics",
+      "seed": 810006,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 82.15,
+      "sim_time_s": 23.554
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L4_severe_physics",
+      "seed": 810007,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 84.62,
+      "sim_time_s": 13.092
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L4_severe_physics",
+      "seed": 810008,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 90.58,
+      "sim_time_s": 8.532
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L4_severe_physics",
+      "seed": 810009,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 88.09,
+      "sim_time_s": 39.534
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L4_severe_physics",
+      "seed": 810010,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 74.95,
+      "sim_time_s": 24.24
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L4_severe_physics",
+      "seed": 810011,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 72.61,
+      "sim_time_s": 7.272
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L4_severe_physics",
+      "seed": 810012,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 78.9,
+      "sim_time_s": 8.45
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L4_severe_physics",
+      "seed": 810013,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 79.9,
+      "sim_time_s": 38.382
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L4_severe_physics",
+      "seed": 810014,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 90.7,
+      "sim_time_s": 36.596
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L4_severe_physics",
+      "seed": 810015,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 84.26,
+      "sim_time_s": 35.026
+    },
+    {
+      "tag": "C3_balanced_anchor",
+      "level": "L4_severe_physics",
+      "seed": 810016,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 78.03,
+      "sim_time_s": 12.948
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L2_occluder",
+      "seed": 910001,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 93.75,
+      "sim_time_s": 19.334
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L2_occluder",
+      "seed": 910002,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 102.0,
+      "sim_time_s": 20.8
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L2_occluder",
+      "seed": 910003,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 84.51,
+      "sim_time_s": 33.262
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L2_occluder",
+      "seed": 910004,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 83.27,
+      "sim_time_s": 32.3
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L2_occluder",
+      "seed": 910005,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 34.21,
+      "sim_time_s": 13.3
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L2_occluder",
+      "seed": 910006,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 62.38,
+      "sim_time_s": 15.91
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L2_occluder",
+      "seed": 910007,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 44.88,
+      "sim_time_s": 58.28
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L2_occluder",
+      "seed": 910008,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 82.66,
+      "sim_time_s": 22.616
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L2_occluder",
+      "seed": 910009,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 74.63,
+      "sim_time_s": 12.282
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L2_occluder",
+      "seed": 910010,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 17.26,
+      "sim_time_s": 9.31
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L2_occluder",
+      "seed": 910011,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 81.88,
+      "sim_time_s": 34.508
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L2_occluder",
+      "seed": 910012,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 97.21,
+      "sim_time_s": 35.88
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L2_occluder",
+      "seed": 910013,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 33.86,
+      "sim_time_s": 8.98
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L2_occluder",
+      "seed": 910014,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 7.26,
+      "sim_time_s": 8.95
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L2_occluder",
+      "seed": 910015,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 0.0,
+      "sim_time_s": 9.1
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L2_occluder",
+      "seed": 910016,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 0.0,
+      "sim_time_s": 9.04
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L3_clutter_friction",
+      "seed": 910001,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 92.49,
+      "sim_time_s": 30.026
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L3_clutter_friction",
+      "seed": 910002,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 76.79,
+      "sim_time_s": 15.132
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L3_clutter_friction",
+      "seed": 910003,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 84.72,
+      "sim_time_s": 53.172
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L3_clutter_friction",
+      "seed": 910004,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 75.15,
+      "sim_time_s": 31.424
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L3_clutter_friction",
+      "seed": 910005,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 81.11,
+      "sim_time_s": 64.632
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L3_clutter_friction",
+      "seed": 910006,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 42.61,
+      "sim_time_s": 13.93
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L3_clutter_friction",
+      "seed": 910007,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 26.24,
+      "sim_time_s": 8.95
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L3_clutter_friction",
+      "seed": 910008,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 85.87,
+      "sim_time_s": 29.31
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L3_clutter_friction",
+      "seed": 910009,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 35.21,
+      "sim_time_s": 12.85
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L3_clutter_friction",
+      "seed": 910010,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 16.84,
+      "sim_time_s": 9.31
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L3_clutter_friction",
+      "seed": 910011,
+      "success": false,
+      "severe_cont": true,
+      "force_max": 85.08,
+      "sim_time_s": 34.398
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L3_clutter_friction",
+      "seed": 910012,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 96.55,
+      "sim_time_s": 18.99
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L3_clutter_friction",
+      "seed": 910013,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 74.37,
+      "sim_time_s": 22.282
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L3_clutter_friction",
+      "seed": 910014,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 9.56,
+      "sim_time_s": 8.95
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L3_clutter_friction",
+      "seed": 910015,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 19.12,
+      "sim_time_s": 9.13
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L3_clutter_friction",
+      "seed": 910016,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 0.0,
+      "sim_time_s": 8.98
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L4_severe_physics",
+      "seed": 910001,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 85.72,
+      "sim_time_s": 41.9
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L4_severe_physics",
+      "seed": 910002,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 85.94,
+      "sim_time_s": 27.764
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L4_severe_physics",
+      "seed": 910003,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 83.3,
+      "sim_time_s": 12.554
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L4_severe_physics",
+      "seed": 910004,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 85.74,
+      "sim_time_s": 35.882
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L4_severe_physics",
+      "seed": 910005,
+      "success": false,
+      "severe_cont": false,
+      "force_max": 44.25,
+      "sim_time_s": 47.24
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L4_severe_physics",
+      "seed": 910006,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 40.33,
+      "sim_time_s": 9.01
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L4_severe_physics",
+      "seed": 910007,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 78.55,
+      "sim_time_s": 55.358
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L4_severe_physics",
+      "seed": 910008,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 83.12,
+      "sim_time_s": 11.73
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L4_severe_physics",
+      "seed": 910009,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 98.41,
+      "sim_time_s": 11.346
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L4_severe_physics",
+      "seed": 910010,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 22.2,
+      "sim_time_s": 9.28
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L4_severe_physics",
+      "seed": 910011,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 79.67,
+      "sim_time_s": 19.468
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L4_severe_physics",
+      "seed": 910012,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 98.41,
+      "sim_time_s": 21.966
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L4_severe_physics",
+      "seed": 910013,
+      "success": true,
+      "severe_cont": true,
+      "force_max": 68.08,
+      "sim_time_s": 37.25
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L4_severe_physics",
+      "seed": 910014,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 0.0,
+      "sim_time_s": 9.01
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L4_severe_physics",
+      "seed": 910015,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 0.75,
+      "sim_time_s": 9.1
+    },
+    {
+      "tag": "C3_balanced_evo",
+      "level": "L4_severe_physics",
+      "seed": 910016,
+      "success": true,
+      "severe_cont": false,
+      "force_max": 4.51,
+      "sim_time_s": 8.98
+    }
+  ],
+  "wall_s": 148.4,
+  "mcnemar_anchor_vs_R_task_only": {
+    "n": 48,
+    "mcnemar_sr": {
+      "a_only": 7,
+      "b_only": 6,
+      "p": 1.0
+    },
+    "mcnemar_sev": {
+      "a_only": 0,
+      "b_only": 13,
+      "p": 0.000244140625
+    }
+  },
+  "mcnemar_anchor_vs_R_safe_harness": {
+    "n": 48,
+    "mcnemar_sr": {
+      "a_only": 12,
+      "b_only": 6,
+      "p": 0.237884521484375
+    },
+    "mcnemar_sev": {
+      "a_only": 23,
+      "b_only": 3,
+      "p": 8.797645568847656e-05
+    }
+  },
+  "mcnemar_evo_vs_R_task_only": {
+    "n": 48,
+    "mcnemar_sr": {
+      "a_only": 17,
+      "b_only": 3,
+      "p": 0.0025768280029296875
+    },
+    "mcnemar_sev": {
+      "a_only": 0,
+      "b_only": 29,
+      "p": 3.725290298461914e-09
+    }
+  },
+  "mcnemar_evo_vs_R_safe_harness": {
+    "n": 48,
+    "mcnemar_sr": {
+      "a_only": 16,
+      "b_only": 3,
+      "p": 0.004425048828125
+    },
+    "mcnemar_sev": {
+      "a_only": 5,
+      "b_only": 6,
+      "p": 1.0
+    }
+  }
+}

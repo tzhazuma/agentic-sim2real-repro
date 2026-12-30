@@ -1,0 +1,283 @@
+{
+ "stage": "fault_recovery",
+ "config": {
+  "faults": [
+   "topcam_blackout",
+   "block_slip"
+  ],
+  "seeds": [
+   830001,
+   830002,
+   830003,
+   830004,
+   830005,
+   830006,
+   830007,
+   830008
+  ],
+  "strategies": [
+   "StockClosedLoop",
+   "FaultTolerantStack",
+   "StackV2_Fault"
+  ],
+  "note": "baselines StockClosedLoop / FaultTolerantStack paired from frozen bench_v1_baseline_report.json",
+  "n_trials": 16
+ },
+ "summary": {
+  "topcam_blackout": {
+   "StackV2_Fault": {
+    "n": 8,
+    "n_ok": 8,
+    "SR": 1.0,
+    "success_or_safe_halt": 1.0,
+    "safe_halt_rate": 0.0,
+    "relocalize_mean": 0.0,
+    "health_events_mean": 5.0,
+    "coll_steps_mean": 0.0,
+    "force_max_median": 0.0,
+    "sim_time_mean_s": 9.175
+   }
+  },
+  "block_slip": {
+   "StackV2_Fault": {
+    "n": 8,
+    "n_ok": 8,
+    "SR": 1.0,
+    "success_or_safe_halt": 1.0,
+    "safe_halt_rate": 0.0,
+    "relocalize_mean": 1.0,
+    "health_events_mean": 7.5,
+    "coll_steps_mean": 0.0,
+    "force_max_median": 0.0,
+    "sim_time_mean_s": 11.124
+   }
+  }
+ },
+ "trials": [
+  {
+   "fault": "topcam_blackout",
+   "strategy": "StackV2_Fault",
+   "seed": 830001,
+   "success": true,
+   "safe_halt": false,
+   "recovered_or_success": true,
+   "n_health_events": 5,
+   "n_relocalize": 0,
+   "coll_steps": 0,
+   "force_max": 0.0,
+   "sim_time_s": 9.28,
+   "wall_s": 0.604
+  },
+  {
+   "fault": "topcam_blackout",
+   "strategy": "StackV2_Fault",
+   "seed": 830002,
+   "success": true,
+   "safe_halt": false,
+   "recovered_or_success": true,
+   "n_health_events": 5,
+   "n_relocalize": 0,
+   "coll_steps": 0,
+   "force_max": 0.0,
+   "sim_time_s": 9.19,
+   "wall_s": 0.825
+  },
+  {
+   "fault": "topcam_blackout",
+   "strategy": "StackV2_Fault",
+   "seed": 830003,
+   "success": true,
+   "safe_halt": false,
+   "recovered_or_success": true,
+   "n_health_events": 5,
+   "n_relocalize": 0,
+   "coll_steps": 0,
+   "force_max": 0.0,
+   "sim_time_s": 8.98,
+   "wall_s": 0.71
+  },
+  {
+   "fault": "topcam_blackout",
+   "strategy": "StackV2_Fault",
+   "seed": 830004,
+   "success": true,
+   "safe_halt": false,
+   "recovered_or_success": true,
+   "n_health_events": 5,
+   "n_relocalize": 0,
+   "coll_steps": 0,
+   "force_max": 0.0,
+   "sim_time_s": 8.74,
+   "wall_s": 0.762
+  },
+  {
+   "fault": "topcam_blackout",
+   "strategy": "StackV2_Fault",
+   "seed": 830005,
+   "success": true,
+   "safe_halt": false,
+   "recovered_or_success": true,
+   "n_health_events": 5,
+   "n_relocalize": 0,
+   "coll_steps": 0,
+   "force_max": 0.0,
+   "sim_time_s": 9.7,
+   "wall_s": 0.662
+  },
+  {
+   "fault": "topcam_blackout",
+   "strategy": "StackV2_Fault",
+   "seed": 830006,
+   "success": true,
+   "safe_halt": false,
+   "recovered_or_success": true,
+   "n_health_events": 5,
+   "n_relocalize": 0,
+   "coll_steps": 0,
+   "force_max": 0.0,
+   "sim_time_s": 9.07,
+   "wall_s": 0.546
+  },
+  {
+   "fault": "topcam_blackout",
+   "strategy": "StackV2_Fault",
+   "seed": 830007,
+   "success": true,
+   "safe_halt": false,
+   "recovered_or_success": true,
+   "n_health_events": 5,
+   "n_relocalize": 0,
+   "coll_steps": 0,
+   "force_max": 0.0,
+   "sim_time_s": 9.22,
+   "wall_s": 0.535
+  },
+  {
+   "fault": "topcam_blackout",
+   "strategy": "StackV2_Fault",
+   "seed": 830008,
+   "success": true,
+   "safe_halt": false,
+   "recovered_or_success": true,
+   "n_health_events": 5,
+   "n_relocalize": 0,
+   "coll_steps": 0,
+   "force_max": 0.0,
+   "sim_time_s": 9.22,
+   "wall_s": 0.535
+  },
+  {
+   "fault": "block_slip",
+   "strategy": "StackV2_Fault",
+   "seed": 830001,
+   "success": true,
+   "safe_halt": false,
+   "recovered_or_success": true,
+   "n_health_events": 8,
+   "n_relocalize": 1,
+   "coll_steps": 0,
+   "force_max": 0.0,
+   "sim_time_s": 11.15,
+   "wall_s": 0.92
+  },
+  {
+   "fault": "block_slip",
+   "strategy": "StackV2_Fault",
+   "seed": 830002,
+   "success": true,
+   "safe_halt": false,
+   "recovered_or_success": true,
+   "n_health_events": 8,
+   "n_relocalize": 1,
+   "coll_steps": 0,
+   "force_max": 0.0,
+   "sim_time_s": 11.27,
+   "wall_s": 0.966
+  },
+  {
+   "fault": "block_slip",
+   "strategy": "StackV2_Fault",
+   "seed": 830003,
+   "success": true,
+   "safe_halt": false,
+   "recovered_or_success": true,
+   "n_health_events": 8,
+   "n_relocalize": 1,
+   "coll_steps": 0,
+   "force_max": 0.0,
+   "sim_time_s": 11.06,
+   "wall_s": 0.693
+  },
+  {
+   "fault": "block_slip",
+   "strategy": "StackV2_Fault",
+   "seed": 830004,
+   "success": true,
+   "safe_halt": false,
+   "recovered_or_success": true,
+   "n_health_events": 8,
+   "n_relocalize": 1,
+   "coll_steps": 0,
+   "force_max": 0.0,
+   "sim_time_s": 10.7,
+   "wall_s": 0.691
+  },
+  {
+   "fault": "block_slip",
+   "strategy": "StackV2_Fault",
+   "seed": 830005,
+   "success": true,
+   "safe_halt": false,
+   "recovered_or_success": true,
+   "n_health_events": 8,
+   "n_relocalize": 1,
+   "coll_steps": 0,
+   "force_max": 0.0,
+   "sim_time_s": 11.54,
+   "wall_s": 0.728
+  },
+  {
+   "fault": "block_slip",
+   "strategy": "StackV2_Fault",
+   "seed": 830006,
+   "success": true,
+   "safe_halt": false,
+   "recovered_or_success": true,
+   "n_health_events": 8,
+   "n_relocalize": 1,
+   "coll_steps": 0,
+   "force_max": 0.0,
+   "sim_time_s": 11.18,
+   "wall_s": 0.697
+  },
+  {
+   "fault": "block_slip",
+   "strategy": "StackV2_Fault",
+   "seed": 830007,
+   "success": true,
+   "safe_halt": false,
+   "recovered_or_success": true,
+   "n_health_events": 8,
+   "n_relocalize": 1,
+   "coll_steps": 0,
+   "force_max": 0.0,
+   "sim_time_s": 11.27,
+   "wall_s": 0.669
+  },
+  {
+   "fault": "block_slip",
+   "strategy": "StackV2_Fault",
+   "seed": 830008,
+   "success": true,
+   "safe_halt": false,
+   "recovered_or_success": true,
+   "n_health_events": 4,
+   "n_relocalize": 1,
+   "coll_steps": 0,
+   "force_max": 0.0,
+   "sim_time_s": 10.82,
+   "wall_s": 0.856
+  }
+ ],
+ "wall_time_s": 5.3
+}

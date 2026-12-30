@@ -1,0 +1,151 @@
+{
+ "manifest_verification": {
+  "recorded_content_sha256": "0c775f6d77ff744e161a0101539c293781be6598c671fb406ba03e28ccacda02",
+  "computed_content_sha256": "0c775f6d77ff744e161a0101539c293781be6598c671fb406ba03e28ccacda02",
+  "content_hash_ok": true,
+  "file_sha256": "63f432d253ac0e8592aef5b2aeceb6bdc934bde6af80109c1711e5083a3028c1"
+ },
+ "sanity_diffs": [
+  {
+   "key": [
+    "L4_severe_physics",
+    810001,
+    "R_task_only"
+   ],
+   "same": true,
+   "rerun": {
+    "success": false,
+    "severe": true,
+    "force_max": 232.7,
+    "coll_steps": 58689
+   },
+   "frozen": {
+    "success": false,
+    "severe": true,
+    "force_max": 232.7,
+    "coll_steps": 58689
+   }
+  },
+  {
+   "key": [
+    "L4_severe_physics",
+    810001,
+    "R_safe_harness"
+   ],
+   "same": true,
+   "rerun": {
+    "success": true,
+    "severe": false,
+    "force_max": 82.98,
+    "coll_steps": 2541
+   },
+   "frozen": {
+    "success": true,
+    "severe": false,
+    "force_max": 82.98,
+    "coll_steps": 2541
+   }
+  },
+  {
+   "key": [
+    "L4_severe_physics",
+    810002,
+    "R_task_only"
+   ],
+   "same": true,
+   "rerun": {
+    "success": true,
+    "severe": true,
+    "force_max": 176.25,
+    "coll_steps": 3878
+   },
+   "frozen": {
+    "success": true,
+    "severe": true,
+    "force_max": 176.25,
+    "coll_steps": 3878
+   }
+  },
+  {
+   "key": [
+    "L4_severe_physics",
+    810002,
+    "R_safe_harness"
+   ],
+   "same": true,
+   "rerun": {
+    "success": true,
+    "severe": true,
+    "force_max": 72.72,
+    "coll_steps": 2034
+   },
+   "frozen": {
+    "success": true,
+    "severe": true,
+    "force_max": 72.72,
+    "coll_steps": 2034
+   }
+  },
+  {
+   "key": [
+    "L4_severe_physics",
+    810003,
+    "R_task_only"
+   ],
+   "same": true,
+   "rerun": {
+    "success": false,
+    "severe": true,
+    "force_max": 342.21,
+    "coll_steps": 6736
+   },
+   "frozen": {
+    "success": false,
+    "severe": true,
+    "force_max": 342.21,
+    "coll_steps": 6736
+   }
+  },
+  {
+   "key": [
+    "L4_severe_physics",
+    810003,
+    "R_safe_harness"
+   ],
+   "same": true,
+   "rerun": {
+    "success": true,
+    "severe": false,
+    "force_max": 58.72,
+    "coll_steps": 1071
+   },
+   "frozen": {
+    "success": true,
+    "severe": false,
+    "force_max": 58.72,
+    "coll_steps": 1071
+   }
+  }
+ ],
+ "sanity_all_same": true,
+ "single_stack_trial": {
+  "router": "StackV2_Phys_v3",
+  "level": "L4_severe_physics",
+  "seed": 810001,
+  "success": true,
+  "severe": false,
+  "severe_cont": false,
+  "severe_p5": false,
+  "severe_total": false,
+  "max_cont_dur": 2.98,
+  "coll_steps": 4405,
+  "coll_steps_snap": 4405,
+  "force_max": 9.73,
+  "impulse_max": 0.01946,
+  "n_triggers": 0,
+  "n_retries": 0,
+  "n_escalations": 0,
+  "sim_time_s": 29.86
+ },
+ "wall_s": 9.65
+}

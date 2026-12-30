@@ -1,0 +1,23 @@
+{
+  "count": 18,
+  "offline": {
+    "n_valid": 3,
+    "sr": 0.3333,
+    "mean_score": 33.33
+  },
+  "low": {
+    "n_valid": 3,
+    "sr": 0.3333,
+    "mean_score": 33.33
+  },
+  "medium": {
+    "n_valid": 3,
+    "sr": 0.3333,
+    "mean_score": 33.33
+  },
+  "realtime": {
+    "n_valid": 2,
+    "sr": 0.0,
+    "mean_score": 0.0
+  }
+}
