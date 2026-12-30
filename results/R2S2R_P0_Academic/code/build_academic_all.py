@@ -30,6 +30,7 @@ import academic_atomic as ac
 import academic_tfs as tfs
 import academic_f1d_base as f1db
 import academic_ocr_section as ocr
+import academic_corr_section as csec
 import academic_back as bk
 
 M = r"C:\Users\tzh03\piper_hier_bridge\f12_master_results"
@@ -83,6 +84,9 @@ def build_ctx(M):
             "WAM 预检无论停顿减速还是切专家/迟滞接管均无显著在线增量；采样位置再分配亦非自进化充分条件",
             "未来主线：原子化动作块 + RTC/VLASH 抗延迟前推 + 失败归因纠错式真机 R2S2R 闭环与隔离评测",
         ],
+    )
+    ctx["conclusion_summary"] = ctx["conclusion_summary"] + (
+        "在 #3 自进化专项实验中也得到了清晰的边界结论：本地 LLM 对失败轨迹做结构化归因可行（30/30 JSON 合规，能区分滑脱与释放错误等细粒度原因），但在底层连续动作模型上用学生失败状态直接做教师动作 MSE 重标注会因标签严重冲突把策略拉崩；自进化的收益点更宜放在高层离散规划序列纠错与外部 Harness 规则进化上。"
     )
     return ctx
 
@@ -180,6 +184,7 @@ def main():
     h2(doc, "5.4  RQ4：自进化场景采样与潜动作边界")
     tfs.add_tfs_word(doc, M)
     rw.add_f2b_word(doc, M)
+    csec.add_corr_word(doc, M)
 
     h2(doc, "5.5  数字孪生标定、物理修正与公开基准验证")
     rw.add_f2c_and_bench_word(doc, M)
@@ -224,6 +229,7 @@ def main():
 
     pg = tfs.add_tfs_ppt(prs, M, pg)
     pg = rp.slide_f2b(prs, M, pg)
+    pg = csec.add_corr_ppt(prs, M, pg)
 
     pg = rp.slide_f2ca(prs, M, pg)
     pg = rp.slide_f2cb(prs, M, pg)
