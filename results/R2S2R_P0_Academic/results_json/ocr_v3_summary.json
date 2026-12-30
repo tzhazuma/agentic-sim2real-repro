@@ -19,5 +19,13 @@
     "n_valid": 2,
     "sr": 0.0,
     "mean_score": 0.0
+  },
+  "mechanism_split": {
+    "direct_lock_n": 4,
+    "direct_lock_success": 3,
+    "fallback_n": 4,
+    "fallback_success": 0,
+    "scan_no_grab_n": 3,
+    "wrong_label_locks": 0
   }
 }

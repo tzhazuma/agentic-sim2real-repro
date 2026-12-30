@@ -56,9 +56,15 @@ def add_wam_online_word(doc, M):
         ("主要发现二：在线诊断揭示了“信号对象错配”与“触发率漂移自锁”两个关键机理。", True),
         f"我们在基线轨迹上做只记录不干预的诊断（DIAG，913 个动作块边界）发现：div 分数预测“该回合最终是否会失败”的能力很强——高分边界所在回合的最终失败率高达 {100*dg['ep_fail_rate_high']:.1f}%（低分边界为 {100*dg['ep_fail_rate_low']:.1f}%），以回合失败为标签的在线 AUROC 达 {dg['auroc_div_vs_ep_fail']:.3f}；但它预测“未来 16 步内是否发生急碰撞（力>8N）”的 AUROC 仅 {dg['auroc_div_vs_force8']:.3f}（高分边界未来碰撞率仅 {100*dg['force8_rate_high']:.2f}%，反而低于低分边界的 {100*dg['force8_rate_low']:.1f}%）。这说明分歧分数编码的是模型当前所处的“困难/停滞分布外状态”（该状态最终导致 150 步超时失败），而非即将发生的急性力碰撞。由于我们采用的干预是“停顿 2 步+减速 2 步”，对已经处于停滞状态的策略无异于雪上加霜。更值得注意的是闭环正反馈漂移：在基线轨迹上标定为 20.15% 触发率的阈值，一旦接入 B 闭环实际干预后，触发率漂移到 {100*btr['per_boundary_trigger_rate_test']:.2f}%（每回合 10.0 次干预）——干预造成的停顿使状态持续处于停滞区，div 持续高于阈值，形成重复触发的自锁循环。",
     ])
+    try:
+        from scipy.stats import binomtest as _bt
+        p_b_c2 = float(_bt(min(10, 3), 13, 0.5, alternative="two-sided").pvalue)
+    except Exception:
+        from math import comb as _comb
+        p_b_c2 = 2.0 * sum(_comb(13, i) for i in range(4)) / (2.0 ** 13)
     rich_para(doc, [
         ("主要发现三：随机频率匹配对照证明 WAM 的干预时序并非完全随机，但仍非最优策略。", True),
-        f"C1 组在较低干预频率（均值 {C1['mean_interventions_per_ep']:.2f} 次/回合）下 SR 为 {100*C1['sr']:.2f}%（与 A/B 均无显著差异，p=1.0）；而当 C2 组把随机干预频率提高到与 B 实测相同的水平（{C2['mean_interventions_per_ep']:.2f} 次/回合）时，随机干预把 SR 砸到了 {100*C2['sr']:.2f}%（AT 跌至 {C2['mean_at']:.3f}），尽管与 B 的 McNemar 差异未达 p<0.05（B 胜 C2 次数 10、C2 胜 B 次数 3，p={c2['mcnemar_B_vs_C2']['p']:.4f}），点估计方向表明 WAM 触发的高分位置多集中于本就已失败或低价值的区段，随机同等频率干预反而会破坏大量原本能成功的路径。同时，在线同步运行 WAM 预检的成本很高：B 组每回合平均墙钟 {B['mean_wall_episode_s']:.2f} s（相对 A 组 {A['mean_wall_episode_s']:.2f} s 增加约 10 倍），单次预检约 {B['mean_precheck_ms']:.0f} ms，若同步用于实时控制将吃掉一个 4 步动作块 0.32 s 时间预算的约 85%。",
+        f"C1 组在较低干预频率（均值 {C1['mean_interventions_per_ep']:.2f} 次/回合）下 SR 为 {100*C1['sr']:.2f}%（与 A/B 均无显著差异，p=1.0）；而当 C2 组把随机干预频率提高到与 B 实测相同的水平（{C2['mean_interventions_per_ep']:.2f} 次/回合）时，随机干预把 SR 砸到了 {100*C2['sr']:.2f}%（AT 跌至 {C2['mean_at']:.3f}），尽管与 B 的 McNemar 差异未达 p<0.05（B 胜 C2 次数 10、C2 胜 B 次数 3，按标准双侧精确公式复核 p={p_b_c2:.4f}），点估计方向表明 WAM 触发的高分位置多集中于本就已失败或低价值的区段，随机同等频率干预反而会破坏大量原本能成功的路径。同时，在线同步运行 WAM 预检的成本很高：B 组每回合平均墙钟 {B['mean_wall_episode_s']:.2f} s（相对 A 组 {A['mean_wall_episode_s']:.2f} s 增加约 10 倍），单次预检约 {B['mean_precheck_ms']:.0f} ms，若同步用于实时控制将吃掉一个 4 步动作块 0.32 s 时间预算的约 85%。",
     ])
     if da is not None:
         D = da["summary"]

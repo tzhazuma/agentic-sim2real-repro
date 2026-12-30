@@ -25,6 +25,7 @@ import academic_results_f12_word as rw
 import academic_results_f12_ppt as rp
 import academic_p01_section as p01
 import academic_wam_online as wo
+import academic_wam_replan as wrp
 import academic_atomic as ac
 import academic_tfs as tfs
 import academic_f1d_base as f1db
@@ -55,6 +56,7 @@ def build_ctx(M):
         ["P0-1 StackV2 直接移植冻结锚点", "StackV2_v3 SR 33.33%（无安全基线 75%），CR_sev 52.08%", "紧贴立柱布局下逐路点独立 IK 跳变 + 每路点停顿反复触发持续接触计时；改为端点平滑关节插值后 SR 显著回升"],
         ["P0-1 joint_cal 锚点集 CR_sev 偏高", "留出进化池 SR/CR 双赢，但冻结锚点 CR_sev 72.92% 高于基线", "静态持续阈值偏松（校准目标 SR−0.5·CR 对慢速接触惩罚不足）；锚点布局与校准池难度分布存在偏移"],
         ["WAM 在线预检 B 与 D 臂", "SR 37.5% / 40.62% vs 基线 40.62%（p=1.0），墙钟增加约 10–24 倍", "分歧分数预测整回合失败 AUROC 0.760，但预测未来急碰撞 AUROC 仅 0.263；以停顿减速干预停滞状态导致触发率自锁 [17]"],
+        ["WAM 切换专家与迟滞接管（#2）", "E2 迟滞接管 SR 40.62% 与 A 逐种子完全相同；G2 周期盲切 SR 也达 50%（均 p>0.05）", "接管专家本身有微弱非显著收益但不依赖 WAM 时机；切入专家轨迹后 div 未回落到 τ_lo 以下，36/55 次靠 max_b 强退，阈值跨分布漂移仍在 [3,17]"],
         ["自进化采样 F1-E 与 TFS", "临界采样与多维失败定向 TFS 对比均匀 U 均无显著差异（合并 p=1.0）", "固定成功演示预算与固定 MLP 容量下，输入参数空间采样频率重分配收益饱和；需转向纠错轨迹重写与教师多样性 [23,24]"],
         ["LAM 潜动作路线（F2-B）", "潜动作建模在下游控制与物理保真上存在局限（详见 5.4.2）", "潜动作易与背景外观/相机运动纠缠，未解耦的视觉变化污染动作表示 [13,15,16]"],
         ["3B ΔEEF VLM 实时协议（F2-A）", "1.0x 实时协议下成功率跌至 0%，每回合被迫保持动作约 6.6s", "单次模型推理约 390 ms 远超块执行窗口，推理期间物理世界持续演化 [4,5,7]"],
@@ -78,7 +80,7 @@ def build_ctx(M):
         ppt_concl_lines=[
             "分层紧凑规划 + 独立力安全/跨臂容错 Harness 可在不微调大模型下显著提升安全性与故障恢复",
             atomic_line,
-            "离线 WAM 风险信号 ≠ 在线干预收益；固定预算下采样位置再分配亦非自进化充分条件",
+            "WAM 预检无论停顿减速还是切专家/迟滞接管均无显著在线增量；采样位置再分配亦非自进化充分条件",
             "未来主线：原子化动作块 + RTC/VLASH 抗延迟前推 + 失败归因纠错式真机 R2S2R 闭环与隔离评测",
         ],
     )
@@ -168,6 +170,7 @@ def main():
     rw.add_f1ab_word(doc, M)
     p01.add_p01_word(doc, M)
     wo.add_wam_online_word(doc, M)
+    wrp.add_wam_replan_word(doc, M)
 
     ac.add_atomic_word(doc, M)
 
@@ -212,6 +215,7 @@ def main():
     pg = rp.slide_f1b(prs, M, pg)
     pg = p01.add_p01_ppt(prs, M, pg)
     pg = wo.add_wam_online_ppt(prs, M, pg)
+    pg = wrp.add_wam_replan_ppt(prs, M, pg)
 
     pg = ac.add_atomic_ppt(prs, M, pg)
 

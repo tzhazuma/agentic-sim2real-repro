@@ -29,6 +29,15 @@
    - 离线验证并修正了标签连通域提取（形态学闭运算桥接笔画、9% 去外框、细长条码排除、15° 步长旋转匹配），阈值（相关系数 0.60、前二名分差 0.05）在正式测试批次前固定。
    - 正式批次统计摘要见 `results_json/ocr_v3_summary.json`；完整逐回合数据见 `results_json/f1d_v2_results.json`。
 
+5. **WAM 预检切换专家接管与迟滞双阈值（后续 #2 实验，32 配对种子）**
+   - 改为 WAM 触发后切换到几何专家 `TeacherPolicy`（GeoExpert）接管重规划，而非停顿减速：单阈值 E1 SR 37.5%，迟滞双阈值 E2 SR 40.62%（与无预检基线 A 的 40.62% 逐种子成败完全相同，McNemar b=0/c=0，p=1.0），E3 SR 43.75%。
+   - 对照臂同样拿到点估计收益：纯专家 T_only SR 50.0%，固定周期切专家 G2 SR 50.0%（G2 vs A p=0.453），随机切换 G1 SR 43.75%；E2 vs G1 p=1.0、E2 vs G2 p=0.453，说明专家接管本身有微弱非显著收益但不依赖 WAM 时机选择。
+   - 迟滞退出机制未按预期生效：E2 共 55 次接管中 36 次由最大驻留 max_b 强制退出、仅 2 次由迟滞条件主动退出——切入专家轨迹后 div 未回落到按基线分布标定的 τ_lo 以下。
+   - 另注：本轮对全部归档 McNemar p 值用 scipy 双侧精确公式做了全量复核，发现早期 `wam_online_c2_results.json` 的两处非 1.0 p 值被旧辅助函数重复乘 2（B vs C2 已由 0.1846 修正为 0.0923，结论不变），报告与代码均已修正。
+
+6. **真机环境只读勘察记录（对应 `report/5090desktop_真机环境与摄像头勘察记录.docx`）**
+   - 仅做远程只读勘察（无运动、无使能、不发 CAN 控制帧、不开视频流）：5090desktop 当前为双 AgileX PiPER（arm_a→can0 适配器序列尾号 570C20343133 等，具体见文档表格，1 Mbit/s），三视角 RealSense D435 固件序列号 top=254522071383 / wrist_a=254622071713 / wrist_b=152222071348 全部在线，另有 1 台 Azure Kinect。文档内含 CAN 流量计数、主从协议、commissioning 低速配置、现成 ChArUco 标定与真机 LeRobot 数据集位置，以及到现场后的安全接管检查清单。
+
 ## 复现环境说明
 
 - 原子 DSL：服务器 149，`PYTHONPATH=/data/tangzh/f12_work/pylibs:/data/tangzh/f12_work/peft_only` + Python3.12；训练脚本 `atomic_sft.py`，训练完成后可用 `atomic_eval_only.py` 独立重跑干净重载评测（结果写入 `atomic_dsl_results.json`）。
