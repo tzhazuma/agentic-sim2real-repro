@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from docx_helpers import add_fig, bullets
-from academic_docx import h3, rich_para, ctable
+from academic_docx import h3, rich_para, ctable, takeaway
 from academic_refs import cite
 from ppt_helpers import blank_slide, add_box, add_pic_fit
 from ppt_slides_done import GREEN_BG, GREEN_BD, WARN_BG, ACCENT
@@ -191,7 +191,8 @@ def add_corr_word(doc, M):
         rich_para(doc, ["#3 正式实验结果文件尚未落盘，本节不作数值推断。"])
         return
 
-    h3(doc, "5.4.3  失败归因驱动的纠错轨迹与权重后训练：LLM 归因验证、状态重标注崩塌机理及改进验证（#3 新增实验）")
+    h3(doc, "5.4.3  失败归因与纠错轨迹训练：LLM 归因、崩塌根因与改进验证（#3 新增实验）")
+    takeaway(doc, "本地大模型做失败归因很靠谱（30/30 规范 JSON，能分清滑脱和释放错误），但把教师在“学生失败状态”上给出的动作直接拿来拟合底层策略会把模型教崩（成功率从 32.7% 掉到 7.7%）。改进验证表明：监督越接近教师真实在线轨迹表现越稳。")
     pa = pilot["attribution"]
     ag = pa.get("agreement", {})
     prov = d.get("provenance_note", {})
@@ -218,8 +219,9 @@ def add_corr_word(doc, M):
             av = g["arms"][a]
             mp = g["mcnemar"].get(f"{a}_vs_B0", {}).get("_ALL_MAIN_EXAM_POOLED", {})
             pp = _p_exact(mp.get("b", 0), mp.get("c", 0)) if mp else 1.0
+            arm_cn = {"U-WT": "均匀演示后训练", "C-Demo": "难例桶教师后训练", "C-State": "失败状态重标注", "C-State-Scratch": "同数据重训对照"}[a]
             rows.append([
-                f"第{g['gen']}代 {a}",
+                f"第{g['gen']}代·{arm_cn}",
                 f"{100*av['ladder_mean']:.2f}%",
                 f"{100*av['phys_hard_sr']:.1f}% / {100*av['phys_stress_sr']:.1f}%",
                 f"{100*av['heldout_sr']:.2f}%",
@@ -234,7 +236,7 @@ def add_corr_word(doc, M):
 
     cc = d.get("collection_cost", {})
     bullets(doc, [
-        f"发现一：在本测试基座上，均匀采集或按失败桶采集“教师完整演示”后训练均无收益，失败集中桶甚至显著损害表现。第 2 代 U-WT 梯级均 SR 为 {100*d['generations'][1]['arms']['U-WT']['ladder_mean']:.2f}%（B0 为 32.67%，配对 b={d['generations'][1]['mcnemar']['U-WT_vs_B0']['_ALL_MAIN_EXAM_POOLED']['b']}/c={d['generations'][1]['mcnemar']['U-WT_vs_B0']['_ALL_MAIN_EXAM_POOLED']['c']}，p={_fp(_p_exact(d['generations'][1]['mcnemar']['U-WT_vs_B0']['_ALL_MAIN_EXAM_POOLED']['b'], d['generations'][1]['mcnemar']['U-WT_vs_B0']['_ALL_MAIN_EXAM_POOLED']['c']))}）；C-Demo 为 {100*d['generations'][1]['arms']['C-Demo']['ladder_mean']:.2f}%（相对 B0 p={_fp(_p_exact(d['generations'][1]['mcnemar']['C-Demo_vs_B0']['_ALL_MAIN_EXAM_POOLED']['b'], d['generations'][1]['mcnemar']['C-Demo_vs_B0']['_ALL_MAIN_EXAM_POOLED']['c']))}）。这与前期 TFS（表 5-8）在强基线 PI0 上看到的 E≈U 一致，并在弱初始策略上进一步表现为负迁移。",
+        f"发现一：在本测试基座上，均匀采集或按失败桶采集“教师完整演示”后训练均无收益，失败集中桶甚至显著损害表现。第 2 代 U-WT 梯级均 SR 为 {100*d['generations'][1]['arms']['U-WT']['ladder_mean']:.2f}%（B0 为 32.67%，配对 b={d['generations'][1]['mcnemar']['U-WT_vs_B0']['_ALL_MAIN_EXAM_POOLED']['b']}/c={d['generations'][1]['mcnemar']['U-WT_vs_B0']['_ALL_MAIN_EXAM_POOLED']['c']}，p={_fp(_p_exact(d['generations'][1]['mcnemar']['U-WT_vs_B0']['_ALL_MAIN_EXAM_POOLED']['b'], d['generations'][1]['mcnemar']['U-WT_vs_B0']['_ALL_MAIN_EXAM_POOLED']['c']))}）；C-Demo 为 {100*d['generations'][1]['arms']['C-Demo']['ladder_mean']:.2f}%（相对 B0 p={_fp(_p_exact(d['generations'][1]['mcnemar']['C-Demo_vs_B0']['_ALL_MAIN_EXAM_POOLED']['b'], d['generations'][1]['mcnemar']['C-Demo_vs_B0']['_ALL_MAIN_EXAM_POOLED']['c']))}）。这与前期 TFS（表 5-9）在强基线 PI0 上看到的 E≈U 一致，并在弱初始策略上进一步表现为负迁移。",
         f"发现二（预算可达性与采集效率）：C-Demo 选的失败集中桶（如 P2_muH_mH、P1_muH_mL）教师本身成功率仅 0.2–0.3（最低到 0.1），完整教师轨迹很难采到。2 代累计下来，U-WT 用 {cc.get('U-WT', {}).get('total_teacher_attempts')} 次教师尝试拿到 {cc.get('U-WT', {}).get('total_new_transitions'):.0f} 帧新监督（耗时 {cc.get('U-WT', {}).get('total_collect_wall_s')} s），而 C-Demo 花了 {cc.get('C-Demo', {}).get('total_teacher_attempts')} 次尝试（3.2 倍）、耗时 {cc.get('C-Demo', {}).get('total_collect_wall_s')} s，仍因轮数上限只拿到 {cc.get('C-Demo', {}).get('total_new_transitions'):.0f} 帧（约目标 32000 帧的 92.5%）。这直接暴露了“专挑最难桶采完整演示”在工程预算上的低效。",
         f"发现三（核心负结果）：学生状态级教师重标注（C-State）导致策略严重崩塌。第 2 代 C-State 梯级均 SR 仅 {100*d['generations'][1]['arms']['C-State']['ladder_mean']:.2f}%（相对 B0 配对 McNemar b={d['generations'][1]['mcnemar']['C-State_vs_B0']['_ALL_MAIN_EXAM_POOLED']['b']}/c={d['generations'][1]['mcnemar']['C-State_vs_B0']['_ALL_MAIN_EXAM_POOLED']['c']}，p={_fp(_p_exact(d['generations'][1]['mcnemar']['C-State_vs_B0']['_ALL_MAIN_EXAM_POOLED']['b'], d['generations'][1]['mcnemar']['C-State_vs_B0']['_ALL_MAIN_EXAM_POOLED']['c']))}），且第 1 代同样严重。关键证据在于同数据从 PI0 用累计集重训的 C-State-Scratch 在第 1 代也崩到 2.67%——排除了“连续权重后训练造成遗忘”的解释，根因在于监督数据分布本身。",
         f"机理定位（用训练指标定量说明）：第 1 代 U-WT 的新标签初始 MSE（loss_before）仅约 {np.mean([r['train']['loss_before'] for r in d['generations'][0]['arms']['U-WT']['runs']]):.4f}，训练后参数相对 PI0 的 L2 漂移约 {_arm_train_drift(d['generations'][0], 'U-WT'):.2f}；而 C-State 的 loss_before 高达 {np.mean([r['train']['loss_before'] for r in d['generations'][0]['arms']['C-State']['runs']]):.3f}（约 20 倍），训练将权重推离了 PI0 约 {_arm_train_drift(d['generations'][0], 'C-State'):.2f}（约 3 倍 L2 距离），且训完残差仍高达 0.06。说明在学生大量失败/不可恢复状态上，纯几何教师标签与学生原有行为相差极大且部分状态本身已难挽回，用纯 MSE 强拟合这些冲突标签会拉坏整个底层策略网络，与 EmbodiRSI 强调的“协作式纠错需保持学生可恢复状态分布”以及 F4R“先重构合理失败条件再做训练”的思路形成直接呼应" + cite("embodirsi", "f4r") + "。",
@@ -248,8 +250,11 @@ def add_corr_word(doc, M):
             mm = vv["mean"]
             mb = vv["mcnemar_vs_B0"]["main"]
             mr = f.get("mcnemar_vs_R0", {}).get(vk, {}).get("main", {})
+            vk_cn = {"R0_AllFail_w25_lr2e4": "R0 原配方复现", "R1_WindowFilterOnly": "R1 仅窗口过滤",
+                     "R2_TrustRegion": "R2 低学习率+L2锚定", "R3_Combined": "R3 过滤+L2锚定",
+                     "R4_DAggerHybrid": "R4 教师轨迹混合"}.get(vk, vk)
             frows.append([
-                vk, f"lr={vv['lr']}, ep={vv['epochs']}, λ={vv['l2_lam']}",
+                vk_cn, f"lr={vv['lr']}, ep={vv['epochs']}, λ={vv['l2_lam']}",
                 f"{100*mm['lad']:.2f}% / {100*mm['main_pooled_sr']:.2f}%",
                 f"{100*mm['lvl1']:.1f}%", f"{vv['mean_param_l2']:.2f}",
                 f"b={mb['b']}/c={mb['c']}, p={_fp(_p_exact(mb['b'], mb['c']))}",
@@ -264,8 +269,10 @@ def add_corr_word(doc, M):
         best_v = f["variants"][best_k]
         r0_mb = f["variants"]["R0_AllFail_w25_lr2e4"]["mcnemar_vs_B0"]["main"]
         bullets(doc, [
-            f"改进验证结果：5 组方案中没有一组恢复到 B0 基线（梯级 {100*f['b0']['lad']:.2f}%）。表现最好的 {best_k}（50% 教师在线执行轨迹 + 50% 过滤后窗口状态标签、低学习率 + L2 锚定）梯级均 SR 为 {100*best_v['mean']['lad']:.2f}%（主合并 SR {100*best_v['mean']['main_pooled_sr']:.2f}%），相对 B0 仍显著偏低（McNemar b={best_v['mcnemar_vs_B0']['main']['b']}/c={best_v['mcnemar_vs_B0']['main']['c']}，p={_fp(_p_exact(best_v['mcnemar_vs_B0']['main']['b'], best_v['mcnemar_vs_B0']['main']['c']))}）。各组完整 p 值见表 5-15。",
-            f"剂量-反应单调规律（本组对照最有价值的机理证据）：梯级均 SR 随“纯教师在线轨迹占比”和“权重约束强度”单调变化——无约束纯学生状态重标注 R0 崩塌至 {100*f['variants']['R0_AllFail_w25_lr2e4']['mean']['lad']:.2f}%（L2 漂移 {f['variants']['R0_AllFail_w25_lr2e4']['mean_param_l2']:.2f}）；仅做窗口过滤的 R1 为 {100*f['variants']['R1_WindowFilterOnly']['mean']['lad']:.2f}%（漂移 {f['variants']['R1_WindowFilterOnly']['mean_param_l2']:.2f}，说明关键窗口前的状态标签同样与学生原策略冲突剧烈）；仅加低学习率+L2 锚定的 R2 把权重漂移压到 {f['variants']['R2_TrustRegion']['mean_param_l2']:.3f}（约为 R0 的 1/8），但梯级 SR 仍只有 {100*f['variants']['R2_TrustRegion']['mean']['lad']:.2f}%；将 50% 监督替换为教师真实在线执行的轨迹（R4）后漂移进一步降至 {best_v['mean_param_l2']:.2f}、SR 回升到 {100*best_v['mean']['lad']:.2f}%，与纯教师演示 U-WT（约 32%）之间的差距来自其中仍混入的 50% 状态重标注标签。这定量证明了：对低层连续动作 MLP 而言，监督轨迹是否来自教师真实执行的在线状态分布是成败关键，单纯靠减少权重漂移或筛选时间窗无法挽救与学生策略分布严重冲突的状态重标注监督。",
+            f"改进验证结果：5 组方案中没有一组恢复到 B0 基线（梯级 {100*f['b0']['lad']:.2f}%）。表现最好的 {best_k}（50% 教师在线执行轨迹 + 50% 过滤后窗口状态标签、低学习率 + L2 锚定）梯级均 SR 为 {100*best_v['mean']['lad']:.2f}%（主合并 SR {100*best_v['mean']['main_pooled_sr']:.2f}%），相对 B0 仍显著偏低（McNemar b={best_v['mcnemar_vs_B0']['main']['b']}/c={best_v['mcnemar_vs_B0']['main']['c']}，p={_fp(_p_exact(best_v['mcnemar_vs_B0']['main']['b'], best_v['mcnemar_vs_B0']['main']['c']))}）。各组完整 p 值见表 5-12。",
+            f"剂量-反应规律之一（光靠筛时间窗没用）：无约束纯学生状态重标注 R0 崩塌至 {100*f['variants']['R0_AllFail_w25_lr2e4']['mean']['lad']:.2f}%（权重 L2 漂移 {f['variants']['R0_AllFail_w25_lr2e4']['mean_param_l2']:.2f}）；只保留失败关键相位前窗口的 R1 为 {100*f['variants']['R1_WindowFilterOnly']['mean']['lad']:.2f}%（漂移 {f['variants']['R1_WindowFilterOnly']['mean_param_l2']:.2f}）。说明即便在失败关键相位附近，教师给出的动作与学生原行为依然冲突剧烈。",
+            f"剂量-反应规律之二（光靠锁住权重漂移也不够）：加低学习率与 L2 锚定正则后，R2 的权重漂移被压到 {f['variants']['R2_TrustRegion']['mean_param_l2']:.3f}（只有 R0 的约九分之一），但梯级 SR 仍只有 {100*f['variants']['R2_TrustRegion']['mean']['lad']:.2f}%。可见问题不只是“权重改得太多”，而是这些状态-动作标签本身在教策略做出与原策略分布不一致的选择。",
+            f"剂量-反应规律之三（混入教师真实在线轨迹最有效）：把一半监督换成教师真实在线执行的轨迹（R4）后，权重漂移降到 {best_v['mean_param_l2']:.2f}，梯级 SR 回升到 {100*best_v['mean']['lad']:.2f}%；它与纯教师演示 U-WT（约 32%）之间剩余的差距，正好对应其中仍混入的那 50% 状态重标注标签。一句话总结：对底层连续动作网络，教它“老师自己实际怎么做”（在线轨迹示范）远比教它“在你走歪的地方你该往哪跳”有效。",
             "对项目自进化架构的战略启示：低层连续关节/末端动作层面上的“拿学生失败状态直接做教师 MSE 重标注”极易把策略拉崩，且低层专家完整演示在难桶上产率很低。因此在本项目的分层自进化框架中，自进化更应发生在① 高层紧凑离散规划 DSL 的正确原语序列纠错（符号标签空间离散、语法可核验、标签无连续冲突，原子整数 DSL 已证明训练后可达 100% 精度）与② 外部 Harness 原子级容错/路由规则进化（AtomHarness 式）上；若对底层动作模型做权重更新，应优先采用带回放约束的策略梯度/离线 RL 价值目标（或对教师执行轨迹做在线 DAgger 噪声混合 + 强 KL/L2 约束），而非对不可恢复学生状态做纯行为克隆 MSE 重标注。",
         ])
 
@@ -276,7 +283,7 @@ def add_corr_ppt(prs, M, pg):
     f = _load("followup_trustregion.json")
     if d is None:
         return pg
-    s1 = blank_slide(prs, "自进化改进（#3 上）：LLM 归因准确可用，但直接状态重标注会拉崩底层策略", "LLM 归因模块在 149 本地 qwen4-basalt 实测；权重后训练主对照因 149 sshd 故障在 5090desktop 同机自洽跑完（B0 梯级 32.67%）", pg)
+    s1 = blank_slide(prs, "自进化改进（#3 上）：LLM 归因准，但状态重标注会拉崩策略", "LLM 归因模块在 149 本地 qwen4-basalt 实测；权重后训练主对照因 149 sshd 故障在 5090desktop 同机自洽跑完（B0 梯级 32.67%）", pg)
     pg += 1
     add_pic_fit(s1, make_main_fig(d, pilot), 0.25, 1.16, 12.85, 3.95)
     pa = pilot["attribution"]

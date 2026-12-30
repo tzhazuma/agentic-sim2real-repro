@@ -10,8 +10,27 @@ def h3(doc, text):
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(7)
     p.paragraph_format.space_after = Pt(3)
+    p.paragraph_format.keep_with_next = True
     r = p.add_run(text)
     set_run_font(r, size=11.5, bold=True, color=(0x24, 0x40, 0x6A))
+    return p
+
+
+def takeaway(doc, text):
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(2)
+    p.paragraph_format.space_after = Pt(6)
+    p.paragraph_format.left_indent = Inches(0.12)
+    pPr = p._p.get_or_add_pPr()
+    shd = OxmlElement("w:shd")
+    shd.set(qn("w:val"), "clear")
+    shd.set(qn("w:color"), "auto")
+    shd.set(qn("w:fill"), "EEF4FC")
+    pPr.append(shd)
+    r1 = p.add_run("一句话结论：")
+    set_run_font(r1, size=10.5, bold=True, color=(0x1B, 0x4F, 0x91))
+    r2 = p.add_run(text)
+    set_run_font(r2, size=10.5, bold=False, color=(0x22, 0x2B, 0x38))
     return p
 
 
@@ -52,6 +71,7 @@ def tcap(doc, text):
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Pt(6)
     p.paragraph_format.space_after = Pt(3)
+    p.paragraph_format.keep_with_next = True
     r = p.add_run(text)
     set_run_font(r, size=9.5, bold=True, color=(0x1B, 0x2A, 0x4A))
     return p

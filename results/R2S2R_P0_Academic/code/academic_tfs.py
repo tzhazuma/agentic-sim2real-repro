@@ -5,7 +5,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from docx_helpers import add_fig
-from academic_docx import h3, rich_para, ctable
+from academic_docx import h3, rich_para, ctable, takeaway
 from ppt_helpers import blank_slide, add_box, add_pic_fit
 from ppt_slides_done import GREEN_BG, GREEN_BD, WARN_BG, ACCENT
 
@@ -80,6 +80,7 @@ def add_tfs_word(doc, M):
     cost = d.get("collection_cost", {})
 
     h3(doc, "5.4.1  失败模式定向场景采样（TFS）对比同预算均匀采样（本轮新增自进化实验）")
+    takeaway(doc, "即使把场景细分到摩擦和质量维度、专门挑当前容易失败的参数区域去练，3 代之后和同样预算下均匀随机练依然没有显著差别（合并 McNemar p=1.0）。这说明自进化瓶颈不在“去哪里采数据”这么简单。")
     rich_para(doc, [
         "实验动机：前一阶段 F1-E 发现“临界通过率采样 E”与均匀采样 U 无显著差异，归因于所有测试档通过率都挤在 20%–36% 窄带导致权重近似均匀。本轮 TFS 在参数空间与权重机制上做两处本质扩展：(1) 采样空间从一维位置尺度 s_env 扩展为",
         ("位置尺度分箱 × 摩擦 μ_scale（三档：0.7–1.45）× 质量 m_scale（两档：0.8–1.35）的多维联合网格桶", True),
@@ -105,9 +106,12 @@ def add_tfs_word(doc, M):
         if isinstance(cost.get(br), dict):
             cb = cost[br]
             cs_lines.append(f"{br} 组累计成功演示 {cb.get('total_success')} 条、总尝试 {cb.get('total_attempted')} 次、平均教师采集成功率 {100*float(np.mean(cb.get('teacher_sr', [0]))):.1f}%")
+    pool_m = mcn.get("_ALL_SETS_POOLED", {})
+    per_ps = [v["p"] for k, v in mcn.items() if k != "_ALL_SETS_POOLED" and isinstance(v, dict) and "p" in v]
     bullets(doc, [
-        "教师采集成本与预算公平性：" + ("；".join(cs_lines) if cs_lines else "E 与 U 设置相同成功演示预算目标与训练超参数，详见配置 JSON") + "。",
-        f"第 3 代配对 McNemar 精确检验（p 值，b 为 TFS 胜 U 负不一致对数、c 为 U 胜 TFS 负对数）：" + "；".join(mcn_items[:8]) + ("（其中 `_ALL_SETS_POOLED` 为全测试集合并检验）" if "_ALL_SETS_POOLED" in mcn else "。"),
+        "预算公平性：两组每代教师尝试次数都是 300 次（完全相等）；" + ("；".join(cs_lines) if cs_lines else "两组训练超参数也一致。"),
+        f"合并统计检验（480 个配对测试回合）：定向组独胜 {pool_m.get('b_E_only', '-')} 次、均匀组独胜 {pool_m.get('c_U_only', '-')} 次，McNemar 精确双侧 p={pool_m.get('p', 1.0):.4g}。",
+        (f"各分档单独检验的 p 值范围在 {min(per_ps):.2f}–{max(per_ps):.2f} 之间，没有任何一档达到 p<0.05 的显著差异。" if per_ps else "各分档检验均无显著差异。"),
     ])
     # Honest conclusion sentence based on pooled p
     p_pool = mcn.get("_ALL_SETS_POOLED", {}).get("p", None)
@@ -127,7 +131,7 @@ def add_tfs_ppt(prs, M, pg):
     mcn_root = d.get("mcnemar_gen3_E_vs_U", {})
     mcn = mcn_root.get("per_set", mcn_root)
     p_pool = mcn.get("_ALL_SETS_POOLED", {}).get("p", None)
-    s = blank_slide(prs, "RQ4 结果（二）：失败模式定向场景采样（TFS）能否打破 E≈U 边界？", "新增摩擦 μ 与质量 m 物理维度分箱 + 主导失败类型加权，同样本预算、2 训练种子跑 3 代", pg)
+    s = blank_slide(prs, "RQ4 结果（二）：失败定向场景采样能否胜过均匀采样？", "加入摩擦 μ、质量 m 分箱与主导失败类型加权，同样本预算、2 训练种子跑 3 代", pg)
     pg += 1
     add_pic_fit(s, fig_p, 0.35, 1.2, 12.65, 3.95)
     g3 = d["generations"][-1]

@@ -143,7 +143,7 @@ def add_cover_ppt(prs):
     tb(1.15, 0.6, "学术研究报告  |  ACADEMIC RESEARCH REPORT", 16, RGBColor(0x4C, 0xD9, 0xA4), True)
     tb(2.35, 1.8, "面向家庭操作的分层容错机器人系统\n与 Real2Sim2Real 自进化机制研究", 34, RGBColor(0xFF, 0xFF, 0xFF), True)
     tb(4.35, 0.7, "F1/F2 基础能力、P0 扩展改进与 2024–2026 最新文献综述", 18, RGBColor(0xC9, 0xD6, 0xEA))
-    tb(5.55, 1.2, "汇报日期：2026 年 12 月 30 日\n实验平台：MuJoCo PiPER · Isaac Sim 5.1 (RUABench) · LIBERO-Plus · RoboTwin 2.0 · RTX 5090 集群\n统计规范：固定锚点与校准种子分离 · 配对 McNemar 精确检验 · 干净重载与规则核对分列", 12.5, RGBColor(0x9F, 0xB2, 0xD0))
+    tb(5.55, 1.2, "汇报日期：2026 年 12 月 31 日（清晰修订版）\n实验平台：MuJoCo PiPER · Isaac Sim 5.1 (RUABench) · LIBERO-Plus · RoboTwin 2.0 · RTX 5090 集群\n统计规范：固定锚点与校准种子分离 · 配对 McNemar 精确检验 · 干净重载与规则核对分列", 12.5, RGBColor(0x9F, 0xB2, 0xD0))
     return s
 
 
@@ -167,7 +167,7 @@ def main():
 
     h1(doc, "5  实验结果与分析（Results）")
     rich_para(doc, [
-        "本章按四个研究问题（RQ1–RQ4）组织全部对照与消融实验，并在 5.5 节汇总数字孪生标定、布料物理参数修正、冻结安全基准与 RUABench 公开基准验证结果。所有表格中的模型规划指标均为干净重载结果，“模型纯输出”与“加确定性规则核对”严格分列；所有闭环控制对比均明确标注有效回合数 n 与配对 McNemar 精确检验 p 值。"
+        "本章用四条主线把实验讲清楚：5.1 看安全怎么兜底与预检为什么在线不灵；5.2 看规划指令怎么做到又短又准；5.3 看底层控制哪条路线最抗延迟；5.4 看仿真自进化采样与纠错训练哪些有效、哪些帮倒忙；5.5 再汇总场景标定、物理修正、公开基准与包裹编号识别等支撑实验。每节开头都有浅蓝底的“一句话结论”，方便快速通读。所有数字均来自真实仿真与落盘干净重载结果，“纯模型输出”与“加规则核对”严格分列，关键配对比较都给出精确 McNemar 检验 p 值。"
     ])
 
     h2(doc, "5.1  RQ1：力安全、跨臂容错与执行前预检")
@@ -208,6 +208,23 @@ def main():
     ])
 
     renumber_captions(doc)
+    # validate all body table/figure cross-references point to an existing caption number
+    cap_nums = set()
+    for p in doc.paragraphs:
+        t = p.text.strip()
+        m = re.match(r"^(图|表)\s*\d+-\d+\s", t)
+        if m and p.runs:
+            sz = p.runs[0].font.size.pt if p.runs[0].font.size else 0
+            if abs(sz - 9.0) < 0.2 or abs(sz - 9.5) < 0.2:
+                cap_nums.add(t.split()[0] + " " + t.split()[1])
+    for p in doc.paragraphs:
+        t = p.text.strip()
+        if re.match(r"^(图|表)\s*\d+-\d+", t):
+            continue
+        for m in re.finditer(r"(表|图)\s*(\d+-\d+)", t):
+            lbl = f"{m.group(1)} {m.group(2)}"
+            if int(m.group(2).split("-")[0]) != 0:
+                assert lbl in cap_nums, f"Dangling cross-reference {lbl} in: {t[:90]}"
     doc.save(OUT_DOCX)
     print("SAVED DOCX:", OUT_DOCX)
 

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import os, json
 from docx_helpers import add_fig, bullets
-from academic_docx import h3, rich_para, ctable
+from academic_docx import h3, rich_para, ctable, takeaway
 from ppt_helpers import blank_slide, add_box, add_pic_fit
 from ppt_slides_done import GREEN_BG, GREEN_BD, WARN_BG, ACCENT
 
@@ -14,21 +14,22 @@ def add_p01_word(doc, M):
     cf = json.load(open(os.path.join(R, "cont_fix_results.json"), encoding="utf-8"))
 
     h3(doc, "5.1.3  P0-1：统一安全容错栈在冻结 Benchmark 上的跨分布检验与机理修正")
+    takeaway(doc, "把旧场景调好的安全参数原样搬进新布局会严重掉成功率（33.3%）；查到是逐点路径抖动误触发持续刹车后，改成端点平滑关节插值并在独立校准集选阈值，留出测试池成功率从 58.3% 升到 85.4% 且不增加碰撞。")
     rich_para(doc, [
         "实验动机与设计：前一阶段 F1-A v3 在其原测试集上取得了极高成功率与零严重碰撞，但能否直接迁移到哈希冻结的家庭安全 Benchmark v1.0 的未筛选随机布局上？本实验在独立目录中实现可插拔的 StackV2Physics（直接继承 F1-A v3 的 DualGateSkillV3，实现保真校验：抽样试次与原函数逐字段完全一致），并在冻结锚点种子（810001–810016，n=48）与独立进化池种子（910001–910016，n=48）上分别测试两种参数口径——StackV2_p3（只改机制、沿用冻结基准 g1(75,25,0.18) 阈值广播）与 StackV2_v3（F1-A v3 的 V3a 阈值 (60,20,0.12,140,45,0.25)），与冻结报告中的 R_task_only 及 R_safe_harness 逐种子配对计算 McNemar。原 Benchmark 目录文件未被修改（SHA256 校验通过）。",
     ])
-    ctable(doc, "表 5-3  FaultTolerantStack v2 物理安全内核在冻结锚点与留出进化池上的结果演进", ["方法（参数口径）", "冻结锚点 SR / CR_sev", "锚点相对 P6 的 McNemar p", "进化留出池 SR / CR_sev", "进化池相对 P6 的 McNemar p"], [
-        ["R_task_only（无安全门）", "75.0% / 100.0%", "基线对照", "56.3% / 100.0%", "基线对照"],
-        ["R_safe_harness（P6 安全路由）", "64.6% / 31.3%", "—", "58.3% / 41.7%", "—"],
-        ["直接移植 StackV2_p3（密插值）", "52.1% / 47.9%", "SR p=0.210 / CR p=0.134", "62.5% / 31.3%", "SR p=0.754 / CR p=0.302"],
-        ["直接移植 StackV2_v3（密插值）", "33.3% / 52.1%", f"SR p=0.000275 / CR p=0.041", "58.3% / 27.1%", "SR p=1.0 / CR p=0.144"],
-        ["连续无停顿插值 Cont_v3", f"{100*cf['anchor_summary']['Cont_v3']['sr']:.1f}% / {100*cf['anchor_summary']['Cont_v3']['severe_cont']:.1f}%",
-         f"SR p={cm['Cont_v3']['anchor_vs_harness']['mcnemar_sr']['p']:.3f}", f"{100*cf['anchor_summary']['Cont_v3_evo']['sr']:.1f}% / {100*cf['anchor_summary']['Cont_v3_evo']['severe_cont']:.1f}%",
-         f"SR p={cm['Cont_v3']['evo_vs_harness']['mcnemar_sr']['p']:.3f}"],
-        [f"机理修正 JointCal {tuple(jc['selected_params'])}", f"{100*jc['anchor_summary']['sr']:.1f}% / {100*jc['anchor_summary']['severe_cont']:.1f}%",
-         f"SR p={jc['mcnemar_anchor_vs_R_safe_harness']['mcnemar_sr']['p']:.3f} / CR p<0.001", f"{100*jc['evo_summary']['sr']:.1f}% / {100*jc['evo_summary']['severe_cont']:.1f}%",
-         f"SR p={jc['mcnemar_evo_vs_R_safe_harness']['mcnemar_sr']['p']:.4f} / CR p={jc['mcnemar_evo_vs_R_safe_harness']['mcnemar_sev']['p']:.2f}"],
-    ], font_size=7.8)
+    ctable(doc, "表 5-3  统一安全容错栈在冻结锚点集与留出进化池上的对比（CR 指严重碰撞率 CR_sev）", ["方法", "冻结锚点 SR / CR", "锚点配对 p（SR / CR）", "留出池 SR / CR", "留出池配对 p（SR / CR）"], [
+        ["无安全门基线", "75.0% / 100.0%", "基线参照", "56.3% / 100.0%", "基线参照"],
+        ["P6 安全路由（基线）", "64.6% / 31.3%", "对照锚点", "58.3% / 41.7%", "对照锚点"],
+        ["直接移植（基准阈值+密插值）", "52.1% / 47.9%", "0.210 / 0.134", "62.5% / 31.3%", "0.754 / 0.302"],
+        ["直接移植 v3 阈值（密插值）", "33.3% / 52.1%", "0.00028 / 0.041", "58.3% / 27.1%", "1.000 / 0.144"],
+        ["连续插值过渡版（旧阈值）", f"{100*cf['anchor_summary']['Cont_v3']['sr']:.1f}% / {100*cf['anchor_summary']['Cont_v3']['severe_cont']:.1f}%",
+         f"{cm['Cont_v3']['anchor_vs_harness']['mcnemar_sr']['p']:.3f} / —", f"{100*cf['anchor_summary']['Cont_v3_evo']['sr']:.1f}% / {100*cf['anchor_summary']['Cont_v3_evo']['severe_cont']:.1f}%",
+         f"{cm['Cont_v3']['evo_vs_harness']['mcnemar_sr']['p']:.3f} / —"],
+        ["机理修正版（独立校准阈值）", f"{100*jc['anchor_summary']['sr']:.1f}% / {100*jc['anchor_summary']['severe_cont']:.1f}%",
+         f"{jc['mcnemar_anchor_vs_R_safe_harness']['mcnemar_sr']['p']:.3f} / <0.001", f"{100*jc['evo_summary']['sr']:.1f}% / {100*jc['evo_summary']['severe_cont']:.1f}%",
+         f"{jc['mcnemar_evo_vs_R_safe_harness']['mcnemar_sr']['p']:.4f} / {jc['mcnemar_evo_vs_R_safe_harness']['mcnemar_sev']['p']:.2f}"],
+    ], font_size=8.0)
     add_fig(doc, os.path.join(M, "figs", "fig_p0_stackv2_full.png"), width_in=6.6, caption="图 5-4  FaultTolerantStack v2 在冻结锚点、留出进化池与故障自愈子基准上的完整演进对比")
 
     bullets(doc, [
@@ -49,7 +50,7 @@ def add_p01_word(doc, M):
 
 
 def add_p01_ppt(prs, M, pg):
-    s = blank_slide(prs, "RQ1 扩展（P0-1）：StackV2 在冻结基准上的负迁移、消融与机理修正", "完整呈现“发现跨分布失败 → 受控消融定位根因 → 校准选参改进 → 留出验证”的科学闭环", pg)
+    s = blank_slide(prs, "RQ1 扩展：统一安全容错栈换场景为何掉分，如何修正？", "从“直接照搬旧参数掉分 → 消融找到抖动误触发根因 → 独立种子选阈值改进 → 留出池验证双赢”", pg)
     pg += 1
     add_pic_fit(s, os.path.join(figs(M), "fig_p0_stackv2_full.png"), 0.25, 1.18, 12.85, 4.05)
     add_box(s, 0.45, 5.25, 6.15, 1.8, "负迁移与根因（诚实报告）", [

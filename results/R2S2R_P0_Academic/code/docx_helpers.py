@@ -45,6 +45,7 @@ def h1(doc, text):
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(14)
     p.paragraph_format.space_after = Pt(6)
+    p.paragraph_format.keep_with_next = True
     r = p.add_run(text)
     set_run_font(r, size=16, bold=True, color=(0x1B, 0x2A, 0x4A))
     return p
@@ -54,6 +55,7 @@ def h2(doc, text):
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(10)
     p.paragraph_format.space_after = Pt(4)
+    p.paragraph_format.keep_with_next = True
     r = p.add_run(text)
     set_run_font(r, size=13, bold=True, color=(0x2E, 0x6F, 0xC9))
     return p
@@ -114,6 +116,7 @@ def table(doc, headers, rows, font_size=9.0):
 def add_fig(doc, path, width_in=6.6, caption=None):
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.keep_with_next = True
     r = p.add_run()
     r.add_picture(path, width=Inches(width_in))
     if caption:

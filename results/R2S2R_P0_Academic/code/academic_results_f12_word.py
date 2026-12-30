@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import os, json
 from docx_helpers import h1, h2, add_fig, bullets, table, para
-from academic_docx import h3, rich_para, ctable
+from academic_docx import h3, rich_para, ctable, takeaway
 from academic_refs import cite
 
 
@@ -11,6 +11,7 @@ def _L(M, rel):
 
 def add_f1ab_word(doc, M):
     h3(doc, "5.1.1  分级力安全壳实验（F1-A）")
+    takeaway(doc, "给安全层加上“硬物严刹车、轻杂物宽容”的分级力阈值与直线退开策略后，强物理扰动下成功率保持 97.5%，严重碰撞率从 22.5% 降到 0%。")
     v1 = _L(M, "f1a/f1a_results_v1.json")["formal_summary"]
     v2 = _L(M, "f1a/f1a_v2_results.json")["formal_summary"]
     v3 = _L(M, "f1a/f1a_v3_results.json")["formal_summary"]
@@ -26,9 +27,8 @@ def add_f1ab_word(doc, M):
             for src in (v3, v2, v1):
                 if lv in src and rt in src[lv]:
                     s = src[lv][rt]; break
-            sr_s = f"{100*s['sr']:.1f}%" + ("（加粗）" if rt == "F1_v3" else "")
             rows.append([lbl if rt == "R_task_only" else "", mlbl, f"{100*s['sr']:.1f}%", f"{100*s['severe_cont']:.1f}%", f"{s['fmed']:.1f} N"])
-    ctable(doc, "表 5-1  F1-A 各方法在四档测试集上的成功率与连续严重碰撞率", ["测试档", "方法", "SR", "CR_sev", "中位接触力"], rows, font_size=8.5)
+    ctable(doc, "表 5-1  F1-A 各方法在四档测试集上的成功率与连续严重碰撞率", ["测试档", "方法", "成功率 SR", "严重碰撞率", "中位接触力"], rows, font_size=8.5)
     add_fig(doc, os.path.join(M, "figs", "fig_f1a_sr_collision.png"), width_in=6.4, caption="图 5-1  F1-A 各版本与基线在四个测试档上的 SR 与 CR_sev 对比")
     p_l4 = mc["L4_severe_physics__F1_v3_vs_R_safe_harness"]["mcnemar_severe"]["p"]
     p_x2 = mc["X2_bias7cm__F1_v3_vs_R_task_only"]["mcnemar_severe"]["p"]
@@ -38,6 +38,7 @@ def add_f1ab_word(doc, M):
     ])
 
     h3(doc, "5.1.2  跨臂容错接管实验（F1-B）")
+    takeaway(doc, "当料篮被推出或方块滑脱导致一只手够不到时，允许换另一只手接管（跨臂改写）能把恢复率拉到 100%，而只准本臂重试会大量失败。")
     fb = _L(M, "f1b/f1b_results_formal_final.json")
     s = fb["summary"]; mcb = fb["mcnemar"]
     rich_para(doc, [
@@ -45,7 +46,7 @@ def add_f1ab_word(doc, M):
     ])
     faults = [("no_fault", "无故障"), ("topcam_blackout", "顶视黑屏"), ("wrist_blackout", "腕部黑屏"), ("basket_push_out", "料篮推出"), ("block_slip_out", "块滑脱")]
     rows = []
-    for pk, pl in [("OpenLoop", "OpenLoop"), ("StockClosedLoop", "StockClosedLoop"), ("FT_LocalOnly", "FT_LocalOnly"), ("FT_CrossArm", "FT_CrossArm（本文）")]:
+    for pk, pl in [("OpenLoop", "开环（无反馈）"), ("StockClosedLoop", "普通闭环重试"), ("FT_LocalOnly", "只准本臂重试"), ("FT_CrossArm", "允许跨臂接管（本文）")]:
         rows.append([pl] + [f"{100*s[pk][fk]['sr']:.1f}%" for fk, _ in faults])
     ctable(doc, "表 5-2  F1-B 四种策略在五种条件下的成功率 SR（每格 n=30，全新种子）", ["策略"] + [x[1] for x in faults], rows, font_size=8.8)
     add_fig(doc, os.path.join(M, "figs", "fig_f1b_crossarm.png"), width_in=6.4, caption="图 5-2  F1-B 跨臂接管与三条基线的成功率对比")
@@ -60,6 +61,7 @@ def add_f2a_word(doc, M):
     d = _L(M, "f2a/f2a_results.json")
     routes = d["routes"]
     h3(doc, "5.3.1  三条底层路线在统一安全壳与延迟协议下的对比（F2-A）")
+    takeaway(doc, "同样力安全壳与延迟规则下，规则伺服最抗延迟；3B 视觉语言模型直出动作每次推理约 0.39 秒，在严格实时协议下被迫原地保持上一动作，成功率跌到 0%。")
     rich_para(doc, [
         "实验设计：在 MuJoCo 场景 07_scene.xml 下，为五条策略（含三条主路线与一个初始 MLP 学生参考）配置完全相同的力安全壳（F_gate=19.0 N，在 24 个独立标定种子上按碰撞力 p99 选定，超限后执行 6 步抬升撤退）与两种时间协议（offline 推理不计仿真时间；rt_1.0 推理期间以 ΔEEF=0 保持上一动作推进物理）。测试集为 32 个配对种子（16 个 E_mid + 16 个 E_hard），AT 定义为 AT = success·max(0, 1 − t_sim/12 s)。",
     ])
@@ -76,7 +78,7 @@ def add_f2a_word(doc, M):
         sr_ = routes[k]["protocols"]["rt_1.0"]["summary"]
         rows.append([labels[k], f"{100*so['sr']:.1f}% / {so['mean_at']:.3f}", f"{100*sr_['sr']:.1f}% / {sr_['mean_at']:.3f}",
                      f"{so['mean_infer_ms']:.3f} ms", f"{100*so['trigger_rate']:.1f}%", f"{so['mean_peak_collision_force_N']:.2f} N"])
-    ctable(doc, "表 5-6  F2-A 五条策略在 offline / rt_1.0 协议下的 SR、AT、推理延迟与力安全指标", ["策略", "offline SR/AT", "rt_1.0 SR/AT", "单次推理延迟", "力门触发率", "平均峰值力"], rows, font_size=8.2)
+    ctable(doc, "表 5-6  F2-A 五条策略在离线 / 1.0x 实时协议下的成功率、AT、推理延迟与力安全指标", ["策略", "离线 SR/AT", "1.0x 实时 SR/AT", "单次推理延迟", "力门触发率", "平均峰值力"], rows, font_size=8.2)
     add_fig(doc, os.path.join(M, "figs", "fig_f2a_routes.png"), width_in=6.5, caption="图 5-5  F2-A 五条策略的 SR、AT-Score 与推理延迟/力门触发率对比")
 
     pt = d["paired_tests"]
@@ -102,6 +104,7 @@ def add_f2b_word(doc, M):
     lam2b = _L(M, "f2b/lam_v2b_eval.json")
     sup = _L(M, "f2b/lam_supervised_ablation.json")
     h3(doc, "5.4.2  LAM 潜动作保真度与 Fast-WAM 离线预检（F2-B）")
+    takeaway(doc, "仅靠相邻视频帧画面重建学出的“潜动作码”解不出精细关节动作，误差明显高于直接用动作标签监督学习的基线；而世界模型离线识别高风险片段很准，但这份离线准头到在线闭环里没能直接变现。")
     rich_para(doc, [
         "LAM 实验设计：在本地 PiPER 8 个任务的顶视视频（帧对间隔 H=6 帧 = 0.2 s，训练对 8508、测试对 1910）上训练 VQ-VAE 潜动作编码器（K=256，嵌入维 64），仅用图像帧对重建、不用 action 标签训练码本；随后对齐到未来 6 步关节角度增量（度），与相同骨干、相同数据和训练步数的直接 BC 策略比较动作块预测 MAE。",
     ])
@@ -128,6 +131,7 @@ def add_f2c_and_bench_word(doc, M):
     bt = _L(M, "f2ca/build_twin_outputs/error_report.json")
     p4 = _L(M, "f2cb_cloth_p4_summary.json")
     h3(doc, "5.5.1  一键标定与蓝毛巾布料参数修正（F2-C）")
+    takeaway(doc, "标定工具在没见过的机位上把三维点投回照片的误差远小于 1.5 像素门槛；布料参数自动搜索后轮廓重合度（IoU）也达到 0.6 验收线。由于本批照片未包含机械臂本体，机械臂掩码 IoU 如实留待补拍验收。")
     rich_para(doc, [
         "方法与结果：build_twin.py 在 85 张实验室实拍照片（1920 px 工作宽）中自动筛出 15 张有效 ChArUco 视图，以 11 视图拟合共享焦距 f（2964.94 px，f/宽≈1.545）并在 4 个完全留出的机位上只解外参。留出内点平均重投影误差为",
         (f"{bt['held_out_inlier_reproj_mean_px']:.3f} px（目标 <1.5 px，达标）", True),
@@ -148,6 +152,7 @@ def add_f2c_and_bench_word(doc, M):
     add_fig(doc, os.path.join(M, "figs", "fig_f2cb_cloth_overlay.png"), width_in=6.2, caption="图 5-9  蓝毛巾折叠像素级叠加：绿=仿真与真实重合，蓝=仅真实，橙=仅仿真")
 
     h3(doc, "5.5.2  冻结安全 Benchmark v1.0 与外部基准接入（F2-D）")
+    takeaway(doc, "我们把安全、延迟和故障恢复测试封装成哈希锁死的固定基准（改一行评测代码都会触发校验报警），保证后续对比不“换考卷”；外部公开基准 LIBERO-Plus 与 RoboTwin 的环境链路也已顺利跑通。")
     b = _L(M, "f2d/family_safety_bench_v1/bench_v1_baseline_report.json")
     lib = _L(M, "f2d/p6_libero_plus_ext_results.json")
     subs = b["subbenchmarks"]

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import os, json
 from docx_helpers import add_fig
-from academic_docx import h3, rich_para, ctable
+from academic_docx import h3, rich_para, ctable, takeaway
 from academic_refs import cite
 from ppt_helpers import blank_slide, add_box, add_pic_fit
 from ppt_slides_done import GREEN_BG, GREEN_BD, WARN_BG, ACCENT
@@ -28,7 +28,8 @@ def add_wam_online_word(doc, M):
     dg = x["DIAG_risk_stats"]
     mc = x["paired_tests"]
 
-    h3(doc, "5.1.4  WAM 执行前预检的在线闭环干预消融（本轮新增多臂+频率匹配对照）")
+    h3(doc, "5.1.4  WAM 执行前预检的在线闭环干预消融（停顿减速与频率匹配对照）")
+    takeaway(doc, "离线 AUROC 0.905 的高精度风险信号，一旦在线执行“遇到高分就停顿减速”不仅没涨成功率，还造成越停越触发、越触发越停的恶性循环；换成跨模型分歧信号（D 组）结果也一样。")
     rich_para(doc, [
         "实验设计：为把离线验证的 WAM 风险信号转化为闭环能力，我们在 32 个配对测试种子上对比五种执行条件——A 组（无预检基线，策略为 F2-A 的 π0 MLP，offline SR≈40.6%，单次查询仅约 0.01 ms）、B 组（WAM 预检门控，每 4 步块边界用 Fast-WAM 两次不同去噪种子的 uncond 动作分歧分数 div 做风险度量，当 div > τ 时执行干预：2 步零位移保持 + 2 步动作幅值减半）、C1 组（随机门控，按标定目标触发率 20% 在随机位置干预）、C2 组（匹配 B 组在测试集实际触发的干预次数的随机门控），以及补充的 D 组（跨模型分歧门控：以 uncond 与联合条件动作序列前 16 步平均绝对差 div_cross 作为风险分数，阈值 τ_cross 同样按标定集 20% 触发率选取）。B/C 各组阈值 τ 在 16 个与测试种子完全不相交标定种子（E_mid[16:24]+E_hard[16:24]）上按 div 的 80% 分位选定（τ=",
         (f"{cal['tau']:.4f}，标定触发率 {100*cal['achieved_calib_trigger_rate']:.2f}%", True), "），各臂共享同一力安全壳（F_gate=19 N）。",
@@ -89,7 +90,7 @@ def add_wam_online_ppt(prs, M, pg):
     dg = x["DIAG_risk_stats"]
     btr = x["B_trigger_stats_on_test"]
 
-    s = blank_slide(prs, "RQ1 扩展：WAM 预检在线闭环消融（离线 AUROC 高 ≠ 在线干预有效）", "32 配对种子五组对照（含匹配 B 实测频率的随机对照 C2 与跨模型分歧 D 臂）；阈值仅在 16 个独立标定种子上选", pg)
+    s = blank_slide(prs, "RQ1 扩展：WAM 在线预检为何没帮上忙？", "32 配对种子五组对照（离线 AUROC 0.905，在线停顿减速/跨模型门控均无效；阈值仅在 16 个独立标定种子上选）", pg)
     pg += 1
     fimg = os.path.join(WDIR, "fig_arms_summary.png")
     if os.path.exists(fimg):

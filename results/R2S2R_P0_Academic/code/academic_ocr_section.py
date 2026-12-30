@@ -12,7 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from docx_helpers import add_fig, bullets
-from academic_docx import h3, rich_para, ctable
+from academic_docx import h3, rich_para, ctable, takeaway
 from ppt_helpers import blank_slide, add_box, add_pic_fit
 from ppt_slides_done import GREEN_BG, GREEN_BD, WARN_BG, ACCENT
 
@@ -209,7 +209,8 @@ def _compute_ocr_extra(ocr_runs):
 
 def add_ocr_word(doc, M):
     old, new = load_ocr_data(M)
-    h3(doc, "5.5.4  包裹编号视觉识别扩展：OCR + 视觉伺服策略的多种子四协议复测（本轮新增）")
+    h3(doc, "5.5.4  包裹编号视觉识别扩展：OCR + 视觉伺服策略多种子四协议复测")
+    takeaway(doc, "给视觉伺服加上腕部相机读编号能力后，一旦真正读到并锁定目标编号，任务成功率达到 75%（3/4）且误抓其他编号次数为 0；整体成功率暂未超过基线，主要卡在曲面标签识别覆盖率与移动抓取对准。")
     if not new:
         rich_para(doc, ["已完成包裹白色数字标签模板库构建与 OCR 伺服策略实现，正式批次结果文件尚未落盘；本节不作成功率推断。"])
         return

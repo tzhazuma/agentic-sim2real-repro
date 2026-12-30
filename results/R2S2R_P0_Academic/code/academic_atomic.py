@@ -4,7 +4,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from docx_helpers import add_fig, bullets
-from academic_docx import h3, rich_para, ctable
+from academic_docx import h3, rich_para, ctable, takeaway
 from academic_refs import cite
 from ppt_helpers import blank_slide, add_box, add_pic_fit
 from ppt_slides_done import GREEN_BG, GREEN_BD, WARN_BG, ACCENT
@@ -97,21 +97,23 @@ def add_atomic_word(doc, M):
 
     h2 = __import__("docx_helpers").h2
     h2(doc, "5.2  RQ2：紧凑离散 DSL 规划的数值精度、泛化与 Token 压缩")
-    h3(doc, "5.2.1  前序方法回顾：SFT/RL 与模型汤在干净重载下的权衡（F1-C）")
+    h3(doc, "5.2.1  前序方法回顾：十进制编码下 SFT/RL 与模型汤的表现（F1-C）")
+    takeaway(doc, "在旧的“逐数字 + 小数点”编码上，强化学习能把新句式语义从约 50% 提到约 78%，但离 99.5% 仍差得远；更关键的是外挂 hook 改输出的模型保存重载后会掉点，因此本报告统一以干净重载为准。")
     rich_para(doc, [
-        "在十进制逐位符号编码基础上，前序实验对比了 GRPO 风格结果奖励 RL（best_rl）、均衡难例 SFT（SFT2）与 LoRA 模型汤插值。我们发现一个对工程落地极重要的现象：依赖运行时 forward hook 注入 token 增量的模型在“训练内存中评测”得分很高（SFT2 报 orig/new 100%/94%），但保存落盘重新加载后大幅掉到 84%/71.5%。经张量逐位比对与消融，确认模型权重保存并无丢失，而是过拟合合成小数模板使负号 <NEG> 的 logit 间隔变薄后，hook 加在 logits 上与直接修改权重行的 bfloat16 舍入差异足以翻转 token 预测。因此本报告全部以“无 hook 干净重载”指标为最终依据。",
+        "在早期十进制逐位符号编码上，我们对比了结果奖励强化学习（best_rl）、均衡难例监督微调（SFT2）与模型权重插值（模型汤）。实验暴露了一个很实际的工程陷阱：一些在“训练内存里直接测”得分很高的模型，一旦保存到硬盘再重新加载，分数就明显下滑（例如 SFT2 内存态报原集/新集 100%/94%，重载后掉到 84%/71.5%）。排查后确认权重文件没有存坏，而是这些模型靠运行时 hook（前向钩子）在推理时临时给输出分数加增量；当模型过度拟合小数模板、负号对应的置信优势变薄后，“hook 临时加分”与“直接把增量写进权重矩阵”之间的浮点数舍入细微差别就足以改变预测。因此本报告一律以不挂任何 hook、落盘重新加载后的干净指标为准。",
     ])
     b0 = soup["pure_init_B"]; brl = soup["pure_brl_B"]; bs = soup["soup_a80"]
-    ctable(doc, "表 5-5  十进制紧凑 DSL 各版本干净重载指标与模型汤折中", ["模型（干净重载）", "orig200 语义 / 语法", "new200 语义 / 语法", "平均 token orig/new"], [
+    ctable(doc, "表 5-5  十进制紧凑 DSL 各版本干净重载指标与模型汤折中", ["模型（干净重载）", "原留出集 语义/语法", "新句式集 语义/语法", "平均 token 数（原/新）"], [
         ["初始基线 INIT", f"{100*b0['orig200']['semantic']:.1f}% / {100*b0['orig200']['syntax']:.1f}%", f"{100*b0['new200']['semantic']:.1f}% / {100*b0['new200']['syntax']:.1f}%", f"{b0['orig200']['tok_mean']:.2f} / {b0['new200']['tok_mean']:.2f}"],
         ["RL best_rl（α=1.0）", f"{100*brl['orig200']['semantic']:.1f}% / {100*brl['orig200']['syntax']:.1f}%", f"{100*brl['new200']['semantic']:.1f}% / {100*brl['new200']['syntax']:.1f}%", f"{brl['orig200']['tok_mean']:.2f} / {brl['new200']['tok_mean']:.2f}"],
         ["模型汤 α=0.8", f"{100*bs['orig200']['semantic']:.1f}% / {100*bs['orig200']['syntax']:.1f}%", f"{100*bs['new200']['semantic']:.1f}% / {100*bs['new200']['syntax']:.1f}%", f"{bs['orig200']['tok_mean']:.2f} / {bs['new200']['tok_mean']:.2f}"],
     ], font_size=8.8)
     rich_para(doc, [
-        f"其中 best_rl 在零重叠 new200 上相对基线提升显著（50.5%→78.0%，McNemar 改对 {mc_prev['new200_win_fixed']} 条、改错 {mc_prev['new200_broken']} 条，p={mc_prev['p']:.2e}），但语义 ≥99.5% 与 token ≤13 的联合目标未达成，且 SFT2 证明了强合成小数 SFT 会破坏原集 handoff 负号判别。",
+        f"其中 best_rl 在零重叠新句式集上相对基线提升显著（语义正确率从 {100*b0['new200']['semantic']:.1f}% 提升到 {100*brl['new200']['semantic']:.1f}%，McNemar 改对 {mc_prev['new200_win_fixed']} 条、改错 {mc_prev['new200_broken']} 条，p={mc_prev['p']:.2e}），但离“语义 ≥99.5%、平均长度 ≤13 token”的严格联合验收仍有距离；强小数模板 SFT 还会干扰原集里交接负号的判别。",
     ])
 
-    h3(doc, "5.2.2  原子整数坐标紧凑 DSL 实验结果（本轮新增方法）")
+    h3(doc, "5.2.2  原子整数坐标紧凑 DSL 实验结果（本轮核心改进）")
+    takeaway(doc, "把每个坐标压缩成 1 个原生整数 token 后，纯 LoRA 训练的模型在落盘干净重载下原集与新句式集的纯输出语义都达到 100%（基线新句式 50.5%），平均只需 10.37/10.80 个 token，三项验收指标全部达成。")
     b_o = d["baseline_init_clean_reload"]["orig200"]["summary"]
     b_n = d["baseline_init_clean_reload"]["new200"]["summary"]
     ro = d["reload_clean"]["orig200"]
@@ -121,11 +123,11 @@ def add_atomic_word(doc, M):
     rich_para(doc, [
         f"本实验严格按照 3.3 节方法实现：坐标用原子整数 token（共 {d['n_int_tokens']} 个原生整数 BPE token）编码，25 个结构符号复用原词表，采用纯 LoRA SFT（训练样本 {d['train_data_stats']['total_rows']} 条，与测试集 instruction/user 重叠均为 {d['train_data_stats']['overlap_instruction_with_test']}），将符号增量预先烘焙进基座权重且训练中不挂任何运行时 hook。以下结果均为落盘干净重载评测（基线也在本实验同一解码代码与同一 prompt 下重测：orig 语义 {100*b_o['semantic']:.1f}%、new 语义 {100*b_n['semantic']:.1f}%，与前序基线完全吻合，保证严格配对）。",
     ])
-    ctable(doc, "表 5-5b  原子整数坐标 DSL 干净重载主结果（模型纯输出与规则核对严格分列）", ["模型 / 评估方式", "orig200 语义 / 语法", "new200 语义 / 语法", "平均 token orig/new", "规则修正统计"], [
-        ["初始基线（十进制编码）", f"{100*b_o['semantic']:.1f}% / {100*b_o['syntax']:.1f}%", f"{100*b_n['semantic']:.1f}% / {100*b_n['syntax']:.1f}%", f"{b_o['tok_mean']:.3f} / {b_n['tok_mean']:.3f}", "—"],
-        ["原子 DSL 干净重载（纯模型输出）", f"{100*ro['model_only']['semantic']:.2f}% / {100*ro['model_only']['syntax']:.1f}%", f"{100*rn['model_only']['semantic']:.2f}% / {100*rn['model_only']['syntax']:.1f}%",
-         f"{ro['model_only']['tok_mean']:.3f} / {rn['model_only']['tok_mean']:.3f}", "纯模型能力"],
-        ["原子 DSL 干净重载 + 数值核对 V", f"{100*ro['with_rule']['semantic']:.2f}% / {100*ro['with_rule']['syntax']:.1f}%", f"{100*rn['with_rule']['semantic']:.2f}% / {100*rn['with_rule']['syntax']:.1f}%",
+    ctable(doc, "表 5-5b  原子整数坐标 DSL 干净重载主结果（模型纯输出与规则核对严格分列）", ["模型 / 评估方式", "原留出集 语义/语法", "新句式集 语义/语法", "平均 token 数（原/新）", "规则修正统计"], [
+        ["初始基线（数字+小数点逐位编码）", f"{100*b_o['semantic']:.1f}% / {100*b_o['syntax']:.1f}%", f"{100*b_n['semantic']:.1f}% / {100*b_n['syntax']:.1f}%", f"{b_o['tok_mean']:.3f} / {b_n['tok_mean']:.3f}", "—"],
+        ["原子整数编码（纯模型输出）", f"{100*ro['model_only']['semantic']:.2f}% / {100*ro['model_only']['syntax']:.1f}%", f"{100*rn['model_only']['semantic']:.2f}% / {100*rn['model_only']['syntax']:.1f}%",
+         f"{ro['model_only']['tok_mean']:.3f} / {rn['model_only']['tok_mean']:.3f}", "纯模型自身能力"],
+        ["原子整数编码 + 规则核对", f"{100*ro['with_rule']['semantic']:.2f}% / {100*ro['with_rule']['syntax']:.1f}%", f"{100*rn['with_rule']['semantic']:.2f}% / {100*rn['with_rule']['syntax']:.1f}%",
          f"{ro['with_rule']['tok_mean']:.3f} / {rn['with_rule']['tok_mean']:.3f}",
          f"orig 改对{ro['rule_stats']['n_fixed']}/改错{ro['rule_stats']['n_broken']}；new 改对{rn['rule_stats']['n_fixed']}/改错{rn['rule_stats']['n_broken']}"],
     ], font_size=8.2)
@@ -136,7 +138,7 @@ def add_atomic_word(doc, M):
         f"Token 预算压缩：原子编码把平均输出 token 从基线的 {b_o['tok_mean']:.2f}/{b_n['tok_mean']:.2f} 压到 {ro['model_only']['tok_mean']:.2f}/{rn['model_only']['tok_mean']:.2f}（验收要求 ≤13，两组均远低于上限）。坐标被编码为单个不可分割的原子 token 后，语法上不再可能出现 `<DOT>` 后数字串位。",
         f"配对显著性（相对同脚本重测的初始基线）：纯模型输出在 orig200 上 McNemar p={mcn['orig200__model_only_vs_init']['p']:.4g}（改对 {mcn['orig200__model_only_vs_init']['new_win']}、改错 {mcn['orig200__model_only_vs_init']['new_lose']}），在 new200 上 McNemar p={mcn['new200__model_only_vs_init']['p']:.4g}（改对 {mcn['new200__model_only_vs_init']['new_win']}、改错 {mcn['new200__model_only_vs_init']['new_lose']}）。",
         f"规则核对消融：确定性规则核对仅使用指令文本中显式的括号坐标对和无歧义方向距离短语（其余一律保持模型原输出不动）。orig200 净修正效果为改对 {ro['rule_stats']['n_fixed']} 条/误改 {ro['rule_stats']['n_broken']} 条，new200 为改对 {rn['rule_stats']['n_fixed']} 条/误改 {rn['rule_stats']['n_broken']} 条——清楚量化了神经模型本体与确定性符号规则各自贡献了多少准确率。",
-        "与原验收指标对照：我们同时检验原 F1-C 设定的严格目标（双集语法 100%、语义 ≥99.5%、平均 token ≤13）在本模型纯输出和加规则核对下是否达成，如实给出结论（见表 5-6 及讨论章节），绝不因采用新编码格式而放宽原判据。",
+        "与原验收指标对照：我们同时检验原 F1-C 设定的严格目标（双集语法 100%、语义 ≥99.5%、平均 token ≤13）在本模型纯输出和加规则核对下是否达成，如实给出结论（见表 5-7 及讨论章节），绝不因采用新编码格式而放宽原判据。",
     ])
 
 

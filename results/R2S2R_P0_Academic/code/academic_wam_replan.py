@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from docx_helpers import add_fig, bullets
-from academic_docx import h3, rich_para, ctable
+from academic_docx import h3, rich_para, ctable, takeaway
 from ppt_helpers import blank_slide, add_box, add_pic_fit
 from ppt_slides_done import GREEN_BG, GREEN_BD, WARN_BG, ACCENT
 
@@ -101,7 +101,8 @@ def add_wam_replan_word(doc, M):
     tr_e2 = d["trigger_stats_on_test"]["E2"]
     fig_p = make_wam_replan_fig(M)
 
-    h3(doc, "5.1.5  WAM 预检干预原语改进：切换几何专家接管与迟滞双阈值对照（本轮 #2 新增实验）")
+    h3(doc, "5.1.5  WAM 预检干预方式改进：切换几何专家接管与迟滞双阈值（#2 新增实验）")
+    takeaway(doc, "把“停下来减速”改成“交给几何专家接着干”也没带来 WAM 时机的增量：迟滞接管组（40.62%）和不做预检的基线（40.62%）逐种子成败完全一样；定期盲切专家虽然点估计到 50%，但不用 WAM 也能拿到同样的效果。")
     rich_para(doc, [
         "针对 5.1.4 揭示的“停顿减速干预加剧停滞与触发率自锁”缺陷，本轮把 WAM 预检触发后的干预原语改为",
         ("策略模式切换接管（policy-mode switch / handover）", True),
