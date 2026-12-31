@@ -1,0 +1,90 @@
+{
+  "cmoe_expertsCPU_KVgpu": {
+    "n": 11,
+    "json_valid": 1.0,
+    "root_type_acc": 0.7273,
+    "raw_syn_rate": 0.0,
+    "raw_sem_acc": 0.0,
+    "norm_syn_rate": 1.0,
+    "norm_sem_acc": 0.9091,
+    "details": [
+      {
+        "gt": "PICK(L, yellow_block, 0) | PLACE_AT(L, yellow_block, OFFSET_FROM(orange_block, -7.6, 0))",
+        "raw_dsl": "PICK(L, yellow_block, 0) PLACE_AT(L, yellow_block, OFFSET_FROM(orange_block, -7.6, 0))",
+        "norm_dsl": "PICK(L, yellow_block, 0) | PLACE_AT(L, yellow_block, OFFSET_FROM(orange_block, -7.6, 0))",
+        "raw_sem": false,
+        "norm_sem": true
+      },
+      {
+        "gt": "PICK(L, blue_block, 0) | PLACE_AT(L, blue_block, AREA(left_area))",
+        "raw_dsl": "PICK(L, blue_block, 0) PLACE_AT(L, blue_block, AREA(left_area))",
+        "norm_dsl": "PICK(L, blue_block, 0) | PLACE_AT(L, blue_block, AREA(left_area))",
+        "raw_sem": false,
+        "norm_sem": true
+      },
+      {
+        "gt": "PICK(L, blue_box, 0) | PLACE_IN(L, white_bag)",
+        "raw_dsl": "PICK(L, blue_box, 0) PLACE_IN(L, white_bag)",
+        "norm_dsl": "PICK(L, blue_box, 0) | PLACE_IN(L, white_bag)",
+        "raw_sem": false,
+        "norm_sem": true
+      },
+      {
+        "gt": "PICK(L, orange_block, 0) | PLACE_AT(L, orange_block, AREA(right_area))",
+        "raw_dsl": "PICK(L, orange_block, 0) PLACE_AT(L, orange_block, AREA(right_area))",
+        "norm_dsl": "PICK(L, orange_block, 0) | PLACE_AT(L, orange_block, AREA(right_area))",
+        "raw_sem": false,
+        "norm_sem": true
+      },
+      {
+        "gt": "PICK(L, yellow_block, 0) | PLACE_AT(L, yellow_block, OFFSET_FROM(yellow_basket, -5.8, 0)) | PICK(R, orange_block, 0) | PLACE_AT(R, orange_block, OFFSET_FROM(yellow_block, -7.4, 0))",
+        "raw_dsl": "PICK(L, yellow_block, 0) PLACE_AT(L, yellow_block, OFFSET_FROM(yellow_basket, -5.8, 0)) PICK(R, orange_block, 0) PLACE_AT(R, orange_block, OFFSET_FROM(yellow_block, -7.4, 0))",
+        "norm_dsl": "PICK(L, yellow_block, 0) | PLACE_AT(L, yellow_block, OFFSET_FROM(yellow_basket, -5.8, 0)) | PICK(R, orange_block, 0) | PLACE_AT(R, orange_block, OFFSET_FROM(yellow_block, -7.4, 0))",
+        "raw_sem": false,
+        "norm_sem": true
+      },
+      {
+        "gt": "PICK(L, orange_block, 0) | HANDOFF_TO_R(L, R) | PLACE_AT(R, orange_block, ABS(8.1, -11.6))",
+        "raw_dsl": "PICK(L, orange_block, 0) HANDOFF_TO_R(L,R) PLACE_AT(R, orange_block, ABS(8.1,-11.6))",
+        "norm_dsl": "PICK(L, orange_block, 0) | HANDOFF_TO_R(L, R) | PLACE_AT(R, orange_block, ABS(8.1, -11.6))",
+        "raw_sem": false,
+        "norm_sem": true
+      },
+      {
+        "gt": "PICK(L, bread, 0) | HANDOFF_TO_R(L, R) | PLACE_AT(R, bread, ABS(29.5, 8))",
+        "raw_dsl": "PICK(L, bread, 0) HANDOFF_TO_R(L,R) PLACE_AT(R, bread, ABS(29.5, 8))",
+        "norm_dsl": "PICK(L, bread, 0) | HANDOFF_TO_R(L, R) | PLACE_AT(R, bread, ABS(29.5, 8))",
+        "raw_sem": false,
+        "norm_sem": true
+      },
+      {
+        "gt": "PICK(L, blue_block, 0) | HANDOFF_TO_R(L, R) | PLACE_AT(R, blue_block, ABS(3.2, 6.9))",
+        "raw_dsl": "PICK(L, blue_block, 0) HANDOFF_TO_R(L,R) PLACE_AT(R, blue_block, ABS(3.2, 6.9))",
+        "norm_dsl": "PICK(L, blue_block, 0) | HANDOFF_TO_R(L, R) | PLACE_AT(R, blue_block, ABS(3.2, 6.9))",
+        "raw_sem": false,
+        "norm_sem": true
+      },
+      {
+        "gt": "PICK(L, blue_box, 0) | PLACE_AT(L, blue_box, OFFSET_FROM(orange_block, -5.7, 0))",
+        "raw_dsl": "PICK(L, blue_box, 0) PLACE_AT(L, blue_box, OFFSET_FROM(orange_block, -5.7, 0))",
+        "norm_dsl": "PICK(L, blue_box, 0) | PLACE_AT(L, blue_box, OFFSET_FROM(orange_block, -5.7, 0))",
+        "raw_sem": false,
+        "norm_sem": true
+      },
+      {
+        "gt": "PICK(L, red_block, 0) | PLACE_AT(L, red_block, OFFSET_FROM(bread, -6.8, 0))",
+        "raw_dsl": "PICK(L, red_block, 0) PLACE_AT(L, red_block, OFFSET_FROM(bread, -6.8, 0))",
+        "norm_dsl": "PICK(L, red_block, 0) | PLACE_AT(L, red_block, OFFSET_FROM(bread, -6.8, 0))",
+        "raw_sem": false,
+        "norm_sem": true
+      },
+      {
+        "gt": "PICK(R, orange_block, 0) | PLACE_IN(R, white_basket)",
+        "raw_dsl": "PICK(R, orange_block, 0) PLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 0, 5))",
+        "norm_dsl": "PICK(R, orange_block, 0) | PLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 0, 5))",
+        "raw_sem": false,
+        "norm_sem": false
+      }
+    ]
+  }
+}

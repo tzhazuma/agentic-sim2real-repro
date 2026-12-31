@@ -1,0 +1,346 @@
+[
+  {
+    "key": "ruabench",
+    "authors": "RUABench Team (Zhang, Y., Wang, P., Liu, S., et al.)",
+    "year": "2026",
+    "title": "RUABench: A Real-Time Dynamic Manipulation Benchmark for Robot-Use Agents",
+    "venue": "arXiv:2612.25287",
+    "url": "https://arxiv.org/abs/2612.25287"
+  },
+  {
+    "key": "liberoplus",
+    "authors": "Fei, S., Wang, S., Shi, J., et al.",
+    "year": "2025",
+    "title": "LIBERO-Plus: In-depth Robustness Analysis of Vision-Language-Action Models",
+    "venue": "arXiv:2510.13626",
+    "url": "https://arxiv.org/abs/2510.13626"
+  },
+  {
+    "key": "robotwin2",
+    "authors": "Chen, T., Chen, Z., Chen, B., et al.",
+    "year": "2025",
+    "title": "RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation",
+    "venue": "arXiv:2506.18088",
+    "url": "https://arxiv.org/abs/2506.18088"
+  },
+  {
+    "key": "spar",
+    "authors": "Zhang, M., Zhang, P., Lin, J., Wan, G., & Hu, J.",
+    "year": "2026",
+    "title": "Scaling Native Robot Use in Foundation Models from Pre-Training to Real-Time Deployment",
+    "venue": "arXiv:2612.22941",
+    "url": "https://arxiv.org/abs/2612.22941"
+  },
+  {
+    "key": "nativerua",
+    "authors": "Wang, Z., Wang, B., Wang, Z., et al.",
+    "year": "2026",
+    "title": "Native-RUA: Learning to Use Robots Beyond Action Policies",
+    "venue": "arXiv:2612.28879",
+    "url": "https://arxiv.org/abs/2612.28879"
+  },
+  {
+    "key": "atomharness",
+    "authors": "Bao, W., Dao, A., Choudhary, C., Yang, H., Wu, D., & Shang, Y.",
+    "year": "2026",
+    "title": "AtomHarness: Atomic-Level Harnessing for Efficient Robot-Use Agents",
+    "venue": "arXiv:2612.22959",
+    "url": "https://arxiv.org/abs/2612.22959"
+  },
+  {
+    "key": "rtc",
+    "authors": "Black, K., Galliker, M. Y., & Levine, S.",
+    "year": "2025",
+    "title": "Real-Time Execution of Action Chunking Flow Policies",
+    "venue": "NeurIPS 2025 / arXiv:2506.07339",
+    "url": "https://arxiv.org/abs/2506.07339"
+  },
+  {
+    "key": "ttrtc",
+    "authors": "Black, K., Ren, A. Z., Equi, M., & Levine, S.",
+    "year": "2025",
+    "title": "Training-Time Action Conditioning for Efficient Real-Time Chunking",
+    "venue": "arXiv:2512.05964",
+    "url": "https://arxiv.org/abs/2512.05964"
+  },
+  {
+    "key": "vlash",
+    "authors": "Tang, J., Sun, Y., Zhao, Y., et al.",
+    "year": "2025",
+    "title": "VLASH: Real-Time VLAs via Future-State-Aware Asynchronous Inference",
+    "venue": "arXiv:2512.01031",
+    "url": "https://arxiv.org/abs/2512.01031"
+  },
+  {
+    "key": "fast",
+    "authors": "Pertsch, K., Stachowicz, K., Ichter, B., et al.",
+    "year": "2025",
+    "title": "FAST: Efficient Action Tokenization for Vision-Language-Action Models",
+    "venue": "arXiv:2501.09747",
+    "url": "https://arxiv.org/abs/2501.09747"
+  },
+  {
+    "key": "beast",
+    "authors": "Zhou, H., Liao, W., Huang, X., et al.",
+    "year": "2025",
+    "title": "BEAST: Efficient Tokenization of B-Splines Encoded Action Sequences for Imitation Learning",
+    "venue": "NeurIPS 2025 / arXiv:2506.06072",
+    "url": "https://arxiv.org/abs/2506.06072"
+  },
+  {
+    "key": "faster",
+    "authors": "Liu, Y., Zhang, S., Dong, Z., et al.",
+    "year": "2025",
+    "title": "FASTer: Toward Efficient Autoregressive Vision Language Action Modeling via Neural Action Tokenization",
+    "venue": "arXiv:2512.04952",
+    "url": "https://arxiv.org/abs/2512.04952"
+  },
+  {
+    "key": "lapa",
+    "authors": "Ye, S., Jang, J., Jeon, B., et al.",
+    "year": "2025",
+    "title": "Latent Action Pretraining from Videos",
+    "venue": "ICLR 2025 / arXiv:2410.11758",
+    "url": "https://arxiv.org/abs/2410.11758"
+  },
+  {
+    "key": "univla",
+    "authors": "Bu, Q., Yang, Y., Cai, J., et al.",
+    "year": "2025",
+    "title": "UniVLA: Learning to Act Anywhere with Task-centric Latent Actions",
+    "venue": "RSS 2025 / arXiv:2505.06111",
+    "url": "https://arxiv.org/abs/2505.06111"
+  },
+  {
+    "key": "clap",
+    "authors": "Zhang, C., Wang, J., Gao, Z., et al.",
+    "year": "2026",
+    "title": "CLAP: Contrastive Latent Action Pretraining for Learning Vision-Language-Action Models from Human Videos",
+    "venue": "arXiv:2601.04061",
+    "url": "https://arxiv.org/abs/2601.04061"
+  },
+  {
+    "key": "lary",
+    "authors": "Nie, D., Chen, F., Lv, Q., et al.",
+    "year": "2026",
+    "title": "LARY: A Latent Action Representation Yielding Benchmark for Generalizable Vision-to-Action Alignment",
+    "venue": "arXiv:2604.11689",
+    "url": "https://arxiv.org/abs/2604.11689"
+  },
+  {
+    "key": "fastwam",
+    "authors": "Yuan, T., Dong, Z., Liu, Y., & Zhao, H.",
+    "year": "2026",
+    "title": "Fast-WAM: Do World Action Models Need Test-time Future Imagination?",
+    "venue": "arXiv:2603.16666",
+    "url": "https://arxiv.org/abs/2603.16666"
+  },
+  {
+    "key": "r2w2r",
+    "authors": "Gu, J., Chen, J., Cao, X., et al.",
+    "year": "2026",
+    "title": "Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation",
+    "venue": "arXiv:2611.31098",
+    "url": "https://arxiv.org/abs/2611.31098"
+  },
+  {
+    "key": "arstag",
+    "authors": "Li, B., Zhang, Y., & Liu, C.",
+    "year": "2026",
+    "title": "ARSTAG: An Agentic Real2Sim2Real System for Task-Specific Robot Data Generation",
+    "venue": "arXiv:2609.24563",
+    "url": "https://arxiv.org/abs/2609.24563"
+  },
+  {
+    "key": "agenticr2s",
+    "authors": "Chen, G., Xia, Q., Peng, J., et al.",
+    "year": "2026",
+    "title": "Agentic Real2Sim: Physics-based World Modeling with Vision-Language Agents",
+    "venue": "arXiv:2607.19190",
+    "url": "https://arxiv.org/abs/2607.19190"
+  },
+  {
+    "key": "roboexpand",
+    "authors": "Luo, Y., Wu, X., Ren, X., et al.",
+    "year": "2026",
+    "title": "RoboExpand: A Real2Sim2Real Data Engine with Agentic Reconstruction and Multi-View Video Generation",
+    "venue": "arXiv:2611.36418",
+    "url": "https://arxiv.org/abs/2611.36418"
+  },
+  {
+    "key": "narcissus",
+    "authors": "Cao, J., He, W., Huang, S., et al.",
+    "year": "2026",
+    "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
+    "venue": "arXiv:2612.26114",
+    "url": "https://arxiv.org/abs/2612.26114"
+  },
+  {
+    "key": "prsipaper",
+    "authors": "Zhou, H., Yang, F., Chen, Z., et al.",
+    "year": "2026",
+    "title": "Who Improves the Robot? Toward Physical Recursive Self-Improvement",
+    "venue": "arXiv:2610.18842",
+    "url": "https://arxiv.org/abs/2610.18842"
+  },
+  {
+    "key": "embodirsi",
+    "authors": "Lang, H., Lu, H., Sang, S., et al.",
+    "year": "2026",
+    "title": "EmbodiRSI: Recursive Self-Improvement for Data-Efficient Robot Adaptation",
+    "venue": "arXiv:2609.38905",
+    "url": "https://arxiv.org/abs/2609.38905"
+  },
+  {
+    "key": "f4r",
+    "authors": "Yu, Z., Wang, J., Liu, T., et al.",
+    "year": "2026",
+    "title": "F4R: Failure-Driven Recognition, Reconstruction, Refinement, and Redeployment for Continual Robot Self-Improvement",
+    "venue": "arXiv:2609.35575",
+    "url": "https://arxiv.org/abs/2609.35575"
+  },
+  {
+    "key": "roborsibench",
+    "authors": "Hu, W., Chen, B., Tu, Z., et al.",
+    "year": "2026",
+    "title": "RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents",
+    "venue": "arXiv:2612.25122",
+    "url": "https://arxiv.org/abs/2612.25122"
+  },
+  {
+    "key": "looprua",
+    "authors": "Wang, J.",
+    "year": "2026",
+    "title": "LoopRUA: A Self-Improving Robot-Use Agent",
+    "venue": "arXiv:2612.40549",
+    "url": "https://arxiv.org/abs/2612.40549"
+  },
+  {
+    "key": "repovla",
+    "authors": "Liufu, W., Guo, X., Chen, R., et al.",
+    "year": "2026",
+    "title": "RePO-VLA: Recovery-Driven Policy Optimization for Vision-Language-Action Models",
+    "venue": "NeurIPS 2026 / arXiv:2605.09410",
+    "url": "https://arxiv.org/abs/2605.09410"
+  },
+  {
+    "key": "reflectvla",
+    "authors": "Li, B., Wu, D., Yan, Z., et al.",
+    "year": "2025",
+    "title": "Reflection-Based Task Adaptation for Self-Improving VLA",
+    "venue": "arXiv:2510.12710",
+    "url": "https://arxiv.org/abs/2510.12710"
+  },
+  {
+    "key": "roboevo2",
+    "authors": "Liu, C., Lin, J., Huang, W., et al.",
+    "year": "2026",
+    "title": "RoboEvo2: Recursive Robot Self-Improvement via Harness-Policy Co-Evolution",
+    "venue": "arXiv:2611.34675",
+    "url": "https://arxiv.org/abs/2611.34675"
+  },
+  {
+    "key": "search_evo",
+    "authors": "Liu, X., Li, C., Li, Y., Jiang, K., Wen, B., Gao, T.",
+    "year": "2026",
+    "title": "Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement",
+    "venue": "arXiv:2612.15230",
+    "url": "https://arxiv.org/abs/2612.15230"
+  },
+  {
+    "key": "dynaharness",
+    "authors": "Deng, H., Liu, J., Zhang, T., Yan, L., Cao, H., Wang, Z.",
+    "year": "2026",
+    "title": "DynaHarness: A Dynamic Physical Harness for Self-Evolving Robot Agents",
+    "venue": "arXiv:2609.40306",
+    "url": "https://arxiv.org/abs/2609.40306"
+  },
+  {
+    "key": "roboace",
+    "authors": "Zhao, D., Yue, Z., He, J., Wang, Y.",
+    "year": "2026",
+    "title": "RoboACE: Adversarial Co-Evolution for Robot Self-Improvement",
+    "venue": "arXiv:2611.13034",
+    "url": "https://arxiv.org/abs/2611.13034"
+  },
+  {
+    "key": "lagen",
+    "authors": "Chafekar, T., Wang, Z., Li, Z., et al.",
+    "year": "2026",
+    "title": "LAGEN: Are Vision-Language Agents Latency Aware?",
+    "venue": "arXiv:2612.08038",
+    "url": "https://arxiv.org/abs/2612.08038"
+  },
+  {
+    "key": "wm4vla",
+    "authors": "Ji, K., Bai, L., Liu, H., Li, Y., Cui, H., et al.",
+    "year": "2026",
+    "title": "Real-Time VLAs with World Model Foresight",
+    "venue": "arXiv:2612.17132",
+    "url": "https://arxiv.org/abs/2612.17132"
+  },
+  {
+    "key": "itdpo",
+    "authors": "Tu, S., Lin, J., Tian, X., Zhang, Q., et al.",
+    "year": "2025",
+    "title": "Enhancing LLM Reasoning with Iterative DPO: A Comprehensive Empirical Investigation",
+    "venue": "COLM 2025 / arXiv:2503.12854",
+    "url": "https://arxiv.org/abs/2503.12854"
+  },
+  {
+    "key": "retainbydoing",
+    "authors": "Chen, H., Razin, N., Narasimhan, K., Chen, D.",
+    "year": "2026",
+    "title": "Retaining by Doing: The Role of On-Policy Data in Mitigating Forgetting",
+    "venue": "ICML 2026 / arXiv:2510.18874",
+    "url": "https://arxiv.org/abs/2510.18874"
+  },
+  {
+    "key": "rapo",
+    "authors": "Lai, S., Song, Y., Zhao, H., et al.",
+    "year": "2025",
+    "title": "Reinforcement Fine-Tuning Naturally Mitigates Forgetting in Continual Post-Training",
+    "venue": "arXiv:2507.05386",
+    "url": "https://arxiv.org/abs/2507.05386"
+  },
+  {
+    "key": "rsisurvey",
+    "authors": "Chen, M., Wang, L., Qu, B.",
+    "year": "2026",
+    "title": "Recursive Self-Improvement in AI: From Bounded Self-Refinement to Autonomous Research Loops",
+    "venue": "arXiv:2607.07663",
+    "url": "https://arxiv.org/abs/2607.07663"
+  },
+  {
+    "key": "demo2eval",
+    "authors": "Zheng, K., Jin, Y., Gong, Z., et al.",
+    "year": "2026",
+    "title": "Demo2Eval: From a Single Demonstration to Faithful Real-World Robot Policy Evaluation",
+    "venue": "arXiv:2612.33436",
+    "url": "https://arxiv.org/abs/2612.33436"
+  },
+  {
+    "key": "uopsd",
+    "authors": "Li, Y., Wang, B., Liang, Y., Tian, Y., Fu, D., Vasconcelos, N.",
+    "year": "2026",
+    "title": "On-Policy Self-Distillation without Any Supervision",
+    "venue": "arXiv:2608.06296",
+    "url": "https://arxiv.org/abs/2608.06296"
+  },
+  {
+    "key": "srd",
+    "authors": "Zhang, H., Chen, Q., Hayashi, H., et al.",
+    "year": "2026",
+    "title": "Self-Retrospection Distillation: Turning Post-hoc Experiences into Prior Foresight",
+    "venue": "arXiv:2610.08077",
+    "url": "https://arxiv.org/abs/2610.08077"
+  },
+  {
+    "key": "rl_base_contrib",
+    "authors": "Sikora, T.",
+    "year": "2026",
+    "title": "Separating Base-Model and RL Contributions to Math Reasoning Gains",
+    "venue": "arXiv:2612.00364",
+    "url": "https://arxiv.org/abs/2612.00364"
+  }
+]

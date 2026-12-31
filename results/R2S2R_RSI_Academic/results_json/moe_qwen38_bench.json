@@ -1,0 +1,55 @@
+{
+  "model": "/home/fourdvlab/tzh_models/qwen3.8-27b.gguf",
+  "tag": "qwen3_8_27b",
+  "cases_gt_types": [
+    "arm_choice",
+    "arm_choice",
+    "arm_choice",
+    "arm_choice",
+    "arm_choice",
+    "handoff",
+    "handoff",
+    "handoff",
+    "offset_value",
+    "offset_value",
+    "object_or_type"
+  ],
+  "modes": {
+    "cmoe_expertsCPU_KVgpu": {
+      "flags": [
+        "-ngl",
+        "99",
+        "-cmoe"
+      ],
+      "free_vram_before_MiB": 11799,
+      "startup_s": 6.0,
+      "ready": false,
+      "fail_log_tail": "l has unused tensor blk.64.attn_q.weight (size = 43253760 bytes) -- ignoring\n0.00.522.367 W model has unused tensor blk.64.attn_k.weight (size = 3604480 bytes) -- ignoring\n0.00.522.377 W model has unused tensor blk.64.attn_v.weight (size = 4300800 bytes) -- ignoring\n0.00.522.390 W model has unused tensor blk.64.attn_output.weight (size = 21626880 bytes) -- ignoring\n0.00.522.401 W model has unused tensor blk.64.attn_q_norm.weight (size = 1024 bytes) -- ignoring\n0.00.522.404 W model has unused tensor blk.64.attn_k_norm.weight (size = 1024 bytes) -- ignoring\n0.00.522.405 W model has unused tensor blk.64.ffn_gate.weight (size = 47349760 bytes) -- ignoring\n0.00.522.415 W model has unused tensor blk.64.ffn_down.weight (size = 61276160 bytes) -- ignoring\n0.00.522.425 W model has unused tensor blk.64.ffn_up.weight (size = 61276160 bytes) -- ignoring\n0.00.522.436 W model has unused tensor blk.64.nextn.eh_proj.weight (size = 43008000 bytes) -- ignoring\n0.00.522.447 W model has unused tensor blk.64.nextn.enorm.weight (size = 20480 bytes) -- ignoring\n0.00.522.449 W model has unused tensor blk.64.nextn.hnorm.weight (size = 20480 bytes) -- ignoring\n0.00.522.462 W model has unused tensor blk.64.nextn.shared_head_norm.weight (size = 20480 bytes) -- ignoring\n0.05.270.277 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 16128.01 MiB on device 0: cudaMalloc failed: out of memory\n0.05.270.281 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 16911441920\n0.05.352.893 E llama_model_load: error loading model: unable to allocate CUDA0 buffer\n0.05.352.900 E llama_model_load_from_file_impl: failed to load model\n0.05.352.907 E cmn  common_init_: failed to load model '/home/fourdvlab/tzh_models/qwen3.8-27b.gguf'\n0.05.352.912 E srv    load_model: failed to load model, '/home/fourdvlab/tzh_models/qwen3.8-27b.gguf'\n0.05.352.935 I srv    operator(): operator(): cleaning up before exit...\n0.05.353.765 E srv  server_run_i: exiting due to model loading error\n"
+    },
+    "partMoE30layersCPU_KVgpu": {
+      "flags": [
+        "-ngl",
+        "99",
+        "-ncmoe",
+        "30"
+      ],
+      "free_vram_before_MiB": 11799,
+      "startup_s": 2.0,
+      "ready": false,
+      "fail_log_tail": "l has unused tensor blk.64.attn_q.weight (size = 43253760 bytes) -- ignoring\n0.00.575.443 W model has unused tensor blk.64.attn_k.weight (size = 3604480 bytes) -- ignoring\n0.00.575.452 W model has unused tensor blk.64.attn_v.weight (size = 4300800 bytes) -- ignoring\n0.00.575.466 W model has unused tensor blk.64.attn_output.weight (size = 21626880 bytes) -- ignoring\n0.00.575.477 W model has unused tensor blk.64.attn_q_norm.weight (size = 1024 bytes) -- ignoring\n0.00.575.480 W model has unused tensor blk.64.attn_k_norm.weight (size = 1024 bytes) -- ignoring\n0.00.575.482 W model has unused tensor blk.64.ffn_gate.weight (size = 47349760 bytes) -- ignoring\n0.00.575.491 W model has unused tensor blk.64.ffn_down.weight (size = 61276160 bytes) -- ignoring\n0.00.575.502 W model has unused tensor blk.64.ffn_up.weight (size = 61276160 bytes) -- ignoring\n0.00.575.514 W model has unused tensor blk.64.nextn.eh_proj.weight (size = 43008000 bytes) -- ignoring\n0.00.575.525 W model has unused tensor blk.64.nextn.enorm.weight (size = 20480 bytes) -- ignoring\n0.00.575.527 W model has unused tensor blk.64.nextn.hnorm.weight (size = 20480 bytes) -- ignoring\n0.00.575.542 W model has unused tensor blk.64.nextn.shared_head_norm.weight (size = 20480 bytes) -- ignoring\n0.00.732.513 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 16128.01 MiB on device 0: cudaMalloc failed: out of memory\n0.00.732.518 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 16911441920\n0.00.827.371 E llama_model_load: error loading model: unable to allocate CUDA0 buffer\n0.00.827.378 E llama_model_load_from_file_impl: failed to load model\n0.00.827.384 E cmn  common_init_: failed to load model '/home/fourdvlab/tzh_models/qwen3.8-27b.gguf'\n0.00.827.390 E srv    load_model: failed to load model, '/home/fourdvlab/tzh_models/qwen3.8-27b.gguf'\n0.00.827.413 I srv    operator(): operator(): cleaning up before exit...\n0.00.828.082 E srv  server_run_i: exiting due to model loading error\n"
+    },
+    "cmoe_expertsCPU_KVcpu": {
+      "flags": [
+        "-ngl",
+        "99",
+        "-cmoe",
+        "-nkvo"
+      ],
+      "free_vram_before_MiB": 11798,
+      "startup_s": 2.0,
+      "ready": false,
+      "fail_log_tail": "l has unused tensor blk.64.attn_q.weight (size = 43253760 bytes) -- ignoring\n0.00.546.115 W model has unused tensor blk.64.attn_k.weight (size = 3604480 bytes) -- ignoring\n0.00.546.125 W model has unused tensor blk.64.attn_v.weight (size = 4300800 bytes) -- ignoring\n0.00.546.138 W model has unused tensor blk.64.attn_output.weight (size = 21626880 bytes) -- ignoring\n0.00.546.149 W model has unused tensor blk.64.attn_q_norm.weight (size = 1024 bytes) -- ignoring\n0.00.546.152 W model has unused tensor blk.64.attn_k_norm.weight (size = 1024 bytes) -- ignoring\n0.00.546.153 W model has unused tensor blk.64.ffn_gate.weight (size = 47349760 bytes) -- ignoring\n0.00.546.163 W model has unused tensor blk.64.ffn_down.weight (size = 61276160 bytes) -- ignoring\n0.00.546.174 W model has unused tensor blk.64.ffn_up.weight (size = 61276160 bytes) -- ignoring\n0.00.546.185 W model has unused tensor blk.64.nextn.eh_proj.weight (size = 43008000 bytes) -- ignoring\n0.00.546.196 W model has unused tensor blk.64.nextn.enorm.weight (size = 20480 bytes) -- ignoring\n0.00.546.198 W model has unused tensor blk.64.nextn.hnorm.weight (size = 20480 bytes) -- ignoring\n0.00.546.211 W model has unused tensor blk.64.nextn.shared_head_norm.weight (size = 20480 bytes) -- ignoring\n0.00.705.199 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 16128.01 MiB on device 0: cudaMalloc failed: out of memory\n0.00.705.205 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 16911441920\n0.00.800.775 E llama_model_load: error loading model: unable to allocate CUDA0 buffer\n0.00.800.782 E llama_model_load_from_file_impl: failed to load model\n0.00.800.789 E cmn  common_init_: failed to load model '/home/fourdvlab/tzh_models/qwen3.8-27b.gguf'\n0.00.800.794 E srv    load_model: failed to load model, '/home/fourdvlab/tzh_models/qwen3.8-27b.gguf'\n0.00.800.817 I srv    operator(): operator(): cleaning up before exit...\n0.00.801.614 E srv  server_run_i: exiting due to model loading error\n"
+    }
+  },
+  "done": true
+}

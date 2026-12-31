@@ -1,0 +1,458 @@
+{
+  "config": {
+    "n_seeds": 64,
+    "seed_rng": 20271117,
+    "F_gate_N": 19.0,
+    "frictions": {
+      "Fric1.0": 1.0,
+      "Fric0.55": 0.55
+    },
+    "delays": {
+      "L0.24": 0.24,
+      "L0.48": 0.48,
+      "L0.80": 0.8
+    },
+    "arms": [
+      "F_freeze",
+      "C_stale_chunk",
+      "C_foresight_twin",
+      "C_foresight_oracle"
+    ],
+    "note": "Real env friction scaled; C_foresight_twin uses nominal uncalibrated twin friction; C_foresight_oracle uses calibrated twin friction"
+  },
+  "summary": {
+    "Fric1.0": {
+      "L0.24": {
+        "F_freeze": {
+          "n": 64,
+          "sr": 0.0,
+          "at": 0.0,
+          "lifted_rate": 0.0,
+          "drop_after_lift_rate": 0.0,
+          "trig": 0.0625,
+          "mean_pkF": 4.125
+        },
+        "C_stale_chunk": {
+          "n": 64,
+          "sr": 0.5625,
+          "at": 0.2431,
+          "lifted_rate": 0.875,
+          "drop_after_lift_rate": 0.3125,
+          "trig": 0.2812,
+          "mean_pkF": 10.089
+        },
+        "C_foresight_twin": {
+          "n": 64,
+          "sr": 0.6406,
+          "at": 0.2906,
+          "lifted_rate": 0.9375,
+          "drop_after_lift_rate": 0.2969,
+          "trig": 0.2031,
+          "mean_pkF": 8.2
+        },
+        "C_foresight_oracle": {
+          "n": 64,
+          "sr": 0.5781,
+          "at": 0.2702,
+          "lifted_rate": 0.8594,
+          "drop_after_lift_rate": 0.2812,
+          "trig": 0.2344,
+          "mean_pkF": 8.692
+        }
+      },
+      "L0.48": {
+        "F_freeze": {
+          "n": 64,
+          "sr": 0.0,
+          "at": 0.0,
+          "lifted_rate": 0.0,
+          "drop_after_lift_rate": 0.0,
+          "trig": 0.0312,
+          "mean_pkF": 3.316
+        },
+        "C_stale_chunk": {
+          "n": 64,
+          "sr": 0.375,
+          "at": 0.1664,
+          "lifted_rate": 0.8281,
+          "drop_after_lift_rate": 0.4531,
+          "trig": 0.2969,
+          "mean_pkF": 11.147
+        },
+        "C_foresight_twin": {
+          "n": 64,
+          "sr": 0.375,
+          "at": 0.1757,
+          "lifted_rate": 0.8438,
+          "drop_after_lift_rate": 0.4688,
+          "trig": 0.2656,
+          "mean_pkF": 9.29
+        },
+        "C_foresight_oracle": {
+          "n": 64,
+          "sr": 0.4062,
+          "at": 0.1901,
+          "lifted_rate": 0.8125,
+          "drop_after_lift_rate": 0.4062,
+          "trig": 0.2344,
+          "mean_pkF": 8.609
+        }
+      },
+      "L0.80": {
+        "F_freeze": {
+          "n": 64,
+          "sr": 0.0,
+          "at": 0.0,
+          "lifted_rate": 0.0,
+          "drop_after_lift_rate": 0.0,
+          "trig": 0.0312,
+          "mean_pkF": 2.705
+        },
+        "C_stale_chunk": {
+          "n": 64,
+          "sr": 0.2344,
+          "at": 0.1112,
+          "lifted_rate": 0.7969,
+          "drop_after_lift_rate": 0.5625,
+          "trig": 0.375,
+          "mean_pkF": 12.474
+        },
+        "C_foresight_twin": {
+          "n": 64,
+          "sr": 0.1406,
+          "at": 0.0744,
+          "lifted_rate": 0.6719,
+          "drop_after_lift_rate": 0.5312,
+          "trig": 0.4219,
+          "mean_pkF": 12.908
+        },
+        "C_foresight_oracle": {
+          "n": 64,
+          "sr": 0.1562,
+          "at": 0.0756,
+          "lifted_rate": 0.6562,
+          "drop_after_lift_rate": 0.5,
+          "trig": 0.3906,
+          "mean_pkF": 12.593
+        }
+      }
+    },
+    "Fric0.55": {
+      "L0.24": {
+        "F_freeze": {
+          "n": 64,
+          "sr": 0.0312,
+          "at": 0.0037,
+          "lifted_rate": 0.9844,
+          "drop_after_lift_rate": 0.9531,
+          "trig": 0.0938,
+          "mean_pkF": 5.011
+        },
+        "C_stale_chunk": {
+          "n": 64,
+          "sr": 0.8281,
+          "at": 0.3663,
+          "lifted_rate": 0.9531,
+          "drop_after_lift_rate": 0.125,
+          "trig": 0.2031,
+          "mean_pkF": 7.348
+        },
+        "C_foresight_twin": {
+          "n": 64,
+          "sr": 0.8125,
+          "at": 0.3482,
+          "lifted_rate": 1.0,
+          "drop_after_lift_rate": 0.1875,
+          "trig": 0.2031,
+          "mean_pkF": 7.245
+        },
+        "C_foresight_oracle": {
+          "n": 64,
+          "sr": 0.9531,
+          "at": 0.402,
+          "lifted_rate": 0.9844,
+          "drop_after_lift_rate": 0.0312,
+          "trig": 0.1719,
+          "mean_pkF": 6.488
+        }
+      },
+      "L0.48": {
+        "F_freeze": {
+          "n": 64,
+          "sr": 0.0,
+          "at": 0.0,
+          "lifted_rate": 0.1719,
+          "drop_after_lift_rate": 0.1719,
+          "trig": 0.0312,
+          "mean_pkF": 3.325
+        },
+        "C_stale_chunk": {
+          "n": 64,
+          "sr": 0.5625,
+          "at": 0.1761,
+          "lifted_rate": 0.8438,
+          "drop_after_lift_rate": 0.2812,
+          "trig": 0.2969,
+          "mean_pkF": 9.418
+        },
+        "C_foresight_twin": {
+          "n": 64,
+          "sr": 0.6406,
+          "at": 0.2168,
+          "lifted_rate": 0.8906,
+          "drop_after_lift_rate": 0.25,
+          "trig": 0.2656,
+          "mean_pkF": 8.571
+        },
+        "C_foresight_oracle": {
+          "n": 64,
+          "sr": 0.7656,
+          "at": 0.2369,
+          "lifted_rate": 0.8906,
+          "drop_after_lift_rate": 0.125,
+          "trig": 0.2188,
+          "mean_pkF": 7.668
+        }
+      },
+      "L0.80": {
+        "F_freeze": {
+          "n": 64,
+          "sr": 0.0,
+          "at": 0.0,
+          "lifted_rate": 0.0,
+          "drop_after_lift_rate": 0.0,
+          "trig": 0.0312,
+          "mean_pkF": 2.609
+        },
+        "C_stale_chunk": {
+          "n": 64,
+          "sr": 0.5156,
+          "at": 0.1381,
+          "lifted_rate": 0.8906,
+          "drop_after_lift_rate": 0.375,
+          "trig": 0.2656,
+          "mean_pkF": 8.257
+        },
+        "C_foresight_twin": {
+          "n": 64,
+          "sr": 0.5938,
+          "at": 0.1453,
+          "lifted_rate": 0.9688,
+          "drop_after_lift_rate": 0.375,
+          "trig": 0.1875,
+          "mean_pkF": 7.23
+        },
+        "C_foresight_oracle": {
+          "n": 64,
+          "sr": 0.7188,
+          "at": 0.171,
+          "lifted_rate": 0.8906,
+          "drop_after_lift_rate": 0.1719,
+          "trig": 0.2031,
+          "mean_pkF": 8.832
+        }
+      }
+    }
+  },
+  "mcnemar": [
+    {
+      "fric": "Fric1.0",
+      "lat": "L0.24",
+      "a": "C_foresight_twin",
+      "b": "C_stale_chunk",
+      "sr_a": 0.6406,
+      "sr_b": 0.5625,
+      "b_win": 15,
+      "c_lose": 10,
+      "p": 0.424356
+    },
+    {
+      "fric": "Fric1.0",
+      "lat": "L0.24",
+      "a": "C_foresight_oracle",
+      "b": "C_foresight_twin",
+      "sr_a": 0.5781,
+      "sr_b": 0.6406,
+      "b_win": 1,
+      "c_lose": 5,
+      "p": 0.21875
+    },
+    {
+      "fric": "Fric1.0",
+      "lat": "L0.24",
+      "a": "C_stale_chunk",
+      "b": "F_freeze",
+      "sr_a": 0.5625,
+      "sr_b": 0.0,
+      "b_win": 36,
+      "c_lose": 0,
+      "p": 0.0
+    },
+    {
+      "fric": "Fric1.0",
+      "lat": "L0.48",
+      "a": "C_foresight_twin",
+      "b": "C_stale_chunk",
+      "sr_a": 0.375,
+      "sr_b": 0.375,
+      "b_win": 6,
+      "c_lose": 6,
+      "p": 1.0
+    },
+    {
+      "fric": "Fric1.0",
+      "lat": "L0.48",
+      "a": "C_foresight_oracle",
+      "b": "C_foresight_twin",
+      "sr_a": 0.4062,
+      "sr_b": 0.375,
+      "b_win": 2,
+      "c_lose": 0,
+      "p": 0.5
+    },
+    {
+      "fric": "Fric1.0",
+      "lat": "L0.48",
+      "a": "C_stale_chunk",
+      "b": "F_freeze",
+      "sr_a": 0.375,
+      "sr_b": 0.0,
+      "b_win": 24,
+      "c_lose": 0,
+      "p": 0.0
+    },
+    {
+      "fric": "Fric1.0",
+      "lat": "L0.80",
+      "a": "C_foresight_twin",
+      "b": "C_stale_chunk",
+      "sr_a": 0.1406,
+      "sr_b": 0.2344,
+      "b_win": 1,
+      "c_lose": 7,
+      "p": 0.070312
+    },
+    {
+      "fric": "Fric1.0",
+      "lat": "L0.80",
+      "a": "C_foresight_oracle",
+      "b": "C_foresight_twin",
+      "sr_a": 0.1562,
+      "sr_b": 0.1406,
+      "b_win": 2,
+      "c_lose": 1,
+      "p": 1.0
+    },
+    {
+      "fric": "Fric1.0",
+      "lat": "L0.80",
+      "a": "C_stale_chunk",
+      "b": "F_freeze",
+      "sr_a": 0.2344,
+      "sr_b": 0.0,
+      "b_win": 15,
+      "c_lose": 0,
+      "p": 6.1e-05
+    },
+    {
+      "fric": "Fric0.55",
+      "lat": "L0.24",
+      "a": "C_foresight_twin",
+      "b": "C_stale_chunk",
+      "sr_a": 0.8125,
+      "sr_b": 0.8281,
+      "b_win": 5,
+      "c_lose": 6,
+      "p": 1.0
+    },
+    {
+      "fric": "Fric0.55",
+      "lat": "L0.24",
+      "a": "C_foresight_oracle",
+      "b": "C_foresight_twin",
+      "sr_a": 0.9531,
+      "sr_b": 0.8125,
+      "b_win": 10,
+      "c_lose": 1,
+      "p": 0.011719
+    },
+    {
+      "fric": "Fric0.55",
+      "lat": "L0.24",
+      "a": "C_stale_chunk",
+      "b": "F_freeze",
+      "sr_a": 0.8281,
+      "sr_b": 0.0312,
+      "b_win": 51,
+      "c_lose": 0,
+      "p": 0.0
+    },
+    {
+      "fric": "Fric0.55",
+      "lat": "L0.48",
+      "a": "C_foresight_twin",
+      "b": "C_stale_chunk",
+      "sr_a": 0.6406,
+      "sr_b": 0.5625,
+      "b_win": 10,
+      "c_lose": 5,
+      "p": 0.301758
+    },
+    {
+      "fric": "Fric0.55",
+      "lat": "L0.48",
+      "a": "C_foresight_oracle",
+      "b": "C_foresight_twin",
+      "sr_a": 0.7656,
+      "sr_b": 0.6406,
+      "b_win": 8,
+      "c_lose": 0,
+      "p": 0.007812
+    },
+    {
+      "fric": "Fric0.55",
+      "lat": "L0.48",
+      "a": "C_stale_chunk",
+      "b": "F_freeze",
+      "sr_a": 0.5625,
+      "sr_b": 0.0,
+      "b_win": 36,
+      "c_lose": 0,
+      "p": 0.0
+    },
+    {
+      "fric": "Fric0.55",
+      "lat": "L0.80",
+      "a": "C_foresight_twin",
+      "b": "C_stale_chunk",
+      "sr_a": 0.5938,
+      "sr_b": 0.5156,
+      "b_win": 8,
+      "c_lose": 3,
+      "p": 0.226562
+    },
+    {
+      "fric": "Fric0.55",
+      "lat": "L0.80",
+      "a": "C_foresight_oracle",
+      "b": "C_foresight_twin",
+      "sr_a": 0.7188,
+      "sr_b": 0.5938,
+      "b_win": 12,
+      "c_lose": 4,
+      "p": 0.076813
+    },
+    {
+      "fric": "Fric0.55",
+      "lat": "L0.80",
+      "a": "C_stale_chunk",
+      "b": "F_freeze",
+      "sr_a": 0.5156,
+      "sr_b": 0.0,
+      "b_win": 33,
+      "c_lose": 0,
+      "p": 0.0
+    }
+  ],
+  "wall_s": 83.3
+}

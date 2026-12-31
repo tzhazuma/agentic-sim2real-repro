@@ -1,0 +1,183 @@
+{
+  "model": "/home/fourdvlab/tzh_models/NemoChonk-Nano-GGUF/UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf",
+  "tag": "mistral5_nano_95b",
+  "cases_gt_types": [
+    "arm_choice",
+    "arm_choice",
+    "arm_choice",
+    "arm_choice",
+    "arm_choice",
+    "handoff",
+    "handoff",
+    "handoff",
+    "offset_value",
+    "offset_value",
+    "object_or_type"
+  ],
+  "modes": {
+    "cmoe_expertsCPU_KVgpu": {
+      "flags": [
+        "-ngl",
+        "99",
+        "-cmoe"
+      ],
+      "free_vram_before_MiB": 11798,
+      "startup_s": 4.0,
+      "ready": true,
+      "gpu_vram_delta_MiB": 6075,
+      "gpu_vram_total_used_MiB": 26381,
+      "server_rss_GB": 8.24,
+      "speed": {
+        "short_prompt": {
+          "wall_s": 12.1,
+          "prompt_tokens": 254,
+          "completion_tokens": 128,
+          "decode_tok_s": 22.17,
+          "prefill_tok_s": 39.86,
+          "rss_GB_after": 32.27
+        },
+        "long_prompt": {
+          "wall_s": 8.0,
+          "prompt_tokens": 718,
+          "completion_tokens": 128,
+          "decode_tok_s": 32.03,
+          "prefill_tok_s": 174.78,
+          "rss_GB_after": 33.96
+        }
+      },
+      "attribution_repair": {
+        "n": 11,
+        "json_valid_rate": 0.0,
+        "root_cause_acc": 0.0,
+        "repaired_dsl_semantic_acc": 0.0,
+        "norm_syn_rate": 0.0,
+        "norm_repaired_semantic_acc": 0.0,
+        "per_case": [
+          {
+            "case_idx": 0,
+            "gt_err_type": "arm_choice",
+            "json_ok": false,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": false,
+            "norm_semantic_ok": false,
+            "wall_s": 18.07,
+            "raw_content": ""
+          },
+          {
+            "case_idx": 1,
+            "gt_err_type": "arm_choice",
+            "json_ok": false,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": false,
+            "norm_semantic_ok": false,
+            "wall_s": 14.18,
+            "raw_content": "{\"error_type\":\"arm_choice\",\"corrected_d"
+          },
+          {
+            "case_idx": 2,
+            "gt_err_type": "arm_choice",
+            "json_ok": false,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": false,
+            "norm_semantic_ok": false,
+            "wall_s": 14.01,
+            "raw_content": ""
+          },
+          {
+            "case_idx": 3,
+            "gt_err_type": "arm_choice",
+            "json_ok": false,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": false,
+            "norm_semantic_ok": false,
+            "wall_s": 13.88,
+            "raw_content": ""
+          },
+          {
+            "case_idx": 4,
+            "gt_err_type": "arm_choice",
+            "json_ok": false,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": false,
+            "norm_semantic_ok": false,
+            "wall_s": 14.17,
+            "raw_content": ""
+          },
+          {
+            "case_idx": 5,
+            "gt_err_type": "handoff",
+            "json_ok": false,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": false,
+            "norm_semantic_ok": false,
+            "wall_s": 14.0,
+            "raw_content": ""
+          },
+          {
+            "case_idx": 6,
+            "gt_err_type": "handoff",
+            "json_ok": false,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": false,
+            "norm_semantic_ok": false,
+            "wall_s": 13.89,
+            "raw_content": ""
+          },
+          {
+            "case_idx": 7,
+            "gt_err_type": "handoff",
+            "json_ok": false,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": false,
+            "norm_semantic_ok": false,
+            "wall_s": 13.97,
+            "raw_content": ""
+          },
+          {
+            "case_idx": 8,
+            "gt_err_type": "offset_value",
+            "json_ok": false,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": false,
+            "norm_semantic_ok": false,
+            "wall_s": 13.86,
+            "raw_content": ""
+          },
+          {
+            "case_idx": 9,
+            "gt_err_type": "offset_value",
+            "json_ok": false,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": false,
+            "norm_semantic_ok": false,
+            "wall_s": 13.87,
+            "raw_content": ""
+          },
+          {
+            "case_idx": 10,
+            "gt_err_type": "object_or_type",
+            "json_ok": false,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": false,
+            "norm_semantic_ok": false,
+            "wall_s": 13.87,
+            "raw_content": ""
+          }
+        ]
+      },
+      "server_rss_GB_final": 43.43,
+      "gpu_vram_used_end_MiB": 7200
+    }
+  }
+}

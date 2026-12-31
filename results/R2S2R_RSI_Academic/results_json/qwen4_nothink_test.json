@@ -1,0 +1,85 @@
+{
+  "wall_batch_s": 33.70395064353943,
+  "n": 11,
+  "json_ok": 11,
+  "norm_sem_ok": 9,
+  "results": [
+    {
+      "ci": 0,
+      "dt": 14.58,
+      "json_ok": true,
+      "norm_sem_ok": true,
+      "content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, yellow_block, 0)\\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_block, -7.6, 0))\"}"
+    },
+    {
+      "ci": 1,
+      "dt": 11.48,
+      "json_ok": true,
+      "norm_sem_ok": true,
+      "content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, blue_block, 0)\\nPLACE_AT(L, blue_block, AREA(left_area))\"}"
+    },
+    {
+      "ci": 2,
+      "dt": 9.57,
+      "json_ok": true,
+      "norm_sem_ok": true,
+      "content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, blue_box, 0)\\nPLACE_IN(L, white_bag)\"}"
+    },
+    {
+      "ci": 3,
+      "dt": 11.48,
+      "json_ok": true,
+      "norm_sem_ok": true,
+      "content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, orange_block, 0)\\nPLACE_AT(L, orange_block, AREA(right_area))\"}"
+    },
+    {
+      "ci": 4,
+      "dt": 19.76,
+      "json_ok": true,
+      "norm_sem_ok": true,
+      "content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, yellow_block, 0)\\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_basket, -5.8, 0))\\nPICK(R, orange_block, 0)\\nPLACE_AT(R, orange_block, OFFSET_FROM(yellow_block, -7.4, 0))\"}"
+    },
+    {
+      "ci": 5,
+      "dt": 12.03,
+      "json_ok": true,
+      "norm_sem_ok": true,
+      "content": "{\"error_type\": \"handoff\", \"corrected_dsl\": \"PICK(L, orange_block, 0)\\nHANDOFF_TO_R(L, R)\\nPLACE_AT(R, orange_block, ABS(8.1, -11.6))\"}"
+    },
+    {
+      "ci": 6,
+      "dt": 9.63,
+      "json_ok": true,
+      "norm_sem_ok": true,
+      "content": "{\"error_type\": \"handoff\", \"corrected_dsl\": \"PICK(L, bread, 0)\\nHANDOFF_TO_R(L, R)\\nPLACE_AT(R, bread, ABS(29.5, 8))\"}"
+    },
+    {
+      "ci": 7,
+      "dt": 11.8,
+      "json_ok": true,
+      "norm_sem_ok": true,
+      "content": "{\"error_type\": \"handoff\", \"corrected_dsl\": \"PICK(L, blue_block, 0)\\nHANDOFF_TO_R(L, R)\\nPLACE_AT(R, blue_block, ABS(3.2, 6.9))\"}"
+    },
+    {
+      "ci": 8,
+      "dt": 11.12,
+      "json_ok": true,
+      "norm_sem_ok": true,
+      "content": "{\"error_type\": \"object_or_type\", \"corrected_dsl\": \"PICK(L, blue_box, 0)\\nPLACE_AT(L, blue_box, OFFSET_FROM(orange_block, -5.7, 0))\"}"
+    },
+    {
+      "ci": 9,
+      "dt": 9.34,
+      "json_ok": true,
+      "norm_sem_ok": false,
+      "content": "{\"error_type\": \"object_or_type\", \"corrected_dsl\": \"PICK(R, red_block, 0)\\nPLACE_AT(R, red_block, OFFSET_FROM(bread, -6.8, 0))\"}"
+    },
+    {
+      "ci": 10,
+      "dt": 7.32,
+      "json_ok": true,
+      "norm_sem_ok": false,
+      "content": "{\"error_type\": \"offset_value\", \"corrected_dsl\": \"PICK(R, orange_block, 0)\\nPLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 0, 5))\"}"
+    }
+  ]
+}
