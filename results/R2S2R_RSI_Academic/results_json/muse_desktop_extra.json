@@ -1,0 +1,315 @@
+{
+  "D_Muse_basalt_kvFP16__eff-low": {
+    "name": "D_Muse_basalt_kvFP16__eff-low",
+    "effort": "low",
+    "engine": "basalt",
+    "model_label": "Muse-Glimmer-1.5-30B (NVFP4 Basalt)",
+    "host_label": "5090desktop",
+    "extra_args": [
+      "--kv",
+      "fp16",
+      "--max-running",
+      "4",
+      "--reasoning-effort",
+      "low"
+    ],
+    "ready": true,
+    "startup_s": 3.0,
+    "physical_gpus": [
+      0
+    ],
+    "gpu_used_sum_mib_after": 19082,
+    "suite": {
+      "speed": {
+        "short_decode_tok_s": 307.19,
+        "short_ttft_s": 0.0476,
+        "short_wall_s": 0.461,
+        "short_comp_tokens": 128,
+        "long_prefill_tok_s_est": 10970.61,
+        "long_ttft_s": 0.1123,
+        "long_decode_tok_s": 267.31,
+        "conc4_agg_tok_s": 469.9,
+        "conc4_wall_s": 0.68,
+        "conc4_tokens": 320
+      },
+      "easy": {
+        "n": 8,
+        "sem_acc": 1.0,
+        "syn_rate": 1.0,
+        "fail_or_trunc_rate": 0.0,
+        "mean_wall_s": 0.192,
+        "samples": [
+          {
+            "gt": "PICK(R, blue_box, 0)\nPLACE_IN(R, white_bag)",
+            "pred": "PICK(R, blue_box, 0)\nPLACE_IN(R, white_bag)",
+            "raw": "PICK(R, blue_box, 0)\nPLACE_IN(R, white_bag)",
+            "sem": true,
+            "wall": 0.21
+          },
+          {
+            "gt": "PICK(L, blue_box, 0)\nPLACE_IN(L, orange_box)",
+            "pred": "PICK(L, blue_box, 0)\nPLACE_IN(L, orange_box)",
+            "raw": "PICK(L, blue_box, 0)\nPLACE_IN(L, orange_box)",
+            "sem": true,
+            "wall": 0.18
+          },
+          {
+            "gt": "PICK(R, bread, 0)\nPLACE_IN(R, orange_box)",
+            "pred": "PICK(R, bread, 0)\nPLACE_IN(R, orange_box)",
+            "raw": "PICK(R, bread, 0)\nPLACE_IN(R, orange_box)",
+            "sem": true,
+            "wall": 0.19
+          }
+        ]
+      },
+      "medium": {
+        "n": 8,
+        "sem_acc": 1.0,
+        "syn_rate": 1.0,
+        "fail_or_trunc_rate": 0.0,
+        "mean_wall_s": 0.248,
+        "samples": [
+          {
+            "gt": "PICK(R, blue_block, 0)\nPLACE_AT(R, blue_block, ABS(-7, 15.7))",
+            "pred": "PICK(R, blue_block, 0)\nPLACE_AT(R, blue_block, ABS(-7, 15.7))",
+            "raw": "PICK(R, blue_block, 0)\nPLACE_AT(R, blue_block, ABS(-7, 15.7))",
+            "sem": true,
+            "wall": 0.35
+          },
+          {
+            "gt": "PICK(L, orange_block, 0)\nPLACE_AT(L, orange_block, ABS(-9.1, 0.2))",
+            "pred": "PICK(L, orange_block, 0)\nPLACE_AT(L, orange_block, ABS(-9.1, 0.2))",
+            "raw": "PICK(L, orange_block, 0)\nPLACE_AT(L, orange_block, ABS(-9.1, 0.2))",
+            "sem": true,
+            "wall": 0.3
+          },
+          {
+            "gt": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, ABS(-14.9, 13.2))",
+            "pred": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, ABS(-14.9, 13.2))",
+            "raw": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, ABS(-14.9, 13.2))",
+            "sem": true,
+            "wall": 0.27
+          }
+        ]
+      },
+      "hard": {
+        "n": 8,
+        "sem_acc": 1.0,
+        "syn_rate": 1.0,
+        "fail_or_trunc_rate": 0.0,
+        "mean_wall_s": 0.316,
+        "samples": [
+          {
+            "gt": "PICK(L, yellow_block, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, yellow_block, ABS(23.1, -8.7))",
+            "pred": "PICK(L, yellow_block, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, yellow_block, ABS(23.1, -8.7))",
+            "raw": "PICK(L, yellow_block, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, yellow_block, ABS(23.1, -8.7))",
+            "sem": true,
+            "wall": 0.3
+          },
+          {
+            "gt": "PICK(L, bread, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, bread, ABS(1.5, -12.1))",
+            "pred": "PICK(L, bread, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, bread, ABS(1.5, -12.1))",
+            "raw": "PICK(L, bread, 0)\nHANDOFF_TO_R(L,R)\nPLACE_AT(R, bread, ABS(1.5,-12.1))",
+            "sem": true,
+            "wall": 0.36
+          },
+          {
+            "gt": "PICK(L, yellow_block, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, yellow_block, ABS(17.4, -1.4))",
+            "pred": "PICK(L, yellow_block, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, yellow_block, ABS(17.4, -1.4))",
+            "raw": "PICK(L, yellow_block, 0)\nHANDOFF_TO_R(L,R)\nPLACE_AT(R, yellow_block, ABS(17.4,-1.4))",
+            "sem": true,
+            "wall": 0.4
+          }
+        ]
+      },
+      "repair": {
+        "n": 12,
+        "json_valid_rate": 1.0,
+        "norm_syn_rate": 1.0,
+        "norm_sem_rate": 0.5,
+        "length_stop_rate": 0.0,
+        "mean_wall_s": 0.745,
+        "samples": [
+          {
+            "json": true,
+            "sem": false,
+            "wall": 0.49,
+            "raw": "{\"error_type\": \"handoff\", \"corrected_dsl\": \"PICK(R, blue_block, 0) HANDOFF_TO_L(R, L) PLACE_IN(L, yellow_basket)\"}"
+          },
+          {
+            "json": true,
+            "sem": true,
+            "wall": 0.31,
+            "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, yellow_block, 0)\\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_block, -7.6, 0))\"}"
+          },
+          {
+            "json": true,
+            "sem": true,
+            "wall": 0.38,
+            "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, orange_block, 0) HANDOFF_TO_R(L, R) PLACE_AT(R, orange_block, ABS(-7, 1.5))\"}"
+          }
+        ]
+      }
+    },
+    "done": true
+  },
+  "D_Muse_basalt_kvFP16__eff-medium": {
+    "name": "D_Muse_basalt_kvFP16__eff-medium",
+    "effort": "medium",
+    "engine": "basalt",
+    "model_label": "Muse-Glimmer-1.5-30B (NVFP4 Basalt)",
+    "host_label": "5090desktop",
+    "extra_args": [
+      "--kv",
+      "fp16",
+      "--max-running",
+      "4",
+      "--reasoning-effort",
+      "medium"
+    ],
+    "ready": true,
+    "startup_s": 3.0,
+    "physical_gpus": [
+      0
+    ],
+    "gpu_used_sum_mib_after": 19084,
+    "suite": {
+      "speed": {
+        "short_decode_tok_s": 280.25,
+        "short_ttft_s": 0.0462,
+        "short_wall_s": 0.5,
+        "short_comp_tokens": 128,
+        "long_prefill_tok_s_est": 11000.0,
+        "long_ttft_s": 0.112,
+        "long_decode_tok_s": 266.51,
+        "conc4_agg_tok_s": 424.16,
+        "conc4_wall_s": 0.75,
+        "conc4_tokens": 320
+      },
+      "easy": {
+        "n": 8,
+        "sem_acc": 1.0,
+        "syn_rate": 1.0,
+        "fail_or_trunc_rate": 0.0,
+        "mean_wall_s": 0.498,
+        "samples": [
+          {
+            "gt": "PICK(R, blue_box, 0)\nPLACE_IN(R, white_bag)",
+            "pred": "PICK(R, blue_box, 0)\nPLACE_IN(R, white_bag)",
+            "raw": "PICK(R, blue_box, 0)\nPLACE_IN(R, white_bag)",
+            "sem": true,
+            "wall": 0.46
+          },
+          {
+            "gt": "PICK(L, blue_box, 0)\nPLACE_IN(L, orange_box)",
+            "pred": "PICK(L, blue_box, 0)\nPLACE_IN(L, orange_box)",
+            "raw": "PICK(L, blue_box, 0)\nPLACE_IN(L, orange_box)",
+            "sem": true,
+            "wall": 0.48
+          },
+          {
+            "gt": "PICK(R, bread, 0)\nPLACE_IN(R, orange_box)",
+            "pred": "PICK(R, bread, 0)\nPLACE_IN(R, orange_box)",
+            "raw": "PICK(R, bread, 0)\nPLACE_IN(R, orange_box)",
+            "sem": true,
+            "wall": 0.49
+          }
+        ]
+      },
+      "medium": {
+        "n": 8,
+        "sem_acc": 1.0,
+        "syn_rate": 1.0,
+        "fail_or_trunc_rate": 0.0,
+        "mean_wall_s": 0.568,
+        "samples": [
+          {
+            "gt": "PICK(R, blue_block, 0)\nPLACE_AT(R, blue_block, ABS(-7, 15.7))",
+            "pred": "PICK(R, blue_block, 0)\nPLACE_AT(R, blue_block, ABS(-7, 15.7))",
+            "raw": "PICK(R, blue_block, 0)\nPLACE_AT(R, blue_block, ABS(-7, 15.7))",
+            "sem": true,
+            "wall": 0.71
+          },
+          {
+            "gt": "PICK(L, orange_block, 0)\nPLACE_AT(L, orange_block, ABS(-9.1, 0.2))",
+            "pred": "PICK(L, orange_block, 0)\nPLACE_AT(L, orange_block, ABS(-9.1, 0.2))",
+            "raw": "PICK(L, orange_block, 0)\nPLACE_AT(L, orange_block, ABS(-9.1, 0.2))",
+            "sem": true,
+            "wall": 0.65
+          },
+          {
+            "gt": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, ABS(-14.9, 13.2))",
+            "pred": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, ABS(-14.9, 13.2))",
+            "raw": "PICK(L, blue_box, 0)\nPLACE_AT(L, blue_box, ABS(-14.9,13.2))",
+            "sem": true,
+            "wall": 0.6
+          }
+        ]
+      },
+      "hard": {
+        "n": 8,
+        "sem_acc": 1.0,
+        "syn_rate": 1.0,
+        "fail_or_trunc_rate": 0.0,
+        "mean_wall_s": 0.832,
+        "samples": [
+          {
+            "gt": "PICK(L, yellow_block, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, yellow_block, ABS(23.1, -8.7))",
+            "pred": "PICK(L, yellow_block, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, yellow_block, ABS(23.1, -8.7))",
+            "raw": "PICK(L, yellow_block, 0)\nHANDOFF_TO_R(L,R)\nPLACE_AT(R, yellow_block, ABS(23.1, -8.7))",
+            "sem": true,
+            "wall": 0.83
+          },
+          {
+            "gt": "PICK(L, bread, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, bread, ABS(1.5, -12.1))",
+            "pred": "PICK(L, bread, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, bread, ABS(1.5, -12.1))",
+            "raw": "PICK(L, bread, 0)\nHANDOFF_TO_R(L,R)\nPLACE_AT(R, bread, ABS(1.5, -12.1))",
+            "sem": true,
+            "wall": 0.84
+          },
+          {
+            "gt": "PICK(L, yellow_block, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, yellow_block, ABS(17.4, -1.4))",
+            "pred": "PICK(L, yellow_block, 0)\nHANDOFF_TO_R(L, R)\nPLACE_AT(R, yellow_block, ABS(17.4, -1.4))",
+            "raw": "PICK(L, yellow_block, 0)\nHANDOFF_TO_R(L,R)\nPLACE_AT(R, yellow_block, ABS(17.4, -1.4))",
+            "sem": true,
+            "wall": 0.63
+          }
+        ]
+      },
+      "repair": {
+        "n": 12,
+        "json_valid_rate": 1.0,
+        "norm_syn_rate": 1.0,
+        "norm_sem_rate": 0.5,
+        "length_stop_rate": 0.0,
+        "mean_wall_s": 1.249,
+        "samples": [
+          {
+            "json": true,
+            "sem": false,
+            "wall": 1.14,
+            "raw": "{\"error_type\": \"handoff\", \"corrected_dsl\": \"PICK(R, blue_block, 0) HANDOFF_TO_L(R,L) PLACE_IN(L, yellow_basket)\"}"
+          },
+          {
+            "json": true,
+            "sem": true,
+            "wall": 1.75,
+            "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, yellow_block, 0)\\nPLACE_AT(L, yellow_block, OFFSET_FROM(orange_block, -7.6, 0))\"}"
+          },
+          {
+            "json": true,
+            "sem": true,
+            "wall": 1.12,
+            "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, orange_block, 0) HANDOFF_TO_R(L, R) PLACE_AT(R, orange_block, ABS(-7, 1.5))\"}"
+          }
+        ]
+      }
+    },
+    "done": true
+  },
+  "_meta": {
+    "all_jobs_done": true,
+    "finished_at": 1798796662.8989491,
+    "host_label": "5090desktop"
+  }
+}

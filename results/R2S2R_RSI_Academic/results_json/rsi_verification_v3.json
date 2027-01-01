@@ -1,0 +1,362 @@
+{
+  "v3_real_photos": {
+    "status": "done",
+    "stats": {
+      "frames": 3,
+      "objects_found": 4,
+      "calibrated": true,
+      "method": "ArUco 标定板单应变换 + 平面投影"
+    },
+    "objects": [
+      {
+        "name": "yellow_block",
+        "label": "黄积木",
+        "pos": [
+          0.0369832552256799,
+          0.14883043889814923,
+          0.025
+        ],
+        "size": [
+          0.0333,
+          0.0316,
+          0.05
+        ],
+        "rgba": [
+          0.92,
+          0.72,
+          0.1,
+          1.0
+        ],
+        "role": "block",
+        "source": "vision",
+        "confidence": 0.333
+      },
+      {
+        "name": "orange_block",
+        "label": "橙积木",
+        "pos": [
+          -0.1522580436719345,
+          -0.19564344843276735,
+          0.025
+        ],
+        "size": [
+          0.1,
+          0.0618,
+          0.05
+        ],
+        "rgba": [
+          0.92,
+          0.38,
+          0.08,
+          1.0
+        ],
+        "role": "block",
+        "source": "vision",
+        "confidence": 0.333
+      },
+      {
+        "name": "red_block",
+        "label": "红积木",
+        "pos": [
+          0.3234483312481503,
+          -0.020522594414459014,
+          0.025
+        ],
+        "size": [
+          0.0379,
+          0.0491,
+          0.05
+        ],
+        "rgba": [
+          0.86,
+          0.15,
+          0.12,
+          1.0
+        ],
+        "role": "block",
+        "source": "vision",
+        "confidence": 0.667
+      },
+      {
+        "name": "blue_block",
+        "label": "蓝积木",
+        "pos": [
+          0.030103454064736936,
+          0.1437385942617556,
+          0.025
+        ],
+        "size": [
+          0.0418,
+          0.0782,
+          0.05
+        ],
+        "rgba": [
+          0.12,
+          0.35,
+          0.86,
+          1.0
+        ],
+        "role": "block",
+        "source": "vision",
+        "confidence": 0.333
+      },
+      {
+        "name": "white_basket",
+        "label": "白色篮子",
+        "pos": [
+          0.2998462408105643,
+          0.13127083859026678,
+          0.0
+        ],
+        "size": [
+          0.18,
+          0.18,
+          0.1
+        ],
+        "rgba": [
+          0.9,
+          0.9,
+          0.9,
+          1.0
+        ],
+        "role": "container"
+      }
+    ]
+  },
+  "jobs": {
+    "medium": {
+      "id": "evo_a77df6f5",
+      "status": "done",
+      "wall_s": 111.1,
+      "baseline": {
+        "heldout_sr": 0.75,
+        "mean_reward": -1.349,
+        "train_sr": 0.6,
+        "heldout_seeds": 16,
+        "failure_dist": {
+          "grasp_fail": 1,
+          "miss_basket": 3
+        }
+      },
+      "best": {
+        "heldout_sr": 0.8125,
+        "train_sr": 0.7083,
+        "mean_reward": -0.957,
+        "params": {
+          "hover_z": 0.1666,
+          "grasp_z": 0.03731,
+          "lift_z": 0.24239,
+          "place_z": 0.15982,
+          "xy_gain": 1.27797,
+          "grip_close": 0.26822,
+          "grasp_dist": 0.08997,
+          "release_z": 0.1561
+        },
+        "selection": {
+          "pool_size_seeds": 24,
+          "n_candidates_compared": 5,
+          "champion_train_pool_sr": 0.7083,
+          "baseline_train_pool_sr": 0.6667,
+          "protocol": "冠军仅在训练域独立选择种子池(900000+i)上选出，heldout(700000+i)只用于最终报告验证"
+        }
+      },
+      "history": [
+        {
+          "gen": 0,
+          "train_sr": 0.6,
+          "heldout_sr": 0.75,
+          "mean_reward": -1.349,
+          "improved": null
+        },
+        {
+          "gen": 1,
+          "train_sr": 0.6,
+          "heldout_sr": 0.75,
+          "mean_reward": -4.437,
+          "improved": false
+        },
+        {
+          "gen": 2,
+          "train_sr": 0.7,
+          "heldout_sr": 0.6875,
+          "mean_reward": -2.12,
+          "improved": true
+        },
+        {
+          "gen": 3,
+          "train_sr": 0.8,
+          "heldout_sr": 0.8125,
+          "mean_reward": 2.479,
+          "improved": true
+        },
+        {
+          "gen": 4,
+          "train_sr": 0.9,
+          "heldout_sr": 0.875,
+          "mean_reward": 4.413,
+          "improved": true
+        },
+        {
+          "gen": 5,
+          "train_sr": 0.9,
+          "heldout_sr": 0.875,
+          "mean_reward": 4.413,
+          "improved": false
+        },
+        {
+          "gen": 6,
+          "train_sr": 0.9,
+          "heldout_sr": 0.875,
+          "mean_reward": 4.413,
+          "improved": false
+        },
+        {
+          "gen": 7,
+          "train_sr": 0.9,
+          "heldout_sr": 0.875,
+          "mean_reward": 4.413,
+          "improved": false
+        },
+        {
+          "gen": 8,
+          "train_sr": 0.9,
+          "heldout_sr": 0.875,
+          "mean_reward": 4.413,
+          "improved": false
+        },
+        {
+          "gen": 9,
+          "train_sr": 0.9,
+          "heldout_sr": 0.875,
+          "mean_reward": 4.413,
+          "improved": false
+        },
+        {
+          "gen": 10,
+          "train_sr": 0.9,
+          "heldout_sr": 0.875,
+          "mean_reward": 4.413,
+          "improved": false
+        }
+      ]
+    },
+    "hard": {
+      "id": "evo_a41b5763",
+      "status": "done",
+      "wall_s": 141.1,
+      "baseline": {
+        "heldout_sr": 0.3125,
+        "mean_reward": -15.092,
+        "train_sr": 0.4,
+        "heldout_seeds": 16,
+        "failure_dist": {
+          "miss_basket": 7,
+          "grasp_fail": 4
+        }
+      },
+      "best": {
+        "heldout_sr": 0.375,
+        "train_sr": 0.25,
+        "mean_reward": -17.44,
+        "params": {
+          "hover_z": 0.20292,
+          "grasp_z": 0.03043,
+          "lift_z": 0.22304,
+          "place_z": 0.12476,
+          "xy_gain": 0.75235,
+          "grip_close": 0.1976,
+          "grasp_dist": 0.08199,
+          "release_z": 0.15952
+        },
+        "selection": {
+          "pool_size_seeds": 24,
+          "n_candidates_compared": 6,
+          "champion_train_pool_sr": 0.25,
+          "baseline_train_pool_sr": 0.25,
+          "protocol": "冠军仅在训练域独立选择种子池(900000+i)上选出，heldout(700000+i)只用于最终报告验证"
+        }
+      },
+      "history": [
+        {
+          "gen": 0,
+          "train_sr": 0.4,
+          "heldout_sr": 0.3125,
+          "mean_reward": -15.092,
+          "improved": null
+        },
+        {
+          "gen": 1,
+          "train_sr": 0.5,
+          "heldout_sr": 0.5,
+          "mean_reward": -14.797,
+          "improved": true
+        },
+        {
+          "gen": 2,
+          "train_sr": 0.5,
+          "heldout_sr": 0.5,
+          "mean_reward": -10.997,
+          "improved": false
+        },
+        {
+          "gen": 3,
+          "train_sr": 0.5,
+          "heldout_sr": 0.5,
+          "mean_reward": -10.636,
+          "improved": false
+        },
+        {
+          "gen": 4,
+          "train_sr": 0.5,
+          "heldout_sr": 0.5,
+          "mean_reward": -10.636,
+          "improved": false
+        },
+        {
+          "gen": 5,
+          "train_sr": 0.5,
+          "heldout_sr": 0.5,
+          "mean_reward": -10.636,
+          "improved": false
+        },
+        {
+          "gen": 6,
+          "train_sr": 0.5,
+          "heldout_sr": 0.5,
+          "mean_reward": -10.505,
+          "improved": false
+        },
+        {
+          "gen": 7,
+          "train_sr": 0.5,
+          "heldout_sr": 0.5,
+          "mean_reward": -10.505,
+          "improved": false
+        },
+        {
+          "gen": 8,
+          "train_sr": 0.5,
+          "heldout_sr": 0.5,
+          "mean_reward": -10.505,
+          "improved": false
+        },
+        {
+          "gen": 9,
+          "train_sr": 0.6,
+          "heldout_sr": 0.375,
+          "mean_reward": -7.529,
+          "improved": true
+        },
+        {
+          "gen": 10,
+          "train_sr": 0.6,
+          "heldout_sr": 0.375,
+          "mean_reward": -7.529,
+          "improved": false
+        }
+      ]
+    }
+  },
+  "best_display_job": "evo_a77df6f5",
+  "total_wall_s": 258.1
+}

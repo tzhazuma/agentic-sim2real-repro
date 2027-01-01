@@ -1,0 +1,191 @@
+{
+  "host_label": "5090-149",
+  "jobs": [
+    {
+      "name": "S_Muse_llama_FullGPU_KVq8",
+      "engine": "llama",
+      "model": "/dev/shm/muse_bench/muse30b.gguf",
+      "model_label": "Muse-Glimmer-1.5-30B (Q4_K_XL GGUF)",
+      "bin": "/home/tangzh/qwen4-5090/llama.cpp/build/bin/llama-server",
+      "bin_candidates": [],
+      "gpus": [
+        3,
+        0
+      ],
+      "min_free_mb": 21000,
+      "port_base": 21100,
+      "extra_args": [
+        "-ngl",
+        "99",
+        "-fa",
+        "on",
+        "-ctk",
+        "q8_0",
+        "-ctv",
+        "q8_0"
+      ],
+      "effort_mode": "template_kwarg",
+      "efforts": [
+        "low",
+        "medium",
+        "xhigh"
+      ]
+    },
+    {
+      "name": "S_Muse_basalt_kvInt8",
+      "engine": "basalt",
+      "model": "/data/tangzh/models-basalt/Muse-Glimmer-1.5-30B-NVFP4.basalt",
+      "model_label": "Muse-Glimmer-1.5-30B (NVFP4 Basalt)",
+      "bin": "/data/tangzh/basalt/basalt-v0.10.0-linux-x64/bin/basalt",
+      "basalt_root": "/data/tangzh/basalt/basalt-v0.10.0-linux-x64",
+      "env_extra": {
+        "LD_LIBRARY_PATH": "/data/tangzh/basalt/cuda13-libs/nvidia/cu13/lib"
+      },
+      "gpus": [
+        3,
+        0
+      ],
+      "min_free_mb": 20000,
+      "port_base": 21200,
+      "extra_args": [
+        "--kv",
+        "int8",
+        "--max-running",
+        "4"
+      ],
+      "effort_mode": "server_flag",
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    {
+      "name": "S_Nano_basalt_1GPU_kvInt8",
+      "engine": "basalt",
+      "model": "/data/tangzh/models-basalt/Mistral-5-Nano-Preview-MXFP4.basalt",
+      "model_label": "Mistral-5-Nano 95B-A7B (MXFP4 Basalt)",
+      "bin": "/data/tangzh/basalt/basalt-v0.10.0-linux-x64/bin/basalt",
+      "basalt_root": "/data/tangzh/basalt/basalt-v0.10.0-linux-x64",
+      "env_extra": {
+        "LD_LIBRARY_PATH": "/data/tangzh/basalt/cuda13-libs/nvidia/cu13/lib"
+      },
+      "gpus": [
+        3,
+        0
+      ],
+      "min_free_mb": 24000,
+      "port_base": 21300,
+      "extra_args": [
+        "--kv",
+        "int8",
+        "--max-running",
+        "2"
+      ],
+      "effort_mode": "server_flag",
+      "efforts": [
+        "none",
+        "low"
+      ],
+      "max_gen_tokens": 640,
+      "max_repair_tokens": 960
+    },
+    {
+      "name": "S_Nano_basalt_dual03_peer_kvInt8",
+      "engine": "basalt",
+      "model": "/data/tangzh/models-basalt/Mistral-5-Nano-Preview-MXFP4.basalt",
+      "model_label": "Mistral-5-Nano 95B-A7B (MXFP4 Basalt)",
+      "bin": "/data/tangzh/basalt/basalt-v0.10.0-linux-x64/bin/basalt",
+      "basalt_root": "/data/tangzh/basalt/basalt-v0.10.0-linux-x64",
+      "env_extra": {
+        "LD_LIBRARY_PATH": "/data/tangzh/basalt/cuda13-libs/nvidia/cu13/lib"
+      },
+      "gpus": [
+        0,
+        3
+      ],
+      "n_gpus": 2,
+      "min_free_mb": 20000,
+      "gpu_mode": "peer",
+      "port_base": 21400,
+      "extra_args": [
+        "--kv",
+        "int8",
+        "--max-running",
+        "4"
+      ],
+      "effort_mode": "server_flag",
+      "efforts": [
+        "none",
+        "low"
+      ],
+      "max_gen_tokens": 640,
+      "max_repair_tokens": 960
+    },
+    {
+      "name": "S_Nano_llama_CMoE",
+      "engine": "llama",
+      "model": "/dev/shm/muse_bench/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf",
+      "model_label": "NemoChonk/Mistral-5-Nano-95B-A7B (Q4_K_XL GGUF)",
+      "bin": "/home/tangzh/qwen4-5090/llama.cpp/build/bin/llama-server",
+      "bin_candidates": [],
+      "wait_marker": "/dev/shm/muse_bench/NANO_GGUF_READY",
+      "gpus": [
+        3,
+        0
+      ],
+      "min_free_mb": 14000,
+      "port_base": 21500,
+      "extra_args": [
+        "-ngl",
+        "99",
+        "-cmoe",
+        "-fa",
+        "on",
+        "-ctk",
+        "q8_0",
+        "-ctv",
+        "q8_0"
+      ],
+      "effort_mode": "none",
+      "efforts": [
+        "default"
+      ],
+      "max_gen_tokens": 360,
+      "max_repair_tokens": 768
+    },
+    {
+      "name": "S_Nano_llama_ncmoe32",
+      "engine": "llama",
+      "model": "/dev/shm/muse_bench/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf",
+      "model_label": "NemoChonk/Mistral-5-Nano-95B-A7B (Q4_K_XL GGUF)",
+      "bin": "/home/tangzh/qwen4-5090/llama.cpp/build/bin/llama-server",
+      "bin_candidates": [],
+      "wait_marker": "/dev/shm/muse_bench/NANO_GGUF_READY",
+      "gpus": [
+        3,
+        0
+      ],
+      "min_free_mb": 20000,
+      "port_base": 21600,
+      "extra_args": [
+        "-ngl",
+        "99",
+        "-ncmoe",
+        "32",
+        "-fa",
+        "on",
+        "-ctk",
+        "q8_0",
+        "-ctv",
+        "q8_0"
+      ],
+      "effort_mode": "none",
+      "efforts": [
+        "default"
+      ],
+      "max_gen_tokens": 360,
+      "max_repair_tokens": 768
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "twin_shot": true,
+  "evolve_job": {
+    "id": "evo_a77df6f5",
+    "best_sr": 0.8125,
+    "base_sr": 0.75
+  },
+  "mobile_metrics": {
+    "docScrollW": 390,
+    "winInnerW": 390,
+    "bottomVisible": true,
+    "tabsCount": 10
+  }
+}

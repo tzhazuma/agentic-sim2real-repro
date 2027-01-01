@@ -1,0 +1,7 @@
+{
+  "binary": "/home/tangzh/qwen4-5090/llama.cpp/build/bin/llama-server",
+  "model_arch": "nemochonk",
+  "ready_in_45s": false,
+  "exit_code": 1,
+  "log_tail": "0.00.091.700 I srv  llama_server: initializing ...\n0.00.091.708 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.091.868 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.105.566 I srv    load_model: loading model '/dev/shm/muse_bench/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf'\n0.00.301.206 E llama_model_load: error loading model: unknown model architecture: 'nemochonk'\n0.00.301.228 E llama_model_load_from_file_impl: failed to load model\n0.00.301.278 E common_fit_params: encountered an error while trying to fit params to free device memory: failed to load model\n0.00.471.503 E llama_model_load: error loading model: unknown model architecture: 'nemochonk'\n0.00.471.541 E llama_model_load_from_file_impl: failed to load model\n0.00.471.544 E cmn  common_init_: failed to load model '/dev/shm/muse_bench/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf'\n0.00.471.546 E srv    load_model: failed to load model, '/dev/shm/muse_bench/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf'\n0.00.471.568 I srv    operator(): operator(): cleaning up before exit...\n0.00.480.122 E srv  server_run_i: exiting due to model loading error\n"
+}

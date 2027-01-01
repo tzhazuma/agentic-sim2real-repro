@@ -12,7 +12,7 @@ ORDER = [
     "search_evo", "dynaharness", "roboace", "lagen", "wm4vla", "itdpo",
     "retainbydoing", "rapo", "rsisurvey", "demo2eval", "uopsd", "srd",
     "rl_base_contrib", "qwen35rel", "gemma4tech", "hcl", "replay_forget",
-    "digpro", "sst", "safedec", "shortcut", "vllm", "sglang",
+    "digpro", "sst", "safedec", "shortcut", "vllm", "sglang", "museglimmer", "nemosnano", "basalteng",
 ]
 REFS = [ALL[k] for k in ORDER]
 IDX = {k: i + 1 for i, k in enumerate(ORDER)}

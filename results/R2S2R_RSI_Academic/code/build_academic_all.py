@@ -34,6 +34,7 @@ import academic_corr_section as csec
 import academic_rsi_section as rsec
 import academic_back as bk
 import academic_serve_app_section as ssec
+import academic_muse_platform_section as msec
 
 M = r"C:\Users\tzh03\piper_hier_bridge\f12_master_results"
 OUT_DOCX = r"C:\Users\tzh03\Downloads\R2S2R_学术汇报报告_完整版含RSI.docx"
@@ -160,7 +161,7 @@ def fix_ppt_page_numbers(prs):
 def main():
     import subprocess, sys
     here_dir = os.path.dirname(os.path.abspath(__file__))
-    for fig_script in ("make_rsi_figs.py", "make_backbone_fig.py", "make_matrix_fig.py", "make_pareto_scatter.py", "make_backbone_rule_fig.py", "make_digpro_fig.py", "make_soup_fig.py", "make_cf_sens_fig.py", "posthoc_bimodal_rule.py", "make_serve_app_figs.py"):
+    for fig_script in ("make_rsi_figs.py", "make_backbone_fig.py", "make_matrix_fig.py", "make_pareto_scatter.py", "make_backbone_rule_fig.py", "make_digpro_fig.py", "make_soup_fig.py", "make_cf_sens_fig.py", "posthoc_bimodal_rule.py", "make_serve_app_figs.py", "make_muse_figs.py"):
         fpath = os.path.join(here_dir, fig_script)
         if os.path.exists(fpath):
             try:
@@ -168,7 +169,7 @@ def main():
             except Exception:
                 pass
     ctx = build_ctx(M)
-    ctx["conclusion_summary"] = ctx["conclusion_summary"] + rsec.build_rsi_conclusion_append() + ssec.build_serve_app_conclusion_append()
+    ctx["conclusion_summary"] = ctx["conclusion_summary"] + rsec.build_rsi_conclusion_append() + ssec.build_serve_app_conclusion_append() + msec.build_muse_platform_conclusion_append()
     ctx["ppt_concl_lines"] = list(ctx["ppt_concl_lines"])
     if len(ctx["ppt_concl_lines"]) >= 4:
         ctx["ppt_concl_lines"][3] = "未来主线：权重学新语义 + 跨家族共享规则契约稳旧 + 真机标定下观测前推与因果纠错闭环"
@@ -223,6 +224,8 @@ def main():
     rsec.add_rsi_word(doc, M)
 
     ssec.add_serve_app_word(doc, M)
+
+    msec.add_muse_platform_word(doc, M)
 
     bk.add_back_word(doc, M, ctx)
 
@@ -290,6 +293,8 @@ def main():
     pg = rsec.add_rsi_ppt(prs, M, pg)
 
     pg = ssec.add_serve_app_ppt(prs, M, pg)
+
+    pg = msec.add_muse_platform_ppt(prs, M, pg)
 
     pg = bk.add_back_ppt(prs, M, pg, ctx)
     fix_ppt_page_numbers(prs)
