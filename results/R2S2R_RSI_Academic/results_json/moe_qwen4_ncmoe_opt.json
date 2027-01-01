@@ -1,0 +1,680 @@
+{
+  "model": "/home/fourdvlab/tzh_models/Qwen4-35B-A3B-GGUF/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+  "tag": "qwen4_ncmoe_opt",
+  "cases_gt_types": [
+    "arm_choice",
+    "arm_choice",
+    "arm_choice",
+    "arm_choice",
+    "arm_choice",
+    "handoff",
+    "handoff",
+    "handoff",
+    "offset_value",
+    "offset_value",
+    "object_or_type"
+  ],
+  "modes": {
+    "ncmoe20_20of40expCPU": {
+      "flags": [
+        "-ngl",
+        "99",
+        "-ncmoe",
+        "20"
+      ],
+      "free_vram_before_MiB": 31710,
+      "startup_s": 6.0,
+      "ready": true,
+      "gpu_vram_delta_MiB": 13618,
+      "gpu_vram_total_used_MiB": 14012,
+      "server_rss_GB": 13.31,
+      "speed": {
+        "short_prompt": {
+          "wall_s": 4.24,
+          "prompt_tokens": 241,
+          "completion_tokens": 128,
+          "decode_tok_s": 67.77,
+          "prefill_tok_s": 102.1,
+          "rss_GB_after": 19.5
+        },
+        "long_prompt": {
+          "wall_s": 2.7,
+          "prompt_tokens": 665,
+          "completion_tokens": 128,
+          "decode_tok_s": 73.72,
+          "prefill_tok_s": 667.16,
+          "rss_GB_after": 20.43
+        }
+      },
+      "attribution_repair": {
+        "n": 11,
+        "json_valid_rate": 0.9091,
+        "root_cause_acc": 0.6364,
+        "repaired_dsl_semantic_acc": 0.0,
+        "norm_syn_rate": 0.9091,
+        "norm_repaired_semantic_acc": 0.8182,
+        "per_case": [
+          {
+            "case_idx": 0,
+            "gt_err_type": "arm_choice",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 3.25,
+            "raw_content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, yellow_block, 0) PLACE_AT(L, yellow_block, OFFSET_FROM(orange_block, -7.6, 0))\"}"
+          },
+          {
+            "case_idx": 1,
+            "gt_err_type": "arm_choice",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 3.59,
+            "raw_content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, blue_block, 0) PLACE_AT(L, blue_block, AREA(left_area))\"}"
+          },
+          {
+            "case_idx": 2,
+            "gt_err_type": "arm_choice",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 1.99,
+            "raw_content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, blue_box, 0) PLACE_IN(L, white_bag)\"}"
+          },
+          {
+            "case_idx": 3,
+            "gt_err_type": "arm_choice",
+            "json_ok": false,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": false,
+            "norm_semantic_ok": false,
+            "wall_s": 5.7,
+            "raw_content": ""
+          },
+          {
+            "case_idx": 4,
+            "gt_err_type": "arm_choice",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 4.02,
+            "raw_content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, yellow_block, 0) PLACE_AT(L, yellow_block, OFFSET_FROM(yellow_basket, -5.8, 0)) PICK(R, orange_block, 0) PLACE_AT(R, orange_block, OFFSET_FROM(yellow_block, -7.4, 0))\"}"
+          },
+          {
+            "case_idx": 5,
+            "gt_err_type": "handoff",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 2.82,
+            "raw_content": "{\"error_type\": \"handoff\", \"corrected_dsl\": \"PICK(L, orange_block, 0) HANDOFF_TO_R(L,R) PLACE_AT(R, orange_block, ABS(8.1,-11.6))\"}"
+          },
+          {
+            "case_idx": 6,
+            "gt_err_type": "handoff",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 3.33,
+            "raw_content": "{\"error_type\": \"handoff\", \"corrected_dsl\": \"PICK(L, bread, 0) HANDOFF_TO_R(L,R) PLACE_AT(R, bread, ABS(29.5, 8))\"}"
+          },
+          {
+            "case_idx": 7,
+            "gt_err_type": "handoff",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 2.44,
+            "raw_content": "{\"error_type\": \"handoff\", \"corrected_dsl\": \"PICK(L, blue_block, 0) HANDOFF_TO_R(L,R) PLACE_AT(R, blue_block, ABS(3.2, 6.9))\"}"
+          },
+          {
+            "case_idx": 8,
+            "gt_err_type": "offset_value",
+            "json_ok": true,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 3.17,
+            "raw_content": "{\"error_type\": \"object_or_type\", \"corrected_dsl\": \"PICK(L, blue_box, 0) PLACE_AT(L, blue_box, OFFSET_FROM(orange_block, -5.7, 0))\"}"
+          },
+          {
+            "case_idx": 9,
+            "gt_err_type": "offset_value",
+            "json_ok": true,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 3.35,
+            "raw_content": "{\"error_type\": \"object_or_type\", \"corrected_dsl\": \"PICK(L, red_block, 0) PLACE_AT(L, red_block, OFFSET_FROM(bread, -6.8, 0))\"}"
+          },
+          {
+            "case_idx": 10,
+            "gt_err_type": "object_or_type",
+            "json_ok": true,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": false,
+            "wall_s": 4.23,
+            "raw_content": "{\"error_type\": \"offset_value\", \"corrected_dsl\": \"PICK(R, orange_block, 0) PLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 0, 5))\"}"
+          }
+        ]
+      },
+      "server_rss_GB_final": 23.32,
+      "gpu_vram_used_end_MiB": 14076
+    },
+    "ncmoe12_28of40expGPU": {
+      "flags": [
+        "-ngl",
+        "99",
+        "-ncmoe",
+        "12"
+      ],
+      "free_vram_before_MiB": 31711,
+      "startup_s": 2.0,
+      "ready": true,
+      "gpu_vram_delta_MiB": 17326,
+      "gpu_vram_total_used_MiB": 17718,
+      "server_rss_GB": 16.66,
+      "speed": {
+        "short_prompt": {
+          "wall_s": 1.66,
+          "prompt_tokens": 241,
+          "completion_tokens": 128,
+          "decode_tok_s": 105.82,
+          "prefill_tok_s": 531.07,
+          "rss_GB_after": 20.47
+        },
+        "long_prompt": {
+          "wall_s": 1.75,
+          "prompt_tokens": 665,
+          "completion_tokens": 128,
+          "decode_tok_s": 102.8,
+          "prefill_tok_s": 1269.41,
+          "rss_GB_after": 21.04
+        }
+      },
+      "attribution_repair": {
+        "n": 11,
+        "json_valid_rate": 1.0,
+        "root_cause_acc": 0.7273,
+        "repaired_dsl_semantic_acc": 0.0,
+        "norm_syn_rate": 1.0,
+        "norm_repaired_semantic_acc": 0.9091,
+        "per_case": [
+          {
+            "case_idx": 0,
+            "gt_err_type": "arm_choice",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 2.12,
+            "raw_content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, yellow_block, 0) PLACE_AT(L, yellow_block, OFFSET_FROM(orange_block, -7.6, 0))\"}"
+          },
+          {
+            "case_idx": 1,
+            "gt_err_type": "arm_choice",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 2.21,
+            "raw_content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, blue_block, 0) PLACE_AT(L, blue_block, AREA(left_area))\"}"
+          },
+          {
+            "case_idx": 2,
+            "gt_err_type": "arm_choice",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 1.51,
+            "raw_content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, blue_box, 0) PLACE_IN(L, white_bag)\"}"
+          },
+          {
+            "case_idx": 3,
+            "gt_err_type": "arm_choice",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 2.04,
+            "raw_content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, orange_block, 0) PLACE_AT(L, orange_block, AREA(right_area))\"}"
+          },
+          {
+            "case_idx": 4,
+            "gt_err_type": "arm_choice",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 3.07,
+            "raw_content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, yellow_block, 0) PLACE_AT(L, yellow_block, OFFSET_FROM(yellow_basket, -5.8, 0)) PICK(R, orange_block, 0) PLACE_AT(R, orange_block, OFFSET_FROM(yellow_block, -7.4, 0))\"}"
+          },
+          {
+            "case_idx": 5,
+            "gt_err_type": "handoff",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 1.84,
+            "raw_content": "{\"error_type\": \"handoff\", \"corrected_dsl\": \"PICK(L, orange_block, 0) HANDOFF_TO_R(L,R) PLACE_AT(R, orange_block, ABS(8.1,-11.6))\"}"
+          },
+          {
+            "case_idx": 6,
+            "gt_err_type": "handoff",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 2.38,
+            "raw_content": "{\"error_type\": \"handoff\", \"corrected_dsl\": \"PICK(L, bread, 0) HANDOFF_TO_R(L,R) PLACE_AT(R, bread, ABS(29.5, 8))\"}"
+          },
+          {
+            "case_idx": 7,
+            "gt_err_type": "handoff",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 1.96,
+            "raw_content": "{\"error_type\": \"handoff\", \"corrected_dsl\": \"PICK(L, blue_block, 0) HANDOFF_TO_R(L,R) PLACE_AT(R, blue_block, ABS(3.2, 6.9))\"}"
+          },
+          {
+            "case_idx": 8,
+            "gt_err_type": "offset_value",
+            "json_ok": true,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 2.31,
+            "raw_content": "{\"error_type\": \"object_or_type\", \"corrected_dsl\": \"PICK(L, blue_box, 0) PLACE_AT(L, blue_box, OFFSET_FROM(orange_block, -5.7, 0))\"}"
+          },
+          {
+            "case_idx": 9,
+            "gt_err_type": "offset_value",
+            "json_ok": true,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 2.21,
+            "raw_content": "{\"error_type\": \"object_or_type\", \"corrected_dsl\": \"PICK(L, red_block, 0) PLACE_AT(L, red_block, OFFSET_FROM(bread, -6.8, 0))\"}"
+          },
+          {
+            "case_idx": 10,
+            "gt_err_type": "object_or_type",
+            "json_ok": true,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": false,
+            "wall_s": 2.64,
+            "raw_content": "{\"error_type\": \"offset_value\", \"corrected_dsl\": \"PICK(R, orange_block, 0) PLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 0, 5))\"}"
+          }
+        ]
+      },
+      "server_rss_GB_final": 23.1,
+      "gpu_vram_used_end_MiB": 17784
+    },
+    "ncmoe4_36of40expGPU": {
+      "flags": [
+        "-ngl",
+        "99",
+        "-ncmoe",
+        "4"
+      ],
+      "free_vram_before_MiB": 31712,
+      "startup_s": 4.0,
+      "ready": true,
+      "gpu_vram_delta_MiB": 20977,
+      "gpu_vram_total_used_MiB": 21369,
+      "server_rss_GB": 19.93,
+      "speed": {
+        "short_prompt": {
+          "wall_s": 1.05,
+          "prompt_tokens": 241,
+          "completion_tokens": 128,
+          "decode_tok_s": 165.32,
+          "prefill_tok_s": 867.01,
+          "rss_GB_after": 21.59
+        },
+        "long_prompt": {
+          "wall_s": 1.02,
+          "prompt_tokens": 665,
+          "completion_tokens": 128,
+          "decode_tok_s": 165.34,
+          "prefill_tok_s": 2620.63,
+          "rss_GB_after": 21.79
+        }
+      },
+      "attribution_repair": {
+        "n": 11,
+        "json_valid_rate": 0.9091,
+        "root_cause_acc": 0.6364,
+        "repaired_dsl_semantic_acc": 0.0,
+        "norm_syn_rate": 0.9091,
+        "norm_repaired_semantic_acc": 0.8182,
+        "per_case": [
+          {
+            "case_idx": 0,
+            "gt_err_type": "arm_choice",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 1.45,
+            "raw_content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, yellow_block, 0) PLACE_AT(L, yellow_block, OFFSET_FROM(orange_block, -7.6, 0))\"}"
+          },
+          {
+            "case_idx": 1,
+            "gt_err_type": "arm_choice",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 1.73,
+            "raw_content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, blue_block, 0) PLACE_AT(L, blue_block, AREA(left_area))\"}"
+          },
+          {
+            "case_idx": 2,
+            "gt_err_type": "arm_choice",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 0.95,
+            "raw_content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, blue_box, 0) PLACE_IN(L, white_bag)\"}"
+          },
+          {
+            "case_idx": 3,
+            "gt_err_type": "arm_choice",
+            "json_ok": false,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": false,
+            "norm_semantic_ok": false,
+            "wall_s": 2.75,
+            "raw_content": ""
+          },
+          {
+            "case_idx": 4,
+            "gt_err_type": "arm_choice",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 2.17,
+            "raw_content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, yellow_block, 0) PLACE_AT(L, yellow_block, OFFSET_FROM(yellow_basket, -5.8, 0)) PICK(R, orange_block, 0) PLACE_AT(R, orange_block, OFFSET_FROM(yellow_block, -7.4, 0))\"}"
+          },
+          {
+            "case_idx": 5,
+            "gt_err_type": "handoff",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 1.49,
+            "raw_content": "{\"error_type\": \"handoff\", \"corrected_dsl\": \"PICK(L, orange_block, 0) HANDOFF_TO_R(L,R) PLACE_AT(R, orange_block, ABS(8.1,-11.6))\"}"
+          },
+          {
+            "case_idx": 6,
+            "gt_err_type": "handoff",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 1.24,
+            "raw_content": "{\"error_type\": \"handoff\", \"corrected_dsl\": \"PICK(L, bread, 0) HANDOFF_TO_R(L,R) PLACE_AT(R, bread, ABS(29.5, 8))\"}"
+          },
+          {
+            "case_idx": 7,
+            "gt_err_type": "handoff",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 1.32,
+            "raw_content": "{\"error_type\": \"handoff\", \"corrected_dsl\": \"PICK(L, blue_block, 0) HANDOFF_TO_R(L,R) PLACE_AT(R, blue_block, ABS(3.2, 6.9))\"}"
+          },
+          {
+            "case_idx": 8,
+            "gt_err_type": "offset_value",
+            "json_ok": true,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 1.78,
+            "raw_content": "{\"error_type\": \"object_or_type\", \"corrected_dsl\": \"PICK(L, blue_box, 0) PLACE_AT(L, blue_box, OFFSET_FROM(orange_block, -5.7, 0))\"}"
+          },
+          {
+            "case_idx": 9,
+            "gt_err_type": "offset_value",
+            "json_ok": true,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 1.8,
+            "raw_content": "{\"error_type\": \"object_or_type\", \"corrected_dsl\": \"PICK(L, red_block, 0) PLACE_AT(L, red_block, OFFSET_FROM(bread, -6.8, 0))\"}"
+          },
+          {
+            "case_idx": 10,
+            "gt_err_type": "object_or_type",
+            "json_ok": true,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": false,
+            "wall_s": 1.77,
+            "raw_content": "{\"error_type\": \"offset_value\", \"corrected_dsl\": \"PICK(R, orange_block, 0) PLACE_AT(R, orange_block, OFFSET_FROM(white_basket, 0, 5))\"}"
+          }
+        ]
+      },
+      "server_rss_GB_final": 23.54,
+      "gpu_vram_used_end_MiB": 21432
+    },
+    "ncmoe0_allExpGPU": {
+      "flags": [
+        "-ngl",
+        "99",
+        "-ncmoe",
+        "0"
+      ],
+      "free_vram_before_MiB": 31712,
+      "startup_s": 4.0,
+      "ready": true,
+      "gpu_vram_delta_MiB": 22534,
+      "gpu_vram_total_used_MiB": 22926,
+      "server_rss_GB": 1.0,
+      "speed": {
+        "short_prompt": {
+          "wall_s": 0.77,
+          "prompt_tokens": 241,
+          "completion_tokens": 128,
+          "decode_tok_s": 211.35,
+          "prefill_tok_s": 1412.21,
+          "rss_GB_after": 1.47
+        },
+        "long_prompt": {
+          "wall_s": 0.74,
+          "prompt_tokens": 665,
+          "completion_tokens": 128,
+          "decode_tok_s": 207.33,
+          "prefill_tok_s": 5266.52,
+          "rss_GB_after": 1.54
+        }
+      },
+      "attribution_repair": {
+        "n": 11,
+        "json_valid_rate": 0.8182,
+        "root_cause_acc": 0.6364,
+        "repaired_dsl_semantic_acc": 0.0,
+        "norm_syn_rate": 0.8182,
+        "norm_repaired_semantic_acc": 0.8182,
+        "per_case": [
+          {
+            "case_idx": 0,
+            "gt_err_type": "arm_choice",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 1.02,
+            "raw_content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, yellow_block, 0) PLACE_AT(L, yellow_block, OFFSET_FROM(orange_block, -7.6, 0))\"}"
+          },
+          {
+            "case_idx": 1,
+            "gt_err_type": "arm_choice",
+            "json_ok": false,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": false,
+            "norm_semantic_ok": false,
+            "wall_s": 2.07,
+            "raw_content": ""
+          },
+          {
+            "case_idx": 2,
+            "gt_err_type": "arm_choice",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 0.73,
+            "raw_content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, blue_box, 0) PLACE_IN(L, white_bag)\"}"
+          },
+          {
+            "case_idx": 3,
+            "gt_err_type": "arm_choice",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 1.48,
+            "raw_content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, orange_block, 0) PLACE_AT(L, orange_block, AREA(right_area))\"}"
+          },
+          {
+            "case_idx": 4,
+            "gt_err_type": "arm_choice",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 1.62,
+            "raw_content": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, yellow_block, 0) PLACE_AT(L, yellow_block, OFFSET_FROM(yellow_basket, -5.8, 0)) PICK(R, orange_block, 0) PLACE_AT(R, orange_block, OFFSET_FROM(yellow_block, -7.4, 0))\"}"
+          },
+          {
+            "case_idx": 5,
+            "gt_err_type": "handoff",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 1.01,
+            "raw_content": "{\"error_type\": \"handoff\", \"corrected_dsl\": \"PICK(L, orange_block, 0) HANDOFF_TO_R(L,R) PLACE_AT(R, orange_block, ABS(8.1,-11.6))\"}"
+          },
+          {
+            "case_idx": 6,
+            "gt_err_type": "handoff",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 0.89,
+            "raw_content": "{\"error_type\": \"handoff\", \"corrected_dsl\": \"PICK(L, bread, 0) HANDOFF_TO_R(L,R) PLACE_AT(R, bread, ABS(29.5, 8))\"}"
+          },
+          {
+            "case_idx": 7,
+            "gt_err_type": "handoff",
+            "json_ok": true,
+            "type_ok": true,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 0.77,
+            "raw_content": "{\"error_type\": \"handoff\", \"corrected_dsl\": \"PICK(L, blue_block, 0) HANDOFF_TO_R(L,R) PLACE_AT(R, blue_block, ABS(3.2, 6.9))\"}"
+          },
+          {
+            "case_idx": 8,
+            "gt_err_type": "offset_value",
+            "json_ok": true,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 1.36,
+            "raw_content": "{\"error_type\": \"object_or_type\", \"corrected_dsl\": \"PICK(L, blue_box, 0) PLACE_AT(L, blue_box, OFFSET_FROM(orange_block, -5.7, 0))\"}"
+          },
+          {
+            "case_idx": 9,
+            "gt_err_type": "offset_value",
+            "json_ok": true,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": true,
+            "norm_semantic_ok": true,
+            "wall_s": 1.36,
+            "raw_content": "{\"error_type\": \"object_or_type\", \"corrected_dsl\": \"PICK(L, red_block, 0) PLACE_AT(L, red_block, OFFSET_FROM(bread, -6.8, 0))\"}"
+          },
+          {
+            "case_idx": 10,
+            "gt_err_type": "object_or_type",
+            "json_ok": false,
+            "type_ok": false,
+            "fix_semantic_ok": false,
+            "norm_syn_ok": false,
+            "norm_semantic_ok": false,
+            "wall_s": 2.09,
+            "raw_content": ""
+          }
+        ]
+      },
+      "server_rss_GB_final": 3.07,
+      "gpu_vram_used_end_MiB": 22990
+    }
+  },
+  "done": true
+}

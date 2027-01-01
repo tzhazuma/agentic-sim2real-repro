@@ -406,5 +406,21 @@
     "title": "Shortcut Learning in Deep Neural Networks",
     "venue": "Nature Machine Intelligence 2(11):665-673 / arXiv:2004.07780",
     "url": "https://arxiv.org/abs/2004.07780"
+  },
+  {
+    "key": "vllm",
+    "authors": "Kwon, Woosuk, Li, Zhuohan, Zhuang, Siyuan, Sheng, Ying, Zheng, Lianmin, Yu, Cody Hao, Gonzalez, Joseph E., Zhang, Hao, Stoica, Ion",
+    "year": "2023",
+    "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+    "venue": "SOSP 2023 / arXiv:2309.06180",
+    "url": "https://arxiv.org/abs/2309.06180"
+  },
+  {
+    "key": "sglang",
+    "authors": "Zheng, Lianmin, Yin, Liangsheng, Xie, Zhiqiang, Sun, Chuyue, Huang, Jeff, Yu, Cody Hao, Cao, Shiyi, Kozyrakis, Christos, Stoica, Ion, Gonzalez, Joseph E., Barrett, Clark, Sheng, Ying",
+    "year": "2024",
+    "title": "SGLang: Efficient Execution of Structured Language Model Programs",
+    "venue": "NeurIPS 2024 / arXiv:2312.07104",
+    "url": "https://arxiv.org/abs/2312.07104"
   }
 ]

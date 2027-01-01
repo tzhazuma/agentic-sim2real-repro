@@ -1,0 +1,108 @@
+{
+  "engine": "llama.cpp (149 build 1579b02)",
+  "model": "Qwen3.8-27B Q4_K_XL (in RAM /dev/shm)",
+  "host": "5090-149 GPU0",
+  "modes": {
+    "L149_FullGPU_KVgpu": {
+      "flags": [
+        "-ngl",
+        "99"
+      ],
+      "free_before_mib": 32095,
+      "startup_s": 38.8,
+      "ready": true,
+      "gpu_vram_delta_gb": 17.6,
+      "server_rss_gb": 1.18,
+      "bench": {
+        "single": {
+          "text": "为了给出合理的放置顺序建议，我们需要考虑物体之间的空间关系、可能的遮挡关系以及操作的便利性。以下是基于坐标的分析和建议：\n\n### 1. 坐标分析\n- **黄色方块**：(-19.2, 3.1) → 位于左侧较远位置，y 值较高（偏上）。\n- **橙色方块**：(12.4, -2.0) → 位于右侧较远位置，y",
+          "ttft_s": 0.2735,
+          "wall_s": 1.554,
+          "comp_tokens": 96,
+          "decode_tok_s": 74.22
+        },
+        "concurrency": {
+          "n": 4,
+          "wall_s": 1.48,
+          "total_tokens": 256,
+          "agg_tok_s": 173.01
+        },
+        "repair": {
+          "n": 12,
+          "json_valid_rate": 1.0,
+          "norm_syn_rate": 1.0,
+          "norm_sem_rate": 0.8333,
+          "mean_wall_s": 0.98
+        }
+      }
+    },
+    "L149_FullGPU_KVcpu": {
+      "flags": [
+        "-ngl",
+        "99",
+        "-nkvo"
+      ],
+      "free_before_mib": 32095,
+      "startup_s": 7.0,
+      "ready": true,
+      "gpu_vram_delta_gb": 16.52,
+      "server_rss_gb": 2.3,
+      "bench": {
+        "single": {
+          "text": "为了给出合理的放置顺序建议，我们需要考虑以下几个因素：\n\n1. **空间布局与可达性**：避免物体之间发生碰撞或遮挡。\n2. **操作便利性**：通常从边缘向中心、或从远到近、或从大到小（视具体任务而定）放置更合理。\n3. **稳定性与最终状态**：确保最终所有物体都能稳定放置，且互不干扰。\n\n---\n\n### 坐标分析（",
+          "ttft_s": 0.3791,
+          "wall_s": 5.338,
+          "comp_tokens": 96,
+          "decode_tok_s": 19.16
+        },
+        "concurrency": {
+          "n": 4,
+          "wall_s": 11.92,
+          "total_tokens": 256,
+          "agg_tok_s": 21.48
+        },
+        "repair": {
+          "n": 12,
+          "json_valid_rate": 1.0,
+          "norm_syn_rate": 1.0,
+          "norm_sem_rate": 0.75,
+          "mean_wall_s": 2.95
+        }
+      }
+    },
+    "L149_Partial_L32_KVgpu": {
+      "flags": [
+        "-ngl",
+        "32"
+      ],
+      "free_before_mib": 32095,
+      "startup_s": 7.1,
+      "ready": true,
+      "gpu_vram_delta_gb": 9.19,
+      "server_rss_gb": 9.62,
+      "bench": {
+        "single": {
+          "text": "为了给出合理的放置顺序建议，我们需要考虑物体之间的空间关系、可能的遮挡关系以及操作的便利性。以下是基于坐标的分析和建议：\n\n### 1. 坐标分析\n- **黄色方块**：(-19.2, 3.1) → 位于左侧较远位置，y 值较高（偏上）。\n- **橙色方块**：(12.4, -2.0) → 位于右侧较远位置，y",
+          "ttft_s": 1.8295,
+          "wall_s": 17.056,
+          "comp_tokens": 96,
+          "decode_tok_s": 6.24
+        },
+        "concurrency": {
+          "n": 4,
+          "wall_s": 16.91,
+          "total_tokens": 256,
+          "agg_tok_s": 15.14
+        },
+        "repair": {
+          "n": 12,
+          "json_valid_rate": 1.0,
+          "norm_syn_rate": 1.0,
+          "norm_sem_rate": 0.8333,
+          "mean_wall_s": 9.1
+        }
+      }
+    }
+  },
+  "done": true
+}

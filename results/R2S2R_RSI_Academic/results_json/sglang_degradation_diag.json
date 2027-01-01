@@ -1,0 +1,156 @@
+{
+  "D1_auto_cutlass_thinkFalse": {
+    "cmd_extra": [
+      "--attention-backend",
+      "triton",
+      "--fp8-gemm-backend",
+      "auto"
+    ],
+    "nothink": true,
+    "ready": true,
+    "startup_s": 61.1,
+    "samples": [
+      {
+        "tag": "place",
+        "wall_s": 2.64,
+        "usage": {
+          "prompt_tokens": 62,
+          "total_tokens": 70,
+          "completion_tokens": 8,
+          "prompt_tokens_details": null,
+          "reasoning_tokens": 0,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content": "根据您提供的问题的：建议。",
+        "finish_reason": "stop"
+      },
+      {
+        "tag": "repair",
+        "wall_s": 117.33,
+        "usage": {
+          "prompt_tokens": 78,
+          "total_tokens": 438,
+          "completion_tokens": 360,
+          "prompt_tokens_details": null,
+          "reasoning_tokens": 0,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content": "```json\n{\"error_type\": \"arm_choice\", \"error_message\": \"The robot arm must be selected to perform the PICK action. The DSL command PICK(R, ...) requires a valid arm_id. The user's DSL PICK(R, red_block, 0) is invalid because it does not specify which arm to use. The user's DSL PICK(R, red_block, 0) is invalid because it does not specify which arm to use. The user's DSL PICK(R, red_block, 0) is invalid because it does not specify which arm to use. The user's DSL PICK(R, red_block, 0) is invalid because it does not specify which arm to use. The user's DSL PICK(R, red_block, 0) is invalid because it does not specify which arm to use. The user's DSL PICK(R, red_block, 0) is invalid because it does not specify which arm to use. The user's DSL PICK(R, red_block, 0) is invalid because it does not specify which arm to use. The user's DSL PICK(R, red_block, 0) is invalid because it does not specify which arm to use. The user's DSL PICK(R, red_block, 0) is invalid because it does not specify which arm to use. The user's DSL PICK(R, red_block, 0) is invalid because it does not specify which arm to use. The user's DSL PICK(R, red_block, 0) is invalid because it does not specify which arm to use. The user's DSL PICK(R, red_block, 0) is invalid because it does not specify which arm to use. The user's DSL PICK(R, red_block, 0) is invalid because it does not",
+        "finish_reason": "length"
+      }
+    ],
+    "forced_speed": {
+      "wall_s": 49.968,
+      "comp_tokens": 128,
+      "tok_s_e2e": 2.56,
+      "text_head": "在机器人双臂机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械"
+    }
+  },
+  "D2_triton_fp8gemm_thinkFalse": {
+    "cmd_extra": [
+      "--attention-backend",
+      "triton",
+      "--fp8-gemm-backend",
+      "triton"
+    ],
+    "nothink": true,
+    "ready": true,
+    "startup_s": 67.1,
+    "samples": [
+      {
+        "tag": "place",
+        "wall_s": 42.36,
+        "usage": {
+          "prompt_tokens": 62,
+          "total_tokens": 190,
+          "completion_tokens": 128,
+          "prompt_tokens_details": null,
+          "reasoning_tokens": 0,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content": "根据您提供的提供的 的坐标\n</think>\n\n根据您提供的\n</think>\n\n根据您提供的\n</think>\n\n根据您提供的\n</think>\n\n根据您提供的\n</think>\n\n根据您提供的\n</think>\n\n根据您！\n</think>\n\n根据您！\n</think>\n\n根据您！\n</think>\n\n根据您！\n</think>\n\n根据您！\n</think>\n\n根据您！\n</think>\n\n根据您！\n</think>\n\n根据您！\n</think>\n\n根据您！\n</think>\n\n根据您！\n</think>\n\n根据您！\n</think>\n\n根据您！\n</think>\n\n根据您！\n</think>\n\n根据您！\n</think>\n\n根据您！\n",
+        "finish_reason": "length"
+      },
+      {
+        "tag": "repair",
+        "wall_s": 121.81,
+        "usage": {
+          "prompt_tokens": 78,
+          "total_tokens": 438,
+          "completion_tokens": 360,
+          "prompt_tokens_details": null,
+          "reasoning_tokens": 0,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content": "```json\n{\"error_type\": \"arm_choice\", \"error_message\": \"The robot arm must be selected to perform the PICK action. The DSL command PICK(R, ...) requires a valid arm_id. The user's DSL PICK(R, red_block, 0) is incorrect because it does not specify the arm_id. The DSL PLACE_IN(L, ...) is also incorrect because it does not specify the arm_id. The DSL PLACE_IN(L, ...) is also incorrect because it does not specify the arm_id. The DSL PLACE_IN(L, ...) is also incorrect because it does not specify the arm_id. The DSL PLACE_IN(L, ...) is also incorrect because it does not specify the arm_id. The DSL PLACE_IN(L, ...) is also incorrect because it does not specify the arm_id. The DSL PLACE_IN(L, ...) is also incorrect because it does not specify the arm_id. The DSL PLACE_IN(L, ...) is also incorrect because it does not specify the arm_id. The DSL PLACE_IN(L, ...) is also incorrect because it does not specify the arm_id. The DSL PLACE_IN(L, ...) is also incorrect because it does not specify the arm_id. The DSL PLACE_IN(L, ...) is also incorrect because it does not specify the arm_id. The DSL PLACE_IN(L, ...) is also incorrect because it does not specify the arm_id. The DSL PLACE_IN(L, ...) is also incorrect because it does not specify the arm_id. The DSL PLACE_IN(L, ...) is also incorrect because it does not specify the arm_id. The DSL PLACE_IN(L, ...) is also incorrect because it does not specify the arm_id. The DSL PLACE_IN(L, ...) is also incorrect because it does not specify the arm_id. The DSL PLACE_IN(L, ...) is also incorrect",
+        "finish_reason": "length"
+      }
+    ],
+    "forced_speed": {
+      "wall_s": 43.1,
+      "comp_tokens": 128,
+      "tok_s_e2e": 2.97,
+      "text_head": "在机器人双臂机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械"
+    }
+  },
+  "D3_triton_fp8gemm_defaultkw": {
+    "cmd_extra": [
+      "--attention-backend",
+      "triton",
+      "--fp8-gemm-backend",
+      "triton"
+    ],
+    "nothink": false,
+    "ready": true,
+    "startup_s": 55.0,
+    "samples": [
+      {
+        "tag": "place",
+        "wall_s": 34.45,
+        "usage": {
+          "prompt_tokens": 60,
+          "total_tokens": 188,
+          "completion_tokens": 128,
+          "prompt_tokens_details": null,
+          "reasoning_tokens": 0,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - **Coordinates:** \n     - 灰色 (Basket/Tray?): (-1.9.2, 3.1)\n     - 橙色方块 (Orange square): (12.4, -2.0)\n     - 篮子 (Basket): (7.1, 1.0)\n     - **Note:** The user is asking for a \"suggestion\" (建议).\n</think>.\n</think>.\n</think>.\n</think>.\n</think>.\n</think>.\n</think>.\n</think>.\n",
+        "finish_reason": "length"
+      },
+      {
+        "tag": "repair",
+        "wall_s": 105.63,
+        "usage": {
+          "prompt_tokens": 76,
+          "total_tokens": 436,
+          "completion_tokens": 360,
+          "prompt_tokens_details": null,
+          "reasoning_tokens": 0,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content": "用户希望我根据给定的场景（场景：红方块在(-5,2)，篮子在(8,0)）和规划（PICK(R, red_block, 0) | PLACE_IN(L, basket)）来生成，然后给出我需要判断JSON格式JSON：{\"error_type\": \"arm_choice\", \"error_type\": \"arm_choice\", \"error_type\": \"error_type\": \"arm_choice\", \"error_type\": \"arm_choice\", \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error_type\": \"error",
+        "finish_reason": "length"
+      }
+    ],
+    "forced_speed": {
+      "wall_s": 42.331,
+      "comp_tokens": 128,
+      "tok_s_e2e": 3.02,
+      "text_head": "在机器人双臂机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械机械"
+    }
+  },
+  "done": true
+}

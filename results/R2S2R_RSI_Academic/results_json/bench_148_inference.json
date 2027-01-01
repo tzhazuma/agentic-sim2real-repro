@@ -1,0 +1,230 @@
+{
+  "experiment": "148 large-model multi-engine VRAM/RAM placement benchmark (149 unreachable -> 148)",
+  "llama": {
+    "L1_1GPU_L16of64_KVgpu": {
+      "engine": "llama.cpp",
+      "model": "Qwen3.8-27B-Q4_K_XL",
+      "physical_gpus": [
+        0
+      ],
+      "extra_flags": [
+        "-ngl",
+        "16"
+      ],
+      "free_per_gpu_before_mib": {
+        "0": 12233
+      },
+      "min_free_guard_mib": 10500,
+      "startup_s": 8.1,
+      "ready": true,
+      "gpu_used_delta_mib": {
+        "0": 5344
+      },
+      "gpu_total_free_after_mib": {
+        "0": 6890
+      },
+      "server_rss_gb": 13.65,
+      "bench": {
+        "single_speed_stream": {
+          "text": "为了给出合理的放置顺序建议，我们需要考虑物体之间的空间关系、可能的遮挡关系以及操作便利性。以下是基于坐标的分析和建议：\n\n### 1. 坐标分析\n- **黄色方块**：(-19.2, 3.1) → 位于左侧较远位置，y 值较高（偏上）。\n- **",
+          "ttft_s": 3.181,
+          "wall_s": 28.055,
+          "comp_tokens": 72,
+          "prompt_tokens": 62,
+          "decode_tok_s": 2.85
+        },
+        "concurrency": {
+          "n": 2,
+          "wall_s": 24.49,
+          "total_tokens": 96,
+          "agg_tok_s": 3.92,
+          "mean_ttft_s": 3.784
+        },
+        "repair": {
+          "n": 8,
+          "json_valid_rate": 1.0,
+          "norm_syn_rate": 1.0,
+          "norm_sem_rate": 0.75,
+          "mean_case_wall_s": 21.01
+        }
+      }
+    },
+    "L2_2GPU_AllLayer_KVgpu": {
+      "engine": "llama.cpp",
+      "model": "Qwen3.8-27B-Q4_K_XL",
+      "physical_gpus": [
+        0,
+        3
+      ],
+      "extra_flags": [
+        "-ngl",
+        "99",
+        "--split-mode",
+        "layer",
+        "--tensor-split",
+        "1,1"
+      ],
+      "free_per_gpu_before_mib": {
+        "0": 12233,
+        "3": 12185
+      },
+      "min_free_guard_mib": 10500,
+      "startup_s": 7.4,
+      "ready": true,
+      "gpu_used_delta_mib": {
+        "0": 9168,
+        "3": 9661
+      },
+      "gpu_total_free_after_mib": {
+        "0": 3066,
+        "3": 2524
+      },
+      "server_rss_gb": 1.4,
+      "bench": {
+        "single_speed_stream": {
+          "text": "为了给出合理的放置顺序建议，我们需要考虑物体之间的空间关系、可能的遮挡关系以及操作的便利性。以下是基于坐标的分析和建议：\n\n### 1. 坐标分析\n- **黄色方块**：(-19.2, 3.1) → 位于左侧较远位置，y 值较高（偏上）。\n- **",
+          "ttft_s": 0.359,
+          "wall_s": 2.511,
+          "comp_tokens": 72,
+          "prompt_tokens": 62,
+          "decode_tok_s": 32.99
+        },
+        "concurrency": {
+          "n": 2,
+          "wall_s": 1.84,
+          "total_tokens": 96,
+          "agg_tok_s": 52.18,
+          "mean_ttft_s": 0.421
+        },
+        "repair": {
+          "n": 8,
+          "json_valid_rate": 1.0,
+          "norm_syn_rate": 1.0,
+          "norm_sem_rate": 0.75,
+          "mean_case_wall_s": 2.19
+        }
+      }
+    },
+    "L3_2GPU_AllLayer_KVcpu": {
+      "engine": "llama.cpp",
+      "model": "Qwen3.8-27B-Q4_K_XL",
+      "physical_gpus": [
+        0,
+        3
+      ],
+      "extra_flags": [
+        "-ngl",
+        "99",
+        "--split-mode",
+        "layer",
+        "--tensor-split",
+        "1,1",
+        "-nkvo"
+      ],
+      "free_per_gpu_before_mib": {
+        "0": 12843,
+        "3": 12185
+      },
+      "min_free_guard_mib": 10500,
+      "startup_s": 12.2,
+      "ready": true,
+      "gpu_used_delta_mib": {
+        "0": 9278,
+        "3": 8957
+      },
+      "gpu_total_free_after_mib": {
+        "0": 3566,
+        "3": 3228
+      },
+      "server_rss_gb": 2.46,
+      "bench": {
+        "single_speed_stream": {
+          "text": "为了给出合理的放置顺序建议，我们需要考虑以下几个因素：\n\n1. **空间布局与可达性**：避免物体之间发生碰撞或遮挡。\n2. **操作便利性**：通常从边缘向中心、或从远到近、或从大到小（视具体任务而定）放置更合理。\n3. **稳定性与最终",
+          "ttft_s": 1.0714,
+          "wall_s": 18.515,
+          "comp_tokens": 72,
+          "prompt_tokens": 62,
+          "decode_tok_s": 4.07
+        },
+        "concurrency": {
+          "n": 2,
+          "wall_s": 19.9,
+          "total_tokens": 96,
+          "agg_tok_s": 4.82,
+          "mean_ttft_s": 1.276
+        },
+        "repair": {
+          "n": 8,
+          "json_valid_rate": 1.0,
+          "norm_syn_rate": 1.0,
+          "norm_sem_rate": 0.75,
+          "mean_case_wall_s": 17.19
+        }
+      }
+    }
+  },
+  "vllm": {
+    "V1_TP2_cpuOff16_kvFP8_eager": {
+      "engine": "vLLM-0.26.0",
+      "model": "Qwen3.6-27B-FP8",
+      "physical_gpus": [
+        0,
+        3
+      ],
+      "flags": [
+        "--tensor-parallel-size",
+        "2",
+        "--gpu-memory-utilization",
+        "0.28",
+        "--cpu-offload-gb",
+        "16",
+        "--kv-cache-dtype",
+        "fp8",
+        "--max-model-len",
+        "4096",
+        "--enforce-eager",
+        "--max-num-seqs",
+        "4"
+      ],
+      "free_per_gpu_before_mib": {
+        "0": 12141,
+        "3": 12185
+      },
+      "startup_s": 105.0,
+      "ready": false,
+      "log_tail": "APIServer pid=51201)            ^^^^^^^^^^\n(APIServer pid=51201)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py\", line 759, in run_server\n(APIServer pid=51201)     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)\n(APIServer pid=51201)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py\", line 773, in run_server_worker\n(APIServer pid=51201)     async with build_async_engine_client(\n(APIServer pid=51201)   File \"/usr/lib/python3.12/contextlib.py\", line 210, in __aenter__\n(APIServer pid=51201)     return await anext(self.gen)\n(APIServer pid=51201)            ^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=51201)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py\", line 139, in build_async_engine_client\n(APIServer pid=51201)     async with build_async_engine_client_from_engine_args(\n(APIServer pid=51201)   File \"/usr/lib/python3.12/contextlib.py\", line 210, in __aenter__\n(APIServer pid=51201)     return await anext(self.gen)\n(APIServer pid=51201)            ^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=51201)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py\", line 175, in build_async_engine_client_from_engine_args\n(APIServer pid=51201)     async_llm = AsyncLLM.from_vllm_config(\n(APIServer pid=51201)                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=51201)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/v1/engine/async_llm.py\", line 217, in from_vllm_config\n(APIServer pid=51201)     return cls(\n(APIServer pid=51201)            ^^^^\n(APIServer pid=51201)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/v1/engine/async_llm.py\", line 146, in __init__\n(APIServer pid=51201)     self.engine_core = EngineCoreClient.make_async_mp_client(\n(APIServer pid=51201)                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=51201)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/tracing/otel.py\", line 178, in sync_wrapper\n(APIServer pid=51201)     return func(*args, **kwargs)\n(APIServer pid=51201)            ^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=51201)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 132, in make_async_mp_client\n(APIServer pid=51201)     return AsyncMPClient(*client_args)\n(APIServer pid=51201)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=51201)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/tracing/otel.py\", line 178, in sync_wrapper\n(APIServer pid=51201)     return func(*args, **kwargs)\n(APIServer pid=51201)            ^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=51201)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 963, in __init__\n(APIServer pid=51201)     super().__init__(\n(APIServer pid=51201)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 573, in __init__\n(APIServer pid=51201)     with launch_core_engines(\n(APIServer pid=51201)   File \"/usr/lib/python3.12/contextlib.py\", line 144, in __exit__\n(APIServer pid=51201)     next(self.gen)\n(APIServer pid=51201)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/v1/engine/utils.py\", line 1213, in launch_core_engines\n(APIServer pid=51201)     wait_for_engine_startup(\n(APIServer pid=51201)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/v1/engine/utils.py\", line 1272, in wait_for_engine_startup\n(APIServer pid=51201)     raise RuntimeError(\n(APIServer pid=51201) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked shared_memory objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n"
+    },
+    "V2_TP2_cpuOff10_kvFP8_eager": {
+      "engine": "vLLM-0.26.0",
+      "model": "Qwen3.6-27B-FP8",
+      "physical_gpus": [
+        0,
+        3
+      ],
+      "flags": [
+        "--tensor-parallel-size",
+        "2",
+        "--gpu-memory-utilization",
+        "0.30",
+        "--cpu-offload-gb",
+        "10",
+        "--kv-cache-dtype",
+        "fp8",
+        "--max-model-len",
+        "4096",
+        "--enforce-eager",
+        "--max-num-seqs",
+        "4"
+      ],
+      "free_per_gpu_before_mib": {
+        "0": 12141,
+        "3": 14949
+      },
+      "startup_s": 96.0,
+      "ready": false,
+      "log_tail": "^\n(APIServer pid=128725)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py\", line 759, in run_server\n(APIServer pid=128725)     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)\n(APIServer pid=128725)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py\", line 773, in run_server_worker\n(APIServer pid=128725)     async with build_async_engine_client(\n(APIServer pid=128725)   File \"/usr/lib/python3.12/contextlib.py\", line 210, in __aenter__\n(APIServer pid=128725)     return await anext(self.gen)\n(APIServer pid=128725)            ^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=128725)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py\", line 139, in build_async_engine_client\n(APIServer pid=128725)     async with build_async_engine_client_from_engine_args(\n(APIServer pid=128725)   File \"/usr/lib/python3.12/contextlib.py\", line 210, in __aenter__\n(APIServer pid=128725)     return await anext(self.gen)\n(APIServer pid=128725)            ^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=128725)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py\", line 175, in build_async_engine_client_from_engine_args\n(APIServer pid=128725)     async_llm = AsyncLLM.from_vllm_config(\n(APIServer pid=128725)                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=128725)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/v1/engine/async_llm.py\", line 217, in from_vllm_config\n(APIServer pid=128725)     return cls(\n(APIServer pid=128725)            ^^^^\n(APIServer pid=128725)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/v1/engine/async_llm.py\", line 146, in __init__\n(APIServer pid=128725)     self.engine_core = EngineCoreClient.make_async_mp_client(\n(APIServer pid=128725)                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=128725)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/tracing/otel.py\", line 178, in sync_wrapper\n(APIServer pid=128725)     return func(*args, **kwargs)\n(APIServer pid=128725)            ^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=128725)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 132, in make_async_mp_client\n(APIServer pid=128725)     return AsyncMPClient(*client_args)\n(APIServer pid=128725)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=128725)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/tracing/otel.py\", line 178, in sync_wrapper\n(APIServer pid=128725)     return func(*args, **kwargs)\n(APIServer pid=128725)            ^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=128725)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 963, in __init__\n(APIServer pid=128725)     super().__init__(\n(APIServer pid=128725)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 573, in __init__\n(APIServer pid=128725)     with launch_core_engines(\n(APIServer pid=128725)   File \"/usr/lib/python3.12/contextlib.py\", line 144, in __exit__\n(APIServer pid=128725)     next(self.gen)\n(APIServer pid=128725)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/v1/engine/utils.py\", line 1213, in launch_core_engines\n(APIServer pid=128725)     wait_for_engine_startup(\n(APIServer pid=128725)   File \"/home/tangzh/exp23/venv312/lib/python3.12/site-packages/vllm/v1/engine/utils.py\", line 1272, in wait_for_engine_startup\n(APIServer pid=128725)     raise RuntimeError(\n(APIServer pid=128725) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked shared_memory objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n"
+    }
+  },
+  "total_wall_s": 711.8,
+  "done": true
+}

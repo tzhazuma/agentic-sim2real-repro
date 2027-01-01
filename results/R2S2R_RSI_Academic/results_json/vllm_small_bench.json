@@ -1,0 +1,151 @@
+{
+  "experiment": "Clean vLLM on 5090desktop 32GB Qwen3.8-27B-FP8 (dedicated GPU0, driver 595.11)",
+  "vllm_version": "0.36.0 2.14.0+cu130",
+  "modes": {
+    "Q35_4B_FullGPU_bf16KV_graph_gmu82": {
+      "flags": [
+        "--gpu-memory-utilization",
+        "0.82",
+        "--kv-cache-dtype",
+        "auto",
+        "--max-num-seqs",
+        "8",
+        "--max-model-len",
+        "8192",
+        "--language-model-only"
+      ],
+      "model_label": "Qwen3.5-4B (BF16)",
+      "model_path": "/home/fourdvlab/tzh_models/Qwen3.5-4B",
+      "startup_s": 24.0,
+      "ready": true,
+      "gpu_vram_delta_gb": 25.83,
+      "gpu_total_free_after_gb": 5.14,
+      "server_rss_gb": 2.32,
+      "bench": {
+        "single": {
+          "text": "基于您提供的坐标数据，我们可以分析三个物体在二维平面上的相对位置，从而推导出一个逻辑合理的放置顺序。\n\n### 1. 坐标分析\n首先，我们将坐标转换为更直观的相对位置描述（假设 X 轴向右，Y 轴向上）：\n\n*   **黄色方块**：$(-19.2, 3.1)$\n    *   **位置特征**：X 坐标为负且绝对值很大（-19.2），说明它位于**最左侧**；Y 坐标为正，位于上方。\n*   **橙色方块**：$(",
+          "ttft_s": 0.0175,
+          "wall_s": 0.798,
+          "comp_tokens": 128,
+          "decode_tok_s": 162.82
+        },
+        "concurrency": {
+          "n": 4,
+          "wall_s": 0.68,
+          "total_tokens": 384,
+          "agg_tok_s": 566.39
+        },
+        "concurrency8": {
+          "n": 8,
+          "wall_s": 0.65,
+          "total_tokens": 640,
+          "agg_tok_s": 990.59
+        },
+        "repair": {
+          "n": 8,
+          "json_valid_rate": 1.0,
+          "norm_syn_rate": 1.0,
+          "norm_sem_rate": 0.625,
+          "mean_wall_s": 0.3
+        }
+      }
+    },
+    "Q35_9B_FullGPU_bf16KV_graph_gmu88": {
+      "flags": [
+        "--gpu-memory-utilization",
+        "0.88",
+        "--kv-cache-dtype",
+        "auto",
+        "--max-num-seqs",
+        "8",
+        "--max-model-len",
+        "8192",
+        "--language-model-only"
+      ],
+      "model_label": "Qwen3.5-9B (BF16)",
+      "model_path": "/home/fourdvlab/tzh_models/Qwen3.5-9B",
+      "startup_s": 27.0,
+      "ready": true,
+      "gpu_vram_delta_gb": 27.71,
+      "gpu_total_free_after_gb": 3.25,
+      "server_rss_gb": 2.32,
+      "bench": {
+        "single": {
+          "text": "基于您提供的桌面坐标数据，我们可以先分析各物体之间的相对位置关系，从而推导出最合理的放置顺序。\n\n### 1. 坐标与位置分析\n我们将坐标视为二维平面 $(x, y)$，其中 $x$ 代表左右位置，$y$ 代表前后位置（通常 $y$ 值越大越靠后/上方，越小越靠前/下方）。\n\n*   **黄色方块**：$(-19.2, 3.1)$\n    *   位于极左侧（$x$ 为负且绝对值大），靠后（$y",
+          "ttft_s": 0.0162,
+          "wall_s": 1.369,
+          "comp_tokens": 128,
+          "decode_tok_s": 93.88
+        },
+        "concurrency": {
+          "n": 4,
+          "wall_s": 1.12,
+          "total_tokens": 384,
+          "agg_tok_s": 342.89
+        },
+        "concurrency8": {
+          "n": 8,
+          "wall_s": 0.97,
+          "total_tokens": 640,
+          "agg_tok_s": 661.05
+        },
+        "repair": {
+          "n": 8,
+          "json_valid_rate": 1.0,
+          "norm_syn_rate": 0.875,
+          "norm_sem_rate": 0.625,
+          "mean_wall_s": 0.54
+        }
+      }
+    },
+    "Q35_9B_FullGPU_fp8KV_graph_gmu85": {
+      "flags": [
+        "--gpu-memory-utilization",
+        "0.85",
+        "--kv-cache-dtype",
+        "fp8",
+        "--max-num-seqs",
+        "8",
+        "--max-model-len",
+        "8192",
+        "--language-model-only"
+      ],
+      "model_label": "Qwen3.5-9B (BF16+KV FP8)",
+      "model_path": "/home/fourdvlab/tzh_models/Qwen3.5-9B",
+      "startup_s": 27.0,
+      "ready": true,
+      "gpu_vram_delta_gb": 26.75,
+      "gpu_total_free_after_gb": 4.21,
+      "server_rss_gb": 2.32,
+      "bench": {
+        "single": {
+          "text": "基于您提供的桌面坐标数据，我们可以先分析各物体之间的相对位置关系，从而推导出最合理的放置顺序。\n\n### 1. 坐标与位置分析\n我们将坐标视为 $(x, y)$ 平面，以中心点 $(0,0)$ 为参考：\n\n*   **黄色方块** $(-19.2, 3.1)$：\n    *   位于极左侧（$x$ 为负且绝对值大），略微偏上。\n    *   **状态**：距离中心最远，处于边缘区域。\n*   **橙色方块** $(",
+          "ttft_s": 0.017,
+          "wall_s": 1.362,
+          "comp_tokens": 128,
+          "decode_tok_s": 94.45
+        },
+        "concurrency": {
+          "n": 4,
+          "wall_s": 1.12,
+          "total_tokens": 384,
+          "agg_tok_s": 343.44
+        },
+        "concurrency8": {
+          "n": 8,
+          "wall_s": 0.97,
+          "total_tokens": 640,
+          "agg_tok_s": 662.96
+        },
+        "repair": {
+          "n": 8,
+          "json_valid_rate": 1.0,
+          "norm_syn_rate": 0.875,
+          "norm_sem_rate": 0.625,
+          "mean_wall_s": 0.53
+        }
+      }
+    }
+  },
+  "done": true
+}

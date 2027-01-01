@@ -1,0 +1,80 @@
+{
+  "experiment": "Clean vLLM on 5090desktop 32GB Qwen3.8-27B-FP8 (dedicated GPU0, driver 595.11)",
+  "vllm_version": "0.36.0 2.14.0+cu130",
+  "modes": {
+    "U1_UVA_CPUOff8_graph_gmu90": {
+      "flags": [
+        "--offload-backend",
+        "uva",
+        "--gpu-memory-utilization",
+        "0.90",
+        "--cpu-offload-gb",
+        "8",
+        "--kv-cache-dtype",
+        "auto",
+        "--max-num-seqs",
+        "4",
+        "--max-model-len",
+        "4096",
+        "--language-model-only"
+      ],
+      "startup_s": 63.0,
+      "ready": true,
+      "gpu_vram_delta_gb": 28.1,
+      "gpu_total_free_after_gb": 2.87,
+      "server_rss_gb": 2.32,
+      "bench": {
+        "single": {
+          "text": "为了给出合理的放置顺序建议，我们需要分析这三个物体在二维平面上的相对位置，并考虑常见的操作逻辑（如：从远到近、从左到右、或避免遮挡等）。\n\n### 1. 坐标分析\n\n假设坐标系为标准的笛卡尔坐标系（x轴向右为正，y轴向上为正）：\n\n- **黄色方块**：$(-19.2, 3.1)$  \n  → 位于**左侧**，**上方**（y > 0）\n- **橙色方块**：$(12.4, -2.0)$  \n  → 位于",
+          "ttft_s": 0.7795,
+          "wall_s": 50.454,
+          "comp_tokens": 128,
+          "decode_tok_s": 2.56
+        },
+        "concurrency": {
+          "n": 4,
+          "wall_s": 38.5,
+          "total_tokens": 384,
+          "agg_tok_s": 9.98
+        },
+        "concurrency8": {
+          "n": 8,
+          "wall_s": 65.17,
+          "total_tokens": 640,
+          "agg_tok_s": 9.82
+        },
+        "repair": {
+          "n": 8,
+          "json_valid_rate": 1.0,
+          "norm_syn_rate": 1.0,
+          "norm_sem_rate": 0.75,
+          "mean_wall_s": 19.17
+        }
+      }
+    },
+    "P1_Prefetch_G8N4_step2_graph_gmu90": {
+      "flags": [
+        "--offload-backend",
+        "prefetch",
+        "--offload-group-size",
+        "8",
+        "--offload-num-in-group",
+        "4",
+        "--offload-prefetch-step",
+        "2",
+        "--gpu-memory-utilization",
+        "0.90",
+        "--kv-cache-dtype",
+        "auto",
+        "--max-num-seqs",
+        "4",
+        "--max-model-len",
+        "4096",
+        "--language-model-only"
+      ],
+      "startup_s": 21.0,
+      "ready": false,
+      "log_tail": "e-packages/uvloop/__init__.py\", line 48, in wrapper\n    return await main\n           ^^^^^^^^^^\n  File \"/home/fourdvlab/vllm_clean_venv/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py\", line 176, in run_server\n    await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)\n  File \"/home/fourdvlab/vllm_clean_venv/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py\", line 190, in run_server_worker\n    async with build_async_engine_client(\n  File \"/usr/lib/python3.12/contextlib.py\", line 210, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/fourdvlab/vllm_clean_venv/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py\", line 60, in build_async_engine_client\n    async with build_async_engine_client_from_engine_args(\n  File \"/usr/lib/python3.12/contextlib.py\", line 210, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/fourdvlab/vllm_clean_venv/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py\", line 94, in build_async_engine_client_from_engine_args\n    async_llm = AsyncLLM.from_vllm_config(\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/fourdvlab/vllm_clean_venv/lib/python3.12/site-packages/vllm/v1/engine/async_llm.py\", line 286, in from_vllm_config\n    return cls(\n           ^^^^\n  File \"/home/fourdvlab/vllm_clean_venv/lib/python3.12/site-packages/vllm/v1/engine/async_llm.py\", line 209, in __init__\n    self.engine_core = EngineCoreClient.make_async_mp_client(\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/fourdvlab/vllm_clean_venv/lib/python3.12/site-packages/vllm/tracing/otel.py\", line 172, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/fourdvlab/vllm_clean_venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 185, in make_async_mp_client\n    return AsyncMPClient(\n           ^^^^^^^^^^^^^^\n  File \"/home/fourdvlab/vllm_clean_venv/lib/python3.12/site-packages/vllm/tracing/otel.py\", line 172, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/fourdvlab/vllm_clean_venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 1222, in __init__\n    super().__init__(\n  File \"/home/fourdvlab/vllm_clean_venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 745, in __init__\n    with launch_core_engines(\n  File \"/usr/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"/home/fourdvlab/vllm_clean_venv/lib/python3.12/site-packages/vllm/v1/engine/utils.py\", line 1427, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/home/fourdvlab/vllm_clean_venv/lib/python3.12/site-packages/vllm/v1/engine/utils.py\", line 1511, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n"
+    }
+  }
+}

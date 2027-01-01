@@ -1,0 +1,494 @@
+{
+  "experiment": "Basalt v0.12.0 Qwen4-35B-A3B-NVFP4 on 5090desktop GPU0 (32GB, driver 595.11, cuBLAS 13.1 user-space)",
+  "model": "/home/fourdvlab/basalt_rsi/models/Qwen4-35B-A3B-NVFP4.basalt",
+  "modes": {
+    "B1_pleDirect_kvInt8": {
+      "flags": [
+        "--kv",
+        "int8",
+        "--ple-io",
+        "direct"
+      ],
+      "cmd": [
+        "/home/fourdvlab/basalt_rsi/basalt-v0.12.0-linux-x64/bin/basalt",
+        "serve",
+        "/home/fourdvlab/basalt_rsi/models/Qwen4-35B-A3B-NVFP4.basalt",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18091",
+        "--max-running",
+        "4",
+        "--max-context",
+        "8192",
+        "--kv",
+        "int8",
+        "--ple-io",
+        "direct"
+      ],
+      "free_before_mib": 31712,
+      "startup_s": 6.0,
+      "ready": true,
+      "placement_lines": [
+        "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+        "[server] auto     ram-experts=2.7GB pool-affinity=auto pool=23",
+        "[server] ram      floor 6.9 GiB (0.0 file cache) of 110.2 GiB free, RAM copy target 0.0 GiB",
+        "[server] placed   ram 2.6GiB 1.2s",
+        "[server] placed   cuda0 19.1GiB 1.2s",
+        "[server] loaded   21.7GiB 2.2s  cuda0=19.1GiB ram=2.6GiB",
+        "[server] kv       0.1/0.6GiB cuda0 elastic slots=4 ceiling=32768"
+      ],
+      "gpu_vram_delta_gb": 21.07,
+      "gpu_total_used_gb": 21.45,
+      "server_rss_gb": 0.27,
+      "bench": {
+        "single": {
+          "text": "# 放置顺序建议\n\n## 场景分析\n\n| 物体 | 坐标 | 说明 |\n|------|------|------|\n| 黄色方块 | (-19.2, 3.1) | 最左侧，距离篮子最远 |\n| 橙色方块 | (12.4, -2.0) | 右侧，距离篮子较近 |\n| 白色篮子 | (7.1, 1.0) | 目标容器，位于中间偏右 |\n\n## 建议放置顺序\n\n**先放橙色方块，再放黄色方块。**\n\n### 理由：\n\n1. **橙色方块 → 篮子**：橙色方块 (12.4, -2.0) 距离篮子 (7",
+          "ttft_s": 0.0363,
+          "wall_s": 0.239,
+          "comp_tokens": 160,
+          "decode_tok_s": 786.86
+        },
+        "concurrency": {
+          "n": 4,
+          "wall_s": 0.48,
+          "total_tokens": 512,
+          "agg_tok_s": 1063.07
+        },
+        "repair": {
+          "n": 12,
+          "json_valid_rate": 1.0,
+          "norm_syn_rate": 1.0,
+          "norm_sem_rate": 0.5,
+          "mean_wall_s": 0.22,
+          "per_case": [
+            {
+              "i": 0,
+              "json_ok": true,
+              "syn": true,
+              "sem": false,
+              "wall_s": 0.11,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(R, blue_block, 0) HANDOFF_TO_L(R,L) PLACE_IN(L, yellow_basket)\"}"
+            },
+            {
+              "i": 1,
+              "json_ok": true,
+              "syn": true,
+              "sem": true,
+              "wall_s": 0.11,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, yellow_block, 0) PLACE_AT(L, yellow_block, OFFSET_FROM(orange_block, -7.6, 0))\"}"
+            },
+            {
+              "i": 2,
+              "json_ok": true,
+              "syn": true,
+              "sem": true,
+              "wall_s": 0.38,
+              "raw": "```json\n{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, orange_block, 0) HANDOFF_TO_R(L, R) PLACE_AT(R, orange_block, ABS(-7, 1.5))\"}\n```\n\n**错误分析：**\n\n| 步骤 | 错误计划 | 问题 | 修正 |\n|------|---------|------|------|\n| 第1步 | `PICK(R, orange_block, 0)` | 指令明确要求**左臂**抓取，却用了右臂(R) | → `PICK(L, orange_block, 0)` |\n| 第2步 | `HANDOFF_TO_R(L, R)` | 左臂交给右臂，与指令一致 ✓ | 无需修改 |\n| 第3步 | `PLACE_AT(R, orange_block, AB"
+            },
+            {
+              "i": 3,
+              "json_ok": true,
+              "syn": true,
+              "sem": true,
+              "wall_s": 0.1,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, blue_block, 0) PLACE_AT(L, blue_block, AREA(left_area))\"}"
+            },
+            {
+              "i": 4,
+              "json_ok": true,
+              "syn": true,
+              "sem": false,
+              "wall_s": 0.11,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(R, yellow_block, 0) HANDOFF_TO_L(R,L) PLACE_AT(L, yellow_block, ABS(-10.1, -6.5))\"}"
+            },
+            {
+              "i": 5,
+              "json_ok": true,
+              "syn": true,
+              "sem": false,
+              "wall_s": 0.44,
+              "raw": "```json\n{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(R, red_block, 0) PLACE_AT(R, red_block, ABS(23.3, 13.8)) PICK(R, orange_block, 0) HANDOFF_TO_L(R, L) PLACE_IN(L, orange_box)\"}\n```\n\n**归因说明：**\n\n| 步骤 | 物体 | 物体x坐标 | 默认臂 | 目标容器x坐标 | 容器侧 | 错误规划 | 修正 |\n|------|------|-----------|--------|---------------|--------|----------|------|\n| 第1步 | red_block | 11.3 (≥0) | R ✓ | 桌面(23.3,13.8) | — | R ✓ |"
+            },
+            {
+              "i": 6,
+              "json_ok": true,
+              "syn": true,
+              "sem": true,
+              "wall_s": 0.1,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, bread, 0) PLACE_IN(L, orange_box)\"}"
+            },
+            {
+              "i": 7,
+              "json_ok": true,
+              "syn": true,
+              "sem": true,
+              "wall_s": 0.37,
+              "raw": "```json\n{\n  \"error_type\": \"arm_choice\",\n  \"corrected_dsl\": \"PICK(L, red_block, 0)\\nPLACE_AT(L, red_block, OFFSET_FROM(orange_box, 10.6, 0))\"\n}\n```\n\n**归因说明：**\n\n| 项目 | 分析 |\n|------|------|\n| **red_block 位置** | x = −25.8 cm（x < 0） |\n| **规则** | x < 0 → 默认使用**左臂 L** |\n| **错误** | 原计划使用了右臂 R 进行抓取和放置，违反了默认臂选择规则 |\n| **修正** | 将 PICK 和 PLACE_AT 的臂均改为 **L** |\n| **放置逻辑** | OFFSET_FROM(orange_box, 10.6, 0) 即从 o"
+            },
+            {
+              "i": 8,
+              "json_ok": true,
+              "syn": true,
+              "sem": true,
+              "wall_s": 0.11,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, orange_block, 0) HANDOFF_TO_R(L, R) PLACE_AT(R, orange_block, ABS(8.1, -11.6))\"}"
+            },
+            {
+              "i": 9,
+              "json_ok": true,
+              "syn": true,
+              "sem": false,
+              "wall_s": 0.6,
+              "raw": "```json\n{\n  \"error_type\": \"arm_choice\",\n  \"corrected_dsl\": \"PICK(R, blue_box, 0) PLACE_AT(R, blue_box, OFFSET_FROM(orange_box, 0, 0))\"\n}\n```\n\n**归因说明：**\n\n1. **臂选择（arm_choice）**：`blue_box` 位于 x=25.8（≥0），默认使用右臂 R，此处臂选择本身无误。\n2. **核心错误在放置目标**：`AREA(right_area)` 不是合法的放置目标语法。\"右区桌面\"指的是桌面右侧区域，而 `orange_box` 位于 (-29.0, -26.0) 是左侧容器，不适合作为右区参考物。但桌面右侧区域没有容器，应使用桌面坐标直接表达——不过根据 DSL 规范，放置目标只能是 `ABS(x,y)` 或 `OFFSET"
+            },
+            {
+              "i": 10,
+              "json_ok": true,
+              "syn": true,
+              "sem": false,
+              "wall_s": 0.11,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(R, red_block, 0) HANDOFF_TO_L(R,L) PLACE_AT(L, red_block, ABS(-5.4, -8.6))\"}"
+            },
+            {
+              "i": 11,
+              "json_ok": true,
+              "syn": true,
+              "sem": false,
+              "wall_s": 0.11,
+              "raw": "{\"error_type\": \"place_target\", \"corrected_dsl\": \"PICK(R, blue_block, 0) PLACE_IN(R, white_basket)\"}"
+            }
+          ]
+        }
+      },
+      "server_rss_gb_end": 0.27
+    },
+    "B2_pleRam_kvInt8": {
+      "flags": [
+        "--kv",
+        "int8",
+        "--ple-io",
+        "ram"
+      ],
+      "cmd": [
+        "/home/fourdvlab/basalt_rsi/basalt-v0.12.0-linux-x64/bin/basalt",
+        "serve",
+        "/home/fourdvlab/basalt_rsi/models/Qwen4-35B-A3B-NVFP4.basalt",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18092",
+        "--max-running",
+        "4",
+        "--max-context",
+        "8192",
+        "--kv",
+        "int8",
+        "--ple-io",
+        "ram"
+      ],
+      "free_before_mib": 31712,
+      "startup_s": 12.0,
+      "ready": true,
+      "placement_lines": [
+        "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+        "[server] Qwen4-35B-A3B  ctx=8192 kv=int8 ple-io=ram max-running=4 verify-window=8 temp=1.0 top_p=0.95 top_k=20",
+        "[server] auto     ram-experts=2.7GB pool-affinity=auto pool=23",
+        "[server] ram      floor 6.6 GiB (0.0 file cache) of 101.1 GiB free, RAM copy target 0.0 GiB",
+        "[server] placed   ram 2.6GiB 2.0s",
+        "[server] placed   cuda0 19.1GiB 2.0s",
+        "[server] placed   n-gram table 10.7GiB 2.1s",
+        "[server] loaded   32.4GiB 3.3s  cuda0=19.1GiB ram=2.6GiB n-gram table=10.7GiB",
+        "[server] kv       0.1/0.6GiB cuda0 elastic slots=4 ceiling=32768"
+      ],
+      "gpu_vram_delta_gb": 21.09,
+      "gpu_total_used_gb": 21.47,
+      "server_rss_gb": 0.28,
+      "bench": {
+        "single": {
+          "text": "# 放置顺序建议\n\n## 场景分析\n\n| 物体 | 坐标 | 说明 |\n|------|------|------|\n| 黄色方块 | (-19.2, 3.1) | 最左侧，距离篮子最远 |\n| 橙色方块 | (12.4, -2.0) | 右侧，距离篮子较近 |\n| 白色篮子 | (7.1, 1.0) | 目标容器，位于中间偏右 |\n\n## 建议放置顺序\n\n**先放橙色方块，再放黄色方块。**\n\n### 理由：\n\n1. **橙色方块 → 篮子**：橙色方块 (12.4, -2.0) 距离篮子 (7",
+          "ttft_s": 0.035,
+          "wall_s": 0.236,
+          "comp_tokens": 160,
+          "decode_tok_s": 794.86
+        },
+        "concurrency": {
+          "n": 4,
+          "wall_s": 0.45,
+          "total_tokens": 512,
+          "agg_tok_s": 1134.3
+        },
+        "repair": {
+          "n": 12,
+          "json_valid_rate": 1.0,
+          "norm_syn_rate": 1.0,
+          "norm_sem_rate": 0.5,
+          "mean_wall_s": 0.22,
+          "per_case": [
+            {
+              "i": 0,
+              "json_ok": true,
+              "syn": true,
+              "sem": false,
+              "wall_s": 0.11,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(R, blue_block, 0) HANDOFF_TO_L(R,L) PLACE_IN(L, yellow_basket)\"}"
+            },
+            {
+              "i": 1,
+              "json_ok": true,
+              "syn": true,
+              "sem": true,
+              "wall_s": 0.1,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, yellow_block, 0) PLACE_AT(L, yellow_block, OFFSET_FROM(orange_block, -7.6, 0))\"}"
+            },
+            {
+              "i": 2,
+              "json_ok": true,
+              "syn": true,
+              "sem": true,
+              "wall_s": 0.38,
+              "raw": "```json\n{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, orange_block, 0) HANDOFF_TO_R(L, R) PLACE_AT(R, orange_block, ABS(-7, 1.5))\"}\n```\n\n**错误分析：**\n\n| 步骤 | 错误计划 | 问题 | 修正 |\n|------|---------|------|------|\n| 第1步 | `PICK(R, orange_block, 0)` | 指令明确要求**左臂**抓取，却用了右臂(R) | → `PICK(L, orange_block, 0)` |\n| 第2步 | `HANDOFF_TO_R(L, R)` | 左臂交给右臂，与指令一致 ✓ | 无需修改 |\n| 第3步 | `PLACE_AT(R, orange_block, AB"
+            },
+            {
+              "i": 3,
+              "json_ok": true,
+              "syn": true,
+              "sem": true,
+              "wall_s": 0.1,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, blue_block, 0) PLACE_AT(L, blue_block, AREA(left_area))\"}"
+            },
+            {
+              "i": 4,
+              "json_ok": true,
+              "syn": true,
+              "sem": false,
+              "wall_s": 0.11,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(R, yellow_block, 0) HANDOFF_TO_L(R,L) PLACE_AT(L, yellow_block, ABS(-10.1, -6.5))\"}"
+            },
+            {
+              "i": 5,
+              "json_ok": true,
+              "syn": true,
+              "sem": false,
+              "wall_s": 0.44,
+              "raw": "```json\n{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(R, red_block, 0) PLACE_AT(R, red_block, ABS(23.3, 13.8)) PICK(R, orange_block, 0) HANDOFF_TO_L(R, L) PLACE_IN(L, orange_box)\"}\n```\n\n**归因说明：**\n\n| 步骤 | 物体 | 物体x坐标 | 默认臂 | 目标容器x坐标 | 容器侧 | 错误规划 | 修正 |\n|------|------|-----------|--------|---------------|--------|----------|------|\n| 第1步 | red_block | 11.3 (≥0) | R ✓ | 桌面(23.3,13.8) | — | R ✓ |"
+            },
+            {
+              "i": 6,
+              "json_ok": true,
+              "syn": true,
+              "sem": true,
+              "wall_s": 0.1,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, bread, 0) PLACE_IN(L, orange_box)\"}"
+            },
+            {
+              "i": 7,
+              "json_ok": true,
+              "syn": true,
+              "sem": true,
+              "wall_s": 0.38,
+              "raw": "```json\n{\n  \"error_type\": \"arm_choice\",\n  \"corrected_dsl\": \"PICK(L, red_block, 0)\\nPLACE_AT(L, red_block, OFFSET_FROM(orange_box, 10.6, 0))\"\n}\n```\n\n**归因说明：**\n\n| 项目 | 分析 |\n|------|------|\n| **red_block 位置** | x = −25.8 cm（x < 0） |\n| **规则** | x < 0 → 默认使用**左臂 L** |\n| **错误** | 原计划使用了右臂 R 进行抓取和放置，违反了默认臂选择规则 |\n| **修正** | 将 PICK 和 PLACE_AT 的臂均改为 **L** |\n| **放置逻辑** | OFFSET_FROM(orange_box, 10.6, 0) 即从 o"
+            },
+            {
+              "i": 8,
+              "json_ok": true,
+              "syn": true,
+              "sem": true,
+              "wall_s": 0.11,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, orange_block, 0) HANDOFF_TO_R(L, R) PLACE_AT(R, orange_block, ABS(8.1, -11.6))\"}"
+            },
+            {
+              "i": 9,
+              "json_ok": true,
+              "syn": true,
+              "sem": false,
+              "wall_s": 0.6,
+              "raw": "```json\n{\n  \"error_type\": \"arm_choice\",\n  \"corrected_dsl\": \"PICK(R, blue_box, 0) PLACE_AT(R, blue_box, OFFSET_FROM(orange_box, 0, 0))\"\n}\n```\n\n**归因说明：**\n\n1. **臂选择（arm_choice）**：`blue_box` 位于 x=25.8（≥0），默认使用右臂 R，此处臂选择本身无误。\n2. **核心错误在放置目标**：`AREA(right_area)` 不是合法的放置目标语法。\"右区桌面\"指的是桌面右侧区域，而 `orange_box` 位于 (-29.0, -26.0) 是左侧容器，不适合作为右区参考物。但桌面右侧区域没有容器，应使用桌面坐标直接表达——不过根据 DSL 规范，放置目标只能是 `ABS(x,y)` 或 `OFFSET"
+            },
+            {
+              "i": 10,
+              "json_ok": true,
+              "syn": true,
+              "sem": false,
+              "wall_s": 0.11,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(R, red_block, 0) HANDOFF_TO_L(R,L) PLACE_AT(L, red_block, ABS(-5.4, -8.6))\"}"
+            },
+            {
+              "i": 11,
+              "json_ok": true,
+              "syn": true,
+              "sem": false,
+              "wall_s": 0.11,
+              "raw": "{\"error_type\": \"place_target\", \"corrected_dsl\": \"PICK(R, blue_block, 0) PLACE_IN(R, white_basket)\"}"
+            }
+          ]
+        }
+      },
+      "server_rss_gb_end": 0.28
+    },
+    "B3_pleRam_kvNVFP4": {
+      "flags": [
+        "--kv",
+        "nvfp4",
+        "--ple-io",
+        "ram"
+      ],
+      "cmd": [
+        "/home/fourdvlab/basalt_rsi/basalt-v0.12.0-linux-x64/bin/basalt",
+        "serve",
+        "/home/fourdvlab/basalt_rsi/models/Qwen4-35B-A3B-NVFP4.basalt",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18093",
+        "--max-running",
+        "4",
+        "--max-context",
+        "8192",
+        "--kv",
+        "nvfp4",
+        "--ple-io",
+        "ram"
+      ],
+      "free_before_mib": 31711,
+      "startup_s": 9.0,
+      "ready": true,
+      "placement_lines": [
+        "[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe",
+        "[server] Qwen4-35B-A3B  ctx=8192 kv=nvfp4 ple-io=ram max-running=4 verify-window=8 temp=1.0 top_p=0.95 top_k=20",
+        "[server] auto     ram-experts=2.5GB pool-affinity=auto pool=23",
+        "[server] ram      floor 6.6 GiB (0.0 file cache) of 101.6 GiB free, RAM copy target 0.0 GiB",
+        "[server] placed   ram 2.5GiB 1.6s",
+        "[server] placed   cuda0 19.1GiB 1.6s",
+        "[server] placed   n-gram table 10.7GiB 2.1s",
+        "[server] loaded   32.3GiB 2.9s  cuda0=19.1GiB ram=2.5GiB n-gram table=10.7GiB",
+        "[server] kv       0.1/0.5GiB cuda0 elastic slots=4 ceiling=32768"
+      ],
+      "gpu_vram_delta_gb": 21.07,
+      "gpu_total_used_gb": 21.46,
+      "server_rss_gb": 0.28,
+      "bench": {
+        "single": {
+          "text": "# 放置顺序建议\n\n## 场景分析\n\n| 物体 | 坐标 | 说明 |\n|------|------|------|\n| 黄色方块 | (-19.2, 3.1) | 最左侧，距离篮子最远 |\n| 橙色方块 | (12.4, -2.0) | 右侧，距离篮子较近 |\n| 白色篮子 | (7.1, 1.0) | 目标容器，位于中间偏右 |\n\n## 建议放置顺序\n\n**先放橙色方块，再放黄色方块。**\n\n### 理由：\n\n1. **橙色方块距离篮子更近**（约5.3个单位），先处理较近的目标效率更高，减少移动",
+          "ttft_s": 0.0347,
+          "wall_s": 0.264,
+          "comp_tokens": 160,
+          "decode_tok_s": 694.68
+        },
+        "concurrency": {
+          "n": 4,
+          "wall_s": 0.41,
+          "total_tokens": 512,
+          "agg_tok_s": 1254.42
+        },
+        "repair": {
+          "n": 12,
+          "json_valid_rate": 1.0,
+          "norm_syn_rate": 1.0,
+          "norm_sem_rate": 0.5,
+          "mean_wall_s": 0.11,
+          "per_case": [
+            {
+              "i": 0,
+              "json_ok": true,
+              "syn": true,
+              "sem": false,
+              "wall_s": 0.11,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(R, blue_block, 0) HANDOFF_TO_L(R,L) PLACE_IN(L, yellow_basket)\"}"
+            },
+            {
+              "i": 1,
+              "json_ok": true,
+              "syn": true,
+              "sem": true,
+              "wall_s": 0.11,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, yellow_block, 0) PLACE_AT(L, yellow_block, OFFSET_FROM(orange_block, -7.6, 0))\"}"
+            },
+            {
+              "i": 2,
+              "json_ok": true,
+              "syn": true,
+              "sem": true,
+              "wall_s": 0.11,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, orange_block, 0) HANDOFF_TO_R(L, R) PLACE_AT(R, orange_block, ABS(-7, 1.5))\"}"
+            },
+            {
+              "i": 3,
+              "json_ok": true,
+              "syn": true,
+              "sem": true,
+              "wall_s": 0.1,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, blue_block, 0) PLACE_AT(L, blue_block, AREA(left_area))\"}"
+            },
+            {
+              "i": 4,
+              "json_ok": true,
+              "syn": true,
+              "sem": false,
+              "wall_s": 0.11,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(R, yellow_block, 0) HANDOFF_TO_L(R,L) PLACE_AT(L, yellow_block, ABS(-10.1, -6.5))\"}"
+            },
+            {
+              "i": 5,
+              "json_ok": true,
+              "syn": true,
+              "sem": false,
+              "wall_s": 0.13,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(R, red_block, 0) PLACE_AT(R, red_block, ABS(23.3, 13.8)) PICK(L, orange_block, 0) HANDOFF_TO_R(L, R) PLACE_IN(R, orange_box)\"}"
+            },
+            {
+              "i": 6,
+              "json_ok": true,
+              "syn": true,
+              "sem": true,
+              "wall_s": 0.1,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, bread, 0) PLACE_IN(L, orange_box)\"}"
+            },
+            {
+              "i": 7,
+              "json_ok": true,
+              "syn": true,
+              "sem": true,
+              "wall_s": 0.11,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, red_block, 0) PLACE_AT(L, red_block, OFFSET_FROM(orange_box, 10.6, 0))\"}"
+            },
+            {
+              "i": 8,
+              "json_ok": true,
+              "syn": true,
+              "sem": true,
+              "wall_s": 0.11,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(L, orange_block, 0) HANDOFF_TO_R(L, R) PLACE_AT(R, orange_block, ABS(8.1, -11.6))\"}"
+            },
+            {
+              "i": 9,
+              "json_ok": true,
+              "syn": true,
+              "sem": false,
+              "wall_s": 0.12,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(R, blue_box, 0) PLACE_AT(R, blue_box, OFFSET_FROM(blue_box, 10.0, 0.0))\"}"
+            },
+            {
+              "i": 10,
+              "json_ok": true,
+              "syn": true,
+              "sem": false,
+              "wall_s": 0.11,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(R, red_block, 0) HANDOFF_TO_L(R,L) PLACE_AT(L, red_block, ABS(-5.4, -8.6))\"}"
+            },
+            {
+              "i": 11,
+              "json_ok": true,
+              "syn": true,
+              "sem": false,
+              "wall_s": 0.11,
+              "raw": "{\"error_type\": \"arm_choice\", \"corrected_dsl\": \"PICK(R, blue_block, 0) HANDOFF_TO_L(R,L) PLACE_IN(L, yellow_basket)\"}"
+            }
+          ]
+        }
+      },
+      "server_rss_gb_end": 0.28
+    }
+  },
+  "done": true
+}
