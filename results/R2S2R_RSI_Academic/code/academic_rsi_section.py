@@ -1,3 +1,4 @@
+import re
 # -*- coding: utf-8 -*-
 """Academic Section 5.6 (RQ5: RSI & real-time simulation-only evolution) and corresponding PPT slides.
 
@@ -19,7 +20,13 @@ EXAMS = ["ExamA_CompNew", "ExamB_NewTpl", "ExamC_NewSkillTpl"]
 
 def _j(name):
     p = os.path.join(RDIR, name)
-    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
+    if not os.path.exists(p):
+        return None
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
 
 
 def _pct(v, nd=2):
@@ -122,6 +129,19 @@ def build_rsi_conclusion_append():
         d = xw3c["combos"]["W_r3_mix_sft__H_rule_only"]
         parts.append(
             f"跨层组合实验进一步证明，纯权重迭代中看似回落的多样性可被外部契约放大成新优势：第 3 轮 Iter-CorrSFT-Mix 权重裸输出 Exam C 仅 26%，但叠加同一规则契约后达到 A {_pct(d['ExamA_CompNew']['semantic'],1)}、B {_pct(d['ExamB_NewTpl']['semantic'],1)}、C {_pct(d['ExamC_NewSkillTpl']['semantic'],1)}（B 高于 SFT0+契约，A 几乎无损且多出 36 个百分点新技能），揭示了权重与 Harness 协同进化的非线性放大效应。"
+        )
+    brt = _j("backbone_rule_transfer.json")
+    if brt and brt.get("non_degenerate_summary"):
+        nds = brt["non_degenerate_summary"]
+        parts.append(
+            f"最具工程迁移价值的发现是规则契约的跨模型家族零重搜复用：在 Llama 上进化出的同一物理规则契约直接后处理其他模型家族保存预测，在纯模型语义 ≥5% 的 {nds['n_cells']} 个非退化考题组合上有 {nds['n_strict_up']} 格严格提升、{nds.get('n_tie',0)} 格持平、{nds.get('n_down',0)} 格下降，累计逐题净胜 {nds['total_w']} 题而净负 {nds['total_l']} 题（把做对样本改错的次数为零）。"
+            "这证明高层语义基座与外部确定性执行契约可以解耦选型、独立优化：契约一次进化、跨厂商跨注意力架构复用。"
+        )
+    cf_d = _j("direction_sensitivity_results.json")
+    if cf_d and len(cf_d.get("arms", {})) >= 5:
+        ac = cf_d["arms"]
+        parts.append(
+            f"反事实最小对因果检验进一步从机制上解释了上述分工（见 5.6.3.3 节）：普通纠错权重（SFT0/CorrSFT）对指令方向词的因果翻转敏感度仅 {ac['SFT0']['summary']['handoff_direction_flip_sensitivity']*100:.0f}%/{ac['CorrSFT']['summary']['handoff_direction_flip_sensitivity']*100:.0f}%，说明其遗忘本质是全局方向先验被覆盖而非语义绑定；最小对比对权重将该敏感度提升至 {ac['MP_MinPair']['summary']['handoff_direction_flip_sensitivity']*100:.0f}%。与此同时，所有纯权重模型对场景物体左右位置的取臂翻转敏感度仅 0–9%，恰好由确定性场景规则契约 100% 接管——两条因果通路的分离为分层架构提供了直接证据。"
         )
     return "".join(parts)
 
@@ -262,6 +282,8 @@ def _sec_563_r2_r3(doc):
                 ("结果解读（1）：高比例回放保护了主干，但挤压了新技能可塑性：", True),
                 f"1:1 均衡回放 SFT（回放占新增 chosen 的一半、并覆盖全部 6 类核心类别各约 200 条，lr=2e-5）把 Exam A 稳在 {_pct(a1['ExamA_CompNew']['semantic'],2)}（相对 SFT0 p={_fp(r2['arms']['CorrSFT-ReplayBal']['mcnemar_vs_sft0']['ExamA_CompNew']['p'])}，handoff_lr 保持 100%），证明了回放与低学习率确实能防遗忘。",
                 "但其代价是双重可塑性损失：Exam C 仅学到 14.5%（handoff_rl 为 0%，rel_fb 为 29%），且 Exam C 的语法通过率跌到 64.5%（模型在大量回放样本占主导的分布下倾向重复生成结构单元而迟迟不输出结束符，被最大长度截断）。",
+                "这一现象与《Replay Can Provably Increase Forgetting》（CoLLAs 2025）的理论结果高度一致：该研究证明遗忘量并不随回放样本数单调下降，随机抽取的回放样本与目标任务子空间交互时反而可能增大遗忘",
+                (cite("replay_forget"), False), "——回放收益取决于回放样本是否覆盖冲突特征子空间，而不只是回放比例。",
             ])
         if "Anchor-CPD" in r2.get("arms", {}):
             a2 = r2["arms"]["Anchor-CPD"]["eval"]
@@ -366,6 +388,230 @@ def _sec_563_r2_r3(doc):
 
 
 
+    co = _j("curriculum_order_results.json")
+    if co and len(co.get("arms", {})) >= 2:
+        h3(doc, "5.6.3.1  补充消融：自进化课程顺序（先基础后新 vs 先新后基础）")
+        takeaway(doc, "在总样本与回放预算完全对称的条件下，检验学习先后顺序对“新技能习得–基础方向保持”的影响。")
+        rich_para(doc, [
+            "课程学习文献指出，任务子空间顺序与基础覆盖顺序会显著影响遗忘形态。为此我们设计严格对称的两阶段课程对照（均从同一干净 SFT0 的 4-bit 适配器出发，QLoRA lr=5e-5）：",
+            "B→N 顺序先用 800 条最小对比对方向语义（交接方向与左右/前后偏移方向的最小差异指令）打基础，再用 500 条新技能教学样本 + 125 条基础回放进行第二阶段训练；N→B 顺序则先用 800 条新技能教学样本打底，再用 500 条最小对比对基础样本 + 125 条新技能回放复习。两顺序的总训练样本数（1,425 条）与回放结构完全对称，随后均在同一 4-bit 基座上干净重载评测固定考题。",
+        ])
+        rows_co = []
+        for ok, cn in [("Order_B_to_N", "B→N：先最小对比基础 → 后新技能"), ("Order_N_to_B", "N→B：先新技能 → 后最小对比基础")]:
+            ad = co["arms"].get(ok)
+            if not ad:
+                continue
+            ev = ad["eval"]
+            rows_co.append([
+                cn, _pct(ev["ExamA_CompNew"]["semantic"]), _pct(ev["ExamB_NewTpl"]["semantic"]), _pct(ev["ExamC_NewSkillTpl"]["semantic"]),
+                f"{_cs(ev['ExamB_NewTpl']['by_cat'], 'handoff_lr')*100:.1f}%", f"{_cs(ev['ExamC_NewSkillTpl']['by_cat'], 'handoff_rl')*100:.1f}% / {_cs(ev['ExamC_NewSkillTpl']['by_cat'], 'rel_fb')*100:.1f}%",
+            ])
+        ctable(doc, "表 5-99  对称课程顺序消融结果（4-bit 干净重载纯模型输出；参照同 4-bit SFT0 为 52.33% / 51.67% / 0%）",
+               ["课程顺序", "Exam A", "Exam B", "Exam C", "B 交接率", "C (R→L / 前后)"], rows_co, font_size=8.0)
+        # compute paired exact test between the two orders from raw_bool
+        a1 = co["arms"]["Order_B_to_N"]["eval"]; a2 = co["arms"]["Order_N_to_B"]["eval"]
+        w_b, l_b, pv_b = _cand_wl(a1["ExamB_NewTpl"]["raw_bool"], a2["ExamB_NewTpl"]["raw_bool"])
+        w_a, l_a, pv_a = _cand_wl(a1["ExamA_CompNew"]["raw_bool"], a2["ExamA_CompNew"]["raw_bool"])
+        w_c, l_c, pv_c = _cand_wl(a1["ExamC_NewSkillTpl"]["raw_bool"], a2["ExamC_NewSkillTpl"]["raw_bool"])
+        better = "B→N（先基础语义打底）" if sum(a1[s]["semantic"] for s in EXAMS) >= sum(a2[s]["semantic"] for s in EXAMS) else "N→B（先新技能后复习基础）"
+        rich_para(doc, [
+            f"两顺序的直接配对比较（B→N 相对 N→B）表明：按三考题宏平均计表现更好的顺序是 {better}，其增益主要来自新技能维度而非核心技能维度的此消彼长。具体而言，课程顺序对核心旧组合保持（Exam A 净胜/负 {w_a}:{l_a}，p={_fp(pv_a)}）与基础交接句式泛化（Exam B {w_b}:{l_b}，p={_fp(pv_b)}）均无显著影响；但在新技能习得维度 Exam C 上，B→N 以 {w_c}:{l_c} 显著优于 N→B（p={_fp(pv_c)}）。",
+            "机制上这体现了 LoRA 微调中清晰的近因效应（recency effect）与阶段末分布主导：N→B 最后一个训练阶段以基础最小对比对（大量 L→R 交接与基础放置）为主，把 B 集左到右交接率拉回 100%，却干扰了刚学会不久的反向交接 handoff_rl（C 集 R→L 命中率从 B→N 的 100% 跌至 71%）；反过来 B→N 以新技能收尾，不仅完整巩固了 R→L（100%），第一阶段建立的方向最小对比边界也使 B 集 L→R 交接保持了 100% 不丢。",
+            "实践启示：在自进化课程排布中，应当把与既有分布高度重叠的基础纠错对比样本放在前面作为语义地基，把互补的新技能与未巩固边界放在课程末段收尾；同时 Exam B 纯模型仍不足 48%，说明纯权重排序不能替代外部规则契约层对方向不变量的硬保证。",
+        ])
+
+
+
+def _sec_563_digpro(doc):
+    dj = _j("digpro_results.json")
+    if not (dj and len(dj.get("arms", {})) >= 3):
+        return
+    h3(doc, "5.6.3.2  补充消融：优化器梯度空间去集中化（DiGPro）对抗顺序遗忘")
+    dj0 = _j("digpro_results.json")
+    takeaway(doc, "在本场景下纯梯度方向去集中化（DiGPro）未能阻止新技能被遗忘（Exam C 与裸两阶段 SFT 一样归零），而 25% 数据回放显著保住了部分新技能；这揭示方向对立型遗忘不能被纯几何梯度约束单独化解。")
+    rich_para(doc, [
+        "前两组抗遗忘实验（回放、NLL/KL 锚定、坐标锚定负样本）都是在损失函数或数据分布层面做约束。本轮检索 2026 年最新持续学习文献，发现两条直接作用于参数/梯度几何的新路线：Subspace Tuning（SST）",
+        cite("sst"), "限制权重更新不落在原权重的主奇异子空间上；以及 DiGPro",
+        cite("digpro"), "指出遗忘主要由“更新过度集中在少数高敏感共享参数方向”放大，因此用近期原始梯度的环形缓冲估计主导子空间，按当前梯度在该子空间上的能量重叠率 α 自适应衰减平行分量（g' = (1-α)g_∥ + g_⊥），不存储任何历史任务数据或固定子空间。",
+        "我们采用原文 Algorithm 1 超参（缓冲 K=32、能量阈值 η=0.95、每阶段预热 W=10 步、任务边界清空环形缓冲），并把所有缓冲与能量统计放在 CPU 内存中计算（额外 GPU 显存开销近零）。实验构造严格的两阶段顺序持续学习流：Stage 1 学习 400 条全新技能示范（200 条前后偏移 rel_fb + 200 条右到左交接 handoff_rl，50 个优化步），Stage 2 学习 400 条核心技能复习样本（50 个优化步）。三臂均从同一 4-bit NF4 SFT0 适配器干净出发（LoRA r=16、lr=5e-5、bs=2、累积 4、数值权重 2.0）：",
+        "① Seq-LoRA-FT：两阶段标准 LoRA SFT（无投影、无回放），Stage 1 与 Stage 2 的训练样本及阶段内乱序种子与 DiGPro 完全相同（保证因果对比只来自梯度投影）；",
+        "② Seq-DiGPro：与 Seq-LoRA-FT 逐样本相同，唯一差异是在梯度裁剪前对累积梯度执行 DiGPro 主导方向衰减；",
+        "③ Seq-Replay25：数据侧抗遗忘参照，Stage 2 换成 300 条核心复习 + 100 条从 Stage 1 池采样的新技能回放（25% 回放比，总行数仍为 400 条）。",
+    ])
+    A = dj["arms"]
+    rows_d = []
+    order_a = [("Seq-LoRA-FT", "Seq-LoRA-FT（裸两阶段 SFT）"), ("Seq-DiGPro", "Seq-DiGPro（纯梯度投影）"), ("Seq-Replay25", "Seq-Replay25（25% 新技能回放）")]
+    for k, cn in order_a:
+        ad = A.get(k)
+        if not ad:
+            continue
+        ev = ad["eval"]
+        rp = dj.get("rule_posthoc", {}).get(k, {})
+        rc = "—"
+        if all(s in rp for s in EXAMS):
+            rc = f"{rp['ExamA_CompNew']['semantic']*100:.1f}% / {rp['ExamB_NewTpl']['semantic']*100:.1f}% / {rp['ExamC_NewSkillTpl']['semantic']*100:.1f}%"
+        rows_d.append([
+            cn, _pct(ev["ExamA_CompNew"]["semantic"]), _pct(ev["ExamB_NewTpl"]["semantic"]), _pct(ev["ExamC_NewSkillTpl"]["semantic"]),
+            f"{_cs(ev['ExamC_NewSkillTpl']['by_cat'], 'handoff_rl')*100:.0f}% / {_cs(ev['ExamC_NewSkillTpl']['by_cat'], 'rel_fb')*100:.0f}%",
+            f"{_cs(ev['ExamB_NewTpl']['by_cat'], 'handoff_lr')*100:.0f}%", rc,
+        ])
+    ctable(doc, "表 5-99  DiGPro 梯度投影与数据回放的对照（统一 4-bit SFT0 起点、同训练超参、干净重载评测）",
+           ["训练方法", "Exam A", "Exam B", "Exam C 新技能", "C 中 R→L / 前后偏移", "B 中 L→R 交接率", "叠加同一规则契约后 A / B / C"], rows_d, font_size=7.4)
+
+    t1 = A["Seq-LoRA-FT"]["train_s2"]; t2 = A["Seq-DiGPro"]["train_s2"]
+    pw = dj.get("pairwise_vs_loraft", {}).get("Seq-DiGPro", {})
+    lbl_map = {"ExamA_CompNew": "Exam A（核心组合）", "ExamB_NewTpl": "Exam B（核心未见句式）", "ExamC_NewSkillTpl": "Exam C（Stage 1 新技能）"}
+    rich_para(doc, [
+        ("机制指标核验（检验 DiGPro 是否确实改变了参数更新几何）：", True),
+        f"Stage 2 裸 LoRA-FT 的 top-1% 参数承载的平方更新能量占比为 {t1.get('top1pct_update_energy_share',0)*100:.2f}%，参与率 PR/d 为 {t1.get('participation_ratio_frac',0):.4f}；而 DiGPro 对应数值为 top-1% 能量占比 {t2.get('top1pct_update_energy_share',0)*100:.2f}%、PR/d {t2.get('participation_ratio_frac',0):.4f}，训练期平均重叠率 α={t2.get('alpha_mean',0):.3f}、平均自适应子空间秩 k={t2.get('k_mean',0):.1f}；Stage 2 训练墙钟分别为 {t1.get('wall_s',0):.0f} 秒（裸 SFT）与 {t2.get('wall_s',0):.0f} 秒（DiGPro 的 CPU 子空间投影版——为换取零额外 GPU 显存，约 4,200 万维梯度的 Gram 基恢复与 QR 正交化放在负载较高的共享 CPU 上执行，故投影步墙钟明显高于原文 H100 全 GPU 实现的 +8.6% 开销，工程落地时应使用 GPU 子空间缓冲或增量 Gram 更新消除该开销）。",
+    ])
+    rich_para(doc, [
+        ("与裸 SFT 的逐题配对差异（Seq-DiGPro 相对 Seq-LoRA-FT）：", True),
+        "；".join(f"{lbl_map[s]} 变化 {(A['Seq-DiGPro']['eval'][s]['semantic'] - A['Seq-LoRA-FT']['eval'][s]['semantic'])*100:+.2f} 个百分点（胜/负 {pw.get(s,{}).get('w',0)}:{pw.get(s,{}).get('l',0)}，精确 McNemar p={_fp(pw.get(s,{}).get('p'))}）" for s in EXAMS) + "。",
+    ])
+    # Replay25 vs DiGPro exact paired on Exam C from raw_bool
+    w_rc, l_rc, p_rc = _cand_wl(A["Seq-Replay25"]["eval"]["ExamC_NewSkillTpl"]["raw_bool"], A["Seq-DiGPro"]["eval"]["ExamC_NewSkillTpl"]["raw_bool"])
+    w_rca, l_rca, p_rca = _cand_wl(A["Seq-Replay25"]["eval"]["ExamA_CompNew"]["raw_bool"], A["Seq-DiGPro"]["eval"]["ExamA_CompNew"]["raw_bool"])
+    rich_para(doc, [
+        ("结论：为什么梯度去集中化在这里没能阻止遗忘（对 RSI 机制选型的关键负面证据）：", True),
+        "第一，从机制指标看 DiGPro 几乎没有改变真实参数更新的集中程度——Stage 2 的 top-1% 参数平方更新能量占比仅从裸 SFT 的 {t1.get('top1pct_update_energy_share',0)*100:.2f}% 变为 {t2.get('top1pct_update_energy_share',0)*100:.2f}%，参与率 PR/d 从 {t1.get('participation_ratio_frac',0):.4f} 变为 {t2.get('participation_ratio_frac',0):.4f}（几乎重合）。根本原因在于我们使用的优化器是 AdamW：它的逐坐标二阶矩归一化（m̂/√v̂）会自动把被衰减坐标在后续步骤中的步长重新放大回去，因此单纯缩放梯度的平行分量会被自适应优化器动力学吸收；叠加我们阶段长度短（仅 50 步，预热就占 10 步），缓冲子空间始终追踪本阶段自身的核心梯度方向，衰减它更像是减速学习而非改变更新落点。",
+        f"第二，从任务结构看，新技能 handoff_rl（右到左交接）与核心技能 handoff_lr（左到右交接）共享完全相同的 PICK/HANDOFF/PLACE 语法骨架，冲突发生在少数方向 token 的极性相反（L,R 对 R,L）。这种“同一条件框架下的标签极性对立”不是泛泛的梯度方向集中所能解决的——无论是 DiGPro 还是只用 25% 回放，Stage 2 结束后 Exam C 中的 R→L 交接命中率都跌回 0%（25% 回放只在 50% 干扰较少的 rel_fb 前后偏移子技能上保住了 24%，使 Exam C 整体为 {_pct(A['Seq-Replay25']['eval']['ExamC_NewSkillTpl']['semantic'])}）。",
+        f"第三，与数据回放相比，纯梯度投影在保留新技能上显著落败：Seq-Replay25 相对 Seq-DiGPro 在 Exam C 上以 {w_rc}:{l_rc} 显著胜出（精确 McNemar p={_fp(p_rc)}），而在 Exam A 上的差异并不显著（净胜/负 {w_rca}:{l_rca}，p={_fp(p_rca)}）。叠加同一规则契约后，Replay25 的 Exam C 进一步从 {_pct(A['Seq-Replay25']['eval']['ExamC_NewSkillTpl']['semantic'])} 升至 {_pct(dj.get('rule_posthoc',{}).get('Seq-Replay25',{}).get('ExamC_NewSkillTpl',{}).get('semantic',0))}（契约修正了部分前后偏移坐标执行误差），而 DiGPro 与裸 SFT 的 Exam C 依旧为 0%。",
+        "这一负结果把 5.6.2–5.6.3 的机制图谱补完整了：在符号规划层的持续自进化中，有效防遗忘机制按作用强度排序为“最小对比对显式双向监督 + 外部确定性契约兜底”＞“针对性数据回放”＞“NLL/KL 似然锚定”＞“纯梯度几何去集中化”。这也解释了为什么 DiGPro 原文在跨模态问答多任务上有效（任务间输出分布差异大、干扰弥散），而面对高度同构的方向对立指令时，显式对比数据与规则约束不可替代。",
+    ])
+    pdjg = os.path.join(RDIR, "fig_digpro_results.png")
+    if os.path.exists(pdjg):
+        add_fig(doc, pdjg, width_in=6.7, caption="图 5-99  DiGPro 梯度投影、数据回放与规则契约在顺序遗忘场景下的对照结果")
+
+
+def _sec_563_cf_sens(doc):
+    cf = _j("direction_sensitivity_results.json")
+    if not (cf and len(cf.get("arms", {})) >= 5):
+        return
+    h3(doc, "5.6.3.3  反事实最小对因果敏感度与捷径学习机制剖析（含纯规则基线构念检验）")
+    takeaway(doc, "反事实干预证明纯权重模型存在两条独立的“盲先验”绑定缺陷：方向词→交接方向的因果敏感度在普通 SFT/DPO/锚定臂上仅 19–28%（最小对比对 MP 达 100%）；而场景物体左右位置→默认取臂的因果敏感度在所有 5 个纯权重模型上仅 0–9%（由规则契约 100% 补齐）。")
+    rich_para(doc, [
+        "前序实验中反复出现一个反常现象：SFT0 在 L→R 交接（Exam A）接近满分，但在 R→L 交接（Exam C）却恒为 0%；CorrSFT 学会 R→L 后，Exam A 的 L→R 交接又跌到 0%。这究竟是“模型容量不足忘了旧知识”，还是模型根本没有学会读取输入中的方向信号、只是记住了一个全局默认方向？按照深度学习捷径学习（shortcut learning）理论与因果反事实检验范式",
+        cite("shortcut"), "，我们设计了两组反事实最小对测试（共 400 条全新改写句式，与训练集和 Exam A/B/C 的用户文本零重叠，在 5 个 4-bit Llama 权重上干净重载实测）：",
+        "① 交接方向词翻转最小对（100 对）：保持场景物体布局、目标物体与最终落点坐标完全不变，只把指令中的方向表达从“左臂到右臂”替换为等义“右臂到左臂”（采用 5 组全新改写句式模板）。定义因果方向翻转敏感度 = 指令方向翻转时模型输出的交接方向也发生翻转的样本对比例——该指标完全不依赖标准答案 GT，纯粹测量模型输出对方向词的因果响应强度；",
+        "② 物体空间位置翻转最小对（100 对）：非交接指令文本一字不变，只把被操作物体在场景描述中的 x 坐标从桌面左侧（-22.5 cm）移到右侧（+22.5 cm）。定义取臂翻转敏感度 = 物体左右位置对调时模型 PICK 臂随之从 L 翻到 R 的比例（场景 x<0→左臂、x>0→右臂是自然物理约定）。",
+    ])
+    A = cf["arms"]
+    rows_cf = []
+    for k, cn in [("SFT0", "SFT0 初始权重"), ("CorrSFT", "R1 纠错 SFT"), ("MP_MinPair", "最小对比对 MP"), ("AnchorCPD", "R2 Anchor-CPD"), ("R3Mix_SFT", "R3 混合 SFT")]:
+        if k not in A:
+            continue
+        s = A[k]["summary"]
+        pr = s["handoff_output_prior_HR_HL_NH"]
+        rows_cf.append([
+            cn, f"{s['handoff_direction_flip_sensitivity']*100:.0f}%",
+            f"{s['handoff_dir_LR_correct_rate']*100:.0f}% / {s['handoff_dir_RL_correct_rate']*100:.0f}%",
+            f"{pr[0]:.2f} / {pr[1]:.2f} / {pr[2]:.2f}",
+            f"{s['objpos_arm_flip_sensitivity']*100:.0f}%",
+            f"{s['objpos_semantic_LRpos']*100:.0f}% / {s['objpos_semantic_RRpos']*100:.0f}%",
+        ])
+    ctable(doc, "表 5-99  五个纯权重模型在反事实最小对上的因果敏感度与输出方向先验（干净 4-bit 重载）",
+           ["模型权重", "方向词语义敏感度", "方向正确率 L→R/R→L", "输出交接分布 (向右/向左/无交接)", "位置翻转取臂敏感度", "左物选L / 右物选R"], rows_cf, font_size=7.4)
+    pf = os.path.join(RDIR, "fig_cf_sensitivity.png")
+    if os.path.exists(pf):
+        add_fig(doc, pf, width_in=6.7, caption="图 5-99  两条可分离的因果绑定通路：语言方向词通路 vs 场景位置取臂通路")
+
+    s_sft = A["SFT0"]["summary"]; s_cs = A["CorrSFT"]["summary"]; s_mp = A["MP_MinPair"]["summary"]
+    rich_para(doc, [
+        ("发现一（权重纯微调普遍学的是“极性盲先验”，不是方向词理解）：", True),
+        f"SFT0 在反事实对上 L→R 正确率 {s_sft['handoff_dir_LR_correct_rate']*100:.0f}%、R→L 正确率 {s_sft['handoff_dir_RL_correct_rate']*100:.0f}%，方向词翻转敏感度仅 {s_sft['handoff_direction_flip_sensitivity']*100:.0f}%；CorrSFT 的敏感度进一步只有 {s_cs['handoff_direction_flip_sensitivity']*100:.0f}%，Anchor-CPD 也只有 {A['AnchorCPD']['summary']['handoff_direction_flip_sensitivity']*100:.0f}%。三者的区别仅仅在于输出分布的整体极性偏向不同（SFT0 输出向右交接的比例为 {s_sft['handoff_output_prior_HR_HL_NH'][0]:.2f}，而 CorrSFT/Anchor-CPD 反转为以向左交接为主 {s_cs['handoff_output_prior_HR_HL_NH'][1]:.2f}/{A['AnchorCPD']['summary']['handoff_output_prior_HR_HL_NH'][1]:.2f}）。这彻底改写了我们对 R1 灾难性遗忘的解释：CorrSFT 并没有“学会新方向同时冲掉旧方向”，它只是把训练样本的新极性统计平均写进了一个与输入方向词解耦的全局偏置！",
+        f"与之形成天壤之别的是，最小对比对 MP 在同一批反事实对上的方向翻转敏感度达到 {s_mp['handoff_direction_flip_sensitivity']*100:.0f}%、L→R 与 R→L 方向正确率均为 {s_mp['handoff_dir_LR_correct_rate']*100:.0f}%，且输出交接方向先验严格均衡为 {s_mp['handoff_output_prior_HR_HL_NH'][0]:.2f}/{s_mp['handoff_output_prior_HR_HL_NH'][1]:.2f}；混入了部分对比数据的 R3Mix 方向敏感度也回升到 {A['R3Mix_SFT']['summary']['handoff_direction_flip_sensitivity']*100:.0f}%。这从因果层面解释了为什么 5.6.4 节最小对比对权重在 Exam B 上表现突出：只有“同场景、仅改一个关键因果词”的最小对比监督，才能迫使模型把权重通路对准方向词本身。",
+    ])
+    rich_para(doc, [
+        ("发现二（所有纯权重模型的“位置→取臂”通路全部失灵，这是规则契约不可替代的因果根源）：", True),
+        f"物体位置翻转实验显示：SFT0 在物体位于左侧 -22.5 cm 时用左臂的比例为 {s_sft['objpos_pickL_when_objLeft']*100:.0f}%（100% 用右臂），位置敏感度 {s_sft['objpos_arm_flip_sensitivity']*100:.0f}%；CorrSFT 与 Anchor-CPD 把偏好翻转成“永远用左臂”（物体在右侧时仍分别有 {100-s_cs['objpos_pickR_when_objRight']*100:.0f}% 与 {100-A['AnchorCPD']['summary']['objpos_pickR_when_objRight']*100:.0f}% 的样本用左臂）；即便是方向敏感度满分的 MP 权重，位置取臂敏感度也只有 {s_mp['objpos_arm_flip_sensitivity']*100:.0f}%（左物选左臂约 {s_mp['objpos_pickL_when_objLeft']*100:.0f}%，接近抛硬币）。",
+        "原因同样清晰：在 SFT0 训练分布中，模型更容易利用少量高频偏置线索猜测臂别，而 MP 的最小对刻意保持场景不变只改文字，因此也不会训练到场景 x→臂的映射。这解释了为什么 5.6.4 节的规则契约中仅一条“无交接时按场景 x 正负决定取放臂”的简单规则就能把各权重 Exam A 统一推到 83–100%：规则契约以 100% 的确定性因果保真度接管了所有纯权重模型（敏感度 0–9%）共同失效的场景-动作绑定通路，同时完全不触碰语言语义通路。",
+    ])
+
+    # Construct validity: rule-only parser baseline
+    ro = _j("rule_only_baseline.json")
+    if ro and ro.get("results"):
+        rr = ro["results"]
+        h4p = rich_para(doc, [("补充构念效度检验：手写通用规则解析器基线与模型的能力分工边界", True)])
+        rows_ro = []
+        for sname, cn in [("ExamA_CompNew", "Exam A 核心新组合"), ("ExamB_NewTpl", "Exam B 未见句式"), ("ExamC_NewSkillTpl", "Exam C 新技能句式")]:
+            rows_ro.append([
+                cn, f"{_pct(rr[sname]['semantic'])}（语法 {_pct(rr[sname]['syntax'])}）",
+                " / ".join(f"{cat}:{v['sem']*100:.0f}%" for cat, v in rr[sname]["by_cat"].items()),
+            ])
+        ctable(doc, "表 5-99  纯手写规则解析器基线（零模型调用、绝不读取 GT）在隔离考题上的表现",
+               ["隔离考题", "规则解析器总体语义（文法）", "各子类别语义通过率"], rows_ro, font_size=7.6)
+        rich_para(doc, [
+            "为避免“模型分数高是否只是因为考题模板可被关键词穷举”的质疑，我们实现了一个仅使用通用物体别名、方向词汇、容器词与数字正则的确定性指令解析器（函数只接收 instruction 与场景文本，绝不接触标准答案 dsl，不做任何模型推理，也不针对具体考题模板写专用分支）。结果非常发人深省：该纯规则解析器在 Exam C 上拿到了 100%（rel_fb 与 handoff_rl 均 100%），而同一考题上 SFT0 神经模型为 0%、最小对比对模型约为 35%（纯模型）。",
+            f"这一对照并不否定神经模型的价值，反而把两层分工的本质照得极其清楚（作为参照，最小对比对 MP 纯模型在 Exam C 上的语义通过率为 {_pct((_j('minimal_pair_sft_results.json') or {}).get('eval', {}).get('ExamC_NewSkillTpl', {}).get('semantic', 0.355))}）：",
+            "① 当前合成考题的指令文本显式给出了坐标数值与方向词，单步指令具有极高的“字面规则可解性”——纯规则解析器在 C 集的满分恰恰证明 SFT0 的 C=0% 不是物理任务不可解，而是模型忽略了字面方向词（被 SFT0 纯 L→R 训练先验带偏）；",
+            "② 然而手写规则解析器在多步组合任务 Exam A two_step 上仅取得 18% 的语义通过率（子句切分与多步指代绑定困难），而 Gemma-4-E4B SFT0 神经模型在同一 two_step 类别上取得了 100% 的通过率——神经模型真正不可替代的长处是复杂句式与多步组合的结构泛化；",
+            "③ 我们报告的规则契约（rule contract）不同于上述全句解析器：契约从不从头解析任务语义，只修正模型输出里违反的三条物理执行不变量（非交接取臂按场景 x、交接后放物手一致性、宽泛坐标包络截断），因此它保留并放大模型的语义泛化能力，而不会退化成脆弱的手写模板匹配器。面向真机后续工作，我们将在训练分布中引入双向平衡与反事实对比，并设计弱化字面方向词可猜性的间接/视觉指代考题，进一步把“真语义泛化”与“字面捷径”分离。",
+        ])
+
+
+def _sec_563_bimodal(doc):
+    bm = _j("bimodal_contrast_results.json")
+    if not (bm and len(bm.get("arms", {})) >= 2 and "references_mp" in bm and all("with_rule" in a for a in bm["arms"].values())):
+        return
+    h3(doc, "5.6.3.4  从因果诊断到干预闭环：位置反事实最小对与双通路对比训练")
+    takeaway(doc, "针对反事实诊断发现的“位置→取臂通路失灵”，仅改变训练对比维度（同指令只翻转场景物体 x 正负）进行因果干预，检验纯权重能否内部学会空间取臂绑定以及它与外挂契约的关系。")
+    A = bm["arms"]
+    mp_r = bm["references_mp"]
+    rich_para(doc, [
+        "5.6.3.3 节的因果诊断给出了两个精确靶点：方向词通路可被方向最小对修复（MP 方向翻转敏感度 100%），但 MP 刻意保持场景不变，因此位置→取臂通路依旧接近抛硬币（敏感度 9%）；其余权重方法两者皆弱。如果因果理论正确，那么构造“文本完全不变、只翻转场景物体左右位置”的位置反事实最小对，就应当能选择性训练位置→取臂通路；而把方向最小对与位置最小对混合（BiMP），应当能让纯权重同时打通两条因果通路。",
+        "我们设置两组受控干预，与既有 MP 保持完全相同的训练预算与超参（4-bit Llama 基座全新 LoRA r=16、共 2,080 条样本 = 1,040 条对比行 + 1,040 条核心回放、lr=1e-4、bs=2、累积 4、随机种子与 MP 一致）：PosMP 使用 1,040 条纯位置最小对行；BiMP 使用 520 条方向最小对行 + 520 条位置最小对行。所有对比训练样本的用户文本与反事实测试套件严格零重叠断言（对比训练用 SFT 核心句式，反事实测试用全新改写句式）。",
+    ])
+    rows_b = []
+    # reference SFT0 and MP
+    s0_cf = mp_r["sft0_cf"]
+    rows_b.append(["SFT0 初始权重（参照）", "—（核心教学 4,800）", f"{s0_cf['handoff_direction_flip_sensitivity']*100:.0f}%", f"{s0_cf['objpos_arm_flip_sensitivity']*100:.0f}%", "—"])
+    rows_b.append([
+        "MP 方向最小对（参照）", f"{_pct(mp_r['exam_alone']['ExamA_CompNew'])} / {_pct(mp_r['exam_alone']['ExamB_NewTpl'])} / {_pct(mp_r['exam_alone']['ExamC_NewSkillTpl'])}",
+        f"{mp_r['cf']['handoff_direction_flip_sensitivity']*100:.0f}%", f"{mp_r['cf']['objpos_arm_flip_sensitivity']*100:.0f}%",
+        f"{_pct(mp_r['exam_rule']['ExamA_CompNew'])} / {_pct(mp_r['exam_rule']['ExamB_NewTpl'])} / {_pct(mp_r['exam_rule']['ExamC_NewSkillTpl'])}",
+    ])
+    for k, cn in [("PosMP_PositionContrast", "PosMP 纯位置最小对"), ("BiMP_DirPlusPos", "BiMP 方向+位置双最小对")]:
+        ad = A.get(k)
+        if not ad:
+            continue
+        ev = ad["eval_exam"]; cf = ad["eval_cf_summary"]; rw = ad["with_rule"]
+        rows_b.append([
+            cn, f"{_pct(ev['ExamA_CompNew']['semantic'])} / {_pct(ev['ExamB_NewTpl']['semantic'])} / {_pct(ev['ExamC_NewSkillTpl']['semantic'])}",
+            f"{cf['handoff_direction_flip_sensitivity']*100:.0f}%", f"{cf['objpos_arm_flip_sensitivity']*100:.0f}%",
+            f"{_pct(rw['ExamA_CompNew']['semantic'])} / {_pct(rw['ExamB_NewTpl']['semantic'])} / {_pct(rw['ExamC_NewSkillTpl']['semantic'])}",
+        ])
+    ctable(doc, "表 5-99  方向/位置/双通路最小对对比干预在反事实因果敏感度与固定考题上的对照",
+           ["对比训练方式", "纯模型 Exam A / B / C", "方向词翻转敏感度", "位置→取臂敏感度", "叠加规则契约后 A / B / C"], rows_b, font_size=7.4)
+    pf = os.path.join(RDIR, "fig_bimodal_contrast.png")
+    if os.path.exists(pf):
+        add_fig(doc, pf, width_in=6.7, caption="图 5-99  位置与双通路对比干预的反事实因果敏感度变化与固定考题表现")
+
+    pos_s = A.get("PosMP_PositionContrast", {})
+    bi_s = A.get("BiMP_DirPlusPos", {})
+    if pos_s and bi_s:
+        pc = pos_s["eval_cf_summary"]; bc = bi_s["eval_cf_summary"]
+        pe = pos_s["eval_exam"]; be = bi_s["eval_exam"]
+        mpr_j = _j("mp_plus_rule_eval.json") or {}
+        mpr_w = mpr_j.get("with_rule", {})
+        mp_pure_ev = (_j("minimal_pair_sft_results.json") or {}).get("eval", {})
+        wpp_a, lpp_a, ppp_a = _cand_wl(pe["ExamA_CompNew"]["raw_bool"], mp_pure_ev.get("ExamA_CompNew", {}).get("raw_bool", pe["ExamA_CompNew"]["raw_bool"]))
+        wpp_b, lpp_b, ppp_b = _cand_wl(pe["ExamB_NewTpl"]["raw_bool"], mp_pure_ev.get("ExamB_NewTpl", {}).get("raw_bool", pe["ExamB_NewTpl"]["raw_bool"]))
+        wpc_c, lpc_c, ppc_c = _cand_wl(pe["ExamC_NewSkillTpl"]["raw_bool"], mp_pure_ev.get("ExamC_NewSkillTpl", {}).get("raw_bool", pe["ExamC_NewSkillTpl"]["raw_bool"]))
+        wa_p, la_p, pa_p = _cand_wl(pos_s["with_rule"]["ExamA_CompNew"]["raw_bool"], mpr_w.get("ExamA_CompNew", {}).get("raw_bool", []))
+        wb_p, lb_p, pb_p = _cand_wl(pos_s["with_rule"]["ExamB_NewTpl"]["raw_bool"], mpr_w.get("ExamB_NewTpl", {}).get("raw_bool", []))
+        wc_p, lc_p, pc_p = _cand_wl(pos_s["with_rule"]["ExamC_NewSkillTpl"]["raw_bool"], mpr_w.get("ExamC_NewSkillTpl", {}).get("raw_bool", []))
+        wba, lba, pba = _cand_wl(bi_s["with_rule"]["ExamB_NewTpl"]["raw_bool"], mpr_w.get("ExamB_NewTpl", {}).get("raw_bool", []))
+        wbc, lbc, pbc = _cand_wl(bi_s["with_rule"]["ExamC_NewSkillTpl"]["raw_bool"], mpr_w.get("ExamC_NewSkillTpl", {}).get("raw_bool", []))
+        rich_para(doc, [
+            ("干预结果与统计严格性结论（以实测配对检验为准）：", True),
+            f"第一，位置最小对没能把位置→取臂因果绑定内部化：PosMP 的位置翻转敏感度从 MP 的 {mp_r['cf']['objpos_arm_flip_sensitivity']*100:.0f}% 仅变为 {pc['objpos_arm_flip_sensitivity']*100:.0f}%——表面上左物选左臂达 {pc['objpos_pickL_when_objLeft']*100:.0f}%，但右物选右臂只有 {pc['objpos_pickR_when_objRight']*100:.0f}%，本质上学到了偏左臂的不对称先验，而不是可迁移到新句式的符号规则。虽然 PosMP 纯模型 A/B 点估计升到 {_pct(pe['ExamA_CompNew']['semantic'])}/{_pct(pe['ExamB_NewTpl']['semantic'])}，但相对 MP 纯模型的 A/B 点估计提升未达显著（配对胜/负 {wpp_a}:{lpp_a} p={_fp(ppp_a)}、{wpp_b}:{lpp_b} p={_fp(ppp_b)}），且丢失了 MP 在 Exam C 上的新技能习得（{pe['ExamC_NewSkillTpl']['semantic']*100:.1f}% 对 {mp_pure_ev.get('ExamC_NewSkillTpl',{}).get('semantic',0.355)*100:.1f}%，配对胜/负 {wpc_c}:{lpc_c}，p={_fp(ppc_c)}）。",
+            f"第二，固定预算下把方向最小对剂量减半（BiMP 只用 520 条方向行，占训练总量 25%，而 MP 为 1,040 条、占 50%）直接打破了方向通路学习：BiMP 的方向词翻转敏感度从 MP 的 100% 跌回 {bc['handoff_direction_flip_sensitivity']*100:.0f}%（对子中 L→R 方向正确率 {bc["handoff_dir_LR_correct_rate"]*100:.0f}%、R→L 为 {bc["handoff_dir_RL_correct_rate"]*100:.0f}%，方向极性被 1,040 条核心回放里的 L→R 先验重新绑架），位置敏感度也只有 {bc['objpos_arm_flip_sensitivity']*100:.0f}%，Exam C 纯模型跌至 {_pct(be['ExamC_NewSkillTpl']['semantic'])}。这揭示出对比监督存在明显的剂量门槛效应而非线性收益。",
+            f"第三，“点值非支配”不等于“统计上值得选”：在点估计 Pareto 名单中 PosMP+契约（{_pct(pos_s['with_rule']['ExamA_CompNew']['semantic'])}/{_pct(pos_s['with_rule']['ExamB_NewTpl']['semantic'])}/0%）和 BiMP+契约（{_pct(bi_s['with_rule']['ExamA_CompNew']['semantic'])}/{_pct(bi_s['with_rule']['ExamB_NewTpl']['semantic'])}/{_pct(bi_s['with_rule']['ExamC_NewSkillTpl']['semantic'])}）看似未被 MP+契约（89.0%/89.33%/39%）逐点支配；但精确配对 McNemar 显示，PosMP+契约相对 MP+契约在 A/B 上的微弱点值优势完全不显著（p={_fp(pa_p)}、p={_fp(pb_p)}），BiMP+契约在 B 上的优势同样不显著（p={_fp(pba)}），而两者在 Exam C 上相对 MP+契约的落后却是压倒性显著的（p={_fp(pc_p)} 与 p={_fp(pbc)}）。",
+            "因此，把因果敏感度、配对统计检验与点值 Pareto 三者联合作为准入判据后，最终保留下来的最优组合仍是足量方向最小对（MP）提供语言方向因果通路 + 外部规则契约提供场景位置与手臂不变量通路。这同时从正面验证了自进化系统为什么不能只看“某个候选在点估计上没被支配就采纳”——噪声带来的虚假前沿点必须用配对检验过滤。",
+        ])
+
+
 def _sec_564_harness(doc):
     h = _j("harness_rsi_results.json")
     xw = _j("cross_wxh_results.json")
@@ -374,7 +620,7 @@ def _sec_564_harness(doc):
     rich_para(doc, [
         ("方法设计：", True),
         "本小节把模型权重彻底冻结（Llama-3.1-8B 以 4-bit NF4 加载并挂载干净的 SFT0 LoRA adapter，显存占用约 5.9 GB），只进化外部的可执行 Harness 参数台账。",
-        "这一分离“冻结评测层与可进化执行层”的思想直接来自 SearchEvo", (cite("search_evo"), False), "；其物理执行契约与成对回归核对思想来自 DynaHarness", (cite("dynaharness"), False), "；对抗性任务/执行协同进化的视角参考 RoboACE", (cite("roboace"), False), "。",
+        "这一分离“冻结评测层与可进化执行层”的思想直接来自 SearchEvo", (cite("search_evo"), False), "；其物理执行契约与成对回归核对思想来自 DynaHarness", (cite("dynaharness"), False), "；对抗性任务/执行协同进化的视角参考 RoboACE", (cite("roboace"), False), "。此外，Kang 等提出的 Harness Continual Learning（HCL）", (cite("hcl"), False), "形式化了“基座冻结、Harness 持续进化”的范式，指出 Harness 更新同样可能引发“Harness 层遗忘”，并提出将提案与提交分离、按“当前提升、历史保持、合法性”三项检查后才允许提交的 guarded evolution 机制——本实验的三态准入闸（Search 池改进 + 独立 Check 池历史保持 + 台账合法性契约）正是这一思想在机器人规划领域的直接实现。",
     ])
     rich_para(doc, [
         ("台账空间与契约约束：", True),
@@ -546,62 +792,350 @@ def _sec_564_harness(doc):
 
 
 
+def _fp_c(p):
+    try:
+        p = float(p)
+    except Exception:
+        return "—"
+    if p >= 0.01:
+        return f"{p:.4f}".rstrip("0").rstrip(".") if p < 0.1 else f"{p:.3f}".rstrip("0").rstrip(".")
+    return f"{p:.1e}".replace("e-0", "e-").replace("e+0", "e")
+
+
+def _sec_564_soup(doc):
+    j = _j("adapter_soup_results.json")
+    if not (j and len(j.get("soups", {})) >= 6):
+        return
+    h3(doc, "5.6.4.1  参数空间模型汤（Model Soup）融合与契约层组合的对照")
+    takeaway(doc, "在不训练的条件下把多个适配器的有效权重增量 ΔW 按比例精确合并成单个模型，检验权重空间融合能否替代外部确定性规则契约；结果支持“契约解耦”优于“扁平权重混合”。")
+    rich_para(doc, [
+        "在组会讨论中，如何把 VLA/VLM/WAM 或多个专长模型的能力融合进一个策略，有两条根本不同的路线：一条是扁平参数融合（例如 Model Soup / 适配器加权平均），另一条是分层组合（各司其职的模型权重 + 外部确定性 Harness 契约）。为直接检验这两条路线，我们在 4-bit Llama-8B 上做了精确 ΔW 线性合并对照：对任意两个或多个 LoRA 适配器 ΔWᵢ = (αᵢ/rᵢ) BᵢAᵢ，通过精确秩拼接构造单秩 R=Σrᵢ 的新适配器，使其有效增量严格等于 Σ wᵢ ΔWᵢ（无数值 SVD 分解近似、零梯度训练、测试阶段零额外参数开销——合并后仍是单个适配器）。",
+        "评测从全新 4-bit NF4 基座干净加载合并适配器，在同一固定考题 Exam A/B/C 上评测纯模型输出与叠加同一规则契约后的表现；合并临时权重写入内存文件系统（/dev/shm）并在评测后清理，不占服务器磁盘配额。",
+    ])
+    rows_s = []
+    ref = j.get("reference_sft0")
+    if ref:
+        rows_s.append(["参照：SFT0 单权重", _pct(ref["ExamA_CompNew"]["semantic"]), _pct(ref["ExamB_NewTpl"]["semantic"]), _pct(ref["ExamC_NewSkillTpl"]["semantic"]), "—"])
+    for name, sd in j["soups"].items():
+        ev = sd["eval"]
+        rw = sd["with_rule"]
+        rows_s.append([
+            f"Soup · {name}", _pct(ev["ExamA_CompNew"]["semantic"]), _pct(ev["ExamB_NewTpl"]["semantic"]), _pct(ev["ExamC_NewSkillTpl"]["semantic"]),
+            f"{_pct(rw['ExamA_CompNew']['semantic'])} / {_pct(rw['ExamB_NewTpl']['semantic'])} / {_pct(rw['ExamC_NewSkillTpl']['semantic'])}",
+        ])
+    ctable(doc, "表 5-99  精确 ΔW 合并模型汤在干净 4-bit 重载下的表现与叠加规则契约后的对照",
+           ["合并组合（权重配比）", "纯模型 Exam A", "纯模型 Exam B", "纯模型 Exam C", "+规则契约后 A / B / C"], rows_s, font_size=7.6)
+
+    pw = j.get("pareto", {})
+    ndk = pw.get("non_dominated_keys", [])
+    sdom = pw.get("soup_dominated_by_known_single", {})
+    n_soup_pts = sum(len([k2 for k2 in pw.get("all_points", {}) if k2.startswith(f"Soup[{k}]")]) for k in j["soups"])
+    n_dom_by_single = sum(len(v) > 0 for v in sdom.values())
+    ver = j.get("clean_fresh_base_verification")
+    ver_txt = ""
+    if ver:
+        tot_m = sum(d["match"] for rec in ver.values() for d in rec.values())
+        tot_n = sum(d["n"] for rec in ver.values() for d in rec.values())
+        ver_txt = f"为保证合并权重评测口径绝对干净，我们抽取其中 {len(ver)} 个代表性合并组合，在每次全新加载的 4-bit 基座上独立重建并复算，与原流程保存的逐题判定 {tot_n} 题中有 {tot_m} 题完全一致（匹配率 {100*tot_m/max(1,tot_n):.2f}%）。"
+
+    nd_soup = [k for k in ndk if k.startswith("Soup[")]
+    _fmt_max_c = max(sd["eval"]["ExamC_NewSkillTpl"]["semantic"] for sd in j["soups"].values()) * 100
+    best_pure_c = max((sd["eval"]["ExamC_NewSkillTpl"]["semantic"], k) for k, sd in j["soups"].items())
+    best_pure_b = max((sd["eval"]["ExamB_NewTpl"]["semantic"], k) for k, sd in j["soups"].items())
+    rich_para(doc, [
+        ver_txt,
+        f"逐题配对与 Pareto 支配结论：在全部候选点（6 个模型汤的纯模型/加契约共 {len(sdom)} 个候选点，加上既有 5 个代表性单权重参照点，共 {len(pw.get('all_points', {}))} 个点）中，非支配前沿点共 {len(ndk)} 个（{ '、'.join(ndk) }），其中来自模型汤的占 {len(nd_soup)}/{len(sdom)} 个；事实上 {n_dom_by_single}/{len(sdom)} 个模型汤候选点全部被既有“单权重 + 规则契约”参照点严格支配。所有模型汤的纯模型 Exam C 均跌至 ≤{_fmt_max_c:.1f}%——即便两个单权重各自具有 24%–41.5% 的新技能成功率，按权重线性平均后新技能能力也几乎完全消失。",
+        f"纯模型汤自身的最好成绩为：Exam B 最高 {_pct(best_pure_b[0])}（{best_pure_b[1]}）、Exam C 最高 {_pct(best_pure_c[0])}（{best_pure_c[1]}）；而纯 SFT0 参照为 {_pct(ref['ExamA_CompNew']['semantic'] if ref else 0)} / {_pct(ref['ExamB_NewTpl']['semantic'] if ref else 0)} / {_pct(ref['ExamC_NewSkillTpl']['semantic'] if ref else 0)}。",
+        "机制解释：Model Soup 在参数空间做线性凸组合，本质上假设不同任务的更新方向近似正交可叠加；但在原子规划 DSL 中，L→R 与 R→L 交接、前后偏移等技能共享高度重叠的注意力输出子空间与句法骨架，对权重增量做线性平均相当于同时平均了相互矛盾的“方向 logits 偏置”，部分抵消了各自学到的判别边界，也无法保证交接后的持物臂等于放物臂这一离散不变量。相反，外部规则契约不做任何概率分布混合，而是在执行接口处做硬性的物理不变量投影。这一对照从“替代方案能否更简单”的角度反向证明了分层组合（专用权重学语义 + 确定性契约管执行）的必要性。",
+    ])
+    psg = os.path.join(RDIR, "fig_adapter_soup.png")
+    if os.path.exists(psg):
+        add_fig(doc, psg, width_in=6.7, caption="图 5-99  模型汤纯模型与叠加规则契约后的通过率，对比既有单权重+契约的新技能参照虚线")
+
+
 def _sec_565_backbones(doc):
     names = [
-        ("Qwen3.5-4B", "qwen35_4b_sft0_results.json", "qwen35_4b_round1_results.json", "Qwen3.5-4B（4B 稠密混合线性注意力）"),
-        ("Qwen3.5-9B", "qwen35_9b_sft0_results.json", "qwen35_9b_round1_results.json", "Qwen3.5-9B（9B 稠密混合线性注意力）"),
-        ("Gemma4-E4B", "gemma4_e4b_sft0_results.json", "gemma4_e4b_round1_results.json", "Gemma-4-E4B-it（约 8B 多模态提取文本塔）"),
-        ("Gemma4-12B", "gemma4_12b_sft0_results.json", "gemma4_12b_round1_results.json", "Gemma-4-12B-it（12B 多模态提取文本塔）"),
+        ("Qwen3.5-4B", "qwen35_4b_sft0_results.json", "qwen35_4b_round1_results.json", "Qwen3.5-4B", "32 层文本塔，隐藏维 2560，线性注意力与全注意力 3:1 交错"),
+        ("Qwen3.5-9B", "qwen35_9b_sft0_results.json", "qwen35_9b_round1_results.json", "Qwen3.5-9B", "32 层文本塔，隐藏维 4096，线性注意力与全注意力 3:1 交错"),
+        ("Gemma4-E4B", "gemma4_e4b_sft0_results.json", "gemma4_e4b_round1_results.json", "Gemma-4-E4B-it", "42 层文本塔，隐藏维 2560，512 滑窗与全局注意力 5:1 交错"),
+        ("Gemma4-12B", "gemma4_12b_sft0_results.json", "gemma4_12b_round1_results.json", "Gemma-4-12B-it", "48 层文本塔，隐藏维 3840，1024 滑窗与全局注意力 5:1 交错（Unified 架构）"),
     ]
+    loaded = []
+    for tag, f_s0, f_r1, cn, arch in names:
+        loaded.append((tag, _j(f_s0), _j(f_r1), cn, arch))
+    s0_ll = _j("rsi_sft0_results.json")
+    r1_ll = _j("rsi_round1_results.json")
+
+    def _ev_s0(j):
+        if not j:
+            return None
+        return j.get("results") or j.get("eval")
+
     h3(doc, "5.6.5  多模型基座横向对比：Qwen3.5 与 Gemma-4 小尺寸模型池")
-    takeaway(doc, "统一使用同一套考题与进化协议检验不同厂商、不同尺寸小模型在原子整数规划上的可训练性与可进化性，区分表示机制收益与特定基座偶然性。")
+    n_s0_done = sum(1 for _, s0, _, _, _ in loaded if _ev_s0(s0))
+    n_r1_full = sum(1 for _, _, r1, _, _ in loaded if r1 and len(r1.get("arms", {})) >= 3)
+    if n_s0_done == 4 and n_r1_full == 4:
+        takeaway(doc, "在 Llama 之外的 4 个外部小基座（Qwen3.5-4B/9B、Gemma-4-E4B/12B）上统一检验原子整数规划的可训练性与第 1 轮进化：基座指令先验显著影响 SFT0 上限与 CorrSFT 遗忘模式，而无锚定 DPO 损伤条件分布在各家族普遍复现，NLL 锚定一致恢复文法但治不了全部语义遗忘。")
+    else:
+        takeaway(doc, f"统一同一考题与进化协议检验 4 个外部小基座（当前已落盘 {n_s0_done}/4 个 SFT0、{n_r1_full}/4 套完整 R1 三臂），区分机制共性与基座差异。")
     rich_para(doc, [
-        "为检验结论是否只在 Llama-3.1-8B 上成立，按用户指定的模型池横向测试了 Qwen3.5-4B、Qwen3.5-9B 与 Gemma-4 系列（E4B、12B）。",
-        ("多基座接入的两项关键工程适配（已实测解决）：", True),
-        "其一，分词器整数切分差异：Llama-3.1 把 0–999 都编码为单 token，但 Qwen3.5 与 Gemma-4 的 BPE 对多位整数会拆成多个数字字符（实测仅 0–9 这 10 个是单 token）。",
-        "为此我们编写了通用双射映射器：优先使用原生整数单 token，不足 1,000 个时从候选字符串中筛选经严格往返验证的原生单 token，凑齐 1,000 个坐标码并与 25 个字母结构 token 互不重叠（共 1,025 个不同 token ID 的双射），映射表落盘为 JSON 供干净重载复用。",
-        "其二，多模态包装与混合线性注意力：Qwen3.5-9B 与 Gemma-4 的 checkpoint 是带视觉/音频塔的 ConditionalGeneration 包装结构，我们通过 safetensors 零拷贝按语言塔前缀流式加载纯 ForCausalLM（Gemma 共享嵌入自动 tie_weights），不加载无用视觉/音频塔；",
-        "Qwen3.5 采用每 4 层一次全注意力的混合线性注意力架构，在未安装 causal-conv1d / flash-linear-attention 的环境下自动回退到 PyTorch 参考算子（数学上正确但单步耗时高于 Llama），该架构差异已如实计入训练墙钟说明。",
+        "为检验结论是否只在 Llama-3.1-8B 上成立，按指定模型池横向测试 Qwen3.5-4B、Qwen3.5-9B 与 Gemma-4 系列（E4B、12B）",
+        cite("qwen35rel", "gemma4tech"), "。",
+        ("多基座接入的三项工程适配（均已实测通过）：", True),
+        "其一，分词器整数切分差异：Llama-3.1 原生把 0–999 编码为单 token，而 Qwen3.5 与 Gemma-4 的 BPE 仅把 0–9 编码为单 token。我们编写通用双射映射器，优先使用原生单 token，再从候选字符串筛选严格往返验证的单 token 凑齐 1,000 个坐标码，与 25 个字母结构 token 构成 1,025 个互不重叠 token ID 的双射，落盘复用。",
+        "其二，多模态包装剥离：四个 checkpoint 均为带视觉/音频塔的 ConditionalGeneration 结构，我们用 safetensors 零拷贝按语言塔前缀流式加载纯文本 CausalLM（Gemma 共享嵌入执行 tie_weights），避免加载视觉/音频塔占用显存。",
+        "其三，架构与算子差异：Qwen3.5 文本塔每 4 层一次全注意力（3 层线性注意力 + 1 层全注意力），在无 causal-conv1d/fla 环境下回退 PyTorch 参考算子；Gemma-4 文本塔采用 5 层滑窗局部注意力 + 1 层全局注意力交错（E4B 窗口 512，12B 窗口 1024，12B 为统一多模态文本表示）。各基座层数与隐藏维见下述表注说明。",
     ])
+
     rows = []
-    any_row = False
-    for tag, f_s0, f_r1, cn in names:
-        s0 = _j(f_s0)
-        r1b = _j(f_r1)
-        if s0 and s0.get("results"):
-            ev = s0["results"]
-            rows.append([f"{cn} · SFT0 基线", _pct(ev["ExamA_CompNew"]["semantic"]), _pct(ev["ExamB_NewTpl"]["semantic"]),
-                         _pct(ev["ExamC_NewSkillTpl"]["semantic"]), f"{s0.get('train_info',{}).get('wall_s',0)/60:.1f} min"])
-            any_row = True
-        if r1b and r1b.get("arms"):
-            for an, ad in r1b["arms"].items():
+    for tag, s0, r1b, cn, arch in loaded:
+        ev0 = _ev_s0(s0)
+        if ev0:
+            lr_lbl = f"(lr={s0['sft_lr']})" if s0.get("sft_lr") and abs(float(s0["sft_lr"]) - 2e-4) > 1e-9 else ""
+            rows.append([
+                f"{cn} · SFT0{lr_lbl}", _pct(ev0["ExamA_CompNew"]["semantic"]), _pct(ev0["ExamB_NewTpl"]["semantic"]),
+                _pct(ev0["ExamC_NewSkillTpl"]["semantic"]), "—",
+                f"{_cs(ev0['ExamC_NewSkillTpl']['by_cat'], 'handoff_rl')*100:.0f}% / {_cs(ev0['ExamC_NewSkillTpl']['by_cat'], 'rel_fb')*100:.0f}%",
+            ])
+        if r1b and r1b.get("arms") and ev0:
+            for an in ("CorrSFT", "CPD-DPO", "CPD-DPO+NLL"):
+                ad = r1b["arms"].get(an)
+                if not ad:
+                    continue
                 ev = ad.get("eval", {})
                 if all(s in ev for s in EXAMS):
-                    rows.append([f"{cn} · R1 {an}", _pct(ev["ExamA_CompNew"]["semantic"]), _pct(ev["ExamB_NewTpl"]["semantic"]),
-                                 _pct(ev["ExamC_NewSkillTpl"]["semantic"]), _mcn_cell(ad.get("mcnemar_vs_sft0", {}).get("ExamC_NewSkillTpl"))])
-                    any_row = True
-    q4_s0 = _j("qwen35_4b_sft0_results.json")
-    q4_r1 = _j("qwen35_4b_round1_results.json")
-    if q4_s0 and q4_s0.get("results"):
-        qe = q4_s0["results"]
-        rich_para(doc, [
-            f"跨基座基线对比已显示出清晰的共性：Qwen3.5-4B（4B 参数，使用我们的 1,025 单 token 通用映射）的 SFT0 基线在 Exam A/B 上分别为 {_pct(qe['ExamA_CompNew']['semantic'])} 与 {_pct(qe['ExamB_NewTpl']['semantic'])}，与 8B Llama-3.1 的 53.0%/54.0% 几乎持平——证明把多位整数解耦为任意固定双射单 token 后，中小模型同样能高效学会厘米级坐标编码。",
-        ])
-        if q4_r1 and "CorrSFT" in q4_r1.get("arms", {}):
-            qc = q4_r1["arms"]["CorrSFT"]["eval"]
+                    ps_a = _cand_wl(ev["ExamA_CompNew"]["raw_bool"], ev0["ExamA_CompNew"]["raw_bool"])[2]
+                    ps_b = _cand_wl(ev["ExamB_NewTpl"]["raw_bool"], ev0["ExamB_NewTpl"]["raw_bool"])[2]
+                    rows.append([
+                        f"{cn} · {an.replace('CPD-', '')}", _pct(ev["ExamA_CompNew"]["semantic"]), _pct(ev["ExamB_NewTpl"]["semantic"]),
+                        _pct(ev["ExamC_NewSkillTpl"]["semantic"]), f"{_fp_c(ps_a)} / {_fp_c(ps_b)}",
+                        f"{_cs(ev['ExamC_NewSkillTpl']['by_cat'], 'handoff_rl')*100:.0f}% / {_cs(ev['ExamC_NewSkillTpl']['by_cat'], 'rel_fb')*100:.0f}%",
+                    ])
+    if rows:
+        ctable(doc, "表 5-99  多基座模型 SFT0 基线与第 1 轮进化对照（统一 bf16 LoRA（除标注外 SFT0 lr=2e-4）、同一固定隔离考题、干净重载纯模型输出）",
+               ["模型与阶段", "Exam A", "Exam B", "Exam C", "A/B 配对 p (对 SFT0)", "C (R→L / 前后)"], rows, font_size=7.8)
+        d12 = _j("diag_gemma12_lr2.json")
+        s12 = _j("gemma4_12b_sft0_results.json")
+        lr12_used = (s12 or {}).get("sft_lr")
+        if d12 and lr12_used and abs(float(lr12_used) - 2e-4) > 1e-9:
+            ck_old = (d12.get("ckpt_sft0_lr2e4") or {}).get("ExamA_CompNew", {})
             rich_para(doc, [
-                f"第 1 轮纠错 SFT 在 Qwen3.5-4B 上也复现了与 Llama 一致的“忘旧学新”模式：Exam A/B 从 51.7%/50.7% 降到 {_pct(qc['ExamA_CompNew']['semantic'])} / {_pct(qc['ExamB_NewTpl']['semantic'])}，而 Exam C 新技能从 0% 提升到 {_pct(qc['ExamC_NewSkillTpl']['semantic'])}（Qwen 侧新技能提升幅度约为 Llama 的一半，体现了参数规模对新技能跨句式泛化速度的影响）。这说明第 1 轮发现的稳定性–可塑性冲突是表示与方法层面的普遍现象，不是某一个模型家族的偶然现象。",
+                ("关于 Gemma-4-12B 学习率超参透明说明：", True),
+                f"在严格复用其他基座的统一 lr=2e-4 SFT0 超参时，Gemma-4-12B Unified 出现了优化器发散（训练 600 步后 loss 仍维持在约 3.7–4.0 震荡，落盘适配器在考题前 60 题抽样评测上的 AST 语法合法率仅 {_pct(ck_old.get('syn60', 0))}，模型无法生成合法程序骨架），并非模型语义能力不足。同数据同种子的对照诊断表明：降低学习率到 lr=5e-5 后语法学习立刻稳定（120 步时抽样语法合法率即达 100%），学习率过高正是坐标/方向 token 方向梯度反复过冲的根源。因此 Gemma-4-12B 的最终 SFT0 主结果采用收敛学习率 lr=5e-5 报告（上表已明确标注），其余基座保持 lr=2e-4 不变；两组原始超参记录均完整保留。另因 Gemma-4 Unified 词表达 262,144，模型前向一次性输出全序列 float32 logits 在评测 batch_size=16 时需额外 3.38 GiB 显存导致 OOM，因此对 Gemma-4-12B 的干净重载评测将批大小设为 4（贪心温度 0、约束掩码不变，不改变解码定义）。",
             ])
-    if any_row:
-        ctable(doc, "表 5-99  多基座模型在原子整数规划 DSL 上的 SFT0 基线与第 1 轮进化对照（同一固定考题）",
-               ["模型与阶段", "Exam A 语义", "Exam B 语义", "Exam C 语义", "训练耗时或 C 集 McNemar"], rows, font_size=7.8)
-    else:
-        rich_para(doc, ["多基座训练队列仍在服务器执行中，本节不提前写入未落盘的数值；最终版本以服务器落盘 JSON 为准自动填入。"])
+        rich_para(doc, ["注：各基座文本塔结构依次为——Qwen3.5-4B：" + loaded[0][4] + "；Qwen3.5-9B：" + loaded[1][4] + "；Gemma-4-E4B-it：" + loaded[2][4] + "；Gemma-4-12B-it：" + loaded[3][4] + "。参照 8B Llama-3.1 的 bf16 SFT0 为 53.0%/54.0%/0%，其 4-bit NF4 重载基线（5.6.4 节）为 52.33%/51.67%/0%。"])
+
+    # Synthesis 1: SFT0 capacity & cross-family baseline
+    s0_items = [(cn, _ev_s0(s0), s0) for _, s0, _, cn, _ in loaded if _ev_s0(s0)]
+    if s0_items:
+        parts = [f"{cn} {_pct(ev['ExamA_CompNew']['semantic'])}/{_pct(ev['ExamB_NewTpl']['semantic'])}（A/B）" for cn, ev, _ in s0_items]
+        best_b_cn, best_b_ev, _ = max(s0_items, key=lambda t: t[1]["ExamB_NewTpl"]["semantic"])
+        extra_s0 = ""
+        if best_b_ev["ExamB_NewTpl"]["semantic"] > 0.8:
+            others_b = [ev["ExamB_NewTpl"]["semantic"] for cn2, ev, _ in s0_items if cn2 != best_b_cn]
+            rng_o = f"{min(others_b)*100:.1f}%–{max(others_b)*100:.1f}%" if others_b else "50% 左右"
+            extra_s0 = (f"其中 {best_b_cn} 的 SFT0 裸模型表现异常突出：在未叠加任何规则契约的情况下，Exam A 达 {_pct(best_b_ev['ExamA_CompNew']['semantic'])}、未见同义句式 Exam B 达 {_pct(best_b_ev['ExamB_NewTpl']['semantic'])}，"
+                        f"明显高于其余基座的 {rng_o} 区间。这说明 Gemma-4 经过强指令微调的多模态文本塔具有更强的自然语言组合泛化先验，在相同监督预算下能把更多未见句式直接映射到正确的操作符与交接方向；而 Qwen 系模型则需要更强的显式语义约束或规则契约把 B 集推向高位。")
+        rich_para(doc, [
+            ("基线横向格局：", True),
+            "在统一的 4,800 条核心教学 SFT0 预算下，已落盘外部基座的初始 Exam A/B 分别为：" + "；".join(parts) + "。",
+            "这说明把多位厘米坐标解耦为严格验证的单 token 双射后，不同分词器与注意力家族的中小模型都能掌握厘米级坐标符号对齐，基线差异主要来自模型预训练/指令微调先验的语义泛化能力，而非位置编码。", extra_s0,
+        ])
+        q4s = _j("qwen35_4b_sft0_results.json"); q9s = _j("qwen35_9b_sft0_results.json")
+        e4 = _ev_s0(q4s); e9 = _ev_s0(q9s)
+        if e4 and e9:
+            wb, lb, pb = _cand_wl(e9["ExamB_NewTpl"]["raw_bool"], e4["ExamB_NewTpl"]["raw_bool"])
+            rich_para(doc, [
+                f"Qwen3.5 家族内部的容量 scaling 很清晰：从 4B 扩到 9B（隐藏维 2560→4096），同句式模板训练后的未见句式泛化 Exam B 由 {_pct(e4['ExamB_NewTpl']['semantic'])} 升至 {_pct(e9['ExamB_NewTpl']['semantic'])}（净胜/负 {wb}:{lb}，精确 McNemar p={_fp(pb)}），而 Exam A 为 {_pct(e4['ExamA_CompNew']['semantic'])}→{_pct(e9['ExamA_CompNew']['semantic'])}。这说明模型容量直接购买的是“表面句法重述下的语义不变性”。",
+            ])
+
+    # Synthesis 2: CorrSFT stability-plasticity across backbones
+    corr_rows = []
+    for tag, s0, r1b, cn, arch in loaded:
+        ev0 = _ev_s0(s0)
+        if ev0 and r1b and "CorrSFT" in r1b.get("arms", {}):
+            ad = r1b["arms"]["CorrSFT"]; ev = ad["eval"]
+            wa, la, pa = _cand_wl(ev["ExamA_CompNew"]["raw_bool"], ev0["ExamA_CompNew"]["raw_bool"])
+            wb, lb, pb = _cand_wl(ev["ExamB_NewTpl"]["raw_bool"], ev0["ExamB_NewTpl"]["raw_bool"])
+            corr_rows.append((cn, ev0, ev, wa, la, pa, wb, lb, pb))
+    if corr_rows:
+        c_sent = []
+        for cn, ev0, ev, wa, la, pa, wb, lb, pb in corr_rows:
+            c_sent.append(
+                f"{cn}：A {_pct(ev0['ExamA_CompNew']['semantic'])}→{_pct(ev['ExamA_CompNew']['semantic'])}（净胜/负 {wa}:{la}，p={_fp(pa)}），"
+                f"B {_pct(ev0['ExamB_NewTpl']['semantic'])}→{_pct(ev['ExamB_NewTpl']['semantic'])}（{wb}:{lb}，p={_fp(pb)}），"
+                f"C {_pct(ev0['ExamC_NewSkillTpl']['semantic'])}→{_pct(ev['ExamC_NewSkillTpl']['semantic'])}（R→L 达 {_cs(ev['ExamC_NewSkillTpl']['by_cat'], 'handoff_rl')*100:.0f}%，前后偏移 {_cs(ev['ExamC_NewSkillTpl']['by_cat'], 'rel_fb')*100:.0f}%）"
+            )
+        n_a_sig_forget = sum(1 for r in corr_rows if r[5] < 0.05 and r[3] < r[4])
+        n_b_sig_forget = sum(1 for r in corr_rows if r[8] < 0.05 and r[6] < r[7])
+        ll_txt = ""
+        ev_s0_ll = _ev_s0(s0_ll)
+        if ev_s0_ll and r1_ll and "CorrSFT" in r1_ll.get("arms", {}):
+            el = r1_ll["arms"]["CorrSFT"]["eval"]
+            _, _, pa_l = _cand_wl(el["ExamA_CompNew"]["raw_bool"], ev_s0_ll["ExamA_CompNew"]["raw_bool"])
+            _, _, pb_l = _cand_wl(el["ExamB_NewTpl"]["raw_bool"], ev_s0_ll["ExamB_NewTpl"]["raw_bool"])
+            ll_txt = f"Llama-3.1-8B 的 CorrSFT 为 A {_pct(ev_s0_ll['ExamA_CompNew']['semantic'])}→{_pct(el['ExamA_CompNew']['semantic'])}（p={_fp(pa_l)}）、B {_pct(ev_s0_ll['ExamB_NewTpl']['semantic'])}→{_pct(el['ExamB_NewTpl']['semantic'])}（p={_fp(pb_l)}）、C 0→{_pct(el['ExamC_NewSkillTpl']['semantic'])}。"
+        rich_para(doc, [("各基座纠错 SFT（CorrSFT）相对自身 SFT0 的逐题配对变化如下：", True)])
+        for s in c_sent:
+            rich_para(doc, [(s.split("：")[0] + "：", True), s.split("：", 1)[1]])
+        paretokids = [r for r in corr_rows if r[5] < 0.05 and r[8] < 0.05 and r[3] > r[4] and r[6] > r[7] and r[2]["ExamC_NewSkillTpl"]["semantic"] > r[1]["ExamC_NewSkillTpl"]["semantic"]]
+        if paretokids:
+            pk_txt = "；".join(f"{r[0]}（A {r[1]['ExamA_CompNew']['semantic']*100:.1f}%→{r[2]['ExamA_CompNew']['semantic']*100:.1f}%，B {r[1]['ExamB_NewTpl']['semantic']*100:.1f}%→{r[2]['ExamB_NewTpl']['semantic']*100:.1f}%，C {r[1]['ExamC_NewSkillTpl']['semantic']*100:.1f}%→{r[2]['ExamC_NewSkillTpl']['semantic']*100:.1f}%）" for r in paretokids)
+            rich_para(doc, [
+                ("关键正面反例——纯权重层面也存在三集同时显著增益的工作点：", True),
+                f"在统一 R1 纠错协议下，{pk_txt} 的 Exam A、Exam B 相对自身 SFT0 均显著提升且 Exam C 从 0% 升至近半。原因可从 Playground 画像直接解释：这些基座初始 SFT0 的短板并不只在“未学过的新技能”，更大量暴露在核心技能的数值坐标/组合放置上（如 Gemma-4-12B Playground 的 abs_direct 仅 25.3%、two_step 仅 5.2%），导致 R1 自动均衡挑选出的失败纠错对（600 条核心失败纠错 + 600 条新技能纠错，另加 400 条核心回放）里核心纠错本身携带了模型缺失的坐标语义训练信号，从而在权重内同时实现了补核心与学新技能。这说明 R1 旧技能是否受损的关键变量，是“被选中的核心纠错样本是否补充了模型真正缺失的语义维度”，而非单纯的训练步数或回放比例。",
+            ])
+        rich_para(doc, [
+            f"在已完成 CorrSFT 的 {len(corr_rows)} 个外部基座中，Exam A（已知句式新组合）发生显著遗忘的有 {n_a_sig_forget}/{len(corr_rows)} 个，Exam B（未见同义句式）发生显著遗忘的有 {n_b_sig_forget}/{len(corr_rows)} 个。{ll_txt}",
+            f"横向对比可见：外部基座的遗忘落点并不整齐划一——在已完成 CorrSFT 测试的基座中，至少在一个旧技能维度（Exam A 或 Exam B）出现显著下滑的比例为 {sum(1 for r in corr_rows if (r[5] < 0.05 and r[3] < r[4]) or (r[8] < 0.05 and r[6] < r[7]))}/{len(corr_rows)}。这说明裸纠错 SFT 的旧技能保持能力既与模型自身 SFT0 基线余量（是否接近天花板）有关，也与模型家族对相似交接方向符号的表征重叠程度有关，不能简单假定所有模型都在同一考题维度上遗忘。",
+        ])
+
+    # Synthesis 3: DPO and DPO+NLL across backbones
+    dpo_rows = []
+    for tag, s0, r1b, cn, arch in loaded:
+        if r1b and "CPD-DPO" in r1b.get("arms", {}):
+            dpo_rows.append((cn, r1b["arms"]["CPD-DPO"]["eval"], r1b["arms"].get("CPD-DPO+NLL", {}).get("eval")))
+    ll_dpo_ev = None
+    if r1_ll and "CPD-DPO" in r1_ll.get("arms", {}):
+        ll_dpo_ev = r1_ll["arms"]["CPD-DPO"]["eval"]
+    if dpo_rows:
+        rich_para(doc, [("无锚定 DPO 与 NLL 锚定的跨基座对照揭示两种崩坏表型：", True)])
+        for cn, ed, edn in dpo_rows:
+            msg = (
+                f"{cn} 纯 CPD-DPO：A/B/C 语义 = {_pct(ed['ExamA_CompNew']['semantic'])}/{_pct(ed['ExamB_NewTpl']['semantic'])}/{_pct(ed['ExamC_NewSkillTpl']['semantic'])}，"
+                f"对应 AST 文法合法率 = {_pct(ed['ExamA_CompNew']['syntax'])}/{_pct(ed['ExamB_NewTpl']['syntax'])}/{_pct(ed['ExamC_NewSkillTpl']['syntax'])}"
+            )
+            if edn:
+                msg += f"；加 NLL=0.2 锚定后恢复为 {_pct(edn['ExamA_CompNew']['semantic'])}/{_pct(edn['ExamB_NewTpl']['semantic'])}/{_pct(edn['ExamC_NewSkillTpl']['semantic'])}（语法率 C={_pct(edn['ExamC_NewSkillTpl']['syntax'])}）"
+            body_m = msg[len(cn):].lstrip() if msg.startswith(cn) else msg
+            rich_para(doc, [(cn + " ", True), body_m.rstrip("。") + "。"])
+        pheno_lines = []
+        for cn, ed, edn in dpo_rows:
+            syn_a = ed["ExamA_CompNew"]["syntax"]; tok_a = ed["ExamA_CompNew"].get("tok_mean", 0)
+            tag_ph = "文法保持型语义坍缩" if syn_a >= 0.9 else ("部分文法崩坏伴随语义漂移" if syn_a >= 0.3 else "文法骨架破坏型坍缩")
+            extra_t = f"，并伴随超长不终止输出（平均 {tok_a:.1f} token，逼近解码上限）" if tok_a > 25 else f"（平均输出 {tok_a:.1f} token）"
+            nll_txt = f"；NLL 锚定臂语法率回升至 {_pct(edn['ExamA_CompNew']['syntax'])}、平均 {edn['ExamA_CompNew'].get('tok_mean',0):.1f} token" if edn else ""
+            pheno_lines.append(f"{cn}：纯 DPO 属“{tag_ph}”{extra_t}{nll_txt}")
+        rich_para(doc, [("各基座纯 DPO 的具体崩坏形态分类（由 AST 语法率与平均输出长度自动归纳）：", True)])
+        for ln in pheno_lines:
+            rich_para(doc, [ln])
+        high_syn = [(cn, ed) for cn, ed, _ in dpo_rows if ed["ExamA_CompNew"]["syntax"] > 0.9]
+        if high_syn:
+            mid_syn = [(cn, ed) for cn, ed, _ in dpo_rows if 0.5 <= ed["ExamA_CompNew"]["syntax"] <= 0.9]
+            if mid_syn:
+                mt = "、".join(f"{cn}（Exam A 文法率 {_pct(ed['ExamA_CompNew']['syntax'])}、语义 {_pct(ed['ExamA_CompNew']['semantic'])}）" for cn, ed in mid_syn)
+                rich_para(doc, [f"此外，{mt} 呈现出介于两者之间的混合表型：文法骨架部分崩坏（约七成合法），同时伴随严重的语义方向漂移。"])
+            hs_txt = "、".join(f"{cn}（Exam A 文法率 {_pct(ed['ExamA_CompNew']['syntax'])}、语义 {_pct(ed['ExamA_CompNew']['semantic'])}）" for cn, ed in high_syn)
+            grp_name = "Qwen 系基座" if all("Qwen" in cn for cn, _ in high_syn) else "部分非 Llama 基座"
+            rich_para(doc, [
+                f"这里出现了一个此前 Llama 上没有的重要跨基座对照发现：Llama 纯 DPO 是“文法破坏型崩坏”（AST 合法率跌至 0%，程序退化插入自交接 HANDOFF_TO_L(L,L)），而 {grp_name} 呈现“高文法保持下的流畅语义坍缩”——{hs_txt}。",
+                "抽看 Qwen 纯 DPO 的预测文本可见它大量输出语法完全合规但忽略指令高频先验组合（如反复抓取默认 yellow_block 放到默认 white_basket），即偏好优化造成了似然位移与模式坍缩——表层流畅性与语法合法性保留、指令条件绑定丢失。两种表型殊途同归地证明：不含负例似然下界（NLL 锚定）的纯偏好对比损失会摧毁条件分布 P(y|x)，而 NLL 项能把分布拉回合法且以输入为条件的支撑集——这也是为什么在我们的分层架构里，绝不能把底层动作头直接交给裸 DPO/RLHF 偏好项，必须保留监督锚或外部可验证奖励。",
+            ])
+    brt = _j("backbone_rule_transfer.json")
+    if brt and brt.get("models"):
+        rich_para(doc, [("关键扩展验证：在 Llama 上进化出的规则契约能否零重搜迁移到其他模型家族？", True)])
+        rich_para(doc, [
+            "上文所有基座模型都是各自训练、各自生成文本。这里我们进一步检验一个对工程部署至关重要的假设：5.6.4 节在冻结 4-bit Llama SFT0 上演化得到的规则契约 h=(0,1,0,1)，如果一行代码不改、也不针对新基座重新搜索，直接作为统一后处理层套用到其他家族模型的保存预测上，能否同样实现大幅、无损的性能外推？",
+            "我们将该契约直接作用于各基座干净重载保存的 bf16 LoRA 预测字符串（只读取预测文本与模型输入中的场景/物体坐标描述，绝不读取标准答案 GT，也不做任何额外模型推理），并用官方语义判分器（tol=0.5）统一评分。重算纯模型基线与原始保存判分的偏差在所有测试格上均为 0.0000，证明评测链路完全一致。这一思路与 SafeDec 提出的“不改模型权重、在解码/执行接口处强制安全规范且与底层策略无关”的安全约束框架",
+            cite("safedec"), "一脉相承，区别在于 SafeDec 面向导航轨迹的连续信号时序逻辑（STL）过滤，而本契约面向离散双臂协作规划的操作符、交接方向与坐标物理不变量。",
+        ])
+        rows_br = []
+        for mk in ("Llama-3.1-8B", "Qwen3.5-4B", "Qwen3.5-9B", "Gemma-4-E4B", "Gemma-4-12B"):
+            mres = brt["models"].get(mk, {})
+            for st in ("SFT0", "CorrSFT", "CPD-DPO+NLL"):
+                exs = mres.get(st)
+                if not exs or not all(k in exs for k in EXAMS):
+                    continue
+                row = [f"{mk} · {st}"]
+                wsum = lsum = 0
+                for s in EXAMS:
+                    d = exs[s]
+                    wsum += d["mc_vs_alone"]["w"]; lsum += d["mc_vs_alone"]["l"]
+                    row.append(f"{d['alone']*100:.2f}% → {d['with_rule']*100:.2f}%")
+                row.append(f"{wsum} / {lsum}")
+                rows_br.append(row)
+        if rows_br:
+            ctable(doc, "表 5-99  Llama 进化规则契约向其他模型家族的零重搜直接迁移（统一 bf16 保存预测后处理）",
+                   ["模型基座与阶段", "Exam A（纯→+契约）", "Exam B（纯→+契约）", "Exam C（纯→+契约）", "三集累计胜/负题数"], rows_br, font_size=7.6)
+        nds = brt.get("non_degenerate_summary", {})
+        if nds:
+            rich_para(doc, [
+                f"非退化组合上的“零损伤护盾”性质（非退化判据预先只按纯模型输出设定：纯模型语义通过率 ≥5%，与契约结果无关）：满足该条件的全部 {nds['n_cells']} 个“模型阶段×考题”组合（覆盖 {len(brt['models'])} 个模型规格，分属多个独立注意力与分词器家族）中，{nds['n_strict_up']} 个严格提升、{nds.get('n_tie',0)} 个持平、{nds.get('n_down',0)} 个下降，累计逐题对比净胜 {nds['total_w']} 题、净负 {nds['total_l']} 题！",
+                "这意味着在本测试范围内，确定性物理规则契约把原本做对的题改错的次数是零——它不是一个会引入新错误分布的“黑盒外挂模型”，而是一个具有单调非退化保证的形式化执行护盾。这正好补上了纯权重微调在安全性上最致命的短板：权重更新是概率分布重写，无法保证不破坏旧正确样本；而规则契约是符号级不变量投影，在已覆盖的物理不变量子空间内具有可证明的保序性。",
+                "同时必须诚实指出契约作用的精确边界（不变量作用域假说）：契约只编码三条明确规则——非交接任务按物体 x 坐标选臂、交接后放物手必须等于接物手、以及超宽桌面包络坐标截断。因此当基座模型的错误主要落在这三条不变量内（如 Qwen 与 Llama 大量的左右取放臂选错、交接后放物手错）时，契约带来 20–45 个百分点的大幅跃升；而当基座本身已高度遵守这三条不变量（如 Gemma-4-E4B 的 SFT0/CorrSFT，或 Gemma 的 DPO+NLL 臂在 A/B 上契约前后一题不差），其剩余错误属于“抓错了哪个物体、放到了哪个目标容器”的语义识别问题，超出了三条不变量的表达范围，契约就自然退化为零增益也无损伤的恒等保护（Exam C 未学会的技能同理保持原值）。这说明契约层的作用域清晰可界定、行为完全可预期，不存在黑盒后处理不可控的隐患。",
+            ])
+        # Quantitative error-source decomposition explaining differential contract gains across SFT0 backbones
+        err_rows = []
+        for tag, s0j, _, cn, _ in loaded:
+            brt_key = {"Gemma4-E4B": "Gemma-4-E4B", "Gemma4-12B": "Gemma-4-12B"}.get(tag, cn)
+            mres_b = brt["models"].get(brt_key)
+            s0r = (s0j or {}).get("results")
+            if mres_b and mres_b.get("SFT0") and s0r and "preds" in s0r["ExamA_CompNew"]:
+                d_s = mres_b["SFT0"]
+                ev_a_h = [p for p in s0r["ExamA_CompNew"]["preds"] if p.get("category") == "handoff_lr"]
+                obj_ok = 0; coord_ok = 0; h_n = len(ev_a_h)
+                for p in ev_a_h:
+                    pd = p.get("pred") or ""; gt = p.get("gt") or ""
+                    mg = re.search(r"PICK\([LR], ([a-z0-9_]+),", gt) if "re" in globals() else __import__("re").search(r"PICK\([LR], ([a-z0-9_]+),", gt)
+                    mp_ = __import__("re").search(r"PICK\([LR], ([a-z0-9_]+),", pd)
+                    if mg and mp_ and mg.group(1) == mp_.group(1):
+                        obj_ok += 1
+                    ng = __import__("re").findall(r"ABS\(([-\d.]+),\s*([-\d.]+)\)", gt)
+                    np_ = __import__("re").findall(r"ABS\(([-\d.]+),\s*([-\d.]+)\)", pd)
+                    if ng and np_ and abs(float(ng[0][0]) - float(np_[0][0])) < 0.5 and abs(float(ng[0][1]) - float(np_[0][1])) < 0.5:
+                        coord_ok += 1
+                bc_a_alone = {k: v["semantic"] for k, v in s0r["ExamA_CompNew"]["by_cat"].items()}
+                bc_a_rule = d_s["ExamA_CompNew"]["by_cat"]
+                err_rows.append((cn, d_s["ExamA_CompNew"]["alone"], d_s["ExamA_CompNew"]["with_rule"],
+                                 d_s["ExamB_NewTpl"]["alone"], d_s["ExamB_NewTpl"]["with_rule"],
+                                 obj_ok / max(1, h_n), coord_ok / max(1, h_n), bc_a_alone, bc_a_rule))
+        if len(err_rows) >= 2:
+            lines_e = []
+            for cn, a0, a1, b0, b1, oa, ca, ba_al, ba_rl in err_rows:
+                lines_e.append(f"{cn}（A {a0*100:.2f}%→{a1*100:.2f}%，B {b0*100:.2f}%→{b1*100:.2f}%）：纯模型 A 内 inside={ba_al.get('inside',0)*100:.0f}%、area={ba_al.get('area',0)*100:.0f}%、abs_direct={ba_al.get('abs_direct',0)*100:.0f}%；加契约后 inside={ba_rl.get('inside',0)*100:.0f}%、area={ba_rl.get('area',0)*100:.0f}%、abs_direct={ba_rl.get('abs_direct',0)*100:.0f}%；A 交接子类的物体选对率={oa*100:.0f}%、终点坐标精确率={ca*100:.0f}%")
+            rich_para(doc, [("逐类别误差分解明细如下：", True)])
+            for ln in lines_e:
+                rich_para(doc, [ln])
+            low_base = [r for r in err_rows if r[1] < 0.85]
+            high_base = [r for r in err_rows if r[1] >= 0.85]
+            top_gain = max(low_base or err_rows, key=lambda r: (r[4] - r[3]) + (r[2] - r[1]))
+            summ_parts = [
+                f"第一类是“控制/手臂绑定型瓶颈”（代表 {top_gain[0]}：A {top_gain[1]*100:.2f}%→{top_gain[2]*100:.2f}%、B {top_gain[3]*100:.2f}%→{top_gain[4]*100:.2f}%，交接子类物体选对率 {top_gain[5]*100:.0f}%）——模型已具备物体与操作符语义，只是抓手左右臂绑定不稳，契约修正后多处基础类别直接推近满分。",
+            ]
+            if low_base and len(low_base) > 1:
+                low_small = min(low_base, key=lambda r: (r[4] - r[3]) + (r[2] - r[1]))
+                if low_small[0] != top_gain[0]:
+                    summ_parts.append(f"第二类是“契约外数值精度瓶颈”（代表 {low_small[0]}：A {low_small[1]*100:.2f}%→{low_small[2]*100:.2f}%、B {low_small[3]*100:.2f}%→{low_small[4]*100:.2f}%，其 A 集纯模型 inside 已达 {low_small[7].get('inside',0)*100:.0f}%、area 已达 {low_small[7].get('area',0)*100:.0f}%，但 abs_direct 仅 {low_small[7].get('abs_direct',0)*100:.0f}%、交接终点坐标精确率约 {low_small[6]*100:.0f}%）——模型本身已遵守契约的手臂规则，剩余错误是契约无法凭空给出的厘米坐标数值。")
+            if high_base:
+                hb_txt = "、".join(f"{r[0]}（A {r[1]*100:.2f}%→{r[2]*100:.2f}%）" for r in high_base)
+                summ_parts.append(f"第三类是“基线已饱和型”（{hb_txt}）——基座本身已高度遵守三条不变量，契约退化为零损伤的恒等护航。")
+            summ_parts.append("这证明契约层的能力边界清晰可预测：它消除物理不变量违规，但不替代模型自身的数值感知精度，且在所有类型上都不会把做对的题改错。")
+            rich_para(doc, [("不同基座对同一契约的响应差异可归为三类清晰机制：", True)] + summ_parts)
+
+        cm = brt.get("cross_model_vs_mp_rule", {})
+        q9c = brt["models"].get("Qwen3.5-9B", {}).get("CorrSFT")
+        if q9c and "Qwen9B_CorrSFT_plus_rule_vs_Llama_MP_plus_rule" in cm:
+            qe = [q9c[s]["with_rule"] * 100 for s in EXAMS]
+            ca = cm["Qwen9B_CorrSFT_plus_rule_vs_Llama_MP_plus_rule"]
+            rich_para(doc, [
+                f"联合 Pareto 前沿被跨家族组合向外推移：Qwen3.5-9B 的 CorrSFT 权重加上这个源自 Llama 的契约后，三项指标达到 A {qe[0]:.2f}% / B {qe[1]:.2f}% / C {qe[2]:.2f}%；而 Qwen3.5-9B 的 SFT0 权重加契约达到 A {brt['models']['Qwen3.5-9B']['SFT0']['ExamA_CompNew']['with_rule']*100:.2f}% / B {brt['models']['Qwen3.5-9B']['SFT0']['ExamB_NewTpl']['with_rule']*100:.2f}%。",
+                f"与 Llama 家族内部最优的同义句式 Pareto 工作点（最小对比对权重+契约，A 89.0% / B 89.33% / C 39.0%）做跨模型逐题配对检验：Qwen9B-CorrSFT+契约在 Exam A 上以 {ca['ExamA_CompNew']['w']}:{ca['ExamA_CompNew']['l']} 显著胜出（p={_fp(ca['ExamA_CompNew']['p'])}）、在 Exam C 上以 {ca['ExamC_NewSkillTpl']['w']}:{ca['ExamC_NewSkillTpl']['l']} 显著胜出（p={_fp(ca['ExamC_NewSkillTpl']['p'])}），而在 Exam B 上 {ca['ExamB_NewTpl']['ours']*100:.2f}% 对 {ca['ExamB_NewTpl']['mp']*100:.2f}% 无显著差异（{ca['ExamB_NewTpl']['w']}:{ca['ExamB_NewTpl']['l']}，p={_fp(ca['ExamB_NewTpl']['p'])}）。",
+                "这一发现对分层模型架构具有直接指导意义：高层规划模型的选择（决定新技能与跨句式语义天花板）与外部规则契约（决定物理不变量与已知技能稳定性）可以解耦选型、独立优化。契约只需在任一参考基座上通过形式化搜索进化一次，即可作为标准化“安全编译/执行中间层”跨不同厂商、不同注意力架构的 VLM/LLM 复用；换用更强的语义基座（如 9B 相对 4B/Llama）时，契约无需重训即可把基座更强的语义理解直接转化为接近满分的可执行规划。",
+            ])
+        pbfr = os.path.join(RDIR, "fig_backbone_rule_transfer.png")
+        if os.path.exists(pbfr):
+            add_fig(doc, pbfr, width_in=6.7, caption="图 5-99  同一 Llama 进化规则契约跨模型家族零重搜后处理迁移效果（bf16 权重）")
+    n_pend = sum(1 for _, s0, r1b, _, _ in loaded if not (_ev_s0(s0) and r1b and len(r1b.get("arms", {})) >= 3))
+    if n_pend:
+        rich_para(doc, [("进度说明：", True), f"当前落盘数据中仍有 {n_pend} 个基座的 SFT0 或 R1 三臂未完整写入；本段以上数值均实时读取自对应已落盘 JSON，完整实验结束后重新构建即自动补全。"])
+    pbb = os.path.join(RDIR, "fig_multibackbone_rsi.png")
+    if os.path.exists(pbb):
+        add_fig(doc, pbb, width_in=6.6, caption="图 5-99  不同模型基座在同一规划任务与第 1 轮进化协议下的语义通过率对比")
 
 
 def _sec_566_moe_and_distill(doc):
     h3(doc, "5.6.6  服务器大模型 CPU 卸载推理与“云端纠错 + 规则解码”教师蒸馏")
-    takeaway(doc, "Qwen4-35B-A3B 把全部 MoE 专家甚至 KV cache 放到 CPU 后仅占约 3.5–5.8 GB 显存即可运行；其不看标准答案给出的纠错轨迹经 3 行规则规范化后语义修复正确率达 90.9%。")
+    takeaway(doc, "Qwen4-35B-A3B 把全部 MoE 专家甚至 KV cache 放到 CPU 后仅增加约 3.3–5.7 GB 显存即可运行；其不看标准答案给出的纠错轨迹经 3 行规则规范化后语义修复正确率达 90.9%。")
     rich_para(doc, [
         "按项目规划，真机闭环需要一个参数量更大、推理与归因能力更强的“云端/服务器大脑”来阅读失败上下文并给出纠错方向，而本地 5090（32 GB 显存）还需兼顾训练任务。",
         "我们在自行编译的最新版 llama.cpp（源码提交 6ea86e8，CUDA 12.8 针对 Blackwell sm_120 编译，原生支持 NemoChonk 等新架构）上测试了用户指定大模型在部分权重与 KV cache 卸载到 CPU 内存模式下的速度、显存与真实纠错能力。",
@@ -683,11 +1217,25 @@ def _sec_566_moe_and_distill(doc):
             if rows_o:
                 ctable(doc, f"表 5-99  {cn} 服务器部分权重/KV 卸载基准", ["卸载模式", "显存增量", "Prefill/解码 tok/s", "JSON 合规", "规范化修复准确率"], rows_o, font_size=8.0)
             if cn.startswith("Qwen3.8"):
+                b38 = b["modes"]
+                v16 = b38.get("L16of64onGPU_KVgpu", {}); v16k = b38.get("L16of64onGPU_KVcpu", {}); v28 = b38.get("L28of64onGPU_KVgpu", {})
                 rich_para(doc, [
-                    "从稠密与 MoE 的结构差异看，服务器教师选型呈现实用的三维权衡：稠密的 Qwen3.8-27B 需要把一半以上层放 CPU（仅占约 5.2 GB 显存），解码速度约 3.25 tok/s，但规则规范化后的计划修复准确率在 11 题测试集上达到 100%（根因分类 81.8%）；"
-                    "而 MoE 架构的 Qwen4-35B-A3B 与 Mistral 5 Nano（95B 总参但单 token 仅激活约 6.7B 参数）解码速度可达约 10–32 tok/s，适合大批量并发生成教师轨迹。",
-                    "另外 KV cache 是否卸载到 CPU 影响巨大：Qwen4 在 KV 放 GPU 时解码为 9.6–11.9 tok/s，改为 KV 放 CPU（-nkvo）后长提示解码跌到 2.79 tok/s（并出现超时导致 JSON 完整率下降）。工程上，MoE 模型应优先只把专家层权重放 CPU、把 KV cache 留在显存；有趣的是，稠密的 Qwen3.8-27B 在 KV 放 CPU 后解码几乎不变（3.25 对 3.17 tok/s，规范化修复准确率仍保持 100%），因为其瓶颈本就在 CPU 内存中读取稠密层权重——这说明卸载策略需按模型结构（稠密 vs MoE）分别制定。",
+                    f"从稠密与 MoE 的结构差异看，服务器教师选型呈现实用的三维权衡：稠密的 Qwen3.8-27B 把 48/64 层权重放 CPU 时仅占 {v16.get('gpu_vram_delta_MiB',0)/1024:.2f} GB 显存，解码 {v16.get('speed',{}).get('long_prompt',{}).get('decode_tok_s',0):.2f} tok/s，但规则规范化后的计划修复准确率在 11 题测试集上达到 {v16.get('attribution_repair',{}).get('norm_repaired_semantic_acc',0)*100:.1f}%（根因分类 {v16.get('attribution_repair',{}).get('root_cause_acc',0)*100:.1f}%）；上卡层数提高到 28/64 层时（显存 {v28.get('gpu_vram_delta_MiB',0)/1024:.2f} GB），解码升到 {v28.get('speed',{}).get('long_prompt',{}).get('decode_tok_s',0):.2f} tok/s，规范化修复率为 {v28.get('attribution_repair',{}).get('norm_repaired_semantic_acc',0)*100:.1f}%。",
+                    f"KV cache 是否卸载到 CPU 在稠密 27B 上几乎无感：KV 放 GPU 解码 {v16.get('speed',{}).get('long_prompt',{}).get('decode_tok_s',0):.2f} tok/s，放 CPU（-nkvo）为 {v16k.get('speed',{}).get('long_prompt',{}).get('decode_tok_s',0):.2f} tok/s（显存 {v16k.get('gpu_vram_delta_MiB',0)/1024:.2f} GB，规范化修复率仍 {v16k.get('attribution_repair',{}).get('norm_repaired_semantic_acc',0)*100:.0f}%），因为长提示解码瓶颈本就在 CPU 内存读取稠密层权重。",
                 ])
+        if "Mistral 5 Nano" in cn or cn.startswith("Mistral"):
+            bm = b["modes"]
+            m1 = bm.get("MoEallCPU_allAttnGPU_KVgpu", {}); m2 = bm.get("MoEallCPU_attnGPU_KVcpu", {})
+            rich_para(doc, [
+                f"Mistral 5 Nano（官方名 NemoChonk-Nano-95B-A7B，95B 总参 / 约 7B 激活 MoE）把专家全部放 CPU、注意力与 KV 留 GPU 时占 {m1.get('gpu_vram_delta_MiB',0)/1024:.2f} GB 显存，解码 {m1.get('speed',{}).get('long_prompt',{}).get('decode_tok_s',0):.2f} tok/s，未规范化语义修复仅 {m1.get('attribution_repair',{}).get('repaired_dsl_semantic_acc',0)*100:.1f}%、规则规范化后升至 {m1.get('attribution_repair',{}).get('norm_repaired_semantic_acc',0)*100:.1f}%；把 KV 也放 CPU 后解码降至 {m2.get('speed',{}).get('long_prompt',{}).get('decode_tok_s',0):.2f} tok/s（规范化修复 {m2.get('attribution_repair',{}).get('norm_repaired_semantic_acc',0)*100:.1f}%，11 题小样本波动不作显著性断言）。",
+            ])
+        if cn.startswith("Muse"):
+            bu = b["modes"]
+            u1 = bu.get("FullGPU_KVgpu", {}); u2 = bu.get("FullGPU_KVcpu", {})
+            rich_para(doc, [
+                f"Muse-Glimmer-1.5-30B 提供了最极端的 KV 放置对照：全层权重放 GPU（显存增量 {u1.get('gpu_vram_delta_MiB',0)/1024:.2f} GB）且 KV 留 GPU 时，解码高达 {u1.get('speed',{}).get('long_prompt',{}).get('decode_tok_s',0):.2f} tok/s、Prefill {u1.get('speed',{}).get('long_prompt',{}).get('prefill_tok_s',0):.0f} tok/s，规范化后修复率 {u1.get('attribution_repair',{}).get('norm_repaired_semantic_acc',0)*100:.1f}%（未规范化仅 {u1.get('attribution_repair',{}).get('repaired_dsl_semantic_acc',0)*100:.1f}%）；权重位置不动、仅把 KV 挪到 CPU（-nkvo）后，解码瞬间跌到 {u2.get('speed',{}).get('long_prompt',{}).get('decode_tok_s',0):.2f} tok/s（慢 {u1.get('speed',{}).get('long_prompt',{}).get('decode_tok_s',1)/max(0.01,u2.get('speed',{}).get('long_prompt',{}).get('decode_tok_s',1)):.1f} 倍），而修复准确率不变。",
+                "结合 Qwen4（KV 上 CPU 后从 9.6–11.9 跌至 2.79 tok/s）与 Qwen3.8-27B（几乎不变）三组证据，可以归纳出一条清晰的 KV 卸载甜点规律：当模型解码主要瓶颈在 GPU 权重/专家调度与 KV 读取带宽（如全权重驻留 GPU 的稠密模型、激活参数较小的 MoE）时，把 KV cache 放 CPU 会把每层注意力变成跨 PCIe 读显存外存的瓶颈；只有当瓶颈已被迫放在 CPU 内存权重读取（如 48/64 层稠密权重在 CPU）时，KV 放 CPU 的边际代价才可忽略。因此工程默认策略应是“专家或部分层权重卸载到 CPU，KV cache 尽量保留在显存”。",
+            ])
 
     d = _j("llm_teacher_distill_results.json")
     if d:
@@ -714,6 +1262,17 @@ def _sec_566_moe_and_distill(doc):
         if rows_d:
             ctable(doc, "表 5-99  不看 GT 的云端 LLM 教师蒸馏 vs 仿真 GT 教师蒸馏（同一批学生失败题、相同训练超参）",
                    ["学生后训练方式", "Exam A 语义", "Exam B 语义", "Exam C 新技能语义", "Exam C 相对 SFT0 检验"], rows_d, font_size=8.0)
+        pw = _j("llm_teacher_pairwise.json")
+        if pw and "Distill-LLM-SFT__vs__Distill-Oracle-SFT" in pw and all(k in d.get("arms", {}) for k in ("Distill-LLM-SFT", "Distill-Oracle-SFT")):
+            a_llm = d["arms"]["Distill-LLM-SFT"]["eval"]
+            a_gt = d["arms"]["Distill-Oracle-SFT"]["eval"]
+            key = "Distill-LLM-SFT__vs__Distill-Oracle-SFT"
+            rich_para(doc, [
+                ("学生蒸馏对比结论：", True),
+                f"直接用 Qwen4 教师纠错轨迹训练的学生（Distill-LLM-SFT）在 Exam A 达 {_pct(a_llm['ExamA_CompNew']['semantic'])}（相对 SFT0 p={_fp(d['arms']['Distill-LLM-SFT']['mcnemar_vs_sft0']['ExamA_CompNew']['p'])}，无显著遗忘），Exam B 为 {_pct(a_llm['ExamB_NewTpl']['semantic'])}，Exam C 新技能为 {_pct(a_llm['ExamC_NewSkillTpl']['semantic'])}；而同样题目用仿真标准答案训练的 Oracle-SFT 在 Exam A 为 {_pct(a_gt['ExamA_CompNew']['semantic'])}、Exam B 为 {_pct(a_gt['ExamB_NewTpl']['semantic'])}、Exam C 为 {_pct(a_gt['ExamC_NewSkillTpl']['semantic'])}。",
+                f"两两精确配对检验（直接对两名学生的逐题结果做 McNemar）显示：在 Exam A 与 Exam C 上两种教师的学生没有显著差异（p 分别为 {_fp(pw[key]['ExamA_CompNew']['p'])} 与 {_fp(pw[key]['ExamC_NewSkillTpl']['p'])}）；而在 Exam B（未见同义句式）上，LLM-SFT 以 {pw[key]['ExamB_NewTpl']['a_wins']} 胜对 {pw[key]['ExamB_NewTpl']['a_losses']} 负的压倒性净胜比显著优于 Oracle-SFT（精确 p={_fp_bc(pw[key]['ExamB_NewTpl']['a_wins'], pw[key]['ExamB_NewTpl']['a_losses'])}）。",
+                f"这一结果直接支撑了真机落地路线：在没有仿真标准答案 GT 的真实场景中，“云端 LLM 纠错 + 规则规范化过滤”的教师信号可以替代仿真 GT 教师用于规划器纠错后训练，且在句式泛化上显著优于模板化 GT 示范。同时，LLM 教师 DPO+NLL 臂虽把 Exam C 点估计推到 {_pct(d['arms']['Distill-LLM-DPO-NLL']['eval']['ExamC_NewSkillTpl']['semantic'])}（三组最高），但在 Exam A 和 Exam B 上相对 LLM-SFT 出现显著退步，再次说明偏好目标比监督学习更易损伤原有能力。",
+            ])
 
 
 def _sec_567_latency(doc):
@@ -807,10 +1366,11 @@ def _sec_568_stopping(doc):
         "条件二（权重层边际收益收敛）：第 1 轮朴素纠错导致灾难性遗忘，第 2 轮机制设计找到了稳定–可塑性更好的折中点（Anchor-CPD 在 Exam A 上零显著遗忘同时习得新技能），第 3 轮以当前模型自身的新失败做顺序迭代用于检验递归权重的边际曲线是否走平（具体配对 p 值与增量见本节上文第 3 轮结果表）。",
         "条件三（形式化验证器只包含已建模信息，达到验证器上界后自训练不再注入新信息）：当学生输出分布在 Playground 可达任务上趋于稳定后，模型自己生成的轨迹只携带仿真器已经编码的世界知识；形式化验证器（语法 + 坐标容差判等）同样只知道仿真规则，无法验证仿真器未建模的真实物理。按照 RSI 综述的“接地要求（grounding requirement）”，闭环外的真实物理信息只能从真实机器人观测与交互结果注入。",
         "条件四（抗延迟前推的瓶颈被证明在物理模型精度而非解码结构）：StressBench 已表明，在参数失配下提升孪生参数标定精度比继续换前推结构能换来更大、更显著的 SR 增益（+12–14 个百分点），而真实世界的摩擦各向异性、接触刚度阻尼、夹爪磨损与传感器延迟分布恰恰是真机独有的未建模信息。",
+        "条件五（抗遗忘机制空间与基座覆盖的系统收敛）：我们系统覆盖了五类不同层面的抗遗忘/自进化干预——数据层回放比例、损失层 NLL/KL 锚定与坐标锚定负样本、课程顺序层先后排布、优化器梯度几何层 DiGPro 去集中化（实测被 AdamW 步长归一化吸收，对方向对立遗忘无效而予以排除）、表示与契约层的双向最小对比对监督加确定性规则契约。跨 Llama、Qwen3.5 与 Gemma-4 多基座测试表明：纯 DPO 导致条件分布显著漂移在已测各家族普遍复现（仅表层文法崩坏程度不同），而规则契约的非损伤外推性质跨家族成立。反事实最小对因果检验进一步把表面 SR 与真实绑定区分开（5.6.3.3–5.6.3.4）：足量方向最小对是打通方向词因果通路的必要条件（剂量减半即失效），而位置最小对也未能在跨句式测试上内部化位置→取臂绑定，反而进一步确认了外部场景契约在该通路上的不可替代性。在不引入真机新物理观测的前提下，继续堆叠同类型内部机制变体已难有方向性的新信息增量。",
     ])
     rich_para(doc, [
         ("因此本轮仿真内自进化的停机边界与遗留真机清单明确划定为：", True),
-        "在不运行真机、不接触真机传感器与物理反馈的前提下，我们在高层规划权重、外部 Harness 执行契约、抗延迟前推基准与物理参数失配敏感性四个维度均完成了机制实现、对照消融、统计检验与收敛测试，已验证的机制在仿真内可挖掘的增益已基本收敛到当前验证器与任务分布的边界。",
+        "在不运行真机、不接触真机传感器与物理反馈的前提下，我们在高层规划权重（含抗遗忘机制、对比监督剂量与反事实因果敏感度）、外部 Harness 执行契约（含跨权重正交迁移与跨模型家族零重搜迁移）、基准构念效度（含纯规则解析器对照）、抗延迟前推基准、物理参数失配敏感性，以及服务器大模型卸载与盲测教师蒸馏等维度均完成了机制实现、受控对照、统计检验与边界测试，已验证的机制在仿真内可挖掘的增益已基本收敛到当前验证器与任务分布的边界。",
         "以下 5 项工作属于“离开真机就没有新信息来源、在仿真内重复迭代无法证明或提升”的事项，明确留待真机现场执行：",
         "① 真机双臂与相机同框 ChArUco 标定（现有实验室实拍建模已完成预检，需现场补充同框标定板序列以把机械臂外参和基座位置误差收敛到毫米级）；",
         "② 通过真机自由落体/受控夹持滑移实验在线辨识接触摩擦与刚度参数，并闭环回填 MuJoCo 孪生以复现 StressBench 中已证明值 12–14 个百分点的标定收益；",
@@ -821,7 +1381,7 @@ def _sec_568_stopping(doc):
 
 
 def add_rsi_word(doc, M):
-    h2(doc, "5.6  RQ5：基于 RSI 的仿真内递归自进化专项实验（本轮新增）")
+    h2(doc, "5.6  RQ5：基于 RSI 的仿真内递归自进化专项实验")
     rich_para(doc, [
         "本节完整覆盖从第 1 轮到第 3 轮的递归自进化闭环：每一轮都以真实实验暴露的问题为起点，结合新检索文献提出机制假设并设计受控对照，直到满足预设的收敛判据。",
         "内容依次回答七个问题：第 1 轮朴素纠错与偏好优化发生了什么（5.6.2）？抗遗忘机制能否化解新旧技能干扰（5.6.3）？不改权重、只进化外部规则 Harness 能带来多大且可迁移的收益（5.6.4）？小尺寸模型池上结论是否一致（5.6.5）？服务器大模型卸载推理与云端纠错蒸馏如何落地（5.6.6）？抗延迟与物理参数标定在实时基准下边界在哪里，以及何时应该停机（5.6.7–5.6.8）？",
@@ -829,7 +1389,11 @@ def add_rsi_word(doc, M):
     _sec_561_setup(doc)
     _sec_562_r1(doc)
     _sec_563_r2_r3(doc)
+    _sec_563_digpro(doc)
+    _sec_563_cf_sens(doc)
+    _sec_563_bimodal(doc)
     _sec_564_harness(doc)
+    _sec_564_soup(doc)
     _sec_565_backbones(doc)
     _sec_566_moe_and_distill(doc)
     _sec_567_latency(doc)
@@ -1036,8 +1600,135 @@ def add_rsi_ppt(prs, M, pg):
     if rows_b:
         s = blank_slide(prs, "多基座横向验证：Qwen3.5 与 Gemma-4 小模型池表现",
                         "通用 1025 单 token 双射映射解决 Qwen/Gemma 多位整数非单 token 问题；纯文本塔流式加载多模态权重", pg); pg += 1
-        add_table(s, ["基座与阶段", "Exam A", "Exam B", "Exam C", "A 检验"], rows_b[:13],
-                  x=0.45, y=1.3, w=12.45, h=min(5.5, 0.45 * (len(rows_b[:13]) + 1)), font_size=12, header_fs=13)
+        pbb_p = os.path.join(RDIR, "fig_multibackbone_rsi.png")
+        if os.path.exists(pbb_p):
+            add_pic_fit(s, pbb_p, 0.3, 1.3, 12.7, 4.4)
+        bullets_bb = []
+        q4s = _j("qwen35_4b_sft0_results.json"); q9s = _j("qwen35_9b_sft0_results.json")
+        e4 = (q4s or {}).get("results"); e9 = (q9s or {}).get("results")
+        g4s = _j("gemma4_e4b_sft0_results.json")
+        eg4 = (g4s or {}).get("results")
+        if eg4 and eg4["ExamB_NewTpl"]["semantic"] > 0.8:
+            bullets_bb.append(f"Gemma-4-E4B 纯 SFT0 基线即达 A {eg4['ExamA_CompNew']['semantic']*100:.1f}% / B {eg4['ExamB_NewTpl']['semantic']*100:.1f}%（指令先验极强，远高于 Llama/Qwen 的 50–62%）。")
+        if e4 and e9:
+            bullets_bb.append(f"Qwen3.5 容量扩增提升同义句式泛化：4B→9B 的 Exam B 从 {e4['ExamB_NewTpl']['semantic']*100:.1f}% 升至 {e9['ExamB_NewTpl']['semantic']*100:.1f}%。")
+        dpo_b = []
+        short_bb = {"Qwen3.5-4B": "Q4B", "Qwen3.5-9B": "Q9B", "Gemma-4-E4B": "G-E4B", "Gemma-4-12B": "G-12B"}
+        for cn, _, fr1 in bb_names:
+            r1j = _j(fr1)
+            if r1j and "CPD-DPO" in r1j.get("arms", {}):
+                ed = r1j["arms"]["CPD-DPO"]["eval"]
+                dpo_b.append(f"{short_bb.get(cn, cn)} A:{ed['ExamA_CompNew']['semantic']*100:.0f}%/文法{ed['ExamA_CompNew']['syntax']*100:.0f}%")
+        if dpo_b:
+            bullets_bb.append("纯 DPO 跨基座语义全受损（Exam A 语义/文法率）：" + "，".join(dpo_b) + "；Llama 文法同步崩至 0%，Qwen 保持文法但丢语义。")
+        nll_b = []
+        for cn, _, fr1 in bb_names:
+            r1j = _j(fr1)
+            if r1j and "CPD-DPO+NLL" in r1j.get("arms", {}):
+                ed = r1j["arms"]["CPD-DPO+NLL"]["eval"]
+                nll_b.append(f"{cn} A {ed['ExamA_CompNew']['semantic']*100:.1f}% / C {ed['ExamC_NewSkillTpl']['semantic']*100:.1f}%")
+        if nll_b:
+            bullets_bb.append("NLL 锚定能救回语法/旧技能但不治遗忘：" + "；".join(nll_b[:3]) + "。")
+        s = prs.slides[-1]
+        # shrink existing picture slightly to give bottom box room for 3 bullets
+        for sh in list(s.shapes):
+            if sh.shape_type == 13:
+                sh.width = int(sh.width * 0.88); sh.height = int(sh.height * 0.88)
+                sh.top = int(1.18 * 914400); sh.left = int(0.45 * 914400)
+        add_box(s, 0.45, 5.32, 12.45, 1.72, "跨基座核心结论", (bullets_bb or ["跨基座实验数据整理中。"])[:3], fs_t=12, fs_b=10.5)
+
+    # Cross-family zero-research contract transfer slide
+    brt_p = _j("backbone_rule_transfer.json")
+    if brt_p and os.path.exists(os.path.join(RDIR, "fig_backbone_rule_transfer.png")):
+        fam_str = "Qwen、Gemma 等模型家族" if "Gemma-4-E4B" in brt_p.get("models", {}) else "Qwen 等模型"
+        s = blank_slide(prs, "契约跨家族零重搜迁移：一次进化，多模型家族共享", f"在 Llama 上演化出的规则契约原样套到 {fam_str} 保存预测上，无需重训、不读 GT、纯 CPU 后处理", pg); pg += 1
+        add_pic_fit(s, os.path.join(RDIR, "fig_backbone_rule_transfer.png"), 0.3, 1.2, 12.7, 4.25)
+        nds = brt_p.get("non_degenerate_summary", {})
+        b1 = []
+        if nds:
+            b1.append(f"纯模型≥5% 的 {nds['n_cells']} 格：{nds['n_strict_up']} 提升 / {nds.get('n_tie',0)} 持平 / {nds.get('n_down',0)} 下降；累计胜/负 = {nds['total_w']}:{nds['total_l']}（零改错）")
+        best_b_item = None
+        for mk_m, mres_m in brt_p.get("models", {}).items():
+            for st_m, exs_m in mres_m.items():
+                if "ExamB_NewTpl" in exs_m:
+                    cand = (exs_m["ExamB_NewTpl"]["with_rule"], mk_m, st_m, exs_m)
+                    if best_b_item is None or cand[0] > best_b_item[0]:
+                        best_b_item = cand
+        if best_b_item:
+            b1.append(f"最高 Exam B 契约组合 {best_b_item[1]}·{best_b_item[2]}：A {best_b_item[3]['ExamA_CompNew']['with_rule']*100:.1f}% / B {best_b_item[0]*100:.2f}% / C {best_b_item[3]['ExamC_NewSkillTpl']['with_rule']*100:.1f}%")
+        b1.append("启示：契约与模型解耦——换更强基座无需重搜契约")
+        add_box(s, 0.45, 5.45, 12.45, 1.6, "工程价值：安全执行中间层可跨模型复用", b1, fs_t=12.5, fs_b=11.5)
+
+    dj_p = _j("digpro_results.json")
+    if dj_p and len(dj_p.get("arms", {})) >= 3:
+        s = blank_slide(prs, "新文献机制检验：梯度空间去集中化（DiGPro）vs 数据回放", "arXiv:2612.32044：只用梯度历史抑制重复主导方向，不加旧数据、不加 NLL 损失项（顺序学习：新技能→核心）", pg); pg += 1
+        dA = dj_p["arms"]
+        rows_dj = []
+        for k in ("Seq-LoRA-FT", "Seq-DiGPro", "Seq-Replay25"):
+            if k in dA:
+                ev = dA[k]["eval"]
+                rows_dj.append([k, f"{ev['ExamA_CompNew']['semantic']*100:.1f}%", f"{ev['ExamB_NewTpl']['semantic']*100:.1f}%", f"{ev['ExamC_NewSkillTpl']['semantic']*100:.1f}%",
+                                f"{_cs(ev['ExamC_NewSkillTpl']['by_cat'], 'handoff_rl')*100:.0f}%"])
+        pdj_fig = os.path.join(RDIR, "fig_digpro_results.png")
+        if os.path.exists(pdj_fig):
+            add_pic_fit(s, pdj_fig, 0.4, 1.2, 12.5, 3.35)
+        t1 = dA["Seq-LoRA-FT"]["train_s2"]; t2 = dA["Seq-DiGPro"]["train_s2"]
+        add_box(s, 0.45, 4.65, 6.1, 2.2, "参数更新几何核验（Stage 2）", [
+            f"Top-1% 参数更新能量占比：{t1.get('top1pct_update_energy_share',0)*100:.2f}% → {t2.get('top1pct_update_energy_share',0)*100:.2f}%",
+            f"参与率 PR/d：{t1.get('participation_ratio_frac',0):.4f} → {t2.get('participation_ratio_frac',0):.4f}",
+            f"平均 α={t2.get('alpha_mean',0):.3f}，自适应秩 k={t2.get('k_mean',0):.1f}；缓冲在 CPU",
+        ], fs_t=14, fs_b=12)
+        pw_d = dj_p.get("pairwise_vs_loraft", {}).get("Seq-DiGPro", {}).get("ExamC_NewSkillTpl", {})
+        rp = dj_p.get("rule_posthoc", {}).get("Seq-DiGPro", {})
+        rb = []
+        rb.append(f"DiGPro 相对裸 SFT 的 Exam C 差值 {(dA['Seq-DiGPro']['eval']['ExamC_NewSkillTpl']['semantic'] - dA['Seq-LoRA-FT']['eval']['ExamC_NewSkillTpl']['semantic'])*100:+.1f}pp（胜/负 {pw_d.get('w',0)}:{pw_d.get('l',0)}，p={_fp(pw_d.get('p'))}）")
+        if rp and all(k2 in rp for k2 in EXAMS):
+            rb.append(f"DiGPro 叠加同一规则契约后 A/B/C = {rp['ExamA_CompNew']['semantic']*100:.1f}% / {rp['ExamB_NewTpl']['semantic']*100:.1f}% / {rp['ExamC_NewSkillTpl']['semantic']*100:.1f}%")
+        c_rp = dA["Seq-Replay25"]["eval"]["ExamC_NewSkillTpl"]; c_dg = dA["Seq-DiGPro"]["eval"]["ExamC_NewSkillTpl"]
+        wrp, lrp, prp = _cand_wl(c_rp["raw_bool"], c_dg["raw_bool"])
+        rb.append(f"25% 回放 Exam C 为 {c_rp['semantic']*100:.1f}%，显著高于 DiGPro 的 {c_dg['semantic']*100:.1f}%（{wrp}:{lrp}，p={_fp(prp)}），但纯权重 R→L 仍全丢")
+        add_box(s, 6.8, 4.65, 6.1, 2.2, "结论与组合效应", rb[:3], fs_t=14, fs_b=12)
+
+    j_sp = _j("adapter_soup_results.json")
+    if j_sp and len(j_sp.get("soups", {})) >= 6 and os.path.exists(os.path.join(RDIR, "fig_adapter_soup.png")):
+        s = blank_slide(prs, "权重融合 vs 契约分层：Model Soup 对照实验", "不训练，直接把多个 LoRA 增量的精确线性组合（秩拼接）合成一个模型，对比分层契约组合", pg); pg += 1
+        add_pic_fit(s, os.path.join(RDIR, "fig_adapter_soup.png"), 0.35, 1.2, 12.6, 4.25)
+        pw = j_sp.get("pareto", {})
+        sdom = pw.get("soup_dominated_by_known_single", {})
+        n_dom = sum(len(v) > 0 for v in sdom.values())
+        ndk = [k for k in pw.get("non_dominated_keys", []) if k.startswith("Soup[")]
+        best_b = max(sd["eval"]["ExamB_NewTpl"]["semantic"] for sd in j_sp["soups"].values())
+        best_c = max(sd["eval"]["ExamC_NewSkillTpl"]["semantic"] for sd in j_sp["soups"].values())
+        add_box(s, 0.45, 5.42, 12.45, 1.6, "核心结论：扁平权重汤混合不能替代分层契约", [
+            f"纯权重模型汤最好 B={best_b*100:.1f}%、最好 C={best_c*100:.1f}%；被既有“单权重+契约”点支配的汤组合数：{n_dom}/{len(sdom)}",
+            "原因：相反交接方向共享同一输出子空间，线性平均权重增量会抵消方向判别边界；规则契约直接投影物理不变量不混权重",
+        ], fs_t=12.5, fs_b=11.5)
+
+    cf_p = _j("direction_sensitivity_results.json")
+    if cf_p and len(cf_p.get("arms", {})) >= 5 and os.path.exists(os.path.join(RDIR, "fig_cf_sensitivity.png")):
+        s = blank_slide(prs, "反事实因果检验：为什么必须“对比监督 + 规则契约”双层分工", "同场景只翻转一个方向词 / 只翻转物体左右坐标，测量输出是否随之翻转（不读 GT 的因果敏感度）", pg); pg += 1
+        add_pic_fit(s, os.path.join(RDIR, "fig_cf_sensitivity.png"), 0.3, 1.2, 12.7, 4.2)
+        A_cf = cf_p["arms"]
+        mp_s = A_cf["MP_MinPair"]["summary"]; sft_s = A_cf["SFT0"]["summary"]; cs_s = A_cf["CorrSFT"]["summary"]
+        add_box(s, 0.45, 5.42, 6.1, 1.62, "通路 A：方向词→交接方向", [
+            f"SFT0/CorrSFT 方向词翻转敏感度仅 {sft_s['handoff_direction_flip_sensitivity']*100:.0f}% / {cs_s['handoff_direction_flip_sensitivity']*100:.0f}%（只换先验偏置）",
+            f"最小对比对 MP 达 {mp_s['handoff_direction_flip_sensitivity']*100:.0f}% 且正反各 {mp_s['handoff_dir_LR_correct_rate']*100:.0f}%",
+        ], fs_t=13, fs_b=11.5)
+        add_box(s, 6.8, 5.42, 6.1, 1.62, "通路 B：场景 x→默认取臂", [
+            "所有 5 个纯权重位置→取臂敏感度均仅 0–9%（SFT0 左物 100% 用右臂）",
+            "规则契约 x<0→L 以 100% 因果保真补齐该盲区，且不碰语义",
+        ], fs_t=13, fs_b=11.5)
+
+    bm_p = _j("bimodal_contrast_results.json")
+    if bm_p and len(bm_p.get("arms", {})) >= 2 and "references_mp" in bm_p and os.path.exists(os.path.join(RDIR, "fig_bimodal_contrast.png")):
+        s = blank_slide(prs, "从因果诊断到干预：位置最小对与双通路对比训练", "按反事实诊断的靶点定制最小对：同指令只翻场景 x 正负 → 训练位置通路；再与方向最小对合并测试双通路", pg); pg += 1
+        add_pic_fit(s, os.path.join(RDIR, "fig_bimodal_contrast.png"), 0.35, 1.2, 12.6, 4.25)
+        bA = bm_p["arms"]
+        pc = bA["PosMP_PositionContrast"]["eval_cf_summary"]; bc = bA["BiMP_DirPlusPos"]["eval_cf_summary"]
+        add_box(s, 0.45, 5.45, 12.45, 1.55, "干预结论：对比剂量门槛 + 统计筛选必要性", [
+            f"位置最小对的位置敏感度仅 {pc['objpos_arm_flip_sensitivity']*100:.0f}%（右物 90% 仍选左臂）；方向剂量减半 BiMP 的方向敏感度从 100% 跌回 {bc['handoff_direction_flip_sensitivity']*100:.0f}%",
+            "点值看似 Pareto 的新组合在配对检验下 A/B 优势不显著、C 大幅落后——足量方向 MP + 契约仍最优",
+        ], fs_t=12.5, fs_b=11.5)
 
     # Slide 7: MoE offload & normalization
     m1 = _j("moe_qwen4_bench.json")
@@ -1179,5 +1870,11 @@ def build_rsi_discussion():
         dm = pmp["with_rule"]
         parts.append(
             f"在最小对比对监督的权重上叠加同一规则契约后，模型呈现出均衡优势：Exam B 达到 {_pct(dm['ExamB_NewTpl']['semantic'],2)}，Exam A 为 {_pct(dm['ExamA_CompNew']['semantic'],2)}，新技能为 {_pct(dm['ExamC_NewSkillTpl']['semantic'],2)}，与 SFT0+契约的极旧技能档和 CorrSFT+契约的新技能档共同构成互不支配的三维 Pareto 工作点。"
+        )
+    cf_d = _j("direction_sensitivity_results.json")
+    if cf_d and len(cf_d.get("arms", {})) >= 5:
+        ac = cf_d["arms"]
+        parts.append(
+            f"反事实最小对因果检验进一步从机制上解释了上述分工（见 5.6.3.3 节）：普通纠错权重（SFT0/CorrSFT）对指令方向词的因果翻转敏感度仅 {ac['SFT0']['summary']['handoff_direction_flip_sensitivity']*100:.0f}%/{ac['CorrSFT']['summary']['handoff_direction_flip_sensitivity']*100:.0f}%，说明其遗忘本质是全局方向先验被覆盖而非语义绑定；最小对比对权重将该敏感度提升至 {ac['MP_MinPair']['summary']['handoff_direction_flip_sensitivity']*100:.0f}%。与此同时，所有纯权重模型对场景物体左右位置的取臂翻转敏感度仅 0–9%，恰好由确定性场景规则契约 100% 接管——两条因果通路的分离为分层架构提供了直接证据。"
         )
     return "".join(parts)

@@ -1,0 +1,131 @@
+{
+  "coord_token_samples": [
+    "in",
+    "er",
+    "on",
+    "he",
+    "re",
+    "en",
+    "at",
+    "or",
+    "es",
+    "an",
+    "it",
+    "is",
+    "al",
+    "ar",
+    "le",
+    "ou",
+    "nd",
+    "ed",
+    "ic",
+    "as"
+  ],
+  "ckpt_sft0_lr2e4": {
+    "ExamA_CompNew": {
+      "sem60": 0.0,
+      "syn60": 0.0,
+      "pred0": null
+    },
+    "ExamB_NewTpl": {
+      "sem60": 0.0,
+      "syn60": 0.0,
+      "pred0": null
+    }
+  },
+  "arms": {
+    "5e-05": {
+      "loss_curve": [
+        {
+          "step": 1,
+          "loss": 13.4055,
+          "ce_num": 10.7247,
+          "ce_syn": 14.5504
+        },
+        {
+          "step": 2,
+          "loss": 13.9913,
+          "ce_num": 15.1197,
+          "ce_syn": 13.9121
+        },
+        {
+          "step": 3,
+          "loss": 12.2052,
+          "ce_num": 0.0,
+          "ce_syn": 12.1992
+        },
+        {
+          "step": 4,
+          "loss": 10.1077,
+          "ce_num": 9.1223,
+          "ce_syn": 10.361
+        },
+        {
+          "step": 5,
+          "loss": 9.1943,
+          "ce_num": 9.2226,
+          "ce_syn": 9.2721
+        },
+        {
+          "step": 15,
+          "loss": 2.2338,
+          "ce_num": 0.0,
+          "ce_syn": 2.2493
+        },
+        {
+          "step": 30,
+          "loss": 2.3926,
+          "ce_num": 7.2345,
+          "ce_syn": 1.4082
+        },
+        {
+          "step": 45,
+          "loss": 2.2108,
+          "ce_num": 4.442,
+          "ce_syn": 1.0953
+        },
+        {
+          "step": 60,
+          "loss": 2.1774,
+          "ce_num": 8.5572,
+          "ce_syn": 0.807
+        },
+        {
+          "step": 75,
+          "loss": 1.5838,
+          "ce_num": 3.0908,
+          "ce_syn": 0.8304
+        },
+        {
+          "step": 90,
+          "loss": 1.7569,
+          "ce_num": 3.8284,
+          "ce_syn": 0.6246
+        },
+        {
+          "step": 105,
+          "loss": 1.793,
+          "ce_num": 8.3218,
+          "ce_syn": 0.4626
+        },
+        {
+          "step": 120,
+          "loss": 0.6788,
+          "ce_num": 0.0,
+          "ce_syn": 0.6788
+        }
+      ],
+      "wall_s": 382.9,
+      "ExamA_CompNew": {
+        "sem60": 0.0167,
+        "syn60": 1.0,
+        "sample_pred": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, AREA(right_area))"
+      },
+      "ExamB_NewTpl": {
+        "sem60": 0.0167,
+        "syn60": 1.0,
+        "sample_pred": "PICK(L, yellow_block, 0)\nPLACE_AT(L, yellow_block, OFFSET_FROM(yellow_basket, 8.3, 0))"
+      }
+    }
+  }
+}

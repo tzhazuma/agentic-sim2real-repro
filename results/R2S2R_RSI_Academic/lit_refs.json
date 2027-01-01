@@ -342,5 +342,69 @@
     "title": "Separating Base-Model and RL Contributions to Math Reasoning Gains",
     "venue": "arXiv:2612.00364",
     "url": "https://arxiv.org/abs/2612.00364"
+  },
+  {
+    "key": "qwen35rel",
+    "authors": "Qwen Team",
+    "year": "2026",
+    "title": "Qwen3.5: Towards Native Multimodal Agents (Qwen3.5-4B / Qwen3.5-9B Open Model Release)",
+    "venue": "Qwen Official Model Release / Hugging Face",
+    "url": "https://huggingface.co/Qwen/Qwen3.5-4B"
+  },
+  {
+    "key": "gemma4tech",
+    "authors": "Gemma Team (Google DeepMind)",
+    "year": "2026",
+    "title": "Gemma 4 Technical Report",
+    "venue": "arXiv:2607.02770",
+    "url": "https://arxiv.org/abs/2607.02770"
+  },
+  {
+    "key": "hcl",
+    "authors": "Kang, B., Gu, J., Lv, J., Li, W., Wang, L., Gao, Y.",
+    "year": "2026",
+    "title": "Harness Continual Learning: Continual Adaptation Beyond Model Parameters",
+    "venue": "arXiv:2608.19013",
+    "url": "https://arxiv.org/abs/2608.19013"
+  },
+  {
+    "key": "replay_forget",
+    "authors": "Mahdaviyeh, Y., Lucas, J., Ren, M., Tolias, A. S., Zemel, R., Pitassi, T.",
+    "year": "2025",
+    "title": "Replay Can Provably Increase Forgetting",
+    "venue": "CoLLAs 2025 / arXiv:2506.04377",
+    "url": "https://arxiv.org/abs/2506.04377"
+  },
+  {
+    "key": "digpro",
+    "authors": "Zhang, H., Han, Y., Dai, R., Liu, K., Chu, X., Koniusz, P.",
+    "year": "2026",
+    "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
+    "venue": "arXiv:2612.32044",
+    "url": "https://arxiv.org/abs/2612.32044"
+  },
+  {
+    "key": "sst",
+    "authors": "Chavan, A., Sareen, K., Tiwari, R., Chandra, A., Obando-Ceron, J., Keutzer, K., Niekum, S., Dhillon, I. S., Khatri, D.",
+    "year": "2026",
+    "title": "Towards Continual Learning: Mitigating Forgetting With Subspace Tuning",
+    "venue": "arXiv:2610.22293",
+    "url": "https://arxiv.org/abs/2610.22293"
+  },
+  {
+    "key": "safedec",
+    "authors": "Kapoor, P., Ganlath, A., Clifford, M., Liu, C., Scherer, S., Kang, E.",
+    "year": "2025/2026",
+    "title": "Constrained Decoding for Safe Robot Navigation Foundation Models (SafeDec)",
+    "venue": "arXiv:2509.01728",
+    "url": "https://arxiv.org/abs/2509.01728"
+  },
+  {
+    "key": "shortcut",
+    "authors": "Geirhos, R., Jacobsen, J.-H., Michaelis, C., Zemel, R., Brendel, W., Bethge, M., Wichmann, F. A.",
+    "year": "2020",
+    "title": "Shortcut Learning in Deep Neural Networks",
+    "venue": "Nature Machine Intelligence 2(11):665-673 / arXiv:2004.07780",
+    "url": "https://arxiv.org/abs/2004.07780"
   }
 ]

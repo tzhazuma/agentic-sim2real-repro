@@ -157,8 +157,30 @@ def fix_ppt_page_numbers(prs):
 
 
 def main():
+    import subprocess, sys
+    here_dir = os.path.dirname(os.path.abspath(__file__))
+    for fig_script in ("make_rsi_figs.py", "make_backbone_fig.py", "make_matrix_fig.py", "make_pareto_scatter.py", "make_backbone_rule_fig.py", "make_digpro_fig.py", "make_soup_fig.py", "make_cf_sens_fig.py", "posthoc_bimodal_rule.py"):
+        fpath = os.path.join(here_dir, fig_script)
+        if os.path.exists(fpath):
+            try:
+                subprocess.run([sys.executable, fpath], cwd=here_dir, timeout=180, check=False, capture_output=True)
+            except Exception:
+                pass
     ctx = build_ctx(M)
     ctx["conclusion_summary"] = ctx["conclusion_summary"] + rsec.build_rsi_conclusion_append()
+    ctx["ppt_concl_lines"] = list(ctx["ppt_concl_lines"])
+    if len(ctx["ppt_concl_lines"]) >= 4:
+        ctx["ppt_concl_lines"][3] = "未来主线：权重学新语义 + 跨家族共享规则契约稳旧 + 真机标定下观测前推与因果纠错闭环"
+        try:
+            import json as _json
+            _br = _json.load(open(os.path.join(here_dir, "rsi_results", "backbone_rule_transfer.json"), encoding="utf-8"))
+            _nds = _br.get("non_degenerate_summary", {})
+            if _nds.get("total_l", 1) == 0 and _nds.get("n_cells", 0) >= 10:
+                ctx["ppt_concl_lines"].append(f"RSI 闭环：Llama 进化的规则契约跨模型家族零重搜迁移，{_nds['n_cells']} 格累计净胜 {_nds['total_w']} 题且零正确样本回退")
+            else:
+                ctx["ppt_concl_lines"].append("RSI 闭环：冻结权重 Harness 契约进化隔离考题 Exam A 从 52.3% 升至 99.7%，且跨权重正交迁移")
+        except Exception:
+            ctx["ppt_concl_lines"].append("RSI 闭环：冻结权重 Harness 契约进化隔离考题 Exam A 从 52.3% 升至 99.7%，且跨权重正交迁移")
     ctx["rsi_discussion"] = rsec.build_rsi_discussion()
     ctx["failure_table_rows"] = list(ctx["failure_table_rows"]) + [
         ["RSI 第 1 轮纯 CPD-DPO 与朴素纠错 SFT", "纯 DPO 训练偏好准确率 97% 但考题 100% 输出 L-L 自交接退化；CorrSFT 新技能 0→69.5% 但旧交接 100→0%", "坐标整数负梯度漂移与相似交接符号干扰；NLL 锚定可修复语法但需结合坐标锚定负样本保护旧技能条件分布 [30,37,38]"],

@@ -1,0 +1,53 @@
+{
+  "Distill-LLM-SFT__vs__Distill-Oracle-SFT": {
+    "ExamA_CompNew": {
+      "a_wins": 0,
+      "a_losses": 1,
+      "p": 1.0
+    },
+    "ExamB_NewTpl": {
+      "a_wins": 37,
+      "a_losses": 0,
+      "p": 1.4551915228366852e-11
+    },
+    "ExamC_NewSkillTpl": {
+      "a_wins": 2,
+      "a_losses": 1,
+      "p": 1.0
+    }
+  },
+  "Distill-LLM-DPO-NLL__vs__Distill-Oracle-SFT": {
+    "ExamA_CompNew": {
+      "a_wins": 0,
+      "a_losses": 31,
+      "p": 9.313225746154785e-10
+    },
+    "ExamB_NewTpl": {
+      "a_wins": 13,
+      "a_losses": 9,
+      "p": 0.5234670639038086
+    },
+    "ExamC_NewSkillTpl": {
+      "a_wins": 6,
+      "a_losses": 0,
+      "p": 0.03125
+    }
+  },
+  "Distill-LLM-DPO-NLL__vs__Distill-LLM-SFT": {
+    "ExamA_CompNew": {
+      "a_wins": 0,
+      "a_losses": 30,
+      "p": 1.862645149230957e-09
+    },
+    "ExamB_NewTpl": {
+      "a_wins": 0,
+      "a_losses": 33,
+      "p": 2.3283064365386963e-10
+    },
+    "ExamC_NewSkillTpl": {
+      "a_wins": 5,
+      "a_losses": 0,
+      "p": 0.0625
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "note": "Deterministic general-cue rule-only parser, zero model calls, GT used only after parsing for scoring",
+  "results": {
+    "ExamA_CompNew": {
+      "n": 300,
+      "semantic": 0.7267,
+      "syntax": 0.9433,
+      "by_cat": {
+        "inside": {
+          "sem": 1.0,
+          "syn": 1.0,
+          "n": 50
+        },
+        "rel_lr": {
+          "sem": 1.0,
+          "syn": 1.0,
+          "n": 50
+        },
+        "handoff_lr": {
+          "sem": 0.52,
+          "syn": 1.0,
+          "n": 50
+        },
+        "area": {
+          "sem": 0.66,
+          "syn": 0.66,
+          "n": 50
+        },
+        "abs_direct": {
+          "sem": 1.0,
+          "syn": 1.0,
+          "n": 50
+        },
+        "two_step": {
+          "sem": 0.18,
+          "syn": 1.0,
+          "n": 50
+        }
+      }
+    },
+    "ExamB_NewTpl": {
+      "n": 300,
+      "semantic": 0.7833,
+      "syntax": 0.8733,
+      "by_cat": {
+        "inside": {
+          "sem": 1.0,
+          "syn": 1.0,
+          "n": 60
+        },
+        "rel_lr": {
+          "sem": 0.7833,
+          "syn": 1.0,
+          "n": 60
+        },
+        "handoff_lr": {
+          "sem": 0.7667,
+          "syn": 1.0,
+          "n": 60
+        },
+        "area": {
+          "sem": 0.7667,
+          "syn": 0.7667,
+          "n": 60
+        },
+        "abs_direct": {
+          "sem": 0.6,
+          "syn": 0.6,
+          "n": 60
+        }
+      }
+    },
+    "ExamC_NewSkillTpl": {
+      "n": 200,
+      "semantic": 1.0,
+      "syntax": 1.0,
+      "by_cat": {
+        "rel_fb": {
+          "sem": 1.0,
+          "syn": 1.0,
+          "n": 100
+        },
+        "handoff_rl": {
+          "sem": 1.0,
+          "syn": 1.0,
+          "n": 100
+        }
+      }
+    }
+  }
+}
