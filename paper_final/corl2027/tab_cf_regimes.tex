@@ -1,0 +1,18 @@
+\begin{table}[h]
+\centering
+\footnotesize
+\caption{Weight-level training regimes summarized in Table~\ref{tab:shortcut} and Table~\ref{tab:backbone_rule}. Base model is Llama-3.1-8B with 4-bit QLoRA LoRA ($r=16,\alpha=32$, numeric token loss weight $2.0$). Chosen preference responses are ground-truth DSL corrections on prompts where the current/reference model failed. All regimes use SFT cross-entropy except AnchorCPD which uses DPO+NLL.}
+\label{tab:cf_regimes}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{p{0.12\textwidth}p{0.15\textwidth}p{0.25\textwidth}p{0.26\textwidth}}
+\toprule
+Regime & Init adapter & Training data (exact counts) & Objective and hyperparameters \\
+\midrule
+SFT0 & base Llama-3.1-8B & $4{,}800$ core SFT rows & LoRA SFT, lr $2\times10^{-4}$, bs $8\times2$, $300$ steps (final loss $0.067$) \\
+CorrSFT (R1 SFT) & SFT0 & $1{,}200$ chosen GT corrections (balanced across core-failure and new-skill failure pools from $1{,}863$ Playground failures) $+$ $400$ core replay ($1{,}600$ rows) & LoRA SFT, lr $5\times10^{-5}$, eff.\ batch $16$, $100$ steps (loss $0.058$) \\
+MP\_MinPair & SFT0 & $1{,}040$ minimal-pair rows ($260$ pairs $\times$ 4: same-scene handoff L$\to$R/R$\to$L and left-right/front-back minimal pairs) $+$ $1{,}040$ core replay ($2{,}080$ rows, 1:1) & LoRA SFT, lr $10^{-4}$, eff.\ batch $8$, $260$ steps (loss $0.177$) \\
+AnchorCPD & SFT0 & $1{,}200$ R1 preference pairs $+$ $271$ coordinate-corruption anchor pairs (numeric coordinate perturbed in rejected output) $=1{,}471$ pairs & DPO ($\beta=0.1$) $+$ NLL ($\text{nll\_coef}=1.0$), lr $3\times10^{-5}$, eff.\ batch $8$, $184$ steps \\
+R3Mix\_SFT (R3 Iter-CorrSFT-Mix) & \textbf{R2 AnchorCPD} (Playground macro winner of R2) & $965$ fresh failure-correction GT pairs from R2 model rollouts $+$ $965$ core replay ($1{,}930$ rows, 1:1) & LoRA SFT, lr $3\times10^{-5}$, bs $4\times4$, $121$ steps (loss $0.064$) \\
+\bottomrule
+\end{tabular}
+\end{table}

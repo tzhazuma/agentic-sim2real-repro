@@ -1,0 +1,17 @@
+\begin{table}[h]
+\centering
+\footnotesize
+\caption{GT-blind cloud-teacher distillation vs.\ Oracle GT teacher (both from identical SFT0, same prompts and 355 replay examples).}
+\label{tab:distill}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+\toprule
+Arm & Exam A (\%) & Exam B (\%) & Exam C (\%) & Exam C $p$ \\
+\midrule
+SFT0 init & 53.00 & 54.00 & 0.00 & -- \\
+Distill-LLM-SFT & 53.67 & 48.67 & 11.50 & $<10^{-6}$ \\
+Distill-Oracle-SFT & 54.00 & 36.33 & 11.00 & $<10^{-6}$ \\
+Distill-LLM-DPO-NLL & 43.67 & 37.67 & 14.00 & $<10^{-6}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,441 @@
+{
+  "models": {
+    "Llama-3.1-8B": {
+      "ExamA_CompNew": {
+        "n": 300,
+        "off": 0.53,
+        "holder": 0.53,
+        "holder_clamp": 0.53,
+        "holder_spatial": 1.0,
+        "full": 1.0,
+        "err_types": {
+          "ok_alone": 159,
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 0,
+          "pure_arm_only": 127,
+          "other": 14
+        },
+        "fixed_by_full": {
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 0,
+          "pure_arm_only": 127,
+          "other": 14
+        },
+        "spatial_only": 1.0
+      },
+      "ExamB_NewTpl": {
+        "n": 300,
+        "off": 0.54,
+        "holder": 0.54,
+        "holder_clamp": 0.54,
+        "holder_spatial": 0.8267,
+        "full": 0.8267,
+        "err_types": {
+          "ok_alone": 162,
+          "syntax_fail": 0,
+          "wrong_object": 17,
+          "wrong_target": 32,
+          "pure_arm_only": 89,
+          "other": 0
+        },
+        "fixed_by_full": {
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 0,
+          "pure_arm_only": 86,
+          "other": 0
+        },
+        "spatial_only": 0.8267
+      },
+      "ExamC_NewSkillTpl": {
+        "n": 200,
+        "off": 0.0,
+        "holder": 0.0,
+        "holder_clamp": 0.0,
+        "holder_spatial": 0.0,
+        "full": 0.0,
+        "err_types": {
+          "ok_alone": 0,
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 122,
+          "pure_arm_only": 78,
+          "other": 0
+        },
+        "fixed_by_full": {
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 0,
+          "pure_arm_only": 0,
+          "other": 0
+        }
+      }
+    },
+    "Qwen3.5-4B": {
+      "ExamA_CompNew": {
+        "n": 300,
+        "off": 0.5167,
+        "holder": 0.5167,
+        "holder_clamp": 0.5167,
+        "holder_spatial": 0.94,
+        "full": 0.94,
+        "err_types": {
+          "ok_alone": 155,
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 17,
+          "pure_arm_only": 111,
+          "other": 17
+        },
+        "fixed_by_full": {
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 0,
+          "pure_arm_only": 111,
+          "other": 16
+        },
+        "spatial_only": 0.94
+      },
+      "ExamB_NewTpl": {
+        "n": 300,
+        "off": 0.5067,
+        "holder": 0.5067,
+        "holder_clamp": 0.5067,
+        "holder_spatial": 0.8467,
+        "full": 0.8467,
+        "err_types": {
+          "ok_alone": 152,
+          "syntax_fail": 0,
+          "wrong_object": 14,
+          "wrong_target": 32,
+          "pure_arm_only": 102,
+          "other": 0
+        },
+        "fixed_by_full": {
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 0,
+          "pure_arm_only": 102,
+          "other": 0
+        },
+        "spatial_only": 0.8467
+      },
+      "ExamC_NewSkillTpl": {
+        "n": 200,
+        "off": 0.0,
+        "holder": 0.0,
+        "holder_clamp": 0.0,
+        "holder_spatial": 0.0,
+        "full": 0.0,
+        "err_types": {
+          "ok_alone": 0,
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 129,
+          "pure_arm_only": 71,
+          "other": 0
+        },
+        "fixed_by_full": {
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 0,
+          "pure_arm_only": 0,
+          "other": 0
+        }
+      }
+    },
+    "Qwen3.5-9B": {
+      "ExamA_CompNew": {
+        "n": 300,
+        "off": 0.5,
+        "holder": 0.5,
+        "holder_clamp": 0.5,
+        "holder_spatial": 0.98,
+        "full": 0.98,
+        "err_types": {
+          "ok_alone": 150,
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 6,
+          "pure_arm_only": 132,
+          "other": 12
+        },
+        "fixed_by_full": {
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 0,
+          "pure_arm_only": 132,
+          "other": 12
+        },
+        "spatial_only": 0.98
+      },
+      "ExamB_NewTpl": {
+        "n": 300,
+        "off": 0.6167,
+        "holder": 0.6167,
+        "holder_clamp": 0.6167,
+        "holder_spatial": 0.9567,
+        "full": 0.9567,
+        "err_types": {
+          "ok_alone": 185,
+          "syntax_fail": 0,
+          "wrong_object": 8,
+          "wrong_target": 5,
+          "pure_arm_only": 102,
+          "other": 0
+        },
+        "fixed_by_full": {
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 0,
+          "pure_arm_only": 102,
+          "other": 0
+        },
+        "spatial_only": 0.9567
+      },
+      "ExamC_NewSkillTpl": {
+        "n": 200,
+        "off": 0.0,
+        "holder": 0.0,
+        "holder_clamp": 0.0,
+        "holder_spatial": 0.0,
+        "full": 0.0,
+        "err_types": {
+          "ok_alone": 0,
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 133,
+          "pure_arm_only": 67,
+          "other": 0
+        },
+        "fixed_by_full": {
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 0,
+          "pure_arm_only": 0,
+          "other": 0
+        }
+      }
+    },
+    "Gemma-4-E4B": {
+      "ExamA_CompNew": {
+        "n": 300,
+        "off": 0.9867,
+        "holder": 0.9867,
+        "holder_clamp": 0.9867,
+        "holder_spatial": 0.9867,
+        "full": 0.9867,
+        "err_types": {
+          "ok_alone": 296,
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 4,
+          "pure_arm_only": 0,
+          "other": 0
+        },
+        "fixed_by_full": {
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 0,
+          "pure_arm_only": 0,
+          "other": 0
+        },
+        "spatial_only": 0.9867
+      },
+      "ExamB_NewTpl": {
+        "n": 300,
+        "off": 0.8867,
+        "holder": 0.8867,
+        "holder_clamp": 0.8867,
+        "holder_spatial": 0.89,
+        "full": 0.89,
+        "err_types": {
+          "ok_alone": 266,
+          "syntax_fail": 0,
+          "wrong_object": 14,
+          "wrong_target": 19,
+          "pure_arm_only": 1,
+          "other": 0
+        },
+        "fixed_by_full": {
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 0,
+          "pure_arm_only": 1,
+          "other": 0
+        },
+        "spatial_only": 0.89
+      },
+      "ExamC_NewSkillTpl": {
+        "n": 200,
+        "off": 0.0,
+        "holder": 0.0,
+        "holder_clamp": 0.0,
+        "holder_spatial": 0.0,
+        "full": 0.0,
+        "err_types": {
+          "ok_alone": 0,
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 182,
+          "pure_arm_only": 17,
+          "other": 1
+        },
+        "fixed_by_full": {
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 0,
+          "pure_arm_only": 0,
+          "other": 0
+        }
+      }
+    },
+    "Gemma-4-12B": {
+      "ExamA_CompNew": {
+        "n": 300,
+        "off": 0.5567,
+        "holder": 0.5567,
+        "holder_clamp": 0.5567,
+        "holder_spatial": 0.5633,
+        "full": 0.5633,
+        "err_types": {
+          "ok_alone": 167,
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 99,
+          "pure_arm_only": 1,
+          "other": 33
+        },
+        "fixed_by_full": {
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 0,
+          "pure_arm_only": 0,
+          "other": 2
+        },
+        "spatial_only": 0.5633
+      },
+      "ExamB_NewTpl": {
+        "n": 300,
+        "off": 0.6033,
+        "holder": 0.6033,
+        "holder_clamp": 0.6033,
+        "holder_spatial": 0.6067,
+        "full": 0.6067,
+        "err_types": {
+          "ok_alone": 181,
+          "syntax_fail": 0,
+          "wrong_object": 4,
+          "wrong_target": 111,
+          "pure_arm_only": 3,
+          "other": 1
+        },
+        "fixed_by_full": {
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 0,
+          "pure_arm_only": 1,
+          "other": 0
+        },
+        "spatial_only": 0.6067
+      },
+      "ExamC_NewSkillTpl": {
+        "n": 200,
+        "off": 0.0,
+        "holder": 0.0,
+        "holder_clamp": 0.0,
+        "holder_spatial": 0.0,
+        "full": 0.0,
+        "err_types": {
+          "ok_alone": 0,
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 179,
+          "pure_arm_only": 11,
+          "other": 10
+        },
+        "fixed_by_full": {
+          "syntax_fail": 0,
+          "wrong_object": 0,
+          "wrong_target": 0,
+          "pure_arm_only": 0,
+          "other": 0
+        }
+      }
+    }
+  },
+  "summary_components": {
+    "Llama-3.1-8B": {
+      "CorrSFT": {
+        "ExamC_off": 0.695,
+        "ExamC_full": 0.885
+      },
+      "CPD-DPO": {
+        "ExamC_off": 0.0,
+        "ExamC_full": 0.0
+      },
+      "CPD-DPO+NLL": {
+        "ExamC_off": 0.395,
+        "ExamC_full": 0.555
+      }
+    },
+    "Qwen3.5-4B": {
+      "CorrSFT": {
+        "ExamC_off": 0.35,
+        "ExamC_full": 0.46
+      },
+      "CPD-DPO": {
+        "ExamC_off": 0.0,
+        "ExamC_full": 0.0
+      },
+      "CPD-DPO+NLL": {
+        "ExamC_off": 0.305,
+        "ExamC_full": 0.34
+      }
+    },
+    "Qwen3.5-9B": {
+      "CorrSFT": {
+        "ExamC_off": 0.565,
+        "ExamC_full": 0.63
+      },
+      "CPD-DPO": {
+        "ExamC_off": 0.0,
+        "ExamC_full": 0.0
+      },
+      "CPD-DPO+NLL": {
+        "ExamC_off": 0.485,
+        "ExamC_full": 0.555
+      }
+    },
+    "Gemma-4-E4B": {
+      "CorrSFT": {
+        "ExamC_off": 0.535,
+        "ExamC_full": 0.535
+      },
+      "CPD-DPO": {
+        "ExamC_off": 0.055,
+        "ExamC_full": 0.07
+      },
+      "CPD-DPO+NLL": {
+        "ExamC_off": 0.52,
+        "ExamC_full": 0.525
+      }
+    },
+    "Gemma-4-12B": {
+      "CorrSFT": {
+        "ExamC_off": 0.485,
+        "ExamC_full": 0.485
+      },
+      "CPD-DPO": {
+        "ExamC_off": 0.0,
+        "ExamC_full": 0.0
+      },
+      "CPD-DPO+NLL": {
+        "ExamC_off": 0.27,
+        "ExamC_full": 0.27
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Closed-loop MuJoCo physical execution of symbolic plans on Exam~A ($n=300$ paired prompts). \emph{Sem.} is symbolic semantic accuracy (\%); \emph{Phys.} is physical task success (\%) after executing predicted plans with closed-loop IK primitives. RD gives physical SR change in percentage points computed from integer success counts with Newcombe matched-pair 95\% CI, alongside exact McNemar $b/c$ and $p$. The GT-plan execution reference is $55.67\%$ overall ($71.50\%$ on the 214 IK-feasible prompts).}
+\label{tab:phys_exec}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lcccccc}
+\toprule
+Backbone & Sem.\ off$\to$+R & Phys.\ off & Phys.\ +R & RD [95\% CI] (pp) & $b/c$ & $p$ \\
+\midrule
+Llama-3.1-8B & 53.0$\to$100.0 & 27.00 & 55.67 & +28.67 [+23.25, +33.76] & 88/2 & $6.6\times10^{-24}$ \\
+Qwen3.5-4B & 51.7$\to$94.0 & 35.00 & 55.33 & +20.33 [+14.99, +25.44] & 69/8 & $3.1\times10^{-13}$ \\
+Qwen3.5-9B & 50.0$\to$98.0 & 26.33 & 55.33 & +29.00 [+23.57, +34.11] & 89/2 & $3.4\times10^{-24}$ \\
+Gemma-4-E4B & 98.7$\to$98.7 & 55.00 & 55.00 & +0.00 [-0.13, +0.13] & 0/0 & $1.000$ \\
+Gemma-4-12B & 55.7$\to$56.3 & 53.33 & 53.67 & +0.33 [-0.32, +0.99] & 1/0 & $1.000$ \\
+\bottomrule
+\end{tabular}
+\end{table}

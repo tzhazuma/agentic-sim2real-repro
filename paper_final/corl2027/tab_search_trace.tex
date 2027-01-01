@@ -1,0 +1,18 @@
+\begin{table}[h]
+\centering
+\footnotesize
+\caption{Verifier-gated harness search trace on frozen 4-bit Llama-3.1-8B. Search ($160$ prompts, seed 20271001) and Check ($160$ prompts, seed 20271002) pools are disjoint from each other and from Exams~A/B/C. Macro score averages eight category accuracies (six core plus \code{rel_fb} and \code{handoff_rl}), so macro differs from Exam~A overall accuracy. Vectors are $[s_{\text{sys}}, r_{\text{rule}}, \tau_{\text{vote}}, k_{\text{vote}}]$. Admission adopts the best of 5 unvisited neighbors iff $\Delta\text{search}\ge0.01$ and $\Delta\text{check}\ge-0.015$.}
+\label{tab:search_trace}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lp{0.31\textwidth}ccc}
+\toprule
+Step & Evaluated candidates (best shown) & Search & Check & Decision \\
+\midrule
+0 & initial $[0,0,0.0,1]$ & 0.4141 & 0.3906 & start ($r=0$) \\
+1 & $[0,1,0.0,1]$ among 5 neighbors & 0.7500 & 0.7500 & ADOPT ($r\!:0\to1$) \\
+2 & 5 neighbors of $[0,1,0.0,1]$, all tie & 0.7500 & 0.7500 & rollback ($\Delta s=0$) \\
+3 & 1 neighbor $[2,1,0.0,1]$ & 0.7500 & 0.7500 & rollback ($\Delta s=0$) \\
+end & unvisited neighbors exhausted & 0.7500 & 0.7500 & converge ($r=1$) \\
+\bottomrule
+\end{tabular}
+\end{table}

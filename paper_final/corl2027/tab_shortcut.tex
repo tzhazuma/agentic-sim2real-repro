@@ -1,0 +1,18 @@
+\begin{table}[h]
+\centering
+\footnotesize
+\caption{Counterfactual diagnosis on $100$ matched direction-word pairs ($200$ prompts) and $100$ matched object-$x$ position pairs ($200$ prompts) from one clean 4-bit reload prediction log (full 3$\times$3 transition matrices in Appendix Table~\ref{tab:dir_trans}). \emph{L$\to$R / R$\to$L}: handoff accuracy (\%). Prior: (HR/HL/NH) percentages over 200 prompts. \emph{Dir.\ rev.}: true HR$\leftrightarrow$HL reversals (\% of 100 pairs; count $N_{\mathrm{rev}}\le\min(N_{\mathrm{HR}},N_{\mathrm{HL}})$ where $N$ are prompt counts, i.e., twice the percentage-prior HR/HL shares; any-class changes including NH occur in $24/28/100/38/86\%$). \emph{Pos.\ flip}: pick-arm switch rate when only object $x$ sign flips (\%). \emph{Left-L / Right-R}: side-conditional accuracy---fraction of left-side prompts picking L and right-side prompts picking R (\emph{not} marginal arm shares; MP marginal L/R shares are $52.5\%/47.5\%$).}
+\label{tab:shortcut}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lccccc}
+\toprule
+Regime & L$\to$R / R$\to$L & Prior (HR/HL/NH, \%) & Dir.\ rev. (\%) & Pos.\ flip (\%) & Left-L / Right-R (\%) \\
+\midrule
+SFT0 & 94.0/0.0 & 82.0/0.0/18.0 & 0.0 & 0.0 & 0/100 \\
+CorrSFT & 13.0/83.0 & 6.5/75.0/18.5 & 13.0 & 1.0 & 100/1 \\
+\code{MP\_MinPair} & 100.0/100.0 & 50.0/50.0/0.0 & 100.0 & 9.0 & 57/52 \\
+AnchorCPD & 14.0/86.0 & 7.0/81.0/12.0 & 14.0 & 0.0 & 100/0 \\
+\code{R3Mix\_SFT} & 80.0/38.0 & 57.0/28.0/15.0 & 56.0 & 0.0 & 0/100 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,22 @@
+\begin{table}[h]
+\centering
+\footnotesize
+\caption{Serving engine, KV precision, and reasoning-effort trade-offs on symbolic planning ($n=8$ per tier E/M/H) and 12 repair queries. Desk.\ = local 32\,GB RTX 5090; S149 = contended server-149 GPU. Figure~\ref{fig:servingtradeoff} plots exactly these nine rows.}
+\label{tab:muse_effort}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llccccc}
+\toprule
+HW & Config & Dec.\ tok/s & Plan (\%) & Time E/M/H (s) & Rep.\ sem.\ (\%) & Trunc.\ (\%) \\
+\midrule
+Desk & Basalt int8 / low & 273.0 & 100/100/100 & 0.20/0.25/0.32 & 50.0 & 0.0 \\
+Desk & Basalt fp16 / low & 307.2 & 100/100/100 & 0.19/0.25/0.32 & 50.0 & 0.0 \\
+Desk & Basalt int8 / high & 288.9 & 100/100/100 & 0.86/0.77/0.74 & 50.0 & 0.0 \\
+Desk & llama q8 / low & 88.4 & 100/100/100 & 0.91/1.25/1.70 & 50.0 & 0.0 \\
+Desk & llama fp16 / low & 90.8 & 100/100/100 & 0.89/1.15/1.64 & 66.7 & 0.0 \\
+Desk & llama q8 / xhigh & 88.3 & 100/100/62 & 5.21/6.79/10.63 & 33.3 & 58.3 \\
+S149 & Basalt int8 / low & 273.6 & 100/100/100 & 0.23/0.30/0.35 & 50.0 & 0.0 \\
+S149 & llama q8 / low & 31.1 & 100/100/100 & 2.72/3.51/4.96 & 50.0 & 0.0 \\
+S149 & Nano int8 / none & 102.2 & 100/100/100 & 1.61/1.45/1.60 & 58.3 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

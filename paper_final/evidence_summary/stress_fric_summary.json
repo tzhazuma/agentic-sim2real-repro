@@ -1,0 +1,44 @@
+{
+  "Fric1.0_L0.24": {
+    "stale": 56.25,
+    "twin": 64.06,
+    "oracle": 57.81,
+    "p_twin_vs_stale": 0.424356,
+    "p_oracle_vs_twin": 0.21875
+  },
+  "Fric1.0_L0.48": {
+    "stale": 37.5,
+    "twin": 37.5,
+    "oracle": 40.62,
+    "p_twin_vs_stale": 1.0,
+    "p_oracle_vs_twin": 0.5
+  },
+  "Fric1.0_L0.80": {
+    "stale": 23.44,
+    "twin": 14.06,
+    "oracle": 15.62,
+    "p_twin_vs_stale": 0.070312,
+    "p_oracle_vs_twin": 1.0
+  },
+  "Fric0.55_L0.24": {
+    "stale": 82.81,
+    "twin": 81.25,
+    "oracle": 95.31,
+    "p_twin_vs_stale": 1.0,
+    "p_oracle_vs_twin": 0.011719
+  },
+  "Fric0.55_L0.48": {
+    "stale": 56.25,
+    "twin": 64.06,
+    "oracle": 76.56,
+    "p_twin_vs_stale": 0.301758,
+    "p_oracle_vs_twin": 0.007812
+  },
+  "Fric0.55_L0.80": {
+    "stale": 51.56,
+    "twin": 59.38,
+    "oracle": 71.88,
+    "p_twin_vs_stale": 0.226562,
+    "p_oracle_vs_twin": 0.076813
+  }
+}

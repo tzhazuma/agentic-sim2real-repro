@@ -1,0 +1,15 @@
+\begin{table}[h]
+\centering
+\footnotesize
+\caption{Initial-state distributions for the Skill-FSM/MLP MuJoCo block-into-basket task (positions in cm relative to table center, mass in grams; tick cap 120 on medium and 130 on hard). Success requires block inside basket footprint ($|\Delta x|<13.5$ cm, $|\Delta y|<15.5$ cm), height $z\in(0,8.5)$ cm, basket upright, gripper released, and block speed $<15$ cm/s.}
+\label{tab:task_spec}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+Diff. & Block $x$ (cm) & Block $y$ (cm) & Yaw ($^\circ$) & Bsk $x$ (cm) & Mass (g) & Noise xy/yaw \\
+\midrule
+Medium & $[-30,-11]$ & $[-14,14]$ & $\pm35$ & $[2,11]$ & 60--160 & 2.0\,cm/$10^\circ$ \\
+Hard & $[-33,-10]$ & $[-16,16]$ & $\pm45$ & $[0,12]$ & 60--240 & 3.0\,cm/$14^\circ$ \\
+\bottomrule
+\end{tabular}
+\end{table}

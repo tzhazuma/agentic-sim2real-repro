@@ -1,0 +1,18 @@
+\begin{table}[h]
+\centering
+\caption{Vision-conditioned low-level policy success rates (\%) on clean image evaluations at medium (\code{E\_mid}), hard (\code{E\_hard}), and out-of-distribution (\code{E\_ood}) seed pools. Dash denotes an unmeasured combination; checkpoints come from different training stages and are reported as an observational matrix, not a single controlled pair.}
+\label{tab:vision_matrix}
+\small
+\begin{tabular}{lccc}
+\toprule
+Checkpoint label & E\_mid & E\_hard & E\_ood \\
+\midrule
+bc\_init & 78.00 & 65.83 & 48.75 \\
+seed0\_E\_r3 & -- & 67.50 & 58.75 \\
+seed0\_U\_r3 & -- & 66.67 & 48.75 \\
+E1\_seed0\_E\_r3\_noiseFT\_1x & 72.67 & 69.17 & 61.25 \\
+E1\_seed0\_E\_r3\_noiseFT\_1x\_baseOnly & 74.67 & 59.17 & 50.00 \\
+pi0\_noiseFT\_1.5x & 76.67 & 61.67 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

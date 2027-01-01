@@ -1,0 +1,152 @@
+{
+  "SFT0": {
+    "n_pairs_dir": 100,
+    "marg_counts_over_200": {
+      "HR": 164,
+      "HL": 0,
+      "NH": 36
+    },
+    "trans_HR_HL_NH": {
+      "HR": {
+        "HR": 70,
+        "HL": 0,
+        "NH": 24
+      },
+      "HL": {
+        "HR": 0,
+        "HL": 0,
+        "NH": 0
+      },
+      "NH": {
+        "HR": 0,
+        "HL": 0,
+        "NH": 6
+      }
+    },
+    "dir_reversal_pairs_pct": 0.0,
+    "dir_change_any_pct": 24.0,
+    "pos_arm_switch_pct": 0.0,
+    "pickL_left_pct": 0.0,
+    "pickR_right_pct": 100.0
+  },
+  "CorrSFT": {
+    "n_pairs_dir": 100,
+    "marg_counts_over_200": {
+      "HR": 13,
+      "HL": 150,
+      "NH": 37
+    },
+    "trans_HR_HL_NH": {
+      "HR": {
+        "HR": 0,
+        "HL": 13,
+        "NH": 0
+      },
+      "HL": {
+        "HR": 0,
+        "HL": 61,
+        "NH": 6
+      },
+      "NH": {
+        "HR": 0,
+        "HL": 9,
+        "NH": 11
+      }
+    },
+    "dir_reversal_pairs_pct": 13.0,
+    "dir_change_any_pct": 28.000000000000004,
+    "pos_arm_switch_pct": 1.0,
+    "pickL_left_pct": 100.0,
+    "pickR_right_pct": 1.0
+  },
+  "MP_MinPair": {
+    "n_pairs_dir": 100,
+    "marg_counts_over_200": {
+      "HR": 100,
+      "HL": 100,
+      "NH": 0
+    },
+    "trans_HR_HL_NH": {
+      "HR": {
+        "HR": 0,
+        "HL": 100,
+        "NH": 0
+      },
+      "HL": {
+        "HR": 0,
+        "HL": 0,
+        "NH": 0
+      },
+      "NH": {
+        "HR": 0,
+        "HL": 0,
+        "NH": 0
+      }
+    },
+    "dir_reversal_pairs_pct": 100.0,
+    "dir_change_any_pct": 100.0,
+    "pos_arm_switch_pct": 9.0,
+    "pickL_left_pct": 57.0,
+    "pickR_right_pct": 52.0
+  },
+  "AnchorCPD": {
+    "n_pairs_dir": 100,
+    "marg_counts_over_200": {
+      "HR": 14,
+      "HL": 162,
+      "NH": 24
+    },
+    "trans_HR_HL_NH": {
+      "HR": {
+        "HR": 0,
+        "HL": 14,
+        "NH": 0
+      },
+      "HL": {
+        "HR": 0,
+        "HL": 62,
+        "NH": 14
+      },
+      "NH": {
+        "HR": 0,
+        "HL": 10,
+        "NH": 0
+      }
+    },
+    "dir_reversal_pairs_pct": 14.000000000000002,
+    "dir_change_any_pct": 38.0,
+    "pos_arm_switch_pct": 0.0,
+    "pickL_left_pct": 100.0,
+    "pickR_right_pct": 0.0
+  },
+  "R3Mix_SFT": {
+    "n_pairs_dir": 100,
+    "marg_counts_over_200": {
+      "HR": 114,
+      "HL": 56,
+      "NH": 30
+    },
+    "trans_HR_HL_NH": {
+      "HR": {
+        "HR": 14,
+        "HL": 37,
+        "NH": 29
+      },
+      "HL": {
+        "HR": 19,
+        "HL": 0,
+        "NH": 0
+      },
+      "NH": {
+        "HR": 1,
+        "HL": 0,
+        "NH": 0
+      }
+    },
+    "dir_reversal_pairs_pct": 56.00000000000001,
+    "dir_change_any_pct": 86.0,
+    "pos_arm_switch_pct": 0.0,
+    "pickL_left_pct": 0.0,
+    "pickR_right_pct": 100.0
+  }
+}

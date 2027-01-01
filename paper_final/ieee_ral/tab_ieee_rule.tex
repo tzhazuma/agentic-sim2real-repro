@@ -1,0 +1,18 @@
+\begin{table*}[!t]
+\centering
+\footnotesize
+\caption{Rule decomposition on SFT0 Exam~A ($n=300$). Hold edits zero strings; H+C equals Hold; Spatial-only matches Full on every model. Fix/brk counts items switched wrong$\to$right and right$\to$wrong by Spatial alone. Zero wrong-target errors (Tgt) are ever fixed.}
+\label{tab:rule}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccccc}
+\toprule
+Backbone & Off & Hold & H+C & Spat & Full & Spat fix/brk & Tgt (fix) \\
+\midrule
+Llama-3.1-8B & 53.0 & 53.0 & 53.0 & 100.0 & 100.0 & 141/0 & 0 (0) \\
+Qwen3.5-4B & 51.7 & 51.7 & 51.7 & 94.0 & 94.0 & 127/0 & 17 (0) \\
+Qwen3.5-9B & 50.0 & 50.0 & 50.0 & 98.0 & 98.0 & 144/0 & 6 (0) \\
+Gemma-4-E4B & 98.7 & 98.7 & 98.7 & 98.7 & 98.7 & 0/0 & 4 (0) \\
+Gemma-4-12B & 55.7 & 55.7 & 55.7 & 56.3 & 56.3 & 2/0 & 99 (0) \\
+\bottomrule
+\end{tabular}
+\end{table*}

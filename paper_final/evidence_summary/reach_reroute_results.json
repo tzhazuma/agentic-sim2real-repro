@@ -1,0 +1,14 @@
+{
+  "summary": {
+    "n": 300,
+    "gt_label_sr_pct": 55.67,
+    "gt_label_succ": 167,
+    "gt_label_feas_pct": 71.5,
+    "gt_label_unreach_pct": 16.28,
+    "reroute_sr_pct": 67.33,
+    "reroute_succ": 202,
+    "reroute_feas_pct": 76.17,
+    "reroute_unreach_pct": 45.35,
+    "wall_s": 24.0
+  }
+}

@@ -1,0 +1,17 @@
+\begin{table}[h]
+\centering
+\footnotesize
+\caption{Independent $12$-repeat policy-evolution replication ($G=6$, pop.\ $8$, $24$ held-out seeds/run, run seeds $600000+100r$). SRs, $\Delta$, and exact integer sign-flip $p$-values ($2^{12}$ sign vectors) come from integer counts ($0$--$24$). $\Delta$ uses unrounded integer totals so displayed 2-decimal SR differences may differ by $0.01$ pp. Paired bootstrap 95\% CIs over integer repeat differences ($20{,}000$ resamples, seed 12345) are reported in Section~4.4 text.}
+\label{tab:rep12}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Condition & Medium SR (\%) & Hard SR (\%) & $\Delta$ med (pp, $p$) & $\Delta$ hard (pp, $p$) \\
+\midrule
+Fixed initial $g_0$ (pre-ES) & 66.67 & 29.17 & -- & -- \\
+\code{flat} ES & 66.67$\pm$3.97 & 29.17$\pm$0.00 & ref. & ref. \\
+\code{two_level} ES & 66.32$\pm$7.84 & 28.12$\pm$3.61 & -0.35 (1.0000) & -1.04 (1.0000) \\
+\code{three_level} + fixed offset & 64.24$\pm$7.42 & 33.33$\pm$3.08 & -2.43 (0.3711) & +4.17 (0.0020) \\
+\bottomrule
+\end{tabular}
+\end{table}

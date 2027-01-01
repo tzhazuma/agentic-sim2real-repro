@@ -1,0 +1,308 @@
+\documentclass{article}
+\usepackage{corl_2026}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{siunitx}
+\usepackage{array}
+
+\title{Symbolic Skill Contracts and Physical-Execution Falsification Audits for Dual-Arm Manipulation}
+\author{Anonymous}
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\makeatletter
+\renewcommand{\@conferenceordinal}{11th}
+\renewcommand{\@conferenceyear}{2027}
+\makeatother
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Symbolic benchmark accuracy can hide physical failure mechanisms in language-model manipulation planners. Within a dual-PiPER MuJoCo testbed we audit a decomposable symbolic post-processor, verifier-gated search, and latency-amortizing chunking, and connect symbolic predictions directly to closed-loop physics rollouts. Across five frozen LLM backbones, post-hoc rules lift Exam~A semantic accuracy from $50.0$--$53.0\%$ to $94.0$--$100.0\%$ on three convention-sensitive backbones (Llama-3.1-8B, Qwen3.5-4B/9B), while Gemma-4-E4B is saturated ($98.7\%$) and Gemma-4-12B gains $0.67$ points. Executing those plans in closed-loop MuJoCo IK physics lifts physical task success from $27.0\%$ to $55.67\%$ on Llama ($p<10^{-23}$), $35.0\%$ to $55.33\%$ on Qwen4B, and $26.33\%$ to $55.33\%$ on Qwen9B---matching or nearly matching the GT-label execution reference ($55.67\%$)---whereas Gemma-4-12B moves only $53.33\%\to53.67\%$. Decomposition shows gains come solely from a spatial default-arm convention and repair no wrong-target errors. Executing GT-label plans still reaches only $55.67\%$ physical success: an IK audit flags $28.67\%$ of Exam~A GT prompts as containing placement targets unreachable by the GT-assigned arm, and primitives also fail on some reachable targets. Holding GT destinations fixed, simple reach-aware arm routing with relays raises physical success from $55.67\%$ to $67.33\%$ ($202$ vs.\ $167$ of $300$), surpassing GT-label arm choices. Balanced minimal pairs restore directional handoff reversals ($0\%\to100\%$) yet leave position-flip arm switching at $9\%$. Under chunk-return delay, chunking rather than uncalibrated twin foresight carries friction-mismatch robustness. Hardware verification stops at interlocked dry-run; all policy numbers are from simulation.
+\end{abstract}
+
+
+
+
+
+
+
+
+
+\section{Introduction}
+
+Moving manipulation skills to a new workspace is limited by demonstration cost and sim-to-real shift \cite{tobin2017domain,robotwin2,simpler2024}. Real2Sim2Real (R2S2R) pipelines reconstruct a simulated workspace counterpart, adapt policies inside it, and redeploy \cite{robotwin2024,robotwin2,r2w2r,agenticr2s}, increasingly with agentic modeling and harness search \cite{roboevo2,roboexpand}. Putting language models in this loop exposes three failure modes: spurious priors (echoing reports that VLAs under-use language \cite{liberoplus}, our skill-SFT model scores $94\%$ on left-to-right handoffs and $0\%$ on right-to-left counterfactual flips), structurally inconsistent plans (picking right and placing left after a left-to-right handoff), and multi-second reasoning latencies incompatible with per-tick control.
+
+We place an \emph{explicit symbolic skill contract} between language models and motion primitives in a MuJoCo dual-arm pipeline (Figure~\ref{fig:overview}). Because we have not executed physical robot motion, we do not claim an end-to-end real-world R2S2R loop; instead we use this testbed to isolate reusable mechanisms and protocols: when deterministic rules help, how to verify harness and policy changes without test leakage, how to expose shortcuts that average accuracy hides, and which inference-time mechanisms give latency robustness. Our contributions complement RoboEvo$^2$ \cite{roboevo2}, FastHarness \cite{fastharness}, Physical~RSI \cite{physicalrsi}, and RTC/VLASH \cite{rtc,vlash} (structured comparison in Appendix Table~\ref{tab:positioning}):
+\begin{enumerate}
+\item \textbf{Decomposed symbolic interface with physical validation.} A 25-structural-token implicit-pick grammar and a three-factor post-processor (holder, spatial convention, clamp). Rules repair no wrong-target errors and lift three convention-sensitive backbones semantically from $50.0$--$53.0\%$ to $94.0$--$100.0\%$; executed in closed-loop MuJoCo physics they lift physical success by up to $+29.00$ points (Qwen9B $26.33\to55.33\%$). We also uncover $28.7\%$ GT-unreachable arm-target assignments.
+
+\item \textbf{Leakage-isolated verification with falsification controls.} Disjoint Check-pool harness gates and train-only policy tournaments (preventing $68.75\%\to56.25\%$ selection overfitting), tested with two falsification controls: a constant-offset control showing LLM-prior hard-task gains equal a fixed $2$\,mm grasp shift, and a behavior-cloning warm-start control demonstrating supervision and initialization dependence of cold-start MLP failures.
+\item \textbf{Counterfactual shortcut and forgetting diagnostics.} Minimal pairs restore balanced $100\%/100\%$ handoff flips (prior $94\%/0\%$) yet leave spatial position-to-arm coupling weak ($9\%$ position-flip sensitivity); GT-blind teacher SFT matches oracle SFT on new-skill acquisition ($11.5\%$ vs.\ $11.0\%$) but causes weight forgetting absent from frozen-harness rules.
+\item \textbf{Serving-to-physics latency bridge under mismatch.} Linking engine/KV/effort benchmarks to delay rollouts establishes that action chunking, not twin foresight alone, carries latency robustness, and that foresight benefits depend on twin calibration quality.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.71\textwidth]{fig1_system_overview.pdf}
+\caption{(A) Closed-loop symbolic-to-physics execution study: frozen LLM plans (Exam A) are optionally post-processed by rule factors and executed by closed-loop IK primitives in dual-PiPER MuJoCo physics, then scored offline against GT destinations alongside a GT-label execution reference. (B) Separate component diagnostic studies (media modeling, counterfactual/distillation, bounded search/policy ES, latency/serving) and the hardware safety boundary that stops at interlocked dry-run.}
+\label{fig:overview}
+\end{figure}
+
+
+
+\section{Related Work}
+\subsection{Real2Sim and scene abstraction}
+RoboCasa and RoboTwin provide household and dual-arm benchmarks \cite{robocasa2024,robotwin2024,robotwin2}, while MimicGen and RoboGen scale data and tasks \cite{mimicgen2023,robogen2024}. Gen2Sim, Scalable Real2Sim, and ACDC synthesize assets or digital cousins'' \cite{gen2sim2023,scalablereal2sim2025,acdc2024}; Real2Render2Real avoids dynamics simulation \cite{real2render2real2025}; SIMPLER evaluates real policies in simulation \cite{simpler2024}. Agentic Real2Sim, RoboExpand, and R2S2R engines use VLMs for reconstruction and synthesis \cite{agenticr2s,roboexpand,r2w2r}. Our modeling stage targets fast, user-editable MJCF abstractions and reports clutter false positives and uncalibrated fallbacks explicitly.
+
+\subsection{Symbolic skills and action representations}
+RT-1/RT-2, OpenVLA, and Octo decode discretized action bins \cite{rt1,rt2,openvla,octo}; $\pi_0$ and diffusion policies use continuous action heads \cite{pi0,diffusionpolicy}; FAST and latent-action pretraining compress trajectories \cite{fast,lapa}. Interposing structured subgoals improves verifiability: SayCan grounds skills in affordances \cite{saycan}, Code as Policies and VoxPoser emit programs or value maps \cite{codeaspolicies,voxposer}, ReKep uses keypoint constraints \cite{rekep}, Inner Monologue, Hi Robot, and $\pi_{0.5}$ refine language subgoals \cite{innermonologue,hirobot,pi05}, and AtomHarness structures tool interfaces \cite{atomharness}. Our tokens encode discrete skill/arm/target structure so rules act \emph{before} trajectory decoding.
+
+\subsection{Self-evolution, harnesses, and real-time control}
+Self-improving agents span self-rewarding and self-evolving loops \cite{selfrewarding,dgm,selfevolvingsurvey}, robot self-training (RoboCat, AutoRT, ConRFT) \cite{robocat,autort,conrft}, and L0--L5 physical RSI framings \cite{rsisurvey,physicalrsi}. RoboEvo$^2$ co-evolves harnesses with VLAs \cite{roboevo2}; FastHarness schedules LLM reviews to save tokens \cite{fastharness}; related preprints study search-evolved and dynamic harnesses \cite{search_evo,dynaharness,roborsibench}; RouteLLM routes queries across models \cite{routellm}. RTC, TTRTC, and VLASH address inference lag via asynchronous chunk scheduling \cite{rtc,ttrtc,vlash}. Standard benchmarks (LIBERO, LIBERO-Plus, CALVIN) measure task and language robustness \cite{libero,liberoplus,calvin}; our suites are controlled diagnostics without leaderboard equivalence claims. Appendix Table~\ref{tab:positioning} summarizes these contrasts.
+
+\section{Method}
+
+\subsection{Closed-loop formulation}
+Given user media $\mathcal{M}$ and task instruction $u$, our pipeline builds a MuJoCo twin $\mathcal{T}$ (Figure~\ref{fig:overview}), trains/adapts a policy in $\mathcal{T}$, and packages a force-gated controller with feedback logging. We study two complementary policy forms on dual-PiPER tabletop manipulation:
+(1) A \textbf{symbolic-skill policy}: LLM $\pi_\theta$ maps prompt context $x$ (scene object positions) and instruction $u$ to a grammar token sequence $y$ that is post-processed by harness $H_h$, canonicalized into steps $s_{1:K}$, and decoded into kinematic motion primitives.
+(2) A \textbf{low-level tabletop policy}: either a parameterized Skill-FSM with eight physical parameters $p$ or an MLP policy $W$ directly drives grasp-and-place motion in MuJoCo rollouts, adapted by evolution strategies.
+
+\subsection{Implicit-pick grammar and decomposable rule post-processor}
+The grammar has $25$ structural tokens plus sign, decimal-point, and digit tokens:
+\begin{equation}
+\small
+\langle \mathrm{S}\rangle\ \langle \mathrm{ARM}\rangle\ \langle \mathrm{OBJ}\rangle\ \langle \mathrm{G}\rangle\ [\langle \mathrm{HANDOFF}\rangle]\ \big(\langle \mathrm{PLACE\_IN}\rangle\langle \mathrm{CONT}\rangle \;\big|\; \langle \mathrm{PLACE\_AT}\rangle\langle \mathrm{TGT}\rangle\big),
+\end{equation}
+with $\langle \mathrm{TGT}\rangle$ in $\{\mathrm{OFFSET\_FROM}\ \mathrm{REF}\ \mathrm{NUM}^2$, $\mathrm{ABS}\ \mathrm{NUM}^2$, $\mathrm{AREA}\ \mathrm{A}\}$. Implicit placement arm/object inheritance gives $8.8$--$10.1$ mean tokens, but leaves pick-arm and handoff tokens free to contradict each other.
+
+Given plan $s$ and prompt scene context $x$, our full post-processor $\mathcal{R}_{\mathrm{full}}=\mathcal{R}_{\mathrm{clamp}}\circ\mathcal{R}_{\mathrm{spat}}\circ\mathcal{R}_{\mathrm{hold}}$ has three independently switchable factors: $\mathcal{R}_{\mathrm{hold}}$ (\textbf{holder chain}) forces pick arm $L$/place arm $R$ for \code{<HANDOFF_R>} (symmetric for \code{<HANDOFF_L>}); $\mathcal{R}_{\mathrm{spat}}$ (\textbf{spatial default arm}) sets non-handoff arms to $L$ if $o_x<0$ else $R$ (including exact ties $o_x=0$, which map to $R$); and $\mathcal{R}_{\mathrm{clamp}}$ (\textbf{clamp}) bounds relative offsets to $[-22,22]$\,cm and absolute targets to $x\in[-42,42]$, $y\in[-32,32]$\,cm.
+
+\textbf{Provenance of $o_x$ and scope.} $o_x$ is the target object's $x$ coordinate \emph{in centimeters} read by regex from the scene-object block of the input text prompt (header: origin center, $+x$ right, $+y$ away from robot''). These are \textbf{generator-provided symbolic object coordinates} serialized into the prompt, not noisy camera-perception estimates. $o_x$ is thus input observation context correlated with ground-truth arm labels by construction. The convention rule was part of our harness interface developed around this generator's prompt convention; our post-hoc audit of ground-truth labels confirms it holds on $250/250$ non-handoff items of Exam~A and $240/240$ of Exam~B (all non-handoff GT items). Consequently, Exam~A/B gains measure \textbf{convention recovery on suites sharing the generator convention}, not blind discovery of a universal law (real optimal arm choice also depends on arm base pose and obstacles). Rules never alter target object identities. Semantic correctness is judged by the grammar evaluator at $0.5$\,cm coordinate tolerance (mutually exclusive error taxonomy defined in Appendix Table~\ref{tab:err_decomp}). Example repair: \code{PICK(R, red_block, 0)} $\to$ \code{PLACE_IN(R, yellow_basket)} becomes \code{PICK(L, red_block, 0)} $\to$ \code{PLACE_IN(L, yellow_basket)} (GT).
+
+\subsection{Verifier-gated harness search on frozen weights}
+We use a bounded discrete ledger $h=[s_{\text{sys}}, r_{\text{rule}}, \tau_{\text{vote}}, k_{\text{vote}}]$: five system prompt variants ($s_{\text{sys}}\in\{0..4\}$), rule toggle $r\in\{0,1\}$, temperature $\tau\in\{0,0.4,0.8\}$, and votes $k\in\{1,3,5\}$ with $k>1\Rightarrow\tau>0$, giving $70$ valid points. Each step evaluates up to five unvisited single-component neighbors and adopts the best iff $\Delta\text{Search}\ge0.01$ and $\Delta\text{Check}\ge-0.015$ (else rollback), stopping after three consecutive rollbacks or exhausted neighbors. Search ($160$ prompts, seed 20271001) and Check ($160$, seed 20271002) macro scores (8-category mean) are disjoint from each other and from held-out Exam~A ($n=300$), Exam~B ($n=300$, unseen templates), and Exam~C ($n=200$, untrained skills), scored only after convergence on frozen 4-bit Llama-3.1-8B plus SFT LoRA. Exact two-sided McNemar tests report $p=\min(1,2^{1-b})$ for $b$ wins and $c=0$ losses (trace in Appendix Table~\ref{tab:search_trace}).
+
+\subsection{Model-level skill training and counterfactual regimes}
+SFT0 is a LoRA adapter ($r=16,\alpha=32$, lr $2\times10^{-4}$, $300$ steps, $4{,}800$ examples; final loss $0.067$). We test two intervention families:
+\textbf{(a) Counterfactual supervision} on $100$ matched direction pairs and $100$ position pairs: SFT0, \code{CorrSFT}, \code{MP_MinPair}, \code{AnchorCPD}, and \code{R3Mix_SFT} (exact initial adapters, sample counts, replay ratios, and losses in Appendix Table~\ref{tab:cf_regimes}; note \code{R3Mix_SFT} is a sequential round-3 arm initialized from R2 AnchorCPD, while the other three start from SFT0).
+\textbf{(b) GT-blind cloud-teacher distillation}: Qwen4-35B-A3B corrects SFT0 Playground prompts without GT; $\mathcal{R}$ normalizes outputs and only syntax validity filters them ($710/720=98.6\%$ pass; hidden GT $91.4\%$ logged for audit only). On identical SFT0 prompts we compare \code{Distill-LLM-SFT} (teacher fixes + $355$ replay examples), \code{Distill-Oracle-SFT} (GT on same prompts + replay), and \code{Distill-LLM-DPO-NLL} ($\beta=0.1$, NLL weight $1.0$).
+
+\subsection{Hierarchical simulation policies and isolated selection}
+Low-level policies place a block into a basket in MuJoCo \cite{todorov2012mujoco} on dual-PiPER arms. A genome $g\in[0,1]^d$ decodes into an $8$-parameter Skill-FSM $p$ (hover/grasp/lift/place/release heights, horizontal gain, grip closure, grasp distance) or MLP weights ($27\!\to\!16\!\to\!5$, $533$ dims; $27\!\to\!32\!\to\!5$, $1{,}061$ dims):
+\begin{itemize}
+\item \code{flat} ($d=8$ or $|W|$): direct affine decoding $g\mapsto p$ or $W$.
+\item \code{two_level} ($d=8+6$ or $|W|+6$): six subgoal genes $u_s$ add offsets $\Delta p_i=s\,\sigma_i(u_{s,i}-0.5)$ ($s=0.2$, $\sigma_i$ channel span) to base parameters (or perturb first-layer MLP weights via basis $B\in\mathbb{R}^{6\times27\times h}$); offsets vanish at $u_s=0.5$.
+\item \code{three_level} ($d=8+4+4$ or $|W|+8$): four genes quantize to phase tokens $t_j\in\{0..5\}$ indexing six prototypes $\mathcal{P}$ (approach, grasp, lift, transport, release, reset) plus four continuous offset genes $v$: $u_s=\alpha(\frac{1}{4}\sum_j\mathcal{P}[t_j]-\bar{\mathcal{P}}_{\text{init}})+W_v(v-0.5)$, with $\bar{\mathcal{P}}_{\text{init}}$ centering the initial genome at $p_0$.
+\end{itemize}
+All maps emit identical parameter/weight artifacts. On \code{medium}, initial block $x\in[-0.30,-0.11]$\,m, $y\in[-0.14,0.14]$\,m, yaw $\pm35^\circ$, block mass $0.06$--$0.16$\,kg and $2$\,cm position noise; \code{hard} widens these to $x\in[-0.33,-0.10]$\,m, $y\in[-0.16,0.16]$\,m, yaw $\pm45^\circ$, mass up to $0.24$\,kg and $3$\,cm noise (full ranges and basket-placement success criterion in Appendix Table~\ref{tab:task_spec}). When the training-LLM prior is enabled, Qwen3.5-4B proposes a whitelisted, range-clamped JSON parameter patch ($25$\,s timeout, failures leave $p_0$ unchanged). Candidates are scored on a 10-seed training pool, and the champion is chosen by tournament over top candidates plus baseline $g_0$ on an \textbf{independent 24-seed train-domain selection pool} ($900000+i$), retaining $g_0$ on ties. Held-out seeds ($700000+i$) never enter selection. A no-LLM control fixes initial grasp height to $0.046$\,m.
+
+\subsection{Latency-injection benchmark and twin-foresight bridge}
+We benchmark a \emph{pretrained continuous actor checkpoint} (\code{formal_s0_r1.pt}: $27\!\to\!256\!\to\!256\!\to\!5$ tanh MLP, $74{,}245$ weights plus observation normalization, deterministic clipped mean; code label \code{pi0}, neither $\pi_0$ \cite{pi0} nor our $533$-weight ES MLP). It maps $27$-D proprioceptive and object/basket-relative features to $5$-D Cartesian velocity/gripper/yaw commands at $\Delta t=0.08$\,s ($12$\,s horizon; $19$\,N force gate triggers 6-step retreat clearing queue and in-flight chunk). Latency models \textbf{chunk-return delay}: each synthesized chunk stays in flight for $n_{\text{lat}}$ ticks before entering the executable queue. Both chunk arms read the \textbf{current simulator state} $o$ at query launch (idealized zero-sensing-lag state access). \code{C_stale_chunk} synthesizes from $o$ assuming immediate chunk execution; \code{C_foresight_chunk} first rolls a MuJoCo twin $\hat{L}$ ticks from current $o$ under bridge actions (remaining queue then last action) to predicted arrival state $o_c$ and synthesizes from $o_c$ (causal forward simulation, no future ground-truth observations). Both use $H_{\text{chunk}}=\max(8,\hat{L}+4)$ and re-query when queue length $<T_q=\max(1,\hat{L})$, with $\hat{L}=\mathrm{round}(L/\Delta t)$ for fixed $L\in\{0,0.24,0.48,0.80,1.20\}$\,s. Bursty realized delays follow a two-state Markov chain ($2$ or $10$ ticks, transition probabilities $0.20$, $0.55$) with fixed $\hat{L}=4$. Reactive arms are freeze (\code{F_freeze}) and last-velocity continuation (\code{F_continue}); we report SR and $\mathrm{AT}=\mathbb{1}[\text{ok}]\max(0,1-t_{\text{sim}}/12)$. StressBench ($64$-episode seed pool) scales \textbf{block-geometry friction} (gripper friction unchanged) to $1.0\times$ or $0.55\times$ and compares stale chunking, uncalibrated \emph{Twin} fixed at $1.0\times$, and non-deployable \emph{Oracle} knowing true friction.
+
+\section{Experiments}
+
+\subsection{Setup and scope}\label{sec:setup}
+Simulations use MuJoCo~4.2 on dual-PiPER tabletop templates; LLM training/serving ran on two $4\times$RTX~5090 servers and one $32$\,GB RTX~5090 desktop. Backbones: Llama-3.1-8B (NF4 for harness search), Qwen3.5-4B/9B \cite{qwen35card}, Gemma-4-E4B/12B, Muse-30B \cite{musecard} (llama.cpp or Basalt \cite{basaltengine}), and Mistral-5-Nano. Policy SRs are measured in simulation or on held-out symbolic programs. Real data comprises $6$ photos and $4$ videos; \textbf{no physical robot motion} was executed. The symbolic exams, Skill-FSM/MLP parameter evolution, continuous-actor latency rollouts, and media-modeling runs are \textbf{separate controlled component studies}: RQ1 closes the loop between symbolic plans and MuJoCo physics via a dedicated IK primitive executor; policy-ES and latency benchmarks still run their respective direct policies.
+
+\subsection{RQ1: Rules restore a spatial convention, not wrong targets or new skills}
+\input{tab_rule_components}
+Applying frozen rule factors to saved SFT0 outputs (Table~\ref{tab:rule_components}) lifts three convention-sensitive backbones---Llama-3.1-8B ($53.0\to100.0\%$), Qwen3.5-4B ($51.7\to94.0\%$), and Qwen3.5-9B ($50.0\to98.0\%$)---while Gemma-4-E4B is already saturated ($98.7\%$) and Gemma-4-12B ($55.7\%$) also gains only $0.67$ points ($55.67\to56.33\%$, exactly $2/300$ prompts). Trigger audits explain why: $\mathcal{R}_{\mathrm{hold}}$ edits \textbf{$0/300$ strings on every model} (no holder violations exist) and $\mathcal{R}_{\mathrm{clamp}}$ edits only $2$ on 12B with $0$ fixes, so Hold and H+C give zero gain. \textbf{Spatial-only alone equals Full on every model} and breaks no correct answer ($0$ broken everywhere). Errors decompose into arm/step-count mismatch, wrong-target, and other structure errors summing exactly to $141, 145, 150, 4, 133$ (Appendix Table~\ref{tab:err_decomp}); \textbf{zero wrong-target errors are ever repaired}, explaining 12B's $99/133$ wrong-target plateau. Full Exam~A/B/C results are in Appendix Table~\ref{tab:backbone_rule} and Figure~\ref{fig:ruletransfer}.
+
+\paragraph{Closed-loop physical execution.} We execute predicted DSL plans in a dual-PiPER MuJoCo scene at prompt positions via closed-loop Jacobian-IK primitives and table-mediated relay handoffs at $(0,-6)$\,cm. Servoing reads live simulator state (perfect-state assumption); GT DSL is used \emph{only} by an offline scorer after arms retract: success requires every GT block inside its target container inner footprint below rim height (\code{PLACE_IN}) or within $5$\,cm of its GT table target (\code{PLACE_AT}). Table~\ref{tab:phys_exec} ($n=300$ pairs) shows rules lift physical SR from $27.0$ to $55.67\%$ (Llama, RD $+28.67$ pp, $p=6.6\times10^{-24}$), $35.0\to55.33\%$ (Qwen4B), and $26.33\to55.33\%$ (Qwen9B)---matching or nearly matching the \textbf{GT-label execution reference} ($55.67\%$, physical SR of GT plans themselves, not a proven upper bound)---whereas Gemma-4-12B moves $53.33\to53.67\%$ (RD $+0.33$ pp). Rules break \emph{zero} semantic items yet lose $2$, $8$, $2$ physical episodes (Appendix Table~\ref{tab:trans_phys}): those occur where GT itself assigns a poorly suited arm (e.g., GT assigns R to \code{left_area} at $x=-19$\,cm, which SFT0's L arm reached but GT's R falls short). Similarly, \code{Other} repairs are non-handoff place-arm mismatches corrected by $\mathcal{R}_{\mathrm{spat}}$ setting both pick and place arms. Gemma-4-12B's $53.33\%$ physical SR despite $99$ wrong-target errors reflects small coordinate offsets: all $99$ are offset shifts ($0$ wrong containers), $93/99$ lie within $5$\,cm of GT (passing physical $5$\,cm, failing $0.5$\,cm semantic tolerance) with $56/93$ ($60.2\%$) physical success, versus $0/6$ for offsets $>5$\,cm.
+
+\input{tab_phys_exec}
+\paragraph{Semantic match versus physical executability, and reach-aware routing.} We precomputed an IK reachability grid at $1$\,cm spacing over $x\in[-58,58]$, $y\in[-44,44]$ cm for a top-down pose (yaw $0^\circ$, $w_{\mathrm{rot}}=0.03$, $z=6$ cm, damped least squares $\lambda^2=0.0025$, $45$ iterations, joint limits enforced), flagging target points with residual $>2$\,cm as unreachable by that arm. This screen flags \textbf{$86/300$ ($28.67\%$) of Exam~A GT prompts ($93/350$ units) with a GT target unreachable by the GT-assigned arm} (e.g., left arm to \code{right_area} at $x=32$\,cm vs.\ left reach $\approx20$\,cm); because scoring allows $5$\,cm tolerance or container footprint, it screens arm-label mismatch rather than proving geometric impossibility. Executing GT-label plans gives $71.50\%$ physical SR on the $214$ IK-feasible prompts and $16.28\%$ on the $86$ flagged ones ($55.67\%$ overall): primitives fail on $61$ feasible items, while arm misassignment dominates flagged items. Holding GT destinations fixed and re-routing \emph{only} arm choices by IK reachability (with relays when pick and place arms differ) raises SR from $16.28\%$ to $45.35\%$ on flagged prompts and from $55.67\%$ to \textbf{$67.33\%$ ($202$ vs.\ $167/300$, $+11.67$ pp from unrounded counts)} overall---symbolic scoring rewards copying even physically suboptimal GT arms. Decomposing the $+35$ net gains: $+25$ come from the flagged subset (b/c $34/9$, McNemar $p=1.7\times10^{-4}$) and $+10$ from the feasible subset ($153\to163/214=71.50\to76.17\%$, b/c $23/13$, $p=0.132$); overall routing McNemar is $b/c=57/22$ ($p=1.03\times10^{-4}$, paired 95\% CI $[+6.00,+17.33]$ pp). This oracle-target audit (reading GT destinations at routing time, unlike Table~\ref{tab:phys_exec}) shows most flagged destinations are physically achievable under suitable arm routing, not all ($47/86$ still fail).
+
+On non-handoff GT items ($n=250$ in Exam~A, $n=240$ in Exam~B, 100\% convention-consistent), SFT0 scores only $43.6\%$ (Llama A) and $44.4\%$ (Qwen4B A), reaching $100\%$/$95.2\%$ with rules: SFT fails to internalize the generator convention. Rules add no new skills (Exam~C stays $0\%$ for SFT0) but amplify learned ones (Llama CorrSFT Exam~C $69.5\to88.5\%$).
+
+\paragraph{Bounded harness search.} On 4-bit NF4 Llama, search adopts rule-only $[0,1,0.0,1]$ at step 1 (Search/Check macro $0.414/0.391\to0.750/0.750$), rolls back ties, and converges when unvisited neighbors run out (Appendix Table~\ref{tab:search_trace}). Exam~A rises $52.33\to99.67\%$ ($b=142,c=0$, $p=2/2^{142}\approx3.6\times10^{-43}$) and Exam~B $51.67\to84.67\%$ ($b=99,c=0$, $p\approx3.2\times10^{-30}$).\footnote{Standalone full-precision Llama A/B scores are $53.0/54.0\%$ SFT0 and $100.0/82.7\%$ post-rule, versus NF4 harness stack $52.33/51.67\%$ and $99.67/84.67\%$ (C02 in Table~\ref{tab:hablation}): 4-bit quantization and batch serving shift borderline prompts, not exam content.} In the nine-configuration ablation (Table~\ref{tab:hablation}), prompt-only cards give no gain, rule-free voting hurts Exam~B ($51.7\to46.7\%$) at $3\times$ cost, and rule-enabled variants tie ($p=0.51$).
+
+\subsection{RQ2: Counterfactual shortcut diagnosis and teacher distillation}
+Appendix Table~\ref{tab:shortcut} and Figure~\ref{fig:shortcut} expose shortcut dynamics (all metrics computed from one clean 4-bit reloaded prediction log, ensuring priors and transitions share identical samples). SFT0 collapses to $94\%$ L$\to$R vs.\ $0\%$ R$\to$L handoffs and has $0\%$ true direction reversal (\code{Dir.\ rev.}: HR$\leftrightarrow$HL in matched pairs, always $\le\min(N_{\mathrm{HR}},N_{\mathrm{HL}})$). \code{CorrSFT} over-corrects ($13\%/83\%$) and \code{AnchorCPD} similarly ($14\%/86\%$). Only \code{MP_MinPair} balances both directions to $100\%$ and achieves $100\%$ true reversal, yet its \emph{position arm flip} rate is only $9\%$ ($9/100$ pairs switch pick arm when only object $x$-sign flips, vs.\ $0$--$1\%$ for the other regimes) despite side-conditional accuracies of $57\%$/$52\%$ (marginal L/R shares $52.5\%$/$47.5\%$)---paired outputs repeat the same arm in $91\%$ of scenes. Exact paired transition matrices appear in Appendix Table~\ref{tab:dir_trans}. Flip evaluation pairs use held-out paraphrase templates verified disjoint from SFT core rows ($0$ overlap) and MP training templates; MP training construction also explicitly filters out all exam instructions/users by assertion (Appendix Table~\ref{tab:cf_regimes}).
+
+GT-blind LLM-teacher SFT and Oracle SFT reach similar modest Exam~C gains ($11.5\%$ vs.\ $11.0\%$, i.e., $23$ vs.\ $22$ of $200$ items, both $p<10^{-6}$ vs.\ SFT0---descriptive parity, not formal equivalence) yet forget known skills despite replay (Exam~B $54.0\to48.7\%$ and $36.3\%$; Oracle-SFT $p=2.3\times10^{-4}$); DPO-NLL drops Exam~A to $43.7\%$ (Appendix Table~\ref{tab:distill}). Frozen rules gain $+47.3$/$+33.0$ points on NF4 (or $+47.0$/$+28.7$ standalone) with zero forgetting.
+
+\subsection{RQ3: Isolated selection, hierarchy ablation, and initialization controls}
+Baselines: $68.75\%$ is fixed $g_0$ on 16 held-out seeds ($700000$--$700015$; hard $31.25\%$), $66.7\%$ is the 6-run \code{flat} champion mean, and $64.1\%$ is the 4-repeat subset mean. Unguarded selection raised training SR $0.50\to1.00$ while held-out SR fell $68.75\%\to56.25\%$; isolated tournaments prevent this (Appendix~\ref{app:rsi}). Repeat-level exact sign-flip tests are primary (n=6 floor $0.03125$; pooled McNemar secondary in Table~\ref{tab:rsi_extra}). The $n=6$ pilot (Appendix Table~\ref{tab:rsi_combined}, Figure~\ref{fig:rsiablation}) gave \code{two_level} medium $76.04\%$ vs.\ \code{flat} $66.67\%$ ($p=0.25$).
+
+In the $12$-run $\times$ $24$-seed replication (Table~\ref{tab:rep12}), \textbf{hierarchy alone gives no benefit}: \code{two_level} minus \code{flat} is $-0.35$\,pp on medium (95\% CI $[-5.21,4.51]$, exact integer permutation $p=1.000$) and $-1.04$\,pp on hard ($p=1.000$). \code{three_level} plus fixed $2$\,mm grasp offset (\code{grasp_z}$=0.046$, no LLM) gains $+4.17$\,pp on hard (CI $[+2.78,+5.90]$, $p=0.0020$, Bonferroni $4p=0.0078$) and loses $2.43$\,pp on medium ($p=0.371$). That $+4.17$\,pp is one extra success per 24 episodes ($7/24$ vs.\ $8/24$), confounds offset with map relative to \code{flat}, and shares task seeds across runs (run-conditional inference; CIs bootstrap integer differences ($20{,}000$ resamples, seed 12345)).
+
+Two controls unpack attribution. \textbf{(a) LLM prior = constant shift:} all $24/24$ applied prior patches set \code{grasp_z}$=0.046$; hard-coding $0.048\to0.046$\,m without LLM reproduces $37.50\%$ in $6/6$ pilot hard runs. \textbf{(b) MLP viability is supervision-dependent:} cold-start MLP-16 scores $0$, whereas BC-warming the same $533$-weight MLP on $300$ Skill-FSM expert episodes from training seeds $320000$--$320299$ starts and stays at $100.0\%$ on held-out seeds $700000$--$700015$ ($n=4$, Appendix Table~\ref{tab:bc_warm} and Appendix~\ref{app:rsi}). Because BC supplies expert supervision at the $100\%$ ceiling, this shows supervision dependence and MLP viability, not initialization alone; we default to Skill-FSM for interpretability.
+
+\subsection{RQ4: Latency robustness comes mainly from chunking}
+In the main benchmark ($128$ pairs/cell, Appendix Table~\ref{tab:latency}), reactive control collapses at $0.24$\,s ($\le1.6\%$ vs.\ $66.4\%$) while chunking holds $51.6$--$55.5\%$ (foresight vs.\ freeze $b/c=71/0$, exact $p=8.5\times10^{-22}$; vs.\ continue $69/0$, $p=3.4\times10^{-21}$). Foresight minus stale RD is nominally significant only at $0.80$\,s ($20.3\%$ vs.\ $12.5\%$, $b=14,c=4$, RD $+7.81$ pp, exact $p=0.031$), which does \textbf{not} survive five-delay Holm correction ($p_{\mathrm{Holm}}=0.154$; exact counts and $p$ in Appendix Table~\ref{tab:latency_ci}).
+
+StressBench (Appendix Table~\ref{tab:stress_fric}) confirms this: chunking crushes freeze ($0$--$3.1\%$), uncalibrated Twin foresight never significantly beats stale chunking (Holm $p\ge0.422$), and Oracle beats uncalibrated Twin on $0.55\times$ block friction at $0.24$/$0.48$\,s nominally ($p=0.0117/0.0078$) but survives six-cell Holm only at $0.48$\,s ($p_{\mathrm{Holm}}=0.047$ vs.\ $0.059$). Higher SR on $0.55\times$ reflects scaling block friction only (gripper unchanged), which cuts peak force ($7.35$ vs.\ $10.09$\,N) and lift-drops ($12.5\%$ vs.\ $31.25\%$); twin-instance notes are in Appendix~\ref{app:extra}. Oracle is non-deployable; no RTC/VLASH scheduling claim is made.
+
+\subsection{RQ5--RQ6: Serving, modeling, and deployment safety}
+\label{sec:rq6}
+Appendix Table~\ref{tab:muse_effort} and Figure~\ref{fig:servingtradeoff} share nine rows: on contended server-149 Basalt \code{int8/low} is $8.8\times$ faster than llama ($273.6$ vs.\ $31.1$ tok/s); desktop Basalt \code{low} hits $273.0$ tok/s ($449.9$ 4-way aggregate) at $0.20$--$0.32$\,s ($100\%$ planning) versus llama \code{xhigh} $5.2$--$10.6$\,s with $58.3\%$ truncation. We route online planning to \code{low} and repair to KV-fp16 ($66.7\%$). Successful medium Skill-FSM episodes average $62.4$ ticks at $0.08$\,s ($\approx5.0$\,s, $21/32$ seeds), amortizing one plan over seconds. Modeling completed $34/34$ runs (Appendix Table~\ref{tab:modeling}) with $100\%$ loadable MJCF, but ArUco hit only $4/6$ photos and $1/4$ videos and clutter false positives persist (Figure~\ref{fig:triptych}; Table~\ref{tab:vision_matrix}). Scoped LLM tools and $21/21$ tests pass (Figure~\ref{fig:platformui}); deployment gates unconfirmed HTTP~400 vs.\ dry-run HTTP~200 ($19$\,N, $0$ violations; Appendix~\ref{app:platform}).
+
+\section{Limitations}
+\label{sec:limitations}
+(1) \textbf{No physical robot motion ran} (dry-run only); our physics study uses perfect-state IK servoing and floor pads, and component suites remain separate. (2) \textbf{The $o_x$-sign rule is a dataset convention} correlated with prompt labels. (3) \textbf{Clutter modeling is noisy and often uncalibrated} ($4/6$ photo, $1/4$ video ArUco). (4) \textbf{Custom diagnostics are not LIBERO/RoboTwin leaderboards}. (5) \textbf{SFT/DPO forget}; rules add no new skills; repeats share task seeds. (6) Loops are \textbf{bounded L2--L3} \cite{physicalrsi}; foresight assumes zero sensing lag and omits RTC/VLASH.
+
+\section{Conclusion}
+Spatial rules lift physical SR from $26$--$35\%$ to the GT-label reference on convention-sensitive models without fixing wrong targets; $28.7\%$ of GT prompts carry reach-mismatched arms, and reach-aware routing on the same destinations beats GT labels ($67.33\%$ vs.\ $55.67\%$). Counterfactual and attribution controls complete this falsification toolkit.
+
+\bibliography{refs}
+
+\appendix
+\section{Expanded Positioning Relative to Contemporaneous Work}
+\label{app:positioning}
+Table~\ref{tab:positioning} positions this work relative to recent contemporaneous systems and diagnostics. RoboEvo$^2$ searches over code, in-context learning, and code-plus-policy outputs jointly with policy updates on LIBERO and RoboTwin benchmarks \cite{roboevo2}; we do not report comparable leaderboard numbers on those suites and position our work as controlled mechanistic analysis of symbolic interfaces, selection controls, and latency robustness. FastHarness reduces LLM review frequency via experience-driven scheduling \cite{fastharness}, which is orthogonal to our reduction of per-step model queries through multi-tick skill plans and chunking. Physical~RSI's L0--L5 framing \cite{physicalrsi} clarifies that verifier-gated loops on fixed discrete spaces remain bounded L2--L3 processes rather than open-ended self-improvement.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\caption{Positioning against related contemporaneous directions. Differences reflect scope and evidence rather than mutually exclusive goals.}
+\label{tab:positioning}
+\begin{tabular}{@{}p{0.17\textwidth}p{0.23\textwidth}p{0.18\textwidth}p{0.28\textwidth}@{}}
+\toprule
+Work & Optimized object & Evaluation domain & Relation / difference of this work \\
+\midrule
+RoboEvo$^2$ \cite{roboevo2} & Code / ICL / harness + policy co-evolution & LIBERO-PRO etc.\ benchmark suites & Broader benchmark scope; we isolate mechanism controls (rule factors, offset and BC warm-start controls) on custom dual-arm diagnostics \\
+FastHarness \cite{fastharness} & Experience-scheduled LLM review frequency & Agentic manipulation harness & Reduces review tokens; we reduce per-tick queries via skill plans and physical action chunks \\
+Physical RSI \cite{physicalrsi} & Taxonomy of recursive self-improvement (L0--L5) & Position / framework analysis & We explicitly classify our loops as bounded L2--L3, not open-ended L5 \\
+RTC / VLASH \cite{rtc,vlash,ttrtc} & Asynchronous scheduling of action chunks & Flow/diffusion VLA execution & Complementary real-time scheduling; we compare stale vs.\ twin-foresight chunk content under model mismatch \\
+ACDC \cite{acdc2024} & Digital-cousin scene generation & Simulated skill transfer & Scene-level generalization; we report nominal-plane abstractions and clutter false positives honestly \\
+Agentic Real2Sim / RoboExpand \cite{agenticr2s,roboexpand} & VLM scene generation / demo expansion & Sim benchmark synthesis & Our modeling stage is fast user-editable MJCF abstraction evaluated by loadability, calibration rate, and failure inspection \\
+\textbf{This work} & Symbolic rule factors, harness search, FSM/MLP params, serving/effort routing & Controlled dual-PiPER MuJoCo exams, flip suites, latency \& friction-mismatch rollouts & Mechanism falsification and leakage-isolated protocols; no physical robot motion or LIBERO leaderboard claim \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Extended Harness, Distillation, and Rule-Transfer Results}\label{app:extended}
+Table~\ref{tab:backbone_rule} complements main-text Table~\ref{tab:rule_components} with all three exams (Exam~A/B/C) for both SFT0 and CorrSFT training regimes.
+\input{tab_backbone_rule}
+\input{tab_error_decomp}
+\input{tab_trans_phys}
+\input{tab_search_trace}
+\input{tab_cf_regimes}
+Table~\ref{tab:cf_regimes} details the weight-level training regimes evaluated in Table~\ref{tab:shortcut} and Figure~\ref{fig:ruletransfer}.
+
+\begin{table}[h]
+\centering
+\caption{Nine-configuration harness component ablation (9 selected points spanning $s_{\text{sys}}\in\{0,1,4\}$, $\tau\in\{0,0.6\}$, $k\in\{1,3\}$ plus rule off/on; $\tau=0.6$ is probed here outside the search ledger's $\{0,0.4,0.8\}$). Config tuple: $(s_{\text{sys}}, r_{\text{rule}}, k_{\text{vote}}, \tau_{\text{vote}})$.}
+\label{tab:hablation}
+\small
+\begin{tabular}{llccc}
+\toprule
+Config & $(s, r, k, \tau)$ & Exam A (\%) & Exam B (\%) & Exam C (\%) \\
+\midrule
+C01 base & $(0,0,1,0.0)$ & 52.33 & 51.67 & 0.00 \\
+C02 rule only & $(0,1,1,0.0)$ & \textbf{99.67} & \textbf{84.67} & 0.00 \\
+C03 prompt-1 only & $(1,0,1,0.0)$ & 52.33 & 50.67 & 0.00 \\
+C04 prompt-4 only & $(4,0,1,0.0)$ & 52.33 & 51.33 & 0.00 \\
+C05 prompt-1 + rule & $(1,1,1,0.0)$ & \textbf{99.67} & 83.67 & 0.00 \\
+C06 prompt-4 + rule & $(4,1,1,0.0)$ & \textbf{99.67} & 84.33 & 0.00 \\
+C07 vote-3 no rule & $(0,0,3,0.6)$ & 57.67 & 46.67 & 0.00 \\
+C08 vote-3 + rule & $(0,1,3,0.6)$ & \textbf{99.67} & 83.67 & 0.00 \\
+C09 prompt-4, vote-3 + rule & $(4,1,3,0.6)$ & \textbf{99.67} & 83.67 & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig3_rule_vs_learning.pdf}
+\caption{Cross-backbone post-hoc rule contract. Left: Exam A and B before/after rule. Right: Exam C rules leave SFT0 at zero but amplify CorrSFT.}
+\label{fig:ruletransfer}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig4_shortcut_bias.pdf}
+\caption{Counterfactual handoff diagnosis. Left: direction-conditioned handoff accuracy. Right: true handoff-direction reversal versus object-position arm-flip sensitivity.}
+\label{fig:shortcut}
+\end{figure}
+
+\input{tab_shortcut}
+\input{tab_dir_trans}
+\input{tab_distill_appendix}
+Table~\ref{tab:shortcut} reports the full counterfactual regime metrics referenced in Section~4.3.
+
+\section{Policy Evolution Protocol, Hyperparameters, and Additional Ablations}
+\label{app:rsi}
+\input{tab_task_spec}
+\input{tab_latency_ci}
+\input{tab_latency}
+\input{tab_stress_fric}
+\subsection{Selection Protocol and Hyperparameters}
+Candidates perturb elites on $10$ fixed training seeds ($200000+j$) with failure-conditioned mutation scales ($0.08$ base scale), clipped to $[0,1]^d$, and keep a pool of top $8$ distinct genomes. The final champion is chosen by tournament over top candidates plus $g_0$ on $24$ independent selection seeds ($900000+i$), retaining $g_0$ on ties. \textbf{Pilot protocol} (Table~\ref{tab:rsi_combined}): $G=6$ generations, population $8$, $16$ held-out seeds ($700000$--$700015$), $6$ paired run seeds $400000+100r$ ($r=0..5$). \textbf{Rep12 protocol} (Table~\ref{tab:rep12}): $G=6$, population $8$, $24$ held-out seeds ($700000$--$700023$), $12$ paired run seeds $600000+100r$ ($r=0..11$), conditions \code{flat}, \code{two_level}, and \code{three_level} with fixed initial \code{grasp_z}$=0.046$\,m (both ES baseline $g_0$ and champion evaluated on identical seeds; for the offset condition both initial and champion evaluation apply the fixed $0.046$ offset consistently---see exact \code{grasp_z_init_used} records in supplementary JSON). Repeat-level sign-flip tests enumerate all $2^n$ sign vectors of paired repeat SR differences; bootstrap CIs resample the $n$ paired repeat differences with replacement ($20{,}000$ draws on integer differences, seed 12345). Pooled per-seed McNemar values in Table~\ref{tab:rsi_extra} ignore cross-repeat seed sharing and are secondary sensitivity checks only. Separate service-verification jobs (\code{evo_a77df6f5} medium $0.75\to0.8125$, \code{evo_a41b5763} hard $0.3125\to0.375$ on $700000$--$700015$) used custom job starting runs and report engine-internal baseline/champion SRs rather than the default-$g_0$ fixed baseline. Table~\ref{tab:task_spec} lists task distributions and Table~\ref{tab:latency_ci} lists all exact latency SRs, discordant counts, and McNemar/Holm $p$-values.
+
+\input{tab_rep12}
+\input{tab_rsi_ablation}
+\input{tab_rsi_appendix_extra}
+\input{tab_bc_warm_mlp}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig8_hierarchy_ablation.pdf}
+\caption{Hierarchy and LLM-prior ablation: mean $\pm$ std over 6 matched run seeds (dots show individual repeat outcomes). Dashed red line: fixed initial baseline.}
+\label{fig:rsiablation}
+\end{figure}
+
+\subsection{Training-LLM Prior and BC Warm-Start Protocol}
+Training-LLM prior calls went to Qwen3.5-4B on server 148 ($25$\,s timeout), returning JSON patches restricted to whitelisted keys and clamped to physical bounds. Cold-start and BC-warm MLPs were evaluated from saved weights on the identical $16$ held-out seeds ($700000$--$700015$). For BC warm start, we hooked the Skill-FSM controller (\code{DEFAULT_POLICY_PARAMS}) on $300$ \code{medium} training-domain episodes (seeds $320000$--$320299$, disjoint from ES train, selection $900000+$, and held-out $700000+$ pools; perception noise reduced to $xy=0.0025$\,m, yaw $1.0^\circ$ to collect clean expert targets), recording 27-D observation features and 5-D actions. We trained a $27\!\to\!16\!\to\!5$ tanh MLP ($533$ weights) by MSE Adam for $4{,}000$ steps (batch $256$, learning rate $0.008$ linearly decayed, weights clipped to $[-2.5,2.5]$). We then verified that the official genome mapping round trip \code{_decode_mlp(_encode_mlp(w))} reproduced the BC rollout success vector exactly ($100\%$ SR before and after encoding). Only the initial \code{init_mlp_weights} generator of the service was replaced with these BC weights for $4$ run seeds ($400000+100r$, $r=0..3$, $G=6$, pop.\ $8$, mutation $0.08$, flat hierarchy); post-ES champion weights from \code{meta.json} were re-evaluated on the $16$ held-out seeds. Note BC training trajectories were collected under reduced perception noise ($xy=0.0025$\,m, yaw $1^\circ$) whereas held-out evaluation uses standard medium noise ($xy=0.020$\,m, yaw $10^\circ$), so BC smoothing of a less noisy demonstrator explains how an imitator can exceed the standard-noise Skill-FSM baseline. Routing audit algorithm: for each GT unit, pick arm minimizes IK reach residual at object's live position and place arm minimizes reach residual at GT target point (ties favor L; residual computed on kinematic grid without obstacle collision filtering, verified by subsequent physics rollout). Original GT \code{HANDOFF} lines are not forced; a relay at $(0,-6)$\,cm is inserted only when chosen pick and place arms differ. Arm geometry is the scene's dual-PiPER base/link transforms and \code{L_tcp}/\code{R_tcp} site offsets in the supplementary XML.
+\begin{figure}[h]
+\centering
+
+\includegraphics[width=0.80\textwidth]{fig6_real2sim_triptych.pdf}
+\caption{Calibrated Real2Sim example on a cluttered bench. Metric homography and a loadable twin are produced, but color-blob proposals include colored non-block clutter (Section~\ref{sec:rq6}).}
+\label{fig:triptych}
+\end{figure}
+
+\input{tab_muse_effort}
+
+\input{tab_modeling_appendix_move}
+
+
+
+\section{Additional Latency, Serving, and Vision-Policy Artifacts}
+\label{app:extra}
+Figure~\ref{fig:latency} plots the SR and time-adjusted score (AT) curves behind main-text Table~\ref{tab:latency}. Figure~\ref{fig:servingtradeoff} visualizes the decode-speed versus repair-accuracy trade-off of Table~\ref{tab:muse_effort}. For StressBench (Table~\ref{tab:stress_fric}), Twin and Oracle at matched $1.0\times$ friction encode identical friction but small non-significant gaps ($p\ge0.219$) are consistent with a hypothesis that separate twin instances retain MuJoCo contact warm-start memory not reset by pose/ctrl sync (pending a state-reset ablation). Table~\ref{tab:vision_matrix} reports the observational vision-conditioned policy matrix discussed in Section~\ref{sec:rq6}; \code{pi0_noiseFT_1.5x} uses the legacy checkpoint prefix \code{pi0} for our continuous actor family and is not the $\pi_0$ VLA model.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.86\textwidth]{fig2_latency_foresight.pdf}
+\caption{Closed-loop latency sensitivity from the main benchmark (128 paired episodes per setting): success rate (left) and time-adjusted score AT (right).}
+\label{fig:latency}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\textwidth]{fig5_inference_tradeoff.pdf}
+\caption{Serving throughput (bars, single-stream decode tok/s) and repair semantic accuracy (line, \%) for the exact nine configurations in Table~\ref{tab:muse_effort} (desktop and server-149 hardware; Muse-30B and Mistral Nano).}
+\label{fig:servingtradeoff}
+\end{figure}
+
+\input{tab_vision_matrix}
+
+\section{Grammar Token Details}
+\label{app:grammar}
+The 25 non-numeric structural symbols (block start/end, arms, grasp flags, handoff directions, placement and target operators, container/object/area references) are mapped to single letter characters \code{a}--\code{y} in compact letter tokenization, while numeric literals use \code{<POS>}, \code{<NEG>}, \code{<DOT>} and digit tokens \code{<D0>}--\code{<D9>}. The parser reconstructs canonical lines \code{PICK(arm, obj, g)}, optional \code{HANDOFF_TO_L/R}, and \code{PLACE_IN}/\code{PLACE_AT}, checking holder identity. 
+
+Full prompt cards and parser scripts are included in the anonymous supplementary package.The six core categories in Exam~A (50 items each, $n=300$) are \code{abs_direct}, \code{area}, \code{inside}, \code{rel_lr}, \code{two_step}, and \code{handoff_lr}; the two additional new-skill categories used in Search/Check macro scores are \code{rel_fb} and \code{handoff_rl} (eight macro categories total). 
+
+\section{Platform Interfaces and Safe Deployment Package}\label{app:platform}
+Appendix Figure~\ref{fig:platformui} shows the Studio interfaces referenced in Section~\ref{sec:rq6}.
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig7_platform_ui.pdf}
+\caption{Engineering Studio interfaces: (a) modeling engine and LLM selection; (b) policy and hierarchy selection with live MuJoCo rendering; (c) LLM profile manager with SSH transport and model discovery; (d) scoped Copilot tool execution.}
+\label{fig:platformui}
+\end{figure}
+
+The deployment zip contains \code{controller_runtime.py}, \code{policy_params.json}, \code{weights.json}, \code{safety_config.json}, \code{scene_layout.json}, \code{collect_feedback.py}, \code{deploy_remote.sh}, and \code{README.md}. Runtime defaults to \code{--dry-run} and blocks hardware motion without explicit safety interlocks. Post-trial feedback scripts ingest structured outcomes (success flag, failure category \code{grasp_fail}/\code{miss_basket}/\code{oob}/\code{timeout}, notes) to start bounded re-optimization.
+
+\section{Reproducibility and Generative-AI Disclosure}\label{app:repro}
+All reported numbers trace to raw JSON/JSONL artifacts and were programmatically inserted into LaTeX tables. Citations were verified against arXiv official metadata or page citation meta tags and Crossref DOI records. Generative AI tools were used for code assistance, literature discovery, manuscript drafting/editing, and multi-model peer review; all claims, numbers, and citations were programmatically checked or experimentally executed, and LLMs are not listed as authors.
+
+\end{document}

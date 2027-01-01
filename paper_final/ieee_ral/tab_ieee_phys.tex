@@ -1,0 +1,18 @@
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Physical task SR (\%) from closed-loop MuJoCo execution of Exam~A plans ($n=300$ paired prompts). GT-label execution reference is $55.67\%$.}
+\label{tab:phys}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+\toprule
+Backbone & SFT0 & SFT0+R & GT ref.\ & McNemar $p$ \\
+\midrule
+Llama-8B & 27.00 & 55.67 & 55.67 & $<10^{-24}$ \\
+Qwen4B & 35.00 & 55.33 & 55.67 & $<10^{-13}$ \\
+Qwen9B & 26.33 & 55.33 & 55.67 & $<10^{-24}$ \\
+Gemma-E4B & 55.00 & 55.00 & 55.67 & $1.0$ \\
+Gemma-12B & 53.33 & 53.67 & 55.67 & $1.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}

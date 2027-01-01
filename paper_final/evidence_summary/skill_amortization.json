@@ -1,0 +1,9 @@
+{
+  "pool": "seeds 700000-700031 medium with default initial params",
+  "n_seeds": 32,
+  "n_success": 21,
+  "mean_ticks": 62.4,
+  "median_ticks": 63.0,
+  "ctrl_period_s": 0.08,
+  "mean_sim_s": 4.99
+}

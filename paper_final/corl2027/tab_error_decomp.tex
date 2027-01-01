@@ -1,0 +1,18 @@
+\begin{table}[h]
+\centering
+\footnotesize
+\caption{Mutually exclusive Exam~A error counts on SFT0 predictions ($n=300$). \emph{P-arm/len}: pick arm or unit line-count differs from GT while target object and placement target match. \emph{Tgt}: target location/container differs (object matched). \emph{Obj}: wrong picked object. \emph{Syn}: syntax failure. \emph{Oth}: remaining structure mismatches when pick arm and target match (place-arm or grasp-flag mismatch). Last column: total fixed by Full (target errors fixed).}
+\label{tab:err_decomp}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccccc}
+\toprule
+Backbone & P-arm/len & Tgt & Obj & Syn & Oth & Total & Fix (Tgt) \\
+\midrule
+Llama-3.1-8B & 127 & 0 & 0 & 0 & 14 & 141 & 141 (0) \\
+Qwen3.5-4B & 111 & 17 & 0 & 0 & 17 & 145 & 127 (0) \\
+Qwen3.5-9B & 132 & 6 & 0 & 0 & 12 & 150 & 144 (0) \\
+Gemma-4-E4B & 0 & 4 & 0 & 0 & 0 & 4 & 0 (0) \\
+Gemma-4-12B & 1 & 99 & 0 & 0 & 33 & 133 & 2 (0) \\
+\bottomrule
+\end{tabular}
+\end{table}

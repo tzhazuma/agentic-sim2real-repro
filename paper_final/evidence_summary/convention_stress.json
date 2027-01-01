@@ -1,0 +1,34 @@
+{
+  "Llama-3.1-8B": {
+    "ExamA_CompNew": {
+      "conv_consistent": {
+        "n": 250,
+        "off": 0.436,
+        "full_rule": 1.0
+      }
+    },
+    "ExamB_NewTpl": {
+      "conv_consistent": {
+        "n": 240,
+        "off": 0.5375,
+        "full_rule": 0.8958
+      }
+    }
+  },
+  "Qwen3.5-4B": {
+    "ExamA_CompNew": {
+      "conv_consistent": {
+        "n": 250,
+        "off": 0.444,
+        "full_rule": 0.952
+      }
+    },
+    "ExamB_NewTpl": {
+      "conv_consistent": {
+        "n": 240,
+        "off": 0.4333,
+        "full_rule": 0.8583
+      }
+    }
+  }
+}

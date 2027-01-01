@@ -1,0 +1,33 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Left: pilot $n=6$ hierarchy and training-LLM prior ablation on Skill-FSM ($G=6$, pop.\ $8$; fixed held-out seeds never used for selection). Right: cold-start policy-model comparison on medium tasks ($n=4$ matched run seeds). $*$ on the right panel marks secondary pooled McNemar $p<0.05$ vs.\ Skill-FSM; exact left-panel McNemar and repeat-permutation $p$-values are in Table~\ref{tab:rsi_extra}.}
+\label{tab:rsi_combined}
+\begin{minipage}{0.57\textwidth}\centering
+\begin{tabular}{lcc}
+\toprule
+Hierarchy / prior & Medium SR & Hard SR \\
+\midrule
+Fixed initial $g_0$ & 68.8 & 31.2 \\
+\code{flat} & 66.7$\pm$10.9 & 31.2$\pm$0.0 \\
+\code{two_level} & 76.0$\pm$7.3 & 35.4$\pm$7.6 \\
+\code{three_level} & 64.6$\pm$7.6 & 32.3$\pm$2.6 \\
+\code{two_level} + LLM & 75.0$\pm$6.8 & 32.3$\pm$8.3 \\
+\code{three_level} + LLM & 71.9$\pm$7.7 & 37.5$\pm$0.0 \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}{0.41\textwidth}\centering
+\begin{tabular}{lc}
+\toprule
+Policy model (medium) & Best SR (\%) \\
+\midrule
+Skill-FSM flat (8 params) & 64.1$\pm$12.9 \\
+MLP-16 \code{flat} & 0.0$\pm$0.0* \\
+MLP-16 2-level & 0.0$\pm$0.0* \\
+MLP-32 \code{flat} & 0.0$\pm$0.0* \\
+MLP-32 2-level & 1.6$\pm$3.1* \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table}

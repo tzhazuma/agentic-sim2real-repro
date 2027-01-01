@@ -1,0 +1,18 @@
+\begin{table}[h]
+\centering
+\footnotesize
+\caption{Policy initialization controls on medium tasks ($16$ held-out seeds, $G=6$, pop.\ $8$). Cold-start MLPs fail under tiny-budget ES, whereas BC-warm-started MLPs already score $100\%$ (lossless genome round-trip) and stay at $100\%$. Skill-FSM is favored for interpretability, not capacity.}
+\label{tab:bc_warm}
+\begin{tabular}{llcc}
+\toprule
+Policy initialization & Policy structure & Init.\ SR (\%) & Post-ES held-out SR (\%) \\
+\midrule
+Hand-crafted FSM init & Skill-FSM (8 params) & 68.8 & 64.06$\pm$12.88 \\
+Cold start & MLP-16 flat & 0.0 & 0.00$\pm$0.00 \\
+Cold start & MLP-16 2-level & 0.0 & 0.00$\pm$0.00 \\
+Cold start & MLP-32 flat & 0.0 & 0.00$\pm$0.00 \\
+Cold start & MLP-32 2-level & 0.0 & 1.56$\pm$3.12 \\
+BC warm start ($n=4$) & MLP-16 ($533$ params) & 100.0 & 100.00$\pm$0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}

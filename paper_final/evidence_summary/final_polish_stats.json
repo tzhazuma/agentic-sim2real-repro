@@ -1,0 +1,61 @@
+{
+  "routing_mcnemar": {
+    "overall": {
+      "n": 300,
+      "gt_succ": 167,
+      "rr_succ": 202,
+      "b_rr_win": 57,
+      "c_rr_loss": 22,
+      "mcnemar_p": 0.00010259635179423315,
+      "ci_lo_pp": 6.0,
+      "ci_hi_pp": 17.33
+    },
+    "feasible": {
+      "n": 214,
+      "gt_succ": 153,
+      "rr_succ": 163,
+      "b_rr_win": 23,
+      "c_rr_loss": 13,
+      "mcnemar_p": 0.13249816396273673,
+      "ci_lo_pp": -0.93,
+      "ci_hi_pp": 10.28
+    },
+    "flagged": {
+      "n": 86,
+      "gt_succ": 14,
+      "rr_succ": 39,
+      "b_rr_win": 34,
+      "c_rr_loss": 9,
+      "mcnemar_p": 0.00017015517460094998,
+      "ci_lo_pp": 15.12,
+      "ci_hi_pp": 43.02
+    }
+  },
+  "gemma12_wrong_target": {
+    "wt_n": 99,
+    "wt_phys_ok": 56,
+    "wt_phys_sr_pct": 56.57,
+    "near_5cm_count": 93,
+    "wrong_container_type_count": 0,
+    "wrong_container_phys_ok": 0,
+    "other_wt": 0,
+    "dist_bins": {
+      "le1cm": [
+        39,
+        25
+      ],
+      "1to5cm": [
+        54,
+        31
+      ],
+      "5to15cm": [
+        2,
+        0
+      ],
+      "gt15cm": [
+        4,
+        0
+      ]
+    }
+  }
+}

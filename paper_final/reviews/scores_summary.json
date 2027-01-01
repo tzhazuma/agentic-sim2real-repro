@@ -1,0 +1,151 @@
+{
+  "scale": {
+    "Soundness": "1-4",
+    "Presentation": "1-4",
+    "Contribution": "1-4",
+    "Overall": "1-6",
+    "Confidence": "1-5"
+  },
+  "note": "ChatGPT 6.3 Astra Max joined at R3 and additionally scored v1 independently (Overall 2/6). R5 ran on final v6 PDF; two zero-length-impact cosmetic phrase/caption changes followed after R5.",
+  "DeepSeek V4.1 Flash (OpenCode Go)": {
+    "R1": [
+      2,
+      2,
+      2,
+      2,
+      4
+    ],
+    "R2": [
+      3,
+      2,
+      2,
+      4,
+      4
+    ],
+    "R3": [
+      3,
+      3,
+      3,
+      5,
+      4
+    ],
+    "R4": [
+      3,
+      3,
+      3,
+      5,
+      4
+    ],
+    "R5": [
+      3,
+      3,
+      3,
+      5,
+      4
+    ]
+  },
+  "MiniMax M4 (M Plan)": {
+    "R1": [
+      2,
+      2,
+      2,
+      3,
+      4
+    ],
+    "R2": [
+      2,
+      2,
+      2,
+      3,
+      4
+    ],
+    "R3": [
+      3,
+      3,
+      3,
+      4,
+      4
+    ],
+    "R4": [
+      3,
+      3,
+      3,
+      5,
+      4
+    ],
+    "R5": [
+      3,
+      3,
+      3,
+      5,
+      4
+    ]
+  },
+  "Gemini 4 Neon (agy gemini-4-neon-medium)": {
+    "R1": [
+      2,
+      2,
+      2,
+      2,
+      4
+    ],
+    "R2": [
+      3,
+      3,
+      2,
+      4,
+      4
+    ],
+    "R3": [
+      3,
+      3,
+      3,
+      5,
+      4
+    ],
+    "R4": [
+      4,
+      3,
+      3,
+      5,
+      4
+    ],
+    "R5": [
+      4,
+      4,
+      3,
+      5,
+      4
+    ]
+  },
+  "ChatGPT 6.3 Astra Max (Codex gpt-6.3-astra, effort=max)": {
+    "R1_v1_baseline": [
+      2,
+      2,
+      2,
+      2,
+      4
+    ],
+    "R3": [
+      3,
+      3,
+      3,
+      4,
+      4
+    ],
+    "R4": [
+      3,
+      3,
+      3,
+      5,
+      4
+    ],
+    "R5": [
+      3,
+      3,
+      3,
+      5,
+      4
+    ]
+  }
+}

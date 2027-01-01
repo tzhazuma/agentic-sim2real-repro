@@ -1,0 +1,18 @@
+\begin{table}[h]
+\centering
+\footnotesize
+\caption{Exact paired transition counts over 100 matched direction-word pairs (rows: handoff class predicted on L$\to$R prompt; cell entries $(n_{HR}, n_{HL}, n_{NH})$ over the 100 paired R$\to$L prompts, each tuple summing to 100). Marginal class counts over all 200 prompts equal (row-sum of class-$c$ cells) + (column-sum of class-$c$ cells); e.g., total HR $= \sum_k T_{HR,k} + \sum_k T_{k,HR}$. Last column gives true HR$\leftrightarrow$HL reversal counts $T_{HR,HL}+T_{HL,HR}$ out of 100.}
+\label{tab:dir_trans}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lcccc}
+\toprule
+Regime (rows = L$\to$R pred) & Row HR & Row HL & Row NH & Reversal count (HR$\to$HL + HL$\to$HR) \\
+\midrule
+SFT0 & (70,0,24) & (0,0,0) & (0,0,6) & 0 (0\%) \\
+CorrSFT & (0,13,0) & (0,61,6) & (0,9,11) & 13 (13\%) \\
+\code{MP_MinPair} & (0,100,0) & (0,0,0) & (0,0,0) & 100 (100\%) \\
+AnchorCPD & (0,14,0) & (0,62,14) & (0,10,0) & 14 (14\%) \\
+\code{R3Mix_SFT} & (14,37,29) & (19,0,0) & (1,0,0) & 56 (56\%) \\
+\bottomrule
+\end{tabular}
+\end{table}

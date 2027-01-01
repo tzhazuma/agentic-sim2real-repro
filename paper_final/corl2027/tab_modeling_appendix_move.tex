@@ -1,0 +1,20 @@
+\begin{table}[h]
+\centering
+\footnotesize
+\caption{Real2Sim modeling on real lab media: $34$ attempted and $34$ completed runs ($3\times6+4\times4=34$ runs aggregated across 7 engine/input groups). All 34 MJCFs load in MuJoCo. \emph{Obj.\ props.} is mean proposed object count (includes clutter false positives, not precision); \emph{Basket det.} is container detection rate (distinct from ArUco calibration and from MuJoCo loadability).}
+\label{tab:modeling}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccc}
+\toprule
+Input & Mode & Runs ($n$) & Time (s) & ArUco hit & Obj.\ props. & Basket det. \\
+\midrule
+Photo & Color CV & 6 & 1.13 & 67\% & 3.00 & 100\% \\
+Photo & LLM-semantic & 6 & 7.84 & 67\% & 3.00 & 100\% \\
+Photo & VLM-assisted & 6 & 7.64 & 67\% & 3.00 & 100\% \\
+Video & Color CV & 4 & 1.22 & 25\% & 3.75 & 100\% \\
+Video & Motion+color CV & 4 & 1.21 & 25\% & 3.75 & 100\% \\
+Video & LLM-semantic & 4 & 7.99 & 25\% & 3.75 & 100\% \\
+Video & VLM-assisted & 4 & 7.58 & 25\% & 3.75 & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,16 @@
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Latency-injection SR (\%), 128 paired episodes per cell (control period $80$\,ms, force gate $19$\,N).}
+\label{tab:latency}
+\begin{tabular}{lcccccc}
+\toprule
+Bridge strategy & 0s & 0.24s & 0.48s & 0.80s & 1.20s & Bursty \\
+\midrule
+Reactive freeze & 66.4 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+Reactive continue & 66.4 & 1.6 & 0.0 & 0.0 & 0.0 & 3.1 \\
+Stale-obs chunk & 64.8 & 51.6 & 32.8 & 12.5 & 10.9 & 32.0 \\
+Twin-foresight chunk & 64.8 & 55.5 & 35.9 & 20.3 & 11.7 & 34.4 \\
+\bottomrule
+\end{tabular}
+\end{table}

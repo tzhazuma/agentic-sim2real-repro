@@ -1,0 +1,18 @@
+\begin{table}[h]
+\centering
+\footnotesize
+\caption{Physical gain/loss transitions on Exam~A ($n=300$). $b$ counts SFT0 physical failures converted to successes by +R and $c$ counts SFT0 physical successes lost. Last two columns give physical SR (\%) split by the IK reachability audit of GT targets. Losses can occur where an SFT0 non-convention arm happened to suit the target better than the GT-label arm.}
+\label{tab:trans_phys}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+Backbone & Gain $b$ / loss $c$ & Phys.\ off$\to$+R (GT-feas.) & Phys.\ off$\to$+R (IK-flagged) \\
+\midrule
+Llama-3.1-8B & 88/2 & 34.58$\to$71.50 & 8.14$\to$16.28 \\
+Qwen3.5-4B & 69/8 & 42.52$\to$71.03 & 16.28$\to$16.28 \\
+Qwen3.5-9B & 89/2 & 34.11$\to$71.03 & 6.98$\to$16.28 \\
+Gemma-4-E4B & 0/0 & 71.03$\to$71.03 & 15.12$\to$15.12 \\
+Gemma-4-12B & 1/0 & 69.16$\to$69.63 & 13.95$\to$13.95 \\
+\bottomrule
+\end{tabular}
+\end{table}

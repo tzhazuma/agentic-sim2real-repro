@@ -1,0 +1,93 @@
+
+\documentclass[letterpaper,10pt,journal,twoside]{IEEEtran}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{placeins}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+\title{Symbolic Skill Contracts and Physical-Execution Falsification Audits for Dual-Arm Manipulation}
+\author{Author Names and Affiliations (placeholder for single-blind RA-L submission)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Symbolic benchmark accuracy can mask physical failure modes in language-model manipulation planners. Within a dual-PiPER MuJoCo testbed we audit three mechanisms---a decomposable symbolic post-processor, verifier-gated harness and parameter search under isolated selection, and latency-amortizing action chunking---and connect symbolic predictions directly to closed-loop physics rollouts. Across five frozen LLM backbones, post-hoc rules lift Exam~A semantic accuracy from $50.0$--$53.0\%$ to $94.0$--$100.0\%$ on three convention-sensitive backbones, while Gemma-4-E4B is saturated ($98.7\%$) and Gemma-4-12B gains $0.67$ points. Executing the same plans in closed-loop MuJoCo IK physics lifts physical task success from $27.0\%$ to $55.67\%$ on Llama ($p<10^{-23}$), $35.0\%$ to $55.33\%$ on Qwen3.5-4B, and $26.33\%$ to $55.33\%$ on Qwen3.5-9B---matching the ground-truth plan executor ceiling---whereas Gemma-4-12B moves only $53.33\%\to53.67\%$. Ablation shows gains come solely from a spatial default-arm convention (holder/clamp factors add nothing and zero wrong-target errors are repaired). Even $100\%$ semantic agreement with ground truth yields only $55.67\%$ physical success because $28.7\%$ of Exam~A ground-truth prompts assign arms that cannot physically reach the target. Under chunk-return delay, action chunking rather than uncalibrated twin foresight carries robustness under friction mismatch. Hardware verification stops at interlocked preflight and dry-run.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Symbolic skill interfaces, physical execution, falsification experiments, inference latency, action chunking.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Transferring tabletop skills to new workspaces with language models raises three failure modes: spurious learned priors (our SFT model scores $94\%$ on L$\to$R handoffs and $0\%$ on R$\to$L flips), structurally inconsistent or convention-mismatched plans, and multi-second model latencies. Prior work studies Real2Sim2Real pipelines \cite{robotwin2,agenticr2s,r2w2r}, harness--policy co-evolution (RoboEvo$^2$ \cite{roboevo2}), harness search (FastHarness \cite{fastharness}), self-improvement taxonomies \cite{physicalrsi}, and asynchronous chunking (RTC/VLASH) \cite{rtc,vlash}. We position this work as a \emph{mechanism and falsification audit}: rather than claiming SOTA or completed real-robot transfer (no physical robot motion ran), we isolate what actually drives improvements reported inside a dual-arm simulation pipeline.
+
+Our contributions are:
+\begin{enumerate}
+\item A closed-loop bridge from symbolic predictions to physical MuJoCo task success, paired with rule-factor decomposition. This shows semantic gains convert to physical gains for arm-convention errors ($+20$ to $+29$ pp) but not for wrong-target errors.
+\item Discovery and IK-level quantification of a semantic-to-physical label gap: $28.67\%$ of Exam~A ground-truth prompts assign arms that cannot physically reach the target, so $100\%$ semantic agreement caps at $55.67\%$ physical success.
+\item Falsification controls on attribution: constant-offset control showing LLM-prior gains equal a $2$\,mm grasp shift, BC warm-start showing MLP cold-start failure reflects initialization, and friction-mismatch tests showing chunking, not uncalibrated twin foresight, carries latency robustness.
+\end{enumerate}
+
+\section{Related Work}
+Household and dual-arm benchmarks include RoboTwin and RoboCasa \cite{robotwin2,robotwin2024}; scene and data generation scale via MimicGen and digital cousins \cite{mimicgen2023,acdc2024}, and SIMPLER evaluates policies in simulation \cite{simpler2024}. Unlike discrete action-token VLAs \cite{openvla,pi0}, our compact DSL denotes skill/arm/target structure (closer to SayCan, Code as Policies, and ReKep \cite{saycan,codeaspolicies,rekep}) so deterministic post-processing acts before trajectory decoding. We evaluate custom diagnostics and do not claim LIBERO/RoboTwin leaderboard standing \cite{libero,liberoplus}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig1_system_overview.pdf}
+\caption{(A) Executed symbolic-to-physics closed-loop study in MuJoCo; (B) separate component diagnostic studies and hardware dry-run boundary.}
+\label{fig:overview}
+\end{figure*}
+
+\section{Method}
+\subsection{Symbolic grammar and decomposable post-processor}
+Our 25-structural-token implicit-pick grammar outputs compact plans ($8.8$--$10.1$ tokens) of form \code{PICK(arm, obj, g)}, optional \code{HANDOFF_TO_R/L}, and \code{PLACE_IN} or \code{PLACE_AT} (absolute, offset-from-reference, or area target). The full post-processor $\mathcal{R}=\mathcal{R}_{\mathrm{clamp}}\circ\mathcal{R}_{\mathrm{spat}}\circ\mathcal{R}_{\mathrm{hold}}$ has three independently toggleable factors: holder-chain consistency ($\mathcal{R}_{\mathrm{hold}}$), non-handoff spatial default arm ($\mathcal{R}_{\mathrm{spat}}$: $L$ if prompt target coordinate $o_x<0$, else $R$), and coordinate bounds clamp ($\mathcal{R}_{\mathrm{clamp}}$: offsets $[-22,22]$\,cm, absolute $x\in[-42,42]$, $y\in[-32,32]$\,cm). $o_x$ is read in centimeters from the generator-provided symbolic coordinate list in the prompt (input context correlated with labels by construction, not camera estimates). Auditing ground-truth labels shows $250/250$ Exam~A and $240/240$ Exam~B non-handoff items obey $L\iff o_x<0$, so $\mathcal{R}_{\mathrm{spat}}$ recovers a dataset convention rather than a universal physical law.
+
+\subsection{Closed-loop symbolic-to-physics execution}
+To connect semantic scores to physical outcomes, we execute predicted plans in a dual-PiPER MuJoCo scene populated at prompt positions. Parsed DSL steps drive closed-loop Jacobian-IK primitives (approach, grasp, lift, transport, release), table-mediated relay handoffs at $(0,-6)$\,cm in the L/R reach overlap, and the official geometric target resolver (absolute cm targets, reference half-size offsets, predefined area centers, container slot offsets). Servoing reads live simulator state (perfect-state perception assumption); ground-truth DSL is used \emph{only} by an offline scorer after arms retract. An episode is physically successful iff every GT target block ends inside its target container inner footprint below rim height (\code{PLACE_IN}) or within $5$\,cm of its GT target position on the table (\code{PLACE_AT}). We evaluate $n=300$ paired Exam~A prompts per model and measure an oracle ceiling by executing GT DSL plans themselves.
+
+\subsection{Verifier-gated harness and parameter search}
+Harness search varies a 70-point valid ledger (5 prompt cards, rule toggle, 3 temperatures, vote counts $k\in\{1,3,5\}$ with $k>1\Rightarrow\tau>0$) on frozen 4-bit Llama-3.1-8B plus SFT LoRA ($r=16,\alpha=32$, SFT0 trained on $4{,}800$ rows). Up to five unvisited single-component neighbors are evaluated per step; edits are adopted iff $\Delta\text{Search}\ge0.01$ and $\Delta\text{Check}\ge-0.015$ on disjoint 160-prompt pools. Policy parameter evolution uses a Skill-FSM ($8$ parameters) or MLP ($27\!\to\!16\!\to\!5$, $533$ weights) in a MuJoCo block-into-basket task ($G=6$, pop.\ $8$, 10 training seeds, tournament selection on 24 train-domain seeds, disjoint held-out seeds). Counterfactual regimes (SFT0, CorrSFT, MP\_MinPair, AnchorCPD, R3Mix\_SFT) are evaluated on $100$ direction pairs and $100$ object-position pairs.
+
+\subsection{Latency protocol}
+A pretrained continuous actor ($27\!\to\!256\!\to\!256\!\to\!5$ tanh MLP, $74{,}245$ weights; code label \code{pi0}, not $\pi_0$ \cite{pi0}) drives a 27-D state environment at $0.08$\,s per tick with a $19$\,N force gate. Latency models chunk-return delay: in-flight chunks enter the queue after $n_{\text{lat}}$ ticks. Both chunk arms observe current simulator state at query launch (zero sensing lag); stale chunking assumes immediate execution of the new chunk whereas twin foresight pre-rolls a MuJoCo twin $\hat{L}$ ticks under queue/last-action bridge actions to predicted arrival state. StressBench scales block-geometry friction to $1.0\times$ or $0.55\times$ (gripper friction unchanged) with $n=64$ paired episodes per cell.
+
+\section{Experiments}
+\subsection{Rule decomposition and physical execution}
+Simulations ran on two $4\times$RTX~5090 servers and one $32$\,GB RTX~5090 desktop (MuJoCo 4.2).
+
+\input{tab_ieee_rule}
+Table~\ref{tab:rule} shows why decomposition matters. Holder-only edits zero strings on all five models, and clamp edits only two strings with zero fixes, so Hold and H+C never change accuracy. Spatial-only rules alone match Full on every backbone and never break a correct answer. Zero wrong-target errors are repaired anywhere. Three convention-sensitive backbones (Llama, Qwen4B, Qwen9B) jump from $50.0$--$53.0\%$ to $94.0$--$100.0\%$, whereas Gemma-4-12B ($99/133$ wrong-target errors) moves $55.7\to56.3\%$ ($+0.67$ pp).
+
+\input{tab_ieee_phys}
+Table~\ref{tab:phys} shows the physical consequence in closed-loop MuJoCo rollouts. For arm-error-dominated models, physical task success rises by $+20$ to $+29$ points and reaches the GT-label execution reference ($55.67\%$ overall; on the $214$ IK-feasible prompts, Llama rises $34.58\%\to71.50\%$, matching GT's $71.50\%$ reference rate). Gemma-4-12B barely moves physically ($53.33\%\to53.67\%$) because its errors are target-dominated. On frozen-weight harness search, enabling rule-only normalization lifted quantized Llama Exam~A from $52.33\%$ to $99.67\%$ and Exam~B from $51.67\%$ to $84.67\%$, leaving untrained-skill Exam~C at $0\%$.
+
+\subsection{The semantic-to-physical ground-truth reachability gap}
+An IK reachability audit of GT targets shows that \textbf{$86/300$ ($28.67\%$) of Exam~A GT prompts contain at least one placement target unreachable by the GT-assigned arm} ($93/350=26.6\%$ placement units). For instance, some GT plans direct the left arm to \code{right_area} at $x=32$\,cm, whereas left-arm forward reach extends only to $\approx x=20$\,cm from its base at $x=-50$\,cm. Executing GT plans physically succeeds $71.50\%$ on the $214$ IK-feasible prompts and only $16.28\%$ on the $86$ unreachable prompts. Consequently, achieving $100\%$ symbolic match with GT still yields just $55.67\%$ physical task success: symbolic benchmarks conflate arm-convention labels with physical feasibility.
+
+\subsection{Counterfactual and policy-evolution controls}
+Balanced minimal pairs (\code{MP_MinPair}) restore direction flip sensitivity to $1.00$ and L$\to$R/R$\to$L accuracy to $100\%/100\%$, yet object-position arm-flip sensitivity stays $0.09$ (outputs repeat the same arm in $91\%$ of flipped-position pairs). In policy evolution, unguarded selection drove training SR $0.50\to1.00$ while held-out SR dropped $68.75\%\to56.25\%$. A $12$-repeat $\times$ $24$-seed replication found no benefit of two-level hierarchy over flat ES ($\Delta=-0.35$ pp medium, $p=1.000$). All $24/24$ LLM prior patches proposed the same grasp height $0.046$\,m, and hard-coding that $0.048\to0.046$\,m offset without an LLM reproduced $37.50\%$ pilot hard SR in $6/6$ runs. Cold-start MLP failure under tiny-budget ES also proved to be initialization-specific: BC-warm-starting the same 533-weight MLP on 300 Skill-FSM trajectories from disjoint training seeds yielded $100\%$ initial and post-ES held-out SR.
+
+\subsection{Latency and friction mismatch}
+In the main latency test ($128$ pairs/cell), reactive control drops from $66.4\%$ at zero delay to $\le1.6\%$ at $0.24$\,s while chunking retains $51.6$--$55.5\%$. Foresight minus stale chunking is nominally significant only at $0.80$\,s ($p=0.031$, RD $+7.81$ pp [95\% CI $+1.5,+14.2$]) and does not survive five-delay Holm correction ($p_{\mathrm{Holm}}=0.154$).
+
+\input{tab_ieee_stress}
+Table~\ref{tab:stress} (StressBench) confirms uncalibrated twin foresight never significantly beats stale chunking (Holm $p\ge0.422$). Oracle beats uncalibrated Twin on low friction at $0.24$ and $0.48$\,s nominally, but after six-cell Holm adjustment only $0.48$\,s stays below $0.05$ ($p_{\mathrm{Holm}}=0.047$ vs.\ $0.059$). Action chunking with force gating is the robust default. Serving benchmarks likewise favor low effort: on the same contended server GPU, Basalt low runs at $273.6$ tok/s vs.\ llama.cpp $31.1$ tok/s ($8.8\times$), while high reasoning effort stretches queries to $5.2$--$10.6$\,s with $58.3\%$ truncation.
+
+\subsection{Scene modeling and deployment safety}
+Modeling on $6$ photos and $4$ videos completed $34/34$ runs with $100\%$ MuJoCo-loadable MJCF, but ArUco metric calibration hit only $4/6$ photos and $1/4$ videos; uncalibrated outputs are nominal-plane abstractions. Color proposals over-detect tools and boxes on clutter, and LLM relabeling does not remove them. Deployment endpoints enforce safety interlocks: unconfirmed calls return HTTP~400, and only read-only preflight and force-gated dry-run execute.
+
+\section{Limitations}
+No physical robot motion was executed; our closed-loop physics study uses perfect-state IK servoing and simplified floor pads, and component studies are separate. The spatial arm rule recovers a dataset convention rather than universal physics. Custom exams are not LIBERO/RoboTwin leaderboards, and we do not benchmark RTC/VLASH scheduling or sensing-latency delays. Weight-level SFT/DPO still forget despite replay.
+
+\section{Conclusion}
+Closing the loop from symbolic predictions to MuJoCo physics sharpened what symbolic interventions achieve. Spatial convention post-processing converts arm-choice semantic gains into large physical success gains, but cannot repair wrong targets; moreover, symbolic GT labels themselves encode physically unreachable arm-target pairs, capping 100\% semantic scores at $55.67\%$ physical success. Constant-offset, BC warm-start, and friction-mismatch controls similarly replace intuitive attribution with verified mechanisms.
+
+\FloatBarrier
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

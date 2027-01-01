@@ -1,0 +1,18 @@
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Rule component ablation on saved SFT0 Exam~A predictions ($n=300$ per model). \textbf{Hold}: holder-chain rule only; \textbf{H+C}: holder plus clamp; \textbf{Spat}: spatial default-arm rule only; \textbf{Full}: all three. \emph{Spat fix/brk} counts items switched from incorrect$\to$correct and correct$\to$incorrect by Spat alone. Last column gives wrong-target error count (repaired by Full). Hold and H+C never change accuracy (edited counts in text); Spat alone matches Full on every model.}
+\label{tab:rule_components}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccccl}
+\toprule
+Backbone & Off & Hold & H+C & Spat & Full & Spat fix/brk & Tgt err (fix) \\
+\midrule
+Llama-3.1-8B & 53.0 & 53.0 & 53.0 & 100.0 & 100.0 & 141/0 & 0 (0) \\
+Qwen3.5-4B & 51.7 & 51.7 & 51.7 & 94.0 & 94.0 & 127/0 & 17 (0) \\
+Qwen3.5-9B & 50.0 & 50.0 & 50.0 & 98.0 & 98.0 & 144/0 & 6 (0) \\
+Gemma-4-E4B & 98.7 & 98.7 & 98.7 & 98.7 & 98.7 & 0/0 & 4 (0) \\
+Gemma-4-12B & 55.7 & 55.7 & 55.7 & 56.3 & 56.3 & 2/0 & 99 (0) \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{StressBench friction mismatch ($64$ paired episodes/cell, separate seed pool so Stale differs from Table~\ref{tab:latency}; reactive freeze $0$--$3.1\%$). Twin assumes $1.0\times$ friction; Oracle uses true friction. $p_1$: Twin vs.\ Stale (Holm-adjusted $p_{1,\mathrm{Holm}}=1.000$ in all cells except $1.0\times,0.80$s where it is $0.422$); $p_2$: Oracle vs.\ Twin (exact McNemar).}
+\label{tab:stress_fric}
+\begin{tabular}{llcccccc}
+\toprule
+Friction & Delay & Stale & Twin & Oracle & $p_1$ & $p_2$ \\
+\midrule
+$1.0\times$ & $0.24$\,s & 56.25 & 64.06 & 57.81 & $0.424$ & $0.219$ \\
+$1.0\times$ & $0.48$\,s & 37.50 & 37.50 & 40.62 & $1.000$ & $0.500$ \\
+$1.0\times$ & $0.80$\,s & 23.44 & 14.06 & 15.62 & $0.070$ & $1.000$ \\
+$0.55\times$ & $0.24$\,s & 82.81 & 81.25 & 95.31 & $1.000$ & $0.012$ \\
+$0.55\times$ & $0.48$\,s & 56.25 & 64.06 & 76.56 & $0.302$ & $0.0078$ \\
+$0.55\times$ & $0.80$\,s & 51.56 & 59.38 & 71.88 & $0.227$ & $0.077$ \\
+\bottomrule
+\end{tabular}
+\end{table}
